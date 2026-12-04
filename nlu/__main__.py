@@ -20,6 +20,7 @@ from nlu.normalizer import ISLEV, SAYI, normalize
 from nlu.planner import Ayarlar, planla
 from nlu.schema import AnalizPlani
 from nlu.sozluk import Sozluk, veri_sozlugu
+from nlu.zaman import zaman_ifadeleri
 
 
 def _profil_yazdir(profil: VeriProfili) -> None:
@@ -39,11 +40,20 @@ def _profil_yazdir(profil: VeriProfili) -> None:
 def _cozumleme_yazdir(komut: str, sozluk: Sozluk) -> None:
     print()
     print(f"  {'kelime':<16} {'tür':<7} {'kök':<12} {'ekler':<26} {'kaynak':<7} sözlük kaydı")
-    for t in normalize(komut, sozluk).tokenler:
+    tokenler = normalize(komut, sozluk).tokenler
+    for t in tokenler:
         ekler = "+".join(f"{e.yuzey}({e.tur})" for e in t.ekler) or "—"
         kayit = ", ".join(sorted(f"{k.tur}:{k.hedef}" for k in t.kayitlar if k.tur != "islev")) or "—"
         kok = t.kok if t.tur != SAYI else f"{t.deger:g}"
         print(f"  {t.yuzey:<16} {t.tur:<7} {kok:<12} {ekler:<26} {t.kaynak or '—':<7} {kayit}")
+    zamanlar = zaman_ifadeleri(tokenler)
+    if zamanlar:
+        print()
+        print("  Zaman ifadeleri:")
+    for z in zamanlar:
+        ifade = " ".join(t.yuzey for t in tokenler[z.bas:z.bit])
+        karsilik = ", ".join(f"{op} {d}" for op, d in z.kosullar) or (f"periyot={z.periyot}" if z.periyot else "—")
+        print(f"  {ifade:<24} {z.tur:<10} {karsilik:<40} {z.aciklama}{'' if z.kesin else '  [aday]'}")
     print()
 
 

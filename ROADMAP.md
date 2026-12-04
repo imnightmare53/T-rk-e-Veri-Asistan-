@@ -137,7 +137,11 @@ Projenin kalbi. Her adım ayrı modül; her biri ayrı ayrı kapatılabilir olma
 - [x] Türkçe küçük harf: `I→ı`, `İ→i` (Python `str.lower()` yanlış yapar, kendi fonksiyonunu yaz)
 - [x] Noktalama ve kesme işareti: `2024'te`, `İstanbul'daki` → kök + ek
 - [x] Sayı ifadeleri: "ilk 5", "en çok 10", "beş" → 5
-- [ ] Tarih ifadeleri: "2024'te", "son 3 ay", "geçen yıl", "ocak ayında", "2023-2024 arası"
+- [x] Tarih ifadeleri (`nlu/zaman.py`): yıl, ay, tam tarih, "son 3 ay" (verideki son tarihe göre),
+      "geçen yıl/bu ay" (bugünün tarihine göre), aralık, "2024'ten beri/sonra/önce/kadar", periyot (aylık, aylara göre)
+      Yalnız yıl sayısı aday olarak kalır ("2024'te" / "2024'ten fazla"): rolüne 1c karar verir. Çok anlamlı ay
+      adları (ocak, mayıs, ekim, aralık) ancak ipucuyla ay sayılır.
+- [ ] Ay listesi/aralığı ("ocak-mart arası", "ocak ve mart"): şemaya `ay_in` işlemi gerekir (şimdilik tanınıyor, filtreye çevrilmiyor)
 - [x] Ek ayırıcı **kökle birlikte ekleri de döndürür** (`bölgelere` → kök `bölge`, ekler `[çoğul, yönelme]`); ekler Katkı 1'in girdisi
 - [x] Kurallı ek ayırıcı: çoğul (-lar/-ler), iyelik (-ı/-i/-sı/-si), hâl ekleri (-a/-e, -da/-de, -dan/-den, -ın/-in, -nın/-nin), -ki, "göre" kalıbı. Ünlü uyumu ve kaynaştırma harfleri (y, n, s) dahil
 - [x] Test: "satışların → satış", "bölgeye → bölge", "aylara → ay", "müşterilerin → müşteri"
@@ -185,6 +189,9 @@ Projenin kalbi. Her adım ayrı modül; her biri ayrı ayrı kapatılabilir olma
   - eğilim istendi ama zaman sütunu yok → uyarı
   - pasta grafik + 12'den fazla kategori → sütun grafiğe düşür
   - filtre değeri sütunda yok → en yakın değeri öner
+  - zaman filtresi verinin tarih aralığının dışında ("bu yıl" = 2026, veri 2024'te bitiyor) → boş sonuç yerine
+    açıklayıcı uyarı: "Verideki tarihler 01.2024–12.2024; 2026 yılına ait kayıt yok"
+  - hedef sütun sayısal "Yıl" sütunuysa tarih aralığı/sınırı yıl sayısına çevrilir (arasi [2023, 2024])
 - [ ] `explain.py`: "Bölgeye göre gruplandı, satış tutarı toplandı, 2024 yılı filtrelendi."
 - [ ] `chart_selector.py` (kurallı, Mackinlay tarzı):
 

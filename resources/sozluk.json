@@ -26,7 +26,8 @@
     "siralama": ["ilk", "son", "büyük", "küçük", "yüksek", "düşük", "fazla", "artan", "azalan", "sıra", "sırala"],
     "zaman": [
       "gün", "hafta", "ay", "çeyrek", "yıl", "sene", "dönem", "zaman", "süre",
-      "son", "geçen", "önceki", "şimdiki", "bugün", "dün"
+      "son", "geçen", "önceki", "şimdiki", "bugün", "dün",
+      "önce", "sonra", "baz", "tarih"
     ],
     "ay_adi": ["ocak", "şubat", "mart", "nisan", "mayıs", "haziran", "temmuz", "ağustos", "eylül", "ekim", "kasım", "aralık"],
     "grafik": [

@@ -13,17 +13,19 @@ Zaman ifadeleri ("son 3 ay", "geçen yıl") bu Token listesi üzerinde ayrıca �
 from __future__ import annotations
 
 import re
+from datetime import date
 from dataclasses import dataclass, field
 
 from nlu.sozluk import DEGER, SUTUN, Kayit, Sozluk, alan_sozlugu, islev_kelimeleri, sayi_kelimeleri
 from nlu.stemmer import KESMELER, Cozumleme, Ek, cozumle
 from ortak.metin import ascii_katla, tr_kucuk_harf  # tr_kucuk_harf: geriye uyumluluk için de burada
 
-KELIME, SAYI, ISLEV, ISARET = "kelime", "sayi", "islev", "isaret"
+KELIME, SAYI, ISLEV, ISARET, TARIH = "kelime", "sayi", "islev", "isaret", "tarih"
 
 _HARF = "a-zçğıöşüâîû"
 _DESEN = re.compile(
-    rf"(?P<sayi>\d+(?:[.,]\d+)*(?:'?[{_HARF}]+)?)"     # 1.000, 2,5, 2024'te, 2024te
+    rf"(?P<tarih>(?:\d{{1,2}}[./]\d{{1,2}}[./]\d{{4}}|\d{{4}}-\d{{1,2}}-\d{{1,2}})(?:'?[{_HARF}]+)?)"  # 15.03.2024'ten
+    rf"|(?P<sayi>\d+(?:[.,]\d+)*(?:'?[{_HARF}]+)?)"     # 1.000, 2,5, 2024'te, 2024te
     rf"|(?P<kelime>[{_HARF}]+(?:'[{_HARF}]+)?)"         # satışların, istanbul'daki
     r"|(?P<isaret>[-%<>=])"
 )
@@ -32,9 +34,9 @@ _DESEN = re.compile(
 @dataclass
 class Token:
     yuzey: str                         # komuttaki yazılışı (küçük harf): "bölgelere", "on iki"
-    kok: str                           # "bölge", "12"
+    kok: str                           # "bölge", "12", tarihse ISO biçimi "2024-03-15"
     ekler: tuple[Ek, ...] = ()
-    tur: str = KELIME                  # KELIME | SAYI | ISLEV | ISARET
+    tur: str = KELIME                  # KELIME | SAYI | ISLEV | ISARET | TARIH
     deger: float | None = None         # sayıysa değeri
     kaynak: str = ""                   # çözümleyicinin kaynağı: "sozluk" | "kesme" | "kural"
     kayitlar: frozenset[Kayit] = frozenset()
@@ -124,12 +126,31 @@ def _sayi_kelimelerini_birlestir(hamlar: list[tuple[str, str]], sozluk: Sozluk) 
         elif tur == "sayi":
             grubu_bitir()
             c = cozumle(yuzey, sozluk)[0]
-            tokenler.append(Token(yuzey, c.kok, c.ekler, SAYI, sayi_coz(c.kok), "kesme"))
+            try:
+                tokenler.append(Token(yuzey, c.kok, c.ekler, SAYI, sayi_coz(c.kok), "kesme"))
+            except ValueError:                  # "1.2.3" gibi sayı olmayan yazım: olduğu gibi bırak
+                tokenler.append(Token(yuzey, yuzey, tur=ISARET))
+        elif tur == "tarih":
+            grubu_bitir()
+            tokenler.append(_tarih_tokeni(yuzey))
         else:
             grubu_bitir()
             tokenler.append(Token(yuzey, yuzey, tur=ISARET))
     grubu_bitir()
     return tokenler
+
+
+def _tarih_tokeni(yuzey: str) -> Token:
+    """'15.03.2024'ten' -> kök '2024-03-15', ek çıkma. Gün.ay.yıl sırası (Türkçe); geçersiz tarih işaret olur."""
+    m = re.match(r"(\d+)[./-](\d+)[./-](\d+)'?(.*)", yuzey)
+    a, b, c, ek = m.groups()
+    gun, ay, yil = (int(c), int(b), int(a)) if len(a) == 4 else (int(a), int(b), int(c))
+    try:
+        iso = date(yil, ay, gun).isoformat()
+    except ValueError:
+        return Token(yuzey, yuzey, tur=ISARET)
+    ekler = cozumle(f"{yil}'{ek}")[0].ekler if ek else ()      # ek, yıl rakamına göre çözümlenir
+    return Token(yuzey, iso, ekler, TARIH, None, "kesme")
 
 
 def _sayi_kelimeleri_degeri(kokler: list[str], sayilar: dict[str, int]) -> float:
