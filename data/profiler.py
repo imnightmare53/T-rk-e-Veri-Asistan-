@@ -21,7 +21,7 @@ from typing import Any
 
 import pandas as pd
 
-from nlu.normalizer import tr_kucuk_harf
+from ortak.metin import tr_kucuk_harf
 
 SAYISAL, TARIH, MANTIKSAL, METIN = "sayisal", "tarih", "mantiksal", "metin"
 

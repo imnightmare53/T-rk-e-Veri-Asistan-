@@ -16,8 +16,10 @@ from pathlib import Path
 from data.executor import PlanHatasi, Sonuc, calistir
 from data.loader import VeriOkumaHatasi, yukle
 from data.profiler import VeriProfili, profille
+from nlu.normalizer import ISLEV, SAYI, normalize
 from nlu.planner import Ayarlar, planla
 from nlu.schema import AnalizPlani
+from nlu.sozluk import Sozluk, veri_sozlugu
 
 
 def _profil_yazdir(profil: VeriProfili) -> None:
@@ -31,6 +33,17 @@ def _profil_yazdir(profil: VeriProfili) -> None:
         print("    " + " · ".join(f"{k}: {v}" for k, v in ist.items()))
         if s.ipuclari:
             print(f"    ipuçları: {', '.join(s.ipuclari)}")
+    print()
+
+
+def _cozumleme_yazdir(komut: str, sozluk: Sozluk) -> None:
+    print()
+    print(f"  {'kelime':<16} {'tür':<7} {'kök':<12} {'ekler':<26} {'kaynak':<7} sözlük kaydı")
+    for t in normalize(komut, sozluk).tokenler:
+        ekler = "+".join(f"{e.yuzey}({e.tur})" for e in t.ekler) or "—"
+        kayit = ", ".join(sorted(f"{k.tur}:{k.hedef}" for k in t.kayitlar if k.tur != "islev")) or "—"
+        kok = t.kok if t.tur != SAYI else f"{t.deger:g}"
+        print(f"  {t.yuzey:<16} {t.tur:<7} {kok:<12} {ekler:<26} {t.kaynak or '—':<7} {kayit}")
     print()
 
 
@@ -86,6 +99,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("veri", help="CSV veya XLSX dosyası")
     p.add_argument("komut", nargs="?", help="Türkçe komut (verilmezse etkileşimli mod)")
     p.add_argument("--profil", action="store_true", help="sütun profillerini göster")
+    p.add_argument("--cozumle", action="store_true", help="komutun kelime kelime çözümlemesini göster")
     p.add_argument("--plan", help="NLU olmadan çalıştırılacak plan: .json dosyası ya da JSON metni")
     p.add_argument("--no-normalize", action="store_true")
     p.add_argument("--no-case-roles", action="store_true")
@@ -129,11 +143,16 @@ def main(argv: list[str] | None = None) -> int:
             return 1
         _plani_calistir(plan, df)
         return 0
+    sozluk = veri_sozlugu(profil)
     if a.komut:
+        if a.cozumle:
+            _cozumleme_yazdir(a.komut, sozluk)
         _isle(a.komut, df, ayarlar)
         return 0
     print("Komut girin (çıkmak için boş satır):")
     while komut := input("> ").strip():
+        if a.cozumle:
+            _cozumleme_yazdir(komut, sozluk)
         _isle(komut, df, ayarlar)
     return 0
 

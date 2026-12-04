@@ -1,27 +1,165 @@
-"""Türkçe metin normalizasyonu (Faz 1a).
+"""Türkçe komut normalizasyonu (Faz 1a): komut -> çözümlenmiş kelimeler (Token).
 
-- Türkçe küçük harf (I->ı, İ->i); str.lower() bu kuralı bilmez
-- Noktalama ve kesme işareti temizliği (2024'te -> 2024 + te)
-- Sayı ve tarih ifadelerinin ayrıştırılması ("son 3 ay", "ilk beş")
+Akış:
+    1. Unicode düzeltme (NFC), kesme işareti çeşitlerini birleştirme, Türkçe küçük harf
+    2. Kelimelere ayırma: kelimeler, sayılar (1.000 / 2,5 / 2024'te), işaretler (- % < >)
+    3. İşlev kelimeleri (göre, ile, en, ...) çözümlenmeden işaretlenir
+    4. Sayı kelimeleri birleştirilir: "on iki" -> 12, "iki bin yirmi dört" -> 2024
+    5. Diğer kelimeler çözümleyiciden geçer: kök + ekler (nlu/stemmer.py)
+    6. Her kelimenin kökü sözlükte aranır; kayıtları (sütun/değer/alan) Token'a eklenir
+
+Zaman ifadeleri ("son 3 ay", "geçen yıl") bu Token listesi üzerinde ayrıca çözülecek (Faz 1a, ikinci kısım).
 """
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass, field
-from typing import Any
+
+from nlu.sozluk import DEGER, SUTUN, Kayit, Sozluk, alan_sozlugu, islev_kelimeleri, sayi_kelimeleri
+from nlu.stemmer import KESMELER, Cozumleme, Ek, cozumle
+from ortak.metin import ascii_katla, tr_kucuk_harf  # tr_kucuk_harf: geriye uyumluluk için de burada
+
+KELIME, SAYI, ISLEV, ISARET = "kelime", "sayi", "islev", "isaret"
+
+_HARF = "a-zçğıöşüâîû"
+_DESEN = re.compile(
+    rf"(?P<sayi>\d+(?:[.,]\d+)*(?:'?[{_HARF}]+)?)"     # 1.000, 2,5, 2024'te, 2024te
+    rf"|(?P<kelime>[{_HARF}]+(?:'[{_HARF}]+)?)"         # satışların, istanbul'daki
+    r"|(?P<isaret>[-%<>=])"
+)
+
+
+@dataclass
+class Token:
+    yuzey: str                         # komuttaki yazılışı (küçük harf): "bölgelere", "on iki"
+    kok: str                           # "bölge", "12"
+    ekler: tuple[Ek, ...] = ()
+    tur: str = KELIME                  # KELIME | SAYI | ISLEV | ISARET
+    deger: float | None = None         # sayıysa değeri
+    kaynak: str = ""                   # çözümleyicinin kaynağı: "sozluk" | "kesme" | "kural"
+    kayitlar: frozenset[Kayit] = frozenset()
+    alternatifler: tuple[Cozumleme, ...] = ()
+
+    @property
+    def ek_turleri(self) -> tuple[str, ...]:
+        return tuple(e.tur for e in self.ekler)
 
 
 @dataclass
 class NormalMetin:
     ham: str
-    tokenler: list[str]
-    sayilar: list[int | float] = field(default_factory=list)
-    tarih_ifadeleri: list[dict[str, Any]] = field(default_factory=list)
+    tokenler: list[Token] = field(default_factory=list)
+
+    @property
+    def sayilar(self) -> list[float]:
+        return [t.deger for t in self.tokenler if t.tur == SAYI]
 
 
-def tr_kucuk_harf(metin: str) -> str:
-    """Türkçe kurala uygun küçük harfe çevirme."""
-    return metin.replace("I", "ı").replace("İ", "i").lower()
+def normalize(metin: str, sozluk: Sozluk | None = None) -> NormalMetin:
+    """Komutu çözümlenmiş kelimelere ayırır. sozluk verilmezse yalnızca alan sözlüğü kullanılır."""
+    sozluk = sozluk if sozluk is not None else alan_sozlugu()
+    temiz = tr_kucuk_harf(metin)
+    for k in KESMELER:
+        temiz = temiz.replace(k, "'")
+
+    hamlar = [(m.lastgroup, m.group()) for m in _DESEN.finditer(temiz)]
+    tokenler = _sayi_kelimelerini_birlestir(hamlar, sozluk)
+    return NormalMetin(ham=metin, tokenler=tokenler)
 
 
-def normalize(metin: str) -> NormalMetin:
-    raise NotImplementedError("nlu.normalizer.normalize henüz yazılmadı (Faz 1a)")
+# ---------------------------------------------------------------------------
+def _turkce_karsilik(kelime: str, sozlukte: dict[str, str], sozluk: Sozluk) -> str | None:
+    """Kelime bir işlev/sayı kelimesi mi? Türkçe yazılışla birebir ya da Türkçe karaktersiz yazılışla.
+
+    Karaktersiz eşleşme ("cok" -> "çok", "bes" -> "beş") yalnızca kelime karaktersiz yazılmışsa ve
+    verideki bir sütun adı ya da değer değilse kullanılır: "şu" -> "su" ile "Su Tüketimi" sütunu karışmasın.
+    """
+    if kelime in sozlukte.values():
+        return kelime
+    if ascii_katla(kelime) != kelime:
+        return None
+    if any(k.tur in (SUTUN, DEGER) for k in sozluk.kayitlar(kelime)):
+        return None
+    return sozlukte.get(kelime)
+
+
+def _sayi_kelimelerini_birlestir(hamlar: list[tuple[str, str]], sozluk: Sozluk) -> list[Token]:
+    islev = {ascii_katla(k): k for k in islev_kelimeleri()}
+    sayilar = sayi_kelimeleri()
+    sayi_ascii = {ascii_katla(k): k for k in sayilar}
+    tokenler: list[Token] = []
+    grup: list[tuple[str, Cozumleme]] = []      # ardışık sayı kelimeleri
+
+    def grubu_bitir() -> None:
+        if not grup:
+            return
+        if len(grup) == 1 and grup[0][1].kok == "bir" and not grup[0][1].ekler:
+            tokenler.append(Token(grup[0][0], "bir", tur=ISLEV))      # "bir grafik": sayı değil
+        else:
+            yuzey = " ".join(y for y, _ in grup)
+            deger = _sayi_kelimeleri_degeri([c.kok for _, c in grup], sayilar)
+            son = grup[-1][1]
+            tokenler.append(Token(yuzey, _sayi_metni(deger), son.ekler, SAYI, deger, son.kaynak))
+        grup.clear()
+
+    for tur, yuzey in hamlar:
+        islev_karsiligi = _turkce_karsilik(yuzey, islev, sozluk) if tur == "kelime" else None
+        if islev_karsiligi and not (grup and islev_karsiligi == "bir"):
+            grubu_bitir()
+            tokenler.append(Token(yuzey, islev_karsiligi, tur=ISLEV, kayitlar=sozluk.kayitlar(yuzey)))
+            continue
+        if tur == "kelime":
+            adaylar = cozumle(yuzey, sozluk)
+            # "bir" buraya yalnızca önünde sayı kelimesi varken gelir ("on bir"); tek başına işlev kelimesidir
+            sayi = _turkce_karsilik(adaylar[0].kok, sayi_ascii, sozluk)
+            if sayi:
+                grup.append((yuzey, Cozumleme(sayi, adaylar[0].ekler, adaylar[0].kaynak)))
+                if adaylar[0].ekler:        # ek almış sayı kelimesi grubu bitirir: "on ikiye"
+                    grubu_bitir()
+                continue
+            grubu_bitir()
+            c = adaylar[0]
+            tokenler.append(Token(yuzey, c.kok, c.ekler, KELIME, None, c.kaynak,
+                                  sozluk.kayitlar(c.kok), tuple(adaylar[1:])))
+        elif tur == "sayi":
+            grubu_bitir()
+            c = cozumle(yuzey, sozluk)[0]
+            tokenler.append(Token(yuzey, c.kok, c.ekler, SAYI, sayi_coz(c.kok), "kesme"))
+        else:
+            grubu_bitir()
+            tokenler.append(Token(yuzey, yuzey, tur=ISARET))
+    grubu_bitir()
+    return tokenler
+
+
+def _sayi_kelimeleri_degeri(kokler: list[str], sayilar: dict[str, int]) -> float:
+    """'iki bin yirmi dört' -> 2024, 'yüz elli' -> 150, 'on iki' -> 12."""
+    toplam, mevcut = 0, 0
+    for k in kokler:
+        v = sayilar[k]
+        if v >= 1000:
+            toplam += (mevcut or 1) * v
+            mevcut = 0
+        elif v == 100:
+            mevcut = (mevcut or 1) * 100
+        else:
+            mevcut += v
+    return float(toplam + mevcut)
+
+
+def sayi_coz(metin: str) -> float:
+    """Türkçe sayı yazımı: '1.000' -> 1000, '1.234,5' -> 1234.5, '2,5' -> 2.5, '2.5' -> 2.5.
+
+    Yalnızca nokta varsa: noktadan sonraki gruplar 3 haneliyse binlik ayırıcı (1.000), değilse ondalık (2.5).
+    Virgül her zaman ondalıktır (Türkçe yazım).
+    """
+    if "," in metin:
+        return float(metin.replace(".", "").replace(",", "."))
+    parcalar = metin.split(".")
+    if len(parcalar) > 1 and all(len(p) == 3 for p in parcalar[1:]):
+        return float("".join(parcalar))
+    return float(metin)
+
+
+def _sayi_metni(deger: float) -> str:
+    return str(int(deger)) if deger == int(deger) else str(deger)

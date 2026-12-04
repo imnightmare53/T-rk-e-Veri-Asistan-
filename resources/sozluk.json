@@ -1,0 +1,42 @@
+{
+  "_aciklama": "Alan sözlüğü: veriden çıkarılamayan ama komutlarda geçen kelimeler. Kelimeler kök halinde yazılır; çekimli halleri çözümleyici tanır. Hata analizinde yeni kelimeler buraya eklenir.",
+
+  "islev": [
+    "ile", "ve", "veya", "ya", "yada", "hem", "ama", "ancak", "ki", "da", "de",
+    "göre", "için", "kadar", "gibi", "üzere", "beri", "itibaren", "dolayı",
+    "arası", "arasında", "arasındaki", "başına", "yüzde",
+    "en", "çok", "daha", "az", "bir", "her", "tüm", "bütün", "sadece", "yalnızca", "hariç", "dışında",
+    "olan", "olarak", "hangi", "hangisi", "kaç", "nedir", "ne", "nasıl", "nerede",
+    "mi", "mı", "mu", "mü", "misin", "mısın", "musun", "müsün", "miyiz", "mıyız",
+    "lütfen", "bana", "bize", "şu", "bu", "o"
+  ],
+
+  "sayilar": {
+    "sıfır": 0, "bir": 1, "iki": 2, "üç": 3, "dört": 4, "beş": 5, "altı": 6, "yedi": 7, "sekiz": 8, "dokuz": 9,
+    "on": 10, "yirmi": 20, "otuz": 30, "kırk": 40, "elli": 50, "altmış": 60, "yetmiş": 70, "seksen": 80, "doksan": 90,
+    "yüz": 100, "bin": 1000, "milyon": 1000000, "milyar": 1000000000
+  },
+
+  "kategoriler": {
+    "islem": [
+      "toplam", "topla", "ortalama", "ort", "sayı", "sayım", "say", "minimum", "maksimum", "min", "maks",
+      "dağılım", "eğilim", "değişim", "trend", "seyir", "gidişat", "ilişki", "korelasyon",
+      "liste", "listele", "karşılaştır", "karşılaştırma", "pay", "oran", "özet", "özetle"
+    ],
+    "siralama": ["ilk", "son", "büyük", "küçük", "yüksek", "düşük", "fazla", "artan", "azalan", "sıra", "sırala"],
+    "zaman": [
+      "gün", "hafta", "ay", "çeyrek", "yıl", "sene", "dönem", "zaman", "süre",
+      "son", "geçen", "önceki", "şimdiki", "bugün", "dün"
+    ],
+    "ay_adi": ["ocak", "şubat", "mart", "nisan", "mayıs", "haziran", "temmuz", "ağustos", "eylül", "ekim", "kasım", "aralık"],
+    "grafik": [
+      "grafik", "çizelge", "sütun", "çubuk", "çizgi", "pasta", "dilim", "dağılım", "histogram",
+      "tablo", "nokta", "serpme", "kart"
+    ],
+    "fiil": [
+      "göster", "gösterir", "gösterin", "göstersene", "çiz", "çizer", "çizin", "listele", "listeler",
+      "hesapla", "hesaplar", "bul", "bulur", "getir", "getirir", "ver", "verir", "sırala", "sıralar",
+      "incele", "görmek", "istiyorum", "yapılan", "yapılmış", "satılan", "olan"
+    ]
+  }
+}

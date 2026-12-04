@@ -1,0 +1,195 @@
+"""Veriye duyarlı sözlük (Faz 1a, Katkı 2'nin parçası).
+
+Üç katman:
+    1. Veriden otomatik  : sütun adlarının kelimeleri + kategorik sütunların değerleri (her yüklemede kurulur)
+    2. Alan sözlüğü      : işlem, zaman, grafik kelimeleri, fiiller, işlev kelimeleri (resources/sozluk.json)
+    3. Eşanlamlılar      : ciro -> satış tutarı ... (resources/esanlam.json)
+
+Her kayıt KAYNAĞINI taşır: "istanbul" -> değer:Şehir, "bölge" -> sütun:Bölge, "ortalama" -> alan:islem.
+Arama Türkçe karaktersiz yazılışla da çalışır ("sehir" -> Şehir).
+
+Çözümleyici (nlu/stemmer.py) sözlüğü "bu kök biliniyor mu?" sorusu için kullanır;
+sütun eşleştirici (Faz 1b) ise kayıtların kaynağını kullanır.
+"""
+from __future__ import annotations
+
+import json
+import re
+from collections import defaultdict
+from dataclasses import dataclass
+from functools import lru_cache
+from pathlib import Path
+from typing import TYPE_CHECKING
+
+from nlu.stemmer import IYELIK, cozumle
+from ortak.metin import ascii_katla, tr_kucuk_harf
+
+if TYPE_CHECKING:
+    from data.profiler import VeriProfili
+
+KAYNAKLAR = Path(__file__).resolve().parent.parent / "resources"
+DEGER_SINIRI = 500          # bundan çok farklı değeri olan metin sütunlarının değerleri alınmaz (serbest metin)
+
+SUTUN, DEGER, ALAN, ISLEV, ESANLAM = "sutun", "deger", "alan", "islev", "esanlam"
+
+
+@dataclass(frozen=True)
+class Kayit:
+    tur: str        # SUTUN | DEGER | ALAN | ISLEV | ESANLAM
+    hedef: str      # sütun adı (sutun/deger) | kategori (alan: "islem", "zaman"...) | eşanlamın karşılığı
+
+
+class Sozluk:
+    def __init__(self) -> None:
+        self._tam: dict[str, set[Kayit]] = defaultdict(set)
+        self._ascii: dict[str, set[Kayit]] = defaultdict(set)
+        self.ifadeler: dict[tuple[str, ...], set[Kayit]] = defaultdict(set)   # çok kelimeli (ascii)
+
+    # --- ekleme ------------------------------------------------------------
+    def ekle(self, kelime: str, kayit: Kayit) -> None:
+        kelime = tr_kucuk_harf(kelime)
+        self._tam[kelime].add(kayit)
+        self._ascii[ascii_katla(kelime)].add(kayit)
+
+    def ifade_ekle(self, kelimeler: tuple[str, ...], kayit: Kayit) -> None:
+        self.ifadeler[tuple(ascii_katla(k) for k in kelimeler)].add(kayit)
+
+    def birlestir(self, diger: Sozluk) -> Sozluk:
+        yeni = Sozluk()
+        for kaynak in (self, diger):
+            for k, v in kaynak._tam.items():
+                yeni._tam[k] |= v
+            for k, v in kaynak._ascii.items():
+                yeni._ascii[k] |= v
+            for k, v in kaynak.ifadeler.items():
+                yeni.ifadeler[k] |= v
+        return yeni
+
+    # --- sorgu -------------------------------------------------------------
+    def __contains__(self, kelime: object) -> bool:
+        if not isinstance(kelime, str):
+            return False
+        k = tr_kucuk_harf(kelime)
+        return k in self._tam or ascii_katla(k) in self._ascii
+
+    def kayitlar(self, kelime: str) -> frozenset[Kayit]:
+        """Önce tam yazılış, bulunamazsa Türkçe karaktersiz yazılış."""
+        k = tr_kucuk_harf(kelime)
+        if k in self._tam:
+            return frozenset(self._tam[k])
+        return frozenset(self._ascii.get(ascii_katla(k), ()))
+
+    def __len__(self) -> int:
+        return len(self._tam) + len(self.ifadeler)
+
+    def kelimeler(self, tur: str | None = None) -> set[str]:
+        return {k for k, v in self._tam.items() if tur is None or any(x.tur == tur for x in v)}
+
+
+# ---------------------------------------------------------------------------
+# Katman 2-3: alan sözlüğü ve eşanlamlılar (sabit)
+# ---------------------------------------------------------------------------
+@lru_cache(maxsize=1)
+def _alan_verisi() -> dict:
+    return json.loads((KAYNAKLAR / "sozluk.json").read_text(encoding="utf-8"))
+
+
+def islev_kelimeleri() -> frozenset[str]:
+    return frozenset(_alan_verisi()["islev"])
+
+
+def sayi_kelimeleri() -> dict[str, int]:
+    return dict(_alan_verisi()["sayilar"])
+
+
+@lru_cache(maxsize=1)
+def alan_sozlugu() -> Sozluk:
+    veri = _alan_verisi()
+    s = Sozluk()
+    for k in veri["islev"]:
+        s.ekle(k, Kayit(ISLEV, "islev"))
+    for k in veri["sayilar"]:
+        s.ekle(k, Kayit(ALAN, "sayi"))
+    for kategori, kelimeler in veri["kategoriler"].items():
+        for k in kelimeler:
+            s.ekle(k, Kayit(ALAN, kategori))
+
+    esanlam = json.loads((KAYNAKLAR / "esanlam.json").read_text(encoding="utf-8"))
+    for karsilik, esler in esanlam.items():
+        for es in esler:
+            kelimeler = tuple(sutun_adi_kelimeleri(es))     # tamlama kuralı: "satılan ürün sayısı" -> sayı
+            if len(kelimeler) == 1:
+                s.ekle(kelimeler[0], Kayit(ESANLAM, karsilik))
+            else:
+                s.ifade_ekle(kelimeler, Kayit(ESANLAM, karsilik))
+    return s
+
+
+# ---------------------------------------------------------------------------
+# Katman 1: veriden otomatik
+# ---------------------------------------------------------------------------
+def veri_sozlugu(profil: VeriProfili) -> Sozluk:
+    """Yüklenen verinin sütun adları ve kategorik değerlerinden sözlük kurar; alan sözlüğüyle birleştirir."""
+    from data.profiler import METIN
+
+    alan = alan_sozlugu()
+    s = Sozluk()
+    for ad, sp in profil.sutunlar.items():
+        kayit = Kayit(SUTUN, ad)
+        kelimeler = sutun_adi_kelimeleri(ad, alan)
+        for k in kelimeler:
+            s.ekle(k, kayit)
+        if len(kelimeler) > 1:
+            s.ifade_ekle(tuple(kelimeler), kayit)
+
+        if sp.tip != METIN or sp.benzersiz_sayi > DEGER_SINIRI:
+            continue
+        if {"kod_olabilir", "tarih_olabilir", "tamamen_bos"} & set(sp.ipuclari):
+            continue
+        kayit = Kayit(DEGER, ad)
+        for deger in profil.df[ad].dropna().unique():
+            kelimeler = _kelimeler(str(deger))
+            if len(kelimeler) == 1:
+                s.ekle(kelimeler[0], kayit)
+            elif kelimeler:
+                s.ifade_ekle(tuple(kelimeler), kayit)   # "iç anadolu": parçaları tek başına eklenmez
+    return alan.birlestir(s)
+
+
+def sutun_adi_kelimeleri(ad: str, alan: Sozluk | None = None) -> list[str]:
+    """Sütun adını köklerine ayırır: 'Satış Tutarı' -> ['satış', 'tutar'], 'satis_tutari' -> ['satis', 'tutar'].
+
+    Türkçe isim tamlamasında ("Satış Tutarı", "Ürün Kategorisi") iyelik eki yalnızca SON kelimede bulunur.
+    Bu yüzden yalnızca son kelimeden, yalnızca tek bir iyelik eki ayrılır; diğer kelimeler olduğu gibi kalır
+    ("Müşteri No" -> müşteri, "müşter + i" değil).
+    """
+    kelimeler = _kelimeler(ad, buyuk_harf_bol=True)
+    if len(kelimeler) > 1:
+        kok = _iyelik_ayir(kelimeler[-1], alan or frozenset())
+        if kok:
+            kelimeler[-1] = kok
+    return kelimeler
+
+
+def _iyelik_ayir(kelime: str, alan) -> str | None:
+    """Kelimede tek bir iyelik eki varsa kökü döndürür: 'tutarı' -> 'tutar', 'kategorisi' -> 'kategori'.
+
+    Türkçe karaktersiz yazılışta ünlü uyumu bozulur ('tutari': tutar + i?). Bu durumda son ünlünün
+    Türkçe karşılıkları (ı, i, u, ü) denenir: 'tutarı' çözülür, kök yine karaktersiz döndürülür: 'tutar'.
+    """
+    adaylar = [kelime]
+    if ascii_katla(kelime) == kelime and kelime[-1] == "i":
+        adaylar += [kelime[:-1] + u for u in "ıuü"]
+    for aday in adaylar:
+        iyelikli = [c for c in cozumle(aday, alan) if c.ek_turleri == (IYELIK,)]
+        if iyelikli:
+            kok = iyelikli[0].kok
+            return kok if aday == kelime else ascii_katla(kok)
+    return None
+
+
+def _kelimeler(metin: str, buyuk_harf_bol: bool = False) -> list[str]:
+    """Metni kelimelere ayırır. buyuk_harf_bol: 'SatisTutari' -> ['satis', 'tutari']."""
+    if buyuk_harf_bol:
+        metin = re.sub(r"(?<=[a-zçğıöşü])(?=[A-ZÇĞİÖŞÜ])", " ", metin)
+    return [tr_kucuk_harf(k) for k in re.findall(r"[^\W_]+", metin)]

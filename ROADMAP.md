@@ -134,13 +134,17 @@ Amaç: NLU'nun üzerinde çalışacağı zemin. Arayüz yok.
 Projenin kalbi. Her adım ayrı modül; her biri ayrı ayrı kapatılabilir olmalı (ablasyon için şart).
 
 #### 1a. Normalizasyon ve gövdeleyici (Hafta 2–3)
-- [ ] Türkçe küçük harf: `I→ı`, `İ→i` (Python `str.lower()` yanlış yapar, kendi fonksiyonunu yaz)
-- [ ] Noktalama ve kesme işareti: `2024'te`, `İstanbul'daki` → kök + ek
-- [ ] Sayı ifadeleri: "ilk 5", "en çok 10", "beş" → 5
+- [x] Türkçe küçük harf: `I→ı`, `İ→i` (Python `str.lower()` yanlış yapar, kendi fonksiyonunu yaz)
+- [x] Noktalama ve kesme işareti: `2024'te`, `İstanbul'daki` → kök + ek
+- [x] Sayı ifadeleri: "ilk 5", "en çok 10", "beş" → 5
 - [ ] Tarih ifadeleri: "2024'te", "son 3 ay", "geçen yıl", "ocak ayında", "2023-2024 arası"
-- [ ] Ek ayırıcı **kökle birlikte ekleri de döndürür** (`bölgelere` → kök `bölge`, ekler `[çoğul, yönelme]`); ekler Katkı 1'in girdisi
-- [ ] Kurallı ek ayırıcı: çoğul (-lar/-ler), iyelik (-ı/-i/-sı/-si), hâl ekleri (-a/-e, -da/-de, -dan/-den, -ın/-in, -nın/-nin), -ki, "göre" kalıbı. Ünlü uyumu ve kaynaştırma harfleri (y, n, s) dahil
-- [ ] Test: "satışların → satış", "bölgeye → bölge", "aylara → ay", "müşterilerin → müşteri"
+- [x] Ek ayırıcı **kökle birlikte ekleri de döndürür** (`bölgelere` → kök `bölge`, ekler `[çoğul, yönelme]`); ekler Katkı 1'in girdisi
+- [x] Kurallı ek ayırıcı: çoğul (-lar/-ler), iyelik (-ı/-i/-sı/-si), hâl ekleri (-a/-e, -da/-de, -dan/-den, -ın/-in, -nın/-nin), -ki, "göre" kalıbı. Ünlü uyumu ve kaynaştırma harfleri (y, n, s) dahil
+- [x] Test: "satışların → satış", "bölgeye → bölge", "aylara → ay", "müşterilerin → müşteri"
+- [x] Veriye duyarlı sözlük (`nlu/sozluk.py`): sütun adları (tamlama kuralıyla köke indirilir) + kategorik değerler
+      + alan sözlüğü (`resources/sozluk.json`) + eşanlamlılar; Türkçe karaktersiz arama
+- [x] CLI: `--cozumle` ile kelime kelime çözümleme tablosu
+- [ ] Altın standart: ~150 kelime → kök + ekler; çözümleyici doğruluğu (rapor için bileşen değerlendirmesi)
 
 #### 1b. Sütun ifadesi eşleştirme (Hafta 3–4) — İG-9
 - [ ] Sütun adlarını da normalize et (`Satış_Tutarı`, `satis tutari`, `SatisTutari` aynı şeye dönmeli; ASCII-katlama: ş→s, ğ→g…)

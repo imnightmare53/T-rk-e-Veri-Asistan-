@@ -19,7 +19,7 @@ from typing import Any
 
 import pandas as pd
 
-from nlu.normalizer import tr_kucuk_harf
+from ortak.metin import tr_kucuk_harf
 from nlu.schema import AnalizPlani, Filtre, Islem
 
 LISTE_SINIRI = 1000

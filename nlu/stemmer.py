@@ -24,7 +24,7 @@ from __future__ import annotations
 from collections.abc import Container, Iterator
 from dataclasses import dataclass
 
-from nlu.normalizer import tr_kucuk_harf
+from ortak.metin import tr_kucuk_harf
 
 UNLULER = set("aeıioöuü")
 KALIN = set("aıou")
@@ -171,8 +171,9 @@ def _kok_adaylari(govde: str, ekler: tuple[Ek, ...], sozluk: Container[str]) -> 
         sert = govde[:-1] + _YUMUSAMA[son]
         if sert in sozluk:
             adaylar = [(sert, "sozluk")] + adaylar
-        elif govde not in sozluk and _hece(govde) >= 2 and son in "bcdğ":
-            # Türkçe yazımda çok heceli kelimeler b/c/d/ğ ile bitmez: kural olarak sertleştir
+        elif govde not in sozluk and (son in "bc" or (son in "dğ" and _hece(govde) >= 2)):
+            # Türkçe yazımda kelimeler b/c ile bitmez (grubu -> grup, ucu -> uç); d/ğ ile biten
+            # tek heceliler vardır (ad, kod, dağ), bu yüzden d/ğ yalnızca çok hecelilerde sertleştirilir
             adaylar = [(sert, "kural")]
         elif govde not in sozluk and son == "g" and govde.endswith("ng"):
             adaylar = [(sert, "kural")]                       # rengi -> renk
