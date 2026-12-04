@@ -1,0 +1,301 @@
+Tarih,Bölge,Şehir,Ürün Kategorisi,Satış Adedi,Satış Tutarı,Müşteri No
+2023-01-02,Ege,Manisa,Giyim,10,5513.76,M1061
+2023-01-07,Ege,Aydın,Mobilya,9,76957.39,M1040
+2023-01-08,Ege,Aydın,Gıda,11,890.53,M1110
+2023-01-09,Akdeniz,Mersin,Gıda,20,5994.72,M1141
+2023-01-15,Karadeniz,Rize,Gıda,3,634.63,M1031
+2023-01-15,İç Anadolu,Ankara,Gıda,6,1087.43,M1032
+2023-01-15,İç Anadolu,Ankara,Kırtasiye,9,537.28,M1075
+2023-01-17,Marmara,Bursa,Giyim,19,7655.48,M1013
+2023-01-17,Marmara,İstanbul,Kırtasiye,20,3017.59,M1147
+2023-01-18,Akdeniz,Adana,Mobilya,10,52480.9,M1172
+2023-01-20,İç Anadolu,Ankara,Kırtasiye,2,240.05,M1019
+2023-01-28,Ege,Aydın,Giyim,20,13971.5,M1151
+2023-01-30,Karadeniz,Rize,Mobilya,13,55252.01,M1083
+2023-01-31,Akdeniz,Antalya,Mobilya,14,22637.73,M1059
+2023-02-03,Karadeniz,Rize,Mobilya,16,58821.71,M1180
+2023-02-03,Marmara,Bursa,Mobilya,14,55093.79,M1055
+2023-02-08,Marmara,Kocaeli,Mobilya,8,50953.65,M1044
+2023-02-14,Ege,Manisa,Kırtasiye,8,886.54,M1121
+2023-02-14,Marmara,Bursa,Gıda,20,3242.43,M1137
+2023-02-15,Marmara,Bursa,Mobilya,7,26150.19,M1000
+2023-02-16,İç Anadolu,Eskişehir,Elektronik,1,1596.42,M1197
+2023-02-21,Karadeniz,Trabzon,Elektronik,15,24761.21,M1138
+2023-02-21,Marmara,Kocaeli,Giyim,20,2558.81,M1062
+2023-02-21,İç Anadolu,Konya,Giyim,5,953.25,M1098
+2023-02-22,Karadeniz,Samsun,Mobilya,19,64983.69,M1043
+2023-02-23,İç Anadolu,Eskişehir,Mobilya,3,24402.69,M1193
+2023-02-28,Marmara,Bursa,Kırtasiye,15,277.52,M1073
+2023-03-05,Ege,Aydın,Mobilya,20,111674.29,M1132
+2023-03-07,Ege,Manisa,Kırtasiye,17,659.85,M1199
+2023-03-08,Ege,İzmir,Gıda,16,1223.22,M1018
+2023-03-11,Karadeniz,Samsun,Gıda,1,195.73,M1187
+2023-03-13,Akdeniz,Mersin,Giyim,12,7074.82,M1084
+2023-03-14,Marmara,İstanbul,Elektronik,2,7031.85,M1071
+2023-03-16,Marmara,İstanbul,Giyim,16,11496.57,M1161
+2023-03-17,Marmara,Bursa,Gıda,18,1779.02,M1088
+2023-03-17,Marmara,Bursa,Mobilya,19,44392.64,M1129
+2023-03-18,Marmara,İstanbul,Giyim,6,3715.91,M1104
+2023-03-18,İç Anadolu,Eskişehir,Kırtasiye,9,223.4,M1103
+2023-03-19,Akdeniz,Mersin,Kırtasiye,13,794.37,M1160
+2023-03-21,Akdeniz,Adana,Giyim,9,5161.41,M1060
+2023-03-22,Ege,Aydın,Mobilya,10,80085.7,M1162
+2023-03-22,İç Anadolu,Eskişehir,Gıda,3,701.13,M1046
+2023-03-23,Karadeniz,Samsun,Mobilya,1,8061.9,M1055
+2023-03-25,Ege,Manisa,Mobilya,2,12933.63,M1149
+2023-03-29,İç Anadolu,Ankara,Elektronik,8,12096.17,M1017
+2023-03-29,İç Anadolu,Eskişehir,Elektronik,17,38125.24,M1104
+2023-04-04,İç Anadolu,Konya,Giyim,16,2866.36,M1023
+2023-04-05,İç Anadolu,Eskişehir,Kırtasiye,9,212.56,M1070
+2023-04-08,Karadeniz,Samsun,Kırtasiye,13,1451.46,M1080
+2023-04-17,Marmara,Bursa,Mobilya,10,44482.57,M1054
+2023-04-21,Akdeniz,Mersin,Elektronik,6,20404.12,M1079
+2023-04-23,Ege,Manisa,Kırtasiye,3,61.42,M1040
+2023-04-24,Ege,Manisa,Mobilya,17,89102.95,M1060
+2023-04-27,Karadeniz,Samsun,Gıda,7,1912.87,M1028
+2023-04-29,İç Anadolu,Eskişehir,Elektronik,5,15985.89,M1190
+2023-05-03,Marmara,Kocaeli,Elektronik,8,35757.82,M1145
+2023-05-06,İç Anadolu,Ankara,Kırtasiye,9,568.88,M1116
+2023-05-09,Karadeniz,Rize,Kırtasiye,14,429.03,M1164
+2023-05-10,Karadeniz,Samsun,Giyim,16,2193.0,M1151
+2023-05-10,Marmara,Bursa,Mobilya,5,9731.48,M1162
+2023-05-12,Karadeniz,Rize,Gıda,20,1752.03,M1100
+2023-05-12,Marmara,Bursa,Kırtasiye,17,1791.94,M1199
+2023-05-13,Akdeniz,Mersin,Mobilya,6,46104.2,M1014
+2023-05-15,Karadeniz,Trabzon,Mobilya,12,82611.38,M1075
+2023-05-16,İç Anadolu,Eskişehir,Kırtasiye,6,386.97,M1093
+2023-05-19,Akdeniz,Mersin,Elektronik,3,13881.9,M1046
+2023-05-19,Ege,Manisa,Kırtasiye,16,817.71,M1198
+2023-05-21,Karadeniz,Rize,Elektronik,2,2331.52,M1121
+2023-05-22,İç Anadolu,Konya,Gıda,18,1021.32,M1098
+2023-05-23,Marmara,İstanbul,Gıda,8,1122.7,M1173
+2023-05-24,Akdeniz,Adana,Giyim,20,12108.54,M1156
+2023-05-24,Ege,İzmir,Giyim,18,9904.79,M1071
+2023-05-24,Karadeniz,Rize,Gıda,14,1005.43,M1009
+2023-05-27,İç Anadolu,Ankara,Kırtasiye,13,1573.36,M1063
+2023-05-28,İç Anadolu,Konya,Mobilya,12,86658.15,M1130
+2023-05-30,İç Anadolu,Eskişehir,Giyim,8,1559.96,M1044
+2023-06-02,İç Anadolu,Ankara,Gıda,10,2671.14,M1123
+2023-06-06,Marmara,Kocaeli,Gıda,17,2005.13,M1041
+2023-06-08,Karadeniz,Samsun,Kırtasiye,18,2262.41,M1055
+2023-06-08,İç Anadolu,Eskişehir,Mobilya,14,95164.57,M1167
+2023-06-11,Marmara,Kocaeli,Giyim,1,650.66,M1121
+2023-06-15,Marmara,Kocaeli,Giyim,10,2584.95,M1181
+2023-06-15,Marmara,İstanbul,Gıda,5,807.15,M1141
+2023-06-16,Akdeniz,Adana,Mobilya,5,18832.67,M1045
+2023-06-16,Marmara,Bursa,Gıda,15,3009.77,M1053
+2023-06-19,Akdeniz,Antalya,Giyim,16,10094.3,M1155
+2023-06-26,Ege,İzmir,Giyim,3,1820.43,M1113
+2023-06-29,Akdeniz,Antalya,Gıda,19,755.52,M1166
+2023-07-05,Ege,Manisa,Kırtasiye,5,271.9,M1197
+2023-07-10,Karadeniz,Trabzon,Elektronik,13,68668.72,M1074
+2023-07-11,Karadeniz,Samsun,Kırtasiye,13,1247.05,M1127
+2023-07-16,Ege,Aydın,Elektronik,18,39323.33,M1123
+2023-07-16,Karadeniz,Rize,Gıda,18,1505.66,M1097
+2023-07-18,Akdeniz,Mersin,Elektronik,17,91477.94,M1089
+2023-07-24,Karadeniz,Rize,Mobilya,14,41962.65,M1035
+2023-07-24,Karadeniz,Trabzon,Gıda,7,316.68,M1080
+2023-08-01,Akdeniz,Mersin,Elektronik,20,33049.32,M1067
+2023-08-14,Akdeniz,Mersin,Mobilya,20,176663.14,M1069
+2023-08-14,Marmara,Kocaeli,Mobilya,8,45576.71,M1181
+2023-08-18,Ege,Manisa,Giyim,12,6876.59,M1051
+2023-08-18,İç Anadolu,Ankara,Kırtasiye,3,285.28,M1025
+2023-08-19,Akdeniz,Adana,Elektronik,8,28375.25,M1037
+2023-08-20,İç Anadolu,Ankara,Kırtasiye,3,147.94,M1185
+2023-08-23,İç Anadolu,Eskişehir,Gıda,1,72.1,M1147
+2023-08-29,Karadeniz,Rize,Elektronik,20,27913.52,M1073
+2023-09-02,Ege,İzmir,Elektronik,20,37898.0,M1171
+2023-09-06,İç Anadolu,Ankara,Elektronik,20,50240.45,M1135
+2023-09-07,Akdeniz,Antalya,Kırtasiye,16,1665.69,M1176
+2023-09-07,Marmara,Bursa,Giyim,13,10096.88,M1148
+2023-09-11,Karadeniz,Trabzon,Kırtasiye,15,1217.49,M1070
+2023-09-11,İç Anadolu,Konya,Mobilya,15,35307.66,M1086
+2023-09-15,İç Anadolu,Konya,Kırtasiye,9,749.32,M1184
+2023-09-17,İç Anadolu,Eskişehir,Kırtasiye,18,2139.47,M1165
+2023-09-20,Marmara,Kocaeli,Giyim,15,12893.37,M1042
+2023-09-28,İç Anadolu,Eskişehir,Kırtasiye,3,218.92,M1160
+2023-09-29,Karadeniz,Rize,Giyim,3,1683.82,M1177
+2023-09-29,Marmara,İstanbul,Kırtasiye,1,118.3,M1200
+2023-10-01,Karadeniz,Rize,Kırtasiye,2,125.22,M1073
+2023-10-02,Marmara,İstanbul,Elektronik,11,41046.38,M1145
+2023-10-07,Ege,Aydın,Gıda,2,349.61,M1094
+2023-10-11,Ege,Aydın,Giyim,20,2186.23,M1037
+2023-10-13,Akdeniz,Adana,Gıda,8,551.08,M1062
+2023-10-13,İç Anadolu,Eskişehir,Kırtasiye,7,516.94,M1057
+2023-10-17,İç Anadolu,Eskişehir,Mobilya,17,119032.31,M1049
+2023-10-18,Ege,Manisa,Kırtasiye,6,186.57,M1162
+2023-10-18,İç Anadolu,Ankara,Gıda,4,824.95,M1168
+2023-10-20,Karadeniz,Rize,Giyim,10,4404.89,M1196
+2023-10-23,Akdeniz,Mersin,Giyim,12,7310.33,M1129
+2023-10-24,Akdeniz,Antalya,Elektronik,2,5849.44,M1059
+2023-10-26,Karadeniz,Trabzon,Giyim,16,13351.65,M1069
+2023-10-29,Akdeniz,Mersin,Gıda,13,3747.98,M1154
+2023-10-30,Ege,İzmir,Giyim,5,956.65,M1025
+2023-11-02,Akdeniz,Adana,Kırtasiye,1,105.07,M1107
+2023-11-05,Karadeniz,Rize,Elektronik,1,2694.35,M1196
+2023-11-06,Akdeniz,Adana,Kırtasiye,9,1065.78,M1098
+2023-11-11,İç Anadolu,Ankara,Elektronik,2,4400.08,M1145
+2023-11-12,Ege,Aydın,Mobilya,15,83730.94,M1023
+2023-11-13,Akdeniz,Adana,Elektronik,10,51193.57,M1083
+2023-11-13,Akdeniz,Antalya,Mobilya,3,5989.47,M1183
+2023-11-16,Karadeniz,Trabzon,Mobilya,7,50342.04,M1171
+2023-11-18,Akdeniz,Antalya,Mobilya,12,58828.58,M1063
+2023-11-18,Marmara,Kocaeli,Mobilya,2,13903.0,M1149
+2023-11-18,Marmara,İstanbul,Mobilya,14,59862.66,M1130
+2023-11-20,İç Anadolu,Konya,Giyim,10,6167.36,M1018
+2023-11-21,Karadeniz,Rize,Elektronik,11,44134.56,M1194
+2023-11-23,Karadeniz,Trabzon,Gıda,17,1193.02,M1031
+2023-11-23,İç Anadolu,Eskişehir,Giyim,11,9615.22,M1088
+2023-11-29,Karadeniz,Trabzon,Gıda,1,45.55,M1075
+2023-12-02,Akdeniz,Adana,Gıda,4,247.72,M1078
+2023-12-08,Marmara,Bursa,Gıda,11,1544.67,M1019
+2023-12-10,Marmara,İstanbul,Gıda,19,1345.42,M1164
+2023-12-11,Akdeniz,Mersin,Mobilya,2,14886.16,M1158
+2023-12-11,Karadeniz,Samsun,Gıda,5,598.29,M1097
+2023-12-15,Ege,Aydın,Giyim,12,4175.51,M1152
+2023-12-16,Akdeniz,Antalya,Kırtasiye,14,1643.13,M1079
+2023-12-16,Marmara,Bursa,Gıda,6,843.3,M1124
+2023-12-18,Akdeniz,Antalya,Gıda,10,1194.71,M1162
+2023-12-21,Ege,Aydın,Elektronik,10,15697.08,M1167
+2023-12-25,Akdeniz,Antalya,Gıda,3,265.52,M1167
+2023-12-25,Ege,Manisa,Kırtasiye,8,316.45,M1094
+2023-12-26,Karadeniz,Rize,Kırtasiye,6,730.2,M1186
+2023-12-26,Marmara,İstanbul,Gıda,10,1739.36,M1036
+2023-12-27,Marmara,Kocaeli,Gıda,5,211.93,M1164
+2024-01-03,Karadeniz,Trabzon,Giyim,13,9038.24,M1179
+2024-01-05,Akdeniz,Adana,Giyim,3,1743.03,M1134
+2024-01-06,Marmara,İstanbul,Elektronik,8,29687.75,M1145
+2024-01-09,Akdeniz,Antalya,Kırtasiye,2,238.11,M1060
+2024-01-10,Karadeniz,Trabzon,Gıda,12,2465.34,M1013
+2024-01-14,İç Anadolu,Ankara,Gıda,3,416.29,M1112
+2024-01-16,Marmara,Kocaeli,Giyim,15,7104.44,M1019
+2024-01-21,Ege,Manisa,Gıda,16,4451.76,M1044
+2024-01-27,Ege,İzmir,Giyim,3,2224.0,M1061
+2024-01-29,Marmara,Kocaeli,Elektronik,20,98321.24,M1141
+2024-02-01,Marmara,İstanbul,Giyim,16,10913.7,M1030
+2024-02-04,Akdeniz,Mersin,Mobilya,18,32227.09,M1011
+2024-02-09,İç Anadolu,Konya,Elektronik,19,79020.45,M1197
+2024-02-14,İç Anadolu,Ankara,Gıda,12,3480.64,M1137
+2024-02-17,Karadeniz,Samsun,Elektronik,4,5420.61,M1027
+2024-02-22,Ege,Aydın,Mobilya,1,5533.9,M1029
+2024-02-22,Ege,Manisa,Giyim,3,1518.83,M1119
+2024-02-28,Ege,Manisa,Giyim,2,390.29,M1120
+2024-02-29,Akdeniz,Mersin,Giyim,3,1109.3,M1129
+2024-02-29,Marmara,İstanbul,Kırtasiye,12,174.85,M1128
+2024-03-01,Marmara,Kocaeli,Elektronik,6,26322.83,M1052
+2024-03-04,Marmara,İstanbul,Elektronik,15,47012.02,M1176
+2024-03-11,İç Anadolu,Konya,Mobilya,17,80659.77,M1140
+2024-03-12,Akdeniz,Adana,Kırtasiye,20,2963.8,M1140
+2024-03-15,Marmara,Bursa,Mobilya,8,69375.84,M1196
+2024-03-16,Karadeniz,Trabzon,Elektronik,18,45651.36,M1058
+2024-03-16,Marmara,Bursa,Mobilya,18,45195.33,M1078
+2024-03-22,İç Anadolu,Ankara,Kırtasiye,4,293.12,M1134
+2024-04-10,Marmara,Bursa,Kırtasiye,11,679.62,M1194
+2024-04-11,İç Anadolu,Konya,Mobilya,18,89772.45,M1048
+2024-04-12,İç Anadolu,Ankara,Kırtasiye,4,520.17,M1036
+2024-04-17,Karadeniz,Trabzon,Gıda,19,4905.85,M1199
+2024-04-20,Akdeniz,Antalya,Elektronik,6,30561.96,M1194
+2024-04-20,Akdeniz,Antalya,Elektronik,15,29331.17,M1143
+2024-04-21,İç Anadolu,Ankara,Kırtasiye,19,1727.65,M1172
+2024-04-24,Akdeniz,Mersin,Kırtasiye,5,663.42,M1028
+2024-04-25,Karadeniz,Trabzon,Elektronik,19,59197.91,M1087
+2024-04-26,Karadeniz,Samsun,Kırtasiye,9,244.05,M1138
+2024-04-26,İç Anadolu,Ankara,Elektronik,13,13714.89,M1117
+2024-04-28,İç Anadolu,Ankara,Giyim,2,816.82,M1035
+2024-05-06,İç Anadolu,Konya,Giyim,16,6578.86,M1184
+2024-05-08,Akdeniz,Mersin,Gıda,6,990.69,M1075
+2024-05-10,Akdeniz,Mersin,Gıda,20,5858.55,M1187
+2024-05-12,Marmara,İstanbul,Giyim,6,3084.46,M1102
+2024-05-15,Akdeniz,Mersin,Elektronik,20,62459.17,M1092
+2024-05-27,Ege,İzmir,Kırtasiye,18,1238.38,M1171
+2024-05-27,Karadeniz,Trabzon,Kırtasiye,1,81.03,M1129
+2024-05-30,İç Anadolu,Eskişehir,Mobilya,4,19649.2,M1157
+2024-05-31,Marmara,Bursa,Elektronik,11,16869.0,M1010
+2024-06-04,Karadeniz,Rize,Mobilya,6,10799.9,M1047
+2024-06-09,İç Anadolu,Ankara,Giyim,9,4684.53,M1111
+2024-06-10,İç Anadolu,Konya,Gıda,4,962.75,M1000
+2024-06-14,Akdeniz,Adana,Kırtasiye,2,112.79,M1193
+2024-06-19,Ege,Manisa,Kırtasiye,15,2207.44,M1093
+2024-06-27,İç Anadolu,Konya,Kırtasiye,5,353.67,M1174
+2024-06-30,Akdeniz,Adana,Giyim,10,6697.22,M1164
+2024-06-30,Karadeniz,Rize,Gıda,15,1976.23,M1200
+2024-06-30,İç Anadolu,Eskişehir,Elektronik,20,46037.23,M1041
+2024-07-03,İç Anadolu,Konya,Mobilya,16,55396.48,M1027
+2024-07-04,İç Anadolu,Konya,Elektronik,4,10098.33,M1116
+2024-07-05,İç Anadolu,Eskişehir,Kırtasiye,7,407.45,M1143
+2024-07-11,Akdeniz,Mersin,Giyim,14,2870.79,M1038
+2024-07-15,Ege,Manisa,Mobilya,10,51481.12,M1077
+2024-07-17,Marmara,Kocaeli,Gıda,12,641.36,M1076
+2024-07-17,İç Anadolu,Konya,Kırtasiye,10,1016.22,M1022
+2024-07-18,Karadeniz,Samsun,Kırtasiye,8,936.36,M1048
+2024-07-21,Ege,Manisa,Giyim,3,2493.85,M1055
+2024-07-21,Ege,İzmir,Kırtasiye,1,103.47,M1119
+2024-07-26,Karadeniz,Trabzon,Mobilya,3,11809.37,M1084
+2024-07-30,Akdeniz,Mersin,Elektronik,5,11018.13,M1021
+2024-08-02,Ege,İzmir,Gıda,20,1711.57,M1088
+2024-08-02,İç Anadolu,Ankara,Kırtasiye,9,115.89,M1199
+2024-08-07,Karadeniz,Trabzon,Mobilya,5,37690.87,M1062
+2024-08-14,Akdeniz,Adana,Giyim,6,2725.43,M1048
+2024-08-17,İç Anadolu,Ankara,Elektronik,9,22241.25,M1067
+2024-08-20,Akdeniz,Mersin,Gıda,19,4449.64,M1056
+2024-08-20,Karadeniz,Rize,Kırtasiye,8,504.7,M1012
+2024-08-21,Karadeniz,Trabzon,Giyim,14,7593.99,M1005
+2024-08-23,Karadeniz,Trabzon,Gıda,5,272.83,M1143
+2024-08-25,Akdeniz,Adana,Kırtasiye,15,1416.43,M1078
+2024-08-28,Marmara,Bursa,Kırtasiye,10,728.99,M1129
+2024-08-30,İç Anadolu,Ankara,Kırtasiye,20,1663.71,M1130
+2024-09-02,Ege,İzmir,Mobilya,14,95787.8,M1057
+2024-09-02,Karadeniz,Rize,Elektronik,13,56102.21,M1135
+2024-09-04,Akdeniz,Mersin,Kırtasiye,15,408.59,M1110
+2024-09-11,Marmara,Bursa,Mobilya,7,28789.98,M1038
+2024-09-13,Marmara,Kocaeli,Kırtasiye,10,721.06,M1056
+2024-09-14,İç Anadolu,Eskişehir,Giyim,1,254.76,M1112
+2024-09-16,Ege,Aydın,Elektronik,20,65853.63,M1016
+2024-09-24,Akdeniz,Adana,Giyim,19,10271.82,M1127
+2024-09-24,Marmara,Bursa,Elektronik,11,24083.25,M1176
+2024-10-04,Akdeniz,Adana,Mobilya,20,79890.11,M1112
+2024-10-04,Ege,Manisa,Gıda,5,355.1,M1079
+2024-10-05,Marmara,Bursa,Elektronik,18,58983.77,M1092
+2024-10-07,Karadeniz,Rize,Kırtasiye,4,69.48,M1061
+2024-10-10,Akdeniz,Mersin,Kırtasiye,3,151.02,M1023
+2024-10-10,Ege,Manisa,Elektronik,14,23400.86,M1025
+2024-10-12,Karadeniz,Samsun,Giyim,19,11026.0,M1023
+2024-10-15,Karadeniz,Rize,Giyim,8,4350.84,M1065
+2024-10-15,Karadeniz,Samsun,Gıda,19,4444.72,M1027
+2024-10-16,İç Anadolu,Ankara,Elektronik,8,35905.34,M1117
+2024-10-18,İç Anadolu,Eskişehir,Elektronik,4,11558.34,M1075
+2024-10-20,Marmara,Kocaeli,Mobilya,10,57394.13,M1015
+2024-10-25,Akdeniz,Adana,Gıda,3,810.42,M1107
+2024-10-27,Akdeniz,Mersin,Elektronik,18,45463.74,M1107
+2024-10-29,Marmara,Bursa,Giyim,3,2449.02,M1007
+2024-11-04,Akdeniz,Mersin,Mobilya,1,6915.51,M1068
+2024-11-05,Ege,Manisa,Mobilya,5,14871.24,M1154
+2024-11-05,Karadeniz,Samsun,Giyim,4,785.02,M1108
+2024-11-06,İç Anadolu,Konya,Giyim,8,931.12,M1084
+2024-11-07,Ege,Manisa,Gıda,6,489.42,M1033
+2024-11-08,Akdeniz,Antalya,Elektronik,9,39255.23,M1155
+2024-11-12,İç Anadolu,Eskişehir,Elektronik,14,56309.16,M1108
+2024-11-13,İç Anadolu,Ankara,Gıda,7,947.25,M1199
+2024-11-14,İç Anadolu,Eskişehir,Mobilya,16,89490.45,M1056
+2024-11-15,Karadeniz,Samsun,Elektronik,13,47843.88,M1103
+2024-11-16,Akdeniz,Mersin,Gıda,9,1164.25,M1061
+2024-11-16,Karadeniz,Trabzon,Giyim,11,6148.29,M1063
+2024-11-17,Ege,Manisa,Mobilya,3,20063.87,M1092
+2024-11-17,Karadeniz,Samsun,Kırtasiye,11,931.97,M1041
+2024-11-23,Karadeniz,Rize,Gıda,18,3814.81,M1184
+2024-11-26,İç Anadolu,Konya,Kırtasiye,14,1370.31,M1161
+2024-11-28,Akdeniz,Mersin,Mobilya,13,33413.52,M1146
+2024-12-02,Akdeniz,Adana,Gıda,16,2276.43,M1116
+2024-12-02,Karadeniz,Samsun,Gıda,18,2292.5,M1196
+2024-12-03,Karadeniz,Samsun,Giyim,12,2348.0,M1165
+2024-12-05,Marmara,Bursa,Mobilya,10,82345.15,M1152
+2024-12-08,Karadeniz,Rize,Elektronik,4,6121.57,M1139
+2024-12-11,İç Anadolu,Konya,Kırtasiye,7,629.39,M1125
+2024-12-13,Marmara,İstanbul,Kırtasiye,8,441.58,M1012
+2024-12-15,İç Anadolu,Ankara,Elektronik,18,62578.72,M1163
+2024-12-17,İç Anadolu,Konya,Elektronik,15,48402.47,M1069
+2024-12-25,Karadeniz,Trabzon,Kırtasiye,12,1418.23,M1045
+2024-12-27,İç Anadolu,Eskişehir,Kırtasiye,19,2207.18,M1074
+2024-12-29,Karadeniz,Rize,Giyim,16,12153.65,M1004
+2024-12-29,İç Anadolu,Ankara,Kırtasiye,12,461.89,M1031
+2024-12-30,Karadeniz,Samsun,Kırtasiye,4,584.25,M1018

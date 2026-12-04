@@ -1,0 +1,9 @@
+{
+  "satış tutarı": ["ciro", "gelir", "hasılat", "satış", "kazanç", "tutar"],
+  "satış adedi": ["adet", "miktar", "satılan ürün sayısı"],
+  "şehir": ["il", "kent"],
+  "bölge": ["coğrafi bölge"],
+  "tarih": ["zaman", "gün"],
+  "ürün kategorisi": ["kategori", "ürün grubu", "ürün türü"],
+  "müşteri no": ["müşteri", "müşteri numarası"]
+}
