@@ -18,3 +18,8 @@ def test_komut_dosyasi_gecerli(dosya):
         kayit = json.loads(satir)
         assert (KOK / "eval" / "datasets" / kayit["veri"]).exists()
         AnalizPlani.from_dict(kayit["beklenen_plan"])
+        alternatifler = kayit.get("alternatif_planlar", [])
+        if alternatifler:
+            assert kayit["belirsiz"], f"Alternatif planı olan komut belirsiz işaretlenmeli: {kayit['komut']}"
+        for plan in alternatifler:
+            AnalizPlani.from_dict(plan)

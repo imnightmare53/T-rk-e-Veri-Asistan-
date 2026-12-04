@@ -54,13 +54,13 @@ turkce_veri_asistani/
 
 ```json
 {
-  "islem": "toplam",              // toplam | ortalama | sayim | min | maks | dagilim | egilim | siralama | ilk_n | liste | iliski
+  "islem": "toplam",              // toplam | ortalama | sayim | min | maks | dagilim | egilim | liste | iliski
   "olcu": "satis_tutari",         // sayısal sütun ya da null (sayım için); dağılım grafiğinde Y
   "olcu2": null,                  // yalnızca "iliski": ikinci sayısal sütun, dağılım grafiğinde X
   "boyut": "bolge",               // gruplama sütunu ya da null
   "zaman": {"sutun": "tarih", "periyot": "ay"},   // ya da null
   "filtreler": [{"sutun": "yil", "op": "==", "deger": 2024}],
-  "siralama": {"yon": "azalan", "n": 5},          // ya da null
+  "siralama": {"yon": "azalan", "n": 5},          // ya da null; "ilk N" de bununla ifade edilir
   "grafik": "sutun",              // sutun | cizgi | pasta | dagilim | histogram | tablo | sayi
   "guven": 0.82,
   "uyarilar": []
@@ -75,12 +75,12 @@ turkce_veri_asistani/
 Amaç: NLU'nun üzerinde çalışacağı zemin. Arayüz yok.
 
 - [ ] Literatür notları: NL4DV, nvBench/NL2VIS, Eviza, Mackinlay, Sherlock, Zemberek (1–2 sayfalık özet; rapora girecek)
-- [ ] Python ortamı (`venv`), `requirements.txt` (pandas, openpyxl, plotly, streamlit, scikit-learn, pytest), GitHub uzak deposu
-- [ ] **Analiz planı JSON şemasını** sabitle (`nlu/schema.py`, dataclass veya JSON Schema)
-- [ ] `loader.py`: CSV/XLSX, UTF-8 / Windows-1254 tespiti, ayraç tespiti, başlık satırı tespiti, anlaşılır hata mesajları (İG-1)
-- [ ] `profiler.py`: sütun başına tip, eksik oranı, benzersiz sayısı, temel istatistik (İG-2)
-- [ ] `executor.py`: plan → pandas (filtre, grupla, topla/ortalama/sayım/min/maks, sırala, ilk N, aylık/yıllık özet) (İG-4)
-- [ ] Executor için birim testleri: her işlem pandas ile çapraz kontrol
+- [x] Python ortamı (`venv`), `requirements.txt` (pandas, openpyxl, plotly, streamlit, scikit-learn, pytest), GitHub uzak deposu
+- [x] **Analiz planı JSON şemasını** sabitle (`nlu/schema.py`, dataclass veya JSON Schema)
+- [x] `loader.py`: CSV/XLSX, UTF-8 / Windows-1254 tespiti, ayraç tespiti, başlık satırı tespiti, anlaşılır hata mesajları (İG-1)
+- [x] `profiler.py`: sütun başına tip, eksik oranı, benzersiz sayısı, temel istatistik (İG-2)
+- [x] `executor.py`: plan → pandas (filtre, grupla, topla/ortalama/sayım/min/maks, sırala, ilk N, aylık/yıllık özet) (İG-4)
+- [x] Executor için birim testleri: her işlem pandas ile çapraz kontrol
 - [ ] İlk 3 örnek veri kümesi (satış, eğitim, sağlık) — Türkçe başlıklı
 
 **Çıktı:** `plan → sonuç tablosu` uçtan uca çalışıyor (plan elle yazılıyor).
@@ -160,6 +160,9 @@ Risk tablosundaki en yüksek risk bu; **3. haftada başla**, sona bırakma.
 - [ ] Ablasyon: `--no-normalize`, `--no-roles`, `--no-validator` bayrakları
 - [ ] Hata analizi: yanlış örnekleri kategorize et (ek hatası, eşanlam eksik, belirsizlik, tarih) → kuralları iyileştir → tekrar ölç
 - [ ] Belirsiz komutları ayrı alt küme olarak raporla
+- [ ] **Veri toplarken kontrol et:** profilde `tarih_olabilir` uyarısı veren bir sütun çıkarsa kısıtlı karışık
+      biçim desteği ekle: önce belirsiz olmayan biçimler (`2024-03-15`, Excel tarih hücresi), belirsiz olanlara
+      sütunun tamamında tek bir gün/ay kuralı. Satır satır farklı gün/ay yorumu yapılmayacak (sessiz hata riski).
 
 **Hedefler:** sütun eşleştirme F1 ≥ %85 (İG-9) · uygun grafik ≥ %80 (İG-11) · 10.000 satırda < 3 sn
 

@@ -18,6 +18,7 @@ Alanlar:
     olcu   : ana sayısal sütun (dağılım grafiğinde Y ekseni)
     olcu2  : ikinci sayısal sütun; yalnızca "iliski" işleminde (dağılım grafiğinde X ekseni)
     boyut  : gruplama yapılan kategorik sütun
+    siralama: sonucu değere göre sırala ve ilk n satırı al (her işlemle kullanılabilir)
 """
 from __future__ import annotations
 
@@ -35,8 +36,6 @@ class Islem(str, Enum):
     MAKS = "maks"
     DAGILIM = "dagilim"
     EGILIM = "egilim"
-    SIRALAMA = "siralama"
-    ILK_N = "ilk_n"
     LISTE = "liste"
     ILISKI = "iliski"      # iki ölçü arasındaki ilişki (olcu + olcu2)
 
@@ -59,7 +58,13 @@ class Periyot(str, Enum):
     YIL = "yil"
 
 
-FILTRE_OPLARI = {"==", "!=", ">", ">=", "<", "<=", "in", "arasi", "yil==", "son_n_gun", "son_n_ay"}
+# Sıralama ve "ilk N" bir işlem türü DEĞİLDİR: her işlemle birlikte `siralama` alanıyla ifade edilir.
+# ("En çok satış yapılan 5 şehir" = islem: toplam + siralama: {azalan, 5}). Böylece her komutun tek doğru planı olur.
+
+# yil== / ay==   : tarih sütununun yılı / ayı (1-12). Sayısal yıl sütununda yil== düz eşitliktir.
+# arasi          : [alt, üst], iki uç dahil
+# son_n_gun/ay   : verideki SON tarihe göre son N gün / ay (bugüne göre değil)
+FILTRE_OPLARI = {"==", "!=", ">", ">=", "<", "<=", "in", "arasi", "yil==", "ay==", "son_n_gun", "son_n_ay"}
 
 
 @dataclass

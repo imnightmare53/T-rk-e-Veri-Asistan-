@@ -2,15 +2,36 @@
 
 Kullanım:
     python -m nlu <veri.csv|xlsx> "<Türkçe komut>"
-    python -m nlu <veri.csv|xlsx>            # etkileşimli mod
+    python -m nlu <veri.csv|xlsx>                     # etkileşimli mod
+    python -m nlu <veri.csv|xlsx> --plan plan.json    # NLU olmadan, elle yazılmış planı çalıştır
+    python -m nlu <veri.csv|xlsx> --plan '{"islem": "sayim", "boyut": "Bölge"}'
 """
 from __future__ import annotations
 
 import argparse
+import json
 import sys
+from pathlib import Path
 
+from data.executor import PlanHatasi, Sonuc, calistir
 from data.loader import VeriOkumaHatasi, yukle
+from data.profiler import VeriProfili, profille
 from nlu.planner import Ayarlar, planla
+from nlu.schema import AnalizPlani
+
+
+def _profil_yazdir(profil: VeriProfili) -> None:
+    for s in profil.sutunlar.values():
+        print(f"\n  {s.ad}  [{s.tip}{', ' + s.tarih_bicimi if s.tarih_bicimi else ''}]")
+        print(f"    eksik: {s.eksik_sayi} (%{s.eksik_oran * 100:.0f}) · "
+              f"benzersiz: {s.benzersiz_sayi} (%{s.benzersiz_oran * 100:.0f})")
+        ist = {k: (round(v, 2) if isinstance(v, float) else v) for k, v in s.istatistik.items()}
+        if "en_sik" in ist:
+            ist["en_sik"] = ", ".join(f"{d} ({n})" for d, n in ist["en_sik"][:5])
+        print("    " + " · ".join(f"{k}: {v}" for k, v in ist.items()))
+        if s.ipuclari:
+            print(f"    ipuçları: {', '.join(s.ipuclari)}")
+    print()
 
 
 def _isle(komut: str, df, ayarlar: Ayarlar) -> None:
@@ -21,8 +42,39 @@ def _isle(komut: str, df, ayarlar: Ayarlar) -> None:
         return
     for ad, deger in sonuc.adimlar.items():
         print(f"[{ad}] {deger}")
-    print("[Plan]", sonuc.plan.to_json(indent=2))
-    # Faz 1e sonrası: açıklama + executor sonucu + seçilen grafik türü
+    _plani_calistir(sonuc.plan, df)
+    # Faz 1e sonrası: açıklama + seçilen grafik türü
+
+
+def _plan_oku(deger: str) -> AnalizPlani:
+    """--plan değeri: .json dosya yolu ya da doğrudan JSON metni."""
+    yol = Path(deger)
+    metin = yol.read_text(encoding="utf-8") if yol.suffix.lower() == ".json" and yol.is_file() else deger
+    return AnalizPlani.from_dict(json.loads(metin))
+
+
+def _plani_calistir(plan: AnalizPlani, df) -> None:
+    print("[Plan]", plan.to_json())
+    try:
+        sonuc = calistir(df, plan)
+    except PlanHatasi as e:
+        print(f"[Plan çalıştırılamadı] {e}")
+        return
+    _sonuc_yazdir(sonuc)
+
+
+def _sonuc_yazdir(s: Sonuc) -> None:
+    eksen = " · ".join(f"{k}={v}" for k, v in (("x", s.x), ("y", s.y), ("renk", s.renk)) if v)
+    print(f"[Sonuç] tür={s.tur}" + (f" · {eksen}" if eksen else "")
+          + f" · satır: {s.satir_once} -> {s.satir_sonra} (filtre sonrası)")
+    for u in s.uyarilar:
+        print("[Uyarı]", u)
+    for k, v in s.ek.items():
+        print(f"[{k}] {v:.3f}" if isinstance(v, float) else f"[{k}] {v}")
+    if s.tur == "sayi":
+        print(f"  {s.y}: {s.deger:,.2f}" if isinstance(s.deger, float) else f"  {s.y}: {s.deger}")
+    else:
+        print(s.tablo.to_string(max_rows=30, float_format=lambda x: f"{x:,.2f}"))
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -33,6 +85,8 @@ def main(argv: list[str] | None = None) -> int:
     p =argparse.ArgumentParser(prog="python -m nlu", description="Türkçe komut -> analiz planı")
     p.add_argument("veri", help="CSV veya XLSX dosyası")
     p.add_argument("komut", nargs="?", help="Türkçe komut (verilmezse etkileşimli mod)")
+    p.add_argument("--profil", action="store_true", help="sütun profillerini göster")
+    p.add_argument("--plan", help="NLU olmadan çalıştırılacak plan: .json dosyası ya da JSON metni")
     p.add_argument("--no-normalize", action="store_true")
     p.add_argument("--no-roles", action="store_true")
     p.add_argument("--no-validator", action="store_true")
@@ -54,7 +108,21 @@ def main(argv: list[str] | None = None) -> int:
     print("[Sütunlar]", ", ".join(df.columns))
     for u in yuklenen.uyarilar:
         print("[Uyarı]", u)
+    profil = profille(df)
+    df = profil.df
+    for u in profil.uyarilar:
+        print("[Uyarı]", u)
+    if a.profil:
+        _profil_yazdir(profil)
 
+    if a.plan:
+        try:
+            plan = _plan_oku(a.plan)
+        except (json.JSONDecodeError, KeyError, ValueError) as e:
+            print(f"Plan okunamadı: {e}", file=sys.stderr)
+            return 1
+        _plani_calistir(plan, df)
+        return 0
     if a.komut:
         _isle(a.komut, df, ayarlar)
         return 0
