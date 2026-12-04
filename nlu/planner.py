@@ -15,6 +15,7 @@ from nlu.schema import AnalizPlani
 @dataclass
 class Ayarlar:
     normalizasyon: bool = True
+    hal_eki_rolleri: bool = True      # Katkı 1 (nlu/case_roles.py)
     rol_tespiti: bool = True
     gecerlilik_denetimi: bool = True
 
@@ -28,4 +29,4 @@ class PlanSonucu:
 
 
 def planla(komut: str, df: pd.DataFrame, ayarlar: Ayarlar | None = None) -> PlanSonucu:
-    raise NotImplementedError("nlu.planner.planla henüz yazılmadı (Faz 1e)")
+    raise NotImplementedError("nlu.planner.planla henüz yazılmadı (Faz 1f)")

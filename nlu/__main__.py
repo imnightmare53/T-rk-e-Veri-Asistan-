@@ -43,7 +43,7 @@ def _isle(komut: str, df, ayarlar: Ayarlar) -> None:
     for ad, deger in sonuc.adimlar.items():
         print(f"[{ad}] {deger}")
     _plani_calistir(sonuc.plan, df)
-    # Faz 1e sonrası: açıklama + seçilen grafik türü
+    # Faz 1f sonrası: açıklama + seçilen grafik türü
 
 
 def _plan_oku(deger: str) -> AnalizPlani:
@@ -88,11 +88,17 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--profil", action="store_true", help="sütun profillerini göster")
     p.add_argument("--plan", help="NLU olmadan çalıştırılacak plan: .json dosyası ya da JSON metni")
     p.add_argument("--no-normalize", action="store_true")
+    p.add_argument("--no-case-roles", action="store_true")
     p.add_argument("--no-roles", action="store_true")
     p.add_argument("--no-validator", action="store_true")
     a = p.parse_args(argv)
 
-    ayarlar = Ayarlar(not a.no_normalize, not a.no_roles, not a.no_validator)
+    ayarlar = Ayarlar(
+        normalizasyon=not a.no_normalize,
+        hal_eki_rolleri=not a.no_case_roles,
+        rol_tespiti=not a.no_roles,
+        gecerlilik_denetimi=not a.no_validator,
+    )
     try:
         yuklenen = yukle(a.veri)
     except VeriOkumaHatasi as e:

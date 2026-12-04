@@ -16,7 +16,49 @@ Resmi planda Aşama 1 = platform (1–7. hafta), Aşama 2 = komut anlama (5–13
 
 ---
 
-## 1. Hedef mimari
+## 1. Özgün katkı ve hipotezler
+
+Loader, profiler, executor, arayüz ve grafikler **gerekli mühendislik işleridir, katkı değildir.**
+Projenin özgün katkısı komut anlama yöntemi (Faz 1) ve değerlendirme kümesidir (Faz 2).
+
+### Literatürdeki boşluk
+- NL2VIS çalışmalarının neredeyse tamamı İngilizce (NL4DV, nvBench, DeepVIS). Çok dilli Chat2VIS
+  tamamen büyük dil modeline dayanıyor ve İngilizce dışı NL2VIS çalışmalarının azlığını kendisi belirtiyor.
+- Türkçe metinden SQL üretme çalışmaları var (TURSpider, BIRDTurk 2026). BIRDTurk, büyük dil modellerinin
+  Türkçe eklerden kaynaklı **şema eşleştirme hataları** yaptığını raporluyor. Bu çalışmalar büyük dil modeline dayanıyor.
+- **Türkçe NL2VIS** çalışması bulunamadı. ⚠️ Literatür taramasında doğrulanmalı (Google Scholar, DergiPark,
+  YÖK Tez Merkezi); "ilk" iddiası ancak bu taramadan sonra kullanılmalı.
+
+### Katkılar
+| # | Katkı | Tür |
+|---|---|---|
+| Katkı 1 | **Ekler bilgi kaynağı olarak:** Türkçe hâl ekleri analiz planındaki rollere karşılık gelir (`-de` + sayı → zaman filtresi, `-daki` → değer filtresi, `-in` → ölçü, `-e göre` → boyut, `-lık` → periyot). İngilizcede bu bilgi için cümle çözümleyici gerekir; Türkçede kurallı ek ayırıcı yeterlidir. | Yöntem (ana katkı) |
+| Katkı 2 | **Çekimli ifade ↔ Türkçe sütun adı eşleştirme:** sütun adları da isim tamlaması ve ASCII biçimli olabilir ("satış tutarlarının" ↔ `Satış Tutarı` / `satis_tutari`). Ek ayırma + ASCII sadeleştirme + karakter n-gram + eşanlam sözlüğü. | Yöntem |
+| Katkı 3 | **Türkçe NL2VIS değerlendirme kümesi:** ≥ 8 veri kümesi, ≥ 400 komut; belirsizlik, alternatif plan ve olgu etiketli; açık kaynak. | Kaynak |
+| Katkı 4 | **Yerel, açıklanabilir, düzeltilebilir sistem:** veri dışarı çıkmaz, sıradan bilgisayarda çalışır, her adımı görünür, aynı girdiye hep aynı çıktı, plan arayüzden düzeltilebilir. | Mühendislik |
+
+Katkı **olmayanlar** (raporda katkı gibi sunulmamalı): loader/profiler/executor, Streamlit, Plotly,
+lojistik regresyonun kendisi, kurallı grafik seçimi (Mackinlay 1986).
+
+### Hipotezler ve ölçümler
+| Hipotez | Ölçüm | Karşılaştırma |
+|---|---|---|
+| **H1:** Ek-farkındalıklı eşleştirme sütun eşleştirmeyi iyileştirir | Sütun F1, özellikle `cekimli_sutun` olgulu komutlarda | Önerilen ↔ B2 |
+| **H2:** Hâl ekinden rol çıkarımı doğru plan oranını artırır | Tam plan eşleşmesi | `--no-case-roles` ablasyonu |
+| **H3:** Geçerlilik denetimi çalıştırılamayan/anlamsız planları azaltır | Yürütme doğruluğu | Önerilen ↔ B3 |
+| **H4:** Belirsiz komutlarda doğru yorum ilk 3 alternatifte yer alır | İlk 3'te bulunma oranı | Belirsiz alt küme |
+
+### Rapor için taslak "Katkılar" paragrafı
+> 1. Türkçe komutlardaki hâl eklerinin analiz planındaki rollere (filtre, boyut, ölçü, zaman periyodu) karşılık geldiği gözlemine dayanan, büyük dil modeli gerektirmeyen bir komut anlama yöntemi önerilmiştir.
+> 2. Çekimli komut ifadelerini Türkçe ve ASCII biçimli sütun adlarıyla eşleştiren, ek ayırma ile karakter n-gram benzerliğini birleştiren bir sütun eşleştirme yöntemi geliştirilmiştir.
+> 3. 8 alandan en az 400 komut içeren, belirsizlik ve olgu türleriyle etiketlenmiş bir Türkçe NL2VIS değerlendirme kümesi oluşturulmuş ve açık kaynak olarak yayımlanmıştır.
+> 4. Yöntem, veri gizliliğini koruyan, yerel çalışan ve kararlarını açıklayabilen bir platformda uygulanmış; her bileşenin katkısı ablasyon çalışmasıyla ölçülmüştür.
+
+**Danışmana onaylatılacak:** Katkı 1'in ana katkı olarak sunulması; isteğe bağlı yerel dil modeli referans karşılaştırması (Faz 2).
+
+---
+
+## 2. Hedef mimari
 
 ```
 turkce_veri_asistani/
@@ -26,7 +68,8 @@ turkce_veri_asistani/
 │   └── executor.py      # Analiz planı (JSON) → pandas işlemleri
 ├── nlu/             # Türkçe komut anlama (projenin özgün kısmı)
 │   ├── normalizer.py    # Türkçe küçük harf, noktalama, sayı/tarih ayrıştırma
-│   ├── stemmer.py       # Kurallı ek ayırıcı
+│   ├── stemmer.py       # Kurallı ek ayırıcı: kök + ekler
+│   ├── case_roles.py    # Hâl eki → rol çıkarımı (Katkı 1)
 │   ├── column_matcher.py# n-gram benzerliği + eşanlam sözlüğü
 │   ├── roles.py         # ölçü / boyut / zaman / kimlik rolü
 │   ├── intent.py        # n-gram + lojistik regresyon + kurallar
@@ -69,7 +112,7 @@ turkce_veri_asistani/
 
 ---
 
-## 2. Fazlar
+## 3. Fazlar
 
 ### Faz 0 — Temel ve veri çekirdeği · **Hafta 1–2**
 Amaç: NLU'nun üzerinde çalışacağı zemin. Arayüz yok.
@@ -95,6 +138,7 @@ Projenin kalbi. Her adım ayrı modül; her biri ayrı ayrı kapatılabilir olma
 - [ ] Noktalama ve kesme işareti: `2024'te`, `İstanbul'daki` → kök + ek
 - [ ] Sayı ifadeleri: "ilk 5", "en çok 10", "beş" → 5
 - [ ] Tarih ifadeleri: "2024'te", "son 3 ay", "geçen yıl", "ocak ayında", "2023-2024 arası"
+- [ ] Ek ayırıcı **kökle birlikte ekleri de döndürür** (`bölgelere` → kök `bölge`, ekler `[çoğul, yönelme]`); ekler Katkı 1'in girdisi
 - [ ] Kurallı ek ayırıcı: çoğul (-lar/-ler), iyelik (-ı/-i/-sı/-si), hâl ekleri (-a/-e, -da/-de, -dan/-den, -ın/-in, -nın/-nin), -ki, "göre" kalıbı. Ünlü uyumu ve kaynaştırma harfleri (y, n, s) dahil
 - [ ] Test: "satışların → satış", "bölgeye → bölge", "aylara → ay", "müşterilerin → müşteri"
 
@@ -106,18 +150,31 @@ Projenin kalbi. Her adım ayrı modül; her biri ayrı ayrı kapatılabilir olma
 - [ ] Değer eşleştirme: "İstanbul'daki" → `sehir == "İstanbul"` (kategorik sütun değerlerinde arama → filtre)
 - [ ] Eşik + belirsizlik: iki aday yakınsa alternatifleri döndür (İG-12)
 
-#### 1c. Anlamsal sütun rolü (Hafta 4) 
+#### 1c. Hâl eki → rol çıkarımı (Hafta 4) — Katkı 1, ana katkı
+- [ ] `nlu/case_roles.py`: ek ve kalıplardan plan rolü
+  | Kalıp | Örnek | Rol |
+  |---|---|---|
+  | sayı + bulunma (-de/-da/-te/-ta) | 2024'te | zaman filtresi (`yil==`) |
+  | ad + -daki/-deki | İstanbul'daki | değer filtresi |
+  | ilgi (-ın/-in/-nın) | satışların | ölçü (neyin hesaplandığı) |
+  | yönelme + "göre" | bölgelere göre | boyut |
+  | -lık/-lik (zaman kelimesi) | aylık | zaman periyodu |
+  | çıkma (-den/-dan) + "fazla/az/büyük" | 1000'den fazla | karşılaştırma filtresi |
+- [ ] Rol bilgisi sütun eşleştirme ve niyet çıkarımına ek kanıt olarak verilir (tek başına karar vermez)
+- [ ] Ablasyon bayrağı: `--no-case-roles`
+
+#### 1d. Anlamsal sütun rolü (Hafta 4) 
 - [ ] Kurallar: sayısal + yüksek benzersizlik → ölçü; düşük kardinalite → boyut; tarih ayrıştırılabilir → zaman; her satırda benzersiz + ad ipucu (`id`, `no`, `kod`) → kimlik
 - [ ] Ad ipuçları: "yıl", "ay", "tarih" → zaman; "no", "kod", "tc" → kimlik
 - [ ] Tuzak testleri: sayısal posta kodu, yıl sütunu (sayı ama zaman/boyut), 1–5 puan sütunu
 
-#### 1d. Niyet/işlem çıkarımı (Hafta 4–5)
+#### 1e. Niyet/işlem çıkarımı (Hafta 4–5)
 - [ ] Önce kurallar: "toplam", "ortalama", "kaç tane", "en çok/en yüksek", "dağılım", "zamanla/aylık/eğilim", "karşılaştır"
 - [ ] Sonra sınıflandırıcı: karakter n-gram TF-IDF + `LogisticRegression` (scikit-learn), şablon komutlarla eğit
 - [ ] Birleştirme: güçlü kural eşleşmesi varsa kural, yoksa sınıflandırıcı; ikisinin güveni plana yazılır
 - [ ] Grafik türü açıkça söylenmişse ("pasta grafikte", "çizgi ile") yakala → plana zorunlu grafik olarak yaz
 
-#### 1e. Plan üretimi, geçerlilik, açıklama (Hafta 5–6) — İG-8, İG-10
+#### 1f. Plan üretimi, geçerlilik, açıklama (Hafta 5–6) — İG-8, İG-10
 - [ ] `planner.py`: tüm parçaları JSON plana birleştir
 - [ ] `validator.py` kuralları:
   - kategorik/kimlik sütunun ortalaması/toplamı alınamaz → sayım öner
@@ -151,13 +208,17 @@ Risk tablosundaki en yüksek risk bu; **3. haftada başla**, sona bırakma.
   - elle yazılan (~%30)
   - arkadaşlardan toplanan gerçek komutlar (~%20) — kısa bir Google Form ile
 - [ ] Format: `eval/commands/*.jsonl` → `{"veri": "...", "komut": "...", "beklenen_plan": {...}, "belirsiz": false}`
+- [ ] **Olgu etiketleri** (H1–H4 ölçümü ve olgu bazlı hata analizi için): `"olgular": ["cekimli_sutun", "ascii_sutun",
+      "esanlam", "deger_filtresi", "tarih_ifadesi", "gore_kalibi", "goreli_tarih", "siralama"]`
 - [ ] **Eğitim/test ayrımı veri kümesine göre** (test veri kümeleri eğitimde hiç görülmemeli)
 - [ ] Baseline'lar:
   - **B1** anahtar kelime tabanlı basit kural sistemi
   - **B2** ek temizleme olmadan doğrudan dize benzerliği ile sütun eşleştirme
   - **B3** yalnızca sınıflandırıcı, geçerlilik denetimi yok
 - [ ] `metrics.py`: niyet doğruluğu, sütun eşleştirme P/R/F1, tam plan eşleşmesi, yürütme doğruluğu, uygun grafik oranı, yanıt süresi
-- [ ] Ablasyon: `--no-normalize`, `--no-roles`, `--no-validator` bayrakları
+- [ ] Ablasyon: `--no-normalize`, `--no-case-roles`, `--no-roles`, `--no-validator` bayrakları
+- [ ] Hipotez H1–H4 sonuç tabloları (bkz. bölüm 1)
+- [ ] *(İsteğe bağlı, danışman onayıyla)* Yerel açık kaynak dil modeliyle **referans** karşılaştırması: doğruluk ↔ hız/kaynak ödünleşimi (sistemin parçası değil)
 - [ ] Hata analizi: yanlış örnekleri kategorize et (ek hatası, eşanlam eksik, belirsizlik, tarih) → kuralları iyileştir → tekrar ölç
 - [ ] Belirsiz komutları ayrı alt küme olarak raporla
 - [ ] **Veri toplarken kontrol et:** profilde `tarih_olabilir` uyarısı veren bir sütun çıkarsa kısıtlı karışık
@@ -187,6 +248,7 @@ Risk tablosundaki en yüksek risk bu; **3. haftada başla**, sona bırakma.
 - [ ] Belirsizlikte alternatif planları "Bunu mu demek istediniz?" olarak göster
 - [ ] Doğrulayıcı uyarılarını görünür kıl
 - [ ] Komut geçmişi (oturum içi)
+- [ ] Özellik havuzundaki (bölüm 6) Should maddeleri
 - [ ] Örnek komut önerileri (yeni kullanıcı için, kullanılabilirlik hedefi)
 
 ---
@@ -199,7 +261,7 @@ Risk tablosundaki en yüksek risk bu; **3. haftada başla**, sona bırakma.
 
 ---
 
-## 3. Takvim özeti
+## 4. Takvim özeti
 
 | Hafta | Ana iş | Paralel iş | Kilometre taşı |
 |---|---|---|---|
@@ -222,17 +284,41 @@ Danışman görüşmeleri: 2, 4, 6, 8, 10, 12. haftalar (iki haftada bir).
 
 ---
 
-## 4. Kurallar ve kısıtlar (her fazda geçerli)
+## 5. Kurallar ve kısıtlar (her fazda geçerli)
 
 - **LLM/ücretli API yok**, her şey yerelde çalışır; veri dışarı gönderilmez.
 - Her NLU bileşeni bağımsız modül + açma/kapama bayrağı (ablasyon için).
 - Her modül için `pytest` testi; özellikle gövdeleyici ve executor.
 - Git: küçük ve sık commit, haftalık `main`'e birleştirme, GitHub'a push (yedek).
 - Kural sözlükleri (`resources/`) kodla değil veri dosyasıyla tutulur → hata analizinde hızlı güncelleme.
+- Orijinal veri dosyası asla değiştirilmez.
+- Yeni özellik fikirleri doğrudan koda değil, önce özellik havuzuna (bölüm 6) girer.
 
-## 5. Hemen başlanacak ilk adımlar
+## 6. Özellik havuzu (MoSCoW önceliklendirmesi)
 
-1. `venv` + `requirements.txt` + klasör iskeleti
-2. `nlu/schema.py` — analiz planı şeması
-3. `data/loader.py` + `data/profiler.py` + bir örnek Türkçe CSV
-4. `nlu/normalizer.py` — Türkçe küçük harf ve ek ayırıcı + testleri
+Proje planındaki risk önlemi: *"Aşama 1 kapsamı minimum çalışan ürünle (MVP) sınırlandırılacak; ek özellikler
+yöntem aşamasından sonraya bırakılacaktır."* Yeni özellikler bu tabloya eklenir, önceliğe göre ele alınır.
+
+| Öncelik | Özellik | Maliyet | Faz |
+|---|---|---|---|
+| **Must** (planda) | Grafik PNG, tablo CSV indirme (İG-6) | Düşük | 3 |
+| **Must** (planda) | Planı arayüzden düzeltme (İG-12) | Orta | 3 |
+| **Should** | Komut geçmişi: önceki komut ve grafikler oturum boyunca listede, tıklanınca yeniden açılır | Düşük | 3 |
+| **Should** | Tablodan elle düzenleme (`st.data_editor`) + geri alma + değiştirilmiş veriyi indirme | Düşük–Orta | 3 sonrası |
+| **Could** | Hesaplanmış sütun ekleme ("birim fiyat = tutar / adet"); komutla yapılırsa yeni işlem türü → şema ve etiketleme etkilenir | Orta–Yüksek | 4 |
+| **Could** | Birden fazla grafiği panoda toplayıp tek seferde kaydetme (PDF/HTML rapor) | Orta | 4 |
+| **Won't** (bu dönem) | Türkçe komutla kalıcı silme/ekleme | — | — |
+| **Won't** | Birden fazla dosyayı birleştirme, veritabanı bağlantısı | Yüksek | — |
+
+**Veri düzenleme ilkeleri:**
+- Orijinal dosya asla değiştirilmez; işlemler bellekteki kopyada yapılır.
+- "Çıkar", "hariç tut" gibi komutlar **filtre** olarak yorumlanır (gizleme, silme değil).
+  Gerekçe: komut anlama %100 doğru olamaz; yanlış anlaşılan "göster" yanlış grafik üretir,
+  yanlış anlaşılan "sil" veri kaybettirir.
+- Gerçek düzenleme yalnızca tablodan elle yapılır ve geri alınabilir.
+
+## 7. Sıradaki adımlar
+
+1. Faz 1a: ek ayırıcı — kökle birlikte **ekleri de** döndürecek (Katkı 1 için şart)
+2. Literatür notları (BIRDTurk, TURSpider, Chat2VIS dahil) + Türkçe NL2VIS taraması
+3. Danışman görüşmesi: sıra değişikliği, Katkı 1 ana katkı, isteğe bağlı dil modeli karşılaştırması

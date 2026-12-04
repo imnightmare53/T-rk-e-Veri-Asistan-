@@ -8,4 +8,4 @@ from nlu.schema import AnalizPlani
 
 
 def acikla(plan: AnalizPlani) -> str:
-    raise NotImplementedError("nlu.explain.acikla henüz yazılmadı (Faz 1e)")
+    raise NotImplementedError("nlu.explain.acikla henüz yazılmadı (Faz 1f)")

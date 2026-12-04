@@ -1,4 +1,4 @@
-"""Anlamsal sütun rolü tespiti (Faz 1c): ölçü, boyut, zaman, kimlik."""
+"""Anlamsal sütun rolü tespiti (Faz 1d): ölçü, boyut, zaman, kimlik."""
 from __future__ import annotations
 
 from enum import Enum
@@ -14,4 +14,4 @@ class Rol(str, Enum):
 
 
 def rolleri_belirle(profiller: dict[str, SutunProfili]) -> dict[str, Rol]:
-    raise NotImplementedError("nlu.roles.rolleri_belirle henüz yazılmadı (Faz 1c)")
+    raise NotImplementedError("nlu.roles.rolleri_belirle henüz yazılmadı (Faz 1d)")
