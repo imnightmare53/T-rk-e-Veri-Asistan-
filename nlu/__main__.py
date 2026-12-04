@@ -40,10 +40,20 @@ def main(argv: list[str] | None = None) -> int:
 
     ayarlar = Ayarlar(not a.no_normalize, not a.no_roles, not a.no_validator)
     try:
-        df = yukle(a.veri)
-    except (VeriOkumaHatasi, NotImplementedError) as e:
+        yuklenen = yukle(a.veri)
+    except VeriOkumaHatasi as e:
         print(f"Veri yüklenemedi: {e}", file=sys.stderr)
         return 1
+    df = yuklenen.df
+    bilgi = [f"{len(df)} satır, {len(df.columns)} sütun"]
+    if yuklenen.kodlama:
+        bilgi.append(f"kodlama={yuklenen.kodlama}, ayraç={yuklenen.ayrac!r}, ondalık={yuklenen.ondalik!r}")
+    if yuklenen.sayfa:
+        bilgi.append(f"sayfa={yuklenen.sayfa}")
+    print("[Veri]", " · ".join(bilgi))
+    print("[Sütunlar]", ", ".join(df.columns))
+    for u in yuklenen.uyarilar:
+        print("[Uyarı]", u)
 
     if a.komut:
         _isle(a.komut, df, ayarlar)
