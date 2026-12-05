@@ -6,7 +6,10 @@ Akış:
        XLSX: dolu ilk sayfanın satırları
     3. Başlık satırı tespiti (üstteki rapor başlıkları / boş satırlar atlanır)
     4. Temizlik (boş satır/sütun, sütun adları, hücre boşlukları)
-    5. Sayı biçimi tespiti (1.234,56 / 1,234.56) ve sayısal sütunların dönüştürülmesi
+    5. Sayı biçimi tespiti (1.234,56 / 1,234.56) ve sayısal sütunların dönüştürülmesi.
+       Biçim SÜTUN SÜTUN belirlenir: kamu verilerinde aynı dosyada iki biçim birlikte görülebiliyor
+       (İBB doğalgaz verisi: "31,62" ve "1,053,017"). Dosya geneli yalnızca belirsiz sütunlarda kullanılır.
+       "2020 (Ocak-Nisan)" gibi açıklamalı sayılar, sütunun çoğu düz sayıysa açıklama atılarak çevrilir.
 
 Tarih ayrıştırma ve sütun rolü (ölçü/boyut/...) burada YAPILMAZ: data/profiler.py'nin işi.
 """
@@ -34,6 +37,11 @@ _SAYI_TR = re.compile(r"^[+-]?(\d{1,3}(\.\d{3})+|\d+)(,\d+)?$")    # 1.234,56
 _SAYI_EN = re.compile(r"^[+-]?(\d{1,3}(,\d{3})+|\d+)(\.\d+)?$")    # 1,234.56
 _BELIRSIZ = re.compile(r"^[+-]?\d{1,3}[.,]\d{3}$")                 # 1.234 / 1,234: iki türlü de okunur
 _TARIH = re.compile(r"^\d{1,4}[-./]\d{1,2}[-./]\d{1,4}")
+_BINLIK = {",": re.compile(r"^[+-]?\d{1,3}(,\d{3})+$"), ".": re.compile(r"^[+-]?\d{1,3}(\.\d{3})+$")}
+_SAYIMSI = re.compile(r"^[+-]?[\d.,]+$")                                  # yalnızca rakam ve ayırıcı
+_ACIKLAMA = re.compile(r"\s*\([^()]*\)$")                          # "2020 (Ocak-Nisan)" -> "2020"
+_META_SAYFALAR = {"metadata", "meta data", "meta veri", "metaveri", "açıklama", "açıklamalar", "bilgi",
+                  "readme", "notlar", "not", "kaynak", "kaynaklar", "info"}
 _BOZUK_KARAKTER = re.compile(r"Ã[\x80-\xbf]|Ä[±°]|Å[\x9f\x9eŸž]")  # UTF-8'in yanlış çözülmesi
 
 
@@ -67,7 +75,7 @@ def yukle(yol: str | Path, *, sayfa: str | None = None) -> YuklemeSonucu:
 
     sonuc.df, sonuc.baslik_satiri = _tablo_olustur(satirlar, sonuc.uyarilar)
     sonuc.ondalik = _ondalik_tespit(sonuc.df)
-    _sayilari_donustur(sonuc.df, sonuc.ondalik)
+    _sayilari_donustur(sonuc.df, sonuc.ondalik, sonuc.uyarilar)
     return sonuc
 
 
@@ -156,13 +164,11 @@ def _xlsx_oku(yol: Path, sayfa: str | None) -> tuple[list[list[Any]], YuklemeSon
             secilen, satirlar = sayfa, _sayfa_satirlari(kitap[sayfa])
             dolu_sayfalar = [sayfa]
         else:
-            dolu_sayfalar, secilen, satirlar = [], None, []
-            for ad in kitap.sheetnames:
-                s = _sayfa_satirlari(kitap[ad])
-                if s:
-                    dolu_sayfalar.append(ad)
-                    if secilen is None:
-                        secilen, satirlar = ad, s
+            # İlk dolu sayfa; "Metadata", "Açıklama" gibi açıklama sayfaları başka dolu sayfa varsa atlanır
+            dolu = [(ad, s) for ad in kitap.sheetnames if (s := _sayfa_satirlari(kitap[ad]))]
+            dolu_sayfalar = [ad for ad, _ in dolu]
+            veri = [(ad, s) for ad, s in dolu if ad.strip().casefold() not in _META_SAYFALAR] or dolu
+            secilen, satirlar = veri[0] if veri else (None, [])
     finally:
         kitap.close()
 
@@ -171,7 +177,8 @@ def _xlsx_oku(yol: Path, sayfa: str | None) -> tuple[list[list[Any]], YuklemeSon
     sonuc = YuklemeSonucu(df=pd.DataFrame(), sayfa=secilen)
     if len(dolu_sayfalar) > 1:
         sonuc.uyarilar.append(
-            f"Dosyada {len(dolu_sayfalar)} dolu sayfa var; '{secilen}' sayfası okundu. Diğerleri: {', '.join(dolu_sayfalar[1:])}"
+            f"Dosyada {len(dolu_sayfalar)} dolu sayfa var; '{secilen}' sayfası okundu. "
+            f"Diğerleri: {', '.join(a for a in dolu_sayfalar if a != secilen)}"
         )
     return satirlar, sonuc
 
@@ -267,45 +274,96 @@ def _sutun_adlari(basliklar: list[Any], konumlar: list[int]) -> list[str]:
 # ---------------------------------------------------------------------------
 # 5. Sayı biçimi
 # ---------------------------------------------------------------------------
-def _metin_hucreleri(df: pd.DataFrame, en_fazla: int = 1000):
-    for c in df.columns:
-        for h in df[c].head(en_fazla):
-            if isinstance(h, str):
-                yield h
+def _oy(h: str) -> str | None:
+    """Hücre hangi biçime kesin işaret ediyor? ',' (1.234,5 / 2,5 / 1.053.017), '.' (1,234.5 / 2.5 /
+    1,053,017) ya da None (1.234 gibi iki türlü okunabilen ya da ayırıcısız sayı)."""
+    if _BELIRSIZ.match(h):
+        return None
+    if _SAYI_TR.match(h) and ("," in h or h.count(".") >= 2):
+        return ","
+    if _SAYI_EN.match(h) and ("." in h or h.count(",") >= 2):
+        return "."
+    return None
+
+
+def _binlik_baskin(hucreler, ayirici: str) -> bool:
+    """Ayırıcıyı içeren değerlerin %90'ından fazlası 3'lü gruplardan mı oluşuyor (8,456 / 90,872)?
+    Gerçek ondalıklarda virgülden sonraki hane sayısı değişir (2,5 / 3,75); hep 3 hane binlik işaretidir.
+    Böylece kaynaktaki tek tük bozuk değer ("31,62": 31,620'nin sıfırı düşmüş) bütün sütunu ondalık yapmaz."""
+    ilgili = [h for h in hucreler if ayirici in h]
+    return bool(ilgili) and sum(bool(_BINLIK[ayirici].match(h)) for h in ilgili) >= 0.9 * len(ilgili)
+
+
+def _oylar(hucreler) -> Counter:
+    """Bir sütunun biçim oyları. Ayırıcıların neredeyse hepsi 3'lü grupsa (8,456) ayırıcı binliktir:
+    o ayırıcının ondalık oyları (bozuk "31,62") karşı biçimin oyuna dönüşür."""
+    hucreler = [h for h in hucreler if isinstance(h, str)]
+    oylar = Counter(o for h in hucreler if (o := _oy(h)))
+    for ayirici, karsi in ((",", "."), (".", ",")):
+        if oylar[ayirici] and _binlik_baskin(hucreler, ayirici):
+            oylar[karsi] += oylar.pop(ayirici)
+    return oylar
 
 
 def _ondalik_tespit(df: pd.DataFrame) -> str:
-    """Dosya genelinde ondalık ayırıcıyı belirler. Belirsiz '1.234' biçimi oy kullanmaz."""
-    tr = en = 0
-    for h in _metin_hucreleri(df):
-        if _BELIRSIZ.match(h):
-            continue
-        if "," in h and _SAYI_TR.match(h):
-            tr += 1
-        elif "." in h and _SAYI_EN.match(h):
-            en += 1
-    return "," if tr > en else "."
+    """Dosya genelindeki ondalık ayırıcı (belirsiz sütunlar için). Belirsiz '1.234' biçimi oy kullanmaz."""
+    oylar = Counter()
+    for c in df.columns:
+        oylar += _oylar(df[c].head(1000))
+    return "," if oylar[","] > oylar["."] else "."
 
 
-def _sayilari_donustur(df: pd.DataFrame, ondalik: str) -> None:
+def _sayilari_donustur(df: pd.DataFrame, ondalik: str, uyarilar: list[str] | None = None) -> None:
     """Değerlerinin tamamı sayı olan metin sütunlarını sayıya çevirir (yerinde).
 
+    Biçim sütun sütun belirlenir; sütunda kesin işaret yoksa dosya geneli (ondalik) kullanılır.
     Baştaki sıfırı olan sütunlar (posta kodu, telefon) metin olarak kalır.
     """
-    desen = _SAYI_TR if ondalik == "," else _SAYI_EN
+    uyarilar = uyarilar if uyarilar is not None else []
     for c in df.columns:
         dolu = df[c].dropna()
         if dolu.empty or not all(isinstance(h, str) for h in dolu):
             continue
-        if not all(desen.match(h) for h in dolu):
+        oylar = _oylar(dolu.head(1000))
+        if oylar[","] and oylar["."]:
+            uyarilar.append(f"'{c}' sütununda iki farklı sayı biçimi var (1.234,5 ve 1,234.5); metin olarak bırakıldı.")
             continue
-        if any(len(h) > 1 and h.lstrip("+-")[0] == "0" and h.lstrip("+-")[1:2].isdigit() for h in dolu):
+        sutun_ondalik = "," if oylar[","] else "." if oylar["."] else ondalik
+        desen = _SAYI_TR if sutun_ondalik == "," else _SAYI_EN
+
+        degerler = dolu
+        aciklamali = [h for h in dolu if not desen.match(h) and desen.match(_ACIKLAMA.sub("", h))]
+        if aciklamali and len(aciklamali) <= len(dolu) / 2:
+            degerler = dolu.str.replace(_ACIKLAMA, "", regex=True)
+        hatali = sorted({h for h in degerler if not desen.match(h)})
+        n_hatali = sum(not desen.match(h) for h in degerler)
+        # Tolerans yalnızca sayıya benzeyen bozuk değerlere ("31,62"), en fazla %5 (20 değerden az sütunda hiç).
+        # Harf içeren değer ("29.Eyl": Excel'in tarihe çevirdiği koordinat) sütunun metin olduğunu gösterir.
+        if n_hatali > int(0.05 * len(degerler)) or not all(_SAYIMSI.match(h) for h in hatali):
             continue
-        if ondalik == ",":
-            temiz = df[c].str.replace(".", "", regex=False).str.replace(",", ".", regex=False)
+        if hatali:                               # birkaç bozuk değer: yanlış okumak yerine boş bırak
+            degerler = degerler[degerler.map(lambda h: bool(desen.match(h)))]
+        if any(len(h) > 1 and h.lstrip("+-")[0] == "0" and h.lstrip("+-")[1:2].isdigit() for h in degerler):
+            continue
+
+        if sutun_ondalik == ",":
+            temiz = degerler.str.replace(".", "", regex=False).str.replace(",", ".", regex=False)
         else:
-            temiz = df[c].str.replace(",", "", regex=False)
-        sayilar = pd.to_numeric(temiz)
+            temiz = degerler.str.replace(",", "", regex=False)
+        sayilar = pd.to_numeric(temiz).reindex(df.index)
         if (sayilar.dropna() % 1 == 0).all():
             sayilar = sayilar.astype("Int64")
         df[c] = sayilar
+        if hatali:
+            uyarilar.append(
+                f"'{c}' sütununda sayı biçimine uymayan {n_hatali} değer boş bırakıldı "
+                f"({', '.join(repr(h) for h in hatali[:3])}); kaynak dosyada hata olabilir."
+            )
+        if aciklamali and len(aciklamali) <= len(dolu) / 2:
+            ornek = sorted(set(aciklamali))[:3]
+            uyarilar.append(
+                f"'{c}' sütunundaki açıklamalı değerler sayıya çevrildi ({', '.join(repr(o) for o in ornek)}); "
+                "açıklama eksik dönem gibi önemli bir bilgi olabilir."
+            )
+        if sutun_ondalik != ondalik:
+            uyarilar.append(f"'{c}' sütunu dosyanın genelinden farklı sayı biçiminde; sütunun kendi biçimiyle okundu.")

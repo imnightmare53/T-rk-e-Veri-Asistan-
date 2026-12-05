@@ -198,3 +198,114 @@ def test_ornek_satis_verisi():
     assert sonuc.uyarilar == []
     assert str(sonuc.df["Satış Adedi"].dtype) == "Int64"
     assert sonuc.df["Satış Tutarı"].dtype == "float64"
+
+
+# --- gerçek kamu verisinden çıkan durumlar (İBB açık veri) ---------------------------
+def _tsv(yol: Path, satirlar: list[list[str]]) -> Path:
+    """Sekmeyle ayrılmış dosya; ayraç tespit edilebilsin diye başa bir sıra numarası sütunu eklenir."""
+    satirlar = [["no", *satirlar[0]]] + [[str(i), *r] for i, r in enumerate(satirlar[1:], 1)]
+    yol.write_text("\n".join("\t".join(r) for r in satirlar), encoding="utf-8")
+    return yol
+
+
+def test_sayi_bicimi_sutun_sutun(tmp_path):
+    # aynı dosyada Türkçe ondalık ("2,5") ve İngilizce binlik ("1,053,017") birlikte
+    satirlar = [["oran", "tuketim"]] + [[f"{i},5", f"{i},053,017"] for i in range(1, 6)]
+    sonuc = yukle(_tsv(tmp_path / "v.csv", satirlar))
+    assert sonuc.df["oran"].tolist() == [1.5, 2.5, 3.5, 4.5, 5.5]
+    assert sonuc.df["tuketim"].tolist() == [1053017, 2053017, 3053017, 4053017, 5053017]
+
+
+def test_birden_cok_binlik_grubu_kesin_ingilizce(tmp_path):
+    satirlar = [["a"]] + [["1,053,017"], ["12,355,235"]]
+    assert yukle(_tsv(tmp_path / "v.csv", satirlar)).df["a"].tolist() == [1053017, 12355235]
+
+
+def test_binlik_baskin_sutunda_bozuk_deger_bos_birakilir(tmp_path):
+    # İBB doğalgaz verisi: "31,62" kaynakta bozuk (31,620). Sütun ondalık sanılırsa 8,456 abone 8,456 olurdu
+    degerler = [f"{i},{i * 7 % 1000:03d}" for i in range(1, 40)] + ["31,62"]
+    sonuc = yukle(_tsv(tmp_path / "v.csv", [["abone"]] + [[d] for d in degerler]))
+    s = sonuc.df["abone"]
+    assert s.iloc[0] == 1007 and pd.isna(s.iloc[-1])
+    assert any("31,62" in u and "boş bırakıldı" in u for u in sonuc.uyarilar)
+
+
+def test_gercek_ondalik_sutun_binlik_sanilmaz(tmp_path):
+    # hane sayısı değişen virgüller ondalıktır (2,5 / 3,75 / 1,125)
+    satirlar = [["fiyat"], ["2,5"], ["3,75"], ["1,125"], ["10,2"]]
+    assert yukle(_tsv(tmp_path / "v.csv", satirlar)).df["fiyat"].tolist() == [2.5, 3.75, 1.125, 10.2]
+
+
+def test_kucuk_sutunda_bozuk_degere_tolerans_yok(tmp_path):
+    satirlar = [["kod"], ["5"], ["abc"], ["7"]]
+    assert yukle(_tsv(tmp_path / "v.csv", satirlar)).df["kod"].tolist() == ["5", "abc", "7"]
+
+
+def test_aciklamali_yil(tmp_path):
+    satirlar = [["yil", "tuketim"], ["2019", "10"], ["2019", "12"], ["2020 (Ocak-Nisan)", "4"]]
+    sonuc = yukle(_tsv(tmp_path / "v.csv", satirlar))
+    assert sonuc.df["yil"].tolist() == [2019, 2019, 2020]
+    assert any("Ocak-Nisan" in u for u in sonuc.uyarilar)     # eksik dönem bilgisi kaybolmasın
+
+
+def test_cogunlugu_aciklamali_sutun_metin_kalir(tmp_path):
+    satirlar = [["donem"], ["2019 (1. yarı)"], ["2019 (2. yarı)"], ["2020"]]
+    assert yukle(_tsv(tmp_path / "v.csv", satirlar)).df["donem"].tolist() == ["2019 (1. yarı)", "2019 (2. yarı)", "2020"]
+
+
+def test_xlsx_metadata_sayfasi_atlanir(tmp_path):
+    wb = Workbook()
+    meta = wb.active
+    meta.title = "Metadata"
+    meta.append(["İsim", "Açıklama"])
+    meta.append(["Kategori", "Güvenlik"])
+    veri = wb.create_sheet("Yangın Sayıları")
+    veri.append(["Yıl", "Yangın Sayısı"])
+    veri.append([2019, 120])
+    wb.save(tmp_path / "v.xlsx")
+    sonuc = yukle(tmp_path / "v.xlsx")
+    assert sonuc.sayfa == "Yangın Sayıları"
+    assert any("Metadata" in u for u in sonuc.uyarilar)
+
+
+def test_xlsx_yalnizca_metadata_varsa_o_okunur(tmp_path):
+    wb = Workbook()
+    wb.active.title = "Metadata"
+    wb.active.append(["A", "B"])
+    wb.active.append(["x", "y"])
+    wb.save(tmp_path / "v.xlsx")
+    assert yukle(tmp_path / "v.xlsx").sayfa == "Metadata"
+
+
+def test_harf_iceren_bozuk_deger_toleransa_girmez(tmp_path):
+    # İBB raylı sistem: koordinatların bir kısmı Excel'de tarihe dönmüş ("29.Eyl"); sütun sayıya çevrilmemeli
+    degerler = ["289.343.888.888.889"] * 30 + ["29.Eyl"]
+    assert yukle(_tsv(tmp_path / "v.csv", [["boylam"]] + [[d] for d in degerler])).df["boylam"].iloc[-1] == "29.Eyl"
+
+
+
+# --- gerçek veri setleri (eval/datasets, İBB) ------------------------------------------
+VERI = KOK / "eval" / "datasets"
+
+
+def test_ibb_dogalgaz_musteri():
+    sonuc = yukle(VERI / "ibb_dogalgaz_musteri.csv")
+    df = sonuc.df
+    assert (sonuc.kodlama, sonuc.ayrac) == ("cp1254", "\t")
+    assert df["gaz_tuketimi"].iloc[0] == 1053017                  # İngilizce binlik
+    assert df["gaz_abone_sayisi"].max() > 100_000                 # 90,872 -> 90872 (ondalık sanılmadı)
+    assert set(df["yil"].dropna()) == set(range(2010, 2021))      # "2020 (Ocak-Nisan)" -> 2020
+    assert any("Ocak-Nisan" in u for u in sonuc.uyarilar)
+    assert any("31,62" in u or "boş bırakıldı" in u for u in sonuc.uyarilar)
+
+
+def test_ibb_dogalgaz_aylik():
+    sonuc = yukle(VERI / "ibb_dogalgaz_aylik.xlsx")
+    assert sonuc.df.columns.tolist() == ["Yıl", "Ay No", "İlçe", "Dogalgaz Tüketim Miktarı (m3)"]
+    assert len(sonuc.df) == 3900
+
+
+def test_ibb_muze_genis_bicim():
+    df = yukle(VERI / "ibb_muze_ziyaretci.xlsx").df
+    assert df.columns.tolist() == ["Müze Adı", "2021", "2022", "2023", "2024", "2025"]
+    assert len(df) == 39

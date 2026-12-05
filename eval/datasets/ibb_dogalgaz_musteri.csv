@@ -1,0 +1,2751 @@
+yil	ilce	ilce_kodu	musteri_tipi	gaz_abone_sayisi	gaz_kullanici_sayisi	gaz_tuketimi
+2010	Adalar	1103	Yabancý Temsilcilik	7	7	1,053,017
+2010	Adalar	1103	Ticari	756	733	1,053,017
+2010	Adalar	1103	Resmi Kurum	357	350	1,053,017
+2010	Adalar	1103	Mesken	8,456	8,298	1,053,017
+2010	Adalar	1103	Ýbadethane	9	8	1,053,017
+2010	Adalar	1103	Hayýr Kurumu ve Müze	24	24	1,053,017
+2010	Arnavutköy	2048	Ticari	31,62	28,458	12,355,235
+2010	Arnavutköy	2048	Sanayi Tesisleri	1,693	1,596	12,355,235
+2010	Arnavutköy	2048	Resmi Kurum	2,307	2,187	12,355,235
+2010	Arnavutköy	2048	Mesken	90,872	87,417	12,355,235
+2010	Arnavutköy	2048	Ýbadethane	119	107	12,355,235
+2010	Arnavutköy	2048	Hayýr Kurumu ve Müze	61	52	12,355,235
+2010	Ataþehir	2049	Ticari	27,209	24,029	112,140,967
+2010	Ataþehir	2049	Sanayi Tesisleri	93	93	112,140,967
+2010	Ataþehir	2049	Resmi Kurum	3,184	3,136	112,140,967
+2010	Ataþehir	2049	Mesken	162,043	159,459	112,140,967
+2010	Ataþehir	2049	Ýbadethane	156	146	112,140,967
+2010	Ataþehir	2049	Hayýr Kurumu ve Müze	77	44	112,140,967
+2010	Avcýlar	2003	Ticari	14,708	12,434	79,852,801
+2010	Avcýlar	2003	Sanayi Tesisleri	2,183	2,183	79,852,801
+2010	Avcýlar	2003	Resmi Kurum	5,71	5,61	79,852,801
+2010	Avcýlar	2003	Mesken	152,452	150,035	79,852,801
+2010	Avcýlar	2003	Ýbadethane	38	37	79,852,801
+2010	Avcýlar	2003	Hayýr Kurumu ve Müze	128	124	79,852,801
+2010	Baðcýlar	2004	Ticari	31,869	26,869	124,322,582
+2010	Baðcýlar	2004	Sanayi Tesisleri	891	891	124,322,582
+2010	Baðcýlar	2004	Resmi Kurum	5,755	5,734	124,322,582
+2010	Baðcýlar	2004	Mesken	228,188	223,451	124,322,582
+2010	Baðcýlar	2004	Ýbadethane	190	185	124,322,582
+2010	Baðcýlar	2004	Hayýr Kurumu ve Müze	188	184	124,322,582
+2010	Bahçelievler	2005	Ticari	27,152	24,265	151,123,842
+2010	Bahçelievler	2005	Sanayi Tesisleri	1,139	1,139	151,123,842
+2010	Bahçelievler	2005	Resmi Kurum	4,823	4,716	151,123,842
+2010	Bahçelievler	2005	Mesken	205,841	203,372	151,123,842
+2010	Bahçelievler	2005	Ýbadethane	304	300	151,123,842
+2010	Bahçelievler	2005	Hayýr Kurumu ve Müze	228	225	151,123,842
+2010	Bakýrköy	1166	Yabancý Temsilcilik	8	7	130,707,616
+2010	Bakýrköy	1166	Ticari	25,376	23,883	130,707,616
+2010	Bakýrköy	1166	Sanayi Tesisleri	231	231	130,707,616
+2010	Bakýrköy	1166	Resmi Kurum	9,755	9,551	130,707,616
+2010	Bakýrköy	1166	Mesken	102,096	100,727	130,707,616
+2010	Bakýrköy	1166	Ýbadethane	206	196	130,707,616
+2010	Bakýrköy	1166	Hayýr Kurumu ve Müze	148	135	130,707,616
+2010	Baþakþehir	2050	Diðer	1		51,408,635
+2010	Baþakþehir	2050	Ticari	39,292	19,188	51,408,635
+2010	Baþakþehir	2050	Sanayi Tesisleri	885	885	51,408,635
+2010	Baþakþehir	2050	Resmi Kurum	3,05	2,936	51,408,635
+2010	Baþakþehir	2050	Mesken	135,195	132,054	51,408,635
+2010	Baþakþehir	2050	Ýbadethane	131	120	51,408,635
+2010	Baþakþehir	2050	Hayýr Kurumu ve Müze	99	99	51,408,635
+2010	Bayrampaþa	1886	Diðer		1	62,761,837
+2010	Bayrampaþa	1886	Ticari	18,506	15,069	62,761,837
+2010	Bayrampaþa	1886	Sanayi Tesisleri	264	264	62,761,837
+2010	Bayrampaþa	1886	Resmi Kurum	2,762	2,736	62,761,837
+2010	Bayrampaþa	1886	Mesken	94,267	93,306	62,761,837
+2010	Bayrampaþa	1886	Ýbadethane	280	274	62,761,837
+2010	Bayrampaþa	1886	Hayýr Kurumu ve Müze	87	86	62,761,837
+2010	Beþiktaþ	1183	Yabancý Temsilcilik	179	179	143,641,689
+2010	Beþiktaþ	1183	Ticari	28,618	26,106	143,641,689
+2010	Beþiktaþ	1183	Sanayi Tesisleri	2,682	2,682	143,641,689
+2010	Beþiktaþ	1183	Resmi Kurum	12,669	11,438	143,641,689
+2010	Beþiktaþ	1183	Mesken	94,895	91,793	143,641,689
+2010	Beþiktaþ	1183	Ýbadethane	122	120	143,641,689
+2010	Beþiktaþ	1183	Hayýr Kurumu ve Müze	94	94	143,641,689
+2010	Beykoz	1185	Ticari	10,697	9,695	70,024,381
+2010	Beykoz	1185	Sanayi Tesisleri	228	228	70,024,381
+2010	Beykoz	1185	Resmi Kurum	3,301	3,142	70,024,381
+2010	Beykoz	1185	Mesken	92,624	88,237	70,024,381
+2010	Beykoz	1185	Ýbadethane	211	210	70,024,381
+2010	Beykoz	1185	Hayýr Kurumu ve Müze	16	16	70,024,381
+2010	Beylikdüzü	2051	Diðer	18		69,407,076
+2010	Beylikdüzü	2051	Ticari	15,131	12,765	69,407,076
+2010	Beylikdüzü	2051	Sanayi Tesisleri	457	457	69,407,076
+2010	Beylikdüzü	2051	Resmi Kurum	2,585	2,504	69,407,076
+2010	Beylikdüzü	2051	Mesken	137,838	134,605	69,407,076
+2010	Beylikdüzü	2051	Ýbadethane	88	82	69,407,076
+2010	Beylikdüzü	2051	Hayýr Kurumu ve Müze	100	96	69,407,076
+2010	Beyoðlu	1186	Diðer		18	72,852,927
+2010	Beyoðlu	1186	Yabancý Temsilcilik	475	475	72,852,927
+2010	Beyoðlu	1186	Ticari	27,473	25,943	72,852,927
+2010	Beyoðlu	1186	Sanayi Tesisleri	347	347	72,852,927
+2010	Beyoðlu	1186	Resmi Kurum	3,735	3,666	72,852,927
+2010	Beyoðlu	1186	Mesken	79,668	78,118	72,852,927
+2010	Beyoðlu	1186	Ýbadethane	181	178	72,852,927
+2010	Beyoðlu	1186	Hayýr Kurumu ve Müze	240	238	72,852,927
+2010	Büyükçekmece	1782	Ticari	12,648	9,921	57,600,276
+2010	Büyükçekmece	1782	Sanayi Tesisleri	58	58	57,600,276
+2010	Büyükçekmece	1782	Resmi Kurum	2,674	2,614	57,600,276
+2010	Büyükçekmece	1782	Mesken	116,142	109,701	57,600,276
+2010	Büyükçekmece	1782	Ýbadethane	86	81	57,600,276
+2010	Büyükçekmece	1782	Hayýr Kurumu ve Müze	103	99	57,600,276
+2010	Çatalca	1237	Ticari	2,864	1,983	17,373
+2010	Çatalca	1237	Sanayi Tesisleri	93	93	17,373
+2010	Çatalca	1237	Resmi Kurum	721	702	17,373
+2010	Çatalca	1237	Mesken	23,141	22,155	17,373
+2010	Çatalca	1237	Ýbadethane	32	32	17,373
+2010	Çatalca	1237	Hayýr Kurumu ve Müze	27	6	17,373
+2010	Çekmeköy	2052	Ticari	9,444	7,656	42,917,263
+2010	Çekmeköy	2052	Sanayi Tesisleri	121	121	42,917,263
+2010	Çekmeköy	2052	Resmi Kurum	2,654	2,631	42,917,263
+2010	Çekmeköy	2052	Mesken	101,823	97,305	42,917,263
+2010	Çekmeköy	2052	Ýbadethane	98	80	42,917,263
+2010	Çekmeköy	2052	Hayýr Kurumu ve Müze	33	33	42,917,263
+2010	Esenler	2016	Ticari	11,629	9,875	71,417,388
+2010	Esenler	2016	Sanayi Tesisleri	766	766	71,417,388
+2010	Esenler	2016	Resmi Kurum	3,374	2,692	71,417,388
+2010	Esenler	2016	Mesken	135,148	134,537	71,417,388
+2010	Esenler	2016	Ýbadethane	82	81	71,417,388
+2010	Esenler	2016	Hayýr Kurumu ve Müze	141	139	71,417,388
+2010	Esenyurt	2053	Diðer	31		64,731,476
+2010	Esenyurt	2053	Ticari	35,013	25,527	64,731,476
+2010	Esenyurt	2053	Sanayi Tesisleri	4,748	4,748	64,731,476
+2010	Esenyurt	2053	Resmi Kurum	3,219	2,988	64,731,476
+2010	Esenyurt	2053	Mesken	349,472	335,846	64,731,476
+2010	Esenyurt	2053	Ýbadethane	166	127	64,731,476
+2010	Esenyurt	2053	Hayýr Kurumu ve Müze	168	169	64,731,476
+2010	Eyüpsultan	1325	Diðer	83	31	80,878,556
+2010	Eyüpsultan	1325	Ticari	11,886	10,331	80,878,556
+2010	Eyüpsultan	1325	Sanayi Tesisleri	229	229	80,878,556
+2010	Eyüpsultan	1325	Resmi Kurum	4,147	3,888	80,878,556
+2010	Eyüpsultan	1325	Mesken	145,385	142,289	80,878,556
+2010	Eyüpsultan	1325	Ýbadethane	143	147	80,878,556
+2010	Eyüpsultan	1325	Hayýr Kurumu ve Müze	297	295	80,878,556
+2010	Fatih	1327	Yabancý Temsilcilik	20	20	136,286,715
+2010	Fatih	1327	Ticari	38,592	36,623	136,286,715
+2010	Fatih	1327	Sanayi Tesisleri	184	184	136,286,715
+2010	Fatih	1327	Resmi Kurum	18,731	15,245	136,286,715
+2010	Fatih	1327	Mesken	143,667	141,044	136,286,715
+2010	Fatih	1327	Ýbadethane	738	717	136,286,715
+2010	Fatih	1327	Hayýr Kurumu ve Müze	894	839	136,286,715
+2010	Gaziosmanpaþa	1336	Ticari	10,901	9,676	87,271,308
+2010	Gaziosmanpaþa	1336	Sanayi Tesisleri	109	109	87,271,308
+2010	Gaziosmanpaþa	1336	Resmi Kurum	1,915	1,84	87,271,308
+2010	Gaziosmanpaþa	1336	Mesken	155,852	154,082	87,271,308
+2010	Gaziosmanpaþa	1336	Ýbadethane	182	174	87,271,308
+2010	Gaziosmanpaþa	1336	Hayýr Kurumu ve Müze	257	257	87,271,308
+2010	Güngören	2010	Ticari	15,843	14,329	74,047,491
+2010	Güngören	2010	Sanayi Tesisleri	637	637	74,047,491
+2010	Güngören	2010	Resmi Kurum	1,631	1,599	74,047,491
+2010	Güngören	2010	Mesken	97,971	96,957	74,047,491
+2010	Güngören	2010	Ýbadethane	213	205	74,047,491
+2010	Güngören	2010	Hayýr Kurumu ve Müze	73	73	74,047,491
+2010	Kadýköy	1421	Ticari	31,695	28,899	281,794,629
+2010	Kadýköy	1421	Sanayi Tesisleri	42	42	281,794,629
+2010	Kadýköy	1421	Resmi Kurum	8,615	8,453	281,794,629
+2010	Kadýköy	1421	Mesken	259,619	244,007	281,794,629
+2010	Kadýköy	1421	Ýbadethane	270	251	281,794,629
+2010	Kadýköy	1421	Hayýr Kurumu ve Müze	226	222	281,794,629
+2010	Kaðýthane	1810	Yabancý Temsilcilik	8	8	90,756,063
+2010	Kaðýthane	1810	Ticari	19,064	17,1	90,756,063
+2010	Kaðýthane	1810	Sanayi Tesisleri	15	15	90,756,063
+2010	Kaðýthane	1810	Resmi Kurum	2,655	2,593	90,756,063
+2010	Kaðýthane	1810	Mesken	162,753	159,045	90,756,063
+2010	Kaðýthane	1810	Ýbadethane	299	297	90,756,063
+2010	Kaðýthane	1810	Hayýr Kurumu ve Müze	112	112	90,756,063
+2010	Kartal	1449	Ticari	15,594	13,827	113,856,548
+2010	Kartal	1449	Sanayi Tesisleri	138	138	113,856,548
+2010	Kartal	1449	Resmi Kurum	10,259	9,853	113,856,548
+2010	Kartal	1449	Mesken	185,861	181,444	113,856,548
+2010	Kartal	1449	Ýbadethane	208	183	113,856,548
+2010	Kartal	1449	Hayýr Kurumu ve Müze	263	263	113,856,548
+2010	Küçükçekmece	1823	Diðer	7		140,508,126
+2010	Küçükçekmece	1823	Ticari	20,59	17,954	140,508,126
+2010	Küçükçekmece	1823	Sanayi Tesisleri	376	376	140,508,126
+2010	Küçükçekmece	1823	Resmi Kurum	7,482	7,405	140,508,126
+2010	Küçükçekmece	1823	Mesken	273,772	270,695	140,508,126
+2010	Küçükçekmece	1823	Ýbadethane	216	212	140,508,126
+2010	Küçükçekmece	1823	Hayýr Kurumu ve Müze	344	334	140,508,126
+2010	Maltepe	2012	Diðer		7	126,968,510
+2010	Maltepe	2012	Ticari	19,294	17,511	126,968,510
+2010	Maltepe	2012	Sanayi Tesisleri	3	3	126,968,510
+2010	Maltepe	2012	Resmi Kurum	6,796	6,652	126,968,510
+2010	Maltepe	2012	Mesken	201,965	196,969	126,968,510
+2010	Maltepe	2012	Ýbadethane	225	214	126,968,510
+2010	Maltepe	2012	Hayýr Kurumu ve Müze	212	212	126,968,510
+2010	Pendik	1835	Ticari	32,136	27,487	121,379,419
+2010	Pendik	1835	Sanayi Tesisleri	220	219	121,379,419
+2010	Pendik	1835	Resmi Kurum	7,917	7,523	121,379,419
+2010	Pendik	1835	Mesken	252,802	246,867	121,379,419
+2010	Pendik	1835	Ýbadethane	225	210	121,379,419
+2010	Pendik	1835	Hayýr Kurumu ve Müze	160	158	121,379,419
+2010	Sancaktepe	2054	Ticari	14,104	11,653	43,571,868
+2010	Sancaktepe	2054	Sanayi Tesisleri	378	378	43,571,868
+2010	Sancaktepe	2054	Resmi Kurum	2,529	2,366	43,571,868
+2010	Sancaktepe	2054	Mesken	146,871	142,672	43,571,868
+2010	Sancaktepe	2054	Ýbadethane	176	168	43,571,868
+2010	Sancaktepe	2054	Hayýr Kurumu ve Müze	69	69	43,571,868
+2010	Sarýyer	1604	Yabancý Temsilcilik	193	193	135,844,564
+2010	Sarýyer	1604	Ticari	24,947	22,947	135,844,564
+2010	Sarýyer	1604	Sanayi Tesisleri	1,033	1,033	135,844,564
+2010	Sarýyer	1604	Resmi Kurum	11,032	10,652	135,844,564
+2010	Sarýyer	1604	Mesken	148,74	143,257	135,844,564
+2010	Sarýyer	1604	Ýbadethane	197	190	135,844,564
+2010	Sarýyer	1604	Hayýr Kurumu ve Müze	139	138	135,844,564
+2010	Silivri	1622	Ticari	10,086	8,948	23,791,102
+2010	Silivri	1622	Sanayi Tesisleri	493	493	23,791,102
+2010	Silivri	1622	Resmi Kurum	7,034	7,076	23,791,102
+2010	Silivri	1622	Mesken	84,719	78,26	23,791,102
+2010	Silivri	1622	Ýbadethane	58	56	23,791,102
+2010	Sultanbeyli	2014	Ticari	8,948	5,998	28,280,203
+2010	Sultanbeyli	2014	Sanayi Tesisleri	24	24	28,280,203
+2010	Sultanbeyli	2014	Resmi Kurum	2,075	1,98	28,280,203
+2010	Sultanbeyli	2014	Mesken	91,136	88,986	28,280,203
+2010	Sultanbeyli	2014	Ýbadethane	223	208	28,280,203
+2010	Sultanbeyli	2014	Hayýr Kurumu ve Müze	17	16	28,280,203
+2010	Sultangazi	2055	Ticari	11,383	8,475	77,835,676
+2010	Sultangazi	2055	Sanayi Tesisleri	149	149	77,835,676
+2010	Sultangazi	2055	Resmi Kurum	2,869	2,712	77,835,676
+2010	Sultangazi	2055	Mesken	158,745	156,804	77,835,676
+2010	Sultangazi	2055	Ýbadethane	146	131	77,835,676
+2010	Sultangazi	2055	Hayýr Kurumu ve Müze	120	115	77,835,676
+2010	Þile	1659	Ticari	2,634	2,151	1,872,674
+2010	Þile	1659	Sanayi Tesisleri	3	3	1,872,674
+2010	Þile	1659	Resmi Kurum	1,119	941	1,872,674
+2010	Þile	1659	Mesken	21,623	20,324	1,872,674
+2010	Þile	1659	Ýbadethane	41	37	1,872,674
+2010	Þile	1659	Hayýr Kurumu ve Müze	11	10	1,872,674
+2010	Þiþli	1663	Yabancý Temsilcilik	114	114	131,712,029
+2010	Þiþli	1663	Ticari	48,171	43,068	131,712,029
+2010	Þiþli	1663	Sanayi Tesisleri	260	260	131,712,029
+2010	Þiþli	1663	Resmi Kurum	9,188	9,133	131,712,029
+2010	Þiþli	1663	Mesken	133,158	130,024	131,712,029
+2010	Þiþli	1663	Ýbadethane	156	148	131,712,029
+2010	Þiþli	1663	Hayýr Kurumu ve Müze	337	336	131,712,029
+2010	Tuzla	2015	Diðer	9		51,785,613
+2010	Tuzla	2015	Ticari	26,087	17,826	51,785,613
+2010	Tuzla	2015	Sanayi Tesisleri	717	717	51,785,613
+2010	Tuzla	2015	Resmi Kurum	5,609	5,488	51,785,613
+2010	Tuzla	2015	Mesken	103,052	97,962	51,785,613
+2010	Tuzla	2015	Ýbadethane	115	112	51,785,613
+2010	Tuzla	2015	Hayýr Kurumu ve Müze	32	32	51,785,613
+2010	Ümraniye	1852	Diðer		9	158,860,932
+2010	Ümraniye	1852	Ticari	40,873	33,423	158,860,932
+2010	Ümraniye	1852	Sanayi Tesisleri	641	641	158,860,932
+2010	Ümraniye	1852	Resmi Kurum	4,276	4,142	158,860,932
+2010	Ümraniye	1852	Mesken	251,302	246,31	158,860,932
+2010	Ümraniye	1852	Ýbadethane	316	304	158,860,932
+2010	Ümraniye	1852	Hayýr Kurumu ve Müze	233	219	158,860,932
+2010	Üsküdar	1708	Ticari	24,594	22,101	190,928,078
+2010	Üsküdar	1708	Sanayi Tesisleri	2	2	190,928,078
+2010	Üsküdar	1708	Resmi Kurum	9,211	8,828	190,928,078
+2010	Üsküdar	1708	Mesken	207,42	201,002	190,928,078
+2010	Üsküdar	1708	Ýbadethane	404	375	190,928,078
+2010	Üsküdar	1708	Hayýr Kurumu ve Müze	469	460	190,928,078
+2010	Zeytinburnu	1739	Ticari	16,093	14,498	61,318,766
+2010	Zeytinburnu	1739	Sanayi Tesisleri	89	89	61,318,766
+2010	Zeytinburnu	1739	Resmi Kurum	4,869	4,349	61,318,766
+2010	Zeytinburnu	1739	Mesken	91,864	89,15	61,318,766
+2010	Zeytinburnu	1739	Ýbadethane	95	95	61,318,766
+2010	Zeytinburnu	1739	Hayýr Kurumu ve Müze	163	92	61,318,766
+2011	Adalar	1103	Yabancý Temsilcilik	7	7	1,301,687
+2011	Adalar	1103	Ticari	756	733	1,301,687
+2011	Adalar	1103	Resmi Kurum	357	350	1,301,687
+2011	Adalar	1103	Mesken	8,456	8,298	1,301,687
+2011	Adalar	1103	Ýbadethane	9	8	1,301,687
+2011	Adalar	1103	Hayýr Kurumu ve Müze	24	24	1,301,687
+2011	Arnavutköy	2048	Ticari	31,62	28,458	22,537,600
+2011	Arnavutköy	2048	Sanayi Tesisleri	1,693	1,596	22,537,600
+2011	Arnavutköy	2048	Resmi Kurum	2,307	2,187	22,537,600
+2011	Arnavutköy	2048	Mesken	90,872	87,417	22,537,600
+2011	Arnavutköy	2048	Ýbadethane	119	107	22,537,600
+2011	Arnavutköy	2048	Hayýr Kurumu ve Müze	61	52	22,537,600
+2011	Ataþehir	2049	Ticari	27,209	24,029	153,236,850
+2011	Ataþehir	2049	Sanayi Tesisleri	93	93	153,236,850
+2011	Ataþehir	2049	Resmi Kurum	3,184	3,136	153,236,850
+2011	Ataþehir	2049	Mesken	162,043	159,459	153,236,850
+2011	Ataþehir	2049	Ýbadethane	156	146	153,236,850
+2011	Ataþehir	2049	Hayýr Kurumu ve Müze	77	44	153,236,850
+2011	Avcýlar	2003	Ticari	14,708	12,434	112,047,501
+2011	Avcýlar	2003	Sanayi Tesisleri	2,183	2,183	112,047,501
+2011	Avcýlar	2003	Resmi Kurum	5,71	5,61	112,047,501
+2011	Avcýlar	2003	Mesken	152,452	150,035	112,047,501
+2011	Avcýlar	2003	Ýbadethane	38	37	112,047,501
+2011	Avcýlar	2003	Hayýr Kurumu ve Müze	128	124	112,047,501
+2011	Baðcýlar	2004	Ticari	31,869	26,869	177,018,409
+2011	Baðcýlar	2004	Sanayi Tesisleri	891	891	177,018,409
+2011	Baðcýlar	2004	Resmi Kurum	5,755	5,734	177,018,409
+2011	Baðcýlar	2004	Mesken	228,188	223,451	177,018,409
+2011	Baðcýlar	2004	Ýbadethane	190	185	177,018,409
+2011	Baðcýlar	2004	Hayýr Kurumu ve Müze	188	184	177,018,409
+2011	Bahçelievler	2005	Ticari	27,152	24,265	206,325,550
+2011	Bahçelievler	2005	Sanayi Tesisleri	1,139	1,139	206,325,550
+2011	Bahçelievler	2005	Resmi Kurum	4,823	4,716	206,325,550
+2011	Bahçelievler	2005	Mesken	205,841	203,372	206,325,550
+2011	Bahçelievler	2005	Ýbadethane	304	300	206,325,550
+2011	Bahçelievler	2005	Hayýr Kurumu ve Müze	228	225	206,325,550
+2011	Bakýrköy	1166	Yabancý Temsilcilik	8	7	168,460,924
+2011	Bakýrköy	1166	Ticari	25,376	23,883	168,460,924
+2011	Bakýrköy	1166	Sanayi Tesisleri	231	231	168,460,924
+2011	Bakýrköy	1166	Resmi Kurum	9,755	9,551	168,460,924
+2011	Bakýrköy	1166	Mesken	102,096	100,727	168,460,924
+2011	Bakýrköy	1166	Ýbadethane	206	196	168,460,924
+2011	Bakýrköy	1166	Hayýr Kurumu ve Müze	148	135	168,460,924
+2011	Baþakþehir	2050	Diðer	1		74,187,680
+2011	Baþakþehir	2050	Ticari	39,292	19,188	74,187,680
+2011	Baþakþehir	2050	Sanayi Tesisleri	885	885	74,187,680
+2011	Baþakþehir	2050	Resmi Kurum	3,05	2,936	74,187,680
+2011	Baþakþehir	2050	Mesken	135,195	132,054	74,187,680
+2011	Baþakþehir	2050	Ýbadethane	131	120	74,187,680
+2011	Baþakþehir	2050	Hayýr Kurumu ve Müze	99	99	74,187,680
+2011	Bayrampaþa	1886	Diðer		1	84,373,972
+2011	Bayrampaþa	1886	Ticari	18,506	15,069	84,373,972
+2011	Bayrampaþa	1886	Sanayi Tesisleri	264	264	84,373,972
+2011	Bayrampaþa	1886	Resmi Kurum	2,762	2,736	84,373,972
+2011	Bayrampaþa	1886	Mesken	94,267	93,306	84,373,972
+2011	Bayrampaþa	1886	Ýbadethane	280	274	84,373,972
+2011	Bayrampaþa	1886	Hayýr Kurumu ve Müze	87	86	84,373,972
+2011	Beþiktaþ	1183	Yabancý Temsilcilik	179	179	178,617,181
+2011	Beþiktaþ	1183	Ticari	28,618	26,106	178,617,181
+2011	Beþiktaþ	1183	Sanayi Tesisleri	2,682	2,682	178,617,181
+2011	Beþiktaþ	1183	Resmi Kurum	12,669	11,438	178,617,181
+2011	Beþiktaþ	1183	Mesken	94,895	91,793	178,617,181
+2011	Beþiktaþ	1183	Ýbadethane	122	120	178,617,181
+2011	Beþiktaþ	1183	Hayýr Kurumu ve Müze	94	94	178,617,181
+2011	Beykoz	1185	Ticari	10,697	9,695	97,210,022
+2011	Beykoz	1185	Sanayi Tesisleri	228	228	97,210,022
+2011	Beykoz	1185	Resmi Kurum	3,301	3,142	97,210,022
+2011	Beykoz	1185	Mesken	92,624	88,237	97,210,022
+2011	Beykoz	1185	Ýbadethane	211	210	97,210,022
+2011	Beykoz	1185	Hayýr Kurumu ve Müze	16	16	97,210,022
+2011	Beylikdüzü	2051	Diðer	18		96,499,109
+2011	Beylikdüzü	2051	Ticari	15,131	12,765	96,499,109
+2011	Beylikdüzü	2051	Sanayi Tesisleri	457	457	96,499,109
+2011	Beylikdüzü	2051	Resmi Kurum	2,585	2,504	96,499,109
+2011	Beylikdüzü	2051	Mesken	137,838	134,605	96,499,109
+2011	Beylikdüzü	2051	Ýbadethane	88	82	96,499,109
+2011	Beylikdüzü	2051	Hayýr Kurumu ve Müze	100	96	96,499,109
+2011	Beyoðlu	1186	Diðer		18	96,414,852
+2011	Beyoðlu	1186	Yabancý Temsilcilik	475	475	96,414,852
+2011	Beyoðlu	1186	Ticari	27,473	25,943	96,414,852
+2011	Beyoðlu	1186	Sanayi Tesisleri	347	347	96,414,852
+2011	Beyoðlu	1186	Resmi Kurum	3,735	3,666	96,414,852
+2011	Beyoðlu	1186	Mesken	79,668	78,118	96,414,852
+2011	Beyoðlu	1186	Ýbadethane	181	178	96,414,852
+2011	Beyoðlu	1186	Hayýr Kurumu ve Müze	240	238	96,414,852
+2011	Büyükçekmece	1782	Ticari	12,648	9,921	82,149,585
+2011	Büyükçekmece	1782	Sanayi Tesisleri	58	58	82,149,585
+2011	Büyükçekmece	1782	Resmi Kurum	2,674	2,614	82,149,585
+2011	Büyükçekmece	1782	Mesken	116,142	109,701	82,149,585
+2011	Büyükçekmece	1782	Ýbadethane	86	81	82,149,585
+2011	Büyükçekmece	1782	Hayýr Kurumu ve Müze	103	99	82,149,585
+2011	Çatalca	1237	Ticari	2,864	1,983	16,644
+2011	Çatalca	1237	Sanayi Tesisleri	93	93	16,644
+2011	Çatalca	1237	Resmi Kurum	721	702	16,644
+2011	Çatalca	1237	Mesken	23,141	22,155	16,644
+2011	Çatalca	1237	Ýbadethane	32	32	16,644
+2011	Çatalca	1237	Hayýr Kurumu ve Müze	27	6	16,644
+2011	Çekmeköy	2052	Ticari	9,444	7,656	63,244,535
+2011	Çekmeköy	2052	Sanayi Tesisleri	121	121	63,244,535
+2011	Çekmeköy	2052	Resmi Kurum	2,654	2,631	63,244,535
+2011	Çekmeköy	2052	Mesken	101,823	97,305	63,244,535
+2011	Çekmeköy	2052	Ýbadethane	98	80	63,244,535
+2011	Çekmeköy	2052	Hayýr Kurumu ve Müze	33	33	63,244,535
+2011	Esenler	2016	Ticari	11,629	9,875	100,646,929
+2011	Esenler	2016	Sanayi Tesisleri	766	766	100,646,929
+2011	Esenler	2016	Resmi Kurum	3,374	2,692	100,646,929
+2011	Esenler	2016	Mesken	135,148	134,537	100,646,929
+2011	Esenler	2016	Ýbadethane	82	81	100,646,929
+2011	Esenler	2016	Hayýr Kurumu ve Müze	141	139	100,646,929
+2011	Esenyurt	2053	Diðer	31		110,021,587
+2011	Esenyurt	2053	Ticari	35,013	25,527	110,021,587
+2011	Esenyurt	2053	Sanayi Tesisleri	4,748	4,748	110,021,587
+2011	Esenyurt	2053	Resmi Kurum	3,219	2,988	110,021,587
+2011	Esenyurt	2053	Mesken	349,472	335,846	110,021,587
+2011	Esenyurt	2053	Ýbadethane	166	127	110,021,587
+2011	Esenyurt	2053	Hayýr Kurumu ve Müze	168	169	110,021,587
+2011	Eyüpsultan	1325	Diðer	83	31	110,431,933
+2011	Eyüpsultan	1325	Ticari	11,886	10,331	110,431,933
+2011	Eyüpsultan	1325	Sanayi Tesisleri	229	229	110,431,933
+2011	Eyüpsultan	1325	Resmi Kurum	4,147	3,888	110,431,933
+2011	Eyüpsultan	1325	Mesken	145,385	142,289	110,431,933
+2011	Eyüpsultan	1325	Ýbadethane	143	147	110,431,933
+2011	Eyüpsultan	1325	Hayýr Kurumu ve Müze	297	295	110,431,933
+2011	Fatih	1327	Yabancý Temsilcilik	20	20	175,100,069
+2011	Fatih	1327	Ticari	38,592	36,623	175,100,069
+2011	Fatih	1327	Sanayi Tesisleri	184	184	175,100,069
+2011	Fatih	1327	Resmi Kurum	18,731	15,245	175,100,069
+2011	Fatih	1327	Mesken	143,667	141,044	175,100,069
+2011	Fatih	1327	Ýbadethane	738	717	175,100,069
+2011	Fatih	1327	Hayýr Kurumu ve Müze	894	839	175,100,069
+2011	Gaziosmanpaþa	1336	Ticari	10,901	9,676	122,398,300
+2011	Gaziosmanpaþa	1336	Sanayi Tesisleri	109	109	122,398,300
+2011	Gaziosmanpaþa	1336	Resmi Kurum	1,915	1,84	122,398,300
+2011	Gaziosmanpaþa	1336	Mesken	155,852	154,082	122,398,300
+2011	Gaziosmanpaþa	1336	Ýbadethane	182	174	122,398,300
+2011	Gaziosmanpaþa	1336	Hayýr Kurumu ve Müze	257	257	122,398,300
+2011	Güngören	2010	Ticari	15,843	14,329	98,928,330
+2011	Güngören	2010	Sanayi Tesisleri	637	637	98,928,330
+2011	Güngören	2010	Resmi Kurum	1,631	1,599	98,928,330
+2011	Güngören	2010	Mesken	97,971	96,957	98,928,330
+2011	Güngören	2010	Ýbadethane	213	205	98,928,330
+2011	Güngören	2010	Hayýr Kurumu ve Müze	73	73	98,928,330
+2011	Kadýköy	1421	Ticari	31,695	28,899	366,128,899
+2011	Kadýköy	1421	Sanayi Tesisleri	42	42	366,128,899
+2011	Kadýköy	1421	Resmi Kurum	8,615	8,453	366,128,899
+2011	Kadýköy	1421	Mesken	259,619	244,007	366,128,899
+2011	Kadýköy	1421	Ýbadethane	270	251	366,128,899
+2011	Kadýköy	1421	Hayýr Kurumu ve Müze	226	222	366,128,899
+2011	Kaðýthane	1810	Yabancý Temsilcilik	8	8	125,727,449
+2011	Kaðýthane	1810	Ticari	19,064	17,1	125,727,449
+2011	Kaðýthane	1810	Sanayi Tesisleri	15	15	125,727,449
+2011	Kaðýthane	1810	Resmi Kurum	2,655	2,593	125,727,449
+2011	Kaðýthane	1810	Mesken	162,753	159,045	125,727,449
+2011	Kaðýthane	1810	Ýbadethane	299	297	125,727,449
+2011	Kaðýthane	1810	Hayýr Kurumu ve Müze	112	112	125,727,449
+2011	Kartal	1449	Ticari	15,594	13,827	156,669,589
+2011	Kartal	1449	Sanayi Tesisleri	138	138	156,669,589
+2011	Kartal	1449	Resmi Kurum	10,259	9,853	156,669,589
+2011	Kartal	1449	Mesken	185,861	181,444	156,669,589
+2011	Kartal	1449	Ýbadethane	208	183	156,669,589
+2011	Kartal	1449	Hayýr Kurumu ve Müze	263	263	156,669,589
+2011	Küçükçekmece	1823	Diðer	7		197,284,025
+2011	Küçükçekmece	1823	Ticari	20,59	17,954	197,284,025
+2011	Küçükçekmece	1823	Sanayi Tesisleri	376	376	197,284,025
+2011	Küçükçekmece	1823	Resmi Kurum	7,482	7,405	197,284,025
+2011	Küçükçekmece	1823	Mesken	273,772	270,695	197,284,025
+2011	Küçükçekmece	1823	Ýbadethane	216	212	197,284,025
+2011	Küçükçekmece	1823	Hayýr Kurumu ve Müze	344	334	197,284,025
+2011	Maltepe	2012	Diðer		7	176,261,472
+2011	Maltepe	2012	Ticari	19,294	17,511	176,261,472
+2011	Maltepe	2012	Sanayi Tesisleri	3	3	176,261,472
+2011	Maltepe	2012	Resmi Kurum	6,796	6,652	176,261,472
+2011	Maltepe	2012	Mesken	201,965	196,969	176,261,472
+2011	Maltepe	2012	Ýbadethane	225	214	176,261,472
+2011	Maltepe	2012	Hayýr Kurumu ve Müze	212	212	176,261,472
+2011	Pendik	1835	Ticari	32,136	27,487	178,954,239
+2011	Pendik	1835	Sanayi Tesisleri	220	219	178,954,239
+2011	Pendik	1835	Resmi Kurum	7,917	7,523	178,954,239
+2011	Pendik	1835	Mesken	252,802	246,867	178,954,239
+2011	Pendik	1835	Ýbadethane	225	210	178,954,239
+2011	Pendik	1835	Hayýr Kurumu ve Müze	160	158	178,954,239
+2011	Sancaktepe	2054	Ticari	14,104	11,653	68,132,569
+2011	Sancaktepe	2054	Sanayi Tesisleri	378	378	68,132,569
+2011	Sancaktepe	2054	Resmi Kurum	2,529	2,366	68,132,569
+2011	Sancaktepe	2054	Mesken	146,871	142,672	68,132,569
+2011	Sancaktepe	2054	Ýbadethane	176	168	68,132,569
+2011	Sancaktepe	2054	Hayýr Kurumu ve Müze	69	69	68,132,569
+2011	Sarýyer	1604	Yabancý Temsilcilik	193	193	174,785,571
+2011	Sarýyer	1604	Ticari	24,947	22,947	174,785,571
+2011	Sarýyer	1604	Sanayi Tesisleri	1,033	1,033	174,785,571
+2011	Sarýyer	1604	Resmi Kurum	11,032	10,652	174,785,571
+2011	Sarýyer	1604	Mesken	148,74	143,257	174,785,571
+2011	Sarýyer	1604	Ýbadethane	197	190	174,785,571
+2011	Sarýyer	1604	Hayýr Kurumu ve Müze	139	138	174,785,571
+2011	Silivri	1622	Ticari	10,086	8,948	35,696,163
+2011	Silivri	1622	Sanayi Tesisleri	493	493	35,696,163
+2011	Silivri	1622	Resmi Kurum	7,034	7,076	35,696,163
+2011	Silivri	1622	Mesken	84,719	78,26	35,696,163
+2011	Silivri	1622	Ýbadethane	58	56	35,696,163
+2011	Sultanbeyli	2014	Ticari	8,948	5,998	47,196,797
+2011	Sultanbeyli	2014	Sanayi Tesisleri	24	24	47,196,797
+2011	Sultanbeyli	2014	Resmi Kurum	2,075	1,98	47,196,797
+2011	Sultanbeyli	2014	Mesken	91,136	88,986	47,196,797
+2011	Sultanbeyli	2014	Ýbadethane	223	208	47,196,797
+2011	Sultanbeyli	2014	Hayýr Kurumu ve Müze	17	16	47,196,797
+2011	Sultangazi	2055	Ticari	11,383	8,475	112,861,315
+2011	Sultangazi	2055	Sanayi Tesisleri	149	149	112,861,315
+2011	Sultangazi	2055	Resmi Kurum	2,869	2,712	112,861,315
+2011	Sultangazi	2055	Mesken	158,745	156,804	112,861,315
+2011	Sultangazi	2055	Ýbadethane	146	131	112,861,315
+2011	Sultangazi	2055	Hayýr Kurumu ve Müze	120	115	112,861,315
+2011	Þile	1659	Ticari	2,634	2,151	2,994,197
+2011	Þile	1659	Sanayi Tesisleri	3	3	2,994,197
+2011	Þile	1659	Resmi Kurum	1,119	941	2,994,197
+2011	Þile	1659	Mesken	21,623	20,324	2,994,197
+2011	Þile	1659	Ýbadethane	41	37	2,994,197
+2011	Þile	1659	Hayýr Kurumu ve Müze	11	10	2,994,197
+2011	Þiþli	1663	Yabancý Temsilcilik	114	114	172,856,038
+2011	Þiþli	1663	Ticari	48,171	43,068	172,856,038
+2011	Þiþli	1663	Sanayi Tesisleri	260	260	172,856,038
+2011	Þiþli	1663	Resmi Kurum	9,188	9,133	172,856,038
+2011	Þiþli	1663	Mesken	133,158	130,024	172,856,038
+2011	Þiþli	1663	Ýbadethane	156	148	172,856,038
+2011	Þiþli	1663	Hayýr Kurumu ve Müze	337	336	172,856,038
+2011	Tuzla	2015	Diðer	9		75,880,850
+2011	Tuzla	2015	Ticari	26,087	17,826	75,880,850
+2011	Tuzla	2015	Sanayi Tesisleri	717	717	75,880,850
+2011	Tuzla	2015	Resmi Kurum	5,609	5,488	75,880,850
+2011	Tuzla	2015	Mesken	103,052	97,962	75,880,850
+2011	Tuzla	2015	Ýbadethane	115	112	75,880,850
+2011	Tuzla	2015	Hayýr Kurumu ve Müze	32	32	75,880,850
+2011	Ümraniye	1852	Diðer		9	226,079,854
+2011	Ümraniye	1852	Ticari	40,873	33,423	226,079,854
+2011	Ümraniye	1852	Sanayi Tesisleri	641	641	226,079,854
+2011	Ümraniye	1852	Resmi Kurum	4,276	4,142	226,079,854
+2011	Ümraniye	1852	Mesken	251,302	246,31	226,079,854
+2011	Ümraniye	1852	Ýbadethane	316	304	226,079,854
+2011	Ümraniye	1852	Hayýr Kurumu ve Müze	233	219	226,079,854
+2011	Üsküdar	1708	Ticari	24,594	22,101	251,676,743
+2011	Üsküdar	1708	Sanayi Tesisleri	2	2	251,676,743
+2011	Üsküdar	1708	Resmi Kurum	9,211	8,828	251,676,743
+2011	Üsküdar	1708	Mesken	207,42	201,002	251,676,743
+2011	Üsküdar	1708	Ýbadethane	404	375	251,676,743
+2011	Üsküdar	1708	Hayýr Kurumu ve Müze	469	460	251,676,743
+2011	Zeytinburnu	1739	Ticari	16,093	14,498	82,747,290
+2011	Zeytinburnu	1739	Sanayi Tesisleri	89	89	82,747,290
+2011	Zeytinburnu	1739	Resmi Kurum	4,869	4,349	82,747,290
+2011	Zeytinburnu	1739	Mesken	91,864	89,15	82,747,290
+2011	Zeytinburnu	1739	Ýbadethane	95	95	82,747,290
+2011	Zeytinburnu	1739	Hayýr Kurumu ve Müze	163	92	82,747,290
+2012	Adalar	1103	Yabancý Temsilcilik	7	7	1,483,502
+2012	Adalar	1103	Ticari	756	733	1,483,502
+2012	Adalar	1103	Resmi Kurum	357	350	1,483,502
+2012	Adalar	1103	Mesken	8,456	8,298	1,483,502
+2012	Adalar	1103	Ýbadethane	9	8	1,483,502
+2012	Adalar	1103	Hayýr Kurumu ve Müze	24	24	1,483,502
+2012	Arnavutköy	2048	Ticari	31,62	28,458	25,464,458
+2012	Arnavutköy	2048	Sanayi Tesisleri	1,693	1,596	25,464,458
+2012	Arnavutköy	2048	Resmi Kurum	2,307	2,187	25,464,458
+2012	Arnavutköy	2048	Mesken	90,872	87,417	25,464,458
+2012	Arnavutköy	2048	Ýbadethane	119	107	25,464,458
+2012	Arnavutköy	2048	Hayýr Kurumu ve Müze	61	52	25,464,458
+2012	Ataþehir	2049	Ticari	27,209	24,029	141,487,996
+2012	Ataþehir	2049	Sanayi Tesisleri	93	93	141,487,996
+2012	Ataþehir	2049	Resmi Kurum	3,184	3,136	141,487,996
+2012	Ataþehir	2049	Mesken	162,043	159,459	141,487,996
+2012	Ataþehir	2049	Ýbadethane	156	146	141,487,996
+2012	Ataþehir	2049	Hayýr Kurumu ve Müze	77	44	141,487,996
+2012	Avcýlar	2003	Ticari	14,708	12,434	103,705,305
+2012	Avcýlar	2003	Sanayi Tesisleri	2,183	2,183	103,705,305
+2012	Avcýlar	2003	Resmi Kurum	5,71	5,61	103,705,305
+2012	Avcýlar	2003	Mesken	152,452	150,035	103,705,305
+2012	Avcýlar	2003	Ýbadethane	38	37	103,705,305
+2012	Avcýlar	2003	Hayýr Kurumu ve Müze	128	124	103,705,305
+2012	Baðcýlar	2004	Ticari	31,869	26,869	167,938,554
+2012	Baðcýlar	2004	Sanayi Tesisleri	891	891	167,938,554
+2012	Baðcýlar	2004	Resmi Kurum	5,755	5,734	167,938,554
+2012	Baðcýlar	2004	Mesken	228,188	223,451	167,938,554
+2012	Baðcýlar	2004	Ýbadethane	190	185	167,938,554
+2012	Baðcýlar	2004	Hayýr Kurumu ve Müze	188	184	167,938,554
+2012	Bahçelievler	2005	Ticari	27,152	24,265	188,877,849
+2012	Bahçelievler	2005	Sanayi Tesisleri	1,139	1,139	188,877,849
+2012	Bahçelievler	2005	Resmi Kurum	4,823	4,716	188,877,849
+2012	Bahçelievler	2005	Mesken	205,841	203,372	188,877,849
+2012	Bahçelievler	2005	Ýbadethane	304	300	188,877,849
+2012	Bahçelievler	2005	Hayýr Kurumu ve Müze	228	225	188,877,849
+2012	Bakýrköy	1166	Yabancý Temsilcilik	8	7	146,129,012
+2012	Bakýrköy	1166	Ticari	25,376	23,883	146,129,012
+2012	Bakýrköy	1166	Sanayi Tesisleri	231	231	146,129,012
+2012	Bakýrköy	1166	Resmi Kurum	9,755	9,551	146,129,012
+2012	Bakýrköy	1166	Mesken	102,096	100,727	146,129,012
+2012	Bakýrköy	1166	Ýbadethane	206	196	146,129,012
+2012	Bakýrköy	1166	Hayýr Kurumu ve Müze	148	135	146,129,012
+2012	Baþakþehir	2050	Diðer	1		80,261,831
+2012	Baþakþehir	2050	Ticari	39,292	19,188	80,261,831
+2012	Baþakþehir	2050	Sanayi Tesisleri	885	885	80,261,831
+2012	Baþakþehir	2050	Resmi Kurum	3,05	2,936	80,261,831
+2012	Baþakþehir	2050	Mesken	135,195	132,054	80,261,831
+2012	Baþakþehir	2050	Ýbadethane	131	120	80,261,831
+2012	Baþakþehir	2050	Hayýr Kurumu ve Müze	99	99	80,261,831
+2012	Bayrampaþa	1886	Diðer		1	79,412,394
+2012	Bayrampaþa	1886	Ticari	18,506	15,069	79,412,394
+2012	Bayrampaþa	1886	Sanayi Tesisleri	264	264	79,412,394
+2012	Bayrampaþa	1886	Resmi Kurum	2,762	2,736	79,412,394
+2012	Bayrampaþa	1886	Mesken	94,267	93,306	79,412,394
+2012	Bayrampaþa	1886	Ýbadethane	280	274	79,412,394
+2012	Bayrampaþa	1886	Hayýr Kurumu ve Müze	87	86	79,412,394
+2012	Beþiktaþ	1183	Yabancý Temsilcilik	179	179	154,752,698
+2012	Beþiktaþ	1183	Ticari	28,618	26,106	154,752,698
+2012	Beþiktaþ	1183	Sanayi Tesisleri	2,682	2,682	154,752,698
+2012	Beþiktaþ	1183	Resmi Kurum	12,669	11,438	154,752,698
+2012	Beþiktaþ	1183	Mesken	94,895	91,793	154,752,698
+2012	Beþiktaþ	1183	Ýbadethane	122	120	154,752,698
+2012	Beþiktaþ	1183	Hayýr Kurumu ve Müze	94	94	154,752,698
+2012	Beykoz	1185	Ticari	10,697	9,695	90,893,910
+2012	Beykoz	1185	Sanayi Tesisleri	228	228	90,893,910
+2012	Beykoz	1185	Resmi Kurum	3,301	3,142	90,893,910
+2012	Beykoz	1185	Mesken	92,624	88,237	90,893,910
+2012	Beykoz	1185	Ýbadethane	211	210	90,893,910
+2012	Beykoz	1185	Hayýr Kurumu ve Müze	16	16	90,893,910
+2012	Beylikdüzü	2051	Diðer	18		89,919,300
+2012	Beylikdüzü	2051	Ticari	15,131	12,765	89,919,300
+2012	Beylikdüzü	2051	Sanayi Tesisleri	457	457	89,919,300
+2012	Beylikdüzü	2051	Resmi Kurum	2,585	2,504	89,919,300
+2012	Beylikdüzü	2051	Mesken	137,838	134,605	89,919,300
+2012	Beylikdüzü	2051	Ýbadethane	88	82	89,919,300
+2012	Beylikdüzü	2051	Hayýr Kurumu ve Müze	100	96	89,919,300
+2012	Beyoðlu	1186	Diðer		18	88,601,465
+2012	Beyoðlu	1186	Yabancý Temsilcilik	475	475	88,601,465
+2012	Beyoðlu	1186	Ticari	27,473	25,943	88,601,465
+2012	Beyoðlu	1186	Sanayi Tesisleri	347	347	88,601,465
+2012	Beyoðlu	1186	Resmi Kurum	3,735	3,666	88,601,465
+2012	Beyoðlu	1186	Mesken	79,668	78,118	88,601,465
+2012	Beyoðlu	1186	Ýbadethane	181	178	88,601,465
+2012	Beyoðlu	1186	Hayýr Kurumu ve Müze	240	238	88,601,465
+2012	Büyükçekmece	1782	Ticari	12,648	9,921	78,244,671
+2012	Büyükçekmece	1782	Sanayi Tesisleri	58	58	78,244,671
+2012	Büyükçekmece	1782	Resmi Kurum	2,674	2,614	78,244,671
+2012	Büyükçekmece	1782	Mesken	116,142	109,701	78,244,671
+2012	Büyükçekmece	1782	Ýbadethane	86	81	78,244,671
+2012	Büyükçekmece	1782	Hayýr Kurumu ve Müze	103	99	78,244,671
+2012	Çatalca	1237	Ticari	2,864	1,983	12,388
+2012	Çatalca	1237	Sanayi Tesisleri	93	93	12,388
+2012	Çatalca	1237	Resmi Kurum	721	702	12,388
+2012	Çatalca	1237	Mesken	23,141	22,155	12,388
+2012	Çatalca	1237	Ýbadethane	32	32	12,388
+2012	Çatalca	1237	Hayýr Kurumu ve Müze	27	6	12,388
+2012	Çekmeköy	2052	Ticari	9,444	7,656	61,904,776
+2012	Çekmeköy	2052	Sanayi Tesisleri	121	121	61,904,776
+2012	Çekmeköy	2052	Resmi Kurum	2,654	2,631	61,904,776
+2012	Çekmeköy	2052	Mesken	101,823	97,305	61,904,776
+2012	Çekmeköy	2052	Ýbadethane	98	80	61,904,776
+2012	Çekmeköy	2052	Hayýr Kurumu ve Müze	33	33	61,904,776
+2012	Esenler	2016	Ticari	11,629	9,875	95,906,449
+2012	Esenler	2016	Sanayi Tesisleri	766	766	95,906,449
+2012	Esenler	2016	Resmi Kurum	3,374	2,692	95,906,449
+2012	Esenler	2016	Mesken	135,148	134,537	95,906,449
+2012	Esenler	2016	Ýbadethane	82	81	95,906,449
+2012	Esenler	2016	Hayýr Kurumu ve Müze	141	139	95,906,449
+2012	Esenyurt	2053	Diðer	31		124,724,173
+2012	Esenyurt	2053	Ticari	35,013	25,527	124,724,173
+2012	Esenyurt	2053	Sanayi Tesisleri	4,748	4,748	124,724,173
+2012	Esenyurt	2053	Resmi Kurum	3,219	2,988	124,724,173
+2012	Esenyurt	2053	Mesken	349,472	335,846	124,724,173
+2012	Esenyurt	2053	Ýbadethane	166	127	124,724,173
+2012	Esenyurt	2053	Hayýr Kurumu ve Müze	168	169	124,724,173
+2012	Eyüpsultan	1325	Diðer	83	31	103,091,813
+2012	Eyüpsultan	1325	Ticari	11,886	10,331	103,091,813
+2012	Eyüpsultan	1325	Sanayi Tesisleri	229	229	103,091,813
+2012	Eyüpsultan	1325	Resmi Kurum	4,147	3,888	103,091,813
+2012	Eyüpsultan	1325	Mesken	145,385	142,289	103,091,813
+2012	Eyüpsultan	1325	Ýbadethane	143	147	103,091,813
+2012	Eyüpsultan	1325	Hayýr Kurumu ve Müze	297	295	103,091,813
+2012	Fatih	1327	Yabancý Temsilcilik	20	20	159,159,645
+2012	Fatih	1327	Ticari	38,592	36,623	159,159,645
+2012	Fatih	1327	Sanayi Tesisleri	184	184	159,159,645
+2012	Fatih	1327	Resmi Kurum	18,731	15,245	159,159,645
+2012	Fatih	1327	Mesken	143,667	141,044	159,159,645
+2012	Fatih	1327	Ýbadethane	738	717	159,159,645
+2012	Fatih	1327	Hayýr Kurumu ve Müze	894	839	159,159,645
+2012	Gaziosmanpaþa	1336	Ticari	10,901	9,676	115,029,999
+2012	Gaziosmanpaþa	1336	Sanayi Tesisleri	109	109	115,029,999
+2012	Gaziosmanpaþa	1336	Resmi Kurum	1,915	1,84	115,029,999
+2012	Gaziosmanpaþa	1336	Mesken	155,852	154,082	115,029,999
+2012	Gaziosmanpaþa	1336	Ýbadethane	182	174	115,029,999
+2012	Gaziosmanpaþa	1336	Hayýr Kurumu ve Müze	257	257	115,029,999
+2012	Güngören	2010	Ticari	15,843	14,329	90,731,138
+2012	Güngören	2010	Sanayi Tesisleri	637	637	90,731,138
+2012	Güngören	2010	Resmi Kurum	1,631	1,599	90,731,138
+2012	Güngören	2010	Mesken	97,971	96,957	90,731,138
+2012	Güngören	2010	Ýbadethane	213	205	90,731,138
+2012	Güngören	2010	Hayýr Kurumu ve Müze	73	73	90,731,138
+2012	Kadýköy	1421	Ticari	31,695	28,899	310,966,590
+2012	Kadýköy	1421	Sanayi Tesisleri	42	42	310,966,590
+2012	Kadýköy	1421	Resmi Kurum	8,615	8,453	310,966,590
+2012	Kadýköy	1421	Mesken	259,619	244,007	310,966,590
+2012	Kadýköy	1421	Ýbadethane	270	251	310,966,590
+2012	Kadýköy	1421	Hayýr Kurumu ve Müze	226	222	310,966,590
+2012	Kaðýthane	1810	Yabancý Temsilcilik	8	8	117,023,527
+2012	Kaðýthane	1810	Ticari	19,064	17,1	117,023,527
+2012	Kaðýthane	1810	Sanayi Tesisleri	15	15	117,023,527
+2012	Kaðýthane	1810	Resmi Kurum	2,655	2,593	117,023,527
+2012	Kaðýthane	1810	Mesken	162,753	159,045	117,023,527
+2012	Kaðýthane	1810	Ýbadethane	299	297	117,023,527
+2012	Kaðýthane	1810	Hayýr Kurumu ve Müze	112	112	117,023,527
+2012	Kartal	1449	Ticari	15,594	13,827	141,359,695
+2012	Kartal	1449	Sanayi Tesisleri	138	138	141,359,695
+2012	Kartal	1449	Resmi Kurum	10,259	9,853	141,359,695
+2012	Kartal	1449	Mesken	185,861	181,444	141,359,695
+2012	Kartal	1449	Ýbadethane	208	183	141,359,695
+2012	Kartal	1449	Hayýr Kurumu ve Müze	263	263	141,359,695
+2012	Küçükçekmece	1823	Diðer	7		184,238,488
+2012	Küçükçekmece	1823	Ticari	20,59	17,954	184,238,488
+2012	Küçükçekmece	1823	Sanayi Tesisleri	376	376	184,238,488
+2012	Küçükçekmece	1823	Resmi Kurum	7,482	7,405	184,238,488
+2012	Küçükçekmece	1823	Mesken	273,772	270,695	184,238,488
+2012	Küçükçekmece	1823	Ýbadethane	216	212	184,238,488
+2012	Küçükçekmece	1823	Hayýr Kurumu ve Müze	344	334	184,238,488
+2012	Maltepe	2012	Diðer		7	159,269,312
+2012	Maltepe	2012	Ticari	19,294	17,511	159,269,312
+2012	Maltepe	2012	Sanayi Tesisleri	3	3	159,269,312
+2012	Maltepe	2012	Resmi Kurum	6,796	6,652	159,269,312
+2012	Maltepe	2012	Mesken	201,965	196,969	159,269,312
+2012	Maltepe	2012	Ýbadethane	225	214	159,269,312
+2012	Maltepe	2012	Hayýr Kurumu ve Müze	212	212	159,269,312
+2012	Pendik	1835	Ticari	32,136	27,487	170,723,970
+2012	Pendik	1835	Sanayi Tesisleri	220	219	170,723,970
+2012	Pendik	1835	Resmi Kurum	7,917	7,523	170,723,970
+2012	Pendik	1835	Mesken	252,802	246,867	170,723,970
+2012	Pendik	1835	Ýbadethane	225	210	170,723,970
+2012	Pendik	1835	Hayýr Kurumu ve Müze	160	158	170,723,970
+2012	Sancaktepe	2054	Ticari	14,104	11,653	67,983,182
+2012	Sancaktepe	2054	Sanayi Tesisleri	378	378	67,983,182
+2012	Sancaktepe	2054	Resmi Kurum	2,529	2,366	67,983,182
+2012	Sancaktepe	2054	Mesken	146,871	142,672	67,983,182
+2012	Sancaktepe	2054	Ýbadethane	176	168	67,983,182
+2012	Sancaktepe	2054	Hayýr Kurumu ve Müze	69	69	67,983,182
+2012	Sarýyer	1604	Yabancý Temsilcilik	193	193	156,530,262
+2012	Sarýyer	1604	Ticari	24,947	22,947	156,530,262
+2012	Sarýyer	1604	Sanayi Tesisleri	1,033	1,033	156,530,262
+2012	Sarýyer	1604	Resmi Kurum	11,032	10,652	156,530,262
+2012	Sarýyer	1604	Mesken	148,74	143,257	156,530,262
+2012	Sarýyer	1604	Ýbadethane	197	190	156,530,262
+2012	Sarýyer	1604	Hayýr Kurumu ve Müze	139	138	156,530,262
+2012	Silivri	1622	Ticari	10,086	8,948	39,159,757
+2012	Silivri	1622	Sanayi Tesisleri	493	493	39,159,757
+2012	Silivri	1622	Resmi Kurum	7,034	7,076	39,159,757
+2012	Silivri	1622	Mesken	84,719	78,26	39,159,757
+2012	Silivri	1622	Ýbadethane	58	56	39,159,757
+2012	Sultanbeyli	2014	Ticari	8,948	5,998	50,644,913
+2012	Sultanbeyli	2014	Sanayi Tesisleri	24	24	50,644,913
+2012	Sultanbeyli	2014	Resmi Kurum	2,075	1,98	50,644,913
+2012	Sultanbeyli	2014	Mesken	91,136	88,986	50,644,913
+2012	Sultanbeyli	2014	Ýbadethane	223	208	50,644,913
+2012	Sultanbeyli	2014	Hayýr Kurumu ve Müze	17	16	50,644,913
+2012	Sultangazi	2055	Ticari	11,383	8,475	108,106,355
+2012	Sultangazi	2055	Sanayi Tesisleri	149	149	108,106,355
+2012	Sultangazi	2055	Resmi Kurum	2,869	2,712	108,106,355
+2012	Sultangazi	2055	Mesken	158,745	156,804	108,106,355
+2012	Sultangazi	2055	Ýbadethane	146	131	108,106,355
+2012	Sultangazi	2055	Hayýr Kurumu ve Müze	120	115	108,106,355
+2012	Þile	1659	Ticari	2,634	2,151	4,049,232
+2012	Þile	1659	Sanayi Tesisleri	3	3	4,049,232
+2012	Þile	1659	Resmi Kurum	1,119	941	4,049,232
+2012	Þile	1659	Mesken	21,623	20,324	4,049,232
+2012	Þile	1659	Ýbadethane	41	37	4,049,232
+2012	Þile	1659	Hayýr Kurumu ve Müze	11	10	4,049,232
+2012	Þiþli	1663	Yabancý Temsilcilik	114	114	155,544,381
+2012	Þiþli	1663	Ticari	48,171	43,068	155,544,381
+2012	Þiþli	1663	Sanayi Tesisleri	260	260	155,544,381
+2012	Þiþli	1663	Resmi Kurum	9,188	9,133	155,544,381
+2012	Þiþli	1663	Mesken	133,158	130,024	155,544,381
+2012	Þiþli	1663	Ýbadethane	156	148	155,544,381
+2012	Þiþli	1663	Hayýr Kurumu ve Müze	337	336	155,544,381
+2012	Tuzla	2015	Diðer	9		73,738,572
+2012	Tuzla	2015	Ticari	26,087	17,826	73,738,572
+2012	Tuzla	2015	Sanayi Tesisleri	717	717	73,738,572
+2012	Tuzla	2015	Resmi Kurum	5,609	5,488	73,738,572
+2012	Tuzla	2015	Mesken	103,052	97,962	73,738,572
+2012	Tuzla	2015	Ýbadethane	115	112	73,738,572
+2012	Tuzla	2015	Hayýr Kurumu ve Müze	32	32	73,738,572
+2012	Ümraniye	1852	Diðer		9	212,555,668
+2012	Ümraniye	1852	Ticari	40,873	33,423	212,555,668
+2012	Ümraniye	1852	Sanayi Tesisleri	641	641	212,555,668
+2012	Ümraniye	1852	Resmi Kurum	4,276	4,142	212,555,668
+2012	Ümraniye	1852	Mesken	251,302	246,31	212,555,668
+2012	Ümraniye	1852	Ýbadethane	316	304	212,555,668
+2012	Ümraniye	1852	Hayýr Kurumu ve Müze	233	219	212,555,668
+2012	Üsküdar	1708	Ticari	24,594	22,101	222,322,095
+2012	Üsküdar	1708	Sanayi Tesisleri	2	2	222,322,095
+2012	Üsküdar	1708	Resmi Kurum	9,211	8,828	222,322,095
+2012	Üsküdar	1708	Mesken	207,42	201,002	222,322,095
+2012	Üsküdar	1708	Ýbadethane	404	375	222,322,095
+2012	Üsküdar	1708	Hayýr Kurumu ve Müze	469	460	222,322,095
+2012	Zeytinburnu	1739	Ticari	16,093	14,498	76,599,156
+2012	Zeytinburnu	1739	Sanayi Tesisleri	89	89	76,599,156
+2012	Zeytinburnu	1739	Resmi Kurum	4,869	4,349	76,599,156
+2012	Zeytinburnu	1739	Mesken	91,864	89,15	76,599,156
+2012	Zeytinburnu	1739	Ýbadethane	95	95	76,599,156
+2012	Zeytinburnu	1739	Hayýr Kurumu ve Müze	163	92	76,599,156
+2013	Adalar	1103	Yabancý Temsilcilik	7	7	1,787,083
+2013	Adalar	1103	Ticari	756	733	1,787,083
+2013	Adalar	1103	Resmi Kurum	357	350	1,787,083
+2013	Adalar	1103	Mesken	8,456	8,298	1,787,083
+2013	Adalar	1103	Ýbadethane	9	8	1,787,083
+2013	Adalar	1103	Hayýr Kurumu ve Müze	24	24	1,787,083
+2013	Arnavutköy	2048	Ticari	31,62	28,458	30,702,162
+2013	Arnavutköy	2048	Sanayi Tesisleri	1,693	1,596	30,702,162
+2013	Arnavutköy	2048	Resmi Kurum	2,307	2,187	30,702,162
+2013	Arnavutköy	2048	Mesken	90,872	87,417	30,702,162
+2013	Arnavutköy	2048	Ýbadethane	119	107	30,702,162
+2013	Arnavutköy	2048	Hayýr Kurumu ve Müze	61	52	30,702,162
+2013	Ataþehir	2049	Ticari	27,209	24,029	140,499,189
+2013	Ataþehir	2049	Sanayi Tesisleri	93	93	140,499,189
+2013	Ataþehir	2049	Resmi Kurum	3,184	3,136	140,499,189
+2013	Ataþehir	2049	Mesken	162,043	159,459	140,499,189
+2013	Ataþehir	2049	Ýbadethane	156	146	140,499,189
+2013	Ataþehir	2049	Hayýr Kurumu ve Müze	77	44	140,499,189
+2013	Avcýlar	2003	Ticari	14,708	12,434	113,924,499
+2013	Avcýlar	2003	Sanayi Tesisleri	2,183	2,183	113,924,499
+2013	Avcýlar	2003	Resmi Kurum	5,71	5,61	113,924,499
+2013	Avcýlar	2003	Mesken	152,452	150,035	113,924,499
+2013	Avcýlar	2003	Ýbadethane	38	37	113,924,499
+2013	Avcýlar	2003	Hayýr Kurumu ve Müze	128	124	113,924,499
+2013	Baðcýlar	2004	Ticari	31,869	26,869	163,797,693
+2013	Baðcýlar	2004	Sanayi Tesisleri	891	891	163,797,693
+2013	Baðcýlar	2004	Resmi Kurum	5,755	5,734	163,797,693
+2013	Baðcýlar	2004	Mesken	228,188	223,451	163,797,693
+2013	Baðcýlar	2004	Ýbadethane	190	185	163,797,693
+2013	Baðcýlar	2004	Hayýr Kurumu ve Müze	188	184	163,797,693
+2013	Bahçelievler	2005	Ticari	27,152	24,265	181,716,233
+2013	Bahçelievler	2005	Sanayi Tesisleri	1,139	1,139	181,716,233
+2013	Bahçelievler	2005	Resmi Kurum	4,823	4,716	181,716,233
+2013	Bahçelievler	2005	Mesken	205,841	203,372	181,716,233
+2013	Bahçelievler	2005	Ýbadethane	304	300	181,716,233
+2013	Bahçelievler	2005	Hayýr Kurumu ve Müze	228	225	181,716,233
+2013	Bakýrköy	1166	Yabancý Temsilcilik	8	7	147,974,513
+2013	Bakýrköy	1166	Ticari	25,376	23,883	147,974,513
+2013	Bakýrköy	1166	Sanayi Tesisleri	231	231	147,974,513
+2013	Bakýrköy	1166	Resmi Kurum	9,755	9,551	147,974,513
+2013	Bakýrköy	1166	Mesken	102,096	100,727	147,974,513
+2013	Bakýrköy	1166	Ýbadethane	206	196	147,974,513
+2013	Bakýrköy	1166	Hayýr Kurumu ve Müze	148	135	147,974,513
+2013	Baþakþehir	2050	Diðer	1		92,697,916
+2013	Baþakþehir	2050	Ticari	39,292	19,188	92,697,916
+2013	Baþakþehir	2050	Sanayi Tesisleri	885	885	92,697,916
+2013	Baþakþehir	2050	Resmi Kurum	3,05	2,936	92,697,916
+2013	Baþakþehir	2050	Mesken	135,195	132,054	92,697,916
+2013	Baþakþehir	2050	Ýbadethane	131	120	92,697,916
+2013	Baþakþehir	2050	Hayýr Kurumu ve Müze	99	99	92,697,916
+2013	Bayrampaþa	1886	Diðer		1	76,426,333
+2013	Bayrampaþa	1886	Ticari	18,506	15,069	76,426,333
+2013	Bayrampaþa	1886	Sanayi Tesisleri	264	264	76,426,333
+2013	Bayrampaþa	1886	Resmi Kurum	2,762	2,736	76,426,333
+2013	Bayrampaþa	1886	Mesken	94,267	93,306	76,426,333
+2013	Bayrampaþa	1886	Ýbadethane	280	274	76,426,333
+2013	Bayrampaþa	1886	Hayýr Kurumu ve Müze	87	86	76,426,333
+2013	Beþiktaþ	1183	Yabancý Temsilcilik	179	179	142,894,872
+2013	Beþiktaþ	1183	Ticari	28,618	26,106	142,894,872
+2013	Beþiktaþ	1183	Sanayi Tesisleri	2,682	2,682	142,894,872
+2013	Beþiktaþ	1183	Resmi Kurum	12,669	11,438	142,894,872
+2013	Beþiktaþ	1183	Mesken	94,895	91,793	142,894,872
+2013	Beþiktaþ	1183	Ýbadethane	122	120	142,894,872
+2013	Beþiktaþ	1183	Hayýr Kurumu ve Müze	94	94	142,894,872
+2013	Beykoz	1185	Ticari	10,697	9,695	89,078,947
+2013	Beykoz	1185	Sanayi Tesisleri	228	228	89,078,947
+2013	Beykoz	1185	Resmi Kurum	3,301	3,142	89,078,947
+2013	Beykoz	1185	Mesken	92,624	88,237	89,078,947
+2013	Beykoz	1185	Ýbadethane	211	210	89,078,947
+2013	Beykoz	1185	Hayýr Kurumu ve Müze	16	16	89,078,947
+2013	Beylikdüzü	2051	Diðer	18		97,360,215
+2013	Beylikdüzü	2051	Ticari	15,131	12,765	97,360,215
+2013	Beylikdüzü	2051	Sanayi Tesisleri	457	457	97,360,215
+2013	Beylikdüzü	2051	Resmi Kurum	2,585	2,504	97,360,215
+2013	Beylikdüzü	2051	Mesken	137,838	134,605	97,360,215
+2013	Beylikdüzü	2051	Ýbadethane	88	82	97,360,215
+2013	Beylikdüzü	2051	Hayýr Kurumu ve Müze	100	96	97,360,215
+2013	Beyoðlu	1186	Diðer		18	84,141,492
+2013	Beyoðlu	1186	Yabancý Temsilcilik	475	475	84,141,492
+2013	Beyoðlu	1186	Ticari	27,473	25,943	84,141,492
+2013	Beyoðlu	1186	Sanayi Tesisleri	347	347	84,141,492
+2013	Beyoðlu	1186	Resmi Kurum	3,735	3,666	84,141,492
+2013	Beyoðlu	1186	Mesken	79,668	78,118	84,141,492
+2013	Beyoðlu	1186	Ýbadethane	181	178	84,141,492
+2013	Beyoðlu	1186	Hayýr Kurumu ve Müze	240	238	84,141,492
+2013	Büyükçekmece	1782	Ticari	12,648	9,921	81,412,427
+2013	Büyükçekmece	1782	Sanayi Tesisleri	58	58	81,412,427
+2013	Büyükçekmece	1782	Resmi Kurum	2,674	2,614	81,412,427
+2013	Büyükçekmece	1782	Mesken	116,142	109,701	81,412,427
+2013	Büyükçekmece	1782	Ýbadethane	86	81	81,412,427
+2013	Büyükçekmece	1782	Hayýr Kurumu ve Müze	103	99	81,412,427
+2013	Çatalca	1237	Ticari	2,864	1,983	15,468
+2013	Çatalca	1237	Sanayi Tesisleri	93	93	15,468
+2013	Çatalca	1237	Resmi Kurum	721	702	15,468
+2013	Çatalca	1237	Mesken	23,141	22,155	15,468
+2013	Çatalca	1237	Ýbadethane	32	32	15,468
+2013	Çatalca	1237	Hayýr Kurumu ve Müze	27	6	15,468
+2013	Çekmeköy	2052	Ticari	9,444	7,656	64,313,553
+2013	Çekmeköy	2052	Sanayi Tesisleri	121	121	64,313,553
+2013	Çekmeköy	2052	Resmi Kurum	2,654	2,631	64,313,553
+2013	Çekmeköy	2052	Mesken	101,823	97,305	64,313,553
+2013	Çekmeköy	2052	Ýbadethane	98	80	64,313,553
+2013	Çekmeköy	2052	Hayýr Kurumu ve Müze	33	33	64,313,553
+2013	Esenler	2016	Ticari	11,629	9,875	90,960,628
+2013	Esenler	2016	Sanayi Tesisleri	766	766	90,960,628
+2013	Esenler	2016	Resmi Kurum	3,374	2,692	90,960,628
+2013	Esenler	2016	Mesken	135,148	134,537	90,960,628
+2013	Esenler	2016	Ýbadethane	82	81	90,960,628
+2013	Esenler	2016	Hayýr Kurumu ve Müze	141	139	90,960,628
+2013	Esenyurt	2053	Diðer	31		179,763,392
+2013	Esenyurt	2053	Ticari	35,013	25,527	179,763,392
+2013	Esenyurt	2053	Sanayi Tesisleri	4,748	4,748	179,763,392
+2013	Esenyurt	2053	Resmi Kurum	3,219	2,988	179,763,392
+2013	Esenyurt	2053	Mesken	349,472	335,846	179,763,392
+2013	Esenyurt	2053	Ýbadethane	166	127	179,763,392
+2013	Esenyurt	2053	Hayýr Kurumu ve Müze	168	169	179,763,392
+2013	Eyüpsultan	1325	Diðer	83	31	108,856,368
+2013	Eyüpsultan	1325	Ticari	11,886	10,331	108,856,368
+2013	Eyüpsultan	1325	Sanayi Tesisleri	229	229	108,856,368
+2013	Eyüpsultan	1325	Resmi Kurum	4,147	3,888	108,856,368
+2013	Eyüpsultan	1325	Mesken	145,385	142,289	108,856,368
+2013	Eyüpsultan	1325	Ýbadethane	143	147	108,856,368
+2013	Eyüpsultan	1325	Hayýr Kurumu ve Müze	297	295	108,856,368
+2013	Fatih	1327	Yabancý Temsilcilik	20	20	151,377,133
+2013	Fatih	1327	Ticari	38,592	36,623	151,377,133
+2013	Fatih	1327	Sanayi Tesisleri	184	184	151,377,133
+2013	Fatih	1327	Resmi Kurum	18,731	15,245	151,377,133
+2013	Fatih	1327	Mesken	143,667	141,044	151,377,133
+2013	Fatih	1327	Ýbadethane	738	717	151,377,133
+2013	Fatih	1327	Hayýr Kurumu ve Müze	894	839	151,377,133
+2013	Gaziosmanpaþa	1336	Ticari	10,901	9,676	115,396,133
+2013	Gaziosmanpaþa	1336	Sanayi Tesisleri	109	109	115,396,133
+2013	Gaziosmanpaþa	1336	Resmi Kurum	1,915	1,84	115,396,133
+2013	Gaziosmanpaþa	1336	Mesken	155,852	154,082	115,396,133
+2013	Gaziosmanpaþa	1336	Ýbadethane	182	174	115,396,133
+2013	Gaziosmanpaþa	1336	Hayýr Kurumu ve Müze	257	257	115,396,133
+2013	Güngören	2010	Ticari	15,843	14,329	85,174,274
+2013	Güngören	2010	Sanayi Tesisleri	637	637	85,174,274
+2013	Güngören	2010	Resmi Kurum	1,631	1,599	85,174,274
+2013	Güngören	2010	Mesken	97,971	96,957	85,174,274
+2013	Güngören	2010	Ýbadethane	213	205	85,174,274
+2013	Güngören	2010	Hayýr Kurumu ve Müze	73	73	85,174,274
+2013	Kadýköy	1421	Ticari	31,695	28,899	288,303,892
+2013	Kadýköy	1421	Sanayi Tesisleri	42	42	288,303,892
+2013	Kadýköy	1421	Resmi Kurum	8,615	8,453	288,303,892
+2013	Kadýköy	1421	Mesken	259,619	244,007	288,303,892
+2013	Kadýköy	1421	Ýbadethane	270	251	288,303,892
+2013	Kadýköy	1421	Hayýr Kurumu ve Müze	226	222	288,303,892
+2013	Kaðýthane	1810	Yabancý Temsilcilik	8	8	123,837,238
+2013	Kaðýthane	1810	Ticari	19,064	17,1	123,837,238
+2013	Kaðýthane	1810	Sanayi Tesisleri	15	15	123,837,238
+2013	Kaðýthane	1810	Resmi Kurum	2,655	2,593	123,837,238
+2013	Kaðýthane	1810	Mesken	162,753	159,045	123,837,238
+2013	Kaðýthane	1810	Ýbadethane	299	297	123,837,238
+2013	Kaðýthane	1810	Hayýr Kurumu ve Müze	112	112	123,837,238
+2013	Kartal	1449	Ticari	15,594	13,827	137,595,489
+2013	Kartal	1449	Sanayi Tesisleri	138	138	137,595,489
+2013	Kartal	1449	Resmi Kurum	10,259	9,853	137,595,489
+2013	Kartal	1449	Mesken	185,861	181,444	137,595,489
+2013	Kartal	1449	Ýbadethane	208	183	137,595,489
+2013	Kartal	1449	Hayýr Kurumu ve Müze	263	263	137,595,489
+2013	Küçükçekmece	1823	Diðer	7		191,271,637
+2013	Küçükçekmece	1823	Ticari	20,59	17,954	191,271,637
+2013	Küçükçekmece	1823	Sanayi Tesisleri	376	376	191,271,637
+2013	Küçükçekmece	1823	Resmi Kurum	7,482	7,405	191,271,637
+2013	Küçükçekmece	1823	Mesken	273,772	270,695	191,271,637
+2013	Küçükçekmece	1823	Ýbadethane	216	212	191,271,637
+2013	Küçükçekmece	1823	Hayýr Kurumu ve Müze	344	334	191,271,637
+2013	Maltepe	2012	Diðer		7	151,302,280
+2013	Maltepe	2012	Ticari	19,294	17,511	151,302,280
+2013	Maltepe	2012	Sanayi Tesisleri	3	3	151,302,280
+2013	Maltepe	2012	Resmi Kurum	6,796	6,652	151,302,280
+2013	Maltepe	2012	Mesken	201,965	196,969	151,302,280
+2013	Maltepe	2012	Ýbadethane	225	214	151,302,280
+2013	Maltepe	2012	Hayýr Kurumu ve Müze	212	212	151,302,280
+2013	Pendik	1835	Ticari	32,136	27,487	219,675,538
+2013	Pendik	1835	Sanayi Tesisleri	220	219	219,675,538
+2013	Pendik	1835	Resmi Kurum	7,917	7,523	219,675,538
+2013	Pendik	1835	Mesken	252,802	246,867	219,675,538
+2013	Pendik	1835	Ýbadethane	225	210	219,675,538
+2013	Pendik	1835	Hayýr Kurumu ve Müze	160	158	219,675,538
+2013	Sancaktepe	2054	Ticari	14,104	11,653	73,917,685
+2013	Sancaktepe	2054	Sanayi Tesisleri	378	378	73,917,685
+2013	Sancaktepe	2054	Resmi Kurum	2,529	2,366	73,917,685
+2013	Sancaktepe	2054	Mesken	146,871	142,672	73,917,685
+2013	Sancaktepe	2054	Ýbadethane	176	168	73,917,685
+2013	Sancaktepe	2054	Hayýr Kurumu ve Müze	69	69	73,917,685
+2013	Sarýyer	1604	Yabancý Temsilcilik	193	193	158,190,479
+2013	Sarýyer	1604	Ticari	24,947	22,947	158,190,479
+2013	Sarýyer	1604	Sanayi Tesisleri	1,033	1,033	158,190,479
+2013	Sarýyer	1604	Resmi Kurum	11,032	10,652	158,190,479
+2013	Sarýyer	1604	Mesken	148,74	143,257	158,190,479
+2013	Sarýyer	1604	Ýbadethane	197	190	158,190,479
+2013	Sarýyer	1604	Hayýr Kurumu ve Müze	139	138	158,190,479
+2013	Silivri	1622	Ticari	10,086	8,948	48,650,277
+2013	Silivri	1622	Sanayi Tesisleri	493	493	48,650,277
+2013	Silivri	1622	Resmi Kurum	7,034	7,076	48,650,277
+2013	Silivri	1622	Mesken	84,719	78,26	48,650,277
+2013	Silivri	1622	Ýbadethane	58	56	48,650,277
+2013	Sultanbeyli	2014	Ticari	8,948	5,998	52,319,595
+2013	Sultanbeyli	2014	Sanayi Tesisleri	24	24	52,319,595
+2013	Sultanbeyli	2014	Resmi Kurum	2,075	1,98	52,319,595
+2013	Sultanbeyli	2014	Mesken	91,136	88,986	52,319,595
+2013	Sultanbeyli	2014	Ýbadethane	223	208	52,319,595
+2013	Sultanbeyli	2014	Hayýr Kurumu ve Müze	17	16	52,319,595
+2013	Sultangazi	2055	Ticari	11,383	8,475	109,883,854
+2013	Sultangazi	2055	Sanayi Tesisleri	149	149	109,883,854
+2013	Sultangazi	2055	Resmi Kurum	2,869	2,712	109,883,854
+2013	Sultangazi	2055	Mesken	158,745	156,804	109,883,854
+2013	Sultangazi	2055	Ýbadethane	146	131	109,883,854
+2013	Sultangazi	2055	Hayýr Kurumu ve Müze	120	115	109,883,854
+2013	Þile	1659	Ticari	2,634	2,151	5,567,365
+2013	Þile	1659	Sanayi Tesisleri	3	3	5,567,365
+2013	Þile	1659	Resmi Kurum	1,119	941	5,567,365
+2013	Þile	1659	Mesken	21,623	20,324	5,567,365
+2013	Þile	1659	Ýbadethane	41	37	5,567,365
+2013	Þile	1659	Hayýr Kurumu ve Müze	11	10	5,567,365
+2013	Þiþli	1663	Yabancý Temsilcilik	114	114	145,683,391
+2013	Þiþli	1663	Ticari	48,171	43,068	145,683,391
+2013	Þiþli	1663	Sanayi Tesisleri	260	260	145,683,391
+2013	Þiþli	1663	Resmi Kurum	9,188	9,133	145,683,391
+2013	Þiþli	1663	Mesken	133,158	130,024	145,683,391
+2013	Þiþli	1663	Ýbadethane	156	148	145,683,391
+2013	Þiþli	1663	Hayýr Kurumu ve Müze	337	336	145,683,391
+2013	Tuzla	2015	Diðer	9		83,757,191
+2013	Tuzla	2015	Ticari	26,087	17,826	83,757,191
+2013	Tuzla	2015	Sanayi Tesisleri	717	717	83,757,191
+2013	Tuzla	2015	Resmi Kurum	5,609	5,488	83,757,191
+2013	Tuzla	2015	Mesken	103,052	97,962	83,757,191
+2013	Tuzla	2015	Ýbadethane	115	112	83,757,191
+2013	Tuzla	2015	Hayýr Kurumu ve Müze	32	32	83,757,191
+2013	Ümraniye	1852	Diðer		9	209,308,497
+2013	Ümraniye	1852	Ticari	40,873	33,423	209,308,497
+2013	Ümraniye	1852	Sanayi Tesisleri	641	641	209,308,497
+2013	Ümraniye	1852	Resmi Kurum	4,276	4,142	209,308,497
+2013	Ümraniye	1852	Mesken	251,302	246,31	209,308,497
+2013	Ümraniye	1852	Ýbadethane	316	304	209,308,497
+2013	Ümraniye	1852	Hayýr Kurumu ve Müze	233	219	209,308,497
+2013	Üsküdar	1708	Ticari	24,594	22,101	209,716,729
+2013	Üsküdar	1708	Sanayi Tesisleri	2	2	209,716,729
+2013	Üsküdar	1708	Resmi Kurum	9,211	8,828	209,716,729
+2013	Üsküdar	1708	Mesken	207,42	201,002	209,716,729
+2013	Üsküdar	1708	Ýbadethane	404	375	209,716,729
+2013	Üsküdar	1708	Hayýr Kurumu ve Müze	469	460	209,716,729
+2013	Zeytinburnu	1739	Ticari	16,093	14,498	80,977,193
+2013	Zeytinburnu	1739	Sanayi Tesisleri	89	89	80,977,193
+2013	Zeytinburnu	1739	Resmi Kurum	4,869	4,349	80,977,193
+2013	Zeytinburnu	1739	Mesken	91,864	89,15	80,977,193
+2013	Zeytinburnu	1739	Ýbadethane	95	95	80,977,193
+2013	Zeytinburnu	1739	Hayýr Kurumu ve Müze	163	92	80,977,193
+2014	Adalar	1103	Yabancý Temsilcilik	7	7	2,157,305
+2014	Adalar	1103	Ticari	756	733	2,157,305
+2014	Adalar	1103	Resmi Kurum	357	350	2,157,305
+2014	Adalar	1103	Mesken	8,456	8,298	2,157,305
+2014	Adalar	1103	Ýbadethane	9	8	2,157,305
+2014	Adalar	1103	Hayýr Kurumu ve Müze	24	24	2,157,305
+2014	Arnavutköy	2048	Ticari	31,62	28,458	38,612,734
+2014	Arnavutköy	2048	Sanayi Tesisleri	1,693	1,596	38,612,734
+2014	Arnavutköy	2048	Resmi Kurum	2,307	2,187	38,612,734
+2014	Arnavutköy	2048	Mesken	90,872	87,417	38,612,734
+2014	Arnavutköy	2048	Ýbadethane	119	107	38,612,734
+2014	Arnavutköy	2048	Hayýr Kurumu ve Müze	61	52	38,612,734
+2014	Ataþehir	2049	Ticari	27,209	24,029	134,881,483
+2014	Ataþehir	2049	Sanayi Tesisleri	93	93	134,881,483
+2014	Ataþehir	2049	Resmi Kurum	3,184	3,136	134,881,483
+2014	Ataþehir	2049	Mesken	162,043	159,459	134,881,483
+2014	Ataþehir	2049	Ýbadethane	156	146	134,881,483
+2014	Ataþehir	2049	Hayýr Kurumu ve Müze	77	44	134,881,483
+2014	Avcýlar	2003	Ticari	14,708	12,434	122,756,688
+2014	Avcýlar	2003	Sanayi Tesisleri	2,183	2,183	122,756,688
+2014	Avcýlar	2003	Resmi Kurum	5,71	5,61	122,756,688
+2014	Avcýlar	2003	Mesken	152,452	150,035	122,756,688
+2014	Avcýlar	2003	Ýbadethane	38	37	122,756,688
+2014	Avcýlar	2003	Hayýr Kurumu ve Müze	128	124	122,756,688
+2014	Baðcýlar	2004	Ticari	31,869	26,869	169,575,665
+2014	Baðcýlar	2004	Sanayi Tesisleri	891	891	169,575,665
+2014	Baðcýlar	2004	Resmi Kurum	5,755	5,734	169,575,665
+2014	Baðcýlar	2004	Mesken	228,188	223,451	169,575,665
+2014	Baðcýlar	2004	Ýbadethane	190	185	169,575,665
+2014	Baðcýlar	2004	Hayýr Kurumu ve Müze	188	184	169,575,665
+2014	Bahçelievler	2005	Ticari	27,152	24,265	189,170,633
+2014	Bahçelievler	2005	Sanayi Tesisleri	1,139	1,139	189,170,633
+2014	Bahçelievler	2005	Resmi Kurum	4,823	4,716	189,170,633
+2014	Bahçelievler	2005	Mesken	205,841	203,372	189,170,633
+2014	Bahçelievler	2005	Ýbadethane	304	300	189,170,633
+2014	Bahçelievler	2005	Hayýr Kurumu ve Müze	228	225	189,170,633
+2014	Bakýrköy	1166	Yabancý Temsilcilik	8	7	166,270,668
+2014	Bakýrköy	1166	Ticari	25,376	23,883	166,270,668
+2014	Bakýrköy	1166	Sanayi Tesisleri	231	231	166,270,668
+2014	Bakýrköy	1166	Resmi Kurum	9,755	9,551	166,270,668
+2014	Bakýrköy	1166	Mesken	102,096	100,727	166,270,668
+2014	Bakýrköy	1166	Ýbadethane	206	196	166,270,668
+2014	Bakýrköy	1166	Hayýr Kurumu ve Müze	148	135	166,270,668
+2014	Baþakþehir	2050	Diðer	1		112,294,438
+2014	Baþakþehir	2050	Ticari	39,292	19,188	112,294,438
+2014	Baþakþehir	2050	Sanayi Tesisleri	885	885	112,294,438
+2014	Baþakþehir	2050	Resmi Kurum	3,05	2,936	112,294,438
+2014	Baþakþehir	2050	Mesken	135,195	132,054	112,294,438
+2014	Baþakþehir	2050	Ýbadethane	131	120	112,294,438
+2014	Baþakþehir	2050	Hayýr Kurumu ve Müze	99	99	112,294,438
+2014	Bayrampaþa	1886	Diðer		1	74,280,067
+2014	Bayrampaþa	1886	Ticari	18,506	15,069	74,280,067
+2014	Bayrampaþa	1886	Sanayi Tesisleri	264	264	74,280,067
+2014	Bayrampaþa	1886	Resmi Kurum	2,762	2,736	74,280,067
+2014	Bayrampaþa	1886	Mesken	94,267	93,306	74,280,067
+2014	Bayrampaþa	1886	Ýbadethane	280	274	74,280,067
+2014	Bayrampaþa	1886	Hayýr Kurumu ve Müze	87	86	74,280,067
+2014	Beþiktaþ	1183	Yabancý Temsilcilik	179	179	143,476,492
+2014	Beþiktaþ	1183	Ticari	28,618	26,106	143,476,492
+2014	Beþiktaþ	1183	Sanayi Tesisleri	2,682	2,682	143,476,492
+2014	Beþiktaþ	1183	Resmi Kurum	12,669	11,438	143,476,492
+2014	Beþiktaþ	1183	Mesken	94,895	91,793	143,476,492
+2014	Beþiktaþ	1183	Ýbadethane	122	120	143,476,492
+2014	Beþiktaþ	1183	Hayýr Kurumu ve Müze	94	94	143,476,492
+2014	Beykoz	1185	Ticari	10,697	9,695	87,943,832
+2014	Beykoz	1185	Sanayi Tesisleri	228	228	87,943,832
+2014	Beykoz	1185	Resmi Kurum	3,301	3,142	87,943,832
+2014	Beykoz	1185	Mesken	92,624	88,237	87,943,832
+2014	Beykoz	1185	Ýbadethane	211	210	87,943,832
+2014	Beykoz	1185	Hayýr Kurumu ve Müze	16	16	87,943,832
+2014	Beylikdüzü	2051	Diðer	18		117,692,510
+2014	Beylikdüzü	2051	Ticari	15,131	12,765	117,692,510
+2014	Beylikdüzü	2051	Sanayi Tesisleri	457	457	117,692,510
+2014	Beylikdüzü	2051	Resmi Kurum	2,585	2,504	117,692,510
+2014	Beylikdüzü	2051	Mesken	137,838	134,605	117,692,510
+2014	Beylikdüzü	2051	Ýbadethane	88	82	117,692,510
+2014	Beylikdüzü	2051	Hayýr Kurumu ve Müze	100	96	117,692,510
+2014	Beyoðlu	1186	Diðer		18	82,356,097
+2014	Beyoðlu	1186	Yabancý Temsilcilik	475	475	82,356,097
+2014	Beyoðlu	1186	Ticari	27,473	25,943	82,356,097
+2014	Beyoðlu	1186	Sanayi Tesisleri	347	347	82,356,097
+2014	Beyoðlu	1186	Resmi Kurum	3,735	3,666	82,356,097
+2014	Beyoðlu	1186	Mesken	79,668	78,118	82,356,097
+2014	Beyoðlu	1186	Ýbadethane	181	178	82,356,097
+2014	Beyoðlu	1186	Hayýr Kurumu ve Müze	240	238	82,356,097
+2014	Büyükçekmece	1782	Ticari	12,648	9,921	84,153,796
+2014	Büyükçekmece	1782	Sanayi Tesisleri	58	58	84,153,796
+2014	Büyükçekmece	1782	Resmi Kurum	2,674	2,614	84,153,796
+2014	Büyükçekmece	1782	Mesken	116,142	109,701	84,153,796
+2014	Büyükçekmece	1782	Ýbadethane	86	81	84,153,796
+2014	Büyükçekmece	1782	Hayýr Kurumu ve Müze	103	99	84,153,796
+2014	Çatalca	1237	Ticari	2,864	1,983	572,146
+2014	Çatalca	1237	Sanayi Tesisleri	93	93	572,146
+2014	Çatalca	1237	Resmi Kurum	721	702	572,146
+2014	Çatalca	1237	Mesken	23,141	22,155	572,146
+2014	Çatalca	1237	Ýbadethane	32	32	572,146
+2014	Çatalca	1237	Hayýr Kurumu ve Müze	27	6	572,146
+2014	Çekmeköy	2052	Ticari	9,444	7,656	67,191,752
+2014	Çekmeköy	2052	Sanayi Tesisleri	121	121	67,191,752
+2014	Çekmeköy	2052	Resmi Kurum	2,654	2,631	67,191,752
+2014	Çekmeköy	2052	Mesken	101,823	97,305	67,191,752
+2014	Çekmeköy	2052	Ýbadethane	98	80	67,191,752
+2014	Çekmeköy	2052	Hayýr Kurumu ve Müze	33	33	67,191,752
+2014	Esenler	2016	Ticari	11,629	9,875	89,251,526
+2014	Esenler	2016	Sanayi Tesisleri	766	766	89,251,526
+2014	Esenler	2016	Resmi Kurum	3,374	2,692	89,251,526
+2014	Esenler	2016	Mesken	135,148	134,537	89,251,526
+2014	Esenler	2016	Ýbadethane	82	81	89,251,526
+2014	Esenler	2016	Hayýr Kurumu ve Müze	141	139	89,251,526
+2014	Esenyurt	2053	Diðer	31		246,932,244
+2014	Esenyurt	2053	Ticari	35,013	25,527	246,932,244
+2014	Esenyurt	2053	Sanayi Tesisleri	4,748	4,748	246,932,244
+2014	Esenyurt	2053	Resmi Kurum	3,219	2,988	246,932,244
+2014	Esenyurt	2053	Mesken	349,472	335,846	246,932,244
+2014	Esenyurt	2053	Ýbadethane	166	127	246,932,244
+2014	Esenyurt	2053	Hayýr Kurumu ve Müze	168	169	246,932,244
+2014	Eyüpsultan	1325	Diðer	83	31	126,857,147
+2014	Eyüpsultan	1325	Ticari	11,886	10,331	126,857,147
+2014	Eyüpsultan	1325	Sanayi Tesisleri	229	229	126,857,147
+2014	Eyüpsultan	1325	Resmi Kurum	4,147	3,888	126,857,147
+2014	Eyüpsultan	1325	Mesken	145,385	142,289	126,857,147
+2014	Eyüpsultan	1325	Ýbadethane	143	147	126,857,147
+2014	Eyüpsultan	1325	Hayýr Kurumu ve Müze	297	295	126,857,147
+2014	Fatih	1327	Yabancý Temsilcilik	20	20	145,045,783
+2014	Fatih	1327	Ticari	38,592	36,623	145,045,783
+2014	Fatih	1327	Sanayi Tesisleri	184	184	145,045,783
+2014	Fatih	1327	Resmi Kurum	18,731	15,245	145,045,783
+2014	Fatih	1327	Mesken	143,667	141,044	145,045,783
+2014	Fatih	1327	Ýbadethane	738	717	145,045,783
+2014	Fatih	1327	Hayýr Kurumu ve Müze	894	839	145,045,783
+2014	Gaziosmanpaþa	1336	Ticari	10,901	9,676	122,178,295
+2014	Gaziosmanpaþa	1336	Sanayi Tesisleri	109	109	122,178,295
+2014	Gaziosmanpaþa	1336	Resmi Kurum	1,915	1,84	122,178,295
+2014	Gaziosmanpaþa	1336	Mesken	155,852	154,082	122,178,295
+2014	Gaziosmanpaþa	1336	Ýbadethane	182	174	122,178,295
+2014	Gaziosmanpaþa	1336	Hayýr Kurumu ve Müze	257	257	122,178,295
+2014	Güngören	2010	Ticari	15,843	14,329	83,781,953
+2014	Güngören	2010	Sanayi Tesisleri	637	637	83,781,953
+2014	Güngören	2010	Resmi Kurum	1,631	1,599	83,781,953
+2014	Güngören	2010	Mesken	97,971	96,957	83,781,953
+2014	Güngören	2010	Ýbadethane	213	205	83,781,953
+2014	Güngören	2010	Hayýr Kurumu ve Müze	73	73	83,781,953
+2014	Kadýköy	1421	Ticari	31,695	28,899	259,756,081
+2014	Kadýköy	1421	Sanayi Tesisleri	42	42	259,756,081
+2014	Kadýköy	1421	Resmi Kurum	8,615	8,453	259,756,081
+2014	Kadýköy	1421	Mesken	259,619	244,007	259,756,081
+2014	Kadýköy	1421	Ýbadethane	270	251	259,756,081
+2014	Kadýköy	1421	Hayýr Kurumu ve Müze	226	222	259,756,081
+2014	Kaðýthane	1810	Yabancý Temsilcilik	8	8	125,982,762
+2014	Kaðýthane	1810	Ticari	19,064	17,1	125,982,762
+2014	Kaðýthane	1810	Sanayi Tesisleri	15	15	125,982,762
+2014	Kaðýthane	1810	Resmi Kurum	2,655	2,593	125,982,762
+2014	Kaðýthane	1810	Mesken	162,753	159,045	125,982,762
+2014	Kaðýthane	1810	Ýbadethane	299	297	125,982,762
+2014	Kaðýthane	1810	Hayýr Kurumu ve Müze	112	112	125,982,762
+2014	Kartal	1449	Ticari	15,594	13,827	131,066,316
+2014	Kartal	1449	Sanayi Tesisleri	138	138	131,066,316
+2014	Kartal	1449	Resmi Kurum	10,259	9,853	131,066,316
+2014	Kartal	1449	Mesken	185,861	181,444	131,066,316
+2014	Kartal	1449	Ýbadethane	208	183	131,066,316
+2014	Kartal	1449	Hayýr Kurumu ve Müze	263	263	131,066,316
+2014	Küçükçekmece	1823	Diðer	7		218,465,807
+2014	Küçükçekmece	1823	Ticari	20,59	17,954	218,465,807
+2014	Küçükçekmece	1823	Sanayi Tesisleri	376	376	218,465,807
+2014	Küçükçekmece	1823	Resmi Kurum	7,482	7,405	218,465,807
+2014	Küçükçekmece	1823	Mesken	273,772	270,695	218,465,807
+2014	Küçükçekmece	1823	Ýbadethane	216	212	218,465,807
+2014	Küçükçekmece	1823	Hayýr Kurumu ve Müze	344	334	218,465,807
+2014	Maltepe	2012	Diðer		7	144,566,208
+2014	Maltepe	2012	Ticari	19,294	17,511	144,566,208
+2014	Maltepe	2012	Sanayi Tesisleri	3	3	144,566,208
+2014	Maltepe	2012	Resmi Kurum	6,796	6,652	144,566,208
+2014	Maltepe	2012	Mesken	201,965	196,969	144,566,208
+2014	Maltepe	2012	Ýbadethane	225	214	144,566,208
+2014	Maltepe	2012	Hayýr Kurumu ve Müze	212	212	144,566,208
+2014	Pendik	1835	Ticari	32,136	27,487	223,059,662
+2014	Pendik	1835	Sanayi Tesisleri	220	219	223,059,662
+2014	Pendik	1835	Resmi Kurum	7,917	7,523	223,059,662
+2014	Pendik	1835	Mesken	252,802	246,867	223,059,662
+2014	Pendik	1835	Ýbadethane	225	210	223,059,662
+2014	Pendik	1835	Hayýr Kurumu ve Müze	160	158	223,059,662
+2014	Sancaktepe	2054	Ticari	14,104	11,653	79,735,232
+2014	Sancaktepe	2054	Sanayi Tesisleri	378	378	79,735,232
+2014	Sancaktepe	2054	Resmi Kurum	2,529	2,366	79,735,232
+2014	Sancaktepe	2054	Mesken	146,871	142,672	79,735,232
+2014	Sancaktepe	2054	Ýbadethane	176	168	79,735,232
+2014	Sancaktepe	2054	Hayýr Kurumu ve Müze	69	69	79,735,232
+2014	Sarýyer	1604	Yabancý Temsilcilik	193	193	168,182,113
+2014	Sarýyer	1604	Ticari	24,947	22,947	168,182,113
+2014	Sarýyer	1604	Sanayi Tesisleri	1,033	1,033	168,182,113
+2014	Sarýyer	1604	Resmi Kurum	11,032	10,652	168,182,113
+2014	Sarýyer	1604	Mesken	148,74	143,257	168,182,113
+2014	Sarýyer	1604	Ýbadethane	197	190	168,182,113
+2014	Sarýyer	1604	Hayýr Kurumu ve Müze	139	138	168,182,113
+2014	Silivri	1622	Ticari	10,086	8,948	69,320,777
+2014	Silivri	1622	Sanayi Tesisleri	493	493	69,320,777
+2014	Silivri	1622	Resmi Kurum	7,034	7,076	69,320,777
+2014	Silivri	1622	Mesken	84,719	78,26	69,320,777
+2014	Silivri	1622	Ýbadethane	58	56	69,320,777
+2014	Sultanbeyli	2014	Ticari	8,948	5,998	53,619,492
+2014	Sultanbeyli	2014	Sanayi Tesisleri	24	24	53,619,492
+2014	Sultanbeyli	2014	Resmi Kurum	2,075	1,98	53,619,492
+2014	Sultanbeyli	2014	Mesken	91,136	88,986	53,619,492
+2014	Sultanbeyli	2014	Ýbadethane	223	208	53,619,492
+2014	Sultanbeyli	2014	Hayýr Kurumu ve Müze	17	16	53,619,492
+2014	Sultangazi	2055	Ticari	11,383	8,475	113,050,106
+2014	Sultangazi	2055	Sanayi Tesisleri	149	149	113,050,106
+2014	Sultangazi	2055	Resmi Kurum	2,869	2,712	113,050,106
+2014	Sultangazi	2055	Mesken	158,745	156,804	113,050,106
+2014	Sultangazi	2055	Ýbadethane	146	131	113,050,106
+2014	Sultangazi	2055	Hayýr Kurumu ve Müze	120	115	113,050,106
+2014	Þile	1659	Ticari	2,634	2,151	7,013,558
+2014	Þile	1659	Sanayi Tesisleri	3	3	7,013,558
+2014	Þile	1659	Resmi Kurum	1,119	941	7,013,558
+2014	Þile	1659	Mesken	21,623	20,324	7,013,558
+2014	Þile	1659	Ýbadethane	41	37	7,013,558
+2014	Þile	1659	Hayýr Kurumu ve Müze	11	10	7,013,558
+2014	Þiþli	1663	Yabancý Temsilcilik	114	114	146,476,758
+2014	Þiþli	1663	Ticari	48,171	43,068	146,476,758
+2014	Þiþli	1663	Sanayi Tesisleri	260	260	146,476,758
+2014	Þiþli	1663	Resmi Kurum	9,188	9,133	146,476,758
+2014	Þiþli	1663	Mesken	133,158	130,024	146,476,758
+2014	Þiþli	1663	Ýbadethane	156	148	146,476,758
+2014	Þiþli	1663	Hayýr Kurumu ve Müze	337	336	146,476,758
+2014	Tuzla	2015	Diðer	9		104,731,569
+2014	Tuzla	2015	Ticari	26,087	17,826	104,731,569
+2014	Tuzla	2015	Sanayi Tesisleri	717	717	104,731,569
+2014	Tuzla	2015	Resmi Kurum	5,609	5,488	104,731,569
+2014	Tuzla	2015	Mesken	103,052	97,962	104,731,569
+2014	Tuzla	2015	Ýbadethane	115	112	104,731,569
+2014	Tuzla	2015	Hayýr Kurumu ve Müze	32	32	104,731,569
+2014	Ümraniye	1852	Diðer		9	202,786,798
+2014	Ümraniye	1852	Ticari	40,873	33,423	202,786,798
+2014	Ümraniye	1852	Sanayi Tesisleri	641	641	202,786,798
+2014	Ümraniye	1852	Resmi Kurum	4,276	4,142	202,786,798
+2014	Ümraniye	1852	Mesken	251,302	246,31	202,786,798
+2014	Ümraniye	1852	Ýbadethane	316	304	202,786,798
+2014	Ümraniye	1852	Hayýr Kurumu ve Müze	233	219	202,786,798
+2014	Üsküdar	1708	Ticari	24,594	22,101	199,154,026
+2014	Üsküdar	1708	Sanayi Tesisleri	2	2	199,154,026
+2014	Üsküdar	1708	Resmi Kurum	9,211	8,828	199,154,026
+2014	Üsküdar	1708	Mesken	207,42	201,002	199,154,026
+2014	Üsküdar	1708	Ýbadethane	404	375	199,154,026
+2014	Üsküdar	1708	Hayýr Kurumu ve Müze	469	460	199,154,026
+2014	Zeytinburnu	1739	Ticari	16,093	14,498	83,259,177
+2014	Zeytinburnu	1739	Sanayi Tesisleri	89	89	83,259,177
+2014	Zeytinburnu	1739	Resmi Kurum	4,869	4,349	83,259,177
+2014	Zeytinburnu	1739	Mesken	91,864	89,15	83,259,177
+2014	Zeytinburnu	1739	Ýbadethane	95	95	83,259,177
+2014	Zeytinburnu	1739	Hayýr Kurumu ve Müze	163	92	83,259,177
+2015	Adalar	1103	Yabancý Temsilcilik	7	7	2,922,987
+2015	Adalar	1103	Ticari	756	733	2,922,987
+2015	Adalar	1103	Resmi Kurum	357	350	2,922,987
+2015	Adalar	1103	Mesken	8,456	8,298	2,922,987
+2015	Adalar	1103	Ýbadethane	9	8	2,922,987
+2015	Adalar	1103	Hayýr Kurumu ve Müze	24	24	2,922,987
+2015	Arnavutköy	2048	Ticari	31,62	28,458	48,954,838
+2015	Arnavutköy	2048	Sanayi Tesisleri	1,693	1,596	48,954,838
+2015	Arnavutköy	2048	Resmi Kurum	2,307	2,187	48,954,838
+2015	Arnavutköy	2048	Mesken	90,872	87,417	48,954,838
+2015	Arnavutköy	2048	Ýbadethane	119	107	48,954,838
+2015	Arnavutköy	2048	Hayýr Kurumu ve Müze	61	52	48,954,838
+2015	Ataþehir	2049	Ticari	27,209	24,029	159,647,825
+2015	Ataþehir	2049	Sanayi Tesisleri	93	93	159,647,825
+2015	Ataþehir	2049	Resmi Kurum	3,184	3,136	159,647,825
+2015	Ataþehir	2049	Mesken	162,043	159,459	159,647,825
+2015	Ataþehir	2049	Ýbadethane	156	146	159,647,825
+2015	Ataþehir	2049	Hayýr Kurumu ve Müze	77	44	159,647,825
+2015	Avcýlar	2003	Ticari	14,708	12,434	141,786,566
+2015	Avcýlar	2003	Sanayi Tesisleri	2,183	2,183	141,786,566
+2015	Avcýlar	2003	Resmi Kurum	5,71	5,61	141,786,566
+2015	Avcýlar	2003	Mesken	152,452	150,035	141,786,566
+2015	Avcýlar	2003	Ýbadethane	38	37	141,786,566
+2015	Avcýlar	2003	Hayýr Kurumu ve Müze	128	124	141,786,566
+2015	Baðcýlar	2004	Ticari	31,869	26,869	194,261,039
+2015	Baðcýlar	2004	Sanayi Tesisleri	891	891	194,261,039
+2015	Baðcýlar	2004	Resmi Kurum	5,755	5,734	194,261,039
+2015	Baðcýlar	2004	Mesken	228,188	223,451	194,261,039
+2015	Baðcýlar	2004	Ýbadethane	190	185	194,261,039
+2015	Baðcýlar	2004	Hayýr Kurumu ve Müze	188	184	194,261,039
+2015	Bahçelievler	2005	Ticari	27,152	24,265	208,694,168
+2015	Bahçelievler	2005	Sanayi Tesisleri	1,139	1,139	208,694,168
+2015	Bahçelievler	2005	Resmi Kurum	4,823	4,716	208,694,168
+2015	Bahçelievler	2005	Mesken	205,841	203,372	208,694,168
+2015	Bahçelievler	2005	Ýbadethane	304	300	208,694,168
+2015	Bahçelievler	2005	Hayýr Kurumu ve Müze	228	225	208,694,168
+2015	Bakýrköy	1166	Yabancý Temsilcilik	8	7	184,423,479
+2015	Bakýrköy	1166	Ticari	25,376	23,883	184,423,479
+2015	Bakýrköy	1166	Sanayi Tesisleri	231	231	184,423,479
+2015	Bakýrköy	1166	Resmi Kurum	9,755	9,551	184,423,479
+2015	Bakýrköy	1166	Mesken	102,096	100,727	184,423,479
+2015	Bakýrköy	1166	Ýbadethane	206	196	184,423,479
+2015	Bakýrköy	1166	Hayýr Kurumu ve Müze	148	135	184,423,479
+2015	Baþakþehir	2050	Diðer	1		129,906,553
+2015	Baþakþehir	2050	Ticari	39,292	19,188	129,906,553
+2015	Baþakþehir	2050	Sanayi Tesisleri	885	885	129,906,553
+2015	Baþakþehir	2050	Resmi Kurum	3,05	2,936	129,906,553
+2015	Baþakþehir	2050	Mesken	135,195	132,054	129,906,553
+2015	Baþakþehir	2050	Ýbadethane	131	120	129,906,553
+2015	Baþakþehir	2050	Hayýr Kurumu ve Müze	99	99	129,906,553
+2015	Bayrampaþa	1886	Diðer		1	85,129,585
+2015	Bayrampaþa	1886	Ticari	18,506	15,069	85,129,585
+2015	Bayrampaþa	1886	Sanayi Tesisleri	264	264	85,129,585
+2015	Bayrampaþa	1886	Resmi Kurum	2,762	2,736	85,129,585
+2015	Bayrampaþa	1886	Mesken	94,267	93,306	85,129,585
+2015	Bayrampaþa	1886	Ýbadethane	280	274	85,129,585
+2015	Bayrampaþa	1886	Hayýr Kurumu ve Müze	87	86	85,129,585
+2015	Beþiktaþ	1183	Yabancý Temsilcilik	179	179	161,214,815
+2015	Beþiktaþ	1183	Ticari	28,618	26,106	161,214,815
+2015	Beþiktaþ	1183	Sanayi Tesisleri	2,682	2,682	161,214,815
+2015	Beþiktaþ	1183	Resmi Kurum	12,669	11,438	161,214,815
+2015	Beþiktaþ	1183	Mesken	94,895	91,793	161,214,815
+2015	Beþiktaþ	1183	Ýbadethane	122	120	161,214,815
+2015	Beþiktaþ	1183	Hayýr Kurumu ve Müze	94	94	161,214,815
+2015	Beykoz	1185	Ticari	10,697	9,695	102,544,362
+2015	Beykoz	1185	Sanayi Tesisleri	228	228	102,544,362
+2015	Beykoz	1185	Resmi Kurum	3,301	3,142	102,544,362
+2015	Beykoz	1185	Mesken	92,624	88,237	102,544,362
+2015	Beykoz	1185	Ýbadethane	211	210	102,544,362
+2015	Beykoz	1185	Hayýr Kurumu ve Müze	16	16	102,544,362
+2015	Beylikdüzü	2051	Diðer	18		136,128,098
+2015	Beylikdüzü	2051	Ticari	15,131	12,765	136,128,098
+2015	Beylikdüzü	2051	Sanayi Tesisleri	457	457	136,128,098
+2015	Beylikdüzü	2051	Resmi Kurum	2,585	2,504	136,128,098
+2015	Beylikdüzü	2051	Mesken	137,838	134,605	136,128,098
+2015	Beylikdüzü	2051	Ýbadethane	88	82	136,128,098
+2015	Beylikdüzü	2051	Hayýr Kurumu ve Müze	100	96	136,128,098
+2015	Beyoðlu	1186	Diðer		18	95,010,964
+2015	Beyoðlu	1186	Yabancý Temsilcilik	475	475	95,010,964
+2015	Beyoðlu	1186	Ticari	27,473	25,943	95,010,964
+2015	Beyoðlu	1186	Sanayi Tesisleri	347	347	95,010,964
+2015	Beyoðlu	1186	Resmi Kurum	3,735	3,666	95,010,964
+2015	Beyoðlu	1186	Mesken	79,668	78,118	95,010,964
+2015	Beyoðlu	1186	Ýbadethane	181	178	95,010,964
+2015	Beyoðlu	1186	Hayýr Kurumu ve Müze	240	238	95,010,964
+2015	Büyükçekmece	1782	Ticari	12,648	9,921	96,114,099
+2015	Büyükçekmece	1782	Sanayi Tesisleri	58	58	96,114,099
+2015	Büyükçekmece	1782	Resmi Kurum	2,674	2,614	96,114,099
+2015	Büyükçekmece	1782	Mesken	116,142	109,701	96,114,099
+2015	Büyükçekmece	1782	Ýbadethane	86	81	96,114,099
+2015	Büyükçekmece	1782	Hayýr Kurumu ve Müze	103	99	96,114,099
+2015	Çatalca	1237	Ticari	2,864	1,983	1,073,865
+2015	Çatalca	1237	Sanayi Tesisleri	93	93	1,073,865
+2015	Çatalca	1237	Resmi Kurum	721	702	1,073,865
+2015	Çatalca	1237	Mesken	23,141	22,155	1,073,865
+2015	Çatalca	1237	Ýbadethane	32	32	1,073,865
+2015	Çatalca	1237	Hayýr Kurumu ve Müze	27	6	1,073,865
+2015	Çekmeköy	2052	Ticari	9,444	7,656	84,954,879
+2015	Çekmeköy	2052	Sanayi Tesisleri	121	121	84,954,879
+2015	Çekmeköy	2052	Resmi Kurum	2,654	2,631	84,954,879
+2015	Çekmeköy	2052	Mesken	101,823	97,305	84,954,879
+2015	Çekmeköy	2052	Ýbadethane	98	80	84,954,879
+2015	Çekmeköy	2052	Hayýr Kurumu ve Müze	33	33	84,954,879
+2015	Esenler	2016	Ticari	11,629	9,875	103,215,035
+2015	Esenler	2016	Sanayi Tesisleri	766	766	103,215,035
+2015	Esenler	2016	Resmi Kurum	3,374	2,692	103,215,035
+2015	Esenler	2016	Mesken	135,148	134,537	103,215,035
+2015	Esenler	2016	Ýbadethane	82	81	103,215,035
+2015	Esenler	2016	Hayýr Kurumu ve Müze	141	139	103,215,035
+2015	Esenyurt	2053	Diðer	31		289,724,713
+2015	Esenyurt	2053	Ticari	35,013	25,527	289,724,713
+2015	Esenyurt	2053	Sanayi Tesisleri	4,748	4,748	289,724,713
+2015	Esenyurt	2053	Resmi Kurum	3,219	2,988	289,724,713
+2015	Esenyurt	2053	Mesken	349,472	335,846	289,724,713
+2015	Esenyurt	2053	Ýbadethane	166	127	289,724,713
+2015	Esenyurt	2053	Hayýr Kurumu ve Müze	168	169	289,724,713
+2015	Eyüpsultan	1325	Diðer	83	31	147,665,258
+2015	Eyüpsultan	1325	Ticari	11,886	10,331	147,665,258
+2015	Eyüpsultan	1325	Sanayi Tesisleri	229	229	147,665,258
+2015	Eyüpsultan	1325	Resmi Kurum	4,147	3,888	147,665,258
+2015	Eyüpsultan	1325	Mesken	145,385	142,289	147,665,258
+2015	Eyüpsultan	1325	Ýbadethane	143	147	147,665,258
+2015	Eyüpsultan	1325	Hayýr Kurumu ve Müze	297	295	147,665,258
+2015	Fatih	1327	Yabancý Temsilcilik	20	20	162,716,941
+2015	Fatih	1327	Ticari	38,592	36,623	162,716,941
+2015	Fatih	1327	Sanayi Tesisleri	184	184	162,716,941
+2015	Fatih	1327	Resmi Kurum	18,731	15,245	162,716,941
+2015	Fatih	1327	Mesken	143,667	141,044	162,716,941
+2015	Fatih	1327	Ýbadethane	738	717	162,716,941
+2015	Fatih	1327	Hayýr Kurumu ve Müze	894	839	162,716,941
+2015	Gaziosmanpaþa	1336	Ticari	10,901	9,676	138,083,868
+2015	Gaziosmanpaþa	1336	Sanayi Tesisleri	109	109	138,083,868
+2015	Gaziosmanpaþa	1336	Resmi Kurum	1,915	1,84	138,083,868
+2015	Gaziosmanpaþa	1336	Mesken	155,852	154,082	138,083,868
+2015	Gaziosmanpaþa	1336	Ýbadethane	182	174	138,083,868
+2015	Gaziosmanpaþa	1336	Hayýr Kurumu ve Müze	257	257	138,083,868
+2015	Güngören	2010	Ticari	15,843	14,329	93,699,938
+2015	Güngören	2010	Sanayi Tesisleri	637	637	93,699,938
+2015	Güngören	2010	Resmi Kurum	1,631	1,599	93,699,938
+2015	Güngören	2010	Mesken	97,971	96,957	93,699,938
+2015	Güngören	2010	Ýbadethane	213	205	93,699,938
+2015	Güngören	2010	Hayýr Kurumu ve Müze	73	73	93,699,938
+2015	Kadýköy	1421	Ticari	31,695	28,899	289,795,797
+2015	Kadýköy	1421	Sanayi Tesisleri	42	42	289,795,797
+2015	Kadýköy	1421	Resmi Kurum	8,615	8,453	289,795,797
+2015	Kadýköy	1421	Mesken	259,619	244,007	289,795,797
+2015	Kadýköy	1421	Ýbadethane	270	251	289,795,797
+2015	Kadýköy	1421	Hayýr Kurumu ve Müze	226	222	289,795,797
+2015	Kaðýthane	1810	Yabancý Temsilcilik	8	8	139,930,984
+2015	Kaðýthane	1810	Ticari	19,064	17,1	139,930,984
+2015	Kaðýthane	1810	Sanayi Tesisleri	15	15	139,930,984
+2015	Kaðýthane	1810	Resmi Kurum	2,655	2,593	139,930,984
+2015	Kaðýthane	1810	Mesken	162,753	159,045	139,930,984
+2015	Kaðýthane	1810	Ýbadethane	299	297	139,930,984
+2015	Kaðýthane	1810	Hayýr Kurumu ve Müze	112	112	139,930,984
+2015	Kartal	1449	Ticari	15,594	13,827	156,846,657
+2015	Kartal	1449	Sanayi Tesisleri	138	138	156,846,657
+2015	Kartal	1449	Resmi Kurum	10,259	9,853	156,846,657
+2015	Kartal	1449	Mesken	185,861	181,444	156,846,657
+2015	Kartal	1449	Ýbadethane	208	183	156,846,657
+2015	Kartal	1449	Hayýr Kurumu ve Müze	263	263	156,846,657
+2015	Küçükçekmece	1823	Diðer	7		248,095,062
+2015	Küçükçekmece	1823	Ticari	20,59	17,954	248,095,062
+2015	Küçükçekmece	1823	Sanayi Tesisleri	376	376	248,095,062
+2015	Küçükçekmece	1823	Resmi Kurum	7,482	7,405	248,095,062
+2015	Küçükçekmece	1823	Mesken	273,772	270,695	248,095,062
+2015	Küçükçekmece	1823	Ýbadethane	216	212	248,095,062
+2015	Küçükçekmece	1823	Hayýr Kurumu ve Müze	344	334	248,095,062
+2015	Maltepe	2012	Diðer		7	176,764,917
+2015	Maltepe	2012	Ticari	19,294	17,511	176,764,917
+2015	Maltepe	2012	Sanayi Tesisleri	3	3	176,764,917
+2015	Maltepe	2012	Resmi Kurum	6,796	6,652	176,764,917
+2015	Maltepe	2012	Mesken	201,965	196,969	176,764,917
+2015	Maltepe	2012	Ýbadethane	225	214	176,764,917
+2015	Maltepe	2012	Hayýr Kurumu ve Müze	212	212	176,764,917
+2015	Pendik	1835	Ticari	32,136	27,487	259,781,606
+2015	Pendik	1835	Sanayi Tesisleri	220	219	259,781,606
+2015	Pendik	1835	Resmi Kurum	7,917	7,523	259,781,606
+2015	Pendik	1835	Mesken	252,802	246,867	259,781,606
+2015	Pendik	1835	Ýbadethane	225	210	259,781,606
+2015	Pendik	1835	Hayýr Kurumu ve Müze	160	158	259,781,606
+2015	Sancaktepe	2054	Ticari	14,104	11,653	102,371,922
+2015	Sancaktepe	2054	Sanayi Tesisleri	378	378	102,371,922
+2015	Sancaktepe	2054	Resmi Kurum	2,529	2,366	102,371,922
+2015	Sancaktepe	2054	Mesken	146,871	142,672	102,371,922
+2015	Sancaktepe	2054	Ýbadethane	176	168	102,371,922
+2015	Sancaktepe	2054	Hayýr Kurumu ve Müze	69	69	102,371,922
+2015	Sarýyer	1604	Yabancý Temsilcilik	193	193	184,635,307
+2015	Sarýyer	1604	Ticari	24,947	22,947	184,635,307
+2015	Sarýyer	1604	Sanayi Tesisleri	1,033	1,033	184,635,307
+2015	Sarýyer	1604	Resmi Kurum	11,032	10,652	184,635,307
+2015	Sarýyer	1604	Mesken	148,74	143,257	184,635,307
+2015	Sarýyer	1604	Ýbadethane	197	190	184,635,307
+2015	Sarýyer	1604	Hayýr Kurumu ve Müze	139	138	184,635,307
+2015	Silivri	1622	Ticari	10,086	8,948	77,453,525
+2015	Silivri	1622	Sanayi Tesisleri	493	493	77,453,525
+2015	Silivri	1622	Resmi Kurum	7,034	7,076	77,453,525
+2015	Silivri	1622	Mesken	84,719	78,26	77,453,525
+2015	Silivri	1622	Ýbadethane	58	56	77,453,525
+2015	Sultanbeyli	2014	Ticari	8,948	5,998	66,521,151
+2015	Sultanbeyli	2014	Sanayi Tesisleri	24	24	66,521,151
+2015	Sultanbeyli	2014	Resmi Kurum	2,075	1,98	66,521,151
+2015	Sultanbeyli	2014	Mesken	91,136	88,986	66,521,151
+2015	Sultanbeyli	2014	Ýbadethane	223	208	66,521,151
+2015	Sultanbeyli	2014	Hayýr Kurumu ve Müze	17	16	66,521,151
+2015	Sultangazi	2055	Ticari	11,383	8,475	132,592,819
+2015	Sultangazi	2055	Sanayi Tesisleri	149	149	132,592,819
+2015	Sultangazi	2055	Resmi Kurum	2,869	2,712	132,592,819
+2015	Sultangazi	2055	Mesken	158,745	156,804	132,592,819
+2015	Sultangazi	2055	Ýbadethane	146	131	132,592,819
+2015	Sultangazi	2055	Hayýr Kurumu ve Müze	120	115	132,592,819
+2015	Þile	1659	Ticari	2,634	2,151	10,531,688
+2015	Þile	1659	Sanayi Tesisleri	3	3	10,531,688
+2015	Þile	1659	Resmi Kurum	1,119	941	10,531,688
+2015	Þile	1659	Mesken	21,623	20,324	10,531,688
+2015	Þile	1659	Ýbadethane	41	37	10,531,688
+2015	Þile	1659	Hayýr Kurumu ve Müze	11	10	10,531,688
+2015	Þiþli	1663	Yabancý Temsilcilik	114	114	167,939,835
+2015	Þiþli	1663	Ticari	48,171	43,068	167,939,835
+2015	Þiþli	1663	Sanayi Tesisleri	260	260	167,939,835
+2015	Þiþli	1663	Resmi Kurum	9,188	9,133	167,939,835
+2015	Þiþli	1663	Mesken	133,158	130,024	167,939,835
+2015	Þiþli	1663	Ýbadethane	156	148	167,939,835
+2015	Þiþli	1663	Hayýr Kurumu ve Müze	337	336	167,939,835
+2015	Tuzla	2015	Diðer	9		140,012,944
+2015	Tuzla	2015	Ticari	26,087	17,826	140,012,944
+2015	Tuzla	2015	Sanayi Tesisleri	717	717	140,012,944
+2015	Tuzla	2015	Resmi Kurum	5,609	5,488	140,012,944
+2015	Tuzla	2015	Mesken	103,052	97,962	140,012,944
+2015	Tuzla	2015	Ýbadethane	115	112	140,012,944
+2015	Tuzla	2015	Hayýr Kurumu ve Müze	32	32	140,012,944
+2015	Ümraniye	1852	Diðer		9	243,400,145
+2015	Ümraniye	1852	Ticari	40,873	33,423	243,400,145
+2015	Ümraniye	1852	Sanayi Tesisleri	641	641	243,400,145
+2015	Ümraniye	1852	Resmi Kurum	4,276	4,142	243,400,145
+2015	Ümraniye	1852	Mesken	251,302	246,31	243,400,145
+2015	Ümraniye	1852	Ýbadethane	316	304	243,400,145
+2015	Ümraniye	1852	Hayýr Kurumu ve Müze	233	219	243,400,145
+2015	Üsküdar	1708	Ticari	24,594	22,101	228,463,329
+2015	Üsküdar	1708	Sanayi Tesisleri	2	2	228,463,329
+2015	Üsküdar	1708	Resmi Kurum	9,211	8,828	228,463,329
+2015	Üsküdar	1708	Mesken	207,42	201,002	228,463,329
+2015	Üsküdar	1708	Ýbadethane	404	375	228,463,329
+2015	Üsküdar	1708	Hayýr Kurumu ve Müze	469	460	228,463,329
+2015	Zeytinburnu	1739	Ticari	16,093	14,498	94,281,916
+2015	Zeytinburnu	1739	Sanayi Tesisleri	89	89	94,281,916
+2015	Zeytinburnu	1739	Resmi Kurum	4,869	4,349	94,281,916
+2015	Zeytinburnu	1739	Mesken	91,864	89,15	94,281,916
+2015	Zeytinburnu	1739	Ýbadethane	95	95	94,281,916
+2015	Zeytinburnu	1739	Hayýr Kurumu ve Müze	163	92	94,281,916
+2016	Adalar	1103	Yabancý Temsilcilik	7	7	5,617,081
+2016	Adalar	1103	Ticari	756	733	5,617,081
+2016	Adalar	1103	Resmi Kurum	357	350	5,617,081
+2016	Adalar	1103	Mesken	8,456	8,298	5,617,081
+2016	Adalar	1103	Ýbadethane	9	8	5,617,081
+2016	Adalar	1103	Hayýr Kurumu ve Müze	24	24	5,617,081
+2016	Arnavutköy	2048	Ticari	31,62	28,458	80,770,160
+2016	Arnavutköy	2048	Sanayi Tesisleri	1,693	1,596	80,770,160
+2016	Arnavutköy	2048	Resmi Kurum	2,307	2,187	80,770,160
+2016	Arnavutköy	2048	Mesken	90,872	87,417	80,770,160
+2016	Arnavutköy	2048	Ýbadethane	119	107	80,770,160
+2016	Arnavutköy	2048	Hayýr Kurumu ve Müze	61	52	80,770,160
+2016	Ataþehir	2049	Ticari	27,209	24,029	168,598,438
+2016	Ataþehir	2049	Sanayi Tesisleri	93	93	168,598,438
+2016	Ataþehir	2049	Resmi Kurum	3,184	3,136	168,598,438
+2016	Ataþehir	2049	Mesken	162,043	159,459	168,598,438
+2016	Ataþehir	2049	Ýbadethane	156	146	168,598,438
+2016	Ataþehir	2049	Hayýr Kurumu ve Müze	77	44	168,598,438
+2016	Avcýlar	2003	Ticari	14,708	12,434	149,037,470
+2016	Avcýlar	2003	Sanayi Tesisleri	2,183	2,183	149,037,470
+2016	Avcýlar	2003	Resmi Kurum	5,71	5,61	149,037,470
+2016	Avcýlar	2003	Mesken	152,452	150,035	149,037,470
+2016	Avcýlar	2003	Ýbadethane	38	37	149,037,470
+2016	Avcýlar	2003	Hayýr Kurumu ve Müze	128	124	149,037,470
+2016	Baðcýlar	2004	Ticari	31,869	26,869	205,140,332
+2016	Baðcýlar	2004	Sanayi Tesisleri	891	891	205,140,332
+2016	Baðcýlar	2004	Resmi Kurum	5,755	5,734	205,140,332
+2016	Baðcýlar	2004	Mesken	228,188	223,451	205,140,332
+2016	Baðcýlar	2004	Ýbadethane	190	185	205,140,332
+2016	Baðcýlar	2004	Hayýr Kurumu ve Müze	188	184	205,140,332
+2016	Bahçelievler	2005	Ticari	27,152	24,265	209,965,184
+2016	Bahçelievler	2005	Sanayi Tesisleri	1,139	1,139	209,965,184
+2016	Bahçelievler	2005	Resmi Kurum	4,823	4,716	209,965,184
+2016	Bahçelievler	2005	Mesken	205,841	203,372	209,965,184
+2016	Bahçelievler	2005	Ýbadethane	304	300	209,965,184
+2016	Bahçelievler	2005	Hayýr Kurumu ve Müze	228	225	209,965,184
+2016	Bakýrköy	1166	Yabancý Temsilcilik	8	7	190,013,635
+2016	Bakýrköy	1166	Ticari	25,376	23,883	190,013,635
+2016	Bakýrköy	1166	Sanayi Tesisleri	231	231	190,013,635
+2016	Bakýrköy	1166	Resmi Kurum	9,755	9,551	190,013,635
+2016	Bakýrköy	1166	Mesken	102,096	100,727	190,013,635
+2016	Bakýrköy	1166	Ýbadethane	206	196	190,013,635
+2016	Bakýrköy	1166	Hayýr Kurumu ve Müze	148	135	190,013,635
+2016	Baþakþehir	2050	Diðer	1		138,150,604
+2016	Baþakþehir	2050	Ticari	39,292	19,188	138,150,604
+2016	Baþakþehir	2050	Sanayi Tesisleri	885	885	138,150,604
+2016	Baþakþehir	2050	Resmi Kurum	3,05	2,936	138,150,604
+2016	Baþakþehir	2050	Mesken	135,195	132,054	138,150,604
+2016	Baþakþehir	2050	Ýbadethane	131	120	138,150,604
+2016	Baþakþehir	2050	Hayýr Kurumu ve Müze	99	99	138,150,604
+2016	Bayrampaþa	1886	Diðer		1	87,102,593
+2016	Bayrampaþa	1886	Ticari	18,506	15,069	87,102,593
+2016	Bayrampaþa	1886	Sanayi Tesisleri	264	264	87,102,593
+2016	Bayrampaþa	1886	Resmi Kurum	2,762	2,736	87,102,593
+2016	Bayrampaþa	1886	Mesken	94,267	93,306	87,102,593
+2016	Bayrampaþa	1886	Ýbadethane	280	274	87,102,593
+2016	Bayrampaþa	1886	Hayýr Kurumu ve Müze	87	86	87,102,593
+2016	Beþiktaþ	1183	Yabancý Temsilcilik	179	179	164,077,136
+2016	Beþiktaþ	1183	Ticari	28,618	26,106	164,077,136
+2016	Beþiktaþ	1183	Sanayi Tesisleri	2,682	2,682	164,077,136
+2016	Beþiktaþ	1183	Resmi Kurum	12,669	11,438	164,077,136
+2016	Beþiktaþ	1183	Mesken	94,895	91,793	164,077,136
+2016	Beþiktaþ	1183	Ýbadethane	122	120	164,077,136
+2016	Beþiktaþ	1183	Hayýr Kurumu ve Müze	94	94	164,077,136
+2016	Beykoz	1185	Ticari	10,697	9,695	104,520,533
+2016	Beykoz	1185	Sanayi Tesisleri	228	228	104,520,533
+2016	Beykoz	1185	Resmi Kurum	3,301	3,142	104,520,533
+2016	Beykoz	1185	Mesken	92,624	88,237	104,520,533
+2016	Beykoz	1185	Ýbadethane	211	210	104,520,533
+2016	Beykoz	1185	Hayýr Kurumu ve Müze	16	16	104,520,533
+2016	Beylikdüzü	2051	Diðer	18		144,896,436
+2016	Beylikdüzü	2051	Ticari	15,131	12,765	144,896,436
+2016	Beylikdüzü	2051	Sanayi Tesisleri	457	457	144,896,436
+2016	Beylikdüzü	2051	Resmi Kurum	2,585	2,504	144,896,436
+2016	Beylikdüzü	2051	Mesken	137,838	134,605	144,896,436
+2016	Beylikdüzü	2051	Ýbadethane	88	82	144,896,436
+2016	Beylikdüzü	2051	Hayýr Kurumu ve Müze	100	96	144,896,436
+2016	Beyoðlu	1186	Diðer		18	94,963,903
+2016	Beyoðlu	1186	Yabancý Temsilcilik	475	475	94,963,903
+2016	Beyoðlu	1186	Ticari	27,473	25,943	94,963,903
+2016	Beyoðlu	1186	Sanayi Tesisleri	347	347	94,963,903
+2016	Beyoðlu	1186	Resmi Kurum	3,735	3,666	94,963,903
+2016	Beyoðlu	1186	Mesken	79,668	78,118	94,963,903
+2016	Beyoðlu	1186	Ýbadethane	181	178	94,963,903
+2016	Beyoðlu	1186	Hayýr Kurumu ve Müze	240	238	94,963,903
+2016	Büyükçekmece	1782	Ticari	12,648	9,921	98,293,513
+2016	Büyükçekmece	1782	Sanayi Tesisleri	58	58	98,293,513
+2016	Büyükçekmece	1782	Resmi Kurum	2,674	2,614	98,293,513
+2016	Büyükçekmece	1782	Mesken	116,142	109,701	98,293,513
+2016	Büyükçekmece	1782	Ýbadethane	86	81	98,293,513
+2016	Büyükçekmece	1782	Hayýr Kurumu ve Müze	103	99	98,293,513
+2016	Çatalca	1237	Ticari	2,864	1,983	8,606,303
+2016	Çatalca	1237	Sanayi Tesisleri	93	93	8,606,303
+2016	Çatalca	1237	Resmi Kurum	721	702	8,606,303
+2016	Çatalca	1237	Mesken	23,141	22,155	8,606,303
+2016	Çatalca	1237	Ýbadethane	32	32	8,606,303
+2016	Çatalca	1237	Hayýr Kurumu ve Müze	27	6	8,606,303
+2016	Çekmeköy	2052	Ticari	9,444	7,656	89,681,285
+2016	Çekmeköy	2052	Sanayi Tesisleri	121	121	89,681,285
+2016	Çekmeköy	2052	Resmi Kurum	2,654	2,631	89,681,285
+2016	Çekmeköy	2052	Mesken	101,823	97,305	89,681,285
+2016	Çekmeköy	2052	Ýbadethane	98	80	89,681,285
+2016	Çekmeköy	2052	Hayýr Kurumu ve Müze	33	33	89,681,285
+2016	Esenler	2016	Ticari	11,629	9,875	105,525,464
+2016	Esenler	2016	Sanayi Tesisleri	766	766	105,525,464
+2016	Esenler	2016	Resmi Kurum	3,374	2,692	105,525,464
+2016	Esenler	2016	Mesken	135,148	134,537	105,525,464
+2016	Esenler	2016	Ýbadethane	82	81	105,525,464
+2016	Esenler	2016	Hayýr Kurumu ve Müze	141	139	105,525,464
+2016	Esenyurt	2053	Diðer	31		324,121,821
+2016	Esenyurt	2053	Ticari	35,013	25,527	324,121,821
+2016	Esenyurt	2053	Sanayi Tesisleri	4,748	4,748	324,121,821
+2016	Esenyurt	2053	Resmi Kurum	3,219	2,988	324,121,821
+2016	Esenyurt	2053	Mesken	349,472	335,846	324,121,821
+2016	Esenyurt	2053	Ýbadethane	166	127	324,121,821
+2016	Esenyurt	2053	Hayýr Kurumu ve Müze	168	169	324,121,821
+2016	Eyüpsultan	1325	Diðer	83	31	149,570,502
+2016	Eyüpsultan	1325	Ticari	11,886	10,331	149,570,502
+2016	Eyüpsultan	1325	Sanayi Tesisleri	229	229	149,570,502
+2016	Eyüpsultan	1325	Resmi Kurum	4,147	3,888	149,570,502
+2016	Eyüpsultan	1325	Mesken	145,385	142,289	149,570,502
+2016	Eyüpsultan	1325	Ýbadethane	143	147	149,570,502
+2016	Eyüpsultan	1325	Hayýr Kurumu ve Müze	297	295	149,570,502
+2016	Fatih	1327	Yabancý Temsilcilik	20	20	157,412,989
+2016	Fatih	1327	Ticari	38,592	36,623	157,412,989
+2016	Fatih	1327	Sanayi Tesisleri	184	184	157,412,989
+2016	Fatih	1327	Resmi Kurum	18,731	15,245	157,412,989
+2016	Fatih	1327	Mesken	143,667	141,044	157,412,989
+2016	Fatih	1327	Ýbadethane	738	717	157,412,989
+2016	Fatih	1327	Hayýr Kurumu ve Müze	894	839	157,412,989
+2016	Gaziosmanpaþa	1336	Ticari	10,901	9,676	145,371,835
+2016	Gaziosmanpaþa	1336	Sanayi Tesisleri	109	109	145,371,835
+2016	Gaziosmanpaþa	1336	Resmi Kurum	1,915	1,84	145,371,835
+2016	Gaziosmanpaþa	1336	Mesken	155,852	154,082	145,371,835
+2016	Gaziosmanpaþa	1336	Ýbadethane	182	174	145,371,835
+2016	Gaziosmanpaþa	1336	Hayýr Kurumu ve Müze	257	257	145,371,835
+2016	Güngören	2010	Ticari	15,843	14,329	96,537,360
+2016	Güngören	2010	Sanayi Tesisleri	637	637	96,537,360
+2016	Güngören	2010	Resmi Kurum	1,631	1,599	96,537,360
+2016	Güngören	2010	Mesken	97,971	96,957	96,537,360
+2016	Güngören	2010	Ýbadethane	213	205	96,537,360
+2016	Güngören	2010	Hayýr Kurumu ve Müze	73	73	96,537,360
+2016	Kadýköy	1421	Ticari	31,695	28,899	270,682,895
+2016	Kadýköy	1421	Sanayi Tesisleri	42	42	270,682,895
+2016	Kadýköy	1421	Resmi Kurum	8,615	8,453	270,682,895
+2016	Kadýköy	1421	Mesken	259,619	244,007	270,682,895
+2016	Kadýköy	1421	Ýbadethane	270	251	270,682,895
+2016	Kadýköy	1421	Hayýr Kurumu ve Müze	226	222	270,682,895
+2016	Kaðýthane	1810	Yabancý Temsilcilik	8	8	147,470,332
+2016	Kaðýthane	1810	Ticari	19,064	17,1	147,470,332
+2016	Kaðýthane	1810	Sanayi Tesisleri	15	15	147,470,332
+2016	Kaðýthane	1810	Resmi Kurum	2,655	2,593	147,470,332
+2016	Kaðýthane	1810	Mesken	162,753	159,045	147,470,332
+2016	Kaðýthane	1810	Ýbadethane	299	297	147,470,332
+2016	Kaðýthane	1810	Hayýr Kurumu ve Müze	112	112	147,470,332
+2016	Kartal	1449	Ticari	15,594	13,827	161,535,236
+2016	Kartal	1449	Sanayi Tesisleri	138	138	161,535,236
+2016	Kartal	1449	Resmi Kurum	10,259	9,853	161,535,236
+2016	Kartal	1449	Mesken	185,861	181,444	161,535,236
+2016	Kartal	1449	Ýbadethane	208	183	161,535,236
+2016	Kartal	1449	Hayýr Kurumu ve Müze	263	263	161,535,236
+2016	Küçükçekmece	1823	Diðer	7		260,946,252
+2016	Küçükçekmece	1823	Ticari	20,59	17,954	260,946,252
+2016	Küçükçekmece	1823	Sanayi Tesisleri	376	376	260,946,252
+2016	Küçükçekmece	1823	Resmi Kurum	7,482	7,405	260,946,252
+2016	Küçükçekmece	1823	Mesken	273,772	270,695	260,946,252
+2016	Küçükçekmece	1823	Ýbadethane	216	212	260,946,252
+2016	Küçükçekmece	1823	Hayýr Kurumu ve Müze	344	334	260,946,252
+2016	Maltepe	2012	Diðer		7	182,254,659
+2016	Maltepe	2012	Ticari	19,294	17,511	182,254,659
+2016	Maltepe	2012	Sanayi Tesisleri	3	3	182,254,659
+2016	Maltepe	2012	Resmi Kurum	6,796	6,652	182,254,659
+2016	Maltepe	2012	Mesken	201,965	196,969	182,254,659
+2016	Maltepe	2012	Ýbadethane	225	214	182,254,659
+2016	Maltepe	2012	Hayýr Kurumu ve Müze	212	212	182,254,659
+2016	Pendik	1835	Ticari	32,136	27,487	236,551,227
+2016	Pendik	1835	Sanayi Tesisleri	220	219	236,551,227
+2016	Pendik	1835	Resmi Kurum	7,917	7,523	236,551,227
+2016	Pendik	1835	Mesken	252,802	246,867	236,551,227
+2016	Pendik	1835	Ýbadethane	225	210	236,551,227
+2016	Pendik	1835	Hayýr Kurumu ve Müze	160	158	236,551,227
+2016	Sancaktepe	2054	Ticari	14,104	11,653	121,822,633
+2016	Sancaktepe	2054	Sanayi Tesisleri	378	378	121,822,633
+2016	Sancaktepe	2054	Resmi Kurum	2,529	2,366	121,822,633
+2016	Sancaktepe	2054	Mesken	146,871	142,672	121,822,633
+2016	Sancaktepe	2054	Ýbadethane	176	168	121,822,633
+2016	Sancaktepe	2054	Hayýr Kurumu ve Müze	69	69	121,822,633
+2016	Sarýyer	1604	Yabancý Temsilcilik	193	193	188,481,009
+2016	Sarýyer	1604	Ticari	24,947	22,947	188,481,009
+2016	Sarýyer	1604	Sanayi Tesisleri	1,033	1,033	188,481,009
+2016	Sarýyer	1604	Resmi Kurum	11,032	10,652	188,481,009
+2016	Sarýyer	1604	Mesken	148,74	143,257	188,481,009
+2016	Sarýyer	1604	Ýbadethane	197	190	188,481,009
+2016	Sarýyer	1604	Hayýr Kurumu ve Müze	139	138	188,481,009
+2016	Silivri	1622	Ticari	10,086	8,948	91,277,117
+2016	Silivri	1622	Sanayi Tesisleri	493	493	91,277,117
+2016	Silivri	1622	Resmi Kurum	7,034	7,076	91,277,117
+2016	Silivri	1622	Mesken	84,719	78,26	91,277,117
+2016	Silivri	1622	Ýbadethane	58	56	91,277,117
+2016	Sultanbeyli	2014	Ticari	8,948	5,998	72,039,553
+2016	Sultanbeyli	2014	Sanayi Tesisleri	24	24	72,039,553
+2016	Sultanbeyli	2014	Resmi Kurum	2,075	1,98	72,039,553
+2016	Sultanbeyli	2014	Mesken	91,136	88,986	72,039,553
+2016	Sultanbeyli	2014	Ýbadethane	223	208	72,039,553
+2016	Sultanbeyli	2014	Hayýr Kurumu ve Müze	17	16	72,039,553
+2016	Sultangazi	2055	Ticari	11,383	8,475	136,453,818
+2016	Sultangazi	2055	Sanayi Tesisleri	149	149	136,453,818
+2016	Sultangazi	2055	Resmi Kurum	2,869	2,712	136,453,818
+2016	Sultangazi	2055	Mesken	158,745	156,804	136,453,818
+2016	Sultangazi	2055	Ýbadethane	146	131	136,453,818
+2016	Sultangazi	2055	Hayýr Kurumu ve Müze	120	115	136,453,818
+2016	Þile	1659	Ticari	2,634	2,151	17,189,573
+2016	Þile	1659	Sanayi Tesisleri	3	3	17,189,573
+2016	Þile	1659	Resmi Kurum	1,119	941	17,189,573
+2016	Þile	1659	Mesken	21,623	20,324	17,189,573
+2016	Þile	1659	Ýbadethane	41	37	17,189,573
+2016	Þile	1659	Hayýr Kurumu ve Müze	11	10	17,189,573
+2016	Þiþli	1663	Yabancý Temsilcilik	114	114	168,738,500
+2016	Þiþli	1663	Ticari	48,171	43,068	168,738,500
+2016	Þiþli	1663	Sanayi Tesisleri	260	260	168,738,500
+2016	Þiþli	1663	Resmi Kurum	9,188	9,133	168,738,500
+2016	Þiþli	1663	Mesken	133,158	130,024	168,738,500
+2016	Þiþli	1663	Ýbadethane	156	148	168,738,500
+2016	Þiþli	1663	Hayýr Kurumu ve Müze	337	336	168,738,500
+2016	Tuzla	2015	Diðer	9		197,805,249
+2016	Tuzla	2015	Ticari	26,087	17,826	197,805,249
+2016	Tuzla	2015	Sanayi Tesisleri	717	717	197,805,249
+2016	Tuzla	2015	Resmi Kurum	5,609	5,488	197,805,249
+2016	Tuzla	2015	Mesken	103,052	97,962	197,805,249
+2016	Tuzla	2015	Ýbadethane	115	112	197,805,249
+2016	Tuzla	2015	Hayýr Kurumu ve Müze	32	32	197,805,249
+2016	Ümraniye	1852	Diðer		9	257,021,653
+2016	Ümraniye	1852	Ticari	40,873	33,423	257,021,653
+2016	Ümraniye	1852	Sanayi Tesisleri	641	641	257,021,653
+2016	Ümraniye	1852	Resmi Kurum	4,276	4,142	257,021,653
+2016	Ümraniye	1852	Mesken	251,302	246,31	257,021,653
+2016	Ümraniye	1852	Ýbadethane	316	304	257,021,653
+2016	Ümraniye	1852	Hayýr Kurumu ve Müze	233	219	257,021,653
+2016	Üsküdar	1708	Ticari	24,594	22,101	228,846,400
+2016	Üsküdar	1708	Sanayi Tesisleri	2	2	228,846,400
+2016	Üsküdar	1708	Resmi Kurum	9,211	8,828	228,846,400
+2016	Üsküdar	1708	Mesken	207,42	201,002	228,846,400
+2016	Üsküdar	1708	Ýbadethane	404	375	228,846,400
+2016	Üsküdar	1708	Hayýr Kurumu ve Müze	469	460	228,846,400
+2016	Zeytinburnu	1739	Ticari	16,093	14,498	94,703,330
+2016	Zeytinburnu	1739	Sanayi Tesisleri	89	89	94,703,330
+2016	Zeytinburnu	1739	Resmi Kurum	4,869	4,349	94,703,330
+2016	Zeytinburnu	1739	Mesken	91,864	89,15	94,703,330
+2016	Zeytinburnu	1739	Ýbadethane	95	95	94,703,330
+2016	Zeytinburnu	1739	Hayýr Kurumu ve Müze	163	92	94,703,330
+2017	Adalar	1103	Yabancý Temsilcilik	7	7	6,657,897
+2017	Adalar	1103	Ticari	756	733	6,657,897
+2017	Adalar	1103	Resmi Kurum	357	350	6,657,897
+2017	Adalar	1103	Mesken	8,456	8,298	6,657,897
+2017	Adalar	1103	Ýbadethane	9	8	6,657,897
+2017	Adalar	1103	Hayýr Kurumu ve Müze	24	24	6,657,897
+2017	Arnavutköy	2048	Ticari	31,62	28,458	131,882,468
+2017	Arnavutköy	2048	Sanayi Tesisleri	1,693	1,596	131,882,468
+2017	Arnavutköy	2048	Resmi Kurum	2,307	2,187	131,882,468
+2017	Arnavutköy	2048	Mesken	90,872	87,417	131,882,468
+2017	Arnavutköy	2048	Ýbadethane	119	107	131,882,468
+2017	Arnavutköy	2048	Hayýr Kurumu ve Müze	61	52	131,882,468
+2017	Ataþehir	2049	Ticari	27,209	24,029	185,980,169
+2017	Ataþehir	2049	Sanayi Tesisleri	93	93	185,980,169
+2017	Ataþehir	2049	Resmi Kurum	3,184	3,136	185,980,169
+2017	Ataþehir	2049	Mesken	162,043	159,459	185,980,169
+2017	Ataþehir	2049	Ýbadethane	156	146	185,980,169
+2017	Ataþehir	2049	Hayýr Kurumu ve Müze	77	44	185,980,169
+2017	Avcýlar	2003	Ticari	14,708	12,434	164,075,772
+2017	Avcýlar	2003	Sanayi Tesisleri	2,183	2,183	164,075,772
+2017	Avcýlar	2003	Resmi Kurum	5,71	5,61	164,075,772
+2017	Avcýlar	2003	Mesken	152,452	150,035	164,075,772
+2017	Avcýlar	2003	Ýbadethane	38	37	164,075,772
+2017	Avcýlar	2003	Hayýr Kurumu ve Müze	128	124	164,075,772
+2017	Baðcýlar	2004	Ticari	31,869	26,869	225,835,810
+2017	Baðcýlar	2004	Sanayi Tesisleri	891	891	225,835,810
+2017	Baðcýlar	2004	Resmi Kurum	5,755	5,734	225,835,810
+2017	Baðcýlar	2004	Mesken	228,188	223,451	225,835,810
+2017	Baðcýlar	2004	Ýbadethane	190	185	225,835,810
+2017	Baðcýlar	2004	Hayýr Kurumu ve Müze	188	184	225,835,810
+2017	Bahçelievler	2005	Ticari	27,152	24,265	220,608,665
+2017	Bahçelievler	2005	Sanayi Tesisleri	1,139	1,139	220,608,665
+2017	Bahçelievler	2005	Resmi Kurum	4,823	4,716	220,608,665
+2017	Bahçelievler	2005	Mesken	205,841	203,372	220,608,665
+2017	Bahçelievler	2005	Ýbadethane	304	300	220,608,665
+2017	Bahçelievler	2005	Hayýr Kurumu ve Müze	228	225	220,608,665
+2017	Bakýrköy	1166	Yabancý Temsilcilik	8	7	194,605,781
+2017	Bakýrköy	1166	Ticari	25,376	23,883	194,605,781
+2017	Bakýrköy	1166	Sanayi Tesisleri	231	231	194,605,781
+2017	Bakýrköy	1166	Resmi Kurum	9,755	9,551	194,605,781
+2017	Bakýrköy	1166	Mesken	102,096	100,727	194,605,781
+2017	Bakýrköy	1166	Ýbadethane	206	196	194,605,781
+2017	Bakýrköy	1166	Hayýr Kurumu ve Müze	148	135	194,605,781
+2017	Baþakþehir	2050	Diðer	1		161,367,486
+2017	Baþakþehir	2050	Ticari	39,292	19,188	161,367,486
+2017	Baþakþehir	2050	Sanayi Tesisleri	885	885	161,367,486
+2017	Baþakþehir	2050	Resmi Kurum	3,05	2,936	161,367,486
+2017	Baþakþehir	2050	Mesken	135,195	132,054	161,367,486
+2017	Baþakþehir	2050	Ýbadethane	131	120	161,367,486
+2017	Baþakþehir	2050	Hayýr Kurumu ve Müze	99	99	161,367,486
+2017	Bayrampaþa	1886	Diðer		1	96,290,620
+2017	Bayrampaþa	1886	Ticari	18,506	15,069	96,290,620
+2017	Bayrampaþa	1886	Sanayi Tesisleri	264	264	96,290,620
+2017	Bayrampaþa	1886	Resmi Kurum	2,762	2,736	96,290,620
+2017	Bayrampaþa	1886	Mesken	94,267	93,306	96,290,620
+2017	Bayrampaþa	1886	Ýbadethane	280	274	96,290,620
+2017	Bayrampaþa	1886	Hayýr Kurumu ve Müze	87	86	96,290,620
+2017	Beþiktaþ	1183	Yabancý Temsilcilik	179	179	174,107,059
+2017	Beþiktaþ	1183	Ticari	28,618	26,106	174,107,059
+2017	Beþiktaþ	1183	Sanayi Tesisleri	2,682	2,682	174,107,059
+2017	Beþiktaþ	1183	Resmi Kurum	12,669	11,438	174,107,059
+2017	Beþiktaþ	1183	Mesken	94,895	91,793	174,107,059
+2017	Beþiktaþ	1183	Ýbadethane	122	120	174,107,059
+2017	Beþiktaþ	1183	Hayýr Kurumu ve Müze	94	94	174,107,059
+2017	Beykoz	1185	Ticari	10,697	9,695	119,051,383
+2017	Beykoz	1185	Sanayi Tesisleri	228	228	119,051,383
+2017	Beykoz	1185	Resmi Kurum	3,301	3,142	119,051,383
+2017	Beykoz	1185	Mesken	92,624	88,237	119,051,383
+2017	Beykoz	1185	Ýbadethane	211	210	119,051,383
+2017	Beykoz	1185	Hayýr Kurumu ve Müze	16	16	119,051,383
+2017	Beylikdüzü	2051	Diðer	18		162,829,065
+2017	Beylikdüzü	2051	Ticari	15,131	12,765	162,829,065
+2017	Beylikdüzü	2051	Sanayi Tesisleri	457	457	162,829,065
+2017	Beylikdüzü	2051	Resmi Kurum	2,585	2,504	162,829,065
+2017	Beylikdüzü	2051	Mesken	137,838	134,605	162,829,065
+2017	Beylikdüzü	2051	Ýbadethane	88	82	162,829,065
+2017	Beylikdüzü	2051	Hayýr Kurumu ve Müze	100	96	162,829,065
+2017	Beyoðlu	1186	Diðer		18	103,549,357
+2017	Beyoðlu	1186	Yabancý Temsilcilik	475	475	103,549,357
+2017	Beyoðlu	1186	Ticari	27,473	25,943	103,549,357
+2017	Beyoðlu	1186	Sanayi Tesisleri	347	347	103,549,357
+2017	Beyoðlu	1186	Resmi Kurum	3,735	3,666	103,549,357
+2017	Beyoðlu	1186	Mesken	79,668	78,118	103,549,357
+2017	Beyoðlu	1186	Ýbadethane	181	178	103,549,357
+2017	Beyoðlu	1186	Hayýr Kurumu ve Müze	240	238	103,549,357
+2017	Büyükçekmece	1782	Ticari	12,648	9,921	109,291,088
+2017	Büyükçekmece	1782	Sanayi Tesisleri	58	58	109,291,088
+2017	Büyükçekmece	1782	Resmi Kurum	2,674	2,614	109,291,088
+2017	Büyükçekmece	1782	Mesken	116,142	109,701	109,291,088
+2017	Büyükçekmece	1782	Ýbadethane	86	81	109,291,088
+2017	Büyükçekmece	1782	Hayýr Kurumu ve Müze	103	99	109,291,088
+2017	Çatalca	1237	Ticari	2,864	1,983	20,258,572
+2017	Çatalca	1237	Sanayi Tesisleri	93	93	20,258,572
+2017	Çatalca	1237	Resmi Kurum	721	702	20,258,572
+2017	Çatalca	1237	Mesken	23,141	22,155	20,258,572
+2017	Çatalca	1237	Ýbadethane	32	32	20,258,572
+2017	Çatalca	1237	Hayýr Kurumu ve Müze	27	6	20,258,572
+2017	Çekmeköy	2052	Ticari	9,444	7,656	102,060,880
+2017	Çekmeköy	2052	Sanayi Tesisleri	121	121	102,060,880
+2017	Çekmeköy	2052	Resmi Kurum	2,654	2,631	102,060,880
+2017	Çekmeköy	2052	Mesken	101,823	97,305	102,060,880
+2017	Çekmeköy	2052	Ýbadethane	98	80	102,060,880
+2017	Çekmeköy	2052	Hayýr Kurumu ve Müze	33	33	102,060,880
+2017	Esenler	2016	Ticari	11,629	9,875	117,959,228
+2017	Esenler	2016	Sanayi Tesisleri	766	766	117,959,228
+2017	Esenler	2016	Resmi Kurum	3,374	2,692	117,959,228
+2017	Esenler	2016	Mesken	135,148	134,537	117,959,228
+2017	Esenler	2016	Ýbadethane	82	81	117,959,228
+2017	Esenler	2016	Hayýr Kurumu ve Müze	141	139	117,959,228
+2017	Esenyurt	2053	Diðer	31		371,901,713
+2017	Esenyurt	2053	Ticari	35,013	25,527	371,901,713
+2017	Esenyurt	2053	Sanayi Tesisleri	4,748	4,748	371,901,713
+2017	Esenyurt	2053	Resmi Kurum	3,219	2,988	371,901,713
+2017	Esenyurt	2053	Mesken	349,472	335,846	371,901,713
+2017	Esenyurt	2053	Ýbadethane	166	127	371,901,713
+2017	Esenyurt	2053	Hayýr Kurumu ve Müze	168	169	371,901,713
+2017	Eyüpsultan	1325	Diðer	83	31	162,115,033
+2017	Eyüpsultan	1325	Ticari	11,886	10,331	162,115,033
+2017	Eyüpsultan	1325	Sanayi Tesisleri	229	229	162,115,033
+2017	Eyüpsultan	1325	Resmi Kurum	4,147	3,888	162,115,033
+2017	Eyüpsultan	1325	Mesken	145,385	142,289	162,115,033
+2017	Eyüpsultan	1325	Ýbadethane	143	147	162,115,033
+2017	Eyüpsultan	1325	Hayýr Kurumu ve Müze	297	295	162,115,033
+2017	Fatih	1327	Yabancý Temsilcilik	20	20	170,948,031
+2017	Fatih	1327	Ticari	38,592	36,623	170,948,031
+2017	Fatih	1327	Sanayi Tesisleri	184	184	170,948,031
+2017	Fatih	1327	Resmi Kurum	18,731	15,245	170,948,031
+2017	Fatih	1327	Mesken	143,667	141,044	170,948,031
+2017	Fatih	1327	Ýbadethane	738	717	170,948,031
+2017	Fatih	1327	Hayýr Kurumu ve Müze	894	839	170,948,031
+2017	Gaziosmanpaþa	1336	Ticari	10,901	9,676	157,551,916
+2017	Gaziosmanpaþa	1336	Sanayi Tesisleri	109	109	157,551,916
+2017	Gaziosmanpaþa	1336	Resmi Kurum	1,915	1,84	157,551,916
+2017	Gaziosmanpaþa	1336	Mesken	155,852	154,082	157,551,916
+2017	Gaziosmanpaþa	1336	Ýbadethane	182	174	157,551,916
+2017	Gaziosmanpaþa	1336	Hayýr Kurumu ve Müze	257	257	157,551,916
+2017	Güngören	2010	Ticari	15,843	14,329	104,530,303
+2017	Güngören	2010	Sanayi Tesisleri	637	637	104,530,303
+2017	Güngören	2010	Resmi Kurum	1,631	1,599	104,530,303
+2017	Güngören	2010	Mesken	97,971	96,957	104,530,303
+2017	Güngören	2010	Ýbadethane	213	205	104,530,303
+2017	Güngören	2010	Hayýr Kurumu ve Müze	73	73	104,530,303
+2017	Kadýköy	1421	Ticari	31,695	28,899	293,328,678
+2017	Kadýköy	1421	Sanayi Tesisleri	42	42	293,328,678
+2017	Kadýköy	1421	Resmi Kurum	8,615	8,453	293,328,678
+2017	Kadýköy	1421	Mesken	259,619	244,007	293,328,678
+2017	Kadýköy	1421	Ýbadethane	270	251	293,328,678
+2017	Kadýköy	1421	Hayýr Kurumu ve Müze	226	222	293,328,678
+2017	Kaðýthane	1810	Yabancý Temsilcilik	8	8	160,546,377
+2017	Kaðýthane	1810	Ticari	19,064	17,1	160,546,377
+2017	Kaðýthane	1810	Sanayi Tesisleri	15	15	160,546,377
+2017	Kaðýthane	1810	Resmi Kurum	2,655	2,593	160,546,377
+2017	Kaðýthane	1810	Mesken	162,753	159,045	160,546,377
+2017	Kaðýthane	1810	Ýbadethane	299	297	160,546,377
+2017	Kaðýthane	1810	Hayýr Kurumu ve Müze	112	112	160,546,377
+2017	Kartal	1449	Ticari	15,594	13,827	178,300,323
+2017	Kartal	1449	Sanayi Tesisleri	138	138	178,300,323
+2017	Kartal	1449	Resmi Kurum	10,259	9,853	178,300,323
+2017	Kartal	1449	Mesken	185,861	181,444	178,300,323
+2017	Kartal	1449	Ýbadethane	208	183	178,300,323
+2017	Kartal	1449	Hayýr Kurumu ve Müze	263	263	178,300,323
+2017	Küçükçekmece	1823	Diðer	7		287,029,541
+2017	Küçükçekmece	1823	Ticari	20,59	17,954	287,029,541
+2017	Küçükçekmece	1823	Sanayi Tesisleri	376	376	287,029,541
+2017	Küçükçekmece	1823	Resmi Kurum	7,482	7,405	287,029,541
+2017	Küçükçekmece	1823	Mesken	273,772	270,695	287,029,541
+2017	Küçükçekmece	1823	Ýbadethane	216	212	287,029,541
+2017	Küçükçekmece	1823	Hayýr Kurumu ve Müze	344	334	287,029,541
+2017	Maltepe	2012	Diðer		7	201,329,830
+2017	Maltepe	2012	Ticari	19,294	17,511	201,329,830
+2017	Maltepe	2012	Sanayi Tesisleri	3	3	201,329,830
+2017	Maltepe	2012	Resmi Kurum	6,796	6,652	201,329,830
+2017	Maltepe	2012	Mesken	201,965	196,969	201,329,830
+2017	Maltepe	2012	Ýbadethane	225	214	201,329,830
+2017	Maltepe	2012	Hayýr Kurumu ve Müze	212	212	201,329,830
+2017	Pendik	1835	Ticari	32,136	27,487	310,520,264
+2017	Pendik	1835	Sanayi Tesisleri	220	219	310,520,264
+2017	Pendik	1835	Resmi Kurum	7,917	7,523	310,520,264
+2017	Pendik	1835	Mesken	252,802	246,867	310,520,264
+2017	Pendik	1835	Ýbadethane	225	210	310,520,264
+2017	Pendik	1835	Hayýr Kurumu ve Müze	160	158	310,520,264
+2017	Sancaktepe	2054	Ticari	14,104	11,653	144,138,636
+2017	Sancaktepe	2054	Sanayi Tesisleri	378	378	144,138,636
+2017	Sancaktepe	2054	Resmi Kurum	2,529	2,366	144,138,636
+2017	Sancaktepe	2054	Mesken	146,871	142,672	144,138,636
+2017	Sancaktepe	2054	Ýbadethane	176	168	144,138,636
+2017	Sancaktepe	2054	Hayýr Kurumu ve Müze	69	69	144,138,636
+2017	Sarýyer	1604	Yabancý Temsilcilik	193	193	209,908,907
+2017	Sarýyer	1604	Ticari	24,947	22,947	209,908,907
+2017	Sarýyer	1604	Sanayi Tesisleri	1,033	1,033	209,908,907
+2017	Sarýyer	1604	Resmi Kurum	11,032	10,652	209,908,907
+2017	Sarýyer	1604	Mesken	148,74	143,257	209,908,907
+2017	Sarýyer	1604	Ýbadethane	197	190	209,908,907
+2017	Sarýyer	1604	Hayýr Kurumu ve Müze	139	138	209,908,907
+2017	Silivri	1622	Ticari	10,086	8,948	105,255,923
+2017	Silivri	1622	Sanayi Tesisleri	493	493	105,255,923
+2017	Silivri	1622	Resmi Kurum	7,034	7,076	105,255,923
+2017	Silivri	1622	Mesken	84,719	78,26	105,255,923
+2017	Silivri	1622	Ýbadethane	58	56	105,255,923
+2017	Sultanbeyli	2014	Ticari	8,948	5,998	83,697,318
+2017	Sultanbeyli	2014	Sanayi Tesisleri	24	24	83,697,318
+2017	Sultanbeyli	2014	Resmi Kurum	2,075	1,98	83,697,318
+2017	Sultanbeyli	2014	Mesken	91,136	88,986	83,697,318
+2017	Sultanbeyli	2014	Ýbadethane	223	208	83,697,318
+2017	Sultanbeyli	2014	Hayýr Kurumu ve Müze	17	16	83,697,318
+2017	Sultangazi	2055	Ticari	11,383	8,475	150,919,584
+2017	Sultangazi	2055	Sanayi Tesisleri	149	149	150,919,584
+2017	Sultangazi	2055	Resmi Kurum	2,869	2,712	150,919,584
+2017	Sultangazi	2055	Mesken	158,745	156,804	150,919,584
+2017	Sultangazi	2055	Ýbadethane	146	131	150,919,584
+2017	Sultangazi	2055	Hayýr Kurumu ve Müze	120	115	150,919,584
+2017	Þile	1659	Ticari	2,634	2,151	21,135,436
+2017	Þile	1659	Sanayi Tesisleri	3	3	21,135,436
+2017	Þile	1659	Resmi Kurum	1,119	941	21,135,436
+2017	Þile	1659	Mesken	21,623	20,324	21,135,436
+2017	Þile	1659	Ýbadethane	41	37	21,135,436
+2017	Þile	1659	Hayýr Kurumu ve Müze	11	10	21,135,436
+2017	Þiþli	1663	Yabancý Temsilcilik	114	114	184,471,256
+2017	Þiþli	1663	Ticari	48,171	43,068	184,471,256
+2017	Þiþli	1663	Sanayi Tesisleri	260	260	184,471,256
+2017	Þiþli	1663	Resmi Kurum	9,188	9,133	184,471,256
+2017	Þiþli	1663	Mesken	133,158	130,024	184,471,256
+2017	Þiþli	1663	Ýbadethane	156	148	184,471,256
+2017	Þiþli	1663	Hayýr Kurumu ve Müze	337	336	184,471,256
+2017	Tuzla	2015	Diðer	9		220,130,356
+2017	Tuzla	2015	Ticari	26,087	17,826	220,130,356
+2017	Tuzla	2015	Sanayi Tesisleri	717	717	220,130,356
+2017	Tuzla	2015	Resmi Kurum	5,609	5,488	220,130,356
+2017	Tuzla	2015	Mesken	103,052	97,962	220,130,356
+2017	Tuzla	2015	Ýbadethane	115	112	220,130,356
+2017	Tuzla	2015	Hayýr Kurumu ve Müze	32	32	220,130,356
+2017	Ümraniye	1852	Diðer		9	283,853,909
+2017	Ümraniye	1852	Ticari	40,873	33,423	283,853,909
+2017	Ümraniye	1852	Sanayi Tesisleri	641	641	283,853,909
+2017	Ümraniye	1852	Resmi Kurum	4,276	4,142	283,853,909
+2017	Ümraniye	1852	Mesken	251,302	246,31	283,853,909
+2017	Ümraniye	1852	Ýbadethane	316	304	283,853,909
+2017	Ümraniye	1852	Hayýr Kurumu ve Müze	233	219	283,853,909
+2017	Üsküdar	1708	Ticari	24,594	22,101	254,095,286
+2017	Üsküdar	1708	Sanayi Tesisleri	2	2	254,095,286
+2017	Üsküdar	1708	Resmi Kurum	9,211	8,828	254,095,286
+2017	Üsküdar	1708	Mesken	207,42	201,002	254,095,286
+2017	Üsküdar	1708	Ýbadethane	404	375	254,095,286
+2017	Üsküdar	1708	Hayýr Kurumu ve Müze	469	460	254,095,286
+2017	Zeytinburnu	1739	Ticari	16,093	14,498	112,370,787
+2017	Zeytinburnu	1739	Sanayi Tesisleri	89	89	112,370,787
+2017	Zeytinburnu	1739	Resmi Kurum	4,869	4,349	112,370,787
+2017	Zeytinburnu	1739	Mesken	91,864	89,15	112,370,787
+2017	Zeytinburnu	1739	Ýbadethane	95	95	112,370,787
+2017	Zeytinburnu	1739	Hayýr Kurumu ve Müze	163	92	112,370,787
+2018	Adalar	1103	Yabancý Temsilcilik	7	7	6,321,146
+2018	Adalar	1103	Ticari	756	733	6,321,146
+2018	Adalar	1103	Resmi Kurum	357	350	6,321,146
+2018	Adalar	1103	Mesken	8,456	8,298	6,321,146
+2018	Adalar	1103	Ýbadethane	9	8	6,321,146
+2018	Adalar	1103	Hayýr Kurumu ve Müze	24	24	6,321,146
+2018	Arnavutköy	2048	Ticari	31,62	28,458	143,578,639
+2018	Arnavutköy	2048	Sanayi Tesisleri	1,693	1,596	143,578,639
+2018	Arnavutköy	2048	Resmi Kurum	2,307	2,187	143,578,639
+2018	Arnavutköy	2048	Mesken	90,872	87,417	143,578,639
+2018	Arnavutköy	2048	Ýbadethane	119	107	143,578,639
+2018	Arnavutköy	2048	Hayýr Kurumu ve Müze	61	52	143,578,639
+2018	Ataþehir	2049	Ticari	27,209	24,029	178,414,578
+2018	Ataþehir	2049	Sanayi Tesisleri	93	93	178,414,578
+2018	Ataþehir	2049	Resmi Kurum	3,184	3,136	178,414,578
+2018	Ataþehir	2049	Mesken	162,043	159,459	178,414,578
+2018	Ataþehir	2049	Ýbadethane	156	146	178,414,578
+2018	Ataþehir	2049	Hayýr Kurumu ve Müze	77	44	178,414,578
+2018	Avcýlar	2003	Ticari	14,708	12,434	167,395,949
+2018	Avcýlar	2003	Sanayi Tesisleri	2,183	2,183	167,395,949
+2018	Avcýlar	2003	Resmi Kurum	5,71	5,61	167,395,949
+2018	Avcýlar	2003	Mesken	152,452	150,035	167,395,949
+2018	Avcýlar	2003	Ýbadethane	38	37	167,395,949
+2018	Avcýlar	2003	Hayýr Kurumu ve Müze	128	124	167,395,949
+2018	Baðcýlar	2004	Ticari	31,869	26,869	225,934,788
+2018	Baðcýlar	2004	Sanayi Tesisleri	891	891	225,934,788
+2018	Baðcýlar	2004	Resmi Kurum	5,755	5,734	225,934,788
+2018	Baðcýlar	2004	Mesken	228,188	223,451	225,934,788
+2018	Baðcýlar	2004	Ýbadethane	190	185	225,934,788
+2018	Baðcýlar	2004	Hayýr Kurumu ve Müze	188	184	225,934,788
+2018	Bahçelievler	2005	Ticari	27,152	24,265	213,277,179
+2018	Bahçelievler	2005	Sanayi Tesisleri	1,139	1,139	213,277,179
+2018	Bahçelievler	2005	Resmi Kurum	4,823	4,716	213,277,179
+2018	Bahçelievler	2005	Mesken	205,841	203,372	213,277,179
+2018	Bahçelievler	2005	Ýbadethane	304	300	213,277,179
+2018	Bahçelievler	2005	Hayýr Kurumu ve Müze	228	225	213,277,179
+2018	Bakýrköy	1166	Yabancý Temsilcilik	8	7	191,694,686
+2018	Bakýrköy	1166	Ticari	25,376	23,883	191,694,686
+2018	Bakýrköy	1166	Sanayi Tesisleri	231	231	191,694,686
+2018	Bakýrköy	1166	Resmi Kurum	9,755	9,551	191,694,686
+2018	Bakýrköy	1166	Mesken	102,096	100,727	191,694,686
+2018	Bakýrköy	1166	Ýbadethane	206	196	191,694,686
+2018	Bakýrköy	1166	Hayýr Kurumu ve Müze	148	135	191,694,686
+2018	Baþakþehir	2050	Diðer	1		169,213,153
+2018	Baþakþehir	2050	Ticari	39,292	19,188	169,213,153
+2018	Baþakþehir	2050	Sanayi Tesisleri	885	885	169,213,153
+2018	Baþakþehir	2050	Resmi Kurum	3,05	2,936	169,213,153
+2018	Baþakþehir	2050	Mesken	135,195	132,054	169,213,153
+2018	Baþakþehir	2050	Ýbadethane	131	120	169,213,153
+2018	Baþakþehir	2050	Hayýr Kurumu ve Müze	99	99	169,213,153
+2018	Bayrampaþa	1886	Diðer		1	94,761,082
+2018	Bayrampaþa	1886	Ticari	18,506	15,069	94,761,082
+2018	Bayrampaþa	1886	Sanayi Tesisleri	264	264	94,761,082
+2018	Bayrampaþa	1886	Resmi Kurum	2,762	2,736	94,761,082
+2018	Bayrampaþa	1886	Mesken	94,267	93,306	94,761,082
+2018	Bayrampaþa	1886	Ýbadethane	280	274	94,761,082
+2018	Bayrampaþa	1886	Hayýr Kurumu ve Müze	87	86	94,761,082
+2018	Beþiktaþ	1183	Yabancý Temsilcilik	179	179	168,435,120
+2018	Beþiktaþ	1183	Ticari	28,618	26,106	168,435,120
+2018	Beþiktaþ	1183	Sanayi Tesisleri	2,682	2,682	168,435,120
+2018	Beþiktaþ	1183	Resmi Kurum	12,669	11,438	168,435,120
+2018	Beþiktaþ	1183	Mesken	94,895	91,793	168,435,120
+2018	Beþiktaþ	1183	Ýbadethane	122	120	168,435,120
+2018	Beþiktaþ	1183	Hayýr Kurumu ve Müze	94	94	168,435,120
+2018	Beykoz	1185	Ticari	10,697	9,695	113,690,551
+2018	Beykoz	1185	Sanayi Tesisleri	228	228	113,690,551
+2018	Beykoz	1185	Resmi Kurum	3,301	3,142	113,690,551
+2018	Beykoz	1185	Mesken	92,624	88,237	113,690,551
+2018	Beykoz	1185	Ýbadethane	211	210	113,690,551
+2018	Beykoz	1185	Hayýr Kurumu ve Müze	16	16	113,690,551
+2018	Beylikdüzü	2051	Diðer	18		165,680,990
+2018	Beylikdüzü	2051	Ticari	15,131	12,765	165,680,990
+2018	Beylikdüzü	2051	Sanayi Tesisleri	457	457	165,680,990
+2018	Beylikdüzü	2051	Resmi Kurum	2,585	2,504	165,680,990
+2018	Beylikdüzü	2051	Mesken	137,838	134,605	165,680,990
+2018	Beylikdüzü	2051	Ýbadethane	88	82	165,680,990
+2018	Beylikdüzü	2051	Hayýr Kurumu ve Müze	100	96	165,680,990
+2018	Beyoðlu	1186	Diðer		18	101,868,413
+2018	Beyoðlu	1186	Yabancý Temsilcilik	475	475	101,868,413
+2018	Beyoðlu	1186	Ticari	27,473	25,943	101,868,413
+2018	Beyoðlu	1186	Sanayi Tesisleri	347	347	101,868,413
+2018	Beyoðlu	1186	Resmi Kurum	3,735	3,666	101,868,413
+2018	Beyoðlu	1186	Mesken	79,668	78,118	101,868,413
+2018	Beyoðlu	1186	Ýbadethane	181	178	101,868,413
+2018	Beyoðlu	1186	Hayýr Kurumu ve Müze	240	238	101,868,413
+2018	Büyükçekmece	1782	Ticari	12,648	9,921	111,002,748
+2018	Büyükçekmece	1782	Sanayi Tesisleri	58	58	111,002,748
+2018	Büyükçekmece	1782	Resmi Kurum	2,674	2,614	111,002,748
+2018	Büyükçekmece	1782	Mesken	116,142	109,701	111,002,748
+2018	Büyükçekmece	1782	Ýbadethane	86	81	111,002,748
+2018	Büyükçekmece	1782	Hayýr Kurumu ve Müze	103	99	111,002,748
+2018	Çatalca	1237	Ticari	2,864	1,983	25,354,608
+2018	Çatalca	1237	Sanayi Tesisleri	93	93	25,354,608
+2018	Çatalca	1237	Resmi Kurum	721	702	25,354,608
+2018	Çatalca	1237	Mesken	23,141	22,155	25,354,608
+2018	Çatalca	1237	Ýbadethane	32	32	25,354,608
+2018	Çatalca	1237	Hayýr Kurumu ve Müze	27	6	25,354,608
+2018	Çekmeköy	2052	Ticari	9,444	7,656	100,293,646
+2018	Çekmeköy	2052	Sanayi Tesisleri	121	121	100,293,646
+2018	Çekmeköy	2052	Resmi Kurum	2,654	2,631	100,293,646
+2018	Çekmeköy	2052	Mesken	101,823	97,305	100,293,646
+2018	Çekmeköy	2052	Ýbadethane	98	80	100,293,646
+2018	Çekmeköy	2052	Hayýr Kurumu ve Müze	33	33	100,293,646
+2018	Esenler	2016	Ticari	11,629	9,875	117,187,054
+2018	Esenler	2016	Sanayi Tesisleri	766	766	117,187,054
+2018	Esenler	2016	Resmi Kurum	3,374	2,692	117,187,054
+2018	Esenler	2016	Mesken	135,148	134,537	117,187,054
+2018	Esenler	2016	Ýbadethane	82	81	117,187,054
+2018	Esenler	2016	Hayýr Kurumu ve Müze	141	139	117,187,054
+2018	Esenyurt	2053	Diðer	31		395,911,554
+2018	Esenyurt	2053	Ticari	35,013	25,527	395,911,554
+2018	Esenyurt	2053	Sanayi Tesisleri	4,748	4,748	395,911,554
+2018	Esenyurt	2053	Resmi Kurum	3,219	2,988	395,911,554
+2018	Esenyurt	2053	Mesken	349,472	335,846	395,911,554
+2018	Esenyurt	2053	Ýbadethane	166	127	395,911,554
+2018	Esenyurt	2053	Hayýr Kurumu ve Müze	168	169	395,911,554
+2018	Eyüpsultan	1325	Diðer	83	31	163,347,081
+2018	Eyüpsultan	1325	Ticari	11,886	10,331	163,347,081
+2018	Eyüpsultan	1325	Sanayi Tesisleri	229	229	163,347,081
+2018	Eyüpsultan	1325	Resmi Kurum	4,147	3,888	163,347,081
+2018	Eyüpsultan	1325	Mesken	145,385	142,289	163,347,081
+2018	Eyüpsultan	1325	Ýbadethane	143	147	163,347,081
+2018	Eyüpsultan	1325	Hayýr Kurumu ve Müze	297	295	163,347,081
+2018	Fatih	1327	Yabancý Temsilcilik	20	20	167,075,217
+2018	Fatih	1327	Ticari	38,592	36,623	167,075,217
+2018	Fatih	1327	Sanayi Tesisleri	184	184	167,075,217
+2018	Fatih	1327	Resmi Kurum	18,731	15,245	167,075,217
+2018	Fatih	1327	Mesken	143,667	141,044	167,075,217
+2018	Fatih	1327	Ýbadethane	738	717	167,075,217
+2018	Fatih	1327	Hayýr Kurumu ve Müze	894	839	167,075,217
+2018	Gaziosmanpaþa	1336	Ticari	10,901	9,676	153,323,120
+2018	Gaziosmanpaþa	1336	Sanayi Tesisleri	109	109	153,323,120
+2018	Gaziosmanpaþa	1336	Resmi Kurum	1,915	1,84	153,323,120
+2018	Gaziosmanpaþa	1336	Mesken	155,852	154,082	153,323,120
+2018	Gaziosmanpaþa	1336	Ýbadethane	182	174	153,323,120
+2018	Gaziosmanpaþa	1336	Hayýr Kurumu ve Müze	257	257	153,323,120
+2018	Güngören	2010	Ticari	15,843	14,329	103,413,204
+2018	Güngören	2010	Sanayi Tesisleri	637	637	103,413,204
+2018	Güngören	2010	Resmi Kurum	1,631	1,599	103,413,204
+2018	Güngören	2010	Mesken	97,971	96,957	103,413,204
+2018	Güngören	2010	Ýbadethane	213	205	103,413,204
+2018	Güngören	2010	Hayýr Kurumu ve Müze	73	73	103,413,204
+2018	Kadýköy	1421	Ticari	31,695	28,899	281,536,166
+2018	Kadýköy	1421	Sanayi Tesisleri	42	42	281,536,166
+2018	Kadýköy	1421	Resmi Kurum	8,615	8,453	281,536,166
+2018	Kadýköy	1421	Mesken	259,619	244,007	281,536,166
+2018	Kadýköy	1421	Ýbadethane	270	251	281,536,166
+2018	Kadýköy	1421	Hayýr Kurumu ve Müze	226	222	281,536,166
+2018	Kaðýthane	1810	Yabancý Temsilcilik	8	8	156,482,522
+2018	Kaðýthane	1810	Ticari	19,064	17,1	156,482,522
+2018	Kaðýthane	1810	Sanayi Tesisleri	15	15	156,482,522
+2018	Kaðýthane	1810	Resmi Kurum	2,655	2,593	156,482,522
+2018	Kaðýthane	1810	Mesken	162,753	159,045	156,482,522
+2018	Kaðýthane	1810	Ýbadethane	299	297	156,482,522
+2018	Kaðýthane	1810	Hayýr Kurumu ve Müze	112	112	156,482,522
+2018	Kartal	1449	Ticari	15,594	13,827	170,995,947
+2018	Kartal	1449	Sanayi Tesisleri	138	138	170,995,947
+2018	Kartal	1449	Resmi Kurum	10,259	9,853	170,995,947
+2018	Kartal	1449	Mesken	185,861	181,444	170,995,947
+2018	Kartal	1449	Ýbadethane	208	183	170,995,947
+2018	Kartal	1449	Hayýr Kurumu ve Müze	263	263	170,995,947
+2018	Küçükçekmece	1823	Diðer	7		287,017,028
+2018	Küçükçekmece	1823	Ticari	20,59	17,954	287,017,028
+2018	Küçükçekmece	1823	Sanayi Tesisleri	376	376	287,017,028
+2018	Küçükçekmece	1823	Resmi Kurum	7,482	7,405	287,017,028
+2018	Küçükçekmece	1823	Mesken	273,772	270,695	287,017,028
+2018	Küçükçekmece	1823	Ýbadethane	216	212	287,017,028
+2018	Küçükçekmece	1823	Hayýr Kurumu ve Müze	344	334	287,017,028
+2018	Maltepe	2012	Diðer		7	191,051,992
+2018	Maltepe	2012	Ticari	19,294	17,511	191,051,992
+2018	Maltepe	2012	Sanayi Tesisleri	3	3	191,051,992
+2018	Maltepe	2012	Resmi Kurum	6,796	6,652	191,051,992
+2018	Maltepe	2012	Mesken	201,965	196,969	191,051,992
+2018	Maltepe	2012	Ýbadethane	225	214	191,051,992
+2018	Maltepe	2012	Hayýr Kurumu ve Müze	212	212	191,051,992
+2018	Pendik	1835	Ticari	32,136	27,487	306,542,298
+2018	Pendik	1835	Sanayi Tesisleri	220	219	306,542,298
+2018	Pendik	1835	Resmi Kurum	7,917	7,523	306,542,298
+2018	Pendik	1835	Mesken	252,802	246,867	306,542,298
+2018	Pendik	1835	Ýbadethane	225	210	306,542,298
+2018	Pendik	1835	Hayýr Kurumu ve Müze	160	158	306,542,298
+2018	Sancaktepe	2054	Ticari	14,104	11,653	148,785,412
+2018	Sancaktepe	2054	Sanayi Tesisleri	378	378	148,785,412
+2018	Sancaktepe	2054	Resmi Kurum	2,529	2,366	148,785,412
+2018	Sancaktepe	2054	Mesken	146,871	142,672	148,785,412
+2018	Sancaktepe	2054	Ýbadethane	176	168	148,785,412
+2018	Sancaktepe	2054	Hayýr Kurumu ve Müze	69	69	148,785,412
+2018	Sarýyer	1604	Yabancý Temsilcilik	193	193	205,317,345
+2018	Sarýyer	1604	Ticari	24,947	22,947	205,317,345
+2018	Sarýyer	1604	Sanayi Tesisleri	1,033	1,033	205,317,345
+2018	Sarýyer	1604	Resmi Kurum	11,032	10,652	205,317,345
+2018	Sarýyer	1604	Mesken	148,74	143,257	205,317,345
+2018	Sarýyer	1604	Ýbadethane	197	190	205,317,345
+2018	Sarýyer	1604	Hayýr Kurumu ve Müze	139	138	205,317,345
+2018	Silivri	1622	Ticari	10,086	8,948	112,671,730
+2018	Silivri	1622	Sanayi Tesisleri	493	493	112,671,730
+2018	Silivri	1622	Resmi Kurum	7,034	7,076	112,671,730
+2018	Silivri	1622	Mesken	84,719	78,26	112,671,730
+2018	Silivri	1622	Ýbadethane	58	56	112,671,730
+2018	Sultanbeyli	2014	Ticari	8,948	5,998	85,891,338
+2018	Sultanbeyli	2014	Sanayi Tesisleri	24	24	85,891,338
+2018	Sultanbeyli	2014	Resmi Kurum	2,075	1,98	85,891,338
+2018	Sultanbeyli	2014	Mesken	91,136	88,986	85,891,338
+2018	Sultanbeyli	2014	Ýbadethane	223	208	85,891,338
+2018	Sultanbeyli	2014	Hayýr Kurumu ve Müze	17	16	85,891,338
+2018	Sultangazi	2055	Ticari	11,383	8,475	150,548,543
+2018	Sultangazi	2055	Sanayi Tesisleri	149	149	150,548,543
+2018	Sultangazi	2055	Resmi Kurum	2,869	2,712	150,548,543
+2018	Sultangazi	2055	Mesken	158,745	156,804	150,548,543
+2018	Sultangazi	2055	Ýbadethane	146	131	150,548,543
+2018	Sultangazi	2055	Hayýr Kurumu ve Müze	120	115	150,548,543
+2018	Þile	1659	Ticari	2,634	2,151	20,403,207
+2018	Þile	1659	Sanayi Tesisleri	3	3	20,403,207
+2018	Þile	1659	Resmi Kurum	1,119	941	20,403,207
+2018	Þile	1659	Mesken	21,623	20,324	20,403,207
+2018	Þile	1659	Ýbadethane	41	37	20,403,207
+2018	Þile	1659	Hayýr Kurumu ve Müze	11	10	20,403,207
+2018	Þiþli	1663	Yabancý Temsilcilik	114	114	177,400,982
+2018	Þiþli	1663	Ticari	48,171	43,068	177,400,982
+2018	Þiþli	1663	Sanayi Tesisleri	260	260	177,400,982
+2018	Þiþli	1663	Resmi Kurum	9,188	9,133	177,400,982
+2018	Þiþli	1663	Mesken	133,158	130,024	177,400,982
+2018	Þiþli	1663	Ýbadethane	156	148	177,400,982
+2018	Þiþli	1663	Hayýr Kurumu ve Müze	337	336	177,400,982
+2018	Tuzla	2015	Diðer	9		215,818,022
+2018	Tuzla	2015	Ticari	26,087	17,826	215,818,022
+2018	Tuzla	2015	Sanayi Tesisleri	717	717	215,818,022
+2018	Tuzla	2015	Resmi Kurum	5,609	5,488	215,818,022
+2018	Tuzla	2015	Mesken	103,052	97,962	215,818,022
+2018	Tuzla	2015	Ýbadethane	115	112	215,818,022
+2018	Tuzla	2015	Hayýr Kurumu ve Müze	32	32	215,818,022
+2018	Ümraniye	1852	Diðer		9	271,235,113
+2018	Ümraniye	1852	Ticari	40,873	33,423	271,235,113
+2018	Ümraniye	1852	Sanayi Tesisleri	641	641	271,235,113
+2018	Ümraniye	1852	Resmi Kurum	4,276	4,142	271,235,113
+2018	Ümraniye	1852	Mesken	251,302	246,31	271,235,113
+2018	Ümraniye	1852	Ýbadethane	316	304	271,235,113
+2018	Ümraniye	1852	Hayýr Kurumu ve Müze	233	219	271,235,113
+2018	Üsküdar	1708	Ticari	24,594	22,101	239,487,466
+2018	Üsküdar	1708	Sanayi Tesisleri	2	2	239,487,466
+2018	Üsküdar	1708	Resmi Kurum	9,211	8,828	239,487,466
+2018	Üsküdar	1708	Mesken	207,42	201,002	239,487,466
+2018	Üsküdar	1708	Ýbadethane	404	375	239,487,466
+2018	Üsküdar	1708	Hayýr Kurumu ve Müze	469	460	239,487,466
+2018	Zeytinburnu	1739	Ticari	16,093	14,498	111,464,719
+2018	Zeytinburnu	1739	Sanayi Tesisleri	89	89	111,464,719
+2018	Zeytinburnu	1739	Resmi Kurum	4,869	4,349	111,464,719
+2018	Zeytinburnu	1739	Mesken	91,864	89,15	111,464,719
+2018	Zeytinburnu	1739	Ýbadethane	95	95	111,464,719
+2018	Zeytinburnu	1739	Hayýr Kurumu ve Müze	163	92	111,464,719
+2019	Adalar	1103	Yabancý Temsilcilik	7	7	6,362,370
+2019	Adalar	1103	Ticari	756	733	6,362,370
+2019	Adalar	1103	Resmi Kurum	357	350	6,362,370
+2019	Adalar	1103	Mesken	8,456	8,298	6,362,370
+2019	Adalar	1103	Ýbadethane	9	8	6,362,370
+2019	Adalar	1103	Hayýr Kurumu ve Müze	24	24	6,362,370
+2019	Arnavutköy	2048	Ticari	31,62	28,458	159,369,751
+2019	Arnavutköy	2048	Sanayi Tesisleri	1,693	1,596	159,369,751
+2019	Arnavutköy	2048	Resmi Kurum	2,307	2,187	159,369,751
+2019	Arnavutköy	2048	Mesken	90,872	87,417	159,369,751
+2019	Arnavutköy	2048	Ýbadethane	119	107	159,369,751
+2019	Arnavutköy	2048	Hayýr Kurumu ve Müze	61	52	159,369,751
+2019	Ataþehir	2049	Ticari	27,209	24,029	174,111,888
+2019	Ataþehir	2049	Sanayi Tesisleri	93	93	174,111,888
+2019	Ataþehir	2049	Resmi Kurum	3,184	3,136	174,111,888
+2019	Ataþehir	2049	Mesken	162,043	159,459	174,111,888
+2019	Ataþehir	2049	Ýbadethane	156	146	174,111,888
+2019	Ataþehir	2049	Hayýr Kurumu ve Müze	77	44	174,111,888
+2019	Avcýlar	2003	Ticari	14,708	12,434	163,844,381
+2019	Avcýlar	2003	Sanayi Tesisleri	2,183	2,183	163,844,381
+2019	Avcýlar	2003	Resmi Kurum	5,71	5,61	163,844,381
+2019	Avcýlar	2003	Mesken	152,452	150,035	163,844,381
+2019	Avcýlar	2003	Ýbadethane	38	37	163,844,381
+2019	Avcýlar	2003	Hayýr Kurumu ve Müze	128	124	163,844,381
+2019	Baðcýlar	2004	Ticari	31,869	26,869	219,979,747
+2019	Baðcýlar	2004	Sanayi Tesisleri	891	891	219,979,747
+2019	Baðcýlar	2004	Resmi Kurum	5,755	5,734	219,979,747
+2019	Baðcýlar	2004	Mesken	228,188	223,451	219,979,747
+2019	Baðcýlar	2004	Ýbadethane	190	185	219,979,747
+2019	Baðcýlar	2004	Hayýr Kurumu ve Müze	188	184	219,979,747
+2019	Bahçelievler	2005	Ticari	27,152	24,265	203,412,163
+2019	Bahçelievler	2005	Sanayi Tesisleri	1,139	1,139	203,412,163
+2019	Bahçelievler	2005	Resmi Kurum	4,823	4,716	203,412,163
+2019	Bahçelievler	2005	Mesken	205,841	203,372	203,412,163
+2019	Bahçelievler	2005	Ýbadethane	304	300	203,412,163
+2019	Bahçelievler	2005	Hayýr Kurumu ve Müze	228	225	203,412,163
+2019	Bakýrköy	1166	Yabancý Temsilcilik	8	7	174,076,523
+2019	Bakýrköy	1166	Ticari	25,376	23,883	174,076,523
+2019	Bakýrköy	1166	Sanayi Tesisleri	231	231	174,076,523
+2019	Bakýrköy	1166	Resmi Kurum	9,755	9,551	174,076,523
+2019	Bakýrköy	1166	Mesken	102,096	100,727	174,076,523
+2019	Bakýrköy	1166	Ýbadethane	206	196	174,076,523
+2019	Bakýrköy	1166	Hayýr Kurumu ve Müze	148	135	174,076,523
+2019	Baþakþehir	2050	Diðer	1		172,964,489
+2019	Baþakþehir	2050	Ticari	39,292	19,188	172,964,489
+2019	Baþakþehir	2050	Sanayi Tesisleri	885	885	172,964,489
+2019	Baþakþehir	2050	Resmi Kurum	3,05	2,936	172,964,489
+2019	Baþakþehir	2050	Mesken	135,195	132,054	172,964,489
+2019	Baþakþehir	2050	Ýbadethane	131	120	172,964,489
+2019	Baþakþehir	2050	Hayýr Kurumu ve Müze	99	99	172,964,489
+2019	Bayrampaþa	1886	Diðer		1	91,593,898
+2019	Bayrampaþa	1886	Ticari	18,506	15,069	91,593,898
+2019	Bayrampaþa	1886	Sanayi Tesisleri	264	264	91,593,898
+2019	Bayrampaþa	1886	Resmi Kurum	2,762	2,736	91,593,898
+2019	Bayrampaþa	1886	Mesken	94,267	93,306	91,593,898
+2019	Bayrampaþa	1886	Ýbadethane	280	274	91,593,898
+2019	Bayrampaþa	1886	Hayýr Kurumu ve Müze	87	86	91,593,898
+2019	Beþiktaþ	1183	Yabancý Temsilcilik	179	179	160,035,312
+2019	Beþiktaþ	1183	Ticari	28,618	26,106	160,035,312
+2019	Beþiktaþ	1183	Sanayi Tesisleri	2,682	2,682	160,035,312
+2019	Beþiktaþ	1183	Resmi Kurum	12,669	11,438	160,035,312
+2019	Beþiktaþ	1183	Mesken	94,895	91,793	160,035,312
+2019	Beþiktaþ	1183	Ýbadethane	122	120	160,035,312
+2019	Beþiktaþ	1183	Hayýr Kurumu ve Müze	94	94	160,035,312
+2019	Beykoz	1185	Ticari	10,697	9,695	112,027,750
+2019	Beykoz	1185	Sanayi Tesisleri	228	228	112,027,750
+2019	Beykoz	1185	Resmi Kurum	3,301	3,142	112,027,750
+2019	Beykoz	1185	Mesken	92,624	88,237	112,027,750
+2019	Beykoz	1185	Ýbadethane	211	210	112,027,750
+2019	Beykoz	1185	Hayýr Kurumu ve Müze	16	16	112,027,750
+2019	Beylikdüzü	2051	Diðer	18		164,081,649
+2019	Beylikdüzü	2051	Ticari	15,131	12,765	164,081,649
+2019	Beylikdüzü	2051	Sanayi Tesisleri	457	457	164,081,649
+2019	Beylikdüzü	2051	Resmi Kurum	2,585	2,504	164,081,649
+2019	Beylikdüzü	2051	Mesken	137,838	134,605	164,081,649
+2019	Beylikdüzü	2051	Ýbadethane	88	82	164,081,649
+2019	Beylikdüzü	2051	Hayýr Kurumu ve Müze	100	96	164,081,649
+2019	Beyoðlu	1186	Diðer		18	101,113,208
+2019	Beyoðlu	1186	Yabancý Temsilcilik	475	475	101,113,208
+2019	Beyoðlu	1186	Ticari	27,473	25,943	101,113,208
+2019	Beyoðlu	1186	Sanayi Tesisleri	347	347	101,113,208
+2019	Beyoðlu	1186	Resmi Kurum	3,735	3,666	101,113,208
+2019	Beyoðlu	1186	Mesken	79,668	78,118	101,113,208
+2019	Beyoðlu	1186	Ýbadethane	181	178	101,113,208
+2019	Beyoðlu	1186	Hayýr Kurumu ve Müze	240	238	101,113,208
+2019	Büyükçekmece	1782	Ticari	12,648	9,921	107,344,746
+2019	Büyükçekmece	1782	Sanayi Tesisleri	58	58	107,344,746
+2019	Büyükçekmece	1782	Resmi Kurum	2,674	2,614	107,344,746
+2019	Büyükçekmece	1782	Mesken	116,142	109,701	107,344,746
+2019	Büyükçekmece	1782	Ýbadethane	86	81	107,344,746
+2019	Büyükçekmece	1782	Hayýr Kurumu ve Müze	103	99	107,344,746
+2019	Çatalca	1237	Ticari	2,864	1,983	30,088,737
+2019	Çatalca	1237	Sanayi Tesisleri	93	93	30,088,737
+2019	Çatalca	1237	Resmi Kurum	721	702	30,088,737
+2019	Çatalca	1237	Mesken	23,141	22,155	30,088,737
+2019	Çatalca	1237	Ýbadethane	32	32	30,088,737
+2019	Çatalca	1237	Hayýr Kurumu ve Müze	27	6	30,088,737
+2019	Çekmeköy	2052	Ticari	9,444	7,656	98,539,474
+2019	Çekmeköy	2052	Sanayi Tesisleri	121	121	98,539,474
+2019	Çekmeköy	2052	Resmi Kurum	2,654	2,631	98,539,474
+2019	Çekmeköy	2052	Mesken	101,823	97,305	98,539,474
+2019	Çekmeköy	2052	Ýbadethane	98	80	98,539,474
+2019	Çekmeköy	2052	Hayýr Kurumu ve Müze	33	33	98,539,474
+2019	Esenler	2016	Ticari	11,629	9,875	114,014,183
+2019	Esenler	2016	Sanayi Tesisleri	766	766	114,014,183
+2019	Esenler	2016	Resmi Kurum	3,374	2,692	114,014,183
+2019	Esenler	2016	Mesken	135,148	134,537	114,014,183
+2019	Esenler	2016	Ýbadethane	82	81	114,014,183
+2019	Esenler	2016	Hayýr Kurumu ve Müze	141	139	114,014,183
+2019	Esenyurt	2053	Diðer	31		402,317,076
+2019	Esenyurt	2053	Ticari	35,013	25,527	402,317,076
+2019	Esenyurt	2053	Sanayi Tesisleri	4,748	4,748	402,317,076
+2019	Esenyurt	2053	Resmi Kurum	3,219	2,988	402,317,076
+2019	Esenyurt	2053	Mesken	349,472	335,846	402,317,076
+2019	Esenyurt	2053	Ýbadethane	166	127	402,317,076
+2019	Esenyurt	2053	Hayýr Kurumu ve Müze	168	169	402,317,076
+2019	Eyüpsultan	1325	Diðer	83	31	159,182,362
+2019	Eyüpsultan	1325	Ticari	11,886	10,331	159,182,362
+2019	Eyüpsultan	1325	Sanayi Tesisleri	229	229	159,182,362
+2019	Eyüpsultan	1325	Resmi Kurum	4,147	3,888	159,182,362
+2019	Eyüpsultan	1325	Mesken	145,385	142,289	159,182,362
+2019	Eyüpsultan	1325	Ýbadethane	143	147	159,182,362
+2019	Eyüpsultan	1325	Hayýr Kurumu ve Müze	297	295	159,182,362
+2019	Fatih	1327	Yabancý Temsilcilik	20	20	162,371,543
+2019	Fatih	1327	Ticari	38,592	36,623	162,371,543
+2019	Fatih	1327	Sanayi Tesisleri	184	184	162,371,543
+2019	Fatih	1327	Resmi Kurum	18,731	15,245	162,371,543
+2019	Fatih	1327	Mesken	143,667	141,044	162,371,543
+2019	Fatih	1327	Ýbadethane	738	717	162,371,543
+2019	Fatih	1327	Hayýr Kurumu ve Müze	894	839	162,371,543
+2019	Gaziosmanpaþa	1336	Ticari	10,901	9,676	147,383,179
+2019	Gaziosmanpaþa	1336	Sanayi Tesisleri	109	109	147,383,179
+2019	Gaziosmanpaþa	1336	Resmi Kurum	1,915	1,84	147,383,179
+2019	Gaziosmanpaþa	1336	Mesken	155,852	154,082	147,383,179
+2019	Gaziosmanpaþa	1336	Ýbadethane	182	174	147,383,179
+2019	Gaziosmanpaþa	1336	Hayýr Kurumu ve Müze	257	257	147,383,179
+2019	Güngören	2010	Ticari	15,843	14,329	99,646,894
+2019	Güngören	2010	Sanayi Tesisleri	637	637	99,646,894
+2019	Güngören	2010	Resmi Kurum	1,631	1,599	99,646,894
+2019	Güngören	2010	Mesken	97,971	96,957	99,646,894
+2019	Güngören	2010	Ýbadethane	213	205	99,646,894
+2019	Güngören	2010	Hayýr Kurumu ve Müze	73	73	99,646,894
+2019	Kadýköy	1421	Ticari	31,695	28,899	279,060,946
+2019	Kadýköy	1421	Sanayi Tesisleri	42	42	279,060,946
+2019	Kadýköy	1421	Resmi Kurum	8,615	8,453	279,060,946
+2019	Kadýköy	1421	Mesken	259,619	244,007	279,060,946
+2019	Kadýköy	1421	Ýbadethane	270	251	279,060,946
+2019	Kadýköy	1421	Hayýr Kurumu ve Müze	226	222	279,060,946
+2019	Kaðýthane	1810	Yabancý Temsilcilik	8	8	154,346,748
+2019	Kaðýthane	1810	Ticari	19,064	17,1	154,346,748
+2019	Kaðýthane	1810	Sanayi Tesisleri	15	15	154,346,748
+2019	Kaðýthane	1810	Resmi Kurum	2,655	2,593	154,346,748
+2019	Kaðýthane	1810	Mesken	162,753	159,045	154,346,748
+2019	Kaðýthane	1810	Ýbadethane	299	297	154,346,748
+2019	Kaðýthane	1810	Hayýr Kurumu ve Müze	112	112	154,346,748
+2019	Kartal	1449	Ticari	15,594	13,827	170,733,147
+2019	Kartal	1449	Sanayi Tesisleri	138	138	170,733,147
+2019	Kartal	1449	Resmi Kurum	10,259	9,853	170,733,147
+2019	Kartal	1449	Mesken	185,861	181,444	170,733,147
+2019	Kartal	1449	Ýbadethane	208	183	170,733,147
+2019	Kartal	1449	Hayýr Kurumu ve Müze	263	263	170,733,147
+2019	Küçükçekmece	1823	Diðer	7		280,746,600
+2019	Küçükçekmece	1823	Ticari	20,59	17,954	280,746,600
+2019	Küçükçekmece	1823	Sanayi Tesisleri	376	376	280,746,600
+2019	Küçükçekmece	1823	Resmi Kurum	7,482	7,405	280,746,600
+2019	Küçükçekmece	1823	Mesken	273,772	270,695	280,746,600
+2019	Küçükçekmece	1823	Ýbadethane	216	212	280,746,600
+2019	Küçükçekmece	1823	Hayýr Kurumu ve Müze	344	334	280,746,600
+2019	Maltepe	2012	Diðer		7	189,242,432
+2019	Maltepe	2012	Ticari	19,294	17,511	189,242,432
+2019	Maltepe	2012	Sanayi Tesisleri	3	3	189,242,432
+2019	Maltepe	2012	Resmi Kurum	6,796	6,652	189,242,432
+2019	Maltepe	2012	Mesken	201,965	196,969	189,242,432
+2019	Maltepe	2012	Ýbadethane	225	214	189,242,432
+2019	Maltepe	2012	Hayýr Kurumu ve Müze	212	212	189,242,432
+2019	Pendik	1835	Ticari	32,136	27,487	297,226,348
+2019	Pendik	1835	Sanayi Tesisleri	220	219	297,226,348
+2019	Pendik	1835	Resmi Kurum	7,917	7,523	297,226,348
+2019	Pendik	1835	Mesken	252,802	246,867	297,226,348
+2019	Pendik	1835	Ýbadethane	225	210	297,226,348
+2019	Pendik	1835	Hayýr Kurumu ve Müze	160	158	297,226,348
+2019	Sancaktepe	2054	Ticari	14,104	11,653	150,265,274
+2019	Sancaktepe	2054	Sanayi Tesisleri	378	378	150,265,274
+2019	Sancaktepe	2054	Resmi Kurum	2,529	2,366	150,265,274
+2019	Sancaktepe	2054	Mesken	146,871	142,672	150,265,274
+2019	Sancaktepe	2054	Ýbadethane	176	168	150,265,274
+2019	Sancaktepe	2054	Hayýr Kurumu ve Müze	69	69	150,265,274
+2019	Sarýyer	1604	Yabancý Temsilcilik	193	193	201,159,864
+2019	Sarýyer	1604	Ticari	24,947	22,947	201,159,864
+2019	Sarýyer	1604	Sanayi Tesisleri	1,033	1,033	201,159,864
+2019	Sarýyer	1604	Resmi Kurum	11,032	10,652	201,159,864
+2019	Sarýyer	1604	Mesken	148,74	143,257	201,159,864
+2019	Sarýyer	1604	Ýbadethane	197	190	201,159,864
+2019	Sarýyer	1604	Hayýr Kurumu ve Müze	139	138	201,159,864
+2019	Silivri	1622	Ticari	10,086	8,948	114,524,174
+2019	Silivri	1622	Sanayi Tesisleri	493	493	114,524,174
+2019	Silivri	1622	Resmi Kurum	7,034	7,076	114,524,174
+2019	Silivri	1622	Mesken	84,719	78,26	114,524,174
+2019	Silivri	1622	Ýbadethane	58	56	114,524,174
+2019	Sultanbeyli	2014	Ticari	8,948	5,998	87,110,817
+2019	Sultanbeyli	2014	Sanayi Tesisleri	24	24	87,110,817
+2019	Sultanbeyli	2014	Resmi Kurum	2,075	1,98	87,110,817
+2019	Sultanbeyli	2014	Mesken	91,136	88,986	87,110,817
+2019	Sultanbeyli	2014	Ýbadethane	223	208	87,110,817
+2019	Sultanbeyli	2014	Hayýr Kurumu ve Müze	17	16	87,110,817
+2019	Sultangazi	2055	Ticari	11,383	8,475	148,191,054
+2019	Sultangazi	2055	Sanayi Tesisleri	149	149	148,191,054
+2019	Sultangazi	2055	Resmi Kurum	2,869	2,712	148,191,054
+2019	Sultangazi	2055	Mesken	158,745	156,804	148,191,054
+2019	Sultangazi	2055	Ýbadethane	146	131	148,191,054
+2019	Sultangazi	2055	Hayýr Kurumu ve Müze	120	115	148,191,054
+2019	Þile	1659	Ticari	2,634	2,151	20,559,644
+2019	Þile	1659	Sanayi Tesisleri	3	3	20,559,644
+2019	Þile	1659	Resmi Kurum	1,119	941	20,559,644
+2019	Þile	1659	Mesken	21,623	20,324	20,559,644
+2019	Þile	1659	Ýbadethane	41	37	20,559,644
+2019	Þile	1659	Hayýr Kurumu ve Müze	11	10	20,559,644
+2019	Þiþli	1663	Yabancý Temsilcilik	114	114	166,732,761
+2019	Þiþli	1663	Ticari	48,171	43,068	166,732,761
+2019	Þiþli	1663	Sanayi Tesisleri	260	260	166,732,761
+2019	Þiþli	1663	Resmi Kurum	9,188	9,133	166,732,761
+2019	Þiþli	1663	Mesken	133,158	130,024	166,732,761
+2019	Þiþli	1663	Ýbadethane	156	148	166,732,761
+2019	Þiþli	1663	Hayýr Kurumu ve Müze	337	336	166,732,761
+2019	Tuzla	2015	Diðer	9		213,665,912
+2019	Tuzla	2015	Ticari	26,087	17,826	213,665,912
+2019	Tuzla	2015	Sanayi Tesisleri	717	717	213,665,912
+2019	Tuzla	2015	Resmi Kurum	5,609	5,488	213,665,912
+2019	Tuzla	2015	Mesken	103,052	97,962	213,665,912
+2019	Tuzla	2015	Ýbadethane	115	112	213,665,912
+2019	Tuzla	2015	Hayýr Kurumu ve Müze	32	32	213,665,912
+2019	Ümraniye	1852	Diðer		9	259,753,092
+2019	Ümraniye	1852	Ticari	40,873	33,423	259,753,092
+2019	Ümraniye	1852	Sanayi Tesisleri	641	641	259,753,092
+2019	Ümraniye	1852	Resmi Kurum	4,276	4,142	259,753,092
+2019	Ümraniye	1852	Mesken	251,302	246,31	259,753,092
+2019	Ümraniye	1852	Ýbadethane	316	304	259,753,092
+2019	Ümraniye	1852	Hayýr Kurumu ve Müze	233	219	259,753,092
+2019	Üsküdar	1708	Ticari	24,594	22,101	233,684,311
+2019	Üsküdar	1708	Sanayi Tesisleri	2	2	233,684,311
+2019	Üsküdar	1708	Resmi Kurum	9,211	8,828	233,684,311
+2019	Üsküdar	1708	Mesken	207,42	201,002	233,684,311
+2019	Üsküdar	1708	Ýbadethane	404	375	233,684,311
+2019	Üsküdar	1708	Hayýr Kurumu ve Müze	469	460	233,684,311
+2019	Zeytinburnu	1739	Ticari	16,093	14,498	109,626,482
+2019	Zeytinburnu	1739	Sanayi Tesisleri	89	89	109,626,482
+2019	Zeytinburnu	1739	Resmi Kurum	4,869	4,349	109,626,482
+2019	Zeytinburnu	1739	Mesken	91,864	89,15	109,626,482
+2019	Zeytinburnu	1739	Ýbadethane	95	95	109,626,482
+2019	Zeytinburnu	1739	Hayýr Kurumu ve Müze	163	92	109,626,482
+2020 (Ocak-Nisan)	Adalar	1103	Yabancý Temsilcilik	7	7	3,308,931
+2020 (Ocak-Nisan)	Adalar	1103	Ticari	756	733	3,308,931
+2020 (Ocak-Nisan)	Adalar	1103	Resmi Kurum	357	350	3,308,931
+2020 (Ocak-Nisan)	Adalar	1103	Mesken	8,456	8,298	3,308,931
+2020 (Ocak-Nisan)	Adalar	1103	Ýbadethane	9	8	3,308,931
+2020 (Ocak-Nisan)	Adalar	1103	Hayýr Kurumu ve Müze	24	24	3,308,931
+2020 (Ocak-Nisan)	Arnavutköy	2048	Ticari	31,62	28,458	81,427,897
+2020 (Ocak-Nisan)	Arnavutköy	2048	Sanayi Tesisleri	1,693	1,596	81,427,897
+2020 (Ocak-Nisan)	Arnavutköy	2048	Resmi Kurum	2,307	2,187	81,427,897
+2020 (Ocak-Nisan)	Arnavutköy	2048	Mesken	90,872	87,417	81,427,897
+2020 (Ocak-Nisan)	Arnavutköy	2048	Ýbadethane	119	107	81,427,897
+2020 (Ocak-Nisan)	Arnavutköy	2048	Hayýr Kurumu ve Müze	61	52	81,427,897
+2020 (Ocak-Nisan)	Ataþehir	2049	Ticari	27,209	24,029	108,000,452
+2020 (Ocak-Nisan)	Ataþehir	2049	Sanayi Tesisleri	93	93	108,000,452
+2020 (Ocak-Nisan)	Ataþehir	2049	Resmi Kurum	3,184	3,136	108,000,452
+2020 (Ocak-Nisan)	Ataþehir	2049	Mesken	162,043	159,459	108,000,452
+2020 (Ocak-Nisan)	Ataþehir	2049	Ýbadethane	156	146	108,000,452
+2020 (Ocak-Nisan)	Ataþehir	2049	Hayýr Kurumu ve Müze	77	44	108,000,452
+2020 (Ocak-Nisan)	Avcýlar	2003	Ticari	14,708	12,434	93,754,328
+2020 (Ocak-Nisan)	Avcýlar	2003	Sanayi Tesisleri	2,183	2,183	93,754,328
+2020 (Ocak-Nisan)	Avcýlar	2003	Resmi Kurum	5,71	5,61	93,754,328
+2020 (Ocak-Nisan)	Avcýlar	2003	Mesken	152,452	150,035	93,754,328
+2020 (Ocak-Nisan)	Avcýlar	2003	Ýbadethane	38	37	93,754,328
+2020 (Ocak-Nisan)	Avcýlar	2003	Hayýr Kurumu ve Müze	128	124	93,754,328
+2020 (Ocak-Nisan)	Baðcýlar	2004	Ticari	31,869	26,869	133,615,742
+2020 (Ocak-Nisan)	Baðcýlar	2004	Sanayi Tesisleri	891	891	133,615,742
+2020 (Ocak-Nisan)	Baðcýlar	2004	Resmi Kurum	5,755	5,734	133,615,742
+2020 (Ocak-Nisan)	Baðcýlar	2004	Mesken	228,188	223,451	133,615,742
+2020 (Ocak-Nisan)	Baðcýlar	2004	Ýbadethane	190	185	133,615,742
+2020 (Ocak-Nisan)	Baðcýlar	2004	Hayýr Kurumu ve Müze	188	184	133,615,742
+2020 (Ocak-Nisan)	Bahçelievler	2005	Ticari	27,152	24,265	122,950,516
+2020 (Ocak-Nisan)	Bahçelievler	2005	Sanayi Tesisleri	1,139	1,139	122,950,516
+2020 (Ocak-Nisan)	Bahçelievler	2005	Resmi Kurum	4,823	4,716	122,950,516
+2020 (Ocak-Nisan)	Bahçelievler	2005	Mesken	205,841	203,372	122,950,516
+2020 (Ocak-Nisan)	Bahçelievler	2005	Ýbadethane	304	300	122,950,516
+2020 (Ocak-Nisan)	Bahçelievler	2005	Hayýr Kurumu ve Müze	228	225	122,950,516
+2020 (Ocak-Nisan)	Bakýrköy	1166	Yabancý Temsilcilik	8	7	97,814,263
+2020 (Ocak-Nisan)	Bakýrköy	1166	Ticari	25,376	23,883	97,814,263
+2020 (Ocak-Nisan)	Bakýrköy	1166	Sanayi Tesisleri	231	231	97,814,263
+2020 (Ocak-Nisan)	Bakýrköy	1166	Resmi Kurum	9,755	9,551	97,814,263
+2020 (Ocak-Nisan)	Bakýrköy	1166	Mesken	102,096	100,727	97,814,263
+2020 (Ocak-Nisan)	Bakýrköy	1166	Ýbadethane	206	196	97,814,263
+2020 (Ocak-Nisan)	Bakýrköy	1166	Hayýr Kurumu ve Müze	148	135	97,814,263
+2020 (Ocak-Nisan)	Baþakþehir	2050	Diðer	1		97,001,400
+2020 (Ocak-Nisan)	Baþakþehir	2050	Ticari	39,292	19,188	97,001,400
+2020 (Ocak-Nisan)	Baþakþehir	2050	Sanayi Tesisleri	885	885	97,001,400
+2020 (Ocak-Nisan)	Baþakþehir	2050	Resmi Kurum	3,05	2,936	97,001,400
+2020 (Ocak-Nisan)	Baþakþehir	2050	Mesken	135,195	132,054	97,001,400
+2020 (Ocak-Nisan)	Baþakþehir	2050	Ýbadethane	131	120	97,001,400
+2020 (Ocak-Nisan)	Baþakþehir	2050	Hayýr Kurumu ve Müze	99	99	97,001,400
+2020 (Ocak-Nisan)	Bayrampaþa	1886	Diðer		1	54,929,994
+2020 (Ocak-Nisan)	Bayrampaþa	1886	Ticari	18,506	15,069	54,929,994
+2020 (Ocak-Nisan)	Bayrampaþa	1886	Sanayi Tesisleri	264	264	54,929,994
+2020 (Ocak-Nisan)	Bayrampaþa	1886	Resmi Kurum	2,762	2,736	54,929,994
+2020 (Ocak-Nisan)	Bayrampaþa	1886	Mesken	94,267	93,306	54,929,994
+2020 (Ocak-Nisan)	Bayrampaþa	1886	Ýbadethane	280	274	54,929,994
+2020 (Ocak-Nisan)	Bayrampaþa	1886	Hayýr Kurumu ve Müze	87	86	54,929,994
+2020 (Ocak-Nisan)	Beþiktaþ	1183	Yabancý Temsilcilik	179	179	92,363,555
+2020 (Ocak-Nisan)	Beþiktaþ	1183	Ticari	28,618	26,106	92,363,555
+2020 (Ocak-Nisan)	Beþiktaþ	1183	Sanayi Tesisleri	2,682	2,682	92,363,555
+2020 (Ocak-Nisan)	Beþiktaþ	1183	Resmi Kurum	12,669	11,438	92,363,555
+2020 (Ocak-Nisan)	Beþiktaþ	1183	Mesken	94,895	91,793	92,363,555
+2020 (Ocak-Nisan)	Beþiktaþ	1183	Ýbadethane	122	120	92,363,555
+2020 (Ocak-Nisan)	Beþiktaþ	1183	Hayýr Kurumu ve Müze	94	94	92,363,555
+2020 (Ocak-Nisan)	Beykoz	1185	Ticari	10,697	9,695	68,443,741
+2020 (Ocak-Nisan)	Beykoz	1185	Sanayi Tesisleri	228	228	68,443,741
+2020 (Ocak-Nisan)	Beykoz	1185	Resmi Kurum	3,301	3,142	68,443,741
+2020 (Ocak-Nisan)	Beykoz	1185	Mesken	92,624	88,237	68,443,741
+2020 (Ocak-Nisan)	Beykoz	1185	Ýbadethane	211	210	68,443,741
+2020 (Ocak-Nisan)	Beykoz	1185	Hayýr Kurumu ve Müze	16	16	68,443,741
+2020 (Ocak-Nisan)	Beylikdüzü	2051	Diðer	18		94,468,623
+2020 (Ocak-Nisan)	Beylikdüzü	2051	Ticari	15,131	12,765	94,468,623
+2020 (Ocak-Nisan)	Beylikdüzü	2051	Sanayi Tesisleri	457	457	94,468,623
+2020 (Ocak-Nisan)	Beylikdüzü	2051	Resmi Kurum	2,585	2,504	94,468,623
+2020 (Ocak-Nisan)	Beylikdüzü	2051	Mesken	137,838	134,605	94,468,623
+2020 (Ocak-Nisan)	Beylikdüzü	2051	Ýbadethane	88	82	94,468,623
+2020 (Ocak-Nisan)	Beylikdüzü	2051	Hayýr Kurumu ve Müze	100	96	94,468,623
+2020 (Ocak-Nisan)	Beyoðlu	1186	Diðer		18	56,817,443
+2020 (Ocak-Nisan)	Beyoðlu	1186	Yabancý Temsilcilik	475	475	56,817,443
+2020 (Ocak-Nisan)	Beyoðlu	1186	Ticari	27,473	25,943	56,817,443
+2020 (Ocak-Nisan)	Beyoðlu	1186	Sanayi Tesisleri	347	347	56,817,443
+2020 (Ocak-Nisan)	Beyoðlu	1186	Resmi Kurum	3,735	3,666	56,817,443
+2020 (Ocak-Nisan)	Beyoðlu	1186	Mesken	79,668	78,118	56,817,443
+2020 (Ocak-Nisan)	Beyoðlu	1186	Ýbadethane	181	178	56,817,443
+2020 (Ocak-Nisan)	Beyoðlu	1186	Hayýr Kurumu ve Müze	240	238	56,817,443
+2020 (Ocak-Nisan)	Büyükçekmece	1782	Ticari	12,648	9,921	68,976,264
+2020 (Ocak-Nisan)	Büyükçekmece	1782	Sanayi Tesisleri	58	58	68,976,264
+2020 (Ocak-Nisan)	Büyükçekmece	1782	Resmi Kurum	2,674	2,614	68,976,264
+2020 (Ocak-Nisan)	Büyükçekmece	1782	Mesken	116,142	109,701	68,976,264
+2020 (Ocak-Nisan)	Büyükçekmece	1782	Ýbadethane	86	81	68,976,264
+2020 (Ocak-Nisan)	Büyükçekmece	1782	Hayýr Kurumu ve Müze	103	99	68,976,264
+2020 (Ocak-Nisan)	Çatalca	1237	Ticari	2,864	1,983	17,284,632
+2020 (Ocak-Nisan)	Çatalca	1237	Sanayi Tesisleri	93	93	17,284,632
+2020 (Ocak-Nisan)	Çatalca	1237	Resmi Kurum	721	702	17,284,632
+2020 (Ocak-Nisan)	Çatalca	1237	Mesken	23,141	22,155	17,284,632
+2020 (Ocak-Nisan)	Çatalca	1237	Ýbadethane	32	32	17,284,632
+2020 (Ocak-Nisan)	Çatalca	1237	Hayýr Kurumu ve Müze	27	6	17,284,632
+2020 (Ocak-Nisan)	Çekmeköy	2052	Ticari	9,444	7,656	60,959,054
+2020 (Ocak-Nisan)	Çekmeköy	2052	Sanayi Tesisleri	121	121	60,959,054
+2020 (Ocak-Nisan)	Çekmeköy	2052	Resmi Kurum	2,654	2,631	60,959,054
+2020 (Ocak-Nisan)	Çekmeköy	2052	Mesken	101,823	97,305	60,959,054
+2020 (Ocak-Nisan)	Çekmeköy	2052	Ýbadethane	98	80	60,959,054
+2020 (Ocak-Nisan)	Çekmeköy	2052	Hayýr Kurumu ve Müze	33	33	60,959,054
+2020 (Ocak-Nisan)	Esenler	2016	Ticari	11,629	9,875	72,316,611
+2020 (Ocak-Nisan)	Esenler	2016	Sanayi Tesisleri	766	766	72,316,611
+2020 (Ocak-Nisan)	Esenler	2016	Resmi Kurum	3,374	2,692	72,316,611
+2020 (Ocak-Nisan)	Esenler	2016	Mesken	135,148	134,537	72,316,611
+2020 (Ocak-Nisan)	Esenler	2016	Ýbadethane	82	81	72,316,611
+2020 (Ocak-Nisan)	Esenler	2016	Hayýr Kurumu ve Müze	141	139	72,316,611
+2020 (Ocak-Nisan)	Esenyurt	2053	Diðer	31		212,778,753
+2020 (Ocak-Nisan)	Esenyurt	2053	Ticari	35,013	25,527	212,778,753
+2020 (Ocak-Nisan)	Esenyurt	2053	Sanayi Tesisleri	4,748	4,748	212,778,753
+2020 (Ocak-Nisan)	Esenyurt	2053	Resmi Kurum	3,219	2,988	212,778,753
+2020 (Ocak-Nisan)	Esenyurt	2053	Mesken	349,472	335,846	212,778,753
+2020 (Ocak-Nisan)	Esenyurt	2053	Ýbadethane	166	127	212,778,753
+2020 (Ocak-Nisan)	Esenyurt	2053	Hayýr Kurumu ve Müze	168	169	212,778,753
+2020 (Ocak-Nisan)	Eyüpsultan	1325	Diðer	83	31	88,389,916
+2020 (Ocak-Nisan)	Eyüpsultan	1325	Ticari	11,886	10,331	88,389,916
+2020 (Ocak-Nisan)	Eyüpsultan	1325	Sanayi Tesisleri	229	229	88,389,916
+2020 (Ocak-Nisan)	Eyüpsultan	1325	Resmi Kurum	4,147	3,888	88,389,916
+2020 (Ocak-Nisan)	Eyüpsultan	1325	Mesken	145,385	142,289	88,389,916
+2020 (Ocak-Nisan)	Eyüpsultan	1325	Ýbadethane	143	147	88,389,916
+2020 (Ocak-Nisan)	Eyüpsultan	1325	Hayýr Kurumu ve Müze	297	295	88,389,916
+2020 (Ocak-Nisan)	Fatih	1327	Yabancý Temsilcilik	20	20	92,139,303
+2020 (Ocak-Nisan)	Fatih	1327	Ticari	38,592	36,623	92,139,303
+2020 (Ocak-Nisan)	Fatih	1327	Sanayi Tesisleri	184	184	92,139,303
+2020 (Ocak-Nisan)	Fatih	1327	Resmi Kurum	18,731	15,245	92,139,303
+2020 (Ocak-Nisan)	Fatih	1327	Mesken	143,667	141,044	92,139,303
+2020 (Ocak-Nisan)	Fatih	1327	Ýbadethane	738	717	92,139,303
+2020 (Ocak-Nisan)	Fatih	1327	Hayýr Kurumu ve Müze	894	839	92,139,303
+2020 (Ocak-Nisan)	Gaziosmanpaþa	1336	Ticari	10,901	9,676	88,454,723
+2020 (Ocak-Nisan)	Gaziosmanpaþa	1336	Sanayi Tesisleri	109	109	88,454,723
+2020 (Ocak-Nisan)	Gaziosmanpaþa	1336	Resmi Kurum	1,915	1,84	88,454,723
+2020 (Ocak-Nisan)	Gaziosmanpaþa	1336	Mesken	155,852	154,082	88,454,723
+2020 (Ocak-Nisan)	Gaziosmanpaþa	1336	Ýbadethane	182	174	88,454,723
+2020 (Ocak-Nisan)	Gaziosmanpaþa	1336	Hayýr Kurumu ve Müze	257	257	88,454,723
+2020 (Ocak-Nisan)	Güngören	2010	Ticari	15,843	14,329	57,034,736
+2020 (Ocak-Nisan)	Güngören	2010	Sanayi Tesisleri	637	637	57,034,736
+2020 (Ocak-Nisan)	Güngören	2010	Resmi Kurum	1,631	1,599	57,034,736
+2020 (Ocak-Nisan)	Güngören	2010	Mesken	97,971	96,957	57,034,736
+2020 (Ocak-Nisan)	Güngören	2010	Ýbadethane	213	205	57,034,736
+2020 (Ocak-Nisan)	Güngören	2010	Hayýr Kurumu ve Müze	73	73	57,034,736
+2020 (Ocak-Nisan)	Kadýköy	1421	Ticari	31,695	28,899	185,368,576
+2020 (Ocak-Nisan)	Kadýköy	1421	Sanayi Tesisleri	42	42	185,368,576
+2020 (Ocak-Nisan)	Kadýköy	1421	Resmi Kurum	8,615	8,453	185,368,576
+2020 (Ocak-Nisan)	Kadýköy	1421	Mesken	259,619	244,007	185,368,576
+2020 (Ocak-Nisan)	Kadýköy	1421	Ýbadethane	270	251	185,368,576
+2020 (Ocak-Nisan)	Kadýköy	1421	Hayýr Kurumu ve Müze	226	222	185,368,576
+2020 (Ocak-Nisan)	Kaðýthane	1810	Yabancý Temsilcilik	8	8	92,531,023
+2020 (Ocak-Nisan)	Kaðýthane	1810	Ticari	19,064	17,1	92,531,023
+2020 (Ocak-Nisan)	Kaðýthane	1810	Sanayi Tesisleri	15	15	92,531,023
+2020 (Ocak-Nisan)	Kaðýthane	1810	Resmi Kurum	2,655	2,593	92,531,023
+2020 (Ocak-Nisan)	Kaðýthane	1810	Mesken	162,753	159,045	92,531,023
+2020 (Ocak-Nisan)	Kaðýthane	1810	Ýbadethane	299	297	92,531,023
+2020 (Ocak-Nisan)	Kaðýthane	1810	Hayýr Kurumu ve Müze	112	112	92,531,023
+2020 (Ocak-Nisan)	Kartal	1449	Ticari	15,594	13,827	110,359,967
+2020 (Ocak-Nisan)	Kartal	1449	Sanayi Tesisleri	138	138	110,359,967
+2020 (Ocak-Nisan)	Kartal	1449	Resmi Kurum	10,259	9,853	110,359,967
+2020 (Ocak-Nisan)	Kartal	1449	Mesken	185,861	181,444	110,359,967
+2020 (Ocak-Nisan)	Kartal	1449	Ýbadethane	208	183	110,359,967
+2020 (Ocak-Nisan)	Kartal	1449	Hayýr Kurumu ve Müze	263	263	110,359,967
+2020 (Ocak-Nisan)	Küçükçekmece	1823	Diðer	7		163,846,948
+2020 (Ocak-Nisan)	Küçükçekmece	1823	Ticari	20,59	17,954	163,846,948
+2020 (Ocak-Nisan)	Küçükçekmece	1823	Sanayi Tesisleri	376	376	163,846,948
+2020 (Ocak-Nisan)	Küçükçekmece	1823	Resmi Kurum	7,482	7,405	163,846,948
+2020 (Ocak-Nisan)	Küçükçekmece	1823	Mesken	273,772	270,695	163,846,948
+2020 (Ocak-Nisan)	Küçükçekmece	1823	Ýbadethane	216	212	163,846,948
+2020 (Ocak-Nisan)	Küçükçekmece	1823	Hayýr Kurumu ve Müze	344	334	163,846,948
+2020 (Ocak-Nisan)	Maltepe	2012	Diðer		7	120,846,797
+2020 (Ocak-Nisan)	Maltepe	2012	Ticari	19,294	17,511	120,846,797
+2020 (Ocak-Nisan)	Maltepe	2012	Sanayi Tesisleri	3	3	120,846,797
+2020 (Ocak-Nisan)	Maltepe	2012	Resmi Kurum	6,796	6,652	120,846,797
+2020 (Ocak-Nisan)	Maltepe	2012	Mesken	201,965	196,969	120,846,797
+2020 (Ocak-Nisan)	Maltepe	2012	Ýbadethane	225	214	120,846,797
+2020 (Ocak-Nisan)	Maltepe	2012	Hayýr Kurumu ve Müze	212	212	120,846,797
+2020 (Ocak-Nisan)	Pendik	1835	Ticari	32,136	27,487	171,416,653
+2020 (Ocak-Nisan)	Pendik	1835	Sanayi Tesisleri	220	219	171,416,653
+2020 (Ocak-Nisan)	Pendik	1835	Resmi Kurum	7,917	7,523	171,416,653
+2020 (Ocak-Nisan)	Pendik	1835	Mesken	252,802	246,867	171,416,653
+2020 (Ocak-Nisan)	Pendik	1835	Ýbadethane	225	210	171,416,653
+2020 (Ocak-Nisan)	Pendik	1835	Hayýr Kurumu ve Müze	160	158	171,416,653
+2020 (Ocak-Nisan)	Sancaktepe	2054	Ticari	14,104	11,653	89,871,883
+2020 (Ocak-Nisan)	Sancaktepe	2054	Sanayi Tesisleri	378	378	89,871,883
+2020 (Ocak-Nisan)	Sancaktepe	2054	Resmi Kurum	2,529	2,366	89,871,883
+2020 (Ocak-Nisan)	Sancaktepe	2054	Mesken	146,871	142,672	89,871,883
+2020 (Ocak-Nisan)	Sancaktepe	2054	Ýbadethane	176	168	89,871,883
+2020 (Ocak-Nisan)	Sancaktepe	2054	Hayýr Kurumu ve Müze	69	69	89,871,883
+2020 (Ocak-Nisan)	Sarýyer	1604	Yabancý Temsilcilik	193	193	119,784,967
+2020 (Ocak-Nisan)	Sarýyer	1604	Ticari	24,947	22,947	119,784,967
+2020 (Ocak-Nisan)	Sarýyer	1604	Sanayi Tesisleri	1,033	1,033	119,784,967
+2020 (Ocak-Nisan)	Sarýyer	1604	Resmi Kurum	11,032	10,652	119,784,967
+2020 (Ocak-Nisan)	Sarýyer	1604	Mesken	148,74	143,257	119,784,967
+2020 (Ocak-Nisan)	Sarýyer	1604	Ýbadethane	197	190	119,784,967
+2020 (Ocak-Nisan)	Sarýyer	1604	Hayýr Kurumu ve Müze	139	138	119,784,967
+2020 (Ocak-Nisan)	Silivri	1622	Ticari	10,086	8,948	59,619,074
+2020 (Ocak-Nisan)	Silivri	1622	Sanayi Tesisleri	493	493	59,619,074
+2020 (Ocak-Nisan)	Silivri	1622	Resmi Kurum	7,034	7,076	59,619,074
+2020 (Ocak-Nisan)	Silivri	1622	Mesken	84,719	78,26	59,619,074
+2020 (Ocak-Nisan)	Silivri	1622	Ýbadethane	58	56	59,619,074
+2020 (Ocak-Nisan)	Sultanbeyli	2014	Ticari	8,948	5,998	54,990,963
+2020 (Ocak-Nisan)	Sultanbeyli	2014	Sanayi Tesisleri	24	24	54,990,963
+2020 (Ocak-Nisan)	Sultanbeyli	2014	Resmi Kurum	2,075	1,98	54,990,963
+2020 (Ocak-Nisan)	Sultanbeyli	2014	Mesken	91,136	88,986	54,990,963
+2020 (Ocak-Nisan)	Sultanbeyli	2014	Ýbadethane	223	208	54,990,963
+2020 (Ocak-Nisan)	Sultanbeyli	2014	Hayýr Kurumu ve Müze	17	16	54,990,963
+2020 (Ocak-Nisan)	Sultangazi	2055	Ticari	11,383	8,475	90,522,408
+2020 (Ocak-Nisan)	Sultangazi	2055	Sanayi Tesisleri	149	149	90,522,408
+2020 (Ocak-Nisan)	Sultangazi	2055	Resmi Kurum	2,869	2,712	90,522,408
+2020 (Ocak-Nisan)	Sultangazi	2055	Mesken	158,745	156,804	90,522,408
+2020 (Ocak-Nisan)	Sultangazi	2055	Ýbadethane	146	131	90,522,408
+2020 (Ocak-Nisan)	Sultangazi	2055	Hayýr Kurumu ve Müze	120	115	90,522,408
+2020 (Ocak-Nisan)	Þile	1659	Ticari	2,634	2,151	11,154,142
+2020 (Ocak-Nisan)	Þile	1659	Sanayi Tesisleri	3	3	11,154,142
+2020 (Ocak-Nisan)	Þile	1659	Resmi Kurum	1,119	941	11,154,142
+2020 (Ocak-Nisan)	Þile	1659	Mesken	21,623	20,324	11,154,142
+2020 (Ocak-Nisan)	Þile	1659	Ýbadethane	41	37	11,154,142
+2020 (Ocak-Nisan)	Þile	1659	Hayýr Kurumu ve Müze	11	10	11,154,142
+2020 (Ocak-Nisan)	Þiþli	1663	Yabancý Temsilcilik	114	114	99,477,293
+2020 (Ocak-Nisan)	Þiþli	1663	Ticari	48,171	43,068	99,477,293
+2020 (Ocak-Nisan)	Þiþli	1663	Sanayi Tesisleri	260	260	99,477,293
+2020 (Ocak-Nisan)	Þiþli	1663	Resmi Kurum	9,188	9,133	99,477,293
+2020 (Ocak-Nisan)	Þiþli	1663	Mesken	133,158	130,024	99,477,293
+2020 (Ocak-Nisan)	Þiþli	1663	Ýbadethane	156	148	99,477,293
+2020 (Ocak-Nisan)	Þiþli	1663	Hayýr Kurumu ve Müze	337	336	99,477,293
+2020 (Ocak-Nisan)	Tuzla	2015	Diðer	9		105,192,263
+2020 (Ocak-Nisan)	Tuzla	2015	Ticari	26,087	17,826	105,192,263
+2020 (Ocak-Nisan)	Tuzla	2015	Sanayi Tesisleri	717	717	105,192,263
+2020 (Ocak-Nisan)	Tuzla	2015	Resmi Kurum	5,609	5,488	105,192,263
+2020 (Ocak-Nisan)	Tuzla	2015	Mesken	103,052	97,962	105,192,263
+2020 (Ocak-Nisan)	Tuzla	2015	Ýbadethane	115	112	105,192,263
+2020 (Ocak-Nisan)	Tuzla	2015	Hayýr Kurumu ve Müze	32	32	105,192,263
+2020 (Ocak-Nisan)	Ümraniye	1852	Diðer		9	160,787,350
+2020 (Ocak-Nisan)	Ümraniye	1852	Ticari	40,873	33,423	160,787,350
+2020 (Ocak-Nisan)	Ümraniye	1852	Sanayi Tesisleri	641	641	160,787,350
+2020 (Ocak-Nisan)	Ümraniye	1852	Resmi Kurum	4,276	4,142	160,787,350
+2020 (Ocak-Nisan)	Ümraniye	1852	Mesken	251,302	246,31	160,787,350
+2020 (Ocak-Nisan)	Ümraniye	1852	Ýbadethane	316	304	160,787,350
+2020 (Ocak-Nisan)	Ümraniye	1852	Hayýr Kurumu ve Müze	233	219	160,787,350
+2020 (Ocak-Nisan)	Üsküdar	1708	Ticari	24,594	22,101	145,127,618
+2020 (Ocak-Nisan)	Üsküdar	1708	Sanayi Tesisleri	2	2	145,127,618
+2020 (Ocak-Nisan)	Üsküdar	1708	Resmi Kurum	9,211	8,828	145,127,618
+2020 (Ocak-Nisan)	Üsküdar	1708	Mesken	207,42	201,002	145,127,618
+2020 (Ocak-Nisan)	Üsküdar	1708	Ýbadethane	404	375	145,127,618
+2020 (Ocak-Nisan)	Üsküdar	1708	Hayýr Kurumu ve Müze	469	460	145,127,618
+2020 (Ocak-Nisan)	Zeytinburnu	1739	Ticari	16,093	14,498	60,802,850
+2020 (Ocak-Nisan)	Zeytinburnu	1739	Sanayi Tesisleri	89	89	60,802,850
+2020 (Ocak-Nisan)	Zeytinburnu	1739	Resmi Kurum	4,869	4,349	60,802,850
+2020 (Ocak-Nisan)	Zeytinburnu	1739	Mesken	91,864	89,15	60,802,850
+2020 (Ocak-Nisan)	Zeytinburnu	1739	Ýbadethane	95	95	60,802,850
+2020 (Ocak-Nisan)	Zeytinburnu	1739	Hayýr Kurumu ve Müze	163	92	60,802,850

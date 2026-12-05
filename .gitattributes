@@ -1,0 +1,4 @@
+# Değerlendirme veri setleri bayt bayt korunur (satır sonu dönüşümü yok):
+# kaynaktan indirilen orijinaller SHA-256 özetleriyle doğrulanabilsin (eval/datasets/KAYNAKLAR.md).
+eval/datasets/*.csv -text
+eval/datasets/*.xlsx binary

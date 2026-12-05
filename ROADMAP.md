@@ -125,6 +125,12 @@ Amaç: NLU'nun üzerinde çalışacağı zemin. Arayüz yok.
 - [x] `executor.py`: plan → pandas (filtre, grupla, topla/ortalama/sayım/min/maks, sırala, ilk N, aylık/yıllık özet) (İG-4)
 - [x] Executor için birim testleri: her işlem pandas ile çapraz kontrol
 - [ ] İlk 3 örnek veri kümesi (satış, eğitim, sağlık) — Türkçe başlıklı
+- [x] Gerçek kamu verisi düzeltmeleri (İBB): sayı biçimi sütun sütun; binlik baskın sütunda bozuk değer boş +
+      uyarı ("31,62"); açıklamalı sayı ("2020 (Ocak-Nisan)") + uyarı; Excel "Metadata" sayfası atlanır;
+      sütun adındaki parantezli birim atılır ("(m3)")
+- [ ] Geniş biçim → uzun biçim: yıllar sütun adıysa (`Müze Adı │ 2021 │ 2022 …`) tabloyu uyarıyla uzun biçime çevir
+- [ ] Yükleme hızı: 108 bin satır 5–17 sn (hücre hücre Python temizliği); 10 bin satır hedefi tutuyor ama hızlandırılmalı
+- [ ] Profilde akla yatkın olmayan değer uyarısı (kaynakta bozuk koordinatlar: `410.498.333.333.333`)
 
 **Çıktı:** `plan → sonuç tablosu` uçtan uca çalışıyor (plan elle yazılıyor).
 
@@ -160,7 +166,21 @@ Projenin kalbi. Her adım ayrı modül; her biri ayrı ayrı kapatılabilir olma
 - [ ] Eşanlam gruplarını iki yönlü yap ("Gelir" sütunlu veride "ciro"): Faz 2'de yeni veri kümeleriyle
 - [x] Değer eşleştirme: "İstanbul'daki" → `Şehir == "İstanbul"`; "Marmara bölgesindeki" → tek filtre adayı
 - [x] Eşik + belirsizlik: iki aday farkı < 0.15 ise belirsiz, alternatifler döner (İG-12)
-- [ ] Kısa kelimelerdeki yazım hataları ("satş") 3-gram ile yakalanmıyor
+- [ ] Kısa kelimelerdeki yazım hataları ("satş") 3-gram ile yakalanmıyor (model deneyinde floret ile birlikte bakılacak)
+
+#### 1b+. Anlam benzerliği katmanı: karma sistem (karar: 2026-12-05)
+Dil bilgisi kurallarla, kelime anlamı yerel küçük bir modelle. Gerekçe: elle yazılan eşanlam sözlüğü alana özel
+ve ölçeklenmiyor; kurumlar (hastane, okul, belediye) KVKK nedeniyle veriyi dış servise gönderemez; büyük dil
+modeli özgün katkıyı ortadan kaldırır.
+- [ ] Model deneyi: 5 alandan sütun listeleri + ~150 "ifade → sütun" çifti (eşanlam sözlüğünde olmayanlar);
+      ölçüler: ilk-1 doğruluk, MRR, yanlış alarm oranı, boyut, hız
+      Adaylar: potion-multilingual-128M (model2vec), multilingual-e5-small, paraphrase-multilingual-MiniLM-L12-v2,
+      tr_vectors_web_lg (floret); referans: TurkEmbed4STS. Elenen: fastText cc.tr (7,2 GB)
+- [ ] Modele kural katmanının kök biçimi verilir ("yatış sürelerinin" → "yatış süre"); köklü/köksüz ablasyonu
+- [ ] Yalnızca sözlükte karşılığı olmayan kelimelerde devreye girer; anlam kanıtı = 0,7 × benzerlik (sözlük kanıtlarının altında)
+- [ ] `esanlam.json` satışa özel olmaktan çıkar: küçük genel terim listesi + kuruma özel ek dosya
+- [ ] Kategorik değerler modelle eşleşmez (şimdilik; deneyde ayrıca ölçülür)
+- [ ] Türkçe komut ↔ İngilizce sütun adı ("yolcu sayısı" ↔ `passanger_cnt`): İBB raylı sistem verisi
 
 #### 1c. Hâl eki → rol çıkarımı (Hafta 4) — Katkı 1, ana katkı
 - [ ] `nlu/case_roles.py`: ek ve kalıplardan plan rolü
@@ -218,6 +238,8 @@ Risk tablosundaki en yüksek risk bu; **3. haftada başla**, sona bırakma.
 
 - [ ] Etiketleme kılavuzu (1 sayfa): bir komutun beklenen planı nasıl yazılır, belirsiz komut nasıl işaretlenir
 - [ ] ≥ 8 veri kümesi: satış, eğitim, sağlık, ulaşım, enerji, nüfus (TÜİK/açık veri), spor, e-ticaret
+      Şu an 5: satış (sentetik) + İBB doğalgaz aylık, doğalgaz müşteri, müze, raylı sistem (gerçek, değiştirilmeden;
+      bkz. `eval/datasets/KAYNAKLAR.md`). Sırada sentetik: hastane, okul, insan kaynakları
 - [ ] Komut üretimi (hedef ≥ 400, ideal ~600):
   - şablonlarla üretilen (~%50): `"{boyut}lara göre {islem} {olcu}"` + ek çekimleri
   - elle yazılan (~%30)

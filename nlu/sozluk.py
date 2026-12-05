@@ -168,8 +168,12 @@ def sutun_adi_kelimeleri(ad: str, alan: Sozluk | None = None) -> list[str]:
     Türkçe isim tamlamasında ("Satış Tutarı", "Ürün Kategorisi") iyelik eki yalnızca SON kelimede bulunur.
     Bu yüzden yalnızca son kelimeden, yalnızca tek bir iyelik eki ayrılır; diğer kelimeler olduğu gibi kalır
     ("Müşteri No" -> müşteri, "müşter + i" değil).
+
+    Parantez içi (genellikle birim) atılır: "Dogalgaz Tüketim Miktarı (m3)" -> dogalgaz, tüketim, miktar.
+    Atılmazsa tamlamanın baş kelimesi yanlışlıkla "m3" olur.
     """
-    kelimeler = _kelimeler(ad, buyuk_harf_bol=True)
+    birimsiz = re.sub(r"[(\[][^)\]]*[)\]]", " ", ad)
+    kelimeler = _kelimeler(birimsiz if _kelimeler(birimsiz) else ad, buyuk_harf_bol=True)
     if len(kelimeler) > 1:
         kok = _iyelik_ayir(kelimeler[-1], alan or frozenset())
         if kok:

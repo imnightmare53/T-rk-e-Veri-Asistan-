@@ -44,6 +44,9 @@ def test_tr_kucuk_harf_ayrik_isaretler():
     ("SatisTutari", ["satis", "tutar"]),              # bitişik büyük harfle
     ("ogrenci_notu", ["ogrenci", "not"]),
     ("  Satış   Tutarı ", ["satış", "tutar"]),
+    ("Dogalgaz Tüketim Miktarı (m3)", ["dogalgaz", "tüketim", "miktar"]),   # birim atılır
+    ("Tutar [TL]", ["tutar"]),
+    ("(m3)", ["m3"]),                                 # yalnızca parantez: olduğu gibi
 ])
 def test_sutun_adi_kelimeleri(ad, kelimeler):
     assert sutun_adi_kelimeleri(ad, alan_sozlugu()) == kelimeler
