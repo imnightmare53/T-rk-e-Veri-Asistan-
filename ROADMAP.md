@@ -185,6 +185,10 @@ modeli özgün katkıyı ortadan kaldırır.
 - [ ] Yalnızca sözlükte karşılığı olmayan kelimelerde devreye girer; anlam kanıtı = 0,7 × benzerlik (sözlük kanıtlarının altında)
 - [ ] `esanlam.json` satışa özel olmaktan çıkar: küçük genel terim listesi + kuruma özel ek dosya
 - [ ] Kategorik değerler modelle eşleşmez (şimdilik; deneyde ayrıca ölçülür)
+- [ ] Sentetik verilerde görülen zayıflıklar (deney kümesine girsin):
+      "devamsızlık" → `devamsizlik_gun` yalnız 0.5 (baş kelime "gün" olduğu için niteleyici sayılıyor);
+      "izin günleri" → `KullanilanIzinGun` 0.5; "personel sayısı" → `PersonelNo` 0.5 (aslında sayım: 1c/1d işi);
+      "not" → `final_notu`/`vize_notu` belirsiz (doğru davranış)
 - [ ] Türkçe komut ↔ İngilizce sütun adı ("yolcu sayısı" ↔ `passanger_cnt`): İBB raylı sistem verisi
 
 #### 1c. Hâl eki → rol çıkarımı (Hafta 4) — Katkı 1, ana katkı
@@ -246,8 +250,9 @@ Risk tablosundaki en yüksek risk bu; **3. haftada başla**, sona bırakma.
 
 - [ ] Etiketleme kılavuzu (1 sayfa): bir komutun beklenen planı nasıl yazılır, belirsiz komut nasıl işaretlenir
 - [ ] ≥ 8 veri kümesi: satış, eğitim, sağlık, ulaşım, enerji, nüfus (TÜİK/açık veri), spor, e-ticaret
-      Şu an 5: satış (sentetik) + İBB doğalgaz aylık, doğalgaz müşteri, müze, raylı sistem (gerçek, değiştirilmeden;
-      bkz. `eval/datasets/KAYNAKLAR.md`). Sırada sentetik: hastane, okul, insan kaynakları
+      Şu an 8: İBB doğalgaz aylık, doğalgaz müşteri, müze, raylı sistem (gerçek, değiştirilmeden) + satış, hastane,
+      okul, insan kaynakları (sentetik; hastane/okul/İK `eval/datasets/uret.py` ile sabit tohumla üretilir).
+      Bkz. `eval/datasets/KAYNAKLAR.md`
 - [ ] Komut üretimi (hedef ≥ 400, ideal ~600):
   - şablonlarla üretilen (~%50): `"{boyut}lara göre {islem} {olcu}"` + ek çekimleri
   - elle yazılan (~%30)

@@ -23,6 +23,9 @@ Bu çalışma İBB tarafından onaylanmış ya da desteklenmiş değildir.
 | Dosya | Alan | Kaynak | İndirme | Satır |
 |---|---|---|---|---|
 | `satis.csv` | satış | Sentetik (proje için üretildi) | — | 300 |
+| `sentetik_hastane.csv` | sağlık | Sentetik, `uret.py` | — | 2.000 |
+| `sentetik_okul.csv` | eğitim | Sentetik, `uret.py` | — | 2.560 |
+| `sentetik_ik.xlsx` | insan kaynakları | Sentetik, `uret.py` | — | 450 |
 | `ibb_dogalgaz_aylik.xlsx` | enerji | [İlçe Bazında Aylık Doğalgaz Tüketim Miktarı](https://data.ibb.gov.tr/dataset/ilce-bazinda-aylik-dogalgaz-tuketim-miktari) | 2026-12-05 | 3.900 |
 | `ibb_dogalgaz_musteri.csv` | enerji | [İlçelere ve Müşteri Tipine Göre Doğalgaz Verisi](https://data.ibb.gov.tr/dataset/istanbul-icin-ilcelere-ve-musteri-tipine-gore-dogalgaz-abone-ve-kullanici-sayilari) | 2026-12-05 | 2.750 |
 | `ibb_muze_ziyaretci.xlsx` | kültür | [Müzelerimiz ve Ziyaretçi Sayıları](https://data.ibb.gov.tr/dataset/muzelerimiz-ve-ziyaretci-sayilari) | 2026-12-05 | 39 |
@@ -42,7 +45,26 @@ Bu çalışma İBB tarafından onaylanmış ya da desteklenmiş değildir.
   `passanger_cnt`); tarih üç ayrı sütunda (yıl/ay/gün); koordinatlar kaynakta bozuk (binlik noktalarıyla
   `289.343.888.888.889`, Excel'in tarihe çevirdiği `29.Eyl`); ~108 bin satır (hız ölçümü).
 
-## SHA-256
+## Sentetik veri setleri
+
+Hasta, öğrenci ve personel düzeyindeki veri KVKK nedeniyle açık değildir; bu alanlar için gerçekçi ama tamamen
+üretilmiş veri kullanılır. `python eval/datasets/uret.py` sabit tohumla (2026) her seferinde aynı dosyaları üretir;
+`tests/test_sentetik.py` bunu denetler. Raporda bu veri setleri açıkça "sentetik" olarak belirtilir.
+
+Sütun adı ve dosya biçimleri bilerek farklıdır:
+
+| Veri seti | Sütun adları | Dosya biçimi |
+|---|---|---|
+| hastane | Türkçe karakterli, birimli: `Yatış Süresi (gün)`, `SGK` | Türkçe Excel CSV'si: `;` ayraç, `,` ondalık, cp1254, `gg.aa.yyyy` |
+| okul | ASCII, alt çizgili: `ogr_no`, `vize_notu`, `devamsizlik_gun` | UTF-8 CSV |
+| ik | bitişik büyük harfli: `IseGirisTarihi`, `BrutMaas` | XLSX, tarih hücreleri |
+
+Gerçekçilik için ilişkiler kurulmuştur: kışın göğüs hastalıkları yatışları artar, kadın doğum hastaları kadın,
+çocuk hastaları 18 yaş altıdır; final notu vize notuyla ilişkilidir, A şubesi biraz öndedir; maaş unvan, kıdem ve
+departmana bağlıdır. Bilinçli boşluklar: yıl sonunda hâlâ yatan hastaların taburcu bilgisi, sınava girmeyen
+öğrencinin final notu, çalışmaya devam edenin ayrılış tarihi.
+
+## SHA-256 (gerçek veri setleri)
 
 ```
 e189d504e04f553f663e0d2e13781481f5e33d42297606a221ca67b061b2ed43  ibb_dogalgaz_aylik.xlsx
