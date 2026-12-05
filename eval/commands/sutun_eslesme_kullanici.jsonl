@@ -1,0 +1,63 @@
+{"veri": "satis.csv", "ifade": "ürün sınıfı", "beklenen": ["Ürün Kategorisi"], "tur": "esanlam", "kume": "ayar", "kaynak": "kullanici", "ham_sutun": "ürün kategorisi"}
+{"veri": "satis.csv", "ifade": "satış sayısı", "beklenen": ["Satış Adedi"], "tur": "esanlam", "kume": "ayar", "kaynak": "kullanici", "ham_sutun": "satış adedi"}
+{"veri": "satis.csv", "ifade": "müşteri numarası", "beklenen": ["Müşteri No"], "tur": "kisaltma", "kume": "ayar", "kaynak": "kullanici", "ham_sutun": "müşteri no"}
+{"veri": "satis.csv", "ifade": "müşteri ıd", "beklenen": ["Müşteri No"], "tur": "kisaltma", "kume": "ayar", "kaynak": "kullanici", "ham_sutun": "müşteri no"}
+{"veri": "satis.csv", "ifade": "müşteri kimliği", "beklenen": ["Müşteri No"], "tur": "esanlam", "kume": "ayar", "kaynak": "kullanici", "ham_sutun": "müşteri no"}
+{"veri": "satis.csv", "ifade": "ürün cinsi", "beklenen": ["Ürün Kategorisi"], "tur": "esanlam", "kume": "ayar", "kaynak": "kullanici", "ham_sutun": "ürün kategorisi"}
+{"veri": "satis.csv", "ifade": "satış miktarı", "beklenen": ["Satış Adedi", "Satış Tutarı"], "tur": "belirsiz", "kume": "ayar", "kaynak": "kullanici", "ham_sutun": "satış adedi", "duzeltme": "\"miktar\" hem adet hem tutar olabilir"}
+{"veri": "satis.csv", "ifade": "zaman", "beklenen": ["Tarih"], "tur": "yakin_kavram", "kume": "ayar", "kaynak": "kullanici", "ham_sutun": "tarih"}
+{"veri": "satis.csv", "ifade": "bölgesinde", "beklenen": ["Bölge"], "tur": "kontrol", "kume": "ayar", "kaynak": "kullanici", "ham_sutun": "bölge"}
+{"veri": "satis.csv", "ifade": "tarihli", "beklenen": ["Tarih"], "tur": "kontrol", "kume": "ayar", "kaynak": "kullanici", "ham_sutun": "tarih"}
+{"veri": "sentetik_hastane.csv", "ifade": "giriş tarihi", "beklenen": ["Yatış Tarihi"], "tur": "esanlam", "kume": "ayar", "kaynak": "kullanici", "ham_sutun": "yatış tarihi"}
+{"veri": "sentetik_hastane.csv", "ifade": "çıkış tarihi", "beklenen": ["Taburcu Tarihi"], "tur": "esanlam", "kume": "ayar", "kaynak": "kullanici", "ham_sutun": "taburcu taarihi"}
+{"veri": "sentetik_hastane.csv", "ifade": "bölüm", "beklenen": ["Klinik"], "tur": "esanlam", "kume": "ayar", "kaynak": "kullanici", "ham_sutun": "klinik"}
+{"veri": "sentetik_hastane.csv", "ifade": "yaşında", "beklenen": ["Yaş"], "tur": "kontrol", "kume": "ayar", "kaynak": "kullanici", "ham_sutun": "yaş"}
+{"veri": "sentetik_hastane.csv", "ifade": "yaşındaki", "beklenen": ["Yaş"], "tur": "kontrol", "kume": "ayar", "kaynak": "kullanici", "ham_sutun": "yaş"}
+{"veri": "sentetik_hastane.csv", "ifade": "cinsi", "beklenen": ["Cinsiyet"], "tur": "esanlam", "kume": "ayar", "kaynak": "kullanici", "ham_sutun": "cinsiyet"}
+{"veri": "sentetik_hastane.csv", "ifade": "kaza", "beklenen": [], "tur": "tuzak", "kume": "ayar", "kaynak": "kullanici", "ham_sutun": "ilçe", "duzeltme": "KeNet'te kaza = ilçe (eski idari birim), ama hastane verisinde \"kaza\" büyük olasılıkla trafik/iş kazası demek: çok anlamlılık tuzağı (kullanıcıyla konuşuldu)"}
+{"veri": "sentetik_hastane.csv", "ifade": "sigortalı", "beklenen": ["SGK", "Sigorta Türü"], "tur": "belirsiz", "kume": "ayar", "kaynak": "kullanici", "ham_sutun": "sigorta türü", "duzeltme": "kullanıcı iki ayrı cevapla yazdı; ikisi de makul"}
+{"veri": "sentetik_hastane.csv", "ifade": "kalış süresi", "beklenen": ["Yatış Süresi (gün)"], "tur": "esanlam", "kume": "ayar", "kaynak": "kullanici", "ham_sutun": "yatış süresi"}
+{"veri": "sentetik_hastane.csv", "ifade": "bulunma süresi", "beklenen": ["Yatış Süresi (gün)"], "tur": "esanlam", "kume": "ayar", "kaynak": "kullanici", "ham_sutun": "yatış süresi"}
+{"veri": "sentetik_hastane.csv", "ifade": "tedavi tutarı", "beklenen": ["Tedavi Maliyeti (TL)"], "tur": "esanlam", "kume": "ayar", "kaynak": "kullanici", "ham_sutun": "tedavi maliyeti"}
+{"veri": "sentetik_hastane.csv", "ifade": "tedavi bedeli", "beklenen": ["Tedavi Maliyeti (TL)"], "tur": "esanlam", "kume": "ayar", "kaynak": "kullanici", "ham_sutun": "tedavi maliyeti"}
+{"veri": "sentetik_hastane.csv", "ifade": "tedavi ücreti", "beklenen": ["Tedavi Maliyeti (TL)"], "tur": "esanlam", "kume": "ayar", "kaynak": "kullanici", "ham_sutun": "tedavi maliyeti"}
+{"veri": "sentetik_hastane.csv", "ifade": "borç", "beklenen": ["Tedavi Maliyeti (TL)"], "tur": "yakin_kavram", "kume": "ayar", "kaynak": "kullanici", "ham_sutun": "tedavi maliyeti"}
+{"veri": "sentetik_hastane.csv", "ifade": "taburcu biçimi", "beklenen": ["Taburcu Şekli"], "tur": "esanlam", "kume": "ayar", "kaynak": "kullanici", "ham_sutun": "taburcu şekli"}
+{"veri": "ibb_dogalgaz_musteri.csv", "ifade": "sene", "beklenen": ["yil"], "tur": "esanlam", "kume": "ayar", "kaynak": "kullanici", "ham_sutun": "yıl"}
+{"veri": "ibb_dogalgaz_musteri.csv", "ifade": "gaz harcaması", "beklenen": ["gaz_tuketimi"], "tur": "esanlam", "kume": "ayar", "kaynak": "kullanici", "ham_sutun": "gaz_tuketimi"}
+{"veri": "ibb_dogalgaz_musteri.csv", "ifade": "ilçe no", "beklenen": ["ilce_kodu"], "tur": "kisaltma", "kume": "ayar", "kaynak": "kullanici", "ham_sutun": "ilce_kodu"}
+{"veri": "ibb_dogalgaz_musteri.csv", "ifade": "bölge", "beklenen": ["ilce"], "tur": "yakin_kavram", "kume": "ayar", "kaynak": "kullanici", "ham_sutun": "ilçe"}
+{"veri": "ibb_dogalgaz_musteri.csv", "ifade": "gaz fiyatı", "beklenen": [], "tur": "negatif", "kume": "ayar", "kaynak": "kullanici", "ham_sutun": "----"}
+{"veri": "sentetik_okul.csv", "ifade": "arasınav notu", "beklenen": ["vize_notu"], "tur": "esanlam", "kume": "sinama", "kaynak": "kullanici", "ham_sutun": "vize notu"}
+{"veri": "sentetik_okul.csv", "ifade": "ders saati", "beklenen": ["haftalik_saat"], "tur": "yakin_kavram", "kume": "sinama", "kaynak": "kullanici", "ham_sutun": "haftalik_saat"}
+{"veri": "sentetik_okul.csv", "ifade": "düzey", "beklenen": ["sinif"], "tur": "esanlam", "kume": "sinama", "kaynak": "kullanici", "ham_sutun": "sinif"}
+{"veri": "sentetik_okul.csv", "ifade": "okula gitmediği gün", "beklenen": ["devamsizlik_gun"], "tur": "aciklama", "kume": "sinama", "kaynak": "kullanici", "ham_sutun": "devamsizlik_gun"}
+{"veri": "sentetik_ik.xlsx", "ifade": "bölüm", "beklenen": ["Departman"], "tur": "esanlam", "kume": "sinama", "kaynak": "kullanici", "ham_sutun": "departman"}
+{"veri": "sentetik_ik.xlsx", "ifade": "pozisyon", "beklenen": ["Unvan"], "tur": "esanlam", "kume": "sinama", "kaynak": "kullanici", "ham_sutun": "unvan"}
+{"veri": "sentetik_ik.xlsx", "ifade": "ise başlama tarihi", "beklenen": ["IseGirisTarihi"], "tur": "esanlam", "kume": "sinama", "kaynak": "kullanici", "ham_sutun": "IseGirisTarihi"}
+{"veri": "sentetik_ik.xlsx", "ifade": "çalışma türü", "beklenen": ["CalismaSekli"], "tur": "esanlam", "kume": "sinama", "kaynak": "kullanici", "ham_sutun": "CalismaSekli"}
+{"veri": "sentetik_ik.xlsx", "ifade": "işten ayrılış tarihi", "beklenen": ["AyrilisTarihi"], "tur": "kontrol", "kume": "sinama", "kaynak": "kullanici", "ham_sutun": "AyrilisTarihi"}
+{"veri": "sentetik_ik.xlsx", "ifade": "istifa tarihi", "beklenen": ["AyrilisTarihi"], "tur": "yakin_kavram", "kume": "sinama", "kaynak": "kullanici", "ham_sutun": "AyrilisTarihi"}
+{"veri": "sentetik_ik.xlsx", "ifade": "iş bırakış tarihi", "beklenen": ["AyrilisTarihi"], "tur": "esanlam", "kume": "sinama", "kaynak": "kullanici", "ham_sutun": "AyrilisTarihi"}
+{"veri": "ibb_muze_ziyaretci.xlsx", "ifade": "albeni", "beklenen": [], "tur": "negatif", "kume": "sinama", "kaynak": "kullanici", "ham_sutun": "değer", "duzeltme": "\"Değer\" sütunu ziyaretçi sayısı; kullanıcı adı \"kıymet\" anlamında okudu. Bulgu: \"Değer\" adı yanıltıcı"}
+{"veri": "ibb_rayli_sistem_2023.csv", "ifade": "yolcu sayısı", "beklenen": ["passanger_cnt"], "tur": "ingilizce", "kume": "sinama", "kaynak": "kullanici", "ham_sutun": "passanger_cnt"}
+{"veri": "ibb_rayli_sistem_2023.csv", "ifade": "kullanıcı sayısı", "beklenen": ["passanger_cnt"], "tur": "ingilizce", "kume": "sinama", "kaynak": "kullanici", "ham_sutun": "passanger_cnt"}
+{"veri": "ibb_rayli_sistem_2023.csv", "ifade": "durak no", "beklenen": ["station_number"], "tur": "ingilizce", "kume": "sinama", "kaynak": "kullanici", "ham_sutun": "passage_cnt", "duzeltme": "passage_cnt turnike geçiş sayısıdır; durak numarası station_number"}
+{"veri": "ibb_rayli_sistem_2023.csv", "ifade": "durak ıd", "beklenen": ["station_number"], "tur": "ingilizce", "kume": "sinama", "kaynak": "kullanici", "ham_sutun": "passage_cnt", "duzeltme": "passage_cnt turnike geçiş sayısıdır; durak numarası station_number"}
+{"veri": "ibb_rayli_sistem_2023.csv", "ifade": "işlem yılı", "beklenen": ["transaction_year"], "tur": "ingilizce", "kume": "sinama", "kaynak": "kullanici", "ham_sutun": "transction_year"}
+{"veri": "ibb_rayli_sistem_2023.csv", "ifade": "işlem ay", "beklenen": ["transaction_month"], "tur": "ingilizce", "kume": "sinama", "kaynak": "kullanici", "ham_sutun": "transction_month"}
+{"veri": "ibb_rayli_sistem_2023.csv", "ifade": "işlem gün", "beklenen": ["transaction_day"], "tur": "ingilizce", "kume": "sinama", "kaynak": "kullanici", "ham_sutun": "transction_day"}
+{"veri": "ibb_rayli_sistem_2023.csv", "ifade": "hat", "beklenen": ["line"], "tur": "ingilizce", "kume": "sinama", "kaynak": "kullanici", "ham_sutun": "line"}
+{"veri": "ibb_rayli_sistem_2023.csv", "ifade": "istasyon adı", "beklenen": ["station_name"], "tur": "ingilizce", "kume": "sinama", "kaynak": "kullanici", "ham_sutun": "station_name"}
+{"veri": "ibb_rayli_sistem_2023.csv", "ifade": "istasyon kodu", "beklenen": ["station_number"], "tur": "ingilizce", "kume": "sinama", "kaynak": "kullanici", "ham_sutun": "station_nummber"}
+{"veri": "ibb_rayli_sistem_2023.csv", "ifade": "enlem", "beklenen": ["latitude"], "tur": "ingilizce", "kume": "sinama", "kaynak": "kullanici", "ham_sutun": "latitude"}
+{"veri": "ibb_rayli_sistem_2023.csv", "ifade": "boylam", "beklenen": ["longitude"], "tur": "ingilizce", "kume": "sinama", "kaynak": "kullanici", "ham_sutun": "longitude"}
+{"veri": "ibb_dogalgaz_aylik.xlsx", "ifade": "doğalgaz harcaması", "beklenen": ["Dogalgaz Tüketim Miktarı (m3)"], "tur": "esanlam", "kume": "sinama", "kaynak": "kullanici", "ham_sutun": "Doğalgaz Tüketim Miktarı"}
+{"veri": "ibb_dogalgaz_aylik.xlsx", "ifade": "doğalgaz harcama miktarı", "beklenen": ["Dogalgaz Tüketim Miktarı (m3)"], "tur": "esanlam", "kume": "sinama", "kaynak": "kullanici", "ham_sutun": "Doğalgaz Tüketim Miktarı"}
+{"veri": "ibb_muze_ziyaretci.xlsx", "ifade": "gören sayısı", "beklenen": ["Değer"], "tur": "tek_olcu", "kume": "sinama", "kaynak": "kullanici", "ham_sutun": "değer"}
+{"veri": "ibb_muze_ziyaretci.xlsx", "ifade": "müze ismi", "beklenen": ["Müze Adı"], "tur": "esanlam", "kume": "sinama", "kaynak": "kullanici", "ham_sutun": "müze adı"}
+{"veri": "satis.csv", "ifade": "birim fiyaat", "beklenen": [], "tur": "negatif", "kume": "ayar", "kaynak": "kullanici", "ham_sutun": "****"}
+{"veri": "sentetik_hastane.csv", "ifade": "ilaç bilgisi", "beklenen": [], "tur": "negatif", "kume": "ayar", "kaynak": "kullanici", "ham_sutun": "********"}
+{"veri": "sentetik_okul.csv", "ifade": "öğretmen adı", "beklenen": [], "tur": "negatif", "kume": "sinama", "kaynak": "kullanici", "ham_sutun": "**************"}
+{"veri": "sentetik_ik.xlsx", "ifade": "personel adı", "beklenen": [], "tur": "negatif", "kume": "sinama", "kaynak": "kullanici", "ham_sutun": "*************"}
+{"veri": "ibb_rayli_sistem_2023.csv", "ifade": "durağa uğrama saati", "beklenen": [], "tur": "negatif", "kume": "sinama", "kaynak": "kullanici", "ham_sutun": "*********"}

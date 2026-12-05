@@ -1,0 +1,66 @@
+# veri | ifade | sütun      (rehber: eval/commands/ORNEK_YAZMA.md)
+satış|   ürün sınıfı|ürün kategorisi
+satış| satış sayısı| satış adedi
+satış|   müşteri numarası| müşteri no
+satış| müşteri ıd   |müşteri no
+satış| müşteri kimliği |müşteri no
+satış| ürün cinsi |ürün kategorisi
+satış|satış miktarı |satış adedi
+satış|zaman |tarih
+satış|bölgesinde |bölge
+satış|tarihli|tarih
+hastane| giriş tarihi| yatış tarihi
+hastane| çıkış tarihi| taburcu taarihi
+hastane| bölüm| klinik
+hastane| yaşında| yaş
+hastane| yaşındaki| yaş
+hastane| cinsi | cinsiyet
+hastane | kaza | ilçe
+hastane| sigortalı |sigorta türü
+hastane| kalış süresi|yatış süresi
+hastane| bulunma süresi| yatış süresi
+hastane| tedavi tutarı| tedavi maliyeti
+hastane|tedavi bedeli|tedavi maliyeti
+hastane|tedavi ücreti |tedavi maliyeti
+hastane|borç| tedavi maliyeti
+hastane|taburcu biçimi|taburcu şekli
+hastane |sigortalı|sgk
+Doğalgaz müşteri|sene|yıl
+Doğalgaz müşteri|gaz harcaması|gaz_tuketimi
+Doğalgaz müşteri|ilçe no|ilce_kodu
+Doğalgaz |bölge|ilçe
+Doğalgaz | gaz fiyatı|----
+Okul|arasınav notu|vize notu
+Okul |ders saati|haftalik_saat
+Okul|düzey |sinif
+Okul| okula gitmediği gün|devamsizlik_gun
+insan kaynakları|bölüm|departman
+insan kaynakları|pozisyon|unvan
+insan kaynakları|ise başlama tarihi|IseGirisTarihi
+insan kaynakları|çalışma türü|CalismaSekli
+insan kaynakları|işten ayrılış tarihi|AyrilisTarihi
+insan kaynakları|istifa tarihi|AyrilisTarihi
+insan kaynakları|iş bırakış tarihi|AyrilisTarihi
+Müze|albeni|değer
+Raylı sistem|yolcu sayısı|passanger_cnt
+Raylı sistem|kullanıcı sayısı|passanger_cnt
+Raylı sistem| durak no  |passage_cnt
+Raylı sistem|durak ıd |passage_cnt
+Raylı sistem|işlem yılı|transction_year
+Raylı sistem|işlem ay|transction_month
+Raylı sistem|işlem gün|transction_day
+Raylı sistem|hat |line
+Raylı sistem|istasyon adı|station_name
+Raylı sistem|istasyon kodu|station_nummber
+Raylı sistem|enlem|latitude
+Raylı sistem|boylam|longitude
+Doğalgaz aylık|doğalgaz harcaması|Doğalgaz Tüketim Miktarı
+Doğalgaz aylık|doğalgaz harcama miktarı|Doğalgaz Tüketim Miktarı
+Doğalgaz aylık|2020nin sonu|yıl=2020,Ay no=12
+Müze|gören sayısı|değer
+müze|Müze ismi|müze adı
+satış|birim fiyaat|****
+hastane |ilaç bilgisi|********
+Okul| öğretmen adı|**************
+insan kaynakları|personel adı|*************
+Raylı sistem|durağa uğrama saati|*********

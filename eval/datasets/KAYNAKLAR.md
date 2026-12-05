@@ -64,6 +64,22 @@ Gerçekçilik için ilişkiler kurulmuştur: kışın göğüs hastalıkları ya
 departmana bağlıdır. Bilinçli boşluklar: yıl sonunda hâlâ yatan hastaların taburcu bilgisi, sınava girmeyen
 öğrencinin final notu, çalışmaya devam edenin ayrılış tarihi.
 
+## Dış kaynak: KeNet (Türkçe WordNet)
+
+Sütun eşleştirme modelinin eş anlam sözlüğüyle uyarlanmasında kullanılır. 54 MB olduğu için repoya konmaz;
+`harici/kenet/kenet.xml` altına indirilir (git dışı):
+
+    curl -L -o harici/kenet/kenet.xml https://raw.githubusercontent.com/StarlangSoftware/TurkishWordNet/master/kenet.xml
+
+- Kaynak: <https://github.com/StarlangSoftware/TurkishWordNet> (indirme: 2026-12-05)
+- Lisans: README'ye göre veri dosyaları CC BY-SA 4.0, kod GPL-3.0; XML dosyasının başlığında `license="GPL-3"`
+  yazar. İkisi de akademik kullanıma ve uyarlamaya izin verir; uyarlanmış model paylaşılırsa aynı lisansla
+  paylaşılmalıdır.
+- Atıf: Bakay, Ö., Ergelen, Ö., Sarmış, E., Yıldırım, S., Arıcan, B. N., Kocabalcıoğlu, A., Özçelik, M., Sanıyar, E.,
+  Kuyrukçu, O., Avar, B., Yıldız, O. T. (2021). *Turkish WordNet KeNet*. Proceedings of the 11th Global Wordnet
+  Conference, 166–174. <https://doi.org/10.18653/v1/2021.gwc-1.19>
+- SHA-256: `4023b4f815dcae78171c69d26e6f31aae3ba70c98fb2e44919a09e87d673d66c  kenet.xml`
+
 ## SHA-256 (gerçek veri setleri)
 
 ```

@@ -12,3 +12,7 @@ Thumbs.db
 
 # Deney çıktıları
 eval/results/
+
+# İndirilen dış kaynaklar (KeNet vb.) ve modeller: git dışı, yeniden indirilebilir
+harici/
+models/

@@ -177,10 +177,23 @@ Projenin kalbi. Her adım ayrı modül; her biri ayrı ayrı kapatılabilir olma
 Dil bilgisi kurallarla, kelime anlamı yerel küçük bir modelle. Gerekçe: elle yazılan eşanlam sözlüğü alana özel
 ve ölçeklenmiyor; kurumlar (hastane, okul, belediye) KVKK nedeniyle veriyi dış servise gönderemez; büyük dil
 modeli özgün katkıyı ortadan kaldırır.
-- [ ] Model deneyi: 5 alandan sütun listeleri + ~150 "ifade → sütun" çifti (eşanlam sözlüğünde olmayanlar);
-      ölçüler: ilk-1 doğruluk, MRR, yanlış alarm oranı, boyut, hız
-      Adaylar: potion-multilingual-128M (model2vec), multilingual-e5-small, paraphrase-multilingual-MiniLM-L12-v2,
-      tr_vectors_web_lg (floret); referans: TurkEmbed4STS. Elenen: fastText cc.tr (7,2 GB)
+- [ ] **Kendi modelimiz (karar: 2026-12-05):** hazır küçük model (model2vec potion-multilingual-128M) Türkçe
+      eş anlam sözlüğüyle uyarlanır: retrofitting (Faruqui vd., 2015). Olası 2. özgün katkı
+      - Sözlük: KeNet (Türkçe WordNet, StarlangSoftware; 82 bin kelime, 80 bin eş anlam çifti). İndirme
+        `harici/kenet/` (git dışı), bkz. `eval/datasets/KAYNAKLAR.md`. Kapsam: olası kullanıcı kelimeleri 50/51,
+        sütun kelimeleri 42/88 (ASCII yazım, türetilmiş kelimeler, İngilizce eksik)
+      - Çok anlamlılık (adet ~ regl, no ~ nobelyum, sigorta ~ elektrik sigortası): tüm anlamlar ve "güvenli" çiftler
+        (≤3 anlamlı kelimeler) ablasyonla karşılaştırılır; deney kümesine bilerek tuzak örnekler konur
+      - Üst kavram (ücret, maaş → düzenli ödeme): yalnız eş anlam ve eş anlam + kardeş kavram (düşük ağırlık)
+        ablasyonla karşılaştırılır
+      - ASCII sütun adları KeNet kelime listesiyle Türkçeleştirilir (`maas` → maaş, `devamsizlik` → devamsızlık)
+      - Elenen: Turkish Semantic Relations Corpus (2026; %98'i LLM üretimi, yayımı belirsiz)
+- [ ] Model deneyi: `eval/commands/sutun_eslesme.jsonl`, ~160 "ifade → sütun" çifti, türlere ayrılmış (eş anlam,
+      üst kavram, ASCII/kısaltma, İngilizce, çok anlamlılık tuzağı, negatif). Önce kullanıcı 30–40 örnek yazar
+      (yanlılığı azaltmak için), sonra tamamlanır. Ayar kümesi: satış, hastane, doğalgaz müşteri; sınama kümesi
+      (kilitli): okul, İK, müze, raylı sistem, doğalgaz aylık
+      Sistemler: kurallar · kurallar + sözlük · kurallar + hazır model · kurallar + bizim model (+ kök yok ablasyonu)
+      Ölçüler: ilk-1, MRR, yanlış alarm, boyut, hız; türlere göre ayrı ayrı
 - [ ] Modele kural katmanının kök biçimi verilir ("yatış sürelerinin" → "yatış süre"); köklü/köksüz ablasyonu
 - [ ] Yalnızca sözlükte karşılığı olmayan kelimelerde devreye girer; anlam kanıtı = 0,7 × benzerlik (sözlük kanıtlarının altında)
 - [ ] `esanlam.json` satışa özel olmaktan çıkar: küçük genel terim listesi + kuruma özel ek dosya
