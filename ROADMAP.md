@@ -143,6 +143,7 @@ Projenin kalbi. Her adım ayrı modül; her biri ayrı ayrı kapatılabilir olma
       adları (ocak, mayıs, ekim, aralık) ancak ipucuyla ay sayılır.
 - [ ] Ay listesi/aralığı ("ocak-mart arası", "ocak ve mart"): şemaya `ay_in` işlemi gerekir (şimdilik tanınıyor, filtreye çevrilmiyor)
 - [x] Ek ayırıcı **kökle birlikte ekleri de döndürür** (`bölgelere` → kök `bölge`, ekler `[çoğul, yönelme]`); ekler Katkı 1'in girdisi
+- [x] Sıfat-fiil: fiil kökü + [edilgen] + -(y)An / -DIK / -mIş (yapıldığı → yap + ıl + dığ + ı); yalnızca `fiil_kokleri` listesindeki köklere
 - [x] Kurallı ek ayırıcı: çoğul (-lar/-ler), iyelik (-ı/-i/-sı/-si), hâl ekleri (-a/-e, -da/-de, -dan/-den, -ın/-in, -nın/-nin), -ki, "göre" kalıbı. Ünlü uyumu ve kaynaştırma harfleri (y, n, s) dahil
 - [x] Test: "satışların → satış", "bölgeye → bölge", "aylara → ay", "müşterilerin → müşteri"
 - [x] Veriye duyarlı sözlük (`nlu/sozluk.py`): sütun adları (tamlama kuralıyla köke indirilir) + kategorik değerler
@@ -151,12 +152,15 @@ Projenin kalbi. Her adım ayrı modül; her biri ayrı ayrı kapatılabilir olma
 - [ ] Altın standart: ~150 kelime → kök + ekler; çözümleyici doğruluğu (rapor için bileşen değerlendirmesi)
 
 #### 1b. Sütun ifadesi eşleştirme (Hafta 3–4) — İG-9
-- [ ] Sütun adlarını da normalize et (`Satış_Tutarı`, `satis tutari`, `SatisTutari` aynı şeye dönmeli; ASCII-katlama: ş→s, ğ→g…)
-- [ ] Komutta 1–3 kelimelik n-gram adaylarını çıkar
-- [ ] Puan = karakter 3-gram benzerliği (Jaccard/cosine) + eşanlam sözlüğü eşleşmesi + tam kök eşleşmesi bonusu
-- [ ] `resources/esanlam.json`: ciro↔gelir↔satış tutarı, şehir↔il, adet↔miktar…
-- [ ] Değer eşleştirme: "İstanbul'daki" → `sehir == "İstanbul"` (kategorik sütun değerlerinde arama → filtre)
-- [ ] Eşik + belirsizlik: iki aday yakınsa alternatifleri döndür (İG-12)
+- [x] Sütun adlarını da normalize et (`Satış_Tutarı`, `satis tutari`, `SatisTutari` aynı şeye dönmeli; ASCII-katlama: ş→s, ğ→g…)
+- [x] Komutta çok kelimeli ifadeleri birleştir (en uzun eşleşme; ifadenin ekleri son kelimenin ekleri)
+- [x] Puan = kanıt türüne göre sabit puan, adayın en güçlü kanıtı: tam ad / değer 1.0, eşanlam 0.9,
+      tamlamanın baş kelimesi 0.8, niteleyici 0.5, bulanık (karakter 3-gram Dice) 0.6 × benzerlik
+- [x] `resources/esanlam.json`: ciro→satış tutarı, il→şehir, adet→satış adedi… (tek yönlü; karşılık veride yoksa kullanılmaz)
+- [ ] Eşanlam gruplarını iki yönlü yap ("Gelir" sütunlu veride "ciro"): Faz 2'de yeni veri kümeleriyle
+- [x] Değer eşleştirme: "İstanbul'daki" → `Şehir == "İstanbul"`; "Marmara bölgesindeki" → tek filtre adayı
+- [x] Eşik + belirsizlik: iki aday farkı < 0.15 ise belirsiz, alternatifler döner (İG-12)
+- [ ] Kısa kelimelerdeki yazım hataları ("satş") 3-gram ile yakalanmıyor
 
 #### 1c. Hâl eki → rol çıkarımı (Hafta 4) — Katkı 1, ana katkı
 - [ ] `nlu/case_roles.py`: ek ve kalıplardan plan rolü

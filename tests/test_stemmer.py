@@ -2,7 +2,8 @@
 import pytest
 
 from nlu.stemmer import (
-    ARAC, BELIRTME, BULUNMA, CIKMA, COGUL, ILGI, IYELIK, KI, LIK, YONELME, cozumle, govde,
+    ARAC, BELIRTME, BULUNMA, CIKMA, COGUL, EDILGEN, ILGI, IYELIK, KI, LIK, SIFAT_FIIL_AN, SIFAT_FIIL_DIK,
+    SIFAT_FIIL_MIS, YONELME, cozumle, govde,
 )
 
 # satis.csv'den çıkacak sözlüğe benzer: sütun kökleri + değerler + birkaç alan kelimesi
@@ -183,3 +184,49 @@ def test_gercek_komut_kelimeleri():
     }
     for kelime, kok in beklenen.items():
         assert govde(kelime, SOZLUK) == kok, kelime
+
+
+# --- sıfat-fiil ----------------------------------------------------------------
+@pytest.mark.parametrize("kelime, kok, ekler", [
+    ("yapıldığı", "yap", (EDILGEN, SIFAT_FIIL_DIK, IYELIK)),     # eski hata: "yapıldık + ı"
+    ("yapılan", "yap", (EDILGEN, SIFAT_FIIL_AN)),
+    ("satılan", "sat", (EDILGEN, SIFAT_FIIL_AN)),
+    ("satılmış", "sat", (EDILGEN, SIFAT_FIIL_MIS)),
+    ("satılanların", "sat", (EDILGEN, SIFAT_FIIL_AN, COGUL, ILGI)),   # sıfat-fiil ad gibi çekimlenir
+    ("sattığı", "sat", (SIFAT_FIIL_DIK, IYELIK)),                # ş/t sert: -tIk
+    ("yaptığımız", "yap", (SIFAT_FIIL_DIK, IYELIK)),             # 1. çoğul iyelik
+    ("yapıldığında", "yap", (EDILGEN, SIFAT_FIIL_DIK, IYELIK, BULUNMA)),
+    ("olduğu", "ol", (SIFAT_FIIL_DIK, IYELIK)),
+    ("gerçekleşen", "gerçekleş", (SIFAT_FIIL_AN,)),
+    ("ödenen", "öde", (EDILGEN, SIFAT_FIIL_AN)),                 # ünlüden sonra edilgen -n
+    ("harcanan", "harca", (EDILGEN, SIFAT_FIIL_AN)),
+    ("edilen", "et", (EDILGEN, SIFAT_FIIL_AN)),                  # yumuşama geri alınır: ed -> et
+    ("eden", "et", (SIFAT_FIIL_AN,)),
+    ("kaydedilen", "kaydet", (EDILGEN, SIFAT_FIIL_AN)),
+])
+def test_sifat_fiil(kelime, kok, ekler):
+    assert coz(kelime) == (kok, ekler)
+
+
+@pytest.mark.parametrize("kelime", ["satır", "satış", "olay", "kutu", "kazanç", "edirne"])
+def test_sifat_fiil_adlari_bolmez(kelime):
+    # fiil köküyle başlayan adlar (sat-ır, ol-ay, kazan-ç) sıfat-fiil sanılmaz
+    assert coz(kelime, SOZLUK | {kelime}) == (kelime, ())
+
+
+def test_sifat_fiil_sozlukteki_kelimeyi_bolmez():
+    # "Ödemiş" (ilçe) veride değer olarak varsa öde + miş diye bölünmez
+    assert coz("ödemiş", SOZLUK | {"ödemiş"}) == ("ödemiş", ())
+    assert coz("ödemiş")[0] == "öde"
+
+
+def test_sifat_fiil_yalnizca_fiil_koklerinde():
+    # "kalan" kal + an olabilir ama "kal" fiil kökleri listesinde yok: çözülmez
+    assert coz("kalan") == ("kalan", ())
+
+
+@pytest.mark.parametrize("kelime, kok", [
+    ("satışlarımız", "satış"), ("müşterimiz", "müşteri"), ("bölgemizde", "bölge"),
+])
+def test_birinci_cogul_iyelik(kelime, kok):
+    assert coz(kelime)[0] == kok and IYELIK in coz(kelime)[1]

@@ -16,13 +16,22 @@ Yöntem:
            - kök sözlükte değilse: yalnızca ses kurallarına tam uyanlar; en çok eki ayıran önce
     5. Kesme işareti (İstanbul'daki, 2024'te) ya da sayı + harf (2024te) kök sınırını kesin belirler.
 
-Kapsam: yalnızca ad çekim ekleri ve -lık. Fiiller çözümlenmez (sözlükten bütün olarak tanınırlar).
+Kapsam: ad çekim ekleri, -lık ve sıfat-fiiller. Sıfat-fiil ad gibi çekimlenir, bu yüzden ad eklerinden
+sonra kalan gövdede ayrıca aranır:
+    fiil kökü + [edilgen -Il/-In/-n] + [-(y)An | -DIK | -mIş] + ad ekleri
+    yap         ıl                    dığ                      ı           (yapıldığı)
+    sat         ıl                    an                       lar ın      (satılanların)
+Yalnızca resources/sozluk.json'daki fiil köklerine uygulanır: "kutu", "satır" gibi adlar bölünmez.
+Diğer fiil biçimleri ("göster", "listele") çözümlenmez, sözlükten bütün olarak tanınır.
 "-lı/-li" bilerek dışarıda: "Kocaeli", "indirimli" gibi kelimeleri yanlış böler.
 """
 from __future__ import annotations
 
+import json
 from collections.abc import Container, Iterator
 from dataclasses import dataclass
+from functools import lru_cache
+from pathlib import Path
 
 from ortak.metin import tr_kucuk_harf
 
@@ -38,6 +47,10 @@ LIK, COGUL, IYELIK = "lik", "cogul", "iyelik"
 BELIRTME, YONELME, BULUNMA, CIKMA, ILGI, ARAC = "belirtme", "yonelme", "bulunma", "cikma", "ilgi", "arac"
 KI = "ki"
 HAL_EKLERI = {BELIRTME, YONELME, BULUNMA, CIKMA, ILGI, ARAC}
+# Fiil ekleri (yalnızca sıfat-fiil üretenler)
+EDILGEN = "edilgen"
+SIFAT_FIIL_AN, SIFAT_FIIL_DIK, SIFAT_FIIL_MIS = "sifat_fiil_an", "sifat_fiil_dik", "sifat_fiil_mis"
+SIFAT_FIILLER = {SIFAT_FIIL_AN, SIFAT_FIIL_DIK, SIFAT_FIIL_MIS}
 
 
 @dataclass(frozen=True)
@@ -111,7 +124,11 @@ def _bicimler() -> dict[int, list[tuple]]:
         # Yuva numaraları soldan sağa ek sırasıdır; çözümleme sağdan sola, azalan sırayla ilerler.
         1: i_ekleri(LIK, "l{}k"),
         2: cogul,
+        # iyelik: 3. kişi (tutarı, kategorisi, tutarları) ve 1. çoğul (satışlarımız, sattığımız)
         3: i_ekleri(IYELIK, "{}", unsuz) + i_ekleri(IYELIK, "s{}", _unlu_ile_biter)
+           + [(IYELIK, i + "m" + i + "z", lambda g, i=i: not _unlu_ile_biter(g) and _uyum_I(g, i), None)
+              for i in "ıiuü"]
+           + i_ekleri(IYELIK, "m{}z", _unlu_ile_biter)
            + [(IYELIK, "l" + a + "r" + i, lambda g, a=a, i=i: _uyum_A(g, a), None)
               for a, i in (("a", "ı"), ("e", "i"))],
         4: hal,
@@ -188,11 +205,80 @@ def _kok_adaylari(govde: str, ekler: tuple[Ek, ...], sozluk: Container[str]) -> 
     return adaylar
 
 
-def cozumle(kelime: str, sozluk: Container[str] = frozenset()) -> list[Cozumleme]:
+# ---------------------------------------------------------------------------
+# Sıfat-fiil
+# ---------------------------------------------------------------------------
+@lru_cache(maxsize=1)
+def fiil_kokleri() -> frozenset[str]:
+    yol = Path(__file__).resolve().parent.parent / "resources" / "sozluk.json"
+    return frozenset(json.loads(yol.read_text(encoding="utf-8"))["fiil_kokleri"])
+
+
+def _sifat_fiil_bicimleri(unluyle_devam: bool) -> list[tuple[str, str, object]]:
+    """(tür, yüzey, gövde koşulu). unluyle_devam: sıfat-fiilden sonra ünlüyle başlayan ek var mı
+    (-DIK'in k'si o zaman ğ olur: yapıldık-ı -> yapıldığı)."""
+    sert = lambda g: not _unlu_ile_biter(g) and g[-1] in SERT      # noqa: E731
+    bicimler = []
+    for a in ("a", "e"):
+        bicimler.append((SIFAT_FIIL_AN, a + "n", lambda g, a=a: not _unlu_ile_biter(g) and _uyum_A(g, a)))
+        bicimler.append((SIFAT_FIIL_AN, "y" + a + "n", lambda g, a=a: _unlu_ile_biter(g) and _uyum_A(g, a)))
+    son = "ğ" if unluyle_devam else "k"
+    for i in ("ı", "i", "u", "ü"):
+        bicimler.append((SIFAT_FIIL_MIS, "m" + i + "ş", lambda g, i=i: _uyum_I(g, i)))
+        bicimler.append((SIFAT_FIIL_DIK, "d" + i + son, lambda g, i=i: not sert(g) and _uyum_I(g, i)))
+        bicimler.append((SIFAT_FIIL_DIK, "t" + i + son, lambda g, i=i: sert(g) and _uyum_I(g, i)))
+    return bicimler
+
+
+def _fiil_kok_adayi(g: str, unluyle_devam: bool, fiiller: Container[str]) -> str | None:
+    """Gövde bir fiil kökü mü? Ünlüyle başlayan ekten önce t -> d yumuşaması geri alınır (ed-en -> et)."""
+    if g in fiiller:
+        return g
+    if unluyle_devam and g.endswith("d") and g[:-1] + "t" in fiiller:
+        return g[:-1] + "t"
+    return None
+
+
+def _fiil_govdesi(g: str, unluyle_devam: bool, fiiller: Container[str]) -> list[tuple[str, tuple[Ek, ...]]]:
+    """Gövde = fiil kökü + [edilgen]. Edilgen: ünlüden sonra -n (harca-n), l'den sonra -In (al-ın),
+    diğer ünsüzlerden sonra -Il (yap-ıl)."""
+    sonuc = []
+    kok = _fiil_kok_adayi(g, unluyle_devam, fiiller)
+    if kok:
+        sonuc.append((kok, ()))
+    if len(g) >= 3 and g.endswith("n") and _unlu_ile_biter(g[:-1]):
+        kok = _fiil_kok_adayi(g[:-1], False, fiiller)
+        if kok:
+            sonuc.append((kok, (Ek(EDILGEN, "n"),)))
+    if len(g) >= 4 and g[-1] in "ln" and g[-2] in "ıiuü":
+        govde = g[:-2]
+        if not _unlu_ile_biter(govde) and (govde[-1] == "l") == (g[-1] == "n") and _uyum_I(govde, g[-2]):
+            kok = _fiil_kok_adayi(govde, True, fiiller)
+            if kok:
+                sonuc.append((kok, (Ek(EDILGEN, g[-2:]),)))
+    return sonuc
+
+
+def _sifat_fiil_ayir(govde: str, unluyle_devam: bool,
+                     fiiller: Container[str]) -> list[tuple[str, tuple[Ek, ...]]]:
+    sonuc = []
+    for tur, yuzey, kosul in _sifat_fiil_bicimleri(unluyle_devam):
+        if not govde.endswith(yuzey) or len(govde) <= len(yuzey):
+            continue
+        g = govde[: -len(yuzey)]
+        if kosul(g):
+            sonuc += [(kok, edilgen + (Ek(tur, yuzey),)) for kok, edilgen in _fiil_govdesi(g, yuzey[0] in UNLULER, fiiller)]
+    return sonuc
+
+
+def cozumle(kelime: str, sozluk: Container[str] = frozenset(),
+            fiiller: Container[str] | None = None) -> list[Cozumleme]:
     """Kelimenin olası çözümlemelerini en olasıdan başlayarak döndürür. İlk eleman seçilen çözümlemedir.
 
-    sozluk: bilinen kökler (veriden ve alan sözlüğünden; bkz. nlu/sozluk.py). Boşsa yalnızca ses kuralları.
+    sozluk : bilinen kökler (veriden ve alan sözlüğünden; bkz. nlu/sozluk.py). Boşsa yalnızca ses kuralları.
+    fiiller: sıfat-fiil ayrılacak fiil kökleri (varsayılan: resources/sozluk.json "fiil_kokleri").
     """
+    fiiller = fiil_kokleri() if fiiller is None else fiiller
     kelime = tr_kucuk_harf(kelime.strip())
     sinir = _kesin_sinir(kelime)
     if sinir is not None:
@@ -206,6 +292,12 @@ def cozumle(kelime: str, sozluk: Container[str] = frozenset()) -> list[Cozumleme
             anahtar = (kok, ekler)
             if anahtar not in adaylar or kaynak == "sozluk":
                 adaylar[anahtar] = Cozumleme(kok, ekler, kaynak, uyumlu)
+        if uyumlu and govde not in sozluk:
+            # Ad eklerinden sonra kalan gövde bir sıfat-fiil olabilir: yapıldığ-ı, satılan-lar-ın
+            unluyle_devam = bool(ekler) and ekler[0].yuzey[0] in UNLULER
+            for kok, fiil_ekleri in _sifat_fiil_ayir(govde, unluyle_devam, fiiller):
+                tum = fiil_ekleri + ekler
+                adaylar[(kok, tum)] = Cozumleme(kok, tum, "sozluk")
     if not adaylar:
         adaylar[(kelime, ())] = Cozumleme(kelime, (), "kural")
     return sorted(adaylar.values(), key=_siralama)

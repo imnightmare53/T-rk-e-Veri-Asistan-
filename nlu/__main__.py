@@ -16,6 +16,7 @@ from pathlib import Path
 from data.executor import PlanHatasi, Sonuc, calistir
 from data.loader import VeriOkumaHatasi, yukle
 from data.profiler import VeriProfili, profille
+from nlu.column_matcher import eslestir
 from nlu.normalizer import ISLEV, SAYI, normalize
 from nlu.planner import Ayarlar, planla
 from nlu.schema import AnalizPlani
@@ -54,6 +55,17 @@ def _cozumleme_yazdir(komut: str, sozluk: Sozluk) -> None:
         ifade = " ".join(t.yuzey for t in tokenler[z.bas:z.bit])
         karsilik = ", ".join(f"{op} {d}" for op, d in z.kosullar) or (f"periyot={z.periyot}" if z.periyot else "—")
         print(f"  {ifade:<24} {z.tur:<10} {karsilik:<40} {z.aciklama}{'' if z.kesin else '  [aday]'}")
+    eslesmeler = eslestir(tokenler, sozluk)
+    if eslesmeler:
+        print()
+        print("  Sütun eşleşmeleri:")
+    for e in eslesmeler:
+        hedef = f"{e.sutun} == {e.deger!r}" if e.deger is not None else e.sutun
+        gerekce = "; ".join(k.aciklama for k in e.secilen.kanitlar)
+        print(f"  {e.ifade:<24} {hedef:<32} {e.puan:.2f}  {gerekce}{'  [BELİRSİZ]' if e.belirsiz else ''}")
+        for a in e.alternatifler[:3]:
+            alt = f"{a.sutun} == {a.deger!r}" if a.deger is not None else a.sutun
+            print(f"  {'':<24}   alternatif: {alt} ({a.puan:.2f})")
     print()
 
 

@@ -37,7 +37,10 @@
     "fiil": [
       "göster", "gösterir", "gösterin", "göstersene", "çiz", "çizer", "çizin", "listele", "listeler",
       "hesapla", "hesaplar", "bul", "bulur", "getir", "getirir", "ver", "verir", "sırala", "sıralar",
-      "incele", "görmek", "istiyorum", "yapılan", "yapılmış", "satılan", "olan"
+      "incele", "görmek", "istiyorum", "olan"
     ]
-  }
+  },
+
+  "_fiil_kokleri_aciklama": "Sıfat-fiil üretilen fiil kökleri: yapılan, satılmış, yapıldığı, sipariş edilen. Çözümleyici yalnızca bu köklere fiil eki ayırır; böylece adlar yanlışlıkla bölünmez. 'al' bilerek yok: 'alan' (ad) ile karışır.",
+  "fiil_kokleri": ["yap", "sat", "ol", "gerçekleş", "et", "kazan", "harca", "öde", "kaydet"]
 }

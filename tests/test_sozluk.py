@@ -68,7 +68,7 @@ def test_deger_kayitlari(sozluk):
 
 
 def test_cok_kelimeli_degerler_ifade_olarak(sozluk):
-    assert Kayit(DEGER, "Bölge") in sozluk.ifadeler[("ic", "anadolu")]
+    assert Kayit(DEGER, "Bölge", "İç Anadolu") in sozluk.ifadeler[("ic", "anadolu")]   # özgün yazılış filtre için
     assert not hedefler(sozluk, "iç", DEGER)            # parçası tek başına değer değil
 
 

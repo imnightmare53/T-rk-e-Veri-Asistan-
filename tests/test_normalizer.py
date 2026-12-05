@@ -40,7 +40,7 @@ def test_ornek_komut(sozluk):
 
 def test_kayitlar_tokena_eklenir(sozluk):
     t = normalize("İstanbul'daki satışlar bölgelere göre", sozluk).tokenler
-    assert Kayit(DEGER, "Şehir") in t[0].kayitlar
+    assert Kayit(DEGER, "Şehir", "İstanbul") in t[0].kayitlar
     assert {k.hedef for k in t[1].kayitlar if k.tur == SUTUN} == {"Satış Tutarı", "Satış Adedi"}
     assert Kayit(SUTUN, "Bölge") in t[2].kayitlar
 

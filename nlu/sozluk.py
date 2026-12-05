@@ -37,6 +37,7 @@ SUTUN, DEGER, ALAN, ISLEV, ESANLAM = "sutun", "deger", "alan", "islev", "esanlam
 class Kayit:
     tur: str        # SUTUN | DEGER | ALAN | ISLEV | ESANLAM
     hedef: str      # sütun adı (sutun/deger) | kategori (alan: "islem", "zaman"...) | eşanlamın karşılığı
+    deger: str | None = None    # yalnızca DEGER: verideki özgün yazılış ("İç Anadolu"), filtre için
 
 
 class Sozluk:
@@ -44,6 +45,7 @@ class Sozluk:
         self._tam: dict[str, set[Kayit]] = defaultdict(set)
         self._ascii: dict[str, set[Kayit]] = defaultdict(set)
         self.ifadeler: dict[tuple[str, ...], set[Kayit]] = defaultdict(set)   # çok kelimeli (ascii)
+        self.sutun_kelimeleri: dict[str, tuple[str, ...]] = {}   # sütun adı -> kökleri ("Satış Tutarı" -> satış, tutar)
 
     # --- ekleme ------------------------------------------------------------
     def ekle(self, kelime: str, kayit: Kayit) -> None:
@@ -63,6 +65,7 @@ class Sozluk:
                 yeni._ascii[k] |= v
             for k, v in kaynak.ifadeler.items():
                 yeni.ifadeler[k] |= v
+            yeni.sutun_kelimeleri.update(kaynak.sutun_kelimeleri)
         return yeni
 
     # --- sorgu -------------------------------------------------------------
@@ -113,6 +116,8 @@ def alan_sozlugu() -> Sozluk:
     for kategori, kelimeler in veri["kategoriler"].items():
         for k in kelimeler:
             s.ekle(k, Kayit(ALAN, kategori))
+    for k in veri["fiil_kokleri"]:          # sıfat-fiillerin kökü: yapıldığı -> yap
+        s.ekle(k, Kayit(ALAN, "fiil"))
 
     esanlam = json.loads((KAYNAKLAR / "esanlam.json").read_text(encoding="utf-8"))
     for karsilik, esler in esanlam.items():
@@ -137,6 +142,7 @@ def veri_sozlugu(profil: VeriProfili) -> Sozluk:
     for ad, sp in profil.sutunlar.items():
         kayit = Kayit(SUTUN, ad)
         kelimeler = sutun_adi_kelimeleri(ad, alan)
+        s.sutun_kelimeleri[ad] = tuple(kelimeler)
         for k in kelimeler:
             s.ekle(k, kayit)
         if len(kelimeler) > 1:
@@ -146,8 +152,8 @@ def veri_sozlugu(profil: VeriProfili) -> Sozluk:
             continue
         if {"kod_olabilir", "tarih_olabilir", "tamamen_bos"} & set(sp.ipuclari):
             continue
-        kayit = Kayit(DEGER, ad)
         for deger in profil.df[ad].dropna().unique():
+            kayit = Kayit(DEGER, ad, str(deger))
             kelimeler = _kelimeler(str(deger))
             if len(kelimeler) == 1:
                 s.ekle(kelimeler[0], kayit)
