@@ -1,6 +1,8 @@
 """nlu/stemmer.py testleri."""
 import pytest
 
+from nlu import stemmer
+
 from nlu.stemmer import (
     ARAC, BELIRTME, BULUNMA, CIKMA, COGUL, EDILGEN, ILGI, IYELIK, KI, LIK, SIFAT_FIIL_AN, SIFAT_FIIL_DIK,
     SIFAT_FIIL_MIS, YONELME, cozumle, govde,
@@ -67,11 +69,27 @@ def test_sozlukteki_kelime_bolunmez(kelime):
     assert coz(kelime) == (kelime, ())
 
 
-def test_sozluk_olmadan_asiri_kesme_olur():
-    """Sözlüğün neden gerekli olduğunu belgeler."""
+@pytest.fixture
+def genel_liste_yok(monkeypatch):
+    monkeypatch.setattr(stemmer, "genel_kelimeler", lambda: frozenset())
+
+
+def test_sozluk_olmadan_asiri_kesme_olur(genel_liste_yok):
+    """Sözlüğün neden gerekli olduğunu belgeler (genel kelime listesi de yokken)."""
     assert govde("rize") == "riz"            # riz + e (yönelme)
     assert govde("ortalama") == "ortalam"    # ortalam + a
     assert govde("ankara") == "ankar"
+
+
+def test_genel_kelime_listesi_asiri_kesmeyi_onler():
+    """resources/genel_kelimeler.txt (KeNet): veri sözlüğünde olmayan gerçek kelimeler bölünmez."""
+    assert govde("fatura") == "fatura"       # fatur + a değil
+    assert govde("satıcı") == "satıcı"       # satıç + ı değil
+    assert govde("ortalama") == "ortalama"
+    assert govde("şehre") == "şehir"         # ünlü düşmesi listeyle doğrulanır
+    assert govde("kalemlere") == "kalem"     # ekli kelime yine çözülür
+    assert govde("adedi") == "adet"          # listede "adedi" de var; ek ayıran önce gelir
+    assert cozumle("fatura")[0].kaynak == "genel"
 
 
 def test_ek_almis_deger():
@@ -99,7 +117,7 @@ def test_yumusama_sozluksuz_kuralla(kelime, kok):
     assert govde(kelime) == kok
 
 
-def test_unlu_dusmesi_yalnizca_sozlukle():
+def test_unlu_dusmesi_yalnizca_sozlukle(genel_liste_yok):
     assert govde("şehre") == "şehr"          # sözlüksüz: geri alınamaz
     assert govde("şehre", {"şehir"}) == "şehir"
 
@@ -172,7 +190,8 @@ def test_sayi_tek_basina():
 # --- kaynak bilgisi ----------------------------------------------------------
 def test_kaynak_bilgisi():
     assert cozumle("bölgelere", SOZLUK)[0].kaynak == "sozluk"
-    assert cozumle("kalemlere", SOZLUK)[0].kaynak == "kural"
+    assert cozumle("kalemlere", SOZLUK)[0].kaynak == "genel"
+    assert cozumle("xyzlere", SOZLUK)[0].kaynak == "kural"
 
 
 def test_gercek_komut_kelimeleri():

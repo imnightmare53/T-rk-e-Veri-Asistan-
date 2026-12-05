@@ -190,19 +190,32 @@ def _sutun_kaniti(sutun: str, token: Token | None, sozluk: Sozluk) -> Kanit:
 
 def _bulanik_kanitlar(t: Token, sozluk: Sozluk, esanlam: _EsanlamCozucu) -> list[tuple[str, str | None, Kanit]]:
     """Sözlükte karşılığı olmayan kelime için yazım hatası araması (Karar 4a): yalnızca sütun adı
-    kelimeleri ve kategorik değerlerle karşılaştırılır; işlev ve alan kelimeleri hiç denenmez."""
+    kelimeleri ve kategorik değerlerle karşılaştırılır; işlev ve alan kelimeleri hiç denenmez.
+
+    Genel kelime listesindeki (KeNet) gerçek kelimeler yazım hatası değildir: yalnız biri ötekini içeriyorsa
+    (aynı kökten türemiş: "tarihli" ~ tarih, "poliklinik" ~ klinik, "cins" ~ cinsiyet) aday olurlar;
+    "satıcı" ~ satış, "fatura" ~ tür olmaz."""
     if t.kayitlar or len(t.kok) < BULANIK_EN_KISA:
         return []
     kokler = {ascii_katla(t.kok)} | {ascii_katla(c.kok) for c in t.alternatifler if len(c.kok) >= BULANIK_EN_KISA}
+    gercek_kelime = t.kaynak == "genel"
     sonuc = []
     for kelime in sozluk.kelimeler(SUTUN) | sozluk.kelimeler(DEGER):
-        benzerlik = max(trigram_benzerligi(k, ascii_katla(kelime)) for k in kokler)
+        hedef = ascii_katla(kelime)
+        if gercek_kelime and not any(_icerir(k, hedef) for k in kokler):
+            continue
+        benzerlik = max(trigram_benzerligi(k, hedef) for k in kokler)
         if benzerlik < BULANIK_ESIK:
             continue
         puan = round(BULANIK_KATSAYI * benzerlik, 3)
         for sutun, deger, _ in _kayit_kanitlari(sozluk.kayitlar(kelime), None, sozluk, esanlam):
             sonuc.append((sutun, deger, Kanit(BULANIK, puan, f"yazım benzerliği: {kelime} (%{benzerlik * 100:.0f})")))
     return sonuc
+
+
+def _icerir(a: str, b: str) -> bool:
+    kisa, uzun = sorted((a, b), key=len)
+    return len(kisa) >= BULANIK_EN_KISA and kisa in uzun
 
 
 def trigram_benzerligi(a: str, b: str) -> float:

@@ -13,7 +13,10 @@ Yöntem:
     4. Olası bütün çözümlemeler sözlüğe göre sıralanır (veriye duyarlı gövdeleme):
            - kök sözlükteyse: ses kurallarına uyan ve en az eki olan önce
              (sözlükteki köklerde ses kuralları esnektir: yazım hatası ve alıntı kelimeler için)
-           - kök sözlükte değilse: yalnızca ses kurallarına tam uyanlar; en çok eki ayıran önce
+           - kök sözlükte değil ama genel Türkçe kelime listesindeyse (resources/genel_kelimeler.txt, KeNet):
+             ses kurallarına tam uyanlar, hiçbir listede olmayan köklerin önünde ("fatura" -> fatura,
+             "fatur + a" değil; "şekli" -> şekil + i). Veri ve alan sözlüğü her zaman önce gelir.
+           - hiçbir listede değilse: yalnızca ses kurallarına tam uyanlar; en çok eki ayıran önce
     5. Kesme işareti (İstanbul'daki, 2024'te) ya da sayı + harf (2024te) kök sınırını kesin belirler.
 
 Kapsam: ad çekim ekleri, -lık ve sıfat-fiiller. Sıfat-fiil ad gibi çekimlenir, bu yüzden ad eklerinden
@@ -63,7 +66,8 @@ class Ek:
 class Cozumleme:
     kok: str
     ekler: tuple[Ek, ...]
-    kaynak: str     # "sozluk": kök sözlükte | "kesme": sınır kesme/sayıdan | "kural": yalnızca ses kuralları
+    kaynak: str     # "sozluk": kök sözlükte | "genel": genel kelime listesinde | "kesme": sınır kesme/sayıdan
+                    # | "kural": yalnızca ses kuralları
     uyumlu: bool = True   # ses kurallarına tam uyuyor mu (sözlük köklerinde False olabilir)
 
     @property
@@ -176,9 +180,24 @@ def _hece(g: str) -> int:
     return sum(h in UNLULER for h in g)
 
 
+@lru_cache(maxsize=1)
+def genel_kelimeler() -> frozenset[str]:
+    """Genel Türkçe kelime listesi (KeNet'ten; üretim: python -m eval.anlam.kur kelimeler). Yoksa boş."""
+    yol = Path(__file__).resolve().parent.parent / "resources" / "genel_kelimeler.txt"
+    if not yol.exists():
+        return frozenset()
+    return frozenset(s for s in yol.read_text(encoding="utf-8").splitlines() if s and not s.startswith("#"))
+
+
+def _kaynak(kok: str, sozluk: Container[str]) -> str:
+    if kok in sozluk:
+        return "sozluk"
+    return "genel" if kok in genel_kelimeler() else "kural"
+
+
 def _kok_adaylari(govde: str, ekler: tuple[Ek, ...], sozluk: Container[str]) -> list[tuple[str, str]]:
     """Gövdeden kök adayları: (kök, kaynak). Ünlüyle başlayan ek gelmişse ses değişmeleri geri alınır."""
-    adaylar = [(govde, "sozluk" if govde in sozluk else "kural")]
+    adaylar = [(govde, _kaynak(govde, sozluk))]
     if not ekler or ekler[0].yuzey[0] not in UNLULER or _sayi_mi(govde):
         return adaylar
 
@@ -186,8 +205,8 @@ def _kok_adaylari(govde: str, ekler: tuple[Ek, ...], sozluk: Container[str]) -> 
     son = govde[-1]
     if son in _YUMUSAMA:
         sert = govde[:-1] + _YUMUSAMA[son]
-        if sert in sozluk:
-            adaylar = [(sert, "sozluk")] + adaylar
+        if _kaynak(sert, sozluk) != "kural":
+            adaylar = [(sert, _kaynak(sert, sozluk))] + adaylar
         elif govde not in sozluk and (son in "bc" or (son in "dğ" and _hece(govde) >= 2)):
             # Türkçe yazımda kelimeler b/c ile bitmez (grubu -> grup, ucu -> uç); d/ğ ile biten
             # tek heceliler vardır (ad, kod, dağ), bu yüzden d/ğ yalnızca çok hecelilerde sertleştirilir
@@ -200,8 +219,8 @@ def _kok_adaylari(govde: str, ekler: tuple[Ek, ...], sozluk: Container[str]) -> 
         v = _son_unlu(govde)
         if v is not None:
             dolu = govde[:-1] + _I_UYUMU[v] + govde[-1]
-            if dolu in sozluk:
-                adaylar = [(dolu, "sozluk")] + adaylar
+            if _kaynak(dolu, sozluk) != "kural":
+                adaylar = [(dolu, _kaynak(dolu, sozluk))] + adaylar
     return adaylar
 
 
@@ -290,7 +309,7 @@ def cozumle(kelime: str, sozluk: Container[str] = frozenset(),
             if not uyumlu and kaynak != "sozluk":
                 continue                      # ses kuralına uymayan çözümleme ancak kök biliniyorsa
             anahtar = (kok, ekler)
-            if anahtar not in adaylar or kaynak == "sozluk":
+            if anahtar not in adaylar or _ONCELIK[kaynak] < _ONCELIK[adaylar[anahtar].kaynak]:
                 adaylar[anahtar] = Cozumleme(kok, ekler, kaynak, uyumlu)
         if uyumlu and govde not in sozluk:
             # Ad eklerinden sonra kalan gövde bir sıfat-fiil olabilir: yapıldığ-ı, satılan-lar-ın
@@ -300,17 +319,25 @@ def cozumle(kelime: str, sozluk: Container[str] = frozenset(),
                 adaylar[(kok, tum)] = Cozumleme(kok, tum, "sozluk")
     if not adaylar:
         adaylar[(kelime, ())] = Cozumleme(kelime, (), "kural")
-    return sorted(adaylar.values(), key=_siralama)
+    return sorted(adaylar.values(), key=lambda c: _siralama(c, kelime))
 
 
-def _siralama(c: Cozumleme):
+_ONCELIK = {"sozluk": 0, "kesme": 0, "genel": 1, "kural": 2}
+
+
+def _siralama(c: Cozumleme, kelime: str = ""):
     # Eşitlikte iyelik belirtmeden önce: "adedi", "şehri" komut ve sütun adlarında çoğunlukla
     # tamlamadır ("satış adedi"), belirtme durumu ("şehri gördüm") komutlarda nadirdir.
     belirtme = BELIRTME in c.ek_turleri
     if c.kaynak == "sozluk":
         return (0, not c.uyumlu, len(c.ekler), belirtme)     # bilinen kök: kurala uyan, en az ek
+    if c.kaynak == "genel":
+        # Genel kelime: bilinmeyen kökle aynı kural (en çok ek). Liste çekimli girdiler de içerir ("adedi",
+        # "şekli"); bu yüzden yalnız "kural" adaylarının önüne geçer: fatur + a yerine fatura
+        # Eşitlikte ses değişmesi olmayan kök: "adı" -> ad + ı (at + ı değil; ikisi de listede)
+        return (1, -len(c.ekler), not kelime.startswith(c.kok), len(c.kok), belirtme)
     # Bilinmeyen kök: en çok eki ayıran; eşitlikte kısa kök ("kategori+si", "kategoris+i" değil)
-    return (1, -len(c.ekler), len(c.kok), belirtme)
+    return (2, -len(c.ekler), len(c.kok), belirtme)
 
 
 def _kesin_sinir(kelime: str) -> int | None:

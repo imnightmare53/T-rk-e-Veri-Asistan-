@@ -44,6 +44,7 @@ class Sozluk:
     def __init__(self) -> None:
         self._tam: dict[str, set[Kayit]] = defaultdict(set)
         self._ascii: dict[str, set[Kayit]] = defaultdict(set)
+        self._ascii_yazilan: dict[str, set[Kayit]] = defaultdict(set)   # Türkçe karaktersiz yazılmış kaynaklar
         self.ifadeler: dict[tuple[str, ...], set[Kayit]] = defaultdict(set)   # çok kelimeli (ascii)
         self.sutun_kelimeleri: dict[str, tuple[str, ...]] = {}   # sütun adı -> kökleri ("Satış Tutarı" -> satış, tutar)
 
@@ -52,6 +53,8 @@ class Sozluk:
         kelime = tr_kucuk_harf(kelime)
         self._tam[kelime].add(kayit)
         self._ascii[ascii_katla(kelime)].add(kayit)
+        if kelime == ascii_katla(kelime):
+            self._ascii_yazilan[kelime].add(kayit)
 
     def ifade_ekle(self, kelimeler: tuple[str, ...], kayit: Kayit) -> None:
         self.ifadeler[tuple(ascii_katla(k) for k in kelimeler)].add(kayit)
@@ -63,6 +66,8 @@ class Sozluk:
                 yeni._tam[k] |= v
             for k, v in kaynak._ascii.items():
                 yeni._ascii[k] |= v
+            for k, v in kaynak._ascii_yazilan.items():
+                yeni._ascii_yazilan[k] |= v
             for k, v in kaynak.ifadeler.items():
                 yeni.ifadeler[k] |= v
             yeni.sutun_kelimeleri.update(kaynak.sutun_kelimeleri)
@@ -76,10 +81,11 @@ class Sozluk:
         return k in self._tam or ascii_katla(k) in self._ascii
 
     def kayitlar(self, kelime: str) -> frozenset[Kayit]:
-        """Önce tam yazılış, bulunamazsa Türkçe karaktersiz yazılış."""
+        """Önce tam yazılış, bulunamazsa Türkçe karaktersiz yazılış. Tam yazılış bulunsa da Türkçe karaktersiz
+        yazılmış kaynakların kayıtları eklenir: "yıl" alan sözlüğünde var, ama `yil` sütununu da bulmalı."""
         k = tr_kucuk_harf(kelime)
         if k in self._tam:
-            return frozenset(self._tam[k])
+            return frozenset(self._tam[k] | self._ascii_yazilan.get(ascii_katla(k), set()))
         return frozenset(self._ascii.get(ascii_katla(k), ()))
 
     def __len__(self) -> int:

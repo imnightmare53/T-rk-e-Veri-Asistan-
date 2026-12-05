@@ -24,9 +24,9 @@ Raporun "sınırlılıklar" bölümü için de kaynaktır. Çözülen madde sili
 - [ ] **6. İngilizce ve kısaltmalı sütun adları** (`station_number`, `latitude`, `ogr_no`, `adt`). Küçük model
       İngilizce bilmiyor (%0), kısaltmalar çözülmüyor.
       → Küçük İngilizce–Türkçe sütun sözlüğü (~300 sık kelime) ve kısaltma listesi.
-- [ ] **7. Çözümleyici bilinmeyen kelimeyi yanlış bölüyor** ("fatura" → fatur + a, "harcama" → harcam + a).
+- [x] **7. Çözümleyici bilinmeyen kelimeyi yanlış bölüyor** ("fatura" → fatur + a, "harcama" → harcam + a).
       Anlam katmanında yazılışa dönülerek yamalandı; kural tarafında duruyor.
-      → Deneyde bulunan 5 kural hatasıyla birlikte düzeltilir (ROADMAP 1b+).
+      → Düzeltildi: genel Türkçe kelime listesi (KeNet) kökbulucuda (ROADMAP 1b+).
 - [ ] **8. Çok anlamlı kelimeler** (kâr/kar, yaş/yas, gün: zaman kelimesi mi sütun mu). "Güvenli" varyantı
       iyileştirmedi. → Sınırlılık olarak raporlanır; çözüm belirsizlikte kullanıcıya sormak.
 - [ ] **9. Geniş → uzun dönüşümü yanlış tetiklenebilir** ("2020 Hedef", "2020 Gerçekleşen" ya da yıla benzeyen
@@ -56,6 +56,8 @@ Raporun "sınırlılıklar" bölümü için de kaynaktır. Çözülen madde sili
       → Kullanıcı örnekleri ayrı raporlanıyor; Faz 2'de dışarıdan yazılmış örnekler.
 - [ ] **17. Büyük veride hız.** Bulanık arama ve anlam katmanı her komutta tüm sütun ve değerleri tarıyor.
       → Sütun vektörleri veri yüklenirken bir kez hesaplanır; büyük dosyayla hız ölçümü.
+      Gözlem (2026-12-05): 11 MB'lık raylı sistem CSV'si ~26–32 sn'de yükleniyor; süre `data/loader.py`
+      `_sayilari_donustur` içinde (hücre hücre Python döngüsü). Sunumdan önce hızlandırılmalı.
 - [ ] **18. Windows ve Türkçe karakter.** Konsol kodlaması (cp1254) ve yoldaki Türkçe karakterler araçları
       bozabiliyor. → Açılışta çıktı UTF-8'e ayarlanır; sunum bilgisayarında önceden denenir.
 

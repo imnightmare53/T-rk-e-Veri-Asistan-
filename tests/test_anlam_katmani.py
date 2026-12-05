@@ -84,7 +84,7 @@ def test_guclu_kural_eslesmesine_dokunulmaz(sozluk):
 
 def test_zayif_kural_eslesmesi_anlamla_desteklenir(sozluk):
     # "abone" tek başına yalnız niteleyici kanıtı (0,5, zayıf): modele de sorulur, kanıtlar birlikte tutulur
-    [e] = esles("abone sayısı", sozluk)
+    [e] = esles("aboneler", sozluk)
     assert e.sutun == "gaz_abone_sayisi"
     assert {k.tur for k in e.secilen.kanitlar} >= {ANLAM}
 

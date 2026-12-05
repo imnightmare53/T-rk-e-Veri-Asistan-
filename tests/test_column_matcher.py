@@ -204,3 +204,37 @@ def test_sifat_fiilli_komut(sozluk):
 def test_deterministik(sozluk):
     komut = "Ankara'daki satışların kategorilere göre toplamı"
     assert ozet(komut, sozluk) == ozet(komut, sozluk)
+
+
+# ---------------------------------------------------------------------------
+# Sütun eşleştirme deneyinde bulunan kural hataları (ROADMAP 1b+)
+# ---------------------------------------------------------------------------
+@pytest.fixture(scope="module")
+def zaman_sozlugu():
+    df = pd.DataFrame({"yil": [2020, 2021, 2022], "ilce": ["Fatih", "Kadıköy", "Üsküdar"],
+                       "tuketim": [1.0, 2.0, 3.0]})
+    return veri_sozlugu(profille(df))
+
+
+@pytest.mark.parametrize("komut", ["yıllara göre", "yıllar", "sene"])
+def test_zaman_kelimesi_ascii_sutunu_bulur(zaman_sozlugu, komut):
+    # "yıl" alan sözlüğünde zaman kelimesi; Türkçe karaktersiz `yil` sütunu da bulunmalı
+    assert [e.sutun for e in esles(komut, zaman_sozlugu)] == ["yil"]
+
+
+def test_satis_sayisi_adet(sozluk):
+    # K1a ("satış" -> Satış Tutarı) "satış sayısı"nı ezmesin
+    assert [e.sutun for e in esles("satış sayısı", sozluk)] == ["Satış Adedi"]
+
+
+@pytest.mark.parametrize("komut", ["satıcı adı", "fatura"])
+def test_gercek_kelime_bulanik_eslesmez(sozluk, komut):
+    # "satıcı" yazım hatası değil, başka bir kelime: "satış"a bulanık eşleşmez
+    assert esles(komut, sozluk) == []
+
+
+def test_unlu_dusmesi_sutun_adi():
+    # "Taburcu Şekli": sütun kelimesi "şekil" (şekl değil), komuttaki "şekil" de "şekli" de bulur
+    s = veri_sozlugu(profille(pd.DataFrame({"Taburcu Şekli": ["Şifa", "Sevk", "Şifa"]})))
+    assert s.sutun_kelimeleri["Taburcu Şekli"] == ("taburcu", "şekil")
+    assert [e.sutun for e in esles("taburcu şekline göre", s)] == ["Taburcu Şekli"]

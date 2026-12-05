@@ -79,6 +79,8 @@ Sütun eşleştirme modelinin eş anlam sözlüğüyle uyarlanmasında kullanıl
   Kuyrukçu, O., Avar, B., Yıldız, O. T. (2021). *Turkish WordNet KeNet*. Proceedings of the 11th Global Wordnet
   Conference, 166–174. <https://doi.org/10.18653/v1/2021.gwc-1.19>
 - SHA-256: `4023b4f815dcae78171c69d26e6f31aae3ba70c98fb2e44919a09e87d673d66c  kenet.xml`
+- Türetilen, git'teki dosya: `resources/genel_kelimeler.txt` (KeNet'in tek kelimelik girdileri, ~48 bin; kökbulucu
+  gerçek kelimeleri bölmesin diye). Üretim: `python -m eval.anlam.kur kelimeler`. Lisans: CC BY-SA 4.0, atıf yukarıda
 
 ## SHA-256 (gerçek veri setleri)
 

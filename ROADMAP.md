@@ -214,9 +214,17 @@ modeli özgün katkıyı ortadan kaldırır.
       sayılmaz). `--no-anlam` bayrağı
 - [ ] Eşik ve varyantlar Faz 2'nin yeni komut kümesinde yeniden ölçülür (sınama kümesi artık ayar için kullanılmaz)
 - [ ] Plan oluşturucu (1f) yazılınca anlam modeli ona da bağlanır; model yoksa uyarı her modda gösterilir
-- [ ] Deneyde çıkan kural hataları: "yıllar"/"sene" → `yil` bulunamıyor (zaman kelimesi sütun adı olarak
-      eşleşmiyor); "fatura" → "fatur + a" (kökbulucu); "satıcı adı" → Satış Adedi (bulanık yanlış alarm);
-      "satış sayısı" → K1a eş anlamı (satış → Satış Tutarı, 0,9) "sayı"yı eziyor; ünlü düşmesi ("şekli" → "şekl")
+- [x] Deneyde çıkan kural hataları (düzeltildi; ayar kümesinde K %63,7 → %70,0, K+R küçük → %75,0, yanlış
+      alarm 3/15 → 2/15; sınama kümesiyle ölçülmedi):
+      - "yıllar" → `yil` bulunamıyordu: Türkçe yazılış alan sözlüğünde bulununca karaktersiz yazılmış sütun
+        aranmıyordu → `Sozluk.kayitlar` ikisini birleştirir. "sene" → esanlam.json `yıl`
+      - "fatura" → "fatur + a", "satıcı" → "satıç + ı" (kökbulucu): genel Türkçe kelime listesi
+        (`resources/genel_kelimeler.txt`, KeNet) bilinmeyen köklerin önüne geçer; eşitlikte ses değişmesi olmayan
+        kök ("adı" → ad, at değil)
+      - "satıcı adı" → Satış Adedi, "fatura" → Sigorta Türü (bulanık yanlış alarm): gerçek kelime yazım hatası
+        sayılmaz; yalnız biri ötekini içeriyorsa aday olur ("tarihli" ~ tarih, "poliklinik" ~ klinik)
+      - "satış sayısı" → Satış Tutarı (K1a eziyordu): esanlam.json `satış adedi`
+      - ünlü düşmesi ("Taburcu Şekli" → "şekl"): genel listeyle geri konur → "şekil"
 - [ ] Modele kural katmanının kök biçimi verilir ("yatış sürelerinin" → "yatış süre"); köklü/köksüz ablasyonu
 - [x] Yalnızca sözlükte karşılığı olmayan kelimelerde devreye girer; anlam kanıtı = 0,7 × benzerlik (sözlük kanıtlarının altında)
 - [ ] `esanlam.json` satışa özel olmaktan çıkar: küçük genel terim listesi + kuruma özel ek dosya
