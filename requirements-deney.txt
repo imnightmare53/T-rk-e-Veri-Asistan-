@@ -1,0 +1,3 @@
+# Model deneyi paketleri (ana requirements.txt dışında; bkz. ROADMAP 1b+)
+# Kurulum: pip install -r requirements-deney.txt
+model2vec==0.12.1

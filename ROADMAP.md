@@ -194,6 +194,16 @@ modeli özgün katkıyı ortadan kaldırır.
       (kilitli): okul, İK, müze, raylı sistem, doğalgaz aylık
       Sistemler: kurallar · kurallar + sözlük · kurallar + hazır model · kurallar + bizim model (+ kök yok ablasyonu)
       Ölçüler: ilk-1, MRR, yanlış alarm, boyut, hız; türlere göre ayrı ayrı
+- [x] Deney altyapısı: `eval/anlam/` (KeNet okuyucu, Türkçeleştirme, retrofitting), `eval/sutun_deneyi.py`,
+      `requirements-deney.txt`; örnekler: 63 kullanıcı + 133 geliştirici (ayar 80, sınama 116)
+- [ ] İlk sonuç (yalnız ayar kümesi, 2026-12-05): K %63,7 → K+M %72,5 → K+R %72,5–73,8; yanlış alarm %20 sabit.
+      Retrofitting varyantları ayar kümesinde ayırt edilemiyor (fark 1 örnek). "Belirsizde model" varyantı işe
+      yaramadı (giriş ~ yatış gibi kuruma özel bilgi hiçbir genel modelde yok → kuruma özel eş anlam dosyası)
+- [ ] Model boyutu: potion-multilingual-128M 507 MB (500 bin parça, çoğu Türkçe dışı). Ürün için yalnız Türkçe
+      kelime dağarcığına budanmalı
+- [ ] Deneyde çıkan kural hataları: "yıllar"/"sene" → `yil` bulunamıyor (zaman kelimesi sütun adı olarak
+      eşleşmiyor); "fatura" → "fatur + a" (kökbulucu); "satıcı adı" → Satış Adedi (bulanık yanlış alarm);
+      "satış sayısı" → K1a eş anlamı (satış → Satış Tutarı, 0,9) "sayı"yı eziyor; ünlü düşmesi ("şekli" → "şekl")
 - [ ] Modele kural katmanının kök biçimi verilir ("yatış sürelerinin" → "yatış süre"); köklü/köksüz ablasyonu
 - [ ] Yalnızca sözlükte karşılığı olmayan kelimelerde devreye girer; anlam kanıtı = 0,7 × benzerlik (sözlük kanıtlarının altında)
 - [ ] `esanlam.json` satışa özel olmaktan çıkar: küçük genel terim listesi + kuruma özel ek dosya

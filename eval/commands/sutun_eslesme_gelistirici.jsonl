@@ -1,0 +1,133 @@
+{"veri": "satis.csv", "ifade": "ciro", "beklenen": ["Satış Tutarı"], "tur": "esanlam", "kume": "ayar", "kaynak": "gelistirici"}
+{"veri": "satis.csv", "ifade": "hasılat", "beklenen": ["Satış Tutarı"], "tur": "esanlam", "kume": "ayar", "kaynak": "gelistirici"}
+{"veri": "satis.csv", "ifade": "gelir", "beklenen": ["Satış Tutarı"], "tur": "yakin_kavram", "kume": "ayar", "kaynak": "gelistirici"}
+{"veri": "satis.csv", "ifade": "adetleri", "beklenen": ["Satış Adedi"], "tur": "kontrol", "kume": "ayar", "kaynak": "gelistirici"}
+{"veri": "satis.csv", "ifade": "kategorilere", "beklenen": ["Ürün Kategorisi"], "tur": "kontrol", "kume": "ayar", "kaynak": "gelistirici"}
+{"veri": "satis.csv", "ifade": "ürün grubu", "beklenen": ["Ürün Kategorisi"], "tur": "esanlam", "kume": "ayar", "kaynak": "gelistirici"}
+{"veri": "satis.csv", "ifade": "kentlere", "beklenen": ["Şehir"], "tur": "esanlam", "kume": "ayar", "kaynak": "gelistirici"}
+{"veri": "satis.csv", "ifade": "illere", "beklenen": ["Şehir"], "tur": "esanlam", "kume": "ayar", "kaynak": "gelistirici"}
+{"veri": "satis.csv", "ifade": "yöre", "beklenen": ["Bölge"], "tur": "esanlam", "kume": "ayar", "kaynak": "gelistirici"}
+{"veri": "satis.csv", "ifade": "alıcı", "beklenen": ["Müşteri No"], "tur": "yakin_kavram", "kume": "ayar", "kaynak": "gelistirici"}
+{"veri": "satis.csv", "ifade": "müşteri kodu", "beklenen": ["Müşteri No"], "tur": "kisaltma", "kume": "ayar", "kaynak": "gelistirici"}
+{"veri": "satis.csv", "ifade": "satış günü", "beklenen": ["Tarih"], "tur": "yakin_kavram", "kume": "ayar", "kaynak": "gelistirici"}
+{"veri": "satis.csv", "ifade": "kâr", "beklenen": [], "tur": "negatif", "kume": "ayar", "kaynak": "gelistirici"}
+{"veri": "satis.csv", "ifade": "indirim oranı", "beklenen": [], "tur": "negatif", "kume": "ayar", "kaynak": "gelistirici"}
+{"veri": "satis.csv", "ifade": "teslimat süresi", "beklenen": [], "tur": "negatif", "kume": "ayar", "kaynak": "gelistirici"}
+{"veri": "satis.csv", "ifade": "satıcı adı", "beklenen": [], "tur": "tuzak", "kume": "ayar", "kaynak": "gelistirici"}
+{"veri": "sentetik_hastane.csv", "ifade": "servis", "beklenen": ["Klinik"], "tur": "esanlam", "kume": "ayar", "kaynak": "gelistirici"}
+{"veri": "sentetik_hastane.csv", "ifade": "poliklinik", "beklenen": ["Klinik"], "tur": "yakin_kavram", "kume": "ayar", "kaynak": "gelistirici"}
+{"veri": "sentetik_hastane.csv", "ifade": "hasta yaşı", "beklenen": ["Yaş"], "tur": "kontrol", "kume": "ayar", "kaynak": "gelistirici"}
+{"veri": "sentetik_hastane.csv", "ifade": "kadın erkek", "beklenen": ["Cinsiyet"], "tur": "aciklama", "kume": "ayar", "kaynak": "gelistirici"}
+{"veri": "sentetik_hastane.csv", "ifade": "semt", "beklenen": ["İlçe"], "tur": "yakin_kavram", "kume": "ayar", "kaynak": "gelistirici"}
+{"veri": "sentetik_hastane.csv", "ifade": "hastanın ilçesi", "beklenen": ["İlçe"], "tur": "kontrol", "kume": "ayar", "kaynak": "gelistirici"}
+{"veri": "sentetik_hastane.csv", "ifade": "sosyal güvence", "beklenen": ["SGK", "Sigorta Türü"], "tur": "belirsiz", "kume": "ayar", "kaynak": "gelistirici"}
+{"veri": "sentetik_hastane.csv", "ifade": "güvence türü", "beklenen": ["Sigorta Türü"], "tur": "esanlam", "kume": "ayar", "kaynak": "gelistirici"}
+{"veri": "sentetik_hastane.csv", "ifade": "kaç gün yattığı", "beklenen": ["Yatış Süresi (gün)"], "tur": "aciklama", "kume": "ayar", "kaynak": "gelistirici"}
+{"veri": "sentetik_hastane.csv", "ifade": "masraf", "beklenen": ["Tedavi Maliyeti (TL)"], "tur": "esanlam", "kume": "ayar", "kaynak": "gelistirici"}
+{"veri": "sentetik_hastane.csv", "ifade": "harcama", "beklenen": ["Tedavi Maliyeti (TL)"], "tur": "yakin_kavram", "kume": "ayar", "kaynak": "gelistirici"}
+{"veri": "sentetik_hastane.csv", "ifade": "fatura tutarı", "beklenen": ["Tedavi Maliyeti (TL)"], "tur": "yakin_kavram", "kume": "ayar", "kaynak": "gelistirici"}
+{"veri": "sentetik_hastane.csv", "ifade": "hasta numarası", "beklenen": ["Protokol No"], "tur": "kisaltma", "kume": "ayar", "kaynak": "gelistirici"}
+{"veri": "sentetik_hastane.csv", "ifade": "dosya no", "beklenen": ["Protokol No"], "tur": "kisaltma", "kume": "ayar", "kaynak": "gelistirici"}
+{"veri": "sentetik_hastane.csv", "ifade": "kabul tarihi", "beklenen": ["Yatış Tarihi"], "tur": "esanlam", "kume": "ayar", "kaynak": "gelistirici"}
+{"veri": "sentetik_hastane.csv", "ifade": "çıkış durumu", "beklenen": ["Taburcu Şekli"], "tur": "esanlam", "kume": "ayar", "kaynak": "gelistirici"}
+{"veri": "sentetik_hastane.csv", "ifade": "doktor", "beklenen": [], "tur": "negatif", "kume": "ayar", "kaynak": "gelistirici"}
+{"veri": "sentetik_hastane.csv", "ifade": "teşhis", "beklenen": [], "tur": "negatif", "kume": "ayar", "kaynak": "gelistirici"}
+{"veri": "sentetik_hastane.csv", "ifade": "kan grubu", "beklenen": [], "tur": "negatif", "kume": "ayar", "kaynak": "gelistirici"}
+{"veri": "sentetik_hastane.csv", "ifade": "oda numarası", "beklenen": [], "tur": "tuzak", "kume": "ayar", "kaynak": "gelistirici"}
+{"veri": "ibb_dogalgaz_musteri.csv", "ifade": "abone sayısı", "beklenen": ["gaz_abone_sayisi"], "tur": "kontrol", "kume": "ayar", "kaynak": "gelistirici"}
+{"veri": "ibb_dogalgaz_musteri.csv", "ifade": "aboneler", "beklenen": ["gaz_abone_sayisi"], "tur": "kontrol", "kume": "ayar", "kaynak": "gelistirici"}
+{"veri": "ibb_dogalgaz_musteri.csv", "ifade": "kullanıcılar", "beklenen": ["gaz_kullanici_sayisi"], "tur": "kontrol", "kume": "ayar", "kaynak": "gelistirici"}
+{"veri": "ibb_dogalgaz_musteri.csv", "ifade": "abone tipi", "beklenen": ["musteri_tipi"], "tur": "yakin_kavram", "kume": "ayar", "kaynak": "gelistirici"}
+{"veri": "ibb_dogalgaz_musteri.csv", "ifade": "müşteri türü", "beklenen": ["musteri_tipi"], "tur": "esanlam", "kume": "ayar", "kaynak": "gelistirici"}
+{"veri": "ibb_dogalgaz_musteri.csv", "ifade": "tüketilen gaz", "beklenen": ["gaz_tuketimi"], "tur": "kontrol", "kume": "ayar", "kaynak": "gelistirici"}
+{"veri": "ibb_dogalgaz_musteri.csv", "ifade": "doğalgaz kullanımı", "beklenen": ["gaz_tuketimi"], "tur": "yakin_kavram", "kume": "ayar", "kaynak": "gelistirici"}
+{"veri": "ibb_dogalgaz_musteri.csv", "ifade": "ilçe kodu", "beklenen": ["ilce_kodu"], "tur": "kontrol", "kume": "ayar", "kaynak": "gelistirici"}
+{"veri": "ibb_dogalgaz_musteri.csv", "ifade": "yıllar", "beklenen": ["yil"], "tur": "kontrol", "kume": "ayar", "kaynak": "gelistirici"}
+{"veri": "ibb_dogalgaz_musteri.csv", "ifade": "fatura", "beklenen": [], "tur": "negatif", "kume": "ayar", "kaynak": "gelistirici"}
+{"veri": "ibb_dogalgaz_musteri.csv", "ifade": "sayaç numarası", "beklenen": [], "tur": "negatif", "kume": "ayar", "kaynak": "gelistirici"}
+{"veri": "ibb_dogalgaz_musteri.csv", "ifade": "abone numarası", "beklenen": [], "tur": "tuzak", "kume": "ayar", "kaynak": "gelistirici"}
+{"veri": "sentetik_okul.csv", "ifade": "öğrenci numarası", "beklenen": ["ogr_no"], "tur": "kisaltma", "kume": "sinama", "kaynak": "gelistirici"}
+{"veri": "sentetik_okul.csv", "ifade": "okul numarası", "beklenen": ["ogr_no"], "tur": "esanlam", "kume": "sinama", "kaynak": "gelistirici"}
+{"veri": "sentetik_okul.csv", "ifade": "sınıf seviyesi", "beklenen": ["sinif"], "tur": "kontrol", "kume": "sinama", "kaynak": "gelistirici"}
+{"veri": "sentetik_okul.csv", "ifade": "şubeler", "beklenen": ["sube"], "tur": "kontrol", "kume": "sinama", "kaynak": "gelistirici"}
+{"veri": "sentetik_okul.csv", "ifade": "kız erkek", "beklenen": ["cinsiyet"], "tur": "aciklama", "kume": "sinama", "kaynak": "gelistirici"}
+{"veri": "sentetik_okul.csv", "ifade": "yarıyıl", "beklenen": ["donem"], "tur": "esanlam", "kume": "sinama", "kaynak": "gelistirici"}
+{"veri": "sentetik_okul.csv", "ifade": "dönemlere", "beklenen": ["donem"], "tur": "kontrol", "kume": "sinama", "kaynak": "gelistirici"}
+{"veri": "sentetik_okul.csv", "ifade": "dersler", "beklenen": ["ders"], "tur": "kontrol", "kume": "sinama", "kaynak": "gelistirici"}
+{"veri": "sentetik_okul.csv", "ifade": "branş", "beklenen": ["ders"], "tur": "yakin_kavram", "kume": "sinama", "kaynak": "gelistirici"}
+{"veri": "sentetik_okul.csv", "ifade": "ders yükü", "beklenen": ["haftalik_saat"], "tur": "yakin_kavram", "kume": "sinama", "kaynak": "gelistirici"}
+{"veri": "sentetik_okul.csv", "ifade": "ara sınav", "beklenen": ["vize_notu"], "tur": "esanlam", "kume": "sinama", "kaynak": "gelistirici"}
+{"veri": "sentetik_okul.csv", "ifade": "yıl sonu sınavı", "beklenen": ["final_notu"], "tur": "esanlam", "kume": "sinama", "kaynak": "gelistirici"}
+{"veri": "sentetik_okul.csv", "ifade": "dönem sonu notu", "beklenen": ["final_notu"], "tur": "esanlam", "kume": "sinama", "kaynak": "gelistirici"}
+{"veri": "sentetik_okul.csv", "ifade": "not", "beklenen": ["vize_notu", "final_notu"], "tur": "belirsiz", "kume": "sinama", "kaynak": "gelistirici"}
+{"veri": "sentetik_okul.csv", "ifade": "puan", "beklenen": ["vize_notu", "final_notu"], "tur": "belirsiz", "kume": "sinama", "kaynak": "gelistirici"}
+{"veri": "sentetik_okul.csv", "ifade": "devamsızlık", "beklenen": ["devamsizlik_gun"], "tur": "kontrol", "kume": "sinama", "kaynak": "gelistirici"}
+{"veri": "sentetik_okul.csv", "ifade": "gelmediği gün sayısı", "beklenen": ["devamsizlik_gun"], "tur": "aciklama", "kume": "sinama", "kaynak": "gelistirici"}
+{"veri": "sentetik_okul.csv", "ifade": "veli adı", "beklenen": [], "tur": "negatif", "kume": "sinama", "kaynak": "gelistirici"}
+{"veri": "sentetik_okul.csv", "ifade": "ödev notu", "beklenen": [], "tur": "tuzak", "kume": "sinama", "kaynak": "gelistirici"}
+{"veri": "sentetik_okul.csv", "ifade": "sınıf öğretmeni", "beklenen": [], "tur": "tuzak", "kume": "sinama", "kaynak": "gelistirici"}
+{"veri": "sentetik_ik.xlsx", "ifade": "maaş", "beklenen": ["BrutMaas"], "tur": "kontrol", "kume": "sinama", "kaynak": "gelistirici"}
+{"veri": "sentetik_ik.xlsx", "ifade": "ücret", "beklenen": ["BrutMaas"], "tur": "yakin_kavram", "kume": "sinama", "kaynak": "gelistirici"}
+{"veri": "sentetik_ik.xlsx", "ifade": "aylık", "beklenen": ["BrutMaas"], "tur": "esanlam", "kume": "sinama", "kaynak": "gelistirici"}
+{"veri": "sentetik_ik.xlsx", "ifade": "kazanç", "beklenen": ["BrutMaas"], "tur": "yakin_kavram", "kume": "sinama", "kaynak": "gelistirici"}
+{"veri": "sentetik_ik.xlsx", "ifade": "bölümler", "beklenen": ["Departman"], "tur": "esanlam", "kume": "sinama", "kaynak": "gelistirici"}
+{"veri": "sentetik_ik.xlsx", "ifade": "birim", "beklenen": ["Departman"], "tur": "esanlam", "kume": "sinama", "kaynak": "gelistirici"}
+{"veri": "sentetik_ik.xlsx", "ifade": "görev", "beklenen": ["Unvan"], "tur": "yakin_kavram", "kume": "sinama", "kaynak": "gelistirici"}
+{"veri": "sentetik_ik.xlsx", "ifade": "kadro", "beklenen": ["Unvan"], "tur": "yakin_kavram", "kume": "sinama", "kaynak": "gelistirici"}
+{"veri": "sentetik_ik.xlsx", "ifade": "doğum yılı", "beklenen": ["DogumYili"], "tur": "kontrol", "kume": "sinama", "kaynak": "gelistirici"}
+{"veri": "sentetik_ik.xlsx", "ifade": "yaş", "beklenen": ["DogumYili"], "tur": "yakin_kavram", "kume": "sinama", "kaynak": "gelistirici"}
+{"veri": "sentetik_ik.xlsx", "ifade": "işe giriş", "beklenen": ["IseGirisTarihi"], "tur": "kontrol", "kume": "sinama", "kaynak": "gelistirici"}
+{"veri": "sentetik_ik.xlsx", "ifade": "kıdem", "beklenen": ["IseGirisTarihi"], "tur": "yakin_kavram", "kume": "sinama", "kaynak": "gelistirici"}
+{"veri": "sentetik_ik.xlsx", "ifade": "çalıştığı şehir", "beklenen": ["Sehir"], "tur": "kontrol", "kume": "sinama", "kaynak": "gelistirici"}
+{"veri": "sentetik_ik.xlsx", "ifade": "lokasyon", "beklenen": ["Sehir"], "tur": "yakin_kavram", "kume": "sinama", "kaynak": "gelistirici"}
+{"veri": "sentetik_ik.xlsx", "ifade": "çalışma modeli", "beklenen": ["CalismaSekli"], "tur": "esanlam", "kume": "sinama", "kaynak": "gelistirici"}
+{"veri": "sentetik_ik.xlsx", "ifade": "performans notu", "beklenen": ["PerformansPuani"], "tur": "esanlam", "kume": "sinama", "kaynak": "gelistirici"}
+{"veri": "sentetik_ik.xlsx", "ifade": "değerlendirme puanı", "beklenen": ["PerformansPuani"], "tur": "yakin_kavram", "kume": "sinama", "kaynak": "gelistirici"}
+{"veri": "sentetik_ik.xlsx", "ifade": "kullanılan izin", "beklenen": ["KullanilanIzinGun"], "tur": "kontrol", "kume": "sinama", "kaynak": "gelistirici"}
+{"veri": "sentetik_ik.xlsx", "ifade": "tatil günleri", "beklenen": ["KullanilanIzinGun"], "tur": "yakin_kavram", "kume": "sinama", "kaynak": "gelistirici"}
+{"veri": "sentetik_ik.xlsx", "ifade": "ayrılış", "beklenen": ["AyrilisTarihi"], "tur": "kontrol", "kume": "sinama", "kaynak": "gelistirici"}
+{"veri": "sentetik_ik.xlsx", "ifade": "çıkış tarihi", "beklenen": ["AyrilisTarihi"], "tur": "esanlam", "kume": "sinama", "kaynak": "gelistirici"}
+{"veri": "sentetik_ik.xlsx", "ifade": "sicil no", "beklenen": ["PersonelNo"], "tur": "kisaltma", "kume": "sinama", "kaynak": "gelistirici"}
+{"veri": "sentetik_ik.xlsx", "ifade": "çalışan numarası", "beklenen": ["PersonelNo"], "tur": "esanlam", "kume": "sinama", "kaynak": "gelistirici"}
+{"veri": "sentetik_ik.xlsx", "ifade": "prim", "beklenen": [], "tur": "negatif", "kume": "sinama", "kaynak": "gelistirici"}
+{"veri": "sentetik_ik.xlsx", "ifade": "mesai", "beklenen": [], "tur": "negatif", "kume": "sinama", "kaynak": "gelistirici"}
+{"veri": "sentetik_ik.xlsx", "ifade": "eğitim durumu", "beklenen": [], "tur": "negatif", "kume": "sinama", "kaynak": "gelistirici"}
+{"veri": "ibb_muze_ziyaretci.xlsx", "ifade": "ziyaretçi sayısı", "beklenen": ["Değer"], "tur": "tek_olcu", "kume": "sinama", "kaynak": "gelistirici"}
+{"veri": "ibb_muze_ziyaretci.xlsx", "ifade": "kaç kişi", "beklenen": ["Değer"], "tur": "tek_olcu", "kume": "sinama", "kaynak": "gelistirici"}
+{"veri": "ibb_muze_ziyaretci.xlsx", "ifade": "ziyaretçiler", "beklenen": ["Değer"], "tur": "tek_olcu", "kume": "sinama", "kaynak": "gelistirici"}
+{"veri": "ibb_muze_ziyaretci.xlsx", "ifade": "müzeler", "beklenen": ["Müze Adı"], "tur": "kontrol", "kume": "sinama", "kaynak": "gelistirici"}
+{"veri": "ibb_muze_ziyaretci.xlsx", "ifade": "müzelerin adı", "beklenen": ["Müze Adı"], "tur": "kontrol", "kume": "sinama", "kaynak": "gelistirici"}
+{"veri": "ibb_muze_ziyaretci.xlsx", "ifade": "yıllara", "beklenen": ["Yıl"], "tur": "kontrol", "kume": "sinama", "kaynak": "gelistirici"}
+{"veri": "ibb_muze_ziyaretci.xlsx", "ifade": "sene", "beklenen": ["Yıl"], "tur": "esanlam", "kume": "sinama", "kaynak": "gelistirici"}
+{"veri": "ibb_muze_ziyaretci.xlsx", "ifade": "bilet fiyatı", "beklenen": [], "tur": "negatif", "kume": "sinama", "kaynak": "gelistirici"}
+{"veri": "ibb_muze_ziyaretci.xlsx", "ifade": "gelir", "beklenen": [], "tur": "negatif", "kume": "sinama", "kaynak": "gelistirici"}
+{"veri": "ibb_muze_ziyaretci.xlsx", "ifade": "açılış yılı", "beklenen": [], "tur": "tuzak", "kume": "sinama", "kaynak": "gelistirici"}
+{"veri": "ibb_rayli_sistem_2023.csv", "ifade": "yolcular", "beklenen": ["passanger_cnt"], "tur": "ingilizce", "kume": "sinama", "kaynak": "gelistirici"}
+{"veri": "ibb_rayli_sistem_2023.csv", "ifade": "geçiş sayısı", "beklenen": ["passage_cnt"], "tur": "ingilizce", "kume": "sinama", "kaynak": "gelistirici"}
+{"veri": "ibb_rayli_sistem_2023.csv", "ifade": "turnike geçişi", "beklenen": ["passage_cnt"], "tur": "ingilizce", "kume": "sinama", "kaynak": "gelistirici"}
+{"veri": "ibb_rayli_sistem_2023.csv", "ifade": "biniş sayısı", "beklenen": ["passage_cnt"], "tur": "ingilizce", "kume": "sinama", "kaynak": "gelistirici"}
+{"veri": "ibb_rayli_sistem_2023.csv", "ifade": "istasyonlar", "beklenen": ["station_name"], "tur": "ingilizce", "kume": "sinama", "kaynak": "gelistirici"}
+{"veri": "ibb_rayli_sistem_2023.csv", "ifade": "durak", "beklenen": ["station_name"], "tur": "ingilizce", "kume": "sinama", "kaynak": "gelistirici"}
+{"veri": "ibb_rayli_sistem_2023.csv", "ifade": "metro hattı", "beklenen": ["line"], "tur": "ingilizce", "kume": "sinama", "kaynak": "gelistirici"}
+{"veri": "ibb_rayli_sistem_2023.csv", "ifade": "hatlar", "beklenen": ["line"], "tur": "ingilizce", "kume": "sinama", "kaynak": "gelistirici"}
+{"veri": "ibb_rayli_sistem_2023.csv", "ifade": "ilçe", "beklenen": ["town"], "tur": "ingilizce", "kume": "sinama", "kaynak": "gelistirici"}
+{"veri": "ibb_rayli_sistem_2023.csv", "ifade": "semt", "beklenen": ["town"], "tur": "ingilizce", "kume": "sinama", "kaynak": "gelistirici"}
+{"veri": "ibb_rayli_sistem_2023.csv", "ifade": "ay", "beklenen": ["transaction_month"], "tur": "ingilizce", "kume": "sinama", "kaynak": "gelistirici"}
+{"veri": "ibb_rayli_sistem_2023.csv", "ifade": "gün", "beklenen": ["transaction_day"], "tur": "ingilizce", "kume": "sinama", "kaynak": "gelistirici"}
+{"veri": "ibb_rayli_sistem_2023.csv", "ifade": "yıl", "beklenen": ["transaction_year"], "tur": "ingilizce", "kume": "sinama", "kaynak": "gelistirici"}
+{"veri": "ibb_rayli_sistem_2023.csv", "ifade": "koordinat", "beklenen": ["latitude", "longitude"], "tur": "belirsiz", "kume": "sinama", "kaynak": "gelistirici"}
+{"veri": "ibb_rayli_sistem_2023.csv", "ifade": "konum", "beklenen": ["latitude", "longitude"], "tur": "belirsiz", "kume": "sinama", "kaynak": "gelistirici"}
+{"veri": "ibb_rayli_sistem_2023.csv", "ifade": "sefer sayısı", "beklenen": [], "tur": "negatif", "kume": "sinama", "kaynak": "gelistirici"}
+{"veri": "ibb_rayli_sistem_2023.csv", "ifade": "bilet ücreti", "beklenen": [], "tur": "negatif", "kume": "sinama", "kaynak": "gelistirici"}
+{"veri": "ibb_rayli_sistem_2023.csv", "ifade": "doluluk oranı", "beklenen": [], "tur": "negatif", "kume": "sinama", "kaynak": "gelistirici"}
+{"veri": "ibb_dogalgaz_aylik.xlsx", "ifade": "tüketim", "beklenen": ["Dogalgaz Tüketim Miktarı (m3)"], "tur": "kontrol", "kume": "sinama", "kaynak": "gelistirici"}
+{"veri": "ibb_dogalgaz_aylik.xlsx", "ifade": "gaz kullanımı", "beklenen": ["Dogalgaz Tüketim Miktarı (m3)"], "tur": "yakin_kavram", "kume": "sinama", "kaynak": "gelistirici"}
+{"veri": "ibb_dogalgaz_aylik.xlsx", "ifade": "metreküp", "beklenen": ["Dogalgaz Tüketim Miktarı (m3)"], "tur": "aciklama", "kume": "sinama", "kaynak": "gelistirici"}
+{"veri": "ibb_dogalgaz_aylik.xlsx", "ifade": "harcanan doğalgaz", "beklenen": ["Dogalgaz Tüketim Miktarı (m3)"], "tur": "esanlam", "kume": "sinama", "kaynak": "gelistirici"}
+{"veri": "ibb_dogalgaz_aylik.xlsx", "ifade": "ay numarası", "beklenen": ["Ay No"], "tur": "kontrol", "kume": "sinama", "kaynak": "gelistirici"}
+{"veri": "ibb_dogalgaz_aylik.xlsx", "ifade": "aylar", "beklenen": ["Ay No"], "tur": "kontrol", "kume": "sinama", "kaynak": "gelistirici"}
+{"veri": "ibb_dogalgaz_aylik.xlsx", "ifade": "ilçeler", "beklenen": ["İlçe"], "tur": "kontrol", "kume": "sinama", "kaynak": "gelistirici"}
+{"veri": "ibb_dogalgaz_aylik.xlsx", "ifade": "semt", "beklenen": ["İlçe"], "tur": "yakin_kavram", "kume": "sinama", "kaynak": "gelistirici"}
+{"veri": "ibb_dogalgaz_aylik.xlsx", "ifade": "sene", "beklenen": ["Yıl"], "tur": "esanlam", "kume": "sinama", "kaynak": "gelistirici"}
+{"veri": "ibb_dogalgaz_aylik.xlsx", "ifade": "abone sayısı", "beklenen": [], "tur": "negatif", "kume": "sinama", "kaynak": "gelistirici"}
+{"veri": "ibb_dogalgaz_aylik.xlsx", "ifade": "fatura tutarı", "beklenen": [], "tur": "negatif", "kume": "sinama", "kaynak": "gelistirici"}
