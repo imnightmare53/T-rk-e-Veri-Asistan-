@@ -174,6 +174,7 @@ Projenin kalbi. Her adım ayrı modül; her biri ayrı ayrı kapatılabilir olma
 - [ ] Kısa kelimelerdeki yazım hataları ("satş") 3-gram ile yakalanmıyor (model deneyinde floret ile birlikte bakılacak)
 
 #### 1b+. Anlam benzerliği katmanı: karma sistem (karar: 2026-12-05)
+Olası sorunlar ve önlemler: `RISKLER.md`.
 Dil bilgisi kurallarla, kelime anlamı yerel küçük bir modelle. Gerekçe: elle yazılan eşanlam sözlüğü alana özel
 ve ölçeklenmiyor; kurumlar (hastane, okul, belediye) KVKK nedeniyle veriyi dış servise gönderemez; büyük dil
 modeli özgün katkıyı ortadan kaldırır.
@@ -188,7 +189,7 @@ modeli özgün katkıyı ortadan kaldırır.
         ablasyonla karşılaştırılır
       - ASCII sütun adları KeNet kelime listesiyle Türkçeleştirilir (`maas` → maaş, `devamsizlik` → devamsızlık)
       - Elenen: Turkish Semantic Relations Corpus (2026; %98'i LLM üretimi, yayımı belirsiz)
-- [ ] Model deneyi: `eval/commands/sutun_eslesme.jsonl`, ~160 "ifade → sütun" çifti, türlere ayrılmış (eş anlam,
+- [x] Model deneyi: `eval/commands/sutun_eslesme.jsonl`, ~160 "ifade → sütun" çifti, türlere ayrılmış (eş anlam,
       üst kavram, ASCII/kısaltma, İngilizce, çok anlamlılık tuzağı, negatif). Önce kullanıcı 30–40 örnek yazar
       (yanlılığı azaltmak için), sonra tamamlanır. Ayar kümesi: satış, hastane, doğalgaz müşteri; sınama kümesi
       (kilitli): okul, İK, müze, raylı sistem, doğalgaz aylık
@@ -196,16 +197,28 @@ modeli özgün katkıyı ortadan kaldırır.
       Ölçüler: ilk-1, MRR, yanlış alarm, boyut, hız; türlere göre ayrı ayrı
 - [x] Deney altyapısı: `eval/anlam/` (KeNet okuyucu, Türkçeleştirme, retrofitting), `eval/sutun_deneyi.py`,
       `requirements-deney.txt`; örnekler: 63 kullanıcı + 133 geliştirici (ayar 80, sınama 116)
-- [ ] İlk sonuç (yalnız ayar kümesi, 2026-12-05): K %63,7 → K+M %72,5 → K+R %72,5–73,8; yanlış alarm %20 sabit.
+- [x] İlk sonuç (yalnız ayar kümesi, 2026-12-05): K %63,7 → K+M %72,5 → K+R %72,5–73,8; yanlış alarm %20 sabit.
       Retrofitting varyantları ayar kümesinde ayırt edilemiyor (fark 1 örnek). "Belirsizde model" varyantı işe
       yaramadı (giriş ~ yatış gibi kuruma özel bilgi hiçbir genel modelde yok → kuruma özel eş anlam dosyası)
-- [ ] Model boyutu: potion-multilingual-128M 507 MB (500 bin parça, çoğu Türkçe dışı). Ürün için yalnız Türkçe
-      kelime dağarcığına budanmalı
+- [x] Model boyutu: potion-multilingual-128M 507 MB (500 bin parça, çoğu Türkçe dışı). Ürün için yalnız Türkçe
+      kelime dağarcığına budanmalı → "K+R küçük": 38 MB
+- [x] **Sınama sonucu (bir kez, 2026-12-05; `eval/results/sutun_deneyi_sinama.md`):** K %39,7 · K+M %45,7
+      (p=0,016) · K+R %44,0 (p=0,062) · K+R küçük %43,1 (p=0,125). Model hiçbir örneği bozmadı (0 bozulan).
+      Karar kuralı K+R küçük'ü seçti. Kuraldaki boşluk: seçilenin K'den anlamlı iyi olması şart koşulmamıştı
+      (raporda belirtilecek). Darboğaz eşik: ayarda seçilen τ sınamada yüksek kaldı (yüzey ablasyonu τ 0,35:
+      %56,9, yanlış alarm %38,9). Retrofitting doğrulukta hazır modeli geçmedi; kazancı boyut (13 kat)
+- [x] **Ürüne alındı (karar c):** `nlu/anlam.py` (model `models/anlam_tr.npz`, git dışı; üretim
+      `python -m eval.anlam.kur`), sütun eşleştiricide adım 4. Kuralların çözemediği ardışık kelimeler tek ifade
+      olarak sorulur; tamamı eşiği geçmezse en az iki kelimelik en iyi alt dizi. Zaman kelimeleri ("sene") de
+      sorulur. Model yoksa yalnız kurallar. 196 örnekte deneyle 194 aynı, 2 farkta ürün doğru (sınama: ölçüm
+      sayılmaz). `--no-anlam` bayrağı
+- [ ] Eşik ve varyantlar Faz 2'nin yeni komut kümesinde yeniden ölçülür (sınama kümesi artık ayar için kullanılmaz)
+- [ ] Plan oluşturucu (1f) yazılınca anlam modeli ona da bağlanır; model yoksa uyarı her modda gösterilir
 - [ ] Deneyde çıkan kural hataları: "yıllar"/"sene" → `yil` bulunamıyor (zaman kelimesi sütun adı olarak
       eşleşmiyor); "fatura" → "fatur + a" (kökbulucu); "satıcı adı" → Satış Adedi (bulanık yanlış alarm);
       "satış sayısı" → K1a eş anlamı (satış → Satış Tutarı, 0,9) "sayı"yı eziyor; ünlü düşmesi ("şekli" → "şekl")
 - [ ] Modele kural katmanının kök biçimi verilir ("yatış sürelerinin" → "yatış süre"); köklü/köksüz ablasyonu
-- [ ] Yalnızca sözlükte karşılığı olmayan kelimelerde devreye girer; anlam kanıtı = 0,7 × benzerlik (sözlük kanıtlarının altında)
+- [x] Yalnızca sözlükte karşılığı olmayan kelimelerde devreye girer; anlam kanıtı = 0,7 × benzerlik (sözlük kanıtlarının altında)
 - [ ] `esanlam.json` satışa özel olmaktan çıkar: küçük genel terim listesi + kuruma özel ek dosya
 - [ ] Kategorik değerler modelle eşleşmez (şimdilik; deneyde ayrıca ölçülür)
 - [ ] Sentetik verilerde görülen zayıflıklar (deney kümesine girsin):

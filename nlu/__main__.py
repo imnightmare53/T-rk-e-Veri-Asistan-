@@ -39,7 +39,7 @@ def _profil_yazdir(profil: VeriProfili) -> None:
     print()
 
 
-def _cozumleme_yazdir(komut: str, sozluk: Sozluk) -> None:
+def _cozumleme_yazdir(komut: str, sozluk: Sozluk, anlam=None) -> None:
     print()
     print(f"  {'kelime':<16} {'tür':<7} {'kök':<12} {'ekler':<26} {'kaynak':<7} sözlük kaydı")
     tokenler = normalize(komut, sozluk).tokenler
@@ -56,7 +56,7 @@ def _cozumleme_yazdir(komut: str, sozluk: Sozluk) -> None:
         ifade = " ".join(t.yuzey for t in tokenler[z.bas:z.bit])
         karsilik = ", ".join(f"{op} {d}" for op, d in z.kosullar) or (f"periyot={z.periyot}" if z.periyot else "—")
         print(f"  {ifade:<24} {z.tur:<10} {karsilik:<40} {z.aciklama}{'' if z.kesin else '  [aday]'}")
-    eslesmeler = eslestir(tokenler, sozluk)
+    eslesmeler = eslestir(tokenler, sozluk, anlam)
     if eslesmeler:
         print()
         print("  Sütun eşleşmeleri:")
@@ -126,6 +126,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--plan", help="NLU olmadan çalıştırılacak plan: .json dosyası ya da JSON metni")
     p.add_argument("--genis-kalsin", action="store_true",
                    help="geniş tabloyu (yıllar sütun adı) uzun biçime çevirme")
+    p.add_argument("--no-anlam", action="store_true", help="anlam modeli olmadan, yalnız kurallarla eşleştir")
     p.add_argument("--no-normalize", action="store_true")
     p.add_argument("--no-case-roles", action="store_true")
     p.add_argument("--no-roles", action="store_true")
@@ -172,15 +173,22 @@ def main(argv: list[str] | None = None) -> int:
         _plani_calistir(plan, df)
         return 0
     sozluk = veri_sozlugu(profil)
+    anlam = None
+    if a.cozumle and not a.no_anlam:
+        from nlu.anlam import MODEL_DOSYASI, anlam_modeli
+        anlam = anlam_modeli()
+        if anlam is None:
+            print(f"[Uyarı] Anlam modeli yok ({MODEL_DOSYASI}); yalnız kurallarla eşleştiriliyor. "
+                  "Üretmek için: python -m eval.anlam.kur")
     if a.komut:
         if a.cozumle:
-            _cozumleme_yazdir(a.komut, sozluk)
+            _cozumleme_yazdir(a.komut, sozluk, anlam)
         _isle(a.komut, df, ayarlar)
         return 0
     print("Komut girin (çıkmak için boş satır):")
     while komut := input("> ").strip():
         if a.cozumle:
-            _cozumleme_yazdir(komut, sozluk)
+            _cozumleme_yazdir(komut, sozluk, anlam)
         _isle(komut, df, ayarlar)
     return 0
 
