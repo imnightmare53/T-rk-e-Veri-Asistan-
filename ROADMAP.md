@@ -128,7 +128,12 @@ Amaç: NLU'nun üzerinde çalışacağı zemin. Arayüz yok.
 - [x] Gerçek kamu verisi düzeltmeleri (İBB): sayı biçimi sütun sütun; binlik baskın sütunda bozuk değer boş +
       uyarı ("31,62"); açıklamalı sayı ("2020 (Ocak-Nisan)") + uyarı; Excel "Metadata" sayfası atlanır;
       sütun adındaki parantezli birim atılır ("(m3)")
-- [ ] Geniş biçim → uzun biçim: yıllar sütun adıysa (`Müze Adı │ 2021 │ 2022 …`) tabloyu uyarıyla uzun biçime çevir
+- [x] `data/reshape.py`: geniş biçim → uzun biçim. En az 3 sütunun adı aynı türden zaman başlığıysa (yıl, ay adı,
+      yıl-ay, çeyrek) ve hepsi sayısalsa otomatik çevrilir, kullanıcıya `[Dönüşüm]` satırıyla bildirilir
+      (`--genis-kalsin` ile kapatılır). Değer sütununun adı `Değer`; boş hücreler satır olmaz; yanındaki `Toplam`
+      sütunu atılır
+- [x] Toplam satırları ("Toplam", "Genel Toplam", "Total"…) atılır ve bildirilir: kalsa her şey iki kez sayılırdı
+- [ ] Sayısal `Yıl` boyutunda grafik türü: şu an tablo seçiliyor, çizgi grafik olmalı (Faz 3)
 - [ ] Yükleme hızı: 108 bin satır 5–17 sn (hücre hücre Python temizliği); 10 bin satır hedefi tutuyor ama hızlandırılmalı
 - [ ] Profilde akla yatkın olmayan değer uyarısı (kaynakta bozuk koordinatlar: `410.498.333.333.333`)
 
@@ -193,6 +198,9 @@ modeli özgün katkıyı ortadan kaldırır.
   | -lık/-lik (zaman kelimesi) | aylık | zaman periyodu |
   | çıkma (-den/-dan) + "fazla/az/büyük" | 1000'den fazla | karşılaştırma filtresi |
 - [ ] Rol bilgisi sütun eşleştirme ve niyet çıkarımına ek kanıt olarak verilir (tek başına karar vermez)
+- [ ] Tek ölçü kuralı: tabloda tek ölçü sütunu varsa, ölçü rolündeki ama hiçbir sütuna eşleşmeyen kelime ona
+      bağlanır ve açıklamada belirtilir ("ziyaretçi → Değer, tablodaki tek ölçü olduğu için"). Geniş tablodan gelen
+      `Değer` sütunu için gerekli
 - [ ] Ablasyon bayrağı: `--no-case-roles`
 
 #### 1d. Anlamsal sütun rolü (Hafta 4) 

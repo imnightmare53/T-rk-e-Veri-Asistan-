@@ -16,6 +16,7 @@ from pathlib import Path
 from data.executor import PlanHatasi, Sonuc, calistir
 from data.loader import VeriOkumaHatasi, yukle
 from data.profiler import VeriProfili, profille
+from data.reshape import duzenle
 from nlu.column_matcher import eslestir
 from nlu.normalizer import ISLEV, SAYI, normalize
 from nlu.planner import Ayarlar, planla
@@ -123,6 +124,8 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--profil", action="store_true", help="sütun profillerini göster")
     p.add_argument("--cozumle", action="store_true", help="komutun kelime kelime çözümlemesini göster")
     p.add_argument("--plan", help="NLU olmadan çalıştırılacak plan: .json dosyası ya da JSON metni")
+    p.add_argument("--genis-kalsin", action="store_true",
+                   help="geniş tabloyu (yıllar sütun adı) uzun biçime çevirme")
     p.add_argument("--no-normalize", action="store_true")
     p.add_argument("--no-case-roles", action="store_true")
     p.add_argument("--no-roles", action="store_true")
@@ -140,7 +143,8 @@ def main(argv: list[str] | None = None) -> int:
     except VeriOkumaHatasi as e:
         print(f"Veri yüklenemedi: {e}", file=sys.stderr)
         return 1
-    df = yuklenen.df
+    duzenlenen = duzenle(yuklenen.df, genis_cevir=not a.genis_kalsin)
+    df = duzenlenen.df
     bilgi = [f"{len(df)} satır, {len(df.columns)} sütun"]
     if yuklenen.kodlama:
         bilgi.append(f"kodlama={yuklenen.kodlama}, ayraç={yuklenen.ayrac!r}, ondalık={yuklenen.ondalik!r}")
@@ -150,6 +154,8 @@ def main(argv: list[str] | None = None) -> int:
     print("[Sütunlar]", ", ".join(df.columns))
     for u in yuklenen.uyarilar:
         print("[Uyarı]", u)
+    for d in duzenlenen.donusumler:
+        print("[Dönüşüm]", d)
     profil = profille(df)
     df = profil.df
     for u in profil.uyarilar:

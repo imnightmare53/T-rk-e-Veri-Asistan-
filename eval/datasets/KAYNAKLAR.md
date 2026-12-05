@@ -36,7 +36,8 @@ Bu çalışma İBB tarafından onaylanmış ya da desteklenmiş değildir.
   (`1,053,017`); abone ve kullanıcı sütunlarında kaynakta bozuk değerler (`31,62`: büyük olasılıkla
   `31,620`); `yil` sütununda açıklamalı değer (`2020 (Ocak-Nisan)`: eksik dönem); `gaz_tuketimi` ilçe
   toplamı olup her müşteri tipi satırında tekrar eder (toplanırsa çift sayılır).
-- **ibb_muze_ziyaretci**: geniş biçim, yıllar sütun adı (`2021 … 2025`); eski yıllarda boş hücreler.
+- **ibb_muze_ziyaretci**: geniş biçim, yıllar sütun adı (`2021 … 2025`); eski yıllarda boş hücreler
+  (müze henüz açık değil). `data/reshape.py` bunu `Müze Adı │ Yıl │ Değer` biçimine çevirir (106 satır).
 - **ibb_rayli_sistem_2023**: İngilizce sütun adları (`passage_cnt`, `town`, kaynakta yazım hatalı
   `passanger_cnt`); tarih üç ayrı sütunda (yıl/ay/gün); koordinatlar kaynakta bozuk (binlik noktalarıyla
   `289.343.888.888.889`, Excel'in tarihe çevirdiği `29.Eyl`); ~108 bin satır (hız ölçümü).
