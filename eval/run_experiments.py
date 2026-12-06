@@ -57,7 +57,14 @@ class Calistirici:
     def degerlendir(self, o: Ornek) -> KomutSonucu:
         pl = self.planlayici(o.veri)
         bas = time.perf_counter()
-        s = pl.planla(o.komut)
+        try:
+            s = pl.planla(o.komut)
+        except Exception as e:  # sistem hatası: komut yanlış sayılır, ölçüm sürer
+            sonuc = KomutSonucu(o, None, [], False, (time.perf_counter() - bas) * 1000,
+                                hata=f"sistem hatası: {type(e).__name__}: {e}")
+            if not o.anlamamali:
+                sonuc.alanlar = alanlari_karsilastir(o.beklenen, None)
+            return sonuc
         sure = (time.perf_counter() - bas) * 1000
         secenekler = [x.plan for x in s.alternatifler]
         sonuc = KomutSonucu(o, s.plan, secenekler, s.anlasilmadi, sure)
@@ -109,9 +116,27 @@ def rapor(o: Ozet, baslik: str) -> str:
         f"{'anlamamalı komutlar':<24}{_yuzde(o.anlamamali_dogru, o.anlamamali_toplam)}",
         f"{'yanlışlıkla anlamadı':<24}{o.yanlis_anlasilmadi:>4}",
         f"{'etiket hatası':<24}{o.etiket_hatasi:>4}   (beklenen plan veride çalışmıyor)",
+        f"{'sistem hatası':<24}{o.sistem_hatasi:>4}   (planlayıcı çöktü)",
         f"{'yanıt süresi':<24}ort. {o.ort_sure_ms:.1f} ms · en uzun {o.en_uzun_sure_ms:.1f} ms",
         "```",
     ]
+    return "\n".join(satirlar)
+
+
+def kirilim(sonuclar: list[KomutSonucu]) -> str:
+    """Veri kümesine ve olguya göre tam plan doğruluğu."""
+    gruplar: dict[str, dict[str, list[bool]]] = {"veri": {}, "olgu": {}}
+    for s in sonuclar:
+        gruplar["veri"].setdefault(s.ornek.veri, []).append(s.dogru)
+        for olgu in s.ornek.olgular or ["—"]:
+            gruplar["olgu"].setdefault(olgu, []).append(s.dogru)
+    satirlar = []
+    for ad, g in gruplar.items():
+        if len(g) < 2:
+            continue
+        satirlar += [f"## {ad.capitalize()} kümesine göre doğru" if ad == "veri" else "## Olguya göre doğru", "", "```"]
+        satirlar += [f"{k:<30}{_yuzde(sum(v), len(v))}" for k, v in sorted(g.items())]
+        satirlar.append("```")
     return "\n".join(satirlar)
 
 
@@ -125,7 +150,9 @@ def hata_listesi(sonuclar: list[KomutSonucu]) -> str:
         if o.anlamamali:
             satirlar.append("  - anlamamalıydı ama plan üretti: " + (s.bulunan.to_json() if s.bulunan else "—"))
             continue
-        if s.anlasilmadi:
+        if s.hata.startswith("sistem"):
+            pass
+        elif s.anlasilmadi:
             satirlar.append("  - sistem 'anlayamadım' dedi")
         else:
             b, x = o.beklenen.to_dict(), s.bulunan.to_dict()
@@ -184,6 +211,8 @@ def main(argv: list[str] | None = None) -> int:
     baslik = (f"Ölçüm: {', '.join(d.name for d in a.dosyalar)} · {len(ornekler)} komut · bugün={bugun}"
               + (f" · kapalı: {' '.join(kapali)}" if kapali else " · tam sistem"))
     metin = rapor(ozetle(sonuclar), baslik)
+    if (k := kirilim(sonuclar)):
+        metin += "\n\n" + k
     if a.hatalar:
         metin += "\n\n" + hata_listesi(sonuclar)
     print(metin)

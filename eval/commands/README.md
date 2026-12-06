@@ -34,4 +34,24 @@ Her satır bir JSON nesnesi (JSONL):
 - "A ile B arasındaki ilişki" → `olcu2` = A (X ekseni), `olcu` = B (Y ekseni)
 - "B'yi A'ya göre çiz" → "göre" alan sütun X eksenidir: `olcu2` = A, `olcu` = B
 
+**Ek kurallar (geliştirme kümesi, 2026-12-06; sistem çalıştırılmadan önce yazıldı):**
+- "satış" (isim) → parasal ölçü; "satılan / satılmış / kaç çift / kaç ayakkabı" (fiil, ürün miktarı) → adet toplamı,
+  ikisinde de ipucu yoksa belirsiz
+- "Hangi X en çok / en yüksek …", "en çok … olan X" (tek) → `siralama: {azalan, n: 1}`
+- "üzeri / üstü / fazla / geçen" → `>`; "ve üzeri / en az" → `>=`; "altında / küçük / az" → `<`
+- "2020'den sonra" (tarih sütunu) → `>= 2021-01-01`
+- Sıralamasız listede `olcu` yazılmaz; sıralamalı listede (`en pahalı 5`) sıralama ölçüsü `olcu`dur
+- Kategorik sütunun dağılımı ("klinik dağılımı", "numara dağılımı") → `islem: dagilim, boyut: X`;
+  sayısal sütunun dağılımı → `islem: dagilim, olcu: X`
+- Eğilim ("zaman içinde değişim") tarih sütununda → `islem: egilim`, dönem yazılmamışsa `ay`; sayısal yıl/ay
+  sütununda → `islem: toplam, boyut: Yıl` (Karar 4a)
+- Sayısal yıl sütununda yıl filtresi `yil==`, aralık `arasi`; sayısal ay sütununda ay filtresi `==`
+- İşlem yazılmamış ve doğal yorum ortalama olan ölçüler (maaş, izin günü) → beklenen ortalama, seçenek toplam (belirsiz)
+- Şemanın ifade edemediği istekler (farklı değer sayısı, oran, tahmin) ve veride olmayan şeyler → `anlamamali`
+
+**Bölümler:** `gelistirme_sablon.jsonl` (`sablon_uret.py`, kolay), `gelistirme_elle.jsonl` (`elle_yazilan.py`,
+zor; kontrol tablosu `gelistirme_elle_kontrol.md`), forumdan gelenler (`gelistirme_forum.jsonl`, sonra). Olgu
+`gorulmemis`: geliştirme sırasında görülmemiş veri kümeleri (`eval/datasets/uret_yeni.py`); bunlardaki İLK ölçüm
+"görülmemiş veri" sonucu olarak kaydedilir.
+
 Hedef: ≥ 8 veri kümesi, ≥ 400 komut. Test veri kümeleri eğitimde kullanılmaz.

@@ -1,0 +1,1201 @@
+gonderi_no,cikis_zamani,firma,cikis_sehri,varis_sehri,agirlik_kg,teslim_suresi_saat,ucret_tl,durum
+KG100000,2025-10-07 22:00,Hızlı Kargo,İstanbul,Antalya,3.9,64.0,150.0,Teslim Edildi
+KG100001,2025-08-31 19:00,Yurtiçi Dağıtım,Ankara,Erzurum,2.4,25.0,109.11,Teslim Edildi
+KG100002,2025-10-05 19:00,Kuzey Ekspres,Ankara,Erzurum,7.8,37.0,206.2,Teslim Edildi
+KG100003,2025-03-27 23:00,Yurtiçi Dağıtım,İstanbul,Antalya,2.7,6.0,125.53,Teslim Edildi
+KG100004,2025-06-01 04:00,Kuzey Ekspres,İstanbul,Antalya,1.3,44.0,93.51,Teslim Edildi
+KG100005,2025-09-30 03:00,Kuzey Ekspres,İzmir,Trabzon,1.6,84.0,95.28,Teslim Edildi
+KG100006,2025-10-24 14:00,Kuzey Ekspres,İstanbul,Van,1.7,30.0,92.56,Teslim Edildi
+KG100007,2025-04-25 16:00,Kuzey Ekspres,İzmir,Trabzon,5.5,32.0,172.05,Teslim Edildi
+KG100008,2025-04-05 01:00,Yurtiçi Dağıtım,İstanbul,Trabzon,2.3,26.0,118.14,Teslim Edildi
+KG100009,2025-06-01 22:00,Hızlı Kargo,Ankara,Erzurum,10.2,39.0,261.76,Teslim Edildi
+KG100010,2025-04-08 19:00,Hızlı Kargo,İstanbul,İstanbul,5.8,18.0,166.46,Teslim Edildi
+KG100011,2025-09-15 02:00,Anadolu Lojistik,İstanbul,Antalya,1.3,33.0,102.87,Teslim Edildi
+KG100012,2025-06-18 12:00,Yurtiçi Dağıtım,İstanbul,Ankara,6.1,11.0,180.04,Teslim Edildi
+KG100013,2025-06-04 13:00,Hızlı Kargo,İstanbul,Trabzon,0.8,38.0,88.97,Teslim Edildi
+KG100014,2025-03-03 20:00,Kuzey Ekspres,İzmir,Ankara,9.6,40.0,240.58,Teslim Edildi
+KG100015,2025-05-21 09:00,Hızlı Kargo,İzmir,İstanbul,0.7,26.0,80.31,Teslim Edildi
+KG100016,2025-01-08 14:00,Yurtiçi Dağıtım,İstanbul,İstanbul,3.5,36.0,137.35,Teslim Edildi
+KG100017,2025-01-06 02:00,Kuzey Ekspres,İstanbul,Antalya,5.8,38.0,172.08,Teslim Edildi
+KG100018,2025-06-11 07:00,Hızlı Kargo,İstanbul,İstanbul,3.6,,133.69,İade
+KG100019,2025-04-10 00:00,Kuzey Ekspres,İstanbul,İstanbul,4.5,54.0,148.98,Teslim Edildi
+KG100020,2025-04-20 03:00,Anadolu Lojistik,Ankara,Van,7.5,36.0,206.53,Teslim Edildi
+KG100021,2025-04-29 22:00,Hızlı Kargo,İstanbul,Erzurum,10.8,,260.12,Kayıp
+KG100022,2025-10-08 19:00,Anadolu Lojistik,Trabzon,Antalya,10.8,23.0,257.49,Teslim Edildi
+KG100023,2025-10-25 09:00,Anadolu Lojistik,Ankara,İzmir,1.1,15.0,84.32,Teslim Edildi
+KG100024,2025-04-05 05:00,Hızlı Kargo,İzmir,İzmir,3.9,48.0,144.57,Teslim Edildi
+KG100025,2025-06-02 12:00,Yurtiçi Dağıtım,Ankara,İzmir,11.2,89.0,274.39,Teslim Edildi
+KG100026,2025-05-10 08:00,Anadolu Lojistik,İstanbul,Trabzon,5.6,12.0,176.27,Teslim Edildi
+KG100027,2025-04-28 19:00,Kuzey Ekspres,Trabzon,Van,11.6,48.0,270.46,Teslim Edildi
+KG100028,2025-01-28 09:00,Yurtiçi Dağıtım,İzmir,İstanbul,1.3,13.0,92.46,Teslim Edildi
+KG100029,2025-02-01 16:00,Yurtiçi Dağıtım,İzmir,Antalya,2.4,27.0,116.96,Teslim Edildi
+KG100030,2025-03-04 09:00,Kuzey Ekspres,İstanbul,İzmir,3.7,54.0,137.23,Teslim Edildi
+KG100031,2025-08-22 09:00,Kuzey Ekspres,Ankara,İstanbul,4.3,59.0,151.75,Teslim Edildi
+KG100032,2025-06-04 03:00,Yurtiçi Dağıtım,İzmir,İzmir,6.2,24.0,182.0,Teslim Edildi
+KG100033,2025-01-28 16:00,Anadolu Lojistik,Ankara,Van,4.9,,156.03,İade
+KG100034,2025-08-17 21:00,Kuzey Ekspres,İstanbul,İstanbul,7.5,47.0,197.45,Teslim Edildi
+KG100035,2025-04-14 09:00,Anadolu Lojistik,İstanbul,Trabzon,1.7,43.0,97.71,Teslim Edildi
+KG100036,2025-09-04 15:00,Yurtiçi Dağıtım,İstanbul,Van,3.8,13.0,133.21,Teslim Edildi
+KG100037,2025-05-05 22:00,Yurtiçi Dağıtım,İstanbul,İzmir,3.1,23.0,120.18,Teslim Edildi
+KG100038,2025-06-23 01:00,Hızlı Kargo,Ankara,Antalya,4.5,45.0,155.45,Teslim Edildi
+KG100039,2025-06-29 00:00,Anadolu Lojistik,İstanbul,Antalya,3.7,,145.12,Kayıp
+KG100040,2025-02-06 02:00,Hızlı Kargo,İstanbul,İstanbul,1.9,40.0,101.54,Teslim Edildi
+KG100041,2025-09-01 01:00,Hızlı Kargo,İstanbul,Van,6.8,26.0,190.9,Teslim Edildi
+KG100042,2025-08-30 02:00,Yurtiçi Dağıtım,İstanbul,Antalya,4.1,,147.57,Yolda
+KG100043,2025-10-05 08:00,Yurtiçi Dağıtım,Ankara,Erzurum,4.3,,137.5,Yolda
+KG100044,2025-01-31 02:00,Anadolu Lojistik,Bursa,İstanbul,1.1,11.0,92.9,Teslim Edildi
+KG100045,2025-10-15 12:00,Hızlı Kargo,İzmir,Ankara,5.6,,170.64,İade
+KG100046,2025-08-19 17:00,Kuzey Ekspres,İzmir,Van,2.4,36.0,109.35,Teslim Edildi
+KG100047,2025-09-25 18:00,Hızlı Kargo,İzmir,Ankara,4.7,25.0,150.27,Teslim Edildi
+KG100048,2025-05-13 03:00,Kuzey Ekspres,İzmir,Van,1.4,65.0,87.9,Teslim Edildi
+KG100049,2025-03-04 07:00,Anadolu Lojistik,İstanbul,Antalya,3.4,27.0,131.62,Teslim Edildi
+KG100050,2025-02-22 22:00,Kuzey Ekspres,Bursa,Ankara,8.7,59.0,222.48,Teslim Edildi
+KG100051,2025-10-19 20:00,Kuzey Ekspres,İzmir,Antalya,0.6,19.0,81.71,Teslim Edildi
+KG100052,2025-02-11 03:00,Hızlı Kargo,İstanbul,Antalya,3.9,39.0,140.37,Teslim Edildi
+KG100053,2025-09-26 04:00,Anadolu Lojistik,İstanbul,Van,1.6,,99.75,İade
+KG100054,2025-05-28 09:00,Yurtiçi Dağıtım,İzmir,Erzurum,1.6,27.0,102.75,Teslim Edildi
+KG100055,2025-09-02 11:00,Yurtiçi Dağıtım,Ankara,Erzurum,1.3,50.0,88.76,Teslim Edildi
+KG100056,2025-07-07 22:00,Kuzey Ekspres,İzmir,Trabzon,11.2,36.0,261.61,Teslim Edildi
+KG100057,2025-06-10 05:00,Kuzey Ekspres,Trabzon,Van,4.9,,164.85,İade
+KG100058,2025-04-20 06:00,Kuzey Ekspres,İstanbul,İzmir,4.8,,162.14,Yolda
+KG100059,2025-04-23 06:00,Kuzey Ekspres,Trabzon,Van,4.3,67.0,143.07,Teslim Edildi
+KG100060,2025-07-05 12:00,Yurtiçi Dağıtım,Ankara,Erzurum,6.1,80.0,170.81,Teslim Edildi
+KG100061,2025-08-07 00:00,Yurtiçi Dağıtım,İstanbul,Trabzon,7.2,35.0,196.64,Teslim Edildi
+KG100062,2025-03-25 20:00,Anadolu Lojistik,İstanbul,Trabzon,7.2,51.0,203.35,Teslim Edildi
+KG100063,2025-03-27 13:00,Anadolu Lojistik,İzmir,Van,6.3,,183.74,İade
+KG100064,2025-01-25 03:00,Kuzey Ekspres,İzmir,Van,5.7,27.0,179.91,Teslim Edildi
+KG100065,2025-07-17 10:00,Hızlı Kargo,Trabzon,Trabzon,11.2,11.0,267.75,Teslim Edildi
+KG100066,2025-07-30 02:00,Hızlı Kargo,Ankara,Erzurum,3.2,27.0,129.1,Teslim Edildi
+KG100067,2025-09-14 22:00,Kuzey Ekspres,İstanbul,Antalya,2.8,67.0,120.18,Teslim Edildi
+KG100068,2025-02-12 09:00,Kuzey Ekspres,İstanbul,Antalya,6.8,17.0,196.82,Teslim Edildi
+KG100069,2025-03-10 20:00,Yurtiçi Dağıtım,İzmir,İstanbul,4.8,,160.51,Yolda
+KG100070,2025-04-27 17:00,Anadolu Lojistik,Trabzon,Antalya,2.8,50.0,110.8,Teslim Edildi
+KG100071,2025-04-02 12:00,Hızlı Kargo,İstanbul,İstanbul,6.7,20.0,185.69,Teslim Edildi
+KG100072,2025-10-27 08:00,Yurtiçi Dağıtım,İstanbul,İstanbul,2.0,11.0,115.76,Teslim Edildi
+KG100073,2025-03-25 17:00,Anadolu Lojistik,Trabzon,Antalya,4.0,24.0,142.93,Teslim Edildi
+KG100074,2025-07-02 14:00,Hızlı Kargo,İzmir,Trabzon,4.2,,145.39,Yolda
+KG100075,2025-07-01 11:00,Hızlı Kargo,Ankara,Erzurum,12.1,,284.53,Yolda
+KG100076,2025-08-02 15:00,Hızlı Kargo,İstanbul,Antalya,5.5,37.0,160.77,Teslim Edildi
+KG100077,2025-01-26 12:00,Yurtiçi Dağıtım,Ankara,Van,0.7,54.0,76.32,Teslim Edildi
+KG100078,2025-09-28 12:00,Anadolu Lojistik,Bursa,İzmir,4.7,47.0,150.86,Teslim Edildi
+KG100079,2025-04-02 15:00,Kuzey Ekspres,Ankara,İzmir,5.4,100.0,163.96,Teslim Edildi
+KG100080,2025-03-24 04:00,Kuzey Ekspres,İzmir,İstanbul,9.5,76.0,247.23,Teslim Edildi
+KG100081,2025-02-19 14:00,Yurtiçi Dağıtım,Bursa,Antalya,2.9,50.0,126.3,Teslim Edildi
+KG100082,2025-01-10 02:00,Kuzey Ekspres,Ankara,Ankara,5.6,19.0,171.76,Teslim Edildi
+KG100083,2025-04-05 12:00,Kuzey Ekspres,İstanbul,Antalya,3.5,40.0,141.55,Teslim Edildi
+KG100084,2025-08-05 19:00,Hızlı Kargo,Ankara,İzmir,3.1,58.0,124.58,Teslim Edildi
+KG100085,2025-04-16 03:00,Hızlı Kargo,İstanbul,İstanbul,1.3,95.0,98.83,Teslim Edildi
+KG100086,2025-05-21 15:00,Hızlı Kargo,İstanbul,Ankara,2.8,23.0,114.9,Teslim Edildi
+KG100087,2025-05-24 03:00,Yurtiçi Dağıtım,Ankara,Antalya,4.1,50.0,144.25,Teslim Edildi
+KG100088,2025-08-11 08:00,Hızlı Kargo,Bursa,İzmir,2.0,24.0,97.53,Teslim Edildi
+KG100089,2025-02-25 11:00,Yurtiçi Dağıtım,İstanbul,Erzurum,5.0,35.0,163.07,Teslim Edildi
+KG100090,2025-07-26 20:00,Yurtiçi Dağıtım,Trabzon,Antalya,5.6,21.0,176.16,Teslim Edildi
+KG100091,2025-01-08 10:00,Yurtiçi Dağıtım,Ankara,Antalya,10.9,36.0,266.89,Teslim Edildi
+KG100092,2025-10-01 04:00,Yurtiçi Dağıtım,İstanbul,Ankara,7.2,33.0,190.85,Teslim Edildi
+KG100093,2025-09-09 19:00,Hızlı Kargo,Ankara,Antalya,2.5,12.0,118.71,Teslim Edildi
+KG100094,2025-10-26 00:00,Yurtiçi Dağıtım,İstanbul,İstanbul,6.7,16.0,182.73,Teslim Edildi
+KG100095,2025-01-02 19:00,Yurtiçi Dağıtım,İstanbul,İzmir,3.1,95.0,121.98,Teslim Edildi
+KG100096,2025-07-14 18:00,Anadolu Lojistik,İstanbul,Erzurum,2.0,46.0,115.0,Teslim Edildi
+KG100097,2025-07-10 20:00,Kuzey Ekspres,İstanbul,Trabzon,4.2,34.0,151.81,Teslim Edildi
+KG100098,2025-10-09 09:00,Yurtiçi Dağıtım,İstanbul,İzmir,5.5,23.0,175.1,Teslim Edildi
+KG100099,2025-02-25 17:00,Anadolu Lojistik,İzmir,Erzurum,1.0,47.0,84.12,Teslim Edildi
+KG100100,2025-03-07 16:00,Kuzey Ekspres,Ankara,Van,1.1,25.0,80.51,Teslim Edildi
+KG100101,2025-07-10 01:00,Anadolu Lojistik,İstanbul,İzmir,13.0,89.0,299.92,Teslim Edildi
+KG100102,2025-07-04 23:00,Yurtiçi Dağıtım,İzmir,Antalya,1.1,,91.8,İade
+KG100103,2025-02-06 10:00,Anadolu Lojistik,İstanbul,Trabzon,5.6,,162.03,İade
+KG100104,2025-05-27 18:00,Hızlı Kargo,Ankara,Ankara,9.6,44.0,236.33,Teslim Edildi
+KG100105,2025-02-07 08:00,Kuzey Ekspres,İstanbul,Erzurum,3.1,48.0,129.95,Teslim Edildi
+KG100106,2025-01-14 00:00,Kuzey Ekspres,İstanbul,Van,2.8,50.0,130.31,Teslim Edildi
+KG100107,2025-06-19 22:00,Yurtiçi Dağıtım,Bursa,Van,7.4,136.0,211.03,Teslim Edildi
+KG100108,2025-01-15 09:00,Hızlı Kargo,İstanbul,Erzurum,2.6,12.0,119.59,Teslim Edildi
+KG100109,2025-09-28 09:00,Kuzey Ekspres,Ankara,Trabzon,2.7,,109.99,Yolda
+KG100110,2025-01-27 18:00,Anadolu Lojistik,İstanbul,Antalya,4.5,13.0,155.52,Teslim Edildi
+KG100111,2025-08-11 18:00,Hızlı Kargo,İstanbul,İstanbul,4.5,31.0,141.42,Teslim Edildi
+KG100112,2025-05-29 11:00,Anadolu Lojistik,İstanbul,İstanbul,13.7,22.0,307.65,Teslim Edildi
+KG100113,2025-10-20 22:00,Hızlı Kargo,Trabzon,Van,5.7,31.0,168.72,Teslim Edildi
+KG100114,2025-03-30 16:00,Hızlı Kargo,Trabzon,Erzurum,4.2,,152.7,Yolda
+KG100115,2025-10-26 09:00,Kuzey Ekspres,Bursa,Ankara,4.8,,154.81,Yolda
+KG100116,2025-01-25 17:00,Yurtiçi Dağıtım,İzmir,Ankara,7.8,35.0,211.01,Teslim Edildi
+KG100117,2025-09-20 23:00,Kuzey Ekspres,Ankara,İstanbul,7.9,50.0,203.64,Teslim Edildi
+KG100118,2025-08-25 13:00,Yurtiçi Dağıtım,İstanbul,Van,7.5,18.0,202.74,Teslim Edildi
+KG100119,2025-07-11 05:00,Anadolu Lojistik,İzmir,Ankara,1.9,16.0,108.23,Teslim Edildi
+KG100120,2025-01-31 06:00,Anadolu Lojistik,İstanbul,Trabzon,3.7,19.0,141.99,Teslim Edildi
+KG100121,2025-06-06 11:00,Anadolu Lojistik,İstanbul,Van,1.6,23.0,90.53,Teslim Edildi
+KG100122,2025-08-13 12:00,Hızlı Kargo,Ankara,Ankara,7.0,58.0,205.35,Teslim Edildi
+KG100123,2025-06-11 03:00,Anadolu Lojistik,İzmir,Trabzon,7.1,43.0,205.64,Teslim Edildi
+KG100124,2025-01-06 21:00,Yurtiçi Dağıtım,İzmir,Trabzon,4.0,32.0,133.54,Teslim Edildi
+KG100125,2025-07-23 17:00,Anadolu Lojistik,İzmir,Erzurum,5.0,101.0,156.16,Teslim Edildi
+KG100126,2025-05-03 03:00,Hızlı Kargo,İstanbul,Ankara,2.8,32.0,121.78,Teslim Edildi
+KG100127,2025-08-22 07:00,Kuzey Ekspres,İstanbul,Antalya,2.4,33.0,116.13,Teslim Edildi
+KG100128,2025-07-26 21:00,Hızlı Kargo,Ankara,Erzurum,4.5,8.0,156.9,Teslim Edildi
+KG100129,2025-07-12 03:00,Yurtiçi Dağıtım,İstanbul,İzmir,3.5,44.0,140.19,Teslim Edildi
+KG100130,2025-07-20 13:00,Anadolu Lojistik,İzmir,Trabzon,1.9,26.0,101.67,Teslim Edildi
+KG100131,2025-08-13 17:00,Hızlı Kargo,İstanbul,İstanbul,2.4,54.0,115.31,Teslim Edildi
+KG100132,2025-10-27 15:00,Kuzey Ekspres,Trabzon,İstanbul,13.9,,315.41,Yolda
+KG100133,2025-06-14 14:00,Kuzey Ekspres,İstanbul,Erzurum,8.9,52.0,220.73,Teslim Edildi
+KG100134,2025-08-14 21:00,Yurtiçi Dağıtım,Ankara,Ankara,2.4,13.0,114.55,Teslim Edildi
+KG100135,2025-07-13 16:00,Yurtiçi Dağıtım,İzmir,İstanbul,2.6,66.0,114.17,Teslim Edildi
+KG100136,2025-06-20 21:00,Anadolu Lojistik,Ankara,Ankara,6.1,48.0,181.88,Teslim Edildi
+KG100137,2025-02-07 03:00,Kuzey Ekspres,İzmir,Ankara,3.0,41.0,114.34,Teslim Edildi
+KG100138,2025-01-22 07:00,Kuzey Ekspres,Bursa,İstanbul,8.4,,216.22,İade
+KG100139,2025-09-13 19:00,Anadolu Lojistik,Trabzon,Van,8.4,27.0,219.89,Teslim Edildi
+KG100140,2025-10-01 05:00,Kuzey Ekspres,Ankara,Erzurum,10.6,51.0,253.25,Teslim Edildi
+KG100141,2025-06-14 20:00,Yurtiçi Dağıtım,İstanbul,Erzurum,4.4,48.0,152.69,Teslim Edildi
+KG100142,2025-01-22 15:00,Kuzey Ekspres,Ankara,Van,1.2,42.0,96.06,Teslim Edildi
+KG100143,2025-05-05 06:00,Hızlı Kargo,Bursa,Erzurum,5.5,57.0,167.11,Teslim Edildi
+KG100144,2025-10-08 15:00,Anadolu Lojistik,İstanbul,Erzurum,5.0,67.0,156.06,Teslim Edildi
+KG100145,2025-03-11 04:00,Yurtiçi Dağıtım,İzmir,Erzurum,1.6,25.0,103.42,Teslim Edildi
+KG100146,2025-09-11 13:00,Anadolu Lojistik,Ankara,Antalya,8.2,,220.22,İade
+KG100147,2025-08-28 18:00,Kuzey Ekspres,Ankara,Erzurum,6.8,63.0,191.71,Teslim Edildi
+KG100148,2025-04-19 19:00,Hızlı Kargo,Ankara,Ankara,7.4,,212.01,İade
+KG100149,2025-01-17 07:00,Yurtiçi Dağıtım,İstanbul,Erzurum,1.7,22.0,105.22,Teslim Edildi
+KG100150,2025-02-25 01:00,Yurtiçi Dağıtım,Trabzon,Antalya,5.7,54.0,181.72,Teslim Edildi
+KG100151,2025-02-08 02:00,Hızlı Kargo,İzmir,İzmir,1.8,64.0,112.1,Teslim Edildi
+KG100152,2025-03-08 11:00,Kuzey Ekspres,İstanbul,Trabzon,5.2,20.0,166.95,Teslim Edildi
+KG100153,2025-08-11 14:00,Kuzey Ekspres,İzmir,İzmir,4.4,69.0,146.03,Teslim Edildi
+KG100154,2025-01-01 13:00,Kuzey Ekspres,İstanbul,Van,4.8,55.0,160.71,Teslim Edildi
+KG100155,2025-05-04 22:00,Yurtiçi Dağıtım,İzmir,İzmir,2.6,,121.39,İade
+KG100156,2025-09-14 02:00,Anadolu Lojistik,İzmir,Ankara,1.2,76.0,93.37,Teslim Edildi
+KG100157,2025-02-17 01:00,Kuzey Ekspres,Bursa,Van,11.8,43.0,277.72,Teslim Edildi
+KG100158,2025-02-20 16:00,Kuzey Ekspres,İzmir,İzmir,1.3,69.0,102.85,Teslim Edildi
+KG100159,2025-09-03 23:00,Kuzey Ekspres,Ankara,İzmir,4.2,39.0,145.53,Teslim Edildi
+KG100160,2025-03-18 03:00,Kuzey Ekspres,İstanbul,İstanbul,7.6,27.0,216.67,Teslim Edildi
+KG100161,2025-05-31 04:00,Yurtiçi Dağıtım,İzmir,İzmir,3.6,12.0,129.54,Teslim Edildi
+KG100162,2025-02-10 19:00,Anadolu Lojistik,İstanbul,Erzurum,1.2,,86.63,İade
+KG100163,2025-03-04 14:00,Yurtiçi Dağıtım,Ankara,Ankara,5.8,42.0,171.47,Teslim Edildi
+KG100164,2025-03-31 13:00,Kuzey Ekspres,İzmir,İstanbul,10.6,62.0,253.11,Teslim Edildi
+KG100165,2025-05-22 03:00,Yurtiçi Dağıtım,İstanbul,Ankara,1.9,30.0,103.33,Teslim Edildi
+KG100166,2025-01-02 02:00,Kuzey Ekspres,İzmir,İstanbul,13.7,42.0,309.98,Teslim Edildi
+KG100167,2025-03-10 10:00,Kuzey Ekspres,Bursa,İstanbul,4.4,37.0,146.73,Teslim Edildi
+KG100168,2025-04-03 14:00,Hızlı Kargo,İstanbul,İstanbul,11.8,53.0,283.85,Teslim Edildi
+KG100169,2025-05-25 23:00,Hızlı Kargo,İstanbul,Ankara,7.8,41.0,217.78,Teslim Edildi
+KG100170,2025-07-22 15:00,Yurtiçi Dağıtım,Bursa,Antalya,1.4,10.0,90.89,Teslim Edildi
+KG100171,2025-03-25 00:00,Hızlı Kargo,İstanbul,Antalya,6.1,54.0,180.83,Teslim Edildi
+KG100172,2025-07-04 14:00,Anadolu Lojistik,İzmir,Van,2.7,19.0,122.9,Teslim Edildi
+KG100173,2025-02-26 06:00,Hızlı Kargo,İstanbul,Van,4.2,29.0,143.9,Teslim Edildi
+KG100174,2025-09-12 18:00,Yurtiçi Dağıtım,Bursa,İzmir,4.0,24.0,139.05,Teslim Edildi
+KG100175,2025-07-11 02:00,Anadolu Lojistik,Bursa,Erzurum,0.4,36.0,77.94,Teslim Edildi
+KG100176,2025-03-03 06:00,Anadolu Lojistik,Trabzon,Trabzon,7.3,90.0,210.92,Teslim Edildi
+KG100177,2025-07-23 09:00,Anadolu Lojistik,İstanbul,Erzurum,5.4,21.0,162.58,Teslim Edildi
+KG100178,2025-07-17 10:00,Kuzey Ekspres,İstanbul,İstanbul,5.6,63.0,170.13,Teslim Edildi
+KG100179,2025-04-23 17:00,Hızlı Kargo,Ankara,Van,4.7,57.0,160.47,Teslim Edildi
+KG100180,2025-08-01 21:00,Kuzey Ekspres,Ankara,Trabzon,7.4,42.0,201.21,Teslim Edildi
+KG100181,2025-10-13 06:00,Hızlı Kargo,Bursa,İstanbul,3.9,,136.26,Yolda
+KG100182,2025-05-01 06:00,Yurtiçi Dağıtım,Trabzon,Erzurum,5.6,,177.6,Yolda
+KG100183,2025-08-22 18:00,Yurtiçi Dağıtım,İstanbul,Trabzon,3.9,56.0,147.07,Teslim Edildi
+KG100184,2025-03-29 23:00,Anadolu Lojistik,İstanbul,İstanbul,5.1,23.0,155.1,Teslim Edildi
+KG100185,2025-10-08 22:00,Yurtiçi Dağıtım,İstanbul,İstanbul,2.8,18.0,116.67,Teslim Edildi
+KG100186,2025-07-20 21:00,Yurtiçi Dağıtım,Bursa,Trabzon,3.7,65.0,142.87,Teslim Edildi
+KG100187,2025-01-19 09:00,Anadolu Lojistik,Ankara,Ankara,1.8,,106.1,Kayıp
+KG100188,2025-06-14 16:00,Yurtiçi Dağıtım,Ankara,Ankara,2.9,59.0,124.52,Teslim Edildi
+KG100189,2025-03-10 06:00,Hızlı Kargo,Ankara,Ankara,32.6,20.0,651.87,Teslim Edildi
+KG100190,2025-01-24 18:00,Anadolu Lojistik,Ankara,İzmir,6.4,13.0,179.19,Teslim Edildi
+KG100191,2025-09-30 07:00,Kuzey Ekspres,Trabzon,Van,7.7,43.0,202.18,Teslim Edildi
+KG100192,2025-10-08 06:00,Anadolu Lojistik,İzmir,İzmir,3.9,29.0,139.59,Teslim Edildi
+KG100193,2025-05-25 20:00,Anadolu Lojistik,İstanbul,Ankara,5.0,78.0,166.87,Teslim Edildi
+KG100194,2025-01-08 19:00,Anadolu Lojistik,Trabzon,Trabzon,6.0,27.0,170.02,Teslim Edildi
+KG100195,2025-08-07 06:00,Kuzey Ekspres,Ankara,İstanbul,8.7,17.0,231.97,Teslim Edildi
+KG100196,2025-08-13 12:00,Hızlı Kargo,İstanbul,İstanbul,9.3,62.0,230.17,Teslim Edildi
+KG100197,2025-08-17 21:00,Anadolu Lojistik,Trabzon,Trabzon,2.7,41.0,112.51,Teslim Edildi
+KG100198,2025-05-13 19:00,Yurtiçi Dağıtım,İstanbul,İstanbul,7.5,11.0,212.06,Teslim Edildi
+KG100199,2025-09-04 12:00,Anadolu Lojistik,Bursa,Trabzon,2.0,29.0,111.76,Teslim Edildi
+KG100200,2025-02-21 06:00,Kuzey Ekspres,İzmir,İstanbul,10.8,30.0,255.83,Teslim Edildi
+KG100201,2025-06-25 17:00,Anadolu Lojistik,İzmir,Erzurum,2.6,,117.24,İade
+KG100202,2025-08-19 20:00,Anadolu Lojistik,İstanbul,İzmir,7.9,,220.51,İade
+KG100203,2025-07-06 12:00,Hızlı Kargo,İzmir,Antalya,7.9,34.0,212.61,Teslim Edildi
+KG100204,2025-10-02 08:00,Hızlı Kargo,İzmir,İzmir,1.0,,96.12,İade
+KG100205,2025-01-04 08:00,Kuzey Ekspres,Trabzon,Erzurum,0.7,31.0,77.91,Teslim Edildi
+KG100206,2025-07-22 20:00,Anadolu Lojistik,İstanbul,Erzurum,3.0,22.0,129.11,Teslim Edildi
+KG100207,2025-07-18 03:00,Hızlı Kargo,İstanbul,Van,5.0,35.0,153.73,Teslim Edildi
+KG100208,2025-04-10 23:00,Yurtiçi Dağıtım,Trabzon,Antalya,7.6,43.0,198.91,Teslim Edildi
+KG100209,2025-06-19 09:00,Yurtiçi Dağıtım,Ankara,İzmir,2.7,,114.37,Yolda
+KG100210,2025-07-05 18:00,Kuzey Ekspres,Trabzon,Ankara,6.9,52.0,190.18,Teslim Edildi
+KG100211,2025-08-17 10:00,Anadolu Lojistik,İstanbul,Ankara,7.9,49.0,211.47,Teslim Edildi
+KG100212,2025-10-21 09:00,Anadolu Lojistik,Bursa,Trabzon,11.4,24.0,265.75,Teslim Edildi
+KG100213,2025-05-25 15:00,Kuzey Ekspres,İstanbul,Ankara,7.9,,213.27,İade
+KG100214,2025-03-15 19:00,Hızlı Kargo,Ankara,İstanbul,3.4,57.0,128.48,Teslim Edildi
+KG100215,2025-08-29 02:00,Kuzey Ekspres,İstanbul,İzmir,12.8,23.0,310.16,Teslim Edildi
+KG100216,2025-06-01 12:00,Hızlı Kargo,Ankara,Erzurum,8.4,26.0,219.06,Teslim Edildi
+KG100217,2025-08-08 14:00,Hızlı Kargo,Bursa,İstanbul,5.9,,178.4,Yolda
+KG100218,2025-08-16 09:00,Hızlı Kargo,Ankara,Trabzon,5.9,23.0,177.76,Teslim Edildi
+KG100219,2025-06-03 08:00,Hızlı Kargo,İstanbul,Erzurum,2.1,50.0,117.03,Teslim Edildi
+KG100220,2025-01-12 20:00,Hızlı Kargo,İstanbul,Ankara,12.2,24.0,286.77,Teslim Edildi
+KG100221,2025-09-24 06:00,Hızlı Kargo,Trabzon,İstanbul,1.9,10.0,98.0,Teslim Edildi
+KG100222,2025-03-12 12:00,Kuzey Ekspres,İstanbul,İzmir,2.9,45.0,115.26,Teslim Edildi
+KG100223,2025-09-05 17:00,Hızlı Kargo,İstanbul,Ankara,3.1,68.0,123.47,Teslim Edildi
+KG100224,2025-06-20 05:00,Yurtiçi Dağıtım,Bursa,İstanbul,2.3,10.0,120.49,Teslim Edildi
+KG100225,2025-10-11 09:00,Kuzey Ekspres,İstanbul,Antalya,5.2,127.0,158.41,Teslim Edildi
+KG100226,2025-02-07 15:00,Yurtiçi Dağıtım,İzmir,Erzurum,4.4,54.0,148.44,Teslim Edildi
+KG100227,2025-02-03 21:00,Hızlı Kargo,Ankara,İstanbul,3.9,77.0,147.39,Teslim Edildi
+KG100228,2025-10-10 15:00,Yurtiçi Dağıtım,İstanbul,Van,6.7,,186.51,Yolda
+KG100229,2025-02-18 21:00,Hızlı Kargo,İstanbul,İstanbul,2.7,,117.73,Yolda
+KG100230,2025-04-18 12:00,Yurtiçi Dağıtım,Trabzon,Erzurum,3.7,11.0,137.39,Teslim Edildi
+KG100231,2025-10-05 03:00,Kuzey Ekspres,İstanbul,İstanbul,15.4,45.0,351.29,Teslim Edildi
+KG100232,2025-09-21 13:00,Hızlı Kargo,İzmir,İstanbul,5.7,33.0,174.21,Teslim Edildi
+KG100233,2025-02-26 23:00,Kuzey Ekspres,Ankara,Antalya,3.3,27.0,137.46,Teslim Edildi
+KG100234,2025-04-27 05:00,Yurtiçi Dağıtım,İstanbul,İstanbul,5.5,16.0,159.23,Teslim Edildi
+KG100235,2025-06-11 08:00,Kuzey Ekspres,İstanbul,İstanbul,3.0,33.0,120.54,Teslim Edildi
+KG100236,2025-03-18 23:00,Kuzey Ekspres,İstanbul,Trabzon,8.7,44.0,223.1,Teslim Edildi
+KG100237,2025-07-12 15:00,Yurtiçi Dağıtım,İstanbul,İstanbul,5.9,,182.5,Yolda
+KG100238,2025-06-24 20:00,Yurtiçi Dağıtım,Bursa,Erzurum,6.5,28.0,187.74,Teslim Edildi
+KG100239,2025-05-13 19:00,Hızlı Kargo,Trabzon,Erzurum,4.9,26.0,158.72,Teslim Edildi
+KG100240,2025-06-08 06:00,Anadolu Lojistik,İzmir,Ankara,1.7,,92.26,Yolda
+KG100241,2025-08-08 03:00,Anadolu Lojistik,İstanbul,Van,14.1,24.0,327.75,Teslim Edildi
+KG100242,2025-01-22 03:00,Hızlı Kargo,İstanbul,Ankara,4.4,23.0,156.48,Teslim Edildi
+KG100243,2025-03-30 05:00,Kuzey Ekspres,İstanbul,Ankara,3.1,34.0,129.93,Teslim Edildi
+KG100244,2025-02-28 05:00,Yurtiçi Dağıtım,Bursa,Erzurum,6.7,,185.85,Yolda
+KG100245,2025-05-30 14:00,Hızlı Kargo,Ankara,Van,8.2,,219.63,Kayıp
+KG100246,2025-05-01 08:00,Kuzey Ekspres,Ankara,Antalya,11.3,40.0,268.05,Teslim Edildi
+KG100247,2025-03-20 18:00,Anadolu Lojistik,Trabzon,Erzurum,13.5,47.0,311.45,Teslim Edildi
+KG100248,2025-05-06 05:00,Kuzey Ekspres,İzmir,Trabzon,4.8,,154.33,Yolda
+KG100249,2025-05-05 03:00,Kuzey Ekspres,Bursa,Erzurum,3.7,49.0,140.02,Teslim Edildi
+KG100250,2025-06-30 20:00,Kuzey Ekspres,İstanbul,Trabzon,7.0,51.0,190.62,Teslim Edildi
+KG100251,2025-07-15 15:00,Kuzey Ekspres,İstanbul,Van,5.6,41.0,160.84,Teslim Edildi
+KG100252,2025-04-18 05:00,Anadolu Lojistik,İstanbul,İzmir,2.2,68.0,107.61,Teslim Edildi
+KG100253,2025-08-18 16:00,Anadolu Lojistik,İstanbul,Antalya,8.9,,221.68,Yolda
+KG100254,2025-03-16 02:00,Yurtiçi Dağıtım,İstanbul,İzmir,15.1,75.0,340.43,Teslim Edildi
+KG100255,2025-09-25 07:00,Yurtiçi Dağıtım,Ankara,Erzurum,3.1,,131.42,Yolda
+KG100256,2025-04-27 11:00,Kuzey Ekspres,İzmir,Antalya,2.7,72.0,116.2,Teslim Edildi
+KG100257,2025-05-25 02:00,Anadolu Lojistik,İzmir,Trabzon,3.7,35.0,144.37,Teslim Edildi
+KG100258,2025-08-18 22:00,Hızlı Kargo,İzmir,Van,4.5,53.0,143.15,Teslim Edildi
+KG100259,2025-04-19 13:00,Anadolu Lojistik,Trabzon,Erzurum,4.9,17.0,160.44,Teslim Edildi
+KG100260,2025-03-15 02:00,Anadolu Lojistik,İzmir,Erzurum,3.7,25.0,135.71,Teslim Edildi
+KG100261,2025-01-31 18:00,Kuzey Ekspres,Trabzon,Van,3.0,72.0,132.16,Teslim Edildi
+KG100262,2025-06-21 02:00,Yurtiçi Dağıtım,Bursa,Ankara,4.5,33.0,157.68,Teslim Edildi
+KG100263,2025-02-03 06:00,Kuzey Ekspres,İstanbul,Erzurum,14.1,69.0,329.54,Teslim Edildi
+KG100264,2025-09-03 07:00,Kuzey Ekspres,Ankara,Ankara,1.5,41.0,98.67,Teslim Edildi
+KG100265,2025-08-09 13:00,Yurtiçi Dağıtım,Trabzon,Ankara,7.6,71.0,202.19,Teslim Edildi
+KG100266,2025-06-13 19:00,Kuzey Ekspres,Ankara,Van,3.0,24.0,121.39,Teslim Edildi
+KG100267,2025-08-27 19:00,Hızlı Kargo,Ankara,Erzurum,2.9,46.0,121.81,Teslim Edildi
+KG100268,2025-08-20 22:00,Anadolu Lojistik,Ankara,İstanbul,2.6,83.0,116.15,Teslim Edildi
+KG100269,2025-02-21 14:00,Hızlı Kargo,İzmir,Van,0.6,33.0,70.96,Teslim Edildi
+KG100270,2025-06-08 11:00,Hızlı Kargo,İstanbul,Erzurum,4.6,72.0,159.81,Teslim Edildi
+KG100271,2025-02-26 16:00,Hızlı Kargo,İzmir,Trabzon,0.4,62.0,79.24,Teslim Edildi
+KG100272,2025-03-09 19:00,Yurtiçi Dağıtım,İzmir,Ankara,4.9,42.0,160.59,Teslim Edildi
+KG100273,2025-03-02 12:00,Kuzey Ekspres,İstanbul,Erzurum,3.4,51.0,130.52,Teslim Edildi
+KG100274,2025-06-20 15:00,Yurtiçi Dağıtım,Ankara,Ankara,0.9,,95.05,Yolda
+KG100275,2025-06-17 05:00,Yurtiçi Dağıtım,Ankara,İstanbul,2.4,18.0,122.31,Teslim Edildi
+KG100276,2025-03-06 13:00,Yurtiçi Dağıtım,Ankara,İstanbul,5.7,,167.36,Yolda
+KG100277,2025-03-08 21:00,Hızlı Kargo,Ankara,Trabzon,0.5,28.0,78.91,Teslim Edildi
+KG100278,2025-10-27 15:00,Hızlı Kargo,Ankara,Van,7.5,41.0,203.55,Teslim Edildi
+KG100279,2025-05-08 05:00,Hızlı Kargo,Ankara,Van,8.8,40.0,229.38,Teslim Edildi
+KG100280,2025-10-19 01:00,Anadolu Lojistik,Bursa,Trabzon,5.0,45.0,165.97,Teslim Edildi
+KG100281,2025-10-27 05:00,Kuzey Ekspres,İstanbul,İzmir,8.8,48.0,232.54,Teslim Edildi
+KG100282,2025-07-27 18:00,Hızlı Kargo,İstanbul,Ankara,0.7,37.0,75.93,Teslim Edildi
+KG100283,2025-07-16 21:00,Kuzey Ekspres,Ankara,Erzurum,11.4,63.0,277.14,Teslim Edildi
+KG100284,2025-09-05 15:00,Anadolu Lojistik,Ankara,İzmir,3.4,,134.22,İade
+KG100285,2025-10-20 06:00,Hızlı Kargo,Bursa,Ankara,3.6,37.0,137.75,Teslim Edildi
+KG100286,2025-01-25 15:00,Hızlı Kargo,İstanbul,Trabzon,3.0,34.0,118.12,Teslim Edildi
+KG100287,2025-03-02 21:00,Yurtiçi Dağıtım,Bursa,Antalya,1.0,23.0,82.52,Teslim Edildi
+KG100288,2025-07-16 13:00,Kuzey Ekspres,İstanbul,Ankara,6.3,17.0,189.78,Teslim Edildi
+KG100289,2025-05-31 15:00,Kuzey Ekspres,Ankara,Trabzon,4.2,56.0,136.09,Teslim Edildi
+KG100290,2025-03-06 17:00,Anadolu Lojistik,Ankara,İzmir,2.8,15.0,117.94,Teslim Edildi
+KG100291,2025-09-04 07:00,Yurtiçi Dağıtım,İstanbul,İzmir,2.4,24.0,103.95,Teslim Edildi
+KG100292,2025-01-29 02:00,Hızlı Kargo,İstanbul,İzmir,2.1,12.0,107.61,Teslim Edildi
+KG100293,2025-05-07 21:00,Anadolu Lojistik,Trabzon,Ankara,3.0,24.0,115.42,Teslim Edildi
+KG100294,2025-01-13 15:00,Yurtiçi Dağıtım,Trabzon,Trabzon,1.6,31.0,99.77,Teslim Edildi
+KG100295,2025-09-10 21:00,Yurtiçi Dağıtım,Bursa,Antalya,3.5,19.0,128.3,Teslim Edildi
+KG100296,2025-10-02 05:00,Yurtiçi Dağıtım,İstanbul,Trabzon,6.2,43.0,182.0,Teslim Edildi
+KG100297,2025-05-18 01:00,Kuzey Ekspres,İstanbul,Ankara,8.2,68.0,222.9,Teslim Edildi
+KG100298,2025-07-02 00:00,Kuzey Ekspres,İstanbul,Trabzon,3.3,40.0,124.93,Teslim Edildi
+KG100299,2025-08-12 09:00,Hızlı Kargo,İzmir,Van,6.7,49.0,185.71,Teslim Edildi
+KG100300,2025-07-07 02:00,Kuzey Ekspres,İstanbul,Trabzon,8.6,55.0,232.66,Teslim Edildi
+KG100301,2025-02-18 21:00,Hızlı Kargo,İzmir,Erzurum,1.3,15.0,91.01,Teslim Edildi
+KG100302,2025-07-10 20:00,Yurtiçi Dağıtım,Trabzon,Antalya,5.0,,150.23,Kayıp
+KG100303,2025-08-22 10:00,Anadolu Lojistik,Trabzon,İzmir,3.1,32.0,123.74,Teslim Edildi
+KG100304,2025-02-24 00:00,Yurtiçi Dağıtım,İstanbul,İzmir,11.8,37.0,277.03,Teslim Edildi
+KG100305,2025-02-24 19:00,Yurtiçi Dağıtım,İstanbul,İzmir,1.4,33.0,98.94,Teslim Edildi
+KG100306,2025-01-31 10:00,Anadolu Lojistik,İstanbul,Erzurum,2.3,,114.76,İade
+KG100307,2025-09-16 10:00,Kuzey Ekspres,İstanbul,Erzurum,1.7,28.0,91.26,Teslim Edildi
+KG100308,2025-02-23 18:00,Hızlı Kargo,İzmir,Antalya,5.8,,168.29,Yolda
+KG100309,2025-09-22 00:00,Anadolu Lojistik,Ankara,Trabzon,4.4,16.0,141.84,Teslim Edildi
+KG100310,2025-02-25 10:00,Anadolu Lojistik,Ankara,İzmir,3.9,25.0,141.69,Teslim Edildi
+KG100311,2025-07-27 23:00,Yurtiçi Dağıtım,İzmir,Van,1.5,19.0,98.47,Teslim Edildi
+KG100312,2025-05-18 16:00,Anadolu Lojistik,Trabzon,Antalya,11.1,21.0,277.42,Teslim Edildi
+KG100313,2025-03-30 20:00,Kuzey Ekspres,İstanbul,Erzurum,4.3,71.0,142.06,Teslim Edildi
+KG100314,2025-06-23 16:00,Kuzey Ekspres,Bursa,İzmir,11.9,56.0,293.05,Teslim Edildi
+KG100315,2025-07-10 06:00,Kuzey Ekspres,İstanbul,İstanbul,4.8,146.0,159.22,Teslim Edildi
+KG100316,2025-03-07 01:00,Hızlı Kargo,İzmir,İstanbul,3.0,24.0,131.47,Teslim Edildi
+KG100317,2025-02-19 23:00,Hızlı Kargo,İstanbul,Van,2.1,49.0,104.19,Teslim Edildi
+KG100318,2025-09-17 19:00,Yurtiçi Dağıtım,İstanbul,Trabzon,3.4,20.0,137.43,Teslim Edildi
+KG100319,2025-07-24 09:00,Hızlı Kargo,Bursa,Trabzon,1.1,42.0,93.5,Teslim Edildi
+KG100320,2025-07-17 12:00,Yurtiçi Dağıtım,Ankara,Trabzon,8.4,42.0,223.15,Teslim Edildi
+KG100321,2025-02-15 05:00,Anadolu Lojistik,İstanbul,Trabzon,1.8,33.0,99.52,Teslim Edildi
+KG100322,2025-01-16 12:00,Kuzey Ekspres,Ankara,Antalya,6.5,,188.52,Yolda
+KG100323,2025-02-23 03:00,Anadolu Lojistik,Ankara,İzmir,5.2,23.0,169.23,Teslim Edildi
+KG100324,2025-07-04 09:00,Anadolu Lojistik,Ankara,Antalya,2.1,23.0,98.61,Teslim Edildi
+KG100325,2025-03-20 09:00,Anadolu Lojistik,Ankara,Trabzon,5.1,18.0,167.77,Teslim Edildi
+KG100326,2025-10-10 04:00,Anadolu Lojistik,Ankara,İzmir,1.9,13.0,111.32,Teslim Edildi
+KG100327,2025-05-12 02:00,Yurtiçi Dağıtım,İzmir,İzmir,2.4,,105.17,Yolda
+KG100328,2025-08-13 01:00,Hızlı Kargo,İzmir,Trabzon,0.8,26.0,77.69,Teslim Edildi
+KG100329,2025-01-02 18:00,Anadolu Lojistik,İstanbul,Erzurum,1.6,72.0,99.82,Teslim Edildi
+KG100330,2025-01-17 22:00,Yurtiçi Dağıtım,Ankara,Trabzon,2.0,25.0,106.11,Teslim Edildi
+KG100331,2025-01-21 20:00,Hızlı Kargo,Ankara,Ankara,1.0,8.0,84.15,Teslim Edildi
+KG100332,2025-05-10 19:00,Yurtiçi Dağıtım,İstanbul,Ankara,13.8,27.0,314.61,Teslim Edildi
+KG100333,2025-10-10 16:00,Anadolu Lojistik,İstanbul,Erzurum,5.1,18.0,169.57,Teslim Edildi
+KG100334,2025-04-11 08:00,Yurtiçi Dağıtım,İzmir,Van,4.4,22.0,144.96,Teslim Edildi
+KG100335,2025-02-01 18:00,Anadolu Lojistik,İstanbul,Ankara,2.0,55.0,99.89,Teslim Edildi
+KG100336,2025-07-08 17:00,Yurtiçi Dağıtım,Ankara,Van,2.7,52.0,127.06,Teslim Edildi
+KG100337,2025-03-22 23:00,Kuzey Ekspres,Ankara,Ankara,2.0,60.0,111.62,Teslim Edildi
+KG100338,2025-09-24 02:00,Kuzey Ekspres,Ankara,İstanbul,3.0,55.0,130.2,Teslim Edildi
+KG100339,2025-06-07 20:00,Kuzey Ekspres,İstanbul,Erzurum,8.4,52.0,211.85,Teslim Edildi
+KG100340,2025-10-26 17:00,Kuzey Ekspres,İzmir,Van,5.8,66.0,166.07,Teslim Edildi
+KG100341,2025-04-16 02:00,Hızlı Kargo,İstanbul,Trabzon,7.8,21.0,210.29,Teslim Edildi
+KG100342,2025-04-09 04:00,Yurtiçi Dağıtım,Ankara,Erzurum,7.6,,197.02,İade
+KG100343,2025-06-27 07:00,Hızlı Kargo,Ankara,Trabzon,1.9,64.0,110.91,Teslim Edildi
+KG100344,2025-05-15 03:00,Yurtiçi Dağıtım,Bursa,Erzurum,4.2,39.0,147.21,Teslim Edildi
+KG100345,2025-10-13 00:00,Anadolu Lojistik,İstanbul,Antalya,4.7,45.0,156.97,Teslim Edildi
+KG100346,2025-06-24 01:00,Anadolu Lojistik,İstanbul,Ankara,1.7,42.0,97.57,Teslim Edildi
+KG100347,2025-09-15 07:00,Kuzey Ekspres,İstanbul,Erzurum,0.7,,73.97,Yolda
+KG100348,2025-09-20 01:00,Anadolu Lojistik,İstanbul,Antalya,10.2,52.0,245.18,Teslim Edildi
+KG100349,2025-03-11 01:00,Kuzey Ekspres,Bursa,İzmir,7.7,64.0,205.72,Teslim Edildi
+KG100350,2025-02-13 16:00,Hızlı Kargo,Trabzon,Van,5.9,38.0,167.67,Teslim Edildi
+KG100351,2025-10-07 14:00,Yurtiçi Dağıtım,İstanbul,Antalya,5.1,58.0,166.05,Teslim Edildi
+KG100352,2025-07-25 19:00,Yurtiçi Dağıtım,İstanbul,Erzurum,2.2,30.0,113.68,Teslim Edildi
+KG100353,2025-03-22 16:00,Kuzey Ekspres,İstanbul,Trabzon,1.6,19.0,102.86,Teslim Edildi
+KG100354,2025-08-16 13:00,Hızlı Kargo,İstanbul,Ankara,5.7,39.0,181.95,Teslim Edildi
+KG100355,2025-01-24 04:00,Anadolu Lojistik,Bursa,Antalya,11.7,41.0,277.99,Teslim Edildi
+KG100356,2025-08-09 23:00,Hızlı Kargo,Ankara,İzmir,0.9,33.0,77.05,Teslim Edildi
+KG100357,2025-02-27 22:00,Anadolu Lojistik,İstanbul,Van,2.1,31.0,112.48,Teslim Edildi
+KG100358,2025-05-14 15:00,Yurtiçi Dağıtım,Trabzon,İzmir,7.5,22.0,204.4,Teslim Edildi
+KG100359,2025-05-31 21:00,Anadolu Lojistik,İzmir,Trabzon,1.3,56.0,89.21,Teslim Edildi
+KG100360,2025-05-01 02:00,Kuzey Ekspres,Ankara,Ankara,5.4,16.0,166.55,Teslim Edildi
+KG100361,2025-02-27 10:00,Anadolu Lojistik,Bursa,İzmir,4.3,18.0,140.06,Teslim Edildi
+KG100362,2025-04-02 04:00,Hızlı Kargo,İzmir,İstanbul,2.7,24.0,114.18,Teslim Edildi
+KG100363,2025-04-13 18:00,Hızlı Kargo,Ankara,Antalya,3.1,48.0,119.83,Teslim Edildi
+KG100364,2025-08-12 01:00,Yurtiçi Dağıtım,İstanbul,Trabzon,8.5,43.0,216.68,Teslim Edildi
+KG100365,2025-09-12 19:00,Kuzey Ekspres,İstanbul,Antalya,7.4,41.0,199.96,Teslim Edildi
+KG100366,2025-07-31 01:00,Kuzey Ekspres,Ankara,Ankara,3.4,,127.9,Yolda
+KG100367,2025-04-27 17:00,Hızlı Kargo,İstanbul,İstanbul,8.6,35.0,223.32,Teslim Edildi
+KG100368,2025-05-24 11:00,Hızlı Kargo,Ankara,Trabzon,4.0,32.0,132.4,Teslim Edildi
+KG100369,2025-03-19 07:00,Anadolu Lojistik,Ankara,Van,4.0,25.0,136.31,Teslim Edildi
+KG100370,2025-09-10 23:00,Anadolu Lojistik,Ankara,Van,2.2,32.0,106.93,Teslim Edildi
+KG100371,2025-04-03 12:00,Yurtiçi Dağıtım,İzmir,Erzurum,3.0,37.0,129.54,Teslim Edildi
+KG100372,2025-04-17 03:00,Anadolu Lojistik,İzmir,Trabzon,6.4,77.0,186.13,Teslim Edildi
+KG100373,2025-06-16 04:00,Anadolu Lojistik,İstanbul,Erzurum,8.8,68.0,220.11,Teslim Edildi
+KG100374,2025-01-21 07:00,Anadolu Lojistik,İstanbul,Erzurum,7.4,23.0,197.2,Teslim Edildi
+KG100375,2025-06-09 13:00,Anadolu Lojistik,Ankara,Antalya,7.2,,191.65,Yolda
+KG100376,2025-02-21 17:00,Hızlı Kargo,İzmir,Trabzon,6.0,31.0,177.0,Teslim Edildi
+KG100377,2025-02-04 12:00,Yurtiçi Dağıtım,İstanbul,Van,5.1,53.0,163.97,Teslim Edildi
+KG100378,2025-06-19 12:00,Yurtiçi Dağıtım,İstanbul,Antalya,5.3,129.0,159.26,Teslim Edildi
+KG100379,2025-03-27 16:00,Anadolu Lojistik,İstanbul,Ankara,9.5,13.0,233.73,Teslim Edildi
+KG100380,2025-07-24 22:00,Kuzey Ekspres,Ankara,Trabzon,3.9,23.0,130.25,Teslim Edildi
+KG100381,2025-01-19 10:00,Kuzey Ekspres,Bursa,Erzurum,6.9,47.0,200.39,Teslim Edildi
+KG100382,2025-07-21 16:00,Yurtiçi Dağıtım,İzmir,İstanbul,3.6,,144.66,Yolda
+KG100383,2025-09-08 22:00,Yurtiçi Dağıtım,Trabzon,İzmir,3.3,36.0,132.61,Teslim Edildi
+KG100384,2025-08-21 15:00,Hızlı Kargo,Trabzon,Antalya,5.1,,165.11,Yolda
+KG100385,2025-04-02 22:00,Hızlı Kargo,İstanbul,Trabzon,3.4,13.0,135.57,Teslim Edildi
+KG100386,2025-07-04 12:00,Yurtiçi Dağıtım,İzmir,Erzurum,2.1,72.0,109.22,Teslim Edildi
+KG100387,2025-09-06 00:00,Anadolu Lojistik,Bursa,Trabzon,11.0,85.0,261.35,Teslim Edildi
+KG100388,2025-06-10 14:00,Kuzey Ekspres,İstanbul,İzmir,1.7,25.0,110.57,Teslim Edildi
+KG100389,2025-10-24 20:00,Yurtiçi Dağıtım,İstanbul,İstanbul,2.4,42.0,121.13,Teslim Edildi
+KG100390,2025-02-04 04:00,Hızlı Kargo,İzmir,Trabzon,9.9,52.0,254.12,Teslim Edildi
+KG100391,2025-07-14 03:00,Hızlı Kargo,İstanbul,İzmir,6.8,9.0,202.31,Teslim Edildi
+KG100392,2025-06-03 14:00,Yurtiçi Dağıtım,İzmir,İstanbul,5.5,36.0,173.65,Teslim Edildi
+KG100393,2025-10-06 10:00,Hızlı Kargo,İzmir,Erzurum,6.3,19.0,175.7,Teslim Edildi
+KG100394,2025-07-01 08:00,Anadolu Lojistik,İzmir,İstanbul,1.7,,106.17,Kayıp
+KG100395,2025-04-05 13:00,Yurtiçi Dağıtım,Bursa,Trabzon,4.5,25.0,148.72,Teslim Edildi
+KG100396,2025-01-12 20:00,Yurtiçi Dağıtım,İstanbul,İstanbul,3.8,56.0,130.86,Teslim Edildi
+KG100397,2025-04-08 18:00,Hızlı Kargo,İstanbul,Antalya,5.3,23.0,167.78,Teslim Edildi
+KG100398,2025-03-04 03:00,Hızlı Kargo,Ankara,Antalya,0.5,6.0,73.78,Teslim Edildi
+KG100399,2025-03-25 15:00,Kuzey Ekspres,Trabzon,İzmir,2.3,71.0,119.45,Teslim Edildi
+KG100400,2025-07-08 06:00,Kuzey Ekspres,İzmir,İstanbul,2.4,39.0,115.65,Teslim Edildi
+KG100401,2025-03-09 03:00,Hızlı Kargo,Ankara,Antalya,16.2,24.0,359.35,Teslim Edildi
+KG100402,2025-07-26 11:00,Anadolu Lojistik,İzmir,Erzurum,1.0,36.0,97.04,Teslim Edildi
+KG100403,2025-09-05 19:00,Anadolu Lojistik,Ankara,İzmir,5.7,12.0,168.86,Teslim Edildi
+KG100404,2025-09-23 01:00,Anadolu Lojistik,Trabzon,İstanbul,9.1,12.0,238.06,Teslim Edildi
+KG100405,2025-03-19 12:00,Yurtiçi Dağıtım,İstanbul,Ankara,8.3,,216.37,Yolda
+KG100406,2025-04-24 11:00,Yurtiçi Dağıtım,İzmir,Van,6.5,21.0,178.3,Teslim Edildi
+KG100407,2025-10-26 08:00,Kuzey Ekspres,İstanbul,İzmir,6.9,51.0,202.38,Teslim Edildi
+KG100408,2025-05-26 17:00,Hızlı Kargo,Ankara,İstanbul,10.7,31.0,272.46,Teslim Edildi
+KG100409,2025-04-05 23:00,Hızlı Kargo,İzmir,İstanbul,6.3,6.0,179.97,Teslim Edildi
+KG100410,2025-01-17 05:00,Hızlı Kargo,Ankara,Erzurum,3.3,47.0,126.47,Teslim Edildi
+KG100411,2025-08-01 22:00,Yurtiçi Dağıtım,İzmir,İstanbul,9.9,17.0,240.77,Teslim Edildi
+KG100412,2025-01-02 07:00,Hızlı Kargo,Ankara,İzmir,6.4,,187.62,İade
+KG100413,2025-09-21 07:00,Anadolu Lojistik,Bursa,Antalya,4.7,30.0,154.21,Teslim Edildi
+KG100414,2025-02-10 13:00,Anadolu Lojistik,İzmir,İstanbul,10.9,12.0,267.4,Teslim Edildi
+KG100415,2025-01-09 00:00,Anadolu Lojistik,İstanbul,Ankara,3.6,19.0,136.16,Teslim Edildi
+KG100416,2025-05-02 13:00,Hızlı Kargo,Ankara,İzmir,5.4,,166.91,Yolda
+KG100417,2025-09-01 00:00,Anadolu Lojistik,Trabzon,Antalya,1.0,7.0,93.93,Teslim Edildi
+KG100418,2025-05-17 10:00,Anadolu Lojistik,İstanbul,İzmir,7.8,16.0,214.55,Teslim Edildi
+KG100419,2025-05-06 22:00,Hızlı Kargo,Trabzon,Van,6.9,38.0,193.77,Teslim Edildi
+KG100420,2025-04-12 03:00,Hızlı Kargo,İstanbul,Ankara,2.0,37.0,105.56,Teslim Edildi
+KG100421,2025-09-23 14:00,Kuzey Ekspres,İstanbul,Erzurum,5.2,44.0,155.16,Teslim Edildi
+KG100422,2025-06-04 03:00,Kuzey Ekspres,İzmir,Ankara,2.3,31.0,117.06,Teslim Edildi
+KG100423,2025-10-27 06:00,Anadolu Lojistik,Ankara,Ankara,8.9,50.0,234.2,Teslim Edildi
+KG100424,2025-06-11 08:00,Anadolu Lojistik,Trabzon,Trabzon,5.3,20.0,159.14,Teslim Edildi
+KG100425,2025-09-22 22:00,Yurtiçi Dağıtım,Ankara,Trabzon,1.7,42.0,102.99,Teslim Edildi
+KG100426,2025-08-21 22:00,Hızlı Kargo,İzmir,Ankara,9.4,24.0,243.88,Teslim Edildi
+KG100427,2025-08-21 09:00,Kuzey Ekspres,İstanbul,Trabzon,6.8,30.0,189.55,Teslim Edildi
+KG100428,2025-07-25 00:00,Yurtiçi Dağıtım,Bursa,Trabzon,0.9,53.0,83.15,Teslim Edildi
+KG100429,2025-07-30 15:00,Anadolu Lojistik,İstanbul,Erzurum,0.9,34.0,77.77,Teslim Edildi
+KG100430,2025-07-22 08:00,Kuzey Ekspres,Ankara,Van,8.0,32.0,221.49,Teslim Edildi
+KG100431,2025-08-25 13:00,Yurtiçi Dağıtım,İstanbul,Antalya,8.8,,224.65,Yolda
+KG100432,2025-06-24 10:00,Kuzey Ekspres,İstanbul,Antalya,2.4,33.0,114.78,Teslim Edildi
+KG100433,2025-08-08 00:00,Yurtiçi Dağıtım,İzmir,İzmir,12.8,41.0,302.12,Teslim Edildi
+KG100434,2025-01-01 14:00,Yurtiçi Dağıtım,İzmir,Antalya,6.9,39.0,193.26,Teslim Edildi
+KG100435,2025-02-25 01:00,Anadolu Lojistik,Trabzon,İzmir,4.2,7.0,151.86,Teslim Edildi
+KG100436,2025-06-09 06:00,Hızlı Kargo,Bursa,İzmir,3.8,31.0,133.46,Teslim Edildi
+KG100437,2025-03-09 15:00,Anadolu Lojistik,İstanbul,Trabzon,9.4,32.0,245.33,Teslim Edildi
+KG100438,2025-07-01 11:00,Yurtiçi Dağıtım,Trabzon,İstanbul,1.7,109.0,95.14,Teslim Edildi
+KG100439,2025-03-03 15:00,Kuzey Ekspres,İstanbul,Ankara,2.9,,131.89,Yolda
+KG100440,2025-04-01 14:00,Kuzey Ekspres,İzmir,İzmir,4.2,59.0,139.95,Teslim Edildi
+KG100441,2025-06-10 12:00,Kuzey Ekspres,Ankara,Trabzon,3.3,,134.89,İade
+KG100442,2025-07-28 13:00,Anadolu Lojistik,Ankara,Erzurum,0.5,27.0,73.77,Teslim Edildi
+KG100443,2025-10-27 11:00,Yurtiçi Dağıtım,Bursa,İzmir,4.8,45.0,160.25,Teslim Edildi
+KG100444,2025-04-08 23:00,Yurtiçi Dağıtım,İstanbul,Antalya,1.8,19.0,106.04,Teslim Edildi
+KG100445,2025-01-31 23:00,Kuzey Ekspres,İstanbul,Van,5.1,51.0,162.13,Teslim Edildi
+KG100446,2025-01-22 02:00,Yurtiçi Dağıtım,İzmir,Van,2.3,27.0,110.85,Teslim Edildi
+KG100447,2025-10-19 20:00,Anadolu Lojistik,İzmir,Ankara,4.5,17.0,147.34,Teslim Edildi
+KG100448,2025-06-20 23:00,Anadolu Lojistik,Bursa,İzmir,2.3,,102.28,İade
+KG100449,2025-08-08 05:00,Anadolu Lojistik,İstanbul,Antalya,7.9,,212.52,Yolda
+KG100450,2025-08-18 08:00,Hızlı Kargo,İstanbul,Trabzon,1.7,61.0,90.85,Teslim Edildi
+KG100451,2025-09-30 14:00,Hızlı Kargo,İstanbul,Trabzon,6.1,56.0,188.31,Teslim Edildi
+KG100452,2025-10-10 02:00,Yurtiçi Dağıtım,Ankara,Van,6.6,,182.12,Yolda
+KG100453,2025-01-24 19:00,Anadolu Lojistik,Bursa,Antalya,8.0,19.0,213.61,Teslim Edildi
+KG100454,2025-02-07 18:00,Hızlı Kargo,Ankara,Antalya,10.2,32.0,261.28,Teslim Edildi
+KG100455,2025-01-16 01:00,Yurtiçi Dağıtım,İstanbul,Erzurum,15.8,57.0,361.42,Teslim Edildi
+KG100456,2025-07-07 04:00,Yurtiçi Dağıtım,İstanbul,Trabzon,5.7,12.0,172.16,Teslim Edildi
+KG100457,2025-01-01 23:00,Anadolu Lojistik,İzmir,İstanbul,12.1,,297.65,İade
+KG100458,2025-04-07 10:00,Anadolu Lojistik,Bursa,Antalya,0.6,53.0,76.07,Teslim Edildi
+KG100459,2025-02-26 19:00,Hızlı Kargo,Ankara,Trabzon,3.7,,134.84,İade
+KG100460,2025-06-30 12:00,Hızlı Kargo,İzmir,Trabzon,3.3,64.0,127.32,Teslim Edildi
+KG100461,2025-07-04 10:00,Kuzey Ekspres,Trabzon,Van,14.4,22.0,330.34,Teslim Edildi
+KG100462,2025-03-17 15:00,Hızlı Kargo,Trabzon,Trabzon,9.8,53.0,245.67,Teslim Edildi
+KG100463,2025-01-24 13:00,Anadolu Lojistik,İstanbul,İstanbul,4.6,39.0,143.94,Teslim Edildi
+KG100464,2025-10-11 20:00,Hızlı Kargo,İstanbul,İstanbul,6.2,35.0,186.97,Teslim Edildi
+KG100465,2025-09-17 21:00,Anadolu Lojistik,İzmir,Ankara,5.4,79.0,177.01,Teslim Edildi
+KG100466,2025-07-26 10:00,Hızlı Kargo,İstanbul,Van,8.1,23.0,222.05,Teslim Edildi
+KG100467,2025-01-22 08:00,Kuzey Ekspres,İstanbul,Erzurum,1.8,37.0,94.31,Teslim Edildi
+KG100468,2025-01-23 12:00,Yurtiçi Dağıtım,İzmir,Trabzon,10.4,6.0,255.1,Teslim Edildi
+KG100469,2025-10-04 04:00,Hızlı Kargo,Bursa,Trabzon,7.5,48.0,201.14,Teslim Edildi
+KG100470,2025-06-20 17:00,Kuzey Ekspres,İzmir,İzmir,1.4,31.0,102.48,Teslim Edildi
+KG100471,2025-08-31 12:00,Yurtiçi Dağıtım,İstanbul,İstanbul,5.0,27.0,154.95,Teslim Edildi
+KG100472,2025-06-09 19:00,Hızlı Kargo,İzmir,İzmir,2.2,,105.43,İade
+KG100473,2025-03-26 02:00,Hızlı Kargo,İstanbul,Antalya,8.7,42.0,230.79,Teslim Edildi
+KG100474,2025-03-13 12:00,Anadolu Lojistik,Bursa,Ankara,3.8,22.0,128.46,Teslim Edildi
+KG100475,2025-10-05 05:00,Kuzey Ekspres,Ankara,İstanbul,5.9,20.0,180.07,Teslim Edildi
+KG100476,2025-06-17 18:00,Yurtiçi Dağıtım,Trabzon,Antalya,6.2,7.0,183.25,Teslim Edildi
+KG100477,2025-07-09 19:00,Anadolu Lojistik,İstanbul,Antalya,10.0,89.0,252.29,Teslim Edildi
+KG100478,2025-08-06 00:00,Hızlı Kargo,Ankara,Antalya,1.1,10.0,97.81,Teslim Edildi
+KG100479,2025-03-02 10:00,Anadolu Lojistik,İstanbul,Erzurum,0.8,24.0,81.91,Teslim Edildi
+KG100480,2025-09-19 14:00,Yurtiçi Dağıtım,Bursa,Antalya,5.5,38.0,170.01,Teslim Edildi
+KG100481,2025-01-02 03:00,Kuzey Ekspres,Bursa,Erzurum,1.6,129.0,90.67,Teslim Edildi
+KG100482,2025-02-07 08:00,Yurtiçi Dağıtım,Trabzon,Van,4.7,10.0,145.59,Teslim Edildi
+KG100483,2025-05-24 19:00,Hızlı Kargo,İzmir,Erzurum,2.1,,99.78,Yolda
+KG100484,2025-09-12 18:00,Hızlı Kargo,İstanbul,Ankara,2.2,18.0,109.54,Teslim Edildi
+KG100485,2025-03-05 21:00,Hızlı Kargo,İstanbul,İstanbul,2.8,20.0,112.75,Teslim Edildi
+KG100486,2025-04-26 01:00,Yurtiçi Dağıtım,Ankara,Antalya,2.7,44.0,110.54,Teslim Edildi
+KG100487,2025-03-15 11:00,Yurtiçi Dağıtım,İstanbul,İzmir,12.9,31.0,299.99,Teslim Edildi
+KG100488,2025-10-01 02:00,Yurtiçi Dağıtım,İstanbul,İzmir,6.7,,199.45,Yolda
+KG100489,2025-07-20 18:00,Anadolu Lojistik,İzmir,Van,0.6,,70.9,Yolda
+KG100490,2025-01-21 14:00,Yurtiçi Dağıtım,Trabzon,İzmir,5.0,35.0,168.74,Teslim Edildi
+KG100491,2025-10-04 20:00,Kuzey Ekspres,Bursa,İzmir,11.6,,285.64,Kayıp
+KG100492,2025-05-01 10:00,Kuzey Ekspres,İzmir,Trabzon,2.5,50.0,107.63,Teslim Edildi
+KG100493,2025-10-16 04:00,Kuzey Ekspres,İzmir,İstanbul,1.6,34.0,106.77,Teslim Edildi
+KG100494,2025-03-23 16:00,Yurtiçi Dağıtım,İstanbul,Trabzon,9.6,25.0,243.26,Teslim Edildi
+KG100495,2025-08-15 06:00,Kuzey Ekspres,İzmir,Ankara,1.9,17.0,112.15,Teslim Edildi
+KG100496,2025-07-17 00:00,Kuzey Ekspres,Ankara,Erzurum,9.2,29.0,240.66,Teslim Edildi
+KG100497,2025-05-12 21:00,Kuzey Ekspres,Ankara,Van,15.2,30.0,341.02,Teslim Edildi
+KG100498,2025-05-22 04:00,Anadolu Lojistik,İstanbul,Ankara,3.0,,119.67,İade
+KG100499,2025-07-29 11:00,Kuzey Ekspres,İzmir,Antalya,4.9,21.0,151.19,Teslim Edildi
+KG100500,2025-08-18 21:00,Yurtiçi Dağıtım,Ankara,Ankara,2.9,37.0,128.39,Teslim Edildi
+KG100501,2025-04-04 19:00,Yurtiçi Dağıtım,İzmir,Van,1.6,28.0,91.63,Teslim Edildi
+KG100502,2025-01-05 11:00,Anadolu Lojistik,İstanbul,Trabzon,8.4,20.0,229.48,Teslim Edildi
+KG100503,2025-02-25 05:00,Kuzey Ekspres,Ankara,Ankara,1.0,17.0,83.33,Teslim Edildi
+KG100504,2025-10-12 13:00,Kuzey Ekspres,Ankara,Erzurum,10.7,,256.3,İade
+KG100505,2025-06-01 06:00,Hızlı Kargo,İzmir,İstanbul,7.0,33.0,204.94,Teslim Edildi
+KG100506,2025-08-03 05:00,Kuzey Ekspres,Trabzon,Ankara,2.0,,103.49,Yolda
+KG100507,2025-07-24 18:00,Hızlı Kargo,İzmir,İstanbul,4.3,,153.32,İade
+KG100508,2025-02-17 14:00,Kuzey Ekspres,İstanbul,İzmir,6.2,31.0,186.24,Teslim Edildi
+KG100509,2025-07-08 10:00,Kuzey Ekspres,Trabzon,Trabzon,2.9,49.0,129.91,Teslim Edildi
+KG100510,2025-09-21 02:00,Anadolu Lojistik,İzmir,Trabzon,3.7,29.0,139.57,Teslim Edildi
+KG100511,2025-02-02 20:00,Anadolu Lojistik,İstanbul,Erzurum,6.7,15.0,190.68,Teslim Edildi
+KG100512,2025-03-30 04:00,Hızlı Kargo,İstanbul,İstanbul,5.4,,158.19,Yolda
+KG100513,2025-08-24 23:00,Yurtiçi Dağıtım,İstanbul,Antalya,7.8,13.0,202.09,Teslim Edildi
+KG100514,2025-10-14 12:00,Hızlı Kargo,Ankara,İzmir,5.9,34.0,166.56,Teslim Edildi
+KG100515,2025-09-17 07:00,Hızlı Kargo,İstanbul,Erzurum,10.3,69.0,250.02,Teslim Edildi
+KG100516,2025-04-06 22:00,Kuzey Ekspres,İzmir,Ankara,5.9,,166.81,Yolda
+KG100517,2025-02-22 03:00,Kuzey Ekspres,İstanbul,Trabzon,8.0,30.0,205.1,Teslim Edildi
+KG100518,2025-05-10 00:00,Hızlı Kargo,İstanbul,Ankara,2.9,28.0,123.17,Teslim Edildi
+KG100519,2025-10-06 00:00,Hızlı Kargo,İzmir,İstanbul,2.0,54.0,111.2,Teslim Edildi
+KG100520,2025-10-11 17:00,Hızlı Kargo,İstanbul,Trabzon,1.4,47.0,97.31,Teslim Edildi
+KG100521,2025-06-02 05:00,Yurtiçi Dağıtım,Ankara,İstanbul,2.4,39.0,121.47,Teslim Edildi
+KG100522,2025-06-15 05:00,Yurtiçi Dağıtım,İstanbul,Trabzon,4.0,60.0,132.88,Teslim Edildi
+KG100523,2025-09-29 16:00,Yurtiçi Dağıtım,İstanbul,İstanbul,6.7,25.0,184.66,Teslim Edildi
+KG100524,2025-06-20 20:00,Yurtiçi Dağıtım,İstanbul,Van,1.1,39.0,96.48,Teslim Edildi
+KG100525,2025-07-03 12:00,Yurtiçi Dağıtım,Ankara,İstanbul,8.5,,217.85,İade
+KG100526,2025-08-30 05:00,Hızlı Kargo,Ankara,İstanbul,5.5,,165.72,Yolda
+KG100527,2025-02-03 00:00,Hızlı Kargo,Trabzon,Erzurum,2.3,44.0,104.04,Teslim Edildi
+KG100528,2025-02-14 21:00,Anadolu Lojistik,Ankara,İzmir,2.1,38.0,105.57,Teslim Edildi
+KG100529,2025-09-03 06:00,Kuzey Ekspres,İstanbul,Antalya,7.8,58.0,218.35,Teslim Edildi
+KG100530,2025-07-03 06:00,Anadolu Lojistik,İzmir,Ankara,1.9,28.0,109.94,Teslim Edildi
+KG100531,2025-07-26 19:00,Hızlı Kargo,İzmir,Antalya,3.0,25.0,128.08,Teslim Edildi
+KG100532,2025-07-19 09:00,Yurtiçi Dağıtım,İzmir,Trabzon,0.6,10.0,73.87,Teslim Edildi
+KG100533,2025-10-25 09:00,Hızlı Kargo,Ankara,Antalya,2.9,70.0,130.33,Teslim Edildi
+KG100534,2025-06-04 20:00,Yurtiçi Dağıtım,İstanbul,Antalya,1.7,29.0,100.35,Teslim Edildi
+KG100535,2025-02-12 01:00,Hızlı Kargo,İzmir,Ankara,6.9,4.0,197.39,Teslim Edildi
+KG100536,2025-05-08 21:00,Hızlı Kargo,Bursa,Trabzon,2.5,54.0,105.4,Teslim Edildi
+KG100537,2025-01-04 19:00,Anadolu Lojistik,İstanbul,Trabzon,1.0,,87.0,Yolda
+KG100538,2025-01-15 01:00,Hızlı Kargo,Ankara,Van,10.7,31.0,266.46,Teslim Edildi
+KG100539,2025-07-21 16:00,Yurtiçi Dağıtım,Trabzon,İstanbul,5.1,54.0,153.01,Teslim Edildi
+KG100540,2025-06-26 22:00,Yurtiçi Dağıtım,İzmir,Ankara,2.3,16.0,104.09,Teslim Edildi
+KG100541,2025-09-08 06:00,Yurtiçi Dağıtım,İzmir,Antalya,6.3,35.0,182.36,Teslim Edildi
+KG100542,2025-07-14 14:00,Hızlı Kargo,İstanbul,Erzurum,2.0,32.0,103.05,Teslim Edildi
+KG100543,2025-01-07 18:00,Anadolu Lojistik,İstanbul,İstanbul,4.1,81.0,141.27,Teslim Edildi
+KG100544,2025-08-14 20:00,Kuzey Ekspres,İzmir,Trabzon,6.5,68.0,185.38,Teslim Edildi
+KG100545,2025-08-21 17:00,Anadolu Lojistik,Trabzon,Trabzon,1.2,,87.74,İade
+KG100546,2025-07-07 16:00,Kuzey Ekspres,İstanbul,Ankara,12.0,36.0,287.68,Teslim Edildi
+KG100547,2025-09-11 07:00,Kuzey Ekspres,Bursa,Antalya,2.1,41.0,105.59,Teslim Edildi
+KG100548,2025-07-27 17:00,Kuzey Ekspres,İzmir,Antalya,4.2,19.0,145.88,Teslim Edildi
+KG100549,2025-03-09 07:00,Yurtiçi Dağıtım,İstanbul,Ankara,6.0,,180.56,İade
+KG100550,2025-03-12 22:00,Kuzey Ekspres,İstanbul,Erzurum,8.9,67.0,223.49,Teslim Edildi
+KG100551,2025-02-09 13:00,Kuzey Ekspres,İstanbul,Erzurum,2.4,102.0,106.59,Teslim Edildi
+KG100552,2025-09-26 21:00,Hızlı Kargo,Ankara,Erzurum,9.0,53.0,240.63,Teslim Edildi
+KG100553,2025-09-01 21:00,Hızlı Kargo,İstanbul,Antalya,8.8,29.0,238.21,Teslim Edildi
+KG100554,2025-04-28 05:00,Anadolu Lojistik,İstanbul,İstanbul,3.5,,130.95,Yolda
+KG100555,2025-04-06 01:00,Hızlı Kargo,Bursa,Van,7.0,18.0,196.68,Teslim Edildi
+KG100556,2025-03-23 03:00,Kuzey Ekspres,Ankara,Erzurum,8.6,21.0,224.44,Teslim Edildi
+KG100557,2025-05-05 22:00,Kuzey Ekspres,İstanbul,Trabzon,5.9,,167.36,Kayıp
+KG100558,2025-01-26 10:00,Anadolu Lojistik,İzmir,Van,2.3,177.0,116.77,Teslim Edildi
+KG100559,2025-02-03 00:00,Yurtiçi Dağıtım,İstanbul,İzmir,4.4,17.0,151.43,Teslim Edildi
+KG100560,2025-07-21 22:00,Hızlı Kargo,İzmir,Antalya,6.4,,182.51,Yolda
+KG100561,2025-04-28 20:00,Yurtiçi Dağıtım,İstanbul,İzmir,22.2,69.0,472.19,Teslim Edildi
+KG100562,2025-04-16 18:00,Anadolu Lojistik,İstanbul,Van,6.6,77.0,184.59,Teslim Edildi
+KG100563,2025-05-16 09:00,Kuzey Ekspres,Ankara,Antalya,1.9,49.0,112.68,Teslim Edildi
+KG100564,2025-10-16 06:00,Hızlı Kargo,Ankara,Antalya,1.3,44.0,92.01,Teslim Edildi
+KG100565,2025-10-08 14:00,Yurtiçi Dağıtım,İzmir,Antalya,6.5,41.0,180.86,Teslim Edildi
+KG100566,2025-05-01 01:00,Anadolu Lojistik,Ankara,Van,2.6,,124.62,Yolda
+KG100567,2025-02-16 07:00,Hızlı Kargo,Ankara,Ankara,2.0,71.0,112.96,Teslim Edildi
+KG100568,2025-06-06 15:00,Hızlı Kargo,Ankara,İzmir,7.8,43.0,217.97,Teslim Edildi
+KG100569,2025-10-03 07:00,Yurtiçi Dağıtım,İstanbul,İzmir,9.3,82.0,243.19,Teslim Edildi
+KG100570,2025-10-05 09:00,Kuzey Ekspres,İzmir,Van,4.4,25.0,144.98,Teslim Edildi
+KG100571,2025-01-27 19:00,Anadolu Lojistik,İzmir,Ankara,4.5,56.0,147.82,Teslim Edildi
+KG100572,2025-04-15 16:00,Yurtiçi Dağıtım,Ankara,Antalya,1.6,,107.11,İade
+KG100573,2025-10-20 22:00,Anadolu Lojistik,Bursa,İzmir,6.9,23.0,186.54,Teslim Edildi
+KG100574,2025-01-21 23:00,Yurtiçi Dağıtım,Ankara,Antalya,4.6,35.0,150.09,Teslim Edildi
+KG100575,2025-04-02 06:00,Hızlı Kargo,İstanbul,Erzurum,4.1,,138.9,İade
+KG100576,2025-10-19 21:00,Anadolu Lojistik,İzmir,Ankara,2.3,11.0,109.94,Teslim Edildi
+KG100577,2025-05-18 02:00,Kuzey Ekspres,İstanbul,İstanbul,0.6,115.0,75.94,Teslim Edildi
+KG100578,2025-03-17 09:00,Anadolu Lojistik,İzmir,Antalya,5.4,39.0,175.54,Teslim Edildi
+KG100579,2025-01-02 13:00,Anadolu Lojistik,İstanbul,Ankara,4.8,5.0,156.63,Teslim Edildi
+KG100580,2025-01-05 03:00,Anadolu Lojistik,İstanbul,Erzurum,4.8,58.0,155.21,Teslim Edildi
+KG100581,2025-03-16 02:00,Hızlı Kargo,İstanbul,Antalya,0.9,27.0,80.5,Teslim Edildi
+KG100582,2025-02-09 15:00,Anadolu Lojistik,Ankara,Van,2.6,75.0,124.4,Teslim Edildi
+KG100583,2025-06-01 15:00,Yurtiçi Dağıtım,Bursa,Ankara,3.1,27.0,126.32,Teslim Edildi
+KG100584,2025-10-19 00:00,Anadolu Lojistik,İstanbul,Van,4.5,,159.53,Kayıp
+KG100585,2025-05-24 23:00,Anadolu Lojistik,İzmir,Trabzon,7.2,18.0,197.44,Teslim Edildi
+KG100586,2025-06-11 05:00,Hızlı Kargo,İstanbul,Trabzon,5.0,29.0,160.77,Teslim Edildi
+KG100587,2025-08-01 06:00,Anadolu Lojistik,Bursa,Trabzon,2.5,24.0,122.4,Teslim Edildi
+KG100588,2025-01-31 22:00,Hızlı Kargo,İzmir,Van,9.4,,245.48,Kayıp
+KG100589,2025-09-13 01:00,Kuzey Ekspres,İzmir,Antalya,6.6,,186.57,Yolda
+KG100590,2025-08-17 17:00,Hızlı Kargo,Ankara,Trabzon,4.1,,143.91,Yolda
+KG100591,2025-06-03 11:00,Kuzey Ekspres,Bursa,Erzurum,8.0,22.0,212.51,Teslim Edildi
+KG100592,2025-05-13 02:00,Kuzey Ekspres,Bursa,İstanbul,7.4,57.0,195.34,Teslim Edildi
+KG100593,2025-08-31 19:00,Kuzey Ekspres,İstanbul,İzmir,8.6,71.0,227.07,Teslim Edildi
+KG100594,2025-02-13 21:00,Anadolu Lojistik,İstanbul,Trabzon,9.6,35.0,233.01,Teslim Edildi
+KG100595,2025-07-02 23:00,Kuzey Ekspres,İstanbul,Van,4.6,35.0,158.18,Teslim Edildi
+KG100596,2025-04-14 07:00,Kuzey Ekspres,İzmir,Van,3.2,45.0,132.39,Teslim Edildi
+KG100597,2025-08-13 00:00,Hızlı Kargo,İstanbul,İstanbul,4.3,69.0,148.11,Teslim Edildi
+KG100598,2025-08-23 05:00,Kuzey Ekspres,Ankara,Van,6.4,44.0,186.14,Teslim Edildi
+KG100599,2025-01-16 19:00,Yurtiçi Dağıtım,İstanbul,Ankara,6.7,,189.18,İade
+KG100600,2025-07-26 15:00,Yurtiçi Dağıtım,İstanbul,Van,1.2,42.0,87.36,Teslim Edildi
+KG100601,2025-01-13 19:00,Anadolu Lojistik,Ankara,Erzurum,2.0,16.0,114.61,Teslim Edildi
+KG100602,2025-07-02 12:00,Hızlı Kargo,İstanbul,İstanbul,1.1,22.0,81.14,Teslim Edildi
+KG100603,2025-05-28 22:00,Kuzey Ekspres,İstanbul,Ankara,2.5,49.0,122.28,Teslim Edildi
+KG100604,2025-05-06 04:00,Kuzey Ekspres,İstanbul,İzmir,3.3,86.0,129.52,Teslim Edildi
+KG100605,2025-04-26 23:00,Anadolu Lojistik,İstanbul,Ankara,4.8,12.0,157.49,Teslim Edildi
+KG100606,2025-08-12 09:00,Hızlı Kargo,Ankara,İstanbul,25.1,13.0,525.46,Teslim Edildi
+KG100607,2025-04-05 06:00,Yurtiçi Dağıtım,Ankara,Trabzon,6.3,18.0,175.57,Teslim Edildi
+KG100608,2025-04-11 18:00,Hızlı Kargo,İzmir,Ankara,3.9,21.0,131.05,Teslim Edildi
+KG100609,2025-04-06 13:00,Anadolu Lojistik,İstanbul,İzmir,3.5,38.0,142.96,Teslim Edildi
+KG100610,2025-07-24 07:00,Kuzey Ekspres,Ankara,Van,10.8,47.0,269.64,Teslim Edildi
+KG100611,2025-09-11 01:00,Hızlı Kargo,İstanbul,Van,2.1,50.0,101.85,Teslim Edildi
+KG100612,2025-09-13 02:00,Kuzey Ekspres,İzmir,İzmir,3.5,60.0,135.17,Teslim Edildi
+KG100613,2025-04-23 16:00,Yurtiçi Dağıtım,İstanbul,Ankara,2.5,31.0,108.27,Teslim Edildi
+KG100614,2025-05-13 08:00,Yurtiçi Dağıtım,Bursa,Erzurum,2.4,40.0,121.03,Teslim Edildi
+KG100615,2025-01-27 22:00,Yurtiçi Dağıtım,Ankara,Trabzon,4.1,70.0,147.86,Teslim Edildi
+KG100616,2025-06-30 20:00,Kuzey Ekspres,Ankara,Van,0.3,38.0,70.39,Teslim Edildi
+KG100617,2025-07-12 11:00,Yurtiçi Dağıtım,Bursa,İzmir,1.8,,106.66,Yolda
+KG100618,2025-09-06 17:00,Yurtiçi Dağıtım,İzmir,İstanbul,20.8,39.0,436.43,Teslim Edildi
+KG100619,2025-04-09 20:00,Anadolu Lojistik,İstanbul,İzmir,5.2,,165.95,Yolda
+KG100620,2025-10-05 07:00,Anadolu Lojistik,İstanbul,Van,5.5,39.0,171.4,Teslim Edildi
+KG100621,2025-02-07 05:00,Kuzey Ekspres,İstanbul,İzmir,6.7,70.0,185.47,Teslim Edildi
+KG100622,2025-08-28 01:00,Kuzey Ekspres,İzmir,Ankara,3.8,56.0,141.27,Teslim Edildi
+KG100623,2025-09-18 05:00,Yurtiçi Dağıtım,İstanbul,Antalya,14.0,16.0,317.51,Teslim Edildi
+KG100624,2025-07-30 04:00,Yurtiçi Dağıtım,İzmir,Ankara,1.6,33.0,93.16,Teslim Edildi
+KG100625,2025-01-20 00:00,Yurtiçi Dağıtım,İzmir,Ankara,4.8,32.0,164.15,Teslim Edildi
+KG100626,2025-04-14 17:00,Anadolu Lojistik,Bursa,Antalya,2.9,42.0,122.0,Teslim Edildi
+KG100627,2025-06-05 12:00,Yurtiçi Dağıtım,İstanbul,Erzurum,7.5,24.0,205.83,Teslim Edildi
+KG100628,2025-03-19 06:00,Yurtiçi Dağıtım,İzmir,İstanbul,3.9,16.0,137.74,Teslim Edildi
+KG100629,2025-03-30 22:00,Kuzey Ekspres,İzmir,İstanbul,1.9,21.0,103.5,Teslim Edildi
+KG100630,2025-05-08 23:00,Yurtiçi Dağıtım,İstanbul,İzmir,1.5,7.0,97.4,Teslim Edildi
+KG100631,2025-07-20 09:00,Hızlı Kargo,Trabzon,Ankara,3.9,,144.53,Yolda
+KG100632,2025-01-25 19:00,Yurtiçi Dağıtım,İstanbul,İzmir,1.5,50.0,87.9,Teslim Edildi
+KG100633,2025-01-21 19:00,Anadolu Lojistik,İstanbul,Trabzon,10.9,16.0,275.74,Teslim Edildi
+KG100634,2025-06-11 08:00,Anadolu Lojistik,İstanbul,İzmir,2.2,23.0,112.31,Teslim Edildi
+KG100635,2025-02-09 04:00,Yurtiçi Dağıtım,Ankara,Ankara,7.8,32.0,204.71,Teslim Edildi
+KG100636,2025-02-14 10:00,Kuzey Ekspres,İzmir,Erzurum,7.8,48.0,211.38,Teslim Edildi
+KG100637,2025-04-05 18:00,Yurtiçi Dağıtım,İstanbul,Van,0.3,69.0,71.42,Teslim Edildi
+KG100638,2025-06-27 09:00,Yurtiçi Dağıtım,İstanbul,Antalya,6.6,77.0,180.81,Teslim Edildi
+KG100639,2025-02-22 17:00,Anadolu Lojistik,İstanbul,Erzurum,5.7,36.0,169.58,Teslim Edildi
+KG100640,2025-08-05 00:00,Anadolu Lojistik,İstanbul,İzmir,5.0,,164.96,Yolda
+KG100641,2025-05-26 10:00,Yurtiçi Dağıtım,Bursa,İzmir,3.7,,133.9,Kayıp
+KG100642,2025-03-21 01:00,Yurtiçi Dağıtım,İstanbul,Trabzon,2.9,13.0,126.4,Teslim Edildi
+KG100643,2025-05-10 05:00,Yurtiçi Dağıtım,Ankara,Antalya,3.6,23.0,126.82,Teslim Edildi
+KG100644,2025-03-23 21:00,Hızlı Kargo,Bursa,Antalya,4.9,6.0,156.05,Teslim Edildi
+KG100645,2025-07-21 15:00,Yurtiçi Dağıtım,Ankara,Ankara,1.5,,87.49,Yolda
+KG100646,2025-04-19 05:00,Hızlı Kargo,İzmir,İstanbul,4.8,35.0,160.22,Teslim Edildi
+KG100647,2025-10-12 04:00,Hızlı Kargo,Ankara,Trabzon,7.7,31.0,204.79,Teslim Edildi
+KG100648,2025-07-09 03:00,Yurtiçi Dağıtım,Ankara,İzmir,4.2,36.0,153.74,Teslim Edildi
+KG100649,2025-07-24 13:00,Yurtiçi Dağıtım,Bursa,Van,4.9,19.0,158.15,Teslim Edildi
+KG100650,2025-02-07 23:00,Yurtiçi Dağıtım,İzmir,Trabzon,1.9,16.0,109.57,Teslim Edildi
+KG100651,2025-03-26 19:00,Anadolu Lojistik,İzmir,İzmir,6.0,27.0,169.18,Teslim Edildi
+KG100652,2025-07-12 04:00,Anadolu Lojistik,İzmir,Van,2.6,28.0,123.27,Teslim Edildi
+KG100653,2025-05-16 07:00,Anadolu Lojistik,Ankara,Erzurum,2.5,46.0,112.88,Teslim Edildi
+KG100654,2025-06-16 02:00,Hızlı Kargo,İstanbul,Van,9.8,,255.96,Yolda
+KG100655,2025-09-08 02:00,Yurtiçi Dağıtım,İstanbul,Van,6.3,11.0,184.9,Teslim Edildi
+KG100656,2025-06-13 23:00,Hızlı Kargo,İstanbul,Trabzon,0.7,95.0,86.41,Teslim Edildi
+KG100657,2025-05-22 19:00,Hızlı Kargo,Ankara,Erzurum,6.6,15.0,193.7,Teslim Edildi
+KG100658,2025-07-12 16:00,Hızlı Kargo,Ankara,Erzurum,6.7,16.0,198.78,Teslim Edildi
+KG100659,2025-05-04 23:00,Yurtiçi Dağıtım,Ankara,Antalya,4.6,80.0,143.64,Teslim Edildi
+KG100660,2025-09-27 17:00,Hızlı Kargo,Ankara,İstanbul,3.9,,144.94,İade
+KG100661,2025-04-11 01:00,Kuzey Ekspres,İzmir,İzmir,13.7,56.0,323.09,Teslim Edildi
+KG100662,2025-07-13 11:00,Anadolu Lojistik,İstanbul,Erzurum,1.0,78.0,89.81,Teslim Edildi
+KG100663,2025-01-01 18:00,Kuzey Ekspres,İstanbul,Ankara,8.9,47.0,235.69,Teslim Edildi
+KG100664,2025-10-22 13:00,Kuzey Ekspres,Trabzon,Van,1.3,32.0,93.26,Teslim Edildi
+KG100665,2025-01-13 14:00,Yurtiçi Dağıtım,Bursa,Trabzon,12.1,,286.62,Yolda
+KG100666,2025-04-04 13:00,Hızlı Kargo,İstanbul,İzmir,2.5,18.0,115.78,Teslim Edildi
+KG100667,2025-06-05 19:00,Kuzey Ekspres,İzmir,Van,5.7,36.0,162.91,Teslim Edildi
+KG100668,2025-09-13 19:00,Hızlı Kargo,İzmir,Van,11.0,28.0,266.78,Teslim Edildi
+KG100669,2025-09-27 13:00,Anadolu Lojistik,İzmir,Trabzon,2.0,15.0,106.66,Teslim Edildi
+KG100670,2025-01-01 22:00,Yurtiçi Dağıtım,İstanbul,İzmir,0.3,39.0,81.79,Teslim Edildi
+KG100671,2025-03-28 23:00,Kuzey Ekspres,Trabzon,Erzurum,0.8,,75.63,Kayıp
+KG100672,2025-07-21 06:00,Kuzey Ekspres,İstanbul,Ankara,1.3,48.0,86.96,Teslim Edildi
+KG100673,2025-04-22 03:00,Hızlı Kargo,İstanbul,İzmir,1.1,14.0,92.3,Teslim Edildi
+KG100674,2025-04-13 07:00,Yurtiçi Dağıtım,İstanbul,Trabzon,3.1,,122.98,İade
+KG100675,2025-10-23 02:00,Hızlı Kargo,Trabzon,İstanbul,2.4,12.0,117.42,Teslim Edildi
+KG100676,2025-10-24 11:00,Yurtiçi Dağıtım,İstanbul,İzmir,2.2,48.0,117.25,Teslim Edildi
+KG100677,2025-02-13 17:00,Yurtiçi Dağıtım,İstanbul,Antalya,9.4,18.0,235.75,Teslim Edildi
+KG100678,2025-08-01 07:00,Yurtiçi Dağıtım,İstanbul,Trabzon,6.6,20.0,184.98,Teslim Edildi
+KG100679,2025-06-16 06:00,Kuzey Ekspres,Ankara,Erzurum,2.1,68.0,105.69,Teslim Edildi
+KG100680,2025-01-14 22:00,Anadolu Lojistik,İzmir,Erzurum,5.2,12.0,164.54,Teslim Edildi
+KG100681,2025-01-23 13:00,Yurtiçi Dağıtım,Ankara,Erzurum,4.3,66.0,139.32,Teslim Edildi
+KG100682,2025-06-16 00:00,Yurtiçi Dağıtım,İstanbul,Van,2.4,22.0,106.86,Teslim Edildi
+KG100683,2025-08-22 15:00,Yurtiçi Dağıtım,İstanbul,Trabzon,5.6,,173.05,Kayıp
+KG100684,2025-05-22 15:00,Kuzey Ekspres,Ankara,Erzurum,0.4,,75.92,Kayıp
+KG100685,2025-02-03 11:00,Hızlı Kargo,Trabzon,Erzurum,7.7,71.0,204.66,Teslim Edildi
+KG100686,2025-03-27 23:00,Hızlı Kargo,İzmir,Trabzon,3.8,41.0,130.02,Teslim Edildi
+KG100687,2025-10-04 23:00,Kuzey Ekspres,Ankara,Ankara,3.1,37.0,122.96,Teslim Edildi
+KG100688,2025-03-10 16:00,Yurtiçi Dağıtım,İzmir,Ankara,3.2,,126.54,İade
+KG100689,2025-07-03 19:00,Hızlı Kargo,Trabzon,İstanbul,4.1,,138.51,Yolda
+KG100690,2025-05-28 16:00,Yurtiçi Dağıtım,Trabzon,Erzurum,2.7,35.0,125.48,Teslim Edildi
+KG100691,2025-10-16 17:00,Yurtiçi Dağıtım,İzmir,Ankara,3.9,65.0,145.7,Teslim Edildi
+KG100692,2025-02-03 10:00,Hızlı Kargo,İstanbul,Ankara,8.3,,222.14,Yolda
+KG100693,2025-10-21 10:00,Hızlı Kargo,Bursa,Antalya,7.2,31.0,199.57,Teslim Edildi
+KG100694,2025-04-14 07:00,Hızlı Kargo,Ankara,Van,3.0,33.0,125.91,Teslim Edildi
+KG100695,2025-08-15 04:00,Yurtiçi Dağıtım,Ankara,Van,3.4,31.0,138.42,Teslim Edildi
+KG100696,2025-07-26 14:00,Yurtiçi Dağıtım,İstanbul,Trabzon,4.1,29.0,138.35,Teslim Edildi
+KG100697,2025-04-27 20:00,Hızlı Kargo,İstanbul,Ankara,6.2,35.0,185.97,Teslim Edildi
+KG100698,2025-06-30 04:00,Anadolu Lojistik,İzmir,Trabzon,12.0,32.0,286.73,Teslim Edildi
+KG100699,2025-10-02 04:00,Yurtiçi Dağıtım,İzmir,İzmir,5.5,66.0,170.01,Teslim Edildi
+KG100700,2025-09-10 03:00,Hızlı Kargo,İzmir,Antalya,2.4,23.0,105.6,Teslim Edildi
+KG100701,2025-06-24 02:00,Anadolu Lojistik,İstanbul,Ankara,3.7,28.0,141.77,Teslim Edildi
+KG100702,2025-07-16 05:00,Yurtiçi Dağıtım,Bursa,İzmir,8.5,12.0,216.01,Teslim Edildi
+KG100703,2025-01-26 09:00,Yurtiçi Dağıtım,İstanbul,İzmir,1.6,23.0,90.05,Teslim Edildi
+KG100704,2025-07-13 11:00,Yurtiçi Dağıtım,Ankara,Antalya,3.0,31.0,120.43,Teslim Edildi
+KG100705,2025-03-04 23:00,Anadolu Lojistik,Ankara,İstanbul,1.3,35.0,90.76,Teslim Edildi
+KG100706,2025-09-30 18:00,Hızlı Kargo,Trabzon,Antalya,3.4,46.0,131.19,Teslim Edildi
+KG100707,2025-03-25 03:00,Anadolu Lojistik,İzmir,Van,5.2,17.0,168.94,Teslim Edildi
+KG100708,2025-10-25 14:00,Yurtiçi Dağıtım,Bursa,İstanbul,10.4,,259.33,Yolda
+KG100709,2025-01-14 03:00,Yurtiçi Dağıtım,İstanbul,İzmir,3.6,69.0,143.8,Teslim Edildi
+KG100710,2025-06-03 12:00,Yurtiçi Dağıtım,Trabzon,Antalya,3.8,,138.67,Kayıp
+KG100711,2025-10-20 03:00,Anadolu Lojistik,İstanbul,Ankara,1.2,18.0,100.6,Teslim Edildi
+KG100712,2025-03-21 19:00,Yurtiçi Dağıtım,İzmir,Ankara,10.8,14.0,270.94,Teslim Edildi
+KG100713,2025-03-10 06:00,Anadolu Lojistik,İstanbul,İstanbul,5.3,47.0,173.18,Teslim Edildi
+KG100714,2025-08-10 22:00,Anadolu Lojistik,Ankara,Erzurum,4.9,21.0,149.13,Teslim Edildi
+KG100715,2025-05-06 05:00,Kuzey Ekspres,İzmir,Antalya,3.0,26.0,133.06,Teslim Edildi
+KG100716,2025-01-02 17:00,Yurtiçi Dağıtım,İzmir,Van,2.1,,100.68,Yolda
+KG100717,2025-01-13 23:00,Hızlı Kargo,Trabzon,Antalya,7.8,,203.42,İade
+KG100718,2025-02-27 22:00,Anadolu Lojistik,İstanbul,Ankara,9.0,16.0,239.7,Teslim Edildi
+KG100719,2025-01-15 02:00,Kuzey Ekspres,İstanbul,Antalya,7.3,61.0,197.36,Teslim Edildi
+KG100720,2025-05-11 00:00,Yurtiçi Dağıtım,Ankara,İzmir,4.3,79.0,150.31,Teslim Edildi
+KG100721,2025-02-14 20:00,Yurtiçi Dağıtım,İzmir,Van,4.4,18.0,151.64,Teslim Edildi
+KG100722,2025-09-05 05:00,Yurtiçi Dağıtım,İzmir,Erzurum,1.8,30.0,94.2,Teslim Edildi
+KG100723,2025-01-23 13:00,Hızlı Kargo,İstanbul,Trabzon,3.5,29.0,124.16,Teslim Edildi
+KG100724,2025-07-24 21:00,Yurtiçi Dağıtım,İstanbul,Antalya,7.6,30.0,204.79,Teslim Edildi
+KG100725,2025-04-05 17:00,Anadolu Lojistik,Bursa,Erzurum,3.7,46.0,132.66,Teslim Edildi
+KG100726,2025-03-22 19:00,Hızlı Kargo,Bursa,İzmir,7.6,17.0,197.47,Teslim Edildi
+KG100727,2025-07-12 08:00,Yurtiçi Dağıtım,İstanbul,Ankara,6.5,,180.75,Yolda
+KG100728,2025-08-25 09:00,Kuzey Ekspres,İstanbul,Antalya,3.0,60.0,124.26,Teslim Edildi
+KG100729,2025-05-22 02:00,Yurtiçi Dağıtım,İzmir,Van,1.6,23.0,100.4,Teslim Edildi
+KG100730,2025-01-07 10:00,Hızlı Kargo,İstanbul,Ankara,1.2,16.0,88.38,Teslim Edildi
+KG100731,2025-02-15 02:00,Kuzey Ekspres,İzmir,İstanbul,12.1,16.0,279.88,Teslim Edildi
+KG100732,2025-09-08 11:00,Yurtiçi Dağıtım,İstanbul,Erzurum,14.5,,338.91,Yolda
+KG100733,2025-07-17 23:00,Anadolu Lojistik,Ankara,İzmir,4.3,36.0,152.57,Teslim Edildi
+KG100734,2025-05-29 04:00,Yurtiçi Dağıtım,Trabzon,Trabzon,3.7,36.0,143.05,Teslim Edildi
+KG100735,2025-04-27 19:00,Yurtiçi Dağıtım,Ankara,Erzurum,4.8,73.0,159.87,Teslim Edildi
+KG100736,2025-10-25 00:00,Kuzey Ekspres,İstanbul,İzmir,3.4,,130.94,Kayıp
+KG100737,2025-01-06 13:00,Yurtiçi Dağıtım,Ankara,Trabzon,4.2,24.0,149.22,Teslim Edildi
+KG100738,2025-03-21 19:00,Anadolu Lojistik,Bursa,Trabzon,1.1,47.0,95.25,Teslim Edildi
+KG100739,2025-05-24 13:00,Anadolu Lojistik,İstanbul,Antalya,4.5,32.0,148.57,Teslim Edildi
+KG100740,2025-06-25 05:00,Yurtiçi Dağıtım,Trabzon,Ankara,18.8,,399.24,İade
+KG100741,2025-02-05 02:00,Kuzey Ekspres,Trabzon,Van,3.2,52.0,125.94,Teslim Edildi
+KG100742,2025-09-12 00:00,Hızlı Kargo,Ankara,İstanbul,11.9,29.0,274.38,Teslim Edildi
+KG100743,2025-05-09 06:00,Hızlı Kargo,İstanbul,Erzurum,2.5,15.0,111.1,Teslim Edildi
+KG100744,2025-06-16 06:00,Kuzey Ekspres,İzmir,Erzurum,2.7,,122.56,Kayıp
+KG100745,2025-06-24 17:00,Anadolu Lojistik,İstanbul,Van,3.4,9.0,141.17,Teslim Edildi
+KG100746,2025-10-07 10:00,Hızlı Kargo,Ankara,Van,7.7,7.0,215.14,Teslim Edildi
+KG100747,2025-07-30 07:00,Hızlı Kargo,Ankara,Ankara,8.4,62.0,217.35,Teslim Edildi
+KG100748,2025-04-07 00:00,Hızlı Kargo,Ankara,Van,9.3,68.0,228.87,Teslim Edildi
+KG100749,2025-10-01 21:00,Kuzey Ekspres,İstanbul,Erzurum,6.3,63.0,192.45,Teslim Edildi
+KG100750,2025-03-11 07:00,Kuzey Ekspres,Bursa,Trabzon,1.2,34.0,84.51,Teslim Edildi
+KG100751,2025-09-06 03:00,Anadolu Lojistik,İzmir,Erzurum,0.7,,77.94,Yolda
+KG100752,2025-01-16 15:00,Anadolu Lojistik,İstanbul,Van,1.9,54.0,110.98,Teslim Edildi
+KG100753,2025-04-25 14:00,Yurtiçi Dağıtım,İstanbul,İzmir,11.5,106.0,269.59,Teslim Edildi
+KG100754,2025-09-19 05:00,Yurtiçi Dağıtım,İstanbul,Ankara,1.4,6.0,94.72,Teslim Edildi
+KG100755,2025-06-12 16:00,Hızlı Kargo,İstanbul,Trabzon,2.4,28.0,115.92,Teslim Edildi
+KG100756,2025-02-28 10:00,Yurtiçi Dağıtım,Ankara,Van,2.2,8.0,107.12,Teslim Edildi
+KG100757,2025-06-15 02:00,Yurtiçi Dağıtım,Ankara,İzmir,3.9,39.0,142.63,Teslim Edildi
+KG100758,2025-01-23 10:00,Anadolu Lojistik,İstanbul,Van,12.8,40.0,292.36,Teslim Edildi
+KG100759,2025-10-12 10:00,Anadolu Lojistik,İstanbul,İstanbul,4.7,29.0,164.15,Teslim Edildi
+KG100760,2025-04-02 21:00,Hızlı Kargo,İstanbul,Ankara,3.3,23.0,138.49,Teslim Edildi
+KG100761,2025-01-30 18:00,Yurtiçi Dağıtım,İzmir,İstanbul,10.1,44.0,250.55,Teslim Edildi
+KG100762,2025-10-02 12:00,Kuzey Ekspres,İzmir,Van,11.6,64.0,280.77,Teslim Edildi
+KG100763,2025-09-23 11:00,Yurtiçi Dağıtım,Trabzon,Ankara,3.3,13.0,131.75,Teslim Edildi
+KG100764,2025-09-01 12:00,Hızlı Kargo,Ankara,İstanbul,6.1,,176.07,Yolda
+KG100765,2025-02-20 11:00,Anadolu Lojistik,İstanbul,Antalya,7.0,13.0,186.35,Teslim Edildi
+KG100766,2025-05-23 07:00,Yurtiçi Dağıtım,İzmir,Van,2.3,39.0,101.46,Teslim Edildi
+KG100767,2025-10-13 14:00,Yurtiçi Dağıtım,İstanbul,Erzurum,3.6,17.0,132.25,Teslim Edildi
+KG100768,2025-10-10 01:00,Kuzey Ekspres,İstanbul,Trabzon,6.0,85.0,186.8,Teslim Edildi
+KG100769,2025-07-26 16:00,Hızlı Kargo,İzmir,Van,7.9,70.0,205.62,Teslim Edildi
+KG100770,2025-01-26 14:00,Kuzey Ekspres,Ankara,Trabzon,6.4,39.0,177.06,Teslim Edildi
+KG100771,2025-05-09 10:00,Yurtiçi Dağıtım,İzmir,Trabzon,7.8,,209.09,İade
+KG100772,2025-08-24 02:00,Hızlı Kargo,Ankara,Van,9.2,19.0,235.6,Teslim Edildi
+KG100773,2025-10-25 17:00,Kuzey Ekspres,İstanbul,Erzurum,4.2,26.0,138.03,Teslim Edildi
+KG100774,2025-06-06 12:00,Hızlı Kargo,Ankara,İstanbul,1.6,70.0,89.63,Teslim Edildi
+KG100775,2025-04-13 08:00,Kuzey Ekspres,İstanbul,Antalya,6.9,58.0,189.96,Teslim Edildi
+KG100776,2025-01-24 08:00,Hızlı Kargo,İzmir,İstanbul,1.5,,105.77,Yolda
+KG100777,2025-09-19 00:00,Anadolu Lojistik,Bursa,İzmir,3.5,,125.13,Kayıp
+KG100778,2025-10-23 03:00,Hızlı Kargo,Trabzon,İzmir,0.5,,79.28,Yolda
+KG100779,2025-10-10 10:00,Anadolu Lojistik,İstanbul,Antalya,3.3,,120.45,Yolda
+KG100780,2025-02-09 05:00,Anadolu Lojistik,İzmir,İzmir,10.7,24.0,270.13,Teslim Edildi
+KG100781,2025-04-07 13:00,Hızlı Kargo,Trabzon,Erzurum,4.0,40.0,138.88,Teslim Edildi
+KG100782,2025-05-28 23:00,Kuzey Ekspres,İstanbul,Erzurum,3.3,66.0,139.08,Teslim Edildi
+KG100783,2025-08-07 19:00,Anadolu Lojistik,İzmir,Ankara,1.8,24.0,99.34,Teslim Edildi
+KG100784,2025-03-14 07:00,Hızlı Kargo,Bursa,Ankara,2.5,,110.56,İade
+KG100785,2025-05-09 07:00,Anadolu Lojistik,İstanbul,Van,5.7,26.0,170.61,Teslim Edildi
+KG100786,2025-05-08 07:00,Yurtiçi Dağıtım,Bursa,Antalya,6.2,56.0,190.24,Teslim Edildi
+KG100787,2025-09-19 03:00,Kuzey Ekspres,İstanbul,İzmir,0.7,63.0,82.39,Teslim Edildi
+KG100788,2025-05-06 11:00,Hızlı Kargo,İstanbul,Erzurum,6.5,37.0,187.54,Teslim Edildi
+KG100789,2025-05-31 11:00,Hızlı Kargo,İzmir,Erzurum,5.9,11.0,173.87,Teslim Edildi
+KG100790,2025-09-14 21:00,Anadolu Lojistik,Trabzon,İzmir,4.3,27.0,148.27,Teslim Edildi
+KG100791,2025-01-05 04:00,Anadolu Lojistik,Trabzon,Antalya,7.0,21.0,202.3,Teslim Edildi
+KG100792,2025-09-20 00:00,Kuzey Ekspres,İstanbul,Antalya,9.8,42.0,252.02,Teslim Edildi
+KG100793,2025-08-29 01:00,Yurtiçi Dağıtım,İstanbul,İstanbul,3.8,29.0,136.69,Teslim Edildi
+KG100794,2025-01-23 17:00,Yurtiçi Dağıtım,Trabzon,Van,3.6,18.0,137.11,Teslim Edildi
+KG100795,2025-07-28 06:00,Kuzey Ekspres,İstanbul,Ankara,13.5,44.0,317.06,Teslim Edildi
+KG100796,2025-07-05 18:00,Kuzey Ekspres,İzmir,Antalya,6.5,43.0,189.92,Teslim Edildi
+KG100797,2025-09-11 21:00,Anadolu Lojistik,İzmir,İstanbul,2.5,28.0,109.76,Teslim Edildi
+KG100798,2025-03-19 20:00,Yurtiçi Dağıtım,İstanbul,Antalya,6.7,80.0,184.52,Teslim Edildi
+KG100799,2025-08-14 11:00,Yurtiçi Dağıtım,Bursa,Ankara,6.4,,193.1,Kayıp
+KG100800,2025-06-26 22:00,Hızlı Kargo,İstanbul,Ankara,7.9,34.0,204.81,Teslim Edildi
+KG100801,2025-09-21 05:00,Hızlı Kargo,İstanbul,Antalya,11.5,76.0,268.83,Teslim Edildi
+KG100802,2025-07-24 16:00,Kuzey Ekspres,İstanbul,İzmir,5.6,65.0,162.93,Teslim Edildi
+KG100803,2025-10-12 16:00,Anadolu Lojistik,İstanbul,İstanbul,1.7,28.0,90.77,Teslim Edildi
+KG100804,2025-04-11 16:00,Hızlı Kargo,Ankara,Antalya,4.1,33.0,149.94,Teslim Edildi
+KG100805,2025-07-06 20:00,Anadolu Lojistik,İstanbul,Van,2.2,61.0,110.02,Teslim Edildi
+KG100806,2025-09-27 13:00,Kuzey Ekspres,Ankara,Antalya,3.5,30.0,125.3,Teslim Edildi
+KG100807,2025-08-28 00:00,Kuzey Ekspres,İzmir,Van,2.7,42.0,122.72,Teslim Edildi
+KG100808,2025-03-03 12:00,Anadolu Lojistik,İstanbul,Trabzon,2.4,136.0,113.28,Teslim Edildi
+KG100809,2025-07-22 18:00,Yurtiçi Dağıtım,İstanbul,Ankara,18.2,23.0,389.48,Teslim Edildi
+KG100810,2025-06-29 14:00,Kuzey Ekspres,İstanbul,Van,2.4,49.0,108.82,Teslim Edildi
+KG100811,2025-08-03 07:00,Kuzey Ekspres,İzmir,Antalya,3.7,53.0,136.09,Teslim Edildi
+KG100812,2025-08-05 21:00,Hızlı Kargo,Trabzon,Erzurum,2.5,,111.16,Yolda
+KG100813,2025-07-05 13:00,Kuzey Ekspres,İzmir,Erzurum,0.2,56.0,73.21,Teslim Edildi
+KG100814,2025-01-20 04:00,Yurtiçi Dağıtım,İzmir,Erzurum,2.0,13.0,99.06,Teslim Edildi
+KG100815,2025-06-23 06:00,Hızlı Kargo,İzmir,Ankara,1.5,30.0,102.79,Teslim Edildi
+KG100816,2025-06-05 16:00,Hızlı Kargo,İzmir,Van,2.0,,100.48,Yolda
+KG100817,2025-09-20 05:00,Kuzey Ekspres,İstanbul,Erzurum,1.6,50.0,92.16,Teslim Edildi
+KG100818,2025-05-26 07:00,Anadolu Lojistik,İstanbul,Ankara,6.4,24.0,186.03,Teslim Edildi
+KG100819,2025-09-16 00:00,Anadolu Lojistik,İstanbul,Trabzon,2.3,23.0,120.38,Teslim Edildi
+KG100820,2025-06-21 13:00,Anadolu Lojistik,İstanbul,İzmir,1.9,24.0,101.62,Teslim Edildi
+KG100821,2025-09-12 14:00,Kuzey Ekspres,İstanbul,İzmir,5.2,71.0,167.13,Teslim Edildi
+KG100822,2025-03-18 01:00,Anadolu Lojistik,İstanbul,Antalya,0.6,14.0,81.07,Teslim Edildi
+KG100823,2025-08-22 16:00,Yurtiçi Dağıtım,Trabzon,Antalya,12.2,26.0,289.75,Teslim Edildi
+KG100824,2025-01-23 16:00,Yurtiçi Dağıtım,İstanbul,Ankara,1.7,15.0,93.67,Teslim Edildi
+KG100825,2025-05-16 11:00,Yurtiçi Dağıtım,Ankara,Erzurum,14.0,29.0,318.69,Teslim Edildi
+KG100826,2025-06-16 06:00,Kuzey Ekspres,Ankara,Ankara,2.8,,118.64,Yolda
+KG100827,2025-03-05 21:00,Kuzey Ekspres,İstanbul,İstanbul,4.6,21.0,154.98,Teslim Edildi
+KG100828,2025-01-08 23:00,Anadolu Lojistik,İstanbul,İstanbul,5.4,17.0,161.25,Teslim Edildi
+KG100829,2025-08-29 05:00,Yurtiçi Dağıtım,İzmir,İstanbul,9.5,11.0,232.0,Teslim Edildi
+KG100830,2025-08-09 13:00,Yurtiçi Dağıtım,İstanbul,Van,7.1,39.0,190.98,Teslim Edildi
+KG100831,2025-08-26 07:00,Yurtiçi Dağıtım,İstanbul,Van,6.4,27.0,186.64,Teslim Edildi
+KG100832,2025-10-18 22:00,Kuzey Ekspres,İzmir,Antalya,6.2,43.0,187.93,Teslim Edildi
+KG100833,2025-07-31 06:00,Hızlı Kargo,İstanbul,İzmir,2.2,40.0,104.74,Teslim Edildi
+KG100834,2025-04-13 22:00,Anadolu Lojistik,İzmir,Erzurum,4.0,31.0,138.91,Teslim Edildi
+KG100835,2025-10-27 08:00,Hızlı Kargo,İstanbul,Van,5.4,32.0,168.53,Teslim Edildi
+KG100836,2025-05-07 15:00,Kuzey Ekspres,İstanbul,İzmir,4.0,72.0,145.61,Teslim Edildi
+KG100837,2025-06-05 23:00,Hızlı Kargo,İstanbul,İzmir,6.5,21.0,177.26,Teslim Edildi
+KG100838,2025-04-13 06:00,Hızlı Kargo,İzmir,Antalya,3.3,47.0,138.55,Teslim Edildi
+KG100839,2025-04-17 02:00,Kuzey Ekspres,İzmir,İstanbul,3.1,,129.14,İade
+KG100840,2025-04-12 11:00,Yurtiçi Dağıtım,Trabzon,Antalya,2.0,,110.92,Yolda
+KG100841,2025-01-31 22:00,Kuzey Ekspres,Trabzon,Erzurum,2.8,31.0,115.04,Teslim Edildi
+KG100842,2025-05-26 06:00,Hızlı Kargo,Trabzon,Antalya,0.2,,67.35,İade
+KG100843,2025-07-20 14:00,Kuzey Ekspres,İstanbul,Trabzon,10.3,45.0,254.03,Teslim Edildi
+KG100844,2025-09-02 15:00,Kuzey Ekspres,Bursa,Trabzon,2.2,58.0,105.05,Teslim Edildi
+KG100845,2025-07-10 14:00,Hızlı Kargo,Bursa,Van,4.4,50.0,147.11,Teslim Edildi
+KG100846,2025-05-25 07:00,Yurtiçi Dağıtım,Ankara,İzmir,6.5,57.0,183.11,Teslim Edildi
+KG100847,2025-04-30 10:00,Kuzey Ekspres,Trabzon,İzmir,3.4,60.0,133.26,Teslim Edildi
+KG100848,2025-10-06 04:00,Kuzey Ekspres,Ankara,Antalya,2.8,,126.0,İade
+KG100849,2025-02-10 03:00,Hızlı Kargo,İstanbul,İzmir,2.0,12.0,96.83,Teslim Edildi
+KG100850,2025-05-12 02:00,Yurtiçi Dağıtım,Ankara,İzmir,6.3,22.0,184.08,Teslim Edildi
+KG100851,2025-03-02 02:00,Yurtiçi Dağıtım,İstanbul,Erzurum,1.9,66.0,94.67,Teslim Edildi
+KG100852,2025-08-12 23:00,Hızlı Kargo,Ankara,İstanbul,3.4,74.0,129.91,Teslim Edildi
+KG100853,2025-08-13 13:00,Hızlı Kargo,İzmir,Erzurum,4.0,33.0,140.07,Teslim Edildi
+KG100854,2025-03-13 23:00,Yurtiçi Dağıtım,İstanbul,İstanbul,6.2,27.0,174.45,Teslim Edildi
+KG100855,2025-06-25 18:00,Kuzey Ekspres,İstanbul,Erzurum,6.5,74.0,195.58,Teslim Edildi
+KG100856,2025-03-29 14:00,Hızlı Kargo,Ankara,İzmir,6.3,17.0,178.49,Teslim Edildi
+KG100857,2025-07-12 08:00,Kuzey Ekspres,İstanbul,Antalya,13.6,38.0,308.45,Teslim Edildi
+KG100858,2025-07-25 04:00,Hızlı Kargo,İzmir,Erzurum,3.2,48.0,129.06,Teslim Edildi
+KG100859,2025-09-13 05:00,Anadolu Lojistik,İstanbul,Antalya,2.4,39.0,115.61,Teslim Edildi
+KG100860,2025-05-29 07:00,Hızlı Kargo,Ankara,Erzurum,0.6,7.0,78.2,Teslim Edildi
+KG100861,2025-03-11 07:00,Hızlı Kargo,İstanbul,Van,2.9,24.0,120.99,Teslim Edildi
+KG100862,2025-10-18 22:00,Kuzey Ekspres,Trabzon,Ankara,1.2,55.0,98.93,Teslim Edildi
+KG100863,2025-04-28 03:00,Anadolu Lojistik,Bursa,Antalya,4.6,,147.56,Yolda
+KG100864,2025-01-16 06:00,Hızlı Kargo,Trabzon,Trabzon,4.6,15.0,162.35,Teslim Edildi
+KG100865,2025-08-14 05:00,Yurtiçi Dağıtım,Trabzon,Ankara,3.0,45.0,118.78,Teslim Edildi
+KG100866,2025-01-28 07:00,Kuzey Ekspres,Trabzon,İzmir,3.6,15.0,141.36,Teslim Edildi
+KG100867,2025-06-01 03:00,Yurtiçi Dağıtım,İstanbul,Erzurum,6.2,58.0,175.83,Teslim Edildi
+KG100868,2025-10-19 01:00,Anadolu Lojistik,İstanbul,Van,0.9,24.0,82.26,Teslim Edildi
+KG100869,2025-01-21 10:00,Hızlı Kargo,Ankara,Ankara,3.7,,132.98,Kayıp
+KG100870,2025-06-24 11:00,Hızlı Kargo,Ankara,Ankara,3.8,49.0,134.0,Teslim Edildi
+KG100871,2025-01-19 06:00,Kuzey Ekspres,Bursa,Ankara,9.2,31.0,236.03,Teslim Edildi
+KG100872,2025-01-21 19:00,Anadolu Lojistik,İstanbul,Ankara,2.1,46.0,114.91,Teslim Edildi
+KG100873,2025-06-16 11:00,Yurtiçi Dağıtım,Bursa,İstanbul,7.7,12.0,213.41,Teslim Edildi
+KG100874,2025-04-02 20:00,Yurtiçi Dağıtım,Trabzon,Trabzon,10.9,28.0,275.05,Teslim Edildi
+KG100875,2025-09-08 23:00,Kuzey Ekspres,İstanbul,Van,10.5,,251.89,Yolda
+KG100876,2025-09-17 10:00,Hızlı Kargo,İstanbul,Antalya,2.2,17.0,113.09,Teslim Edildi
+KG100877,2025-08-23 10:00,Kuzey Ekspres,İstanbul,Antalya,1.3,31.0,101.46,Teslim Edildi
+KG100878,2025-02-21 06:00,Yurtiçi Dağıtım,Trabzon,Erzurum,0.4,38.0,87.13,Teslim Edildi
+KG100879,2025-04-26 06:00,Anadolu Lojistik,Ankara,Van,5.8,27.0,176.02,Teslim Edildi
+KG100880,2025-03-29 12:00,Anadolu Lojistik,İstanbul,Ankara,2.3,5.0,101.94,Teslim Edildi
+KG100881,2025-08-09 18:00,Kuzey Ekspres,Ankara,İstanbul,6.9,49.0,193.32,Teslim Edildi
+KG100882,2025-02-01 15:00,Hızlı Kargo,İstanbul,İzmir,5.5,42.0,176.33,Teslim Edildi
+KG100883,2025-05-19 01:00,Yurtiçi Dağıtım,İstanbul,İzmir,2.1,15.0,108.21,Teslim Edildi
+KG100884,2025-06-02 21:00,Hızlı Kargo,Bursa,İzmir,8.4,42.0,213.79,Teslim Edildi
+KG100885,2025-06-05 17:00,Anadolu Lojistik,İzmir,İstanbul,5.7,44.0,178.61,Teslim Edildi
+KG100886,2025-07-09 23:00,Kuzey Ekspres,İzmir,İstanbul,5.8,,179.95,Yolda
+KG100887,2025-04-30 15:00,Anadolu Lojistik,Ankara,İstanbul,2.5,25.0,116.84,Teslim Edildi
+KG100888,2025-04-09 03:00,Kuzey Ekspres,İstanbul,Trabzon,9.1,37.0,231.91,Teslim Edildi
+KG100889,2025-03-17 04:00,Hızlı Kargo,İstanbul,İstanbul,3.4,43.0,137.05,Teslim Edildi
+KG100890,2025-04-18 16:00,Anadolu Lojistik,İstanbul,Erzurum,4.7,51.0,146.78,Teslim Edildi
+KG100891,2025-04-27 07:00,Hızlı Kargo,İstanbul,Van,2.0,30.0,103.18,Teslim Edildi
+KG100892,2025-05-09 17:00,Kuzey Ekspres,Ankara,İstanbul,2.0,,100.72,Yolda
+KG100893,2025-07-03 14:00,Yurtiçi Dağıtım,Ankara,Van,2.2,30.0,116.46,Teslim Edildi
+KG100894,2025-08-10 11:00,Kuzey Ekspres,Ankara,İzmir,10.8,66.0,273.86,Teslim Edildi
+KG100895,2025-03-12 13:00,Yurtiçi Dağıtım,Bursa,Van,9.8,62.0,252.11,Teslim Edildi
+KG100896,2025-01-06 01:00,Kuzey Ekspres,İstanbul,Van,5.1,28.0,155.69,Teslim Edildi
+KG100897,2025-03-10 23:00,Kuzey Ekspres,İzmir,Antalya,2.0,38.0,98.03,Teslim Edildi
+KG100898,2025-08-22 03:00,Anadolu Lojistik,Ankara,Erzurum,11.3,25.0,272.23,Teslim Edildi
+KG100899,2025-02-18 00:00,Anadolu Lojistik,Bursa,Erzurum,1.4,22.0,89.68,Teslim Edildi
+KG100900,2025-05-20 11:00,Hızlı Kargo,Bursa,Van,3.1,,121.12,İade
+KG100901,2025-08-14 04:00,Yurtiçi Dağıtım,Ankara,İzmir,2.0,31.0,107.79,Teslim Edildi
+KG100902,2025-02-15 01:00,Anadolu Lojistik,İstanbul,Trabzon,1.3,72.0,97.28,Teslim Edildi
+KG100903,2025-09-24 01:00,Hızlı Kargo,Ankara,Van,1.0,20.0,87.14,Teslim Edildi
+KG100904,2025-01-11 12:00,Kuzey Ekspres,İzmir,Ankara,9.9,76.0,252.57,Teslim Edildi
+KG100905,2025-06-24 16:00,Anadolu Lojistik,İzmir,Van,11.3,,265.24,Yolda
+KG100906,2025-04-17 06:00,Hızlı Kargo,Ankara,Erzurum,1.8,43.0,101.06,Teslim Edildi
+KG100907,2025-05-25 03:00,Yurtiçi Dağıtım,Ankara,İstanbul,2.0,28.0,110.68,Teslim Edildi
+KG100908,2025-03-23 21:00,Yurtiçi Dağıtım,Trabzon,Erzurum,5.2,,162.6,İade
+KG100909,2025-01-17 06:00,Anadolu Lojistik,İstanbul,İstanbul,6.3,23.0,177.64,Teslim Edildi
+KG100910,2025-01-25 07:00,Hızlı Kargo,Ankara,İstanbul,5.7,50.0,163.97,Teslim Edildi
+KG100911,2025-03-27 18:00,Kuzey Ekspres,Ankara,Erzurum,7.9,65.0,204.2,Teslim Edildi
+KG100912,2025-09-07 09:00,Hızlı Kargo,İzmir,İstanbul,3.0,68.0,124.01,Teslim Edildi
+KG100913,2025-01-13 02:00,Anadolu Lojistik,İzmir,Van,6.8,35.0,186.17,Teslim Edildi
+KG100914,2025-10-18 01:00,Kuzey Ekspres,İstanbul,Erzurum,8.4,29.0,212.27,Teslim Edildi
+KG100915,2025-01-19 08:00,Anadolu Lojistik,Ankara,Ankara,4.5,9.0,154.37,Teslim Edildi
+KG100916,2025-01-24 12:00,Yurtiçi Dağıtım,İstanbul,Ankara,2.2,47.0,106.78,Teslim Edildi
+KG100917,2025-03-06 07:00,Anadolu Lojistik,Ankara,Trabzon,6.9,33.0,188.86,Teslim Edildi
+KG100918,2025-08-01 20:00,Kuzey Ekspres,İstanbul,Trabzon,4.0,55.0,142.19,Teslim Edildi
+KG100919,2025-03-27 17:00,Kuzey Ekspres,İstanbul,Erzurum,8.3,53.0,219.97,Teslim Edildi
+KG100920,2025-03-22 17:00,Yurtiçi Dağıtım,İzmir,Van,15.9,6.0,356.21,Teslim Edildi
+KG100921,2025-08-22 01:00,Anadolu Lojistik,Bursa,Ankara,12.9,51.0,311.28,Teslim Edildi
+KG100922,2025-05-07 06:00,Hızlı Kargo,Bursa,Erzurum,3.4,,123.43,Yolda
+KG100923,2025-04-09 23:00,Yurtiçi Dağıtım,İzmir,Erzurum,3.2,86.0,131.15,Teslim Edildi
+KG100924,2025-10-27 11:00,Yurtiçi Dağıtım,İstanbul,İstanbul,4.5,23.0,153.95,Teslim Edildi
+KG100925,2025-02-27 16:00,Kuzey Ekspres,İstanbul,Erzurum,11.6,44.0,276.98,Teslim Edildi
+KG100926,2025-04-22 10:00,Kuzey Ekspres,Bursa,İzmir,1.6,25.0,95.03,Teslim Edildi
+KG100927,2025-09-23 01:00,Anadolu Lojistik,İstanbul,Trabzon,6.7,64.0,190.56,Teslim Edildi
+KG100928,2025-01-06 19:00,Kuzey Ekspres,İstanbul,Van,2.0,46.0,97.24,Teslim Edildi
+KG100929,2025-02-23 02:00,Hızlı Kargo,İzmir,İzmir,1.6,26.0,105.59,Teslim Edildi
+KG100930,2025-04-13 17:00,Kuzey Ekspres,Bursa,Trabzon,4.0,40.0,150.78,Teslim Edildi
+KG100931,2025-05-01 14:00,Kuzey Ekspres,İstanbul,İzmir,6.4,,176.45,İade
+KG100932,2025-01-25 13:00,Anadolu Lojistik,Trabzon,İzmir,6.6,14.0,184.7,Teslim Edildi
+KG100933,2025-05-12 01:00,Hızlı Kargo,İstanbul,Trabzon,6.4,,181.12,Yolda
+KG100934,2025-06-27 10:00,Kuzey Ekspres,İzmir,Van,4.5,59.0,157.49,Teslim Edildi
+KG100935,2025-03-28 23:00,Anadolu Lojistik,İzmir,Erzurum,3.8,54.0,139.22,Teslim Edildi
+KG100936,2025-02-16 09:00,Hızlı Kargo,Ankara,Van,6.2,49.0,174.92,Teslim Edildi
+KG100937,2025-07-31 12:00,Anadolu Lojistik,İzmir,İzmir,6.2,23.0,183.45,Teslim Edildi
+KG100938,2025-05-08 01:00,Kuzey Ekspres,İzmir,Antalya,0.9,78.0,84.74,Teslim Edildi
+KG100939,2025-02-10 23:00,Anadolu Lojistik,Ankara,İstanbul,1.4,20.0,105.1,Teslim Edildi
+KG100940,2025-06-07 15:00,Anadolu Lojistik,İzmir,Antalya,1.6,21.0,98.77,Teslim Edildi
+KG100941,2025-04-03 11:00,Kuzey Ekspres,Trabzon,Van,5.6,45.0,174.88,Teslim Edildi
+KG100942,2025-08-16 10:00,Hızlı Kargo,İstanbul,Trabzon,2.9,31.0,114.32,Teslim Edildi
+KG100943,2025-01-29 09:00,Yurtiçi Dağıtım,İzmir,İstanbul,4.9,27.0,149.84,Teslim Edildi
+KG100944,2025-05-03 02:00,Hızlı Kargo,İstanbul,Van,6.7,24.0,187.27,Teslim Edildi
+KG100945,2025-07-01 16:00,Hızlı Kargo,İzmir,Erzurum,8.5,20.0,224.72,Teslim Edildi
+KG100946,2025-10-05 14:00,Yurtiçi Dağıtım,İstanbul,İzmir,4.7,22.0,157.06,Teslim Edildi
+KG100947,2025-04-16 22:00,Anadolu Lojistik,İstanbul,Ankara,1.5,88.0,100.89,Teslim Edildi
+KG100948,2025-01-02 03:00,Hızlı Kargo,İzmir,Erzurum,0.9,60.0,76.81,Teslim Edildi
+KG100949,2025-02-07 10:00,Yurtiçi Dağıtım,Bursa,Van,7.3,20.0,198.82,Teslim Edildi
+KG100950,2025-08-01 17:00,Hızlı Kargo,Ankara,Erzurum,9.6,28.0,249.95,Teslim Edildi
+KG100951,2025-09-29 04:00,Hızlı Kargo,Ankara,İstanbul,2.0,16.0,108.1,Teslim Edildi
+KG100952,2025-02-11 01:00,Kuzey Ekspres,Ankara,Antalya,2.0,57.0,112.02,Teslim Edildi
+KG100953,2025-07-17 23:00,Anadolu Lojistik,Ankara,İzmir,7.8,9.0,203.91,Teslim Edildi
+KG100954,2025-03-24 16:00,Hızlı Kargo,İzmir,Antalya,3.0,9.0,116.72,Teslim Edildi
+KG100955,2025-07-11 10:00,Yurtiçi Dağıtım,İstanbul,Van,7.1,2.0,188.2,Teslim Edildi
+KG100956,2025-04-09 07:00,Kuzey Ekspres,Ankara,Ankara,9.0,44.0,230.22,Teslim Edildi
+KG100957,2025-01-19 10:00,Yurtiçi Dağıtım,İzmir,Van,2.5,57.0,105.82,Teslim Edildi
+KG100958,2025-05-13 11:00,Kuzey Ekspres,İstanbul,İstanbul,6.0,69.0,187.97,Teslim Edildi
+KG100959,2025-07-10 02:00,Hızlı Kargo,İzmir,Erzurum,1.0,26.0,85.95,Teslim Edildi
+KG100960,2025-09-26 08:00,Yurtiçi Dağıtım,Ankara,Antalya,3.2,49.0,137.53,Teslim Edildi
+KG100961,2025-03-19 02:00,Hızlı Kargo,İstanbul,Ankara,4.3,48.0,138.79,Teslim Edildi
+KG100962,2025-08-25 22:00,Hızlı Kargo,İstanbul,Ankara,8.7,12.0,228.49,Teslim Edildi
+KG100963,2025-06-25 08:00,Anadolu Lojistik,İstanbul,Antalya,7.6,49.0,205.65,Teslim Edildi
+KG100964,2025-04-23 02:00,Yurtiçi Dağıtım,İzmir,Trabzon,9.0,52.0,236.94,Teslim Edildi
+KG100965,2025-05-27 18:00,Hızlı Kargo,İstanbul,Trabzon,6.1,92.0,176.61,Teslim Edildi
+KG100966,2025-03-23 04:00,Hızlı Kargo,İzmir,İzmir,5.4,38.0,160.99,Teslim Edildi
+KG100967,2025-03-19 04:00,Anadolu Lojistik,Trabzon,Ankara,5.1,31.0,170.21,Teslim Edildi
+KG100968,2025-02-21 10:00,Kuzey Ekspres,İstanbul,Ankara,5.2,46.0,161.12,Teslim Edildi
+KG100969,2025-02-10 22:00,Kuzey Ekspres,İstanbul,Trabzon,7.0,43.0,202.0,Teslim Edildi
+KG100970,2025-01-20 22:00,Kuzey Ekspres,İstanbul,Van,1.4,30.0,88.06,Teslim Edildi
+KG100971,2025-05-19 18:00,Hızlı Kargo,Ankara,Ankara,5.3,34.0,164.52,Teslim Edildi
+KG100972,2025-04-25 19:00,Anadolu Lojistik,İzmir,Ankara,10.0,102.0,257.82,Teslim Edildi
+KG100973,2025-06-07 08:00,Anadolu Lojistik,İstanbul,Ankara,2.8,,119.64,Yolda
+KG100974,2025-02-21 07:00,Kuzey Ekspres,Trabzon,Trabzon,7.2,,208.31,Yolda
+KG100975,2025-06-07 04:00,Anadolu Lojistik,İzmir,İzmir,5.3,39.0,164.14,Teslim Edildi
+KG100976,2025-10-14 23:00,Kuzey Ekspres,İzmir,Antalya,4.9,46.0,160.81,Teslim Edildi
+KG100977,2025-09-26 04:00,Kuzey Ekspres,İstanbul,İstanbul,7.0,38.0,192.6,Teslim Edildi
+KG100978,2025-01-09 00:00,Anadolu Lojistik,İstanbul,İstanbul,6.6,32.0,190.55,Teslim Edildi
+KG100979,2025-01-24 22:00,Kuzey Ekspres,İstanbul,Trabzon,9.2,59.0,225.83,Teslim Edildi
+KG100980,2025-03-18 19:00,Kuzey Ekspres,Ankara,Antalya,3.5,44.0,135.82,Teslim Edildi
+KG100981,2025-03-21 17:00,Yurtiçi Dağıtım,Bursa,Trabzon,1.7,,94.89,İade
+KG100982,2025-07-07 14:00,Kuzey Ekspres,Bursa,Trabzon,5.9,32.0,166.83,Teslim Edildi
+KG100983,2025-08-08 20:00,Anadolu Lojistik,Trabzon,Van,4.1,,145.64,İade
+KG100984,2025-05-11 10:00,Hızlı Kargo,İzmir,Antalya,3.9,32.0,144.14,Teslim Edildi
+KG100985,2025-06-10 04:00,Kuzey Ekspres,İstanbul,İzmir,3.8,,147.1,Yolda
+KG100986,2025-08-13 07:00,Anadolu Lojistik,Ankara,Antalya,4.8,45.0,158.24,Teslim Edildi
+KG100987,2025-08-02 03:00,Anadolu Lojistik,İzmir,Ankara,7.2,69.0,193.35,Teslim Edildi
+KG100988,2025-03-07 19:00,Anadolu Lojistik,İstanbul,İstanbul,5.7,28.0,165.33,Teslim Edildi
+KG100989,2025-02-08 21:00,Kuzey Ekspres,İzmir,İstanbul,5.3,,164.21,Yolda
+KG100990,2025-03-19 00:00,Anadolu Lojistik,İstanbul,Erzurum,11.8,,285.07,Yolda
+KG100991,2025-03-12 00:00,Anadolu Lojistik,İstanbul,Erzurum,2.7,52.0,126.33,Teslim Edildi
+KG100992,2025-03-14 13:00,Anadolu Lojistik,Ankara,İzmir,3.9,17.0,131.82,Teslim Edildi
+KG100993,2025-09-14 22:00,Kuzey Ekspres,İzmir,İzmir,2.2,23.0,103.59,Teslim Edildi
+KG100994,2025-03-01 18:00,Yurtiçi Dağıtım,İzmir,Trabzon,2.1,17.0,117.56,Teslim Edildi
+KG100995,2025-04-09 23:00,Yurtiçi Dağıtım,İzmir,Trabzon,11.9,23.0,290.89,Teslim Edildi
+KG100996,2025-05-16 05:00,Kuzey Ekspres,İzmir,Trabzon,5.8,40.0,166.56,Teslim Edildi
+KG100997,2025-02-18 09:00,Anadolu Lojistik,Trabzon,İzmir,6.5,5.0,195.56,Teslim Edildi
+KG100998,2025-04-05 00:00,Hızlı Kargo,Bursa,Van,1.8,,100.55,İade
+KG100999,2025-04-20 00:00,Hızlı Kargo,İstanbul,Van,6.6,35.0,190.36,Teslim Edildi
+KG101000,2025-02-03 11:00,Yurtiçi Dağıtım,İzmir,Trabzon,3.0,,127.61,İade
+KG101001,2025-02-03 06:00,Anadolu Lojistik,İstanbul,İzmir,7.1,,197.87,İade
+KG101002,2025-09-23 16:00,Kuzey Ekspres,İstanbul,İstanbul,2.2,53.0,119.32,Teslim Edildi
+KG101003,2025-10-09 06:00,Kuzey Ekspres,İstanbul,İzmir,2.9,38.0,127.86,Teslim Edildi
+KG101004,2025-02-06 08:00,Yurtiçi Dağıtım,İstanbul,İzmir,3.3,23.0,130.77,Teslim Edildi
+KG101005,2025-04-29 09:00,Yurtiçi Dağıtım,Trabzon,Antalya,11.6,40.0,285.94,Teslim Edildi
+KG101006,2025-06-05 05:00,Anadolu Lojistik,Ankara,Van,9.0,83.0,232.56,Teslim Edildi
+KG101007,2025-03-31 09:00,Kuzey Ekspres,İstanbul,İstanbul,10.1,27.0,253.68,Teslim Edildi
+KG101008,2025-07-18 18:00,Anadolu Lojistik,Bursa,Antalya,2.9,32.0,127.03,Teslim Edildi
+KG101009,2025-06-22 04:00,Kuzey Ekspres,Trabzon,Trabzon,6.6,37.0,196.54,Teslim Edildi
+KG101010,2025-02-23 19:00,Kuzey Ekspres,İstanbul,İzmir,2.3,23.0,112.35,Teslim Edildi
+KG101011,2025-07-25 12:00,Yurtiçi Dağıtım,İzmir,İstanbul,7.6,36.0,205.52,Teslim Edildi
+KG101012,2025-04-16 01:00,Anadolu Lojistik,Ankara,İzmir,7.0,16.0,186.16,Teslim Edildi
+KG101013,2025-01-14 14:00,Kuzey Ekspres,İstanbul,Van,2.7,17.0,122.99,Teslim Edildi
+KG101014,2025-08-16 08:00,Anadolu Lojistik,İzmir,Erzurum,3.3,39.0,130.83,Teslim Edildi
+KG101015,2025-07-05 14:00,Yurtiçi Dağıtım,İzmir,Van,6.9,11.0,194.51,Teslim Edildi
+KG101016,2025-08-18 16:00,Yurtiçi Dağıtım,Ankara,Antalya,5.9,35.0,170.16,Teslim Edildi
+KG101017,2025-06-29 13:00,Yurtiçi Dağıtım,İstanbul,Trabzon,1.1,37.0,97.84,Teslim Edildi
+KG101018,2025-06-24 22:00,Anadolu Lojistik,Trabzon,Erzurum,2.3,22.0,103.78,Teslim Edildi
+KG101019,2025-04-21 23:00,Yurtiçi Dağıtım,İzmir,Trabzon,3.3,44.0,121.0,Teslim Edildi
+KG101020,2025-03-23 19:00,Anadolu Lojistik,İzmir,Erzurum,8.6,69.0,226.14,Teslim Edildi
+KG101021,2025-08-29 17:00,Kuzey Ekspres,Trabzon,Van,1.7,79.0,94.89,Teslim Edildi
+KG101022,2025-06-25 07:00,Yurtiçi Dağıtım,Ankara,İstanbul,10.3,,246.28,Yolda
+KG101023,2025-03-28 08:00,Hızlı Kargo,Bursa,Ankara,1.7,21.0,98.45,Teslim Edildi
+KG101024,2025-05-15 11:00,Anadolu Lojistik,İstanbul,İstanbul,4.2,19.0,155.23,Teslim Edildi
+KG101025,2025-07-25 16:00,Anadolu Lojistik,İstanbul,Trabzon,3.2,52.0,121.94,Teslim Edildi
+KG101026,2025-08-03 07:00,Kuzey Ekspres,İzmir,Ankara,1.7,47.0,100.69,Teslim Edildi
+KG101027,2025-10-26 13:00,Anadolu Lojistik,İzmir,Ankara,9.1,45.0,230.12,Teslim Edildi
+KG101028,2025-03-22 01:00,Hızlı Kargo,İzmir,Antalya,5.8,41.0,181.32,Teslim Edildi
+KG101029,2025-08-30 08:00,Yurtiçi Dağıtım,Bursa,Ankara,3.3,34.0,135.1,Teslim Edildi
+KG101030,2025-01-08 20:00,Kuzey Ekspres,Ankara,İzmir,5.1,24.0,153.39,Teslim Edildi
+KG101031,2025-04-08 09:00,Hızlı Kargo,İzmir,Ankara,10.3,17.0,256.42,Teslim Edildi
+KG101032,2025-05-20 06:00,Anadolu Lojistik,Ankara,İstanbul,2.8,87.0,125.74,Teslim Edildi
+KG101033,2025-03-09 13:00,Kuzey Ekspres,Bursa,İstanbul,1.6,38.0,95.52,Teslim Edildi
+KG101034,2025-07-14 15:00,Kuzey Ekspres,İstanbul,Ankara,3.8,42.0,135.21,Teslim Edildi
+KG101035,2025-06-23 12:00,Kuzey Ekspres,İstanbul,İzmir,2.0,24.0,103.53,Teslim Edildi
+KG101036,2025-09-06 18:00,Anadolu Lojistik,İstanbul,Van,4.1,45.0,134.44,Teslim Edildi
+KG101037,2025-10-23 07:00,Hızlı Kargo,İstanbul,Trabzon,2.7,4.0,119.03,Teslim Edildi
+KG101038,2025-03-26 22:00,Hızlı Kargo,Trabzon,İstanbul,0.6,46.0,84.88,Teslim Edildi
+KG101039,2025-02-07 03:00,Kuzey Ekspres,İstanbul,İzmir,9.8,32.0,238.08,Teslim Edildi
+KG101040,2025-07-27 14:00,Anadolu Lojistik,Bursa,Antalya,6.6,54.0,190.51,Teslim Edildi
+KG101041,2025-07-13 04:00,Yurtiçi Dağıtım,İstanbul,Ankara,2.5,18.0,112.01,Teslim Edildi
+KG101042,2025-10-23 09:00,Kuzey Ekspres,İstanbul,İstanbul,6.5,53.0,178.33,Teslim Edildi
+KG101043,2025-10-05 03:00,Kuzey Ekspres,Ankara,Erzurum,6.1,40.0,171.48,Teslim Edildi
+KG101044,2025-04-24 21:00,Kuzey Ekspres,Ankara,Trabzon,2.0,14.0,99.47,Teslim Edildi
+KG101045,2025-09-21 17:00,Anadolu Lojistik,İzmir,İzmir,1.8,28.0,99.2,Teslim Edildi
+KG101046,2025-01-02 18:00,Yurtiçi Dağıtım,İzmir,Ankara,1.8,45.0,96.7,Teslim Edildi
+KG101047,2025-01-04 22:00,Yurtiçi Dağıtım,İzmir,Ankara,3.8,104.0,133.29,Teslim Edildi
+KG101048,2025-03-03 15:00,Anadolu Lojistik,İzmir,Trabzon,5.1,28.0,155.94,Teslim Edildi
+KG101049,2025-08-24 14:00,Yurtiçi Dağıtım,İstanbul,Van,4.6,61.0,151.65,Teslim Edildi
+KG101050,2025-07-10 02:00,Hızlı Kargo,Ankara,Antalya,3.6,,139.14,Yolda
+KG101051,2025-07-19 06:00,Anadolu Lojistik,Trabzon,İstanbul,4.5,34.0,159.27,Teslim Edildi
+KG101052,2025-06-12 22:00,Anadolu Lojistik,Bursa,Erzurum,4.8,24.0,154.02,Teslim Edildi
+KG101053,2025-09-21 08:00,Hızlı Kargo,Ankara,Ankara,5.7,,169.8,Kayıp
+KG101054,2025-06-08 05:00,Anadolu Lojistik,Trabzon,İstanbul,6.1,11.0,171.23,Teslim Edildi
+KG101055,2025-10-14 17:00,Anadolu Lojistik,Bursa,Trabzon,3.9,23.0,141.06,Teslim Edildi
+KG101056,2025-05-12 09:00,Anadolu Lojistik,İstanbul,Trabzon,1.2,,88.85,Yolda
+KG101057,2025-03-14 05:00,Yurtiçi Dağıtım,İstanbul,Erzurum,4.1,75.0,144.05,Teslim Edildi
+KG101058,2025-05-11 06:00,Anadolu Lojistik,İstanbul,Ankara,3.7,43.0,128.47,Teslim Edildi
+KG101059,2025-08-25 07:00,Hızlı Kargo,İstanbul,Van,2.5,54.0,117.87,Teslim Edildi
+KG101060,2025-05-03 20:00,Hızlı Kargo,Trabzon,İzmir,3.0,44.0,121.71,Teslim Edildi
+KG101061,2025-08-20 09:00,Hızlı Kargo,İzmir,Ankara,5.7,40.0,168.76,Teslim Edildi
+KG101062,2025-09-10 01:00,Hızlı Kargo,İzmir,İzmir,5.2,48.0,163.1,Teslim Edildi
+KG101063,2025-04-14 19:00,Anadolu Lojistik,Trabzon,Trabzon,2.5,22.0,114.75,Teslim Edildi
+KG101064,2025-10-07 17:00,Yurtiçi Dağıtım,Ankara,Antalya,7.5,,202.77,Yolda
+KG101065,2025-07-24 14:00,Yurtiçi Dağıtım,İstanbul,İstanbul,1.4,61.0,99.78,Teslim Edildi
+KG101066,2025-02-11 01:00,Hızlı Kargo,İstanbul,Erzurum,11.2,20.0,279.46,Teslim Edildi
+KG101067,2025-03-02 18:00,Yurtiçi Dağıtım,İstanbul,İzmir,7.0,27.0,199.54,Teslim Edildi
+KG101068,2025-05-16 18:00,Yurtiçi Dağıtım,İstanbul,İzmir,16.0,23.0,365.93,Teslim Edildi
+KG101069,2025-04-06 17:00,Yurtiçi Dağıtım,Trabzon,Erzurum,2.2,59.0,107.74,Teslim Edildi
+KG101070,2025-09-03 06:00,Kuzey Ekspres,Ankara,İzmir,3.6,,130.12,Yolda
+KG101071,2025-08-29 09:00,Hızlı Kargo,Ankara,Trabzon,0.6,28.0,78.79,Teslim Edildi
+KG101072,2025-10-18 09:00,Anadolu Lojistik,Bursa,Ankara,6.3,13.0,191.07,Teslim Edildi
+KG101073,2025-08-08 07:00,Hızlı Kargo,İstanbul,Erzurum,3.2,42.0,136.52,Teslim Edildi
+KG101074,2025-03-03 00:00,Anadolu Lojistik,İzmir,Antalya,4.0,,145.82,Yolda
+KG101075,2025-07-17 12:00,Anadolu Lojistik,İzmir,Erzurum,10.8,44.0,263.96,Teslim Edildi
+KG101076,2025-10-01 22:00,Kuzey Ekspres,Ankara,Antalya,3.2,41.0,124.54,Teslim Edildi
+KG101077,2025-01-17 15:00,Anadolu Lojistik,İzmir,Trabzon,1.8,37.0,93.11,Teslim Edildi
+KG101078,2025-03-10 00:00,Hızlı Kargo,İstanbul,Van,5.0,56.0,168.99,Teslim Edildi
+KG101079,2025-08-20 19:00,Hızlı Kargo,Bursa,Trabzon,1.6,38.0,107.98,Teslim Edildi
+KG101080,2025-03-23 12:00,Yurtiçi Dağıtım,İzmir,İzmir,2.1,27.0,106.81,Teslim Edildi
+KG101081,2025-01-09 19:00,Anadolu Lojistik,Ankara,Erzurum,2.5,47.0,116.99,Teslim Edildi
+KG101082,2025-01-23 06:00,Hızlı Kargo,Ankara,Van,2.6,10.0,109.42,Teslim Edildi
+KG101083,2025-09-18 17:00,Kuzey Ekspres,İstanbul,Ankara,9.8,59.0,241.2,Teslim Edildi
+KG101084,2025-07-23 12:00,Yurtiçi Dağıtım,Bursa,Ankara,4.9,12.0,156.85,Teslim Edildi
+KG101085,2025-04-15 21:00,Kuzey Ekspres,İstanbul,Trabzon,14.6,25.0,342.72,Teslim Edildi
+KG101086,2025-10-19 14:00,Yurtiçi Dağıtım,Bursa,Erzurum,10.1,32.0,241.87,Teslim Edildi
+KG101087,2025-03-14 01:00,Kuzey Ekspres,Ankara,İstanbul,7.8,23.0,200.63,Teslim Edildi
+KG101088,2025-09-05 11:00,Hızlı Kargo,İstanbul,Trabzon,2.2,39.0,113.02,Teslim Edildi
+KG101089,2025-02-12 01:00,Kuzey Ekspres,İzmir,Erzurum,9.7,,245.16,Yolda
+KG101090,2025-02-07 10:00,Kuzey Ekspres,Trabzon,İzmir,5.1,42.0,167.19,Teslim Edildi
+KG101091,2025-01-03 12:00,Anadolu Lojistik,İzmir,Erzurum,2.6,,119.05,Kayıp
+KG101092,2025-03-17 02:00,Hızlı Kargo,İstanbul,Trabzon,5.5,37.0,175.77,Teslim Edildi
+KG101093,2025-09-03 11:00,Yurtiçi Dağıtım,İstanbul,Erzurum,23.8,21.0,503.44,Teslim Edildi
+KG101094,2025-06-26 20:00,Kuzey Ekspres,Bursa,Antalya,7.6,28.0,214.69,Teslim Edildi
+KG101095,2025-07-10 07:00,Hızlı Kargo,Trabzon,Trabzon,6.0,62.0,169.38,Teslim Edildi
+KG101096,2025-01-30 14:00,Anadolu Lojistik,Ankara,Antalya,4.5,26.0,145.72,Teslim Edildi
+KG101097,2025-03-26 08:00,Yurtiçi Dağıtım,Ankara,İzmir,13.3,62.0,312.84,Teslim Edildi
+KG101098,2025-08-01 04:00,Anadolu Lojistik,İstanbul,Erzurum,5.0,14.0,152.14,Teslim Edildi
+KG101099,2025-09-03 04:00,Yurtiçi Dağıtım,İzmir,Antalya,3.5,,130.91,Yolda
+KG101100,2025-08-22 06:00,Yurtiçi Dağıtım,İstanbul,Erzurum,2.2,52.0,117.74,Teslim Edildi
+KG101101,2025-04-13 04:00,Anadolu Lojistik,İstanbul,Ankara,3.6,20.0,143.84,Teslim Edildi
+KG101102,2025-01-02 20:00,Hızlı Kargo,Bursa,Trabzon,3.7,36.0,137.21,Teslim Edildi
+KG101103,2025-06-28 09:00,Hızlı Kargo,Ankara,Trabzon,13.4,31.0,314.62,Teslim Edildi
+KG101104,2025-03-08 23:00,Kuzey Ekspres,Trabzon,Van,3.2,51.0,125.0,Teslim Edildi
+KG101105,2025-07-07 04:00,Kuzey Ekspres,İstanbul,Trabzon,10.4,,249.94,İade
+KG101106,2025-10-19 19:00,Yurtiçi Dağıtım,İstanbul,Trabzon,6.9,44.0,192.21,Teslim Edildi
+KG101107,2025-10-16 22:00,Yurtiçi Dağıtım,Bursa,Van,11.7,88.0,280.78,Teslim Edildi
+KG101108,2025-02-11 04:00,Anadolu Lojistik,İstanbul,Antalya,9.8,37.0,248.94,Teslim Edildi
+KG101109,2025-06-15 17:00,Anadolu Lojistik,İzmir,Van,2.8,38.0,112.45,Teslim Edildi
+KG101110,2025-07-02 12:00,Hızlı Kargo,İstanbul,Ankara,1.3,53.0,89.17,Teslim Edildi
+KG101111,2025-06-20 00:00,Kuzey Ekspres,Bursa,Ankara,2.1,28.0,101.7,Teslim Edildi
+KG101112,2025-03-20 15:00,Hızlı Kargo,İstanbul,İstanbul,4.3,24.0,156.19,Teslim Edildi
+KG101113,2025-03-23 19:00,Kuzey Ekspres,Ankara,Ankara,1.6,26.0,95.44,Teslim Edildi
+KG101114,2025-04-18 07:00,Anadolu Lojistik,İstanbul,Ankara,4.5,71.0,156.81,Teslim Edildi
+KG101115,2025-08-07 09:00,Kuzey Ekspres,Bursa,İstanbul,3.0,46.0,123.92,Teslim Edildi
+KG101116,2025-08-16 18:00,Anadolu Lojistik,İstanbul,İzmir,2.9,70.0,127.3,Teslim Edildi
+KG101117,2025-02-07 22:00,Anadolu Lojistik,İstanbul,İstanbul,1.8,38.0,106.62,Teslim Edildi
+KG101118,2025-10-11 07:00,Kuzey Ekspres,Trabzon,Antalya,10.6,48.0,259.84,Teslim Edildi
+KG101119,2025-10-16 14:00,Yurtiçi Dağıtım,Ankara,Trabzon,14.5,51.0,325.33,Teslim Edildi
+KG101120,2025-08-04 20:00,Yurtiçi Dağıtım,İstanbul,İzmir,7.7,22.0,205.08,Teslim Edildi
+KG101121,2025-03-14 09:00,Yurtiçi Dağıtım,İstanbul,Van,3.2,6.0,130.89,Teslim Edildi
+KG101122,2025-07-04 09:00,Anadolu Lojistik,Ankara,Erzurum,3.0,7.0,120.64,Teslim Edildi
+KG101123,2025-10-06 16:00,Kuzey Ekspres,Ankara,Antalya,1.1,50.0,84.48,Teslim Edildi
+KG101124,2025-02-24 19:00,Yurtiçi Dağıtım,İstanbul,Ankara,3.5,29.0,124.21,Teslim Edildi
+KG101125,2025-10-10 04:00,Kuzey Ekspres,Trabzon,Antalya,2.1,75.0,103.78,Teslim Edildi
+KG101126,2025-01-15 13:00,Yurtiçi Dağıtım,Trabzon,Ankara,0.7,39.0,81.82,Teslim Edildi
+KG101127,2025-01-22 14:00,Hızlı Kargo,İstanbul,Ankara,4.8,,153.36,İade
+KG101128,2025-03-23 01:00,Hızlı Kargo,İstanbul,Antalya,4.7,22.0,150.78,Teslim Edildi
+KG101129,2025-08-13 15:00,Kuzey Ekspres,İzmir,Trabzon,3.4,79.0,138.14,Teslim Edildi
+KG101130,2025-05-19 06:00,Anadolu Lojistik,Ankara,Trabzon,3.4,12.0,130.14,Teslim Edildi
+KG101131,2025-07-14 20:00,Hızlı Kargo,Ankara,İstanbul,4.1,39.0,144.16,Teslim Edildi
+KG101132,2025-10-23 21:00,Yurtiçi Dağıtım,Ankara,Ankara,3.0,7.0,117.89,Teslim Edildi
+KG101133,2025-09-06 10:00,Hızlı Kargo,İstanbul,Ankara,7.9,73.0,219.87,Teslim Edildi
+KG101134,2025-04-01 12:00,Hızlı Kargo,İstanbul,Van,5.0,24.0,164.38,Teslim Edildi
+KG101135,2025-02-27 14:00,Anadolu Lojistik,İzmir,Trabzon,2.8,31.0,126.6,Teslim Edildi
+KG101136,2025-10-22 18:00,Kuzey Ekspres,Ankara,Van,1.3,39.0,102.65,Teslim Edildi
+KG101137,2025-10-10 13:00,Anadolu Lojistik,İzmir,Trabzon,1.0,34.0,92.64,Teslim Edildi
+KG101138,2025-09-08 06:00,Anadolu Lojistik,Ankara,İstanbul,5.8,17.0,168.72,Teslim Edildi
+KG101139,2025-10-18 17:00,Hızlı Kargo,İstanbul,Erzurum,3.7,22.0,130.09,Teslim Edildi
+KG101140,2025-02-12 08:00,Hızlı Kargo,Ankara,Antalya,1.1,6.0,84.88,Teslim Edildi
+KG101141,2025-09-11 13:00,Anadolu Lojistik,İstanbul,Antalya,1.2,18.0,89.14,Teslim Edildi
+KG101142,2025-09-26 02:00,Kuzey Ekspres,Trabzon,Ankara,6.7,26.0,195.53,Teslim Edildi
+KG101143,2025-03-24 07:00,Kuzey Ekspres,İstanbul,Antalya,5.4,81.0,165.22,Teslim Edildi
+KG101144,2025-03-08 23:00,Kuzey Ekspres,Trabzon,Ankara,10.9,27.0,273.63,Teslim Edildi
+KG101145,2025-04-23 20:00,Anadolu Lojistik,İzmir,Erzurum,4.7,37.0,161.87,Teslim Edildi
+KG101146,2025-07-02 08:00,Hızlı Kargo,İstanbul,Antalya,3.9,,148.54,Yolda
+KG101147,2025-07-18 23:00,Hızlı Kargo,Ankara,İstanbul,2.1,15.0,117.6,Teslim Edildi
+KG101148,2025-02-14 20:00,Hızlı Kargo,Ankara,Erzurum,8.6,18.0,224.82,Teslim Edildi
+KG101149,2025-03-09 08:00,Anadolu Lojistik,Bursa,İzmir,11.6,50.0,279.32,Teslim Edildi
+KG101150,2025-06-13 03:00,Hızlı Kargo,Ankara,Trabzon,1.4,24.0,91.05,Teslim Edildi
+KG101151,2025-03-30 11:00,Yurtiçi Dağıtım,İstanbul,Antalya,2.3,50.0,112.2,Teslim Edildi
+KG101152,2025-07-02 15:00,Kuzey Ekspres,İstanbul,Ankara,1.7,49.0,102.75,Teslim Edildi
+KG101153,2025-06-13 20:00,Yurtiçi Dağıtım,İstanbul,İstanbul,4.5,29.0,152.04,Teslim Edildi
+KG101154,2025-03-02 20:00,Kuzey Ekspres,İstanbul,Antalya,1.3,49.0,100.89,Teslim Edildi
+KG101155,2025-06-17 19:00,Kuzey Ekspres,Bursa,Antalya,7.0,,201.19,Yolda
+KG101156,2025-05-16 02:00,Anadolu Lojistik,Ankara,Ankara,2.4,17.0,108.96,Teslim Edildi
+KG101157,2025-02-16 05:00,Kuzey Ekspres,İzmir,İstanbul,3.0,22.0,121.06,Teslim Edildi
+KG101158,2025-07-30 18:00,Kuzey Ekspres,İstanbul,Ankara,6.8,51.0,187.33,Teslim Edildi
+KG101159,2025-05-06 20:00,Hızlı Kargo,İstanbul,Van,9.5,,244.18,Yolda
+KG101160,2025-06-16 12:00,Hızlı Kargo,İstanbul,İzmir,3.7,30.0,135.52,Teslim Edildi
+KG101161,2025-05-10 00:00,Hızlı Kargo,İzmir,Ankara,3.7,35.0,135.31,Teslim Edildi
+KG101162,2025-08-15 12:00,Yurtiçi Dağıtım,Ankara,Ankara,11.9,13.0,282.33,Teslim Edildi
+KG101163,2025-07-03 21:00,Anadolu Lojistik,İstanbul,İstanbul,3.7,,145.82,Yolda
+KG101164,2025-02-20 16:00,Hızlı Kargo,İzmir,Ankara,3.9,43.0,144.64,Teslim Edildi
+KG101165,2025-02-05 04:00,Hızlı Kargo,İstanbul,Antalya,1.5,73.0,96.66,Teslim Edildi
+KG101166,2025-09-21 14:00,Kuzey Ekspres,Bursa,İzmir,7.3,38.0,204.46,Teslim Edildi
+KG101167,2025-02-01 19:00,Hızlı Kargo,İzmir,Erzurum,2.6,16.0,113.75,Teslim Edildi
+KG101168,2025-06-04 05:00,Anadolu Lojistik,İzmir,Erzurum,0.9,55.0,87.66,Teslim Edildi
+KG101169,2025-01-02 20:00,Hızlı Kargo,Ankara,İstanbul,4.1,10.0,135.74,Teslim Edildi
+KG101170,2025-01-24 07:00,Hızlı Kargo,İzmir,Ankara,7.8,42.0,210.02,Teslim Edildi
+KG101171,2025-07-23 18:00,Anadolu Lojistik,İzmir,Trabzon,1.8,13.0,96.24,Teslim Edildi
+KG101172,2025-09-20 08:00,Kuzey Ekspres,İstanbul,Trabzon,12.1,57.0,293.91,Teslim Edildi
+KG101173,2025-07-15 14:00,Yurtiçi Dağıtım,İzmir,Erzurum,4.8,,151.52,Kayıp
+KG101174,2025-08-06 11:00,Kuzey Ekspres,Bursa,Antalya,7.0,,189.07,Yolda
+KG101175,2025-09-29 20:00,Anadolu Lojistik,Trabzon,İzmir,3.5,73.0,125.69,Teslim Edildi
+KG101176,2025-07-15 08:00,Yurtiçi Dağıtım,Trabzon,Van,4.9,17.0,164.26,Teslim Edildi
+KG101177,2025-10-08 19:00,Hızlı Kargo,İzmir,Van,2.8,33.0,121.74,Teslim Edildi
+KG101178,2025-04-29 14:00,Anadolu Lojistik,Ankara,Antalya,2.9,17.0,114.74,Teslim Edildi
+KG101179,2025-05-17 17:00,Anadolu Lojistik,İstanbul,İzmir,12.8,42.0,295.74,Teslim Edildi
+KG101180,2025-04-29 00:00,Anadolu Lojistik,İstanbul,Trabzon,6.3,,179.01,Yolda
+KG101181,2025-09-10 19:00,Yurtiçi Dağıtım,İstanbul,Van,2.3,29.0,104.54,Teslim Edildi
+KG101182,2025-07-15 00:00,Yurtiçi Dağıtım,İstanbul,Erzurum,10.9,,270.99,Kayıp
+KG101183,2025-03-06 11:00,Yurtiçi Dağıtım,İstanbul,İstanbul,2.4,61.0,115.62,Teslim Edildi
+KG101184,2025-01-07 23:00,Yurtiçi Dağıtım,Ankara,Van,7.6,49.0,214.77,Teslim Edildi
+KG101185,2025-09-13 02:00,Hızlı Kargo,İstanbul,Antalya,17.0,6.0,377.7,Teslim Edildi
+KG101186,2025-07-19 21:00,Kuzey Ekspres,İzmir,Erzurum,1.3,39.0,92.65,Teslim Edildi
+KG101187,2025-06-29 04:00,Hızlı Kargo,İstanbul,Ankara,1.5,38.0,100.86,Teslim Edildi
+KG101188,2025-02-23 16:00,Anadolu Lojistik,İstanbul,Antalya,6.8,57.0,193.07,Teslim Edildi
+KG101189,2025-09-05 18:00,Hızlı Kargo,İzmir,Ankara,2.2,29.0,118.12,Teslim Edildi
+KG101190,2025-09-15 01:00,Hızlı Kargo,İstanbul,Van,2.6,14.0,119.3,Teslim Edildi
+KG101191,2025-07-09 12:00,Anadolu Lojistik,İzmir,Erzurum,9.3,65.0,233.82,Teslim Edildi
+KG101192,2025-02-18 00:00,Anadolu Lojistik,İstanbul,İstanbul,7.9,22.0,216.26,Teslim Edildi
+KG101193,2025-07-07 17:00,Yurtiçi Dağıtım,Bursa,Antalya,2.9,40.0,128.32,Teslim Edildi
+KG101194,2025-02-25 06:00,Kuzey Ekspres,Bursa,Antalya,2.8,35.0,128.36,Teslim Edildi
+KG101195,2025-08-14 16:00,Hızlı Kargo,İstanbul,Van,7.6,,205.01,İade
+KG101196,2025-06-06 22:00,Kuzey Ekspres,İstanbul,Trabzon,2.5,,123.62,Kayıp
+KG101197,2025-04-03 14:00,Yurtiçi Dağıtım,İzmir,Van,3.3,33.0,129.01,Teslim Edildi
+KG101198,2025-04-05 02:00,Anadolu Lojistik,Trabzon,Ankara,5.9,10.0,172.91,Teslim Edildi
+KG101199,2025-08-11 01:00,Anadolu Lojistik,İzmir,Erzurum,6.0,,169.81,Yolda

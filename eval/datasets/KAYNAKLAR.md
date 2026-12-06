@@ -64,6 +64,16 @@ Gerçekçilik için ilişkiler kurulmuştur: kışın göğüs hastalıkları ya
 departmana bağlıdır. Bilinçli boşluklar: yıl sonunda hâlâ yatan hastaların taburcu bilgisi, sınava girmeyen
 öğrencinin final notu, çalışmaya devam edenin ayrılış tarihi.
 
+### Görülmemiş veri setleri (genelleme ölçümü)
+
+`python eval/datasets/uret_yeni.py` (tohum 20261207). Sistem geliştirilirken hiç görülmedi; üzerlerindeki ilk ölçüm
+"görülmemiş veri" sonucu olarak kaydedilir, sonra geliştirme verisine dönüşür.
+
+| Veri seti | Sütun adları | Dosya biçimi | Tuzak |
+|---|---|---|---|
+| gorulmemis_ayakkabi | Türkçe, boşluklu: `Ayakkabı Numarası`, `Model Türü`, `İade` | `;` ayraçlı UTF-8 CSV, `gg.aa.yyyy` | adında "numara" geçen ama kimlik olmayan beden sütunu |
+| gorulmemis_kafe | küçük harfli, simgeli: `fiyat (₺)`, `sipariş zamanı` | UTF-8 CSV, saatli tarih | `bahşiş` çoğunlukla boş; küçük harfli değerler (`tatlı`) |
+
 ## Dış kaynak: KeNet (Türkçe WordNet)
 
 Sütun eşleştirme modelinin eş anlam sözlüğüyle uyarlanmasında kullanılır. 54 MB olduğu için repoya konmaz;

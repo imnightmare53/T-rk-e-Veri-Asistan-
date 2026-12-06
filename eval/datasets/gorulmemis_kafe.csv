@@ -1,0 +1,901 @@
+sipariş zamanı,şube,ürün,kategori,adet,fiyat (₺),tutar (₺),ödeme yöntemi,bahşiş
+2025-05-17 08:49,Cihangir,Limonata,soğuk içecek,2,80,160,Kart,28.0
+2025-05-03 15:16,Moda,Sandviç,yiyecek,1,150,150,Yemek Kartı,
+2025-06-02 21:33,Cihangir,Tost,yiyecek,3,120,360,Kart,
+2025-04-04 09:17,Moda,Soğuk Kahve,soğuk içecek,1,110,110,Nakit,
+2025-05-17 15:08,Cihangir,Limonata,soğuk içecek,4,80,320,Nakit,
+2025-05-04 08:18,Moda,Çay,sıcak içecek,1,25,25,Kart,
+2025-04-01 18:17,Cihangir,Cheesecake,tatlı,2,140,280,Kart,42.0
+2025-04-13 15:44,Moda,Brownie,tatlı,4,115,460,Kart,30.0
+2025-05-16 08:02,Cihangir,Latte,sıcak içecek,4,95,380,Kart,
+2025-06-22 11:31,Nişantaşı,Latte,sıcak içecek,1,95,95,Nakit,
+2025-04-17 19:43,Cihangir,Sandviç,yiyecek,1,150,150,Kart,
+2025-05-06 12:46,Nişantaşı,Türk Kahvesi,sıcak içecek,4,60,240,Yemek Kartı,40.0
+2025-03-12 08:09,Nişantaşı,Latte,sıcak içecek,2,95,190,Nakit,7.0
+2025-05-20 08:58,Moda,Brownie,tatlı,2,115,230,Yemek Kartı,
+2025-06-26 20:54,Cihangir,Tost,yiyecek,4,120,480,Kart,
+2025-06-01 12:07,Cihangir,Soğuk Kahve,soğuk içecek,1,110,110,Kart,
+2025-05-24 17:32,Moda,Çay,sıcak içecek,2,25,50,Yemek Kartı,
+2025-05-10 21:23,Nişantaşı,Limonata,soğuk içecek,2,80,160,Nakit,
+2025-06-25 16:04,Cihangir,Brownie,tatlı,1,115,115,Kart,38.0
+2025-04-23 18:55,Nişantaşı,Limonata,soğuk içecek,1,80,80,Kart,
+2025-04-08 12:46,Nişantaşı,Limonata,soğuk içecek,2,80,160,Kart,45.0
+2025-03-07 13:59,Moda,Cheesecake,tatlı,2,140,280,Kart,
+2025-05-28 10:55,Nişantaşı,Latte,sıcak içecek,1,95,95,Kart,
+2025-03-10 21:00,Nişantaşı,Brownie,tatlı,1,115,115,Kart,
+2025-03-26 15:43,Moda,Sandviç,yiyecek,1,150,150,Kart,
+2025-04-19 21:08,Moda,Cheesecake,tatlı,2,140,280,Yemek Kartı,31.0
+2025-06-08 12:01,Nişantaşı,Tost,yiyecek,4,120,480,Yemek Kartı,
+2025-03-27 21:48,Cihangir,Latte,sıcak içecek,1,95,95,Kart,5.0
+2025-05-05 18:47,Cihangir,Çay,sıcak içecek,1,25,25,Kart,
+2025-03-31 19:57,Moda,Brownie,tatlı,1,115,115,Kart,
+2025-05-12 13:56,Cihangir,Türk Kahvesi,sıcak içecek,3,60,180,Kart,
+2025-06-06 20:11,Nişantaşı,Cheesecake,tatlı,1,140,140,Kart,29.0
+2025-04-24 11:35,Moda,Latte,sıcak içecek,3,95,285,Kart,
+2025-03-24 20:14,Moda,Çay,sıcak içecek,3,25,75,Nakit,
+2025-04-26 18:43,Cihangir,Türk Kahvesi,sıcak içecek,1,60,60,Nakit,39.0
+2025-03-25 12:40,Cihangir,Tost,yiyecek,1,120,120,Kart,
+2025-05-14 11:24,Moda,Brownie,tatlı,3,115,345,Kart,
+2025-04-05 13:44,Nişantaşı,Limonata,soğuk içecek,1,80,80,Kart,
+2025-04-20 10:32,Moda,Türk Kahvesi,sıcak içecek,2,60,120,Kart,
+2025-06-13 16:00,Cihangir,Tost,yiyecek,3,120,360,Yemek Kartı,
+2025-03-27 12:44,Moda,Brownie,tatlı,3,115,345,Yemek Kartı,39.0
+2025-04-01 14:46,Moda,Çay,sıcak içecek,2,25,50,Yemek Kartı,
+2025-05-06 18:53,Moda,Cheesecake,tatlı,2,140,280,Nakit,
+2025-03-08 16:20,Nişantaşı,Çay,sıcak içecek,1,25,25,Nakit,33.0
+2025-06-09 19:22,Moda,Cheesecake,tatlı,4,140,560,Nakit,15.0
+2025-06-27 10:45,Nişantaşı,Limonata,soğuk içecek,1,80,80,Kart,
+2025-03-22 14:42,Moda,Sandviç,yiyecek,1,150,150,Kart,43.0
+2025-05-06 15:47,Cihangir,Brownie,tatlı,3,115,345,Yemek Kartı,5.0
+2025-03-25 16:33,Cihangir,Cheesecake,tatlı,2,140,280,Kart,
+2025-04-27 11:56,Nişantaşı,Cheesecake,tatlı,2,140,280,Kart,
+2025-06-11 18:54,Cihangir,Çay,sıcak içecek,1,25,25,Kart,13.0
+2025-03-08 08:13,Moda,Türk Kahvesi,sıcak içecek,2,60,120,Kart,5.0
+2025-06-17 12:44,Nişantaşı,Çay,sıcak içecek,2,25,50,Yemek Kartı,
+2025-03-16 09:53,Cihangir,Latte,sıcak içecek,2,95,190,Kart,
+2025-05-18 10:31,Cihangir,Latte,sıcak içecek,1,95,95,Kart,29.0
+2025-06-08 20:14,Cihangir,Çay,sıcak içecek,1,25,25,Kart,
+2025-06-24 08:37,Nişantaşı,Sandviç,yiyecek,1,150,150,Kart,47.0
+2025-06-09 15:42,Moda,Brownie,tatlı,3,115,345,Yemek Kartı,
+2025-05-06 14:52,Moda,Latte,sıcak içecek,1,95,95,Kart,
+2025-03-27 13:54,Cihangir,Latte,sıcak içecek,4,95,380,Kart,13.0
+2025-05-06 09:56,Nişantaşı,Cheesecake,tatlı,1,140,140,Nakit,20.0
+2025-03-01 16:51,Nişantaşı,Soğuk Kahve,soğuk içecek,4,110,440,Kart,
+2025-06-25 15:38,Nişantaşı,Tost,yiyecek,1,120,120,Nakit,6.0
+2025-06-04 20:44,Moda,Tost,yiyecek,3,120,360,Yemek Kartı,
+2025-04-27 09:22,Nişantaşı,Tost,yiyecek,1,120,120,Nakit,
+2025-03-27 16:54,Nişantaşı,Çay,sıcak içecek,3,25,75,Kart,22.0
+2025-06-12 20:41,Cihangir,Çay,sıcak içecek,1,25,25,Kart,46.0
+2025-06-07 09:06,Moda,Limonata,soğuk içecek,2,80,160,Kart,37.0
+2025-06-08 20:13,Nişantaşı,Brownie,tatlı,1,115,115,Kart,
+2025-03-26 09:58,Moda,Limonata,soğuk içecek,2,80,160,Nakit,21.0
+2025-03-12 14:45,Moda,Cheesecake,tatlı,1,140,140,Kart,
+2025-03-24 15:54,Moda,Sandviç,yiyecek,4,150,600,Kart,20.0
+2025-03-31 12:32,Cihangir,Brownie,tatlı,1,115,115,Kart,
+2025-04-27 13:53,Moda,Soğuk Kahve,soğuk içecek,1,110,110,Nakit,13.0
+2025-04-29 19:44,Cihangir,Sandviç,yiyecek,4,150,600,Nakit,
+2025-03-22 19:59,Nişantaşı,Brownie,tatlı,4,115,460,Kart,30.0
+2025-06-14 16:12,Moda,Çay,sıcak içecek,3,25,75,Kart,
+2025-05-27 16:26,Cihangir,Sandviç,yiyecek,4,150,600,Kart,43.0
+2025-05-15 15:35,Nişantaşı,Latte,sıcak içecek,3,95,285,Kart,
+2025-05-08 15:25,Moda,Soğuk Kahve,soğuk içecek,1,110,110,Kart,
+2025-03-16 16:16,Nişantaşı,Türk Kahvesi,sıcak içecek,1,60,60,Kart,41.0
+2025-03-16 16:18,Nişantaşı,Brownie,tatlı,1,115,115,Kart,35.0
+2025-03-05 12:51,Moda,Çay,sıcak içecek,2,25,50,Kart,
+2025-05-28 18:32,Cihangir,Tost,yiyecek,1,120,120,Nakit,
+2025-05-01 16:33,Nişantaşı,Brownie,tatlı,1,115,115,Yemek Kartı,
+2025-06-17 21:40,Cihangir,Soğuk Kahve,soğuk içecek,2,110,220,Kart,
+2025-06-12 18:32,Moda,Cheesecake,tatlı,3,140,420,Kart,
+2025-03-12 12:56,Cihangir,Sandviç,yiyecek,2,150,300,Kart,
+2025-06-01 17:34,Nişantaşı,Türk Kahvesi,sıcak içecek,4,60,240,Kart,
+2025-03-03 11:33,Moda,Cheesecake,tatlı,2,140,280,Kart,
+2025-06-26 16:48,Moda,Türk Kahvesi,sıcak içecek,1,60,60,Kart,
+2025-04-27 21:12,Moda,Tost,yiyecek,4,120,480,Nakit,
+2025-06-03 13:57,Cihangir,Tost,yiyecek,1,120,120,Kart,17.0
+2025-03-31 09:15,Moda,Soğuk Kahve,soğuk içecek,2,110,220,Kart,
+2025-04-01 14:01,Moda,Latte,sıcak içecek,1,95,95,Kart,
+2025-03-18 17:57,Nişantaşı,Sandviç,yiyecek,2,150,300,Kart,38.0
+2025-03-15 17:53,Nişantaşı,Brownie,tatlı,2,115,230,Kart,
+2025-05-10 08:06,Nişantaşı,Sandviç,yiyecek,1,150,150,Kart,
+2025-03-17 13:52,Nişantaşı,Limonata,soğuk içecek,4,80,320,Kart,
+2025-03-28 11:53,Nişantaşı,Cheesecake,tatlı,2,140,280,Yemek Kartı,
+2025-06-01 20:37,Moda,Cheesecake,tatlı,2,140,280,Kart,
+2025-05-11 14:13,Nişantaşı,Çay,sıcak içecek,3,25,75,Nakit,16.0
+2025-05-21 11:14,Moda,Türk Kahvesi,sıcak içecek,1,60,60,Yemek Kartı,
+2025-05-14 11:11,Nişantaşı,Türk Kahvesi,sıcak içecek,2,60,120,Kart,
+2025-05-12 21:07,Cihangir,Türk Kahvesi,sıcak içecek,4,60,240,Yemek Kartı,15.0
+2025-03-22 20:54,Cihangir,Latte,sıcak içecek,1,95,95,Nakit,
+2025-05-02 18:17,Nişantaşı,Limonata,soğuk içecek,1,80,80,Yemek Kartı,43.0
+2025-06-10 10:47,Cihangir,Latte,sıcak içecek,1,95,95,Kart,
+2025-06-08 19:58,Cihangir,Çay,sıcak içecek,1,25,25,Kart,
+2025-03-13 13:39,Cihangir,Latte,sıcak içecek,1,95,95,Nakit,
+2025-03-15 13:13,Cihangir,Sandviç,yiyecek,4,150,600,Kart,20.0
+2025-04-11 21:38,Nişantaşı,Sandviç,yiyecek,1,150,150,Kart,
+2025-04-17 15:17,Moda,Sandviç,yiyecek,2,150,300,Kart,
+2025-06-23 18:18,Moda,Soğuk Kahve,soğuk içecek,2,110,220,Nakit,
+2025-05-25 14:59,Moda,Türk Kahvesi,sıcak içecek,4,60,240,Kart,
+2025-06-05 20:41,Cihangir,Brownie,tatlı,4,115,460,Nakit,
+2025-04-19 19:08,Moda,Cheesecake,tatlı,2,140,280,Kart,
+2025-03-27 10:33,Nişantaşı,Latte,sıcak içecek,1,95,95,Nakit,
+2025-03-15 21:35,Moda,Soğuk Kahve,soğuk içecek,1,110,110,Kart,24.0
+2025-05-31 19:00,Moda,Limonata,soğuk içecek,1,80,80,Nakit,
+2025-04-27 08:50,Cihangir,Çay,sıcak içecek,1,25,25,Kart,
+2025-03-25 11:01,Cihangir,Tost,yiyecek,2,120,240,Nakit,
+2025-06-19 20:22,Cihangir,Çay,sıcak içecek,1,25,25,Kart,8.0
+2025-05-23 19:19,Nişantaşı,Latte,sıcak içecek,4,95,380,Yemek Kartı,
+2025-06-14 18:52,Nişantaşı,Soğuk Kahve,soğuk içecek,1,110,110,Kart,30.0
+2025-04-06 14:18,Nişantaşı,Sandviç,yiyecek,1,150,150,Yemek Kartı,44.0
+2025-06-07 12:20,Moda,Sandviç,yiyecek,1,150,150,Kart,18.0
+2025-05-07 08:46,Cihangir,Limonata,soğuk içecek,1,80,80,Kart,11.0
+2025-06-09 09:05,Moda,Cheesecake,tatlı,2,140,280,Nakit,
+2025-05-22 17:31,Moda,Soğuk Kahve,soğuk içecek,4,110,440,Kart,
+2025-04-01 11:46,Moda,Soğuk Kahve,soğuk içecek,1,110,110,Nakit,16.0
+2025-03-11 18:29,Moda,Limonata,soğuk içecek,2,80,160,Nakit,32.0
+2025-05-15 08:39,Cihangir,Tost,yiyecek,1,120,120,Kart,
+2025-04-10 09:27,Cihangir,Tost,yiyecek,1,120,120,Yemek Kartı,
+2025-06-24 14:33,Cihangir,Brownie,tatlı,2,115,230,Nakit,
+2025-04-27 11:01,Nişantaşı,Soğuk Kahve,soğuk içecek,3,110,330,Nakit,
+2025-06-10 17:59,Cihangir,Tost,yiyecek,3,120,360,Kart,
+2025-03-18 17:58,Moda,Limonata,soğuk içecek,3,80,240,Kart,
+2025-03-05 16:53,Cihangir,Latte,sıcak içecek,2,95,190,Kart,
+2025-03-18 13:21,Nişantaşı,Çay,sıcak içecek,1,25,25,Kart,39.0
+2025-05-12 17:09,Cihangir,Çay,sıcak içecek,1,25,25,Nakit,
+2025-04-10 10:30,Moda,Türk Kahvesi,sıcak içecek,1,60,60,Kart,
+2025-06-05 17:13,Nişantaşı,Çay,sıcak içecek,1,25,25,Yemek Kartı,47.0
+2025-04-13 09:52,Cihangir,Brownie,tatlı,1,115,115,Nakit,19.0
+2025-05-23 14:11,Cihangir,Latte,sıcak içecek,2,95,190,Nakit,12.0
+2025-03-07 18:32,Cihangir,Latte,sıcak içecek,2,95,190,Yemek Kartı,
+2025-03-11 14:01,Cihangir,Cheesecake,tatlı,1,140,140,Kart,
+2025-03-15 13:57,Cihangir,Limonata,soğuk içecek,2,80,160,Yemek Kartı,41.0
+2025-06-16 14:07,Cihangir,Limonata,soğuk içecek,3,80,240,Kart,
+2025-04-19 21:03,Moda,Limonata,soğuk içecek,2,80,160,Nakit,
+2025-03-06 11:28,Nişantaşı,Latte,sıcak içecek,1,95,95,Nakit,
+2025-05-18 17:09,Cihangir,Tost,yiyecek,3,120,360,Kart,
+2025-04-20 10:00,Moda,Soğuk Kahve,soğuk içecek,3,110,330,Kart,
+2025-06-19 15:25,Nişantaşı,Latte,sıcak içecek,4,95,380,Nakit,38.0
+2025-04-03 10:22,Moda,Brownie,tatlı,1,115,115,Kart,
+2025-05-06 17:27,Moda,Çay,sıcak içecek,2,25,50,Kart,
+2025-03-18 10:08,Cihangir,Brownie,tatlı,1,115,115,Nakit,
+2025-03-25 13:31,Cihangir,Sandviç,yiyecek,4,150,600,Yemek Kartı,
+2025-05-11 21:17,Cihangir,Sandviç,yiyecek,3,150,450,Kart,11.0
+2025-03-10 09:37,Nişantaşı,Soğuk Kahve,soğuk içecek,1,110,110,Kart,32.0
+2025-06-18 20:44,Cihangir,Soğuk Kahve,soğuk içecek,4,110,440,Kart,11.0
+2025-06-02 11:11,Moda,Soğuk Kahve,soğuk içecek,4,110,440,Yemek Kartı,
+2025-04-11 19:44,Moda,Limonata,soğuk içecek,2,80,160,Kart,
+2025-03-01 12:42,Moda,Tost,yiyecek,2,120,240,Nakit,9.0
+2025-04-19 17:43,Cihangir,Cheesecake,tatlı,1,140,140,Kart,
+2025-06-13 09:21,Moda,Türk Kahvesi,sıcak içecek,1,60,60,Kart,
+2025-04-07 20:26,Moda,Limonata,soğuk içecek,4,80,320,Kart,33.0
+2025-05-28 09:55,Cihangir,Limonata,soğuk içecek,3,80,240,Kart,
+2025-06-18 10:39,Moda,Limonata,soğuk içecek,1,80,80,Nakit,
+2025-03-30 15:46,Cihangir,Brownie,tatlı,4,115,460,Nakit,12.0
+2025-03-07 15:47,Cihangir,Sandviç,yiyecek,1,150,150,Nakit,
+2025-04-13 18:51,Moda,Latte,sıcak içecek,1,95,95,Kart,
+2025-04-17 21:12,Nişantaşı,Soğuk Kahve,soğuk içecek,4,110,440,Nakit,17.0
+2025-03-28 08:36,Cihangir,Sandviç,yiyecek,2,150,300,Kart,
+2025-04-05 09:51,Cihangir,Soğuk Kahve,soğuk içecek,1,110,110,Kart,
+2025-03-22 08:46,Moda,Brownie,tatlı,2,115,230,Kart,
+2025-06-22 17:21,Cihangir,Brownie,tatlı,1,115,115,Kart,
+2025-05-27 08:00,Cihangir,Brownie,tatlı,1,115,115,Kart,
+2025-05-20 18:06,Nişantaşı,Türk Kahvesi,sıcak içecek,2,60,120,Nakit,
+2025-05-01 20:07,Cihangir,Sandviç,yiyecek,2,150,300,Yemek Kartı,
+2025-04-29 17:53,Cihangir,Çay,sıcak içecek,3,25,75,Kart,
+2025-05-30 18:03,Cihangir,Latte,sıcak içecek,2,95,190,Kart,45.0
+2025-04-03 20:11,Cihangir,Soğuk Kahve,soğuk içecek,2,110,220,Yemek Kartı,
+2025-06-11 16:44,Cihangir,Sandviç,yiyecek,2,150,300,Kart,33.0
+2025-05-01 09:08,Cihangir,Brownie,tatlı,1,115,115,Kart,
+2025-05-13 11:36,Moda,Soğuk Kahve,soğuk içecek,4,110,440,Yemek Kartı,
+2025-05-12 17:43,Cihangir,Latte,sıcak içecek,1,95,95,Kart,5.0
+2025-05-14 11:57,Cihangir,Soğuk Kahve,soğuk içecek,2,110,220,Kart,
+2025-06-03 12:54,Moda,Çay,sıcak içecek,4,25,100,Kart,47.0
+2025-06-15 15:37,Cihangir,Türk Kahvesi,sıcak içecek,1,60,60,Kart,
+2025-04-15 11:54,Cihangir,Çay,sıcak içecek,4,25,100,Yemek Kartı,
+2025-03-05 12:57,Nişantaşı,Brownie,tatlı,2,115,230,Nakit,
+2025-04-07 12:00,Cihangir,Çay,sıcak içecek,4,25,100,Kart,
+2025-03-02 15:44,Cihangir,Çay,sıcak içecek,4,25,100,Kart,
+2025-04-29 17:54,Moda,Tost,yiyecek,4,120,480,Nakit,
+2025-05-10 12:32,Moda,Türk Kahvesi,sıcak içecek,3,60,180,Kart,
+2025-05-20 18:33,Cihangir,Soğuk Kahve,soğuk içecek,1,110,110,Kart,
+2025-04-12 14:03,Cihangir,Soğuk Kahve,soğuk içecek,1,110,110,Kart,29.0
+2025-05-25 13:40,Moda,Latte,sıcak içecek,1,95,95,Nakit,16.0
+2025-04-27 11:03,Cihangir,Çay,sıcak içecek,1,25,25,Nakit,
+2025-06-02 16:42,Cihangir,Soğuk Kahve,soğuk içecek,3,110,330,Kart,
+2025-05-22 13:57,Moda,Türk Kahvesi,sıcak içecek,3,60,180,Kart,18.0
+2025-03-07 09:19,Moda,Soğuk Kahve,soğuk içecek,2,110,220,Nakit,
+2025-04-23 16:46,Moda,Türk Kahvesi,sıcak içecek,1,60,60,Nakit,
+2025-06-10 10:27,Cihangir,Türk Kahvesi,sıcak içecek,1,60,60,Kart,
+2025-04-18 14:19,Moda,Limonata,soğuk içecek,1,80,80,Nakit,
+2025-03-05 19:08,Cihangir,Soğuk Kahve,soğuk içecek,1,110,110,Nakit,
+2025-03-10 15:23,Cihangir,Brownie,tatlı,1,115,115,Kart,18.0
+2025-03-12 09:02,Moda,Tost,yiyecek,3,120,360,Yemek Kartı,
+2025-04-19 20:21,Moda,Limonata,soğuk içecek,2,80,160,Kart,
+2025-05-22 19:26,Cihangir,Cheesecake,tatlı,2,140,280,Yemek Kartı,
+2025-03-07 17:01,Cihangir,Tost,yiyecek,3,120,360,Kart,
+2025-03-14 21:11,Cihangir,Soğuk Kahve,soğuk içecek,1,110,110,Kart,
+2025-05-15 21:44,Moda,Latte,sıcak içecek,4,95,380,Yemek Kartı,
+2025-03-26 20:27,Moda,Çay,sıcak içecek,2,25,50,Kart,
+2025-03-09 18:03,Cihangir,Cheesecake,tatlı,1,140,140,Kart,38.0
+2025-05-13 08:39,Cihangir,Limonata,soğuk içecek,1,80,80,Kart,
+2025-04-20 17:53,Cihangir,Latte,sıcak içecek,1,95,95,Kart,
+2025-04-02 20:58,Nişantaşı,Türk Kahvesi,sıcak içecek,3,60,180,Nakit,
+2025-04-12 14:19,Nişantaşı,Türk Kahvesi,sıcak içecek,1,60,60,Yemek Kartı,
+2025-06-26 14:20,Cihangir,Cheesecake,tatlı,1,140,140,Kart,
+2025-05-22 19:51,Moda,Soğuk Kahve,soğuk içecek,4,110,440,Nakit,
+2025-03-30 20:45,Moda,Cheesecake,tatlı,1,140,140,Nakit,43.0
+2025-04-02 08:05,Moda,Brownie,tatlı,1,115,115,Kart,
+2025-04-06 08:30,Nişantaşı,Brownie,tatlı,2,115,230,Nakit,
+2025-05-03 12:20,Cihangir,Türk Kahvesi,sıcak içecek,1,60,60,Kart,
+2025-04-02 19:15,Moda,Türk Kahvesi,sıcak içecek,3,60,180,Kart,
+2025-04-27 17:24,Cihangir,Brownie,tatlı,1,115,115,Nakit,
+2025-04-18 14:35,Moda,Limonata,soğuk içecek,2,80,160,Kart,
+2025-06-16 10:05,Nişantaşı,Cheesecake,tatlı,2,140,280,Yemek Kartı,
+2025-03-26 14:54,Moda,Sandviç,yiyecek,2,150,300,Nakit,
+2025-04-05 18:11,Moda,Soğuk Kahve,soğuk içecek,3,110,330,Kart,13.0
+2025-03-30 14:03,Cihangir,Türk Kahvesi,sıcak içecek,2,60,120,Kart,44.0
+2025-03-20 08:18,Moda,Brownie,tatlı,3,115,345,Kart,
+2025-06-21 20:58,Nişantaşı,Sandviç,yiyecek,4,150,600,Kart,31.0
+2025-05-29 20:40,Moda,Soğuk Kahve,soğuk içecek,2,110,220,Kart,33.0
+2025-05-28 20:07,Moda,Brownie,tatlı,3,115,345,Yemek Kartı,49.0
+2025-03-12 21:30,Nişantaşı,Türk Kahvesi,sıcak içecek,4,60,240,Yemek Kartı,
+2025-05-13 16:30,Cihangir,Soğuk Kahve,soğuk içecek,1,110,110,Yemek Kartı,
+2025-06-20 08:56,Cihangir,Sandviç,yiyecek,2,150,300,Yemek Kartı,
+2025-05-15 08:04,Nişantaşı,Sandviç,yiyecek,1,150,150,Nakit,
+2025-04-19 19:01,Moda,Türk Kahvesi,sıcak içecek,2,60,120,Kart,26.0
+2025-04-16 16:43,Cihangir,Soğuk Kahve,soğuk içecek,1,110,110,Yemek Kartı,
+2025-04-09 15:58,Nişantaşı,Çay,sıcak içecek,1,25,25,Kart,
+2025-04-11 16:01,Moda,Tost,yiyecek,4,120,480,Kart,
+2025-05-25 14:41,Nişantaşı,Çay,sıcak içecek,1,25,25,Kart,
+2025-05-11 19:07,Moda,Sandviç,yiyecek,3,150,450,Kart,
+2025-06-26 08:39,Nişantaşı,Sandviç,yiyecek,2,150,300,Nakit,
+2025-05-26 20:18,Moda,Türk Kahvesi,sıcak içecek,2,60,120,Yemek Kartı,
+2025-04-25 14:00,Nişantaşı,Soğuk Kahve,soğuk içecek,2,110,220,Yemek Kartı,
+2025-05-05 19:46,Cihangir,Latte,sıcak içecek,1,95,95,Yemek Kartı,23.0
+2025-04-01 17:54,Moda,Soğuk Kahve,soğuk içecek,3,110,330,Nakit,
+2025-05-31 08:00,Cihangir,Limonata,soğuk içecek,1,80,80,Kart,
+2025-04-17 17:42,Moda,Cheesecake,tatlı,3,140,420,Kart,
+2025-04-06 10:18,Cihangir,Türk Kahvesi,sıcak içecek,3,60,180,Nakit,24.0
+2025-03-29 17:51,Moda,Tost,yiyecek,4,120,480,Kart,23.0
+2025-05-05 19:06,Cihangir,Cheesecake,tatlı,3,140,420,Nakit,
+2025-06-03 08:43,Cihangir,Latte,sıcak içecek,1,95,95,Kart,
+2025-03-13 21:39,Nişantaşı,Brownie,tatlı,1,115,115,Kart,
+2025-05-28 10:06,Nişantaşı,Tost,yiyecek,2,120,240,Kart,
+2025-03-13 13:20,Nişantaşı,Tost,yiyecek,2,120,240,Kart,
+2025-03-06 13:46,Cihangir,Türk Kahvesi,sıcak içecek,3,60,180,Nakit,36.0
+2025-04-08 09:51,Moda,Sandviç,yiyecek,4,150,600,Kart,
+2025-03-02 11:47,Moda,Limonata,soğuk içecek,1,80,80,Kart,
+2025-03-15 10:52,Moda,Çay,sıcak içecek,3,25,75,Kart,
+2025-06-16 12:43,Moda,Limonata,soğuk içecek,1,80,80,Kart,
+2025-06-13 17:14,Cihangir,Soğuk Kahve,soğuk içecek,1,110,110,Yemek Kartı,
+2025-06-03 12:19,Cihangir,Tost,yiyecek,3,120,360,Kart,36.0
+2025-05-04 18:13,Nişantaşı,Çay,sıcak içecek,2,25,50,Kart,
+2025-04-03 18:51,Moda,Sandviç,yiyecek,4,150,600,Nakit,40.0
+2025-03-06 08:59,Cihangir,Cheesecake,tatlı,2,140,280,Nakit,
+2025-05-26 19:40,Cihangir,Sandviç,yiyecek,1,150,150,Yemek Kartı,
+2025-06-12 17:43,Moda,Brownie,tatlı,1,115,115,Kart,
+2025-04-17 16:10,Cihangir,Latte,sıcak içecek,1,95,95,Nakit,46.0
+2025-05-09 19:48,Nişantaşı,Brownie,tatlı,2,115,230,Kart,46.0
+2025-05-25 09:16,Moda,Soğuk Kahve,soğuk içecek,1,110,110,Kart,39.0
+2025-06-26 10:10,Nişantaşı,Soğuk Kahve,soğuk içecek,2,110,220,Yemek Kartı,
+2025-03-12 13:30,Moda,Limonata,soğuk içecek,1,80,80,Nakit,
+2025-03-26 12:16,Cihangir,Soğuk Kahve,soğuk içecek,2,110,220,Kart,
+2025-05-26 12:37,Moda,Sandviç,yiyecek,3,150,450,Yemek Kartı,11.0
+2025-04-10 20:11,Nişantaşı,Cheesecake,tatlı,1,140,140,Kart,
+2025-05-07 14:07,Moda,Latte,sıcak içecek,3,95,285,Kart,40.0
+2025-05-11 08:53,Cihangir,Tost,yiyecek,1,120,120,Kart,
+2025-03-07 20:11,Moda,Soğuk Kahve,soğuk içecek,3,110,330,Kart,
+2025-06-25 18:36,Cihangir,Brownie,tatlı,3,115,345,Nakit,
+2025-06-01 19:39,Moda,Limonata,soğuk içecek,2,80,160,Kart,
+2025-04-11 09:07,Nişantaşı,Brownie,tatlı,3,115,345,Yemek Kartı,
+2025-04-09 13:47,Cihangir,Limonata,soğuk içecek,4,80,320,Kart,
+2025-03-02 19:40,Moda,Sandviç,yiyecek,1,150,150,Kart,21.0
+2025-05-23 10:58,Moda,Çay,sıcak içecek,4,25,100,Yemek Kartı,10.0
+2025-03-18 16:02,Nişantaşı,Latte,sıcak içecek,2,95,190,Kart,
+2025-03-05 13:02,Cihangir,Cheesecake,tatlı,3,140,420,Nakit,
+2025-03-03 10:20,Nişantaşı,Cheesecake,tatlı,2,140,280,Kart,38.0
+2025-03-20 12:27,Nişantaşı,Brownie,tatlı,1,115,115,Kart,6.0
+2025-04-11 20:27,Nişantaşı,Çay,sıcak içecek,4,25,100,Kart,
+2025-06-07 19:32,Cihangir,Tost,yiyecek,1,120,120,Nakit,
+2025-04-26 13:35,Cihangir,Cheesecake,tatlı,3,140,420,Yemek Kartı,38.0
+2025-06-10 18:17,Cihangir,Türk Kahvesi,sıcak içecek,1,60,60,Nakit,
+2025-06-05 13:42,Nişantaşı,Latte,sıcak içecek,2,95,190,Kart,
+2025-05-26 11:39,Cihangir,Brownie,tatlı,4,115,460,Kart,35.0
+2025-04-13 12:06,Moda,Limonata,soğuk içecek,1,80,80,Yemek Kartı,
+2025-03-26 14:40,Cihangir,Limonata,soğuk içecek,1,80,80,Nakit,17.0
+2025-03-16 09:42,Cihangir,Latte,sıcak içecek,3,95,285,Kart,
+2025-03-10 15:50,Moda,Brownie,tatlı,3,115,345,Kart,
+2025-06-21 08:59,Moda,Türk Kahvesi,sıcak içecek,2,60,120,Kart,
+2025-05-14 16:23,Moda,Tost,yiyecek,2,120,240,Kart,28.0
+2025-05-30 21:14,Nişantaşı,Limonata,soğuk içecek,3,80,240,Kart,13.0
+2025-05-02 13:15,Nişantaşı,Çay,sıcak içecek,3,25,75,Nakit,
+2025-05-30 11:47,Moda,Latte,sıcak içecek,1,95,95,Kart,
+2025-03-23 21:04,Cihangir,Türk Kahvesi,sıcak içecek,1,60,60,Nakit,37.0
+2025-04-04 08:26,Moda,Brownie,tatlı,2,115,230,Kart,
+2025-03-27 15:14,Moda,Türk Kahvesi,sıcak içecek,2,60,120,Kart,9.0
+2025-05-08 14:10,Moda,Sandviç,yiyecek,2,150,300,Nakit,45.0
+2025-03-23 13:02,Cihangir,Tost,yiyecek,1,120,120,Kart,37.0
+2025-05-11 15:50,Cihangir,Çay,sıcak içecek,2,25,50,Kart,43.0
+2025-04-10 13:44,Cihangir,Sandviç,yiyecek,4,150,600,Kart,
+2025-05-21 13:54,Moda,Limonata,soğuk içecek,1,80,80,Nakit,46.0
+2025-06-01 19:50,Nişantaşı,Limonata,soğuk içecek,1,80,80,Kart,
+2025-03-20 09:36,Moda,Çay,sıcak içecek,1,25,25,Kart,26.0
+2025-06-23 17:21,Cihangir,Çay,sıcak içecek,1,25,25,Nakit,
+2025-04-01 08:35,Nişantaşı,Soğuk Kahve,soğuk içecek,4,110,440,Kart,
+2025-06-04 20:23,Nişantaşı,Brownie,tatlı,2,115,230,Yemek Kartı,
+2025-04-15 09:05,Nişantaşı,Cheesecake,tatlı,4,140,560,Nakit,
+2025-05-10 12:42,Nişantaşı,Çay,sıcak içecek,4,25,100,Kart,32.0
+2025-06-25 15:22,Moda,Cheesecake,tatlı,2,140,280,Kart,
+2025-03-16 19:35,Moda,Brownie,tatlı,2,115,230,Kart,28.0
+2025-03-16 18:48,Moda,Limonata,soğuk içecek,2,80,160,Nakit,50.0
+2025-04-08 13:12,Nişantaşı,Limonata,soğuk içecek,1,80,80,Kart,
+2025-03-05 08:28,Cihangir,Brownie,tatlı,2,115,230,Kart,
+2025-05-28 09:03,Cihangir,Limonata,soğuk içecek,1,80,80,Kart,
+2025-06-11 11:50,Cihangir,Tost,yiyecek,2,120,240,Nakit,
+2025-04-03 09:12,Moda,Cheesecake,tatlı,1,140,140,Kart,
+2025-05-15 14:38,Cihangir,Limonata,soğuk içecek,1,80,80,Kart,
+2025-04-20 14:38,Cihangir,Cheesecake,tatlı,1,140,140,Yemek Kartı,
+2025-06-12 20:10,Cihangir,Cheesecake,tatlı,1,140,140,Kart,
+2025-06-20 15:09,Nişantaşı,Türk Kahvesi,sıcak içecek,2,60,120,Kart,
+2025-03-14 08:04,Nişantaşı,Soğuk Kahve,soğuk içecek,2,110,220,Kart,13.0
+2025-03-02 10:10,Nişantaşı,Soğuk Kahve,soğuk içecek,1,110,110,Kart,
+2025-05-16 08:56,Nişantaşı,Soğuk Kahve,soğuk içecek,3,110,330,Nakit,
+2025-05-08 10:43,Moda,Sandviç,yiyecek,3,150,450,Nakit,33.0
+2025-06-11 11:36,Nişantaşı,Çay,sıcak içecek,3,25,75,Kart,
+2025-06-22 11:18,Nişantaşı,Türk Kahvesi,sıcak içecek,3,60,180,Nakit,32.0
+2025-05-26 09:38,Moda,Brownie,tatlı,1,115,115,Kart,
+2025-04-03 09:45,Moda,Çay,sıcak içecek,4,25,100,Yemek Kartı,
+2025-06-21 09:38,Moda,Türk Kahvesi,sıcak içecek,2,60,120,Kart,28.0
+2025-05-07 16:04,Moda,Çay,sıcak içecek,2,25,50,Nakit,12.0
+2025-06-06 08:16,Cihangir,Türk Kahvesi,sıcak içecek,1,60,60,Kart,
+2025-05-31 14:03,Cihangir,Sandviç,yiyecek,1,150,150,Kart,
+2025-06-08 10:47,Nişantaşı,Sandviç,yiyecek,1,150,150,Nakit,13.0
+2025-03-28 12:55,Moda,Sandviç,yiyecek,1,150,150,Yemek Kartı,
+2025-05-21 09:14,Cihangir,Türk Kahvesi,sıcak içecek,3,60,180,Yemek Kartı,
+2025-05-23 19:39,Moda,Çay,sıcak içecek,1,25,25,Kart,
+2025-04-09 17:09,Nişantaşı,Türk Kahvesi,sıcak içecek,1,60,60,Nakit,
+2025-03-05 09:07,Cihangir,Cheesecake,tatlı,3,140,420,Nakit,16.0
+2025-03-23 16:48,Nişantaşı,Tost,yiyecek,1,120,120,Yemek Kartı,17.0
+2025-03-20 16:42,Nişantaşı,Türk Kahvesi,sıcak içecek,3,60,180,Yemek Kartı,
+2025-03-30 12:40,Cihangir,Limonata,soğuk içecek,1,80,80,Yemek Kartı,
+2025-05-13 08:42,Nişantaşı,Limonata,soğuk içecek,1,80,80,Kart,17.0
+2025-05-29 12:39,Cihangir,Brownie,tatlı,2,115,230,Kart,
+2025-06-06 08:18,Nişantaşı,Sandviç,yiyecek,2,150,300,Nakit,
+2025-03-11 11:41,Cihangir,Sandviç,yiyecek,1,150,150,Kart,
+2025-03-25 18:47,Moda,Soğuk Kahve,soğuk içecek,1,110,110,Kart,
+2025-04-16 17:56,Cihangir,Brownie,tatlı,1,115,115,Yemek Kartı,
+2025-04-23 11:34,Moda,Latte,sıcak içecek,1,95,95,Kart,
+2025-06-14 20:47,Cihangir,Sandviç,yiyecek,4,150,600,Yemek Kartı,
+2025-05-19 17:27,Cihangir,Soğuk Kahve,soğuk içecek,2,110,220,Kart,
+2025-04-01 10:53,Cihangir,Çay,sıcak içecek,1,25,25,Kart,
+2025-05-30 17:14,Moda,Brownie,tatlı,3,115,345,Nakit,9.0
+2025-03-11 18:24,Cihangir,Latte,sıcak içecek,4,95,380,Kart,
+2025-04-28 09:35,Moda,Brownie,tatlı,4,115,460,Nakit,
+2025-06-14 21:41,Nişantaşı,Tost,yiyecek,3,120,360,Nakit,
+2025-03-17 21:44,Nişantaşı,Soğuk Kahve,soğuk içecek,4,110,440,Yemek Kartı,
+2025-03-05 13:21,Cihangir,Türk Kahvesi,sıcak içecek,2,60,120,Kart,43.0
+2025-06-28 11:35,Cihangir,Sandviç,yiyecek,4,150,600,Kart,
+2025-03-14 17:45,Moda,Brownie,tatlı,2,115,230,Kart,
+2025-05-19 14:39,Cihangir,Çay,sıcak içecek,1,25,25,Nakit,
+2025-03-04 10:26,Moda,Tost,yiyecek,1,120,120,Kart,
+2025-05-18 17:40,Moda,Limonata,soğuk içecek,2,80,160,Kart,
+2025-05-10 14:52,Moda,Tost,yiyecek,2,120,240,Kart,
+2025-04-28 15:48,Nişantaşı,Cheesecake,tatlı,2,140,280,Nakit,9.0
+2025-06-13 13:19,Moda,Cheesecake,tatlı,4,140,560,Kart,
+2025-04-19 15:39,Moda,Brownie,tatlı,1,115,115,Nakit,
+2025-05-30 19:12,Moda,Çay,sıcak içecek,2,25,50,Nakit,
+2025-03-05 15:39,Nişantaşı,Çay,sıcak içecek,1,25,25,Kart,
+2025-03-25 21:57,Cihangir,Tost,yiyecek,1,120,120,Nakit,
+2025-03-01 20:10,Nişantaşı,Brownie,tatlı,1,115,115,Kart,
+2025-06-02 16:29,Cihangir,Türk Kahvesi,sıcak içecek,1,60,60,Kart,26.0
+2025-06-12 13:55,Cihangir,Latte,sıcak içecek,4,95,380,Kart,
+2025-04-16 08:57,Moda,Latte,sıcak içecek,3,95,285,Kart,
+2025-03-20 13:16,Cihangir,Tost,yiyecek,2,120,240,Kart,
+2025-03-28 11:29,Cihangir,Cheesecake,tatlı,1,140,140,Kart,
+2025-04-18 14:16,Moda,Çay,sıcak içecek,4,25,100,Kart,
+2025-03-01 14:03,Cihangir,Cheesecake,tatlı,2,140,280,Nakit,25.0
+2025-05-01 08:37,Nişantaşı,Limonata,soğuk içecek,2,80,160,Kart,16.0
+2025-03-28 19:02,Nişantaşı,Soğuk Kahve,soğuk içecek,1,110,110,Kart,
+2025-05-10 11:49,Moda,Brownie,tatlı,1,115,115,Kart,
+2025-06-27 09:18,Nişantaşı,Cheesecake,tatlı,4,140,560,Kart,46.0
+2025-03-08 09:30,Moda,Çay,sıcak içecek,1,25,25,Nakit,
+2025-04-24 18:07,Nişantaşı,Soğuk Kahve,soğuk içecek,4,110,440,Yemek Kartı,
+2025-06-28 10:56,Nişantaşı,Tost,yiyecek,1,120,120,Kart,
+2025-03-31 15:02,Moda,Limonata,soğuk içecek,1,80,80,Yemek Kartı,
+2025-05-03 12:02,Nişantaşı,Çay,sıcak içecek,1,25,25,Yemek Kartı,
+2025-04-06 08:19,Cihangir,Brownie,tatlı,2,115,230,Kart,
+2025-04-20 14:21,Moda,Soğuk Kahve,soğuk içecek,3,110,330,Kart,
+2025-04-09 10:28,Moda,Brownie,tatlı,4,115,460,Kart,
+2025-03-28 17:58,Cihangir,Sandviç,yiyecek,1,150,150,Yemek Kartı,
+2025-05-30 17:51,Cihangir,Brownie,tatlı,2,115,230,Yemek Kartı,24.0
+2025-03-21 08:37,Moda,Sandviç,yiyecek,1,150,150,Nakit,
+2025-03-24 16:37,Cihangir,Latte,sıcak içecek,2,95,190,Kart,
+2025-04-17 09:25,Moda,Latte,sıcak içecek,4,95,380,Nakit,
+2025-03-14 17:56,Cihangir,Sandviç,yiyecek,1,150,150,Kart,41.0
+2025-03-17 12:11,Moda,Limonata,soğuk içecek,3,80,240,Kart,12.0
+2025-03-01 15:43,Cihangir,Cheesecake,tatlı,1,140,140,Yemek Kartı,
+2025-06-19 08:55,Moda,Soğuk Kahve,soğuk içecek,1,110,110,Kart,
+2025-04-23 17:41,Moda,Soğuk Kahve,soğuk içecek,1,110,110,Yemek Kartı,
+2025-05-02 21:03,Moda,Cheesecake,tatlı,3,140,420,Nakit,
+2025-06-19 10:44,Cihangir,Limonata,soğuk içecek,4,80,320,Nakit,
+2025-03-04 13:35,Nişantaşı,Latte,sıcak içecek,2,95,190,Yemek Kartı,41.0
+2025-03-21 17:48,Cihangir,Latte,sıcak içecek,2,95,190,Nakit,
+2025-04-22 14:28,Cihangir,Tost,yiyecek,2,120,240,Yemek Kartı,36.0
+2025-06-23 19:09,Moda,Latte,sıcak içecek,2,95,190,Kart,42.0
+2025-04-30 12:44,Nişantaşı,Tost,yiyecek,1,120,120,Nakit,
+2025-05-13 15:34,Moda,Latte,sıcak içecek,4,95,380,Kart,16.0
+2025-04-17 10:45,Nişantaşı,Soğuk Kahve,soğuk içecek,1,110,110,Nakit,
+2025-06-25 19:55,Moda,Türk Kahvesi,sıcak içecek,1,60,60,Kart,
+2025-05-11 11:11,Moda,Limonata,soğuk içecek,1,80,80,Kart,
+2025-05-31 20:08,Moda,Sandviç,yiyecek,1,150,150,Kart,49.0
+2025-05-27 09:05,Cihangir,Limonata,soğuk içecek,2,80,160,Kart,
+2025-04-20 19:01,Cihangir,Sandviç,yiyecek,3,150,450,Kart,
+2025-03-31 14:32,Cihangir,Çay,sıcak içecek,2,25,50,Nakit,
+2025-03-10 15:56,Nişantaşı,Tost,yiyecek,2,120,240,Kart,
+2025-03-27 17:56,Nişantaşı,Latte,sıcak içecek,2,95,190,Nakit,33.0
+2025-03-14 15:49,Cihangir,Soğuk Kahve,soğuk içecek,2,110,220,Kart,
+2025-06-04 15:25,Moda,Sandviç,yiyecek,1,150,150,Kart,
+2025-05-17 15:33,Nişantaşı,Brownie,tatlı,1,115,115,Nakit,
+2025-05-22 16:48,Nişantaşı,Çay,sıcak içecek,1,25,25,Nakit,48.0
+2025-03-13 18:18,Moda,Sandviç,yiyecek,2,150,300,Kart,28.0
+2025-03-09 09:10,Cihangir,Türk Kahvesi,sıcak içecek,1,60,60,Nakit,31.0
+2025-05-01 21:02,Cihangir,Cheesecake,tatlı,2,140,280,Kart,14.0
+2025-06-14 12:12,Moda,Çay,sıcak içecek,2,25,50,Kart,
+2025-06-21 11:09,Cihangir,Türk Kahvesi,sıcak içecek,2,60,120,Kart,
+2025-05-10 11:50,Cihangir,Latte,sıcak içecek,2,95,190,Yemek Kartı,
+2025-05-23 19:06,Moda,Soğuk Kahve,soğuk içecek,3,110,330,Nakit,
+2025-03-11 15:31,Moda,Sandviç,yiyecek,4,150,600,Kart,5.0
+2025-04-03 16:20,Moda,Çay,sıcak içecek,2,25,50,Nakit,
+2025-05-12 10:38,Nişantaşı,Brownie,tatlı,2,115,230,Kart,12.0
+2025-05-07 17:05,Cihangir,Türk Kahvesi,sıcak içecek,2,60,120,Nakit,27.0
+2025-03-04 08:25,Moda,Soğuk Kahve,soğuk içecek,2,110,220,Kart,
+2025-06-26 10:03,Moda,Limonata,soğuk içecek,4,80,320,Kart,
+2025-04-05 21:59,Cihangir,Sandviç,yiyecek,1,150,150,Nakit,49.0
+2025-04-27 21:05,Moda,Tost,yiyecek,2,120,240,Kart,
+2025-05-21 08:17,Moda,Brownie,tatlı,4,115,460,Kart,
+2025-03-15 10:10,Moda,Tost,yiyecek,1,120,120,Kart,
+2025-05-09 19:39,Moda,Latte,sıcak içecek,1,95,95,Kart,
+2025-05-23 16:49,Nişantaşı,Türk Kahvesi,sıcak içecek,2,60,120,Kart,
+2025-04-22 13:33,Cihangir,Latte,sıcak içecek,1,95,95,Nakit,
+2025-05-10 12:22,Moda,Tost,yiyecek,1,120,120,Kart,39.0
+2025-03-04 08:51,Moda,Tost,yiyecek,2,120,240,Nakit,
+2025-04-09 13:51,Cihangir,Limonata,soğuk içecek,2,80,160,Kart,
+2025-04-23 16:56,Moda,Soğuk Kahve,soğuk içecek,2,110,220,Nakit,
+2025-05-22 09:44,Cihangir,Türk Kahvesi,sıcak içecek,1,60,60,Yemek Kartı,
+2025-03-30 15:26,Moda,Brownie,tatlı,1,115,115,Kart,12.0
+2025-04-27 08:56,Moda,Limonata,soğuk içecek,2,80,160,Yemek Kartı,
+2025-04-14 15:15,Cihangir,Tost,yiyecek,1,120,120,Kart,
+2025-06-07 19:50,Moda,Cheesecake,tatlı,1,140,140,Kart,
+2025-06-05 18:03,Cihangir,Limonata,soğuk içecek,2,80,160,Yemek Kartı,
+2025-06-25 17:32,Nişantaşı,Çay,sıcak içecek,2,25,50,Kart,
+2025-03-10 11:18,Nişantaşı,Limonata,soğuk içecek,1,80,80,Kart,30.0
+2025-03-08 10:44,Nişantaşı,Brownie,tatlı,1,115,115,Kart,
+2025-04-04 11:49,Nişantaşı,Çay,sıcak içecek,1,25,25,Kart,
+2025-06-02 20:53,Cihangir,Latte,sıcak içecek,1,95,95,Kart,
+2025-05-17 09:18,Moda,Türk Kahvesi,sıcak içecek,1,60,60,Kart,
+2025-04-03 19:12,Moda,Türk Kahvesi,sıcak içecek,1,60,60,Yemek Kartı,
+2025-04-21 10:03,Nişantaşı,Brownie,tatlı,1,115,115,Kart,
+2025-05-04 19:41,Moda,Türk Kahvesi,sıcak içecek,1,60,60,Kart,
+2025-06-21 16:34,Nişantaşı,Sandviç,yiyecek,2,150,300,Kart,
+2025-06-02 18:46,Nişantaşı,Limonata,soğuk içecek,4,80,320,Nakit,
+2025-04-19 08:37,Moda,Çay,sıcak içecek,2,25,50,Nakit,
+2025-04-20 17:07,Cihangir,Çay,sıcak içecek,2,25,50,Kart,
+2025-05-25 10:32,Moda,Brownie,tatlı,4,115,460,Kart,35.0
+2025-05-05 18:46,Cihangir,Türk Kahvesi,sıcak içecek,1,60,60,Kart,
+2025-04-02 15:24,Moda,Brownie,tatlı,4,115,460,Kart,
+2025-04-03 19:43,Cihangir,Tost,yiyecek,1,120,120,Nakit,
+2025-05-09 18:07,Moda,Brownie,tatlı,1,115,115,Kart,
+2025-06-02 09:01,Nişantaşı,Brownie,tatlı,4,115,460,Kart,34.0
+2025-05-24 09:55,Cihangir,Türk Kahvesi,sıcak içecek,3,60,180,Kart,
+2025-04-16 14:43,Nişantaşı,Limonata,soğuk içecek,2,80,160,Kart,
+2025-04-22 12:24,Moda,Brownie,tatlı,4,115,460,Kart,
+2025-06-26 18:54,Moda,Cheesecake,tatlı,1,140,140,Yemek Kartı,36.0
+2025-03-29 17:08,Nişantaşı,Limonata,soğuk içecek,2,80,160,Kart,15.0
+2025-06-23 11:25,Cihangir,Tost,yiyecek,2,120,240,Kart,
+2025-03-25 20:43,Cihangir,Sandviç,yiyecek,1,150,150,Yemek Kartı,
+2025-06-12 14:08,Cihangir,Limonata,soğuk içecek,3,80,240,Kart,
+2025-03-08 18:07,Cihangir,Çay,sıcak içecek,1,25,25,Kart,
+2025-05-19 12:36,Cihangir,Cheesecake,tatlı,1,140,140,Nakit,
+2025-03-26 20:04,Cihangir,Soğuk Kahve,soğuk içecek,1,110,110,Kart,
+2025-04-07 16:32,Moda,Latte,sıcak içecek,4,95,380,Kart,43.0
+2025-03-23 12:18,Moda,Soğuk Kahve,soğuk içecek,1,110,110,Yemek Kartı,27.0
+2025-04-28 21:18,Moda,Sandviç,yiyecek,3,150,450,Yemek Kartı,12.0
+2025-06-16 18:29,Moda,Türk Kahvesi,sıcak içecek,1,60,60,Kart,15.0
+2025-04-23 16:02,Cihangir,Brownie,tatlı,2,115,230,Kart,
+2025-03-17 10:55,Cihangir,Cheesecake,tatlı,1,140,140,Yemek Kartı,
+2025-06-01 08:11,Nişantaşı,Cheesecake,tatlı,3,140,420,Kart,
+2025-06-16 15:45,Cihangir,Soğuk Kahve,soğuk içecek,2,110,220,Nakit,
+2025-06-17 14:42,Cihangir,Tost,yiyecek,1,120,120,Kart,
+2025-06-15 15:19,Cihangir,Limonata,soğuk içecek,1,80,80,Nakit,39.0
+2025-03-09 11:22,Moda,Latte,sıcak içecek,1,95,95,Yemek Kartı,
+2025-05-08 16:19,Cihangir,Soğuk Kahve,soğuk içecek,1,110,110,Nakit,
+2025-04-05 19:19,Moda,Çay,sıcak içecek,1,25,25,Kart,23.0
+2025-05-13 20:24,Nişantaşı,Brownie,tatlı,2,115,230,Nakit,12.0
+2025-05-04 21:34,Moda,Tost,yiyecek,1,120,120,Kart,
+2025-06-20 16:12,Moda,Türk Kahvesi,sıcak içecek,3,60,180,Nakit,7.0
+2025-04-14 11:25,Moda,Sandviç,yiyecek,1,150,150,Kart,5.0
+2025-04-30 08:31,Moda,Limonata,soğuk içecek,3,80,240,Yemek Kartı,
+2025-03-23 13:43,Cihangir,Latte,sıcak içecek,1,95,95,Kart,
+2025-05-14 19:02,Cihangir,Tost,yiyecek,3,120,360,Kart,
+2025-06-03 16:20,Nişantaşı,Soğuk Kahve,soğuk içecek,1,110,110,Kart,
+2025-05-23 11:56,Moda,Latte,sıcak içecek,1,95,95,Kart,
+2025-06-12 08:09,Cihangir,Brownie,tatlı,2,115,230,Yemek Kartı,
+2025-04-16 11:17,Nişantaşı,Soğuk Kahve,soğuk içecek,1,110,110,Kart,
+2025-06-06 11:29,Nişantaşı,Cheesecake,tatlı,2,140,280,Kart,
+2025-06-04 11:13,Moda,Çay,sıcak içecek,1,25,25,Kart,50.0
+2025-05-31 10:27,Moda,Latte,sıcak içecek,3,95,285,Nakit,
+2025-04-07 16:49,Cihangir,Brownie,tatlı,3,115,345,Kart,25.0
+2025-05-07 08:47,Nişantaşı,Brownie,tatlı,3,115,345,Kart,
+2025-06-19 16:52,Moda,Sandviç,yiyecek,1,150,150,Kart,
+2025-04-14 08:40,Moda,Latte,sıcak içecek,1,95,95,Kart,
+2025-03-31 09:45,Nişantaşı,Çay,sıcak içecek,2,25,50,Nakit,
+2025-04-03 17:58,Moda,Brownie,tatlı,2,115,230,Kart,31.0
+2025-05-30 20:37,Nişantaşı,Brownie,tatlı,3,115,345,Kart,
+2025-05-07 17:54,Cihangir,Soğuk Kahve,soğuk içecek,4,110,440,Kart,46.0
+2025-06-21 13:14,Moda,Çay,sıcak içecek,1,25,25,Kart,
+2025-04-18 09:21,Cihangir,Sandviç,yiyecek,1,150,150,Nakit,
+2025-03-12 12:27,Nişantaşı,Türk Kahvesi,sıcak içecek,1,60,60,Nakit,
+2025-04-12 12:35,Cihangir,Türk Kahvesi,sıcak içecek,1,60,60,Kart,
+2025-06-03 18:56,Nişantaşı,Cheesecake,tatlı,2,140,280,Nakit,22.0
+2025-05-29 15:43,Nişantaşı,Türk Kahvesi,sıcak içecek,1,60,60,Kart,
+2025-04-14 10:44,Moda,Çay,sıcak içecek,1,25,25,Yemek Kartı,32.0
+2025-05-19 20:11,Moda,Latte,sıcak içecek,1,95,95,Kart,19.0
+2025-05-08 18:52,Moda,Türk Kahvesi,sıcak içecek,1,60,60,Nakit,
+2025-05-30 13:47,Cihangir,Soğuk Kahve,soğuk içecek,1,110,110,Yemek Kartı,11.0
+2025-03-12 21:10,Cihangir,Cheesecake,tatlı,2,140,280,Kart,41.0
+2025-04-22 21:10,Moda,Çay,sıcak içecek,1,25,25,Kart,45.0
+2025-04-03 15:06,Cihangir,Türk Kahvesi,sıcak içecek,4,60,240,Yemek Kartı,32.0
+2025-05-18 17:49,Cihangir,Brownie,tatlı,4,115,460,Kart,
+2025-06-03 14:29,Moda,Cheesecake,tatlı,1,140,140,Kart,
+2025-06-23 18:15,Moda,Çay,sıcak içecek,4,25,100,Kart,
+2025-04-26 18:11,Moda,Soğuk Kahve,soğuk içecek,2,110,220,Yemek Kartı,
+2025-05-01 13:00,Nişantaşı,Çay,sıcak içecek,2,25,50,Kart,
+2025-06-10 16:53,Cihangir,Latte,sıcak içecek,3,95,285,Nakit,
+2025-05-29 12:26,Nişantaşı,Çay,sıcak içecek,1,25,25,Kart,
+2025-03-17 10:15,Moda,Limonata,soğuk içecek,2,80,160,Kart,
+2025-03-21 19:14,Nişantaşı,Cheesecake,tatlı,2,140,280,Kart,36.0
+2025-04-17 11:12,Nişantaşı,Cheesecake,tatlı,1,140,140,Kart,17.0
+2025-04-02 18:06,Cihangir,Çay,sıcak içecek,4,25,100,Yemek Kartı,
+2025-04-03 09:50,Moda,Sandviç,yiyecek,1,150,150,Kart,
+2025-04-05 11:30,Moda,Çay,sıcak içecek,1,25,25,Nakit,
+2025-04-26 21:19,Nişantaşı,Cheesecake,tatlı,2,140,280,Kart,
+2025-05-19 14:52,Moda,Cheesecake,tatlı,3,140,420,Yemek Kartı,5.0
+2025-06-23 13:24,Cihangir,Tost,yiyecek,3,120,360,Kart,
+2025-04-08 18:27,Cihangir,Çay,sıcak içecek,2,25,50,Yemek Kartı,
+2025-05-02 17:55,Cihangir,Cheesecake,tatlı,4,140,560,Kart,47.0
+2025-06-24 09:10,Moda,Çay,sıcak içecek,4,25,100,Kart,
+2025-05-30 08:30,Nişantaşı,Cheesecake,tatlı,4,140,560,Yemek Kartı,
+2025-05-28 13:32,Cihangir,Sandviç,yiyecek,2,150,300,Kart,
+2025-04-29 12:03,Cihangir,Soğuk Kahve,soğuk içecek,1,110,110,Nakit,
+2025-05-15 14:19,Moda,Latte,sıcak içecek,4,95,380,Kart,41.0
+2025-05-30 21:09,Cihangir,Tost,yiyecek,1,120,120,Yemek Kartı,
+2025-04-30 15:15,Moda,Türk Kahvesi,sıcak içecek,1,60,60,Kart,
+2025-06-03 21:44,Moda,Çay,sıcak içecek,1,25,25,Nakit,
+2025-05-11 15:34,Moda,Sandviç,yiyecek,1,150,150,Kart,
+2025-04-23 13:06,Cihangir,Limonata,soğuk içecek,1,80,80,Kart,
+2025-05-05 11:49,Cihangir,Cheesecake,tatlı,1,140,140,Kart,47.0
+2025-04-14 08:04,Nişantaşı,Tost,yiyecek,2,120,240,Kart,
+2025-06-13 12:37,Cihangir,Limonata,soğuk içecek,1,80,80,Kart,19.0
+2025-05-14 20:30,Nişantaşı,Latte,sıcak içecek,3,95,285,Kart,12.0
+2025-04-13 10:06,Moda,Tost,yiyecek,2,120,240,Nakit,
+2025-05-12 14:54,Cihangir,Sandviç,yiyecek,1,150,150,Kart,
+2025-04-15 08:40,Nişantaşı,Çay,sıcak içecek,2,25,50,Kart,
+2025-05-09 11:01,Cihangir,Çay,sıcak içecek,1,25,25,Kart,
+2025-03-05 12:18,Moda,Limonata,soğuk içecek,1,80,80,Yemek Kartı,26.0
+2025-03-13 12:27,Moda,Cheesecake,tatlı,1,140,140,Yemek Kartı,
+2025-03-17 19:55,Moda,Soğuk Kahve,soğuk içecek,2,110,220,Kart,
+2025-05-26 20:14,Moda,Cheesecake,tatlı,3,140,420,Kart,
+2025-03-08 08:32,Moda,Sandviç,yiyecek,3,150,450,Kart,43.0
+2025-04-05 13:00,Nişantaşı,Latte,sıcak içecek,1,95,95,Kart,
+2025-04-17 10:23,Cihangir,Cheesecake,tatlı,1,140,140,Kart,
+2025-05-30 20:37,Moda,Latte,sıcak içecek,4,95,380,Nakit,
+2025-06-19 19:07,Cihangir,Çay,sıcak içecek,2,25,50,Kart,
+2025-05-13 13:34,Nişantaşı,Cheesecake,tatlı,1,140,140,Kart,
+2025-04-30 13:40,Moda,Limonata,soğuk içecek,1,80,80,Kart,
+2025-04-06 17:23,Moda,Soğuk Kahve,soğuk içecek,1,110,110,Yemek Kartı,42.0
+2025-03-31 17:50,Cihangir,Sandviç,yiyecek,3,150,450,Yemek Kartı,26.0
+2025-05-13 08:26,Moda,Sandviç,yiyecek,1,150,150,Yemek Kartı,
+2025-05-05 12:23,Moda,Limonata,soğuk içecek,4,80,320,Kart,
+2025-04-06 16:00,Moda,Türk Kahvesi,sıcak içecek,1,60,60,Kart,
+2025-03-20 21:14,Moda,Sandviç,yiyecek,1,150,150,Kart,
+2025-04-08 18:46,Moda,Çay,sıcak içecek,1,25,25,Kart,
+2025-04-28 19:23,Moda,Cheesecake,tatlı,2,140,280,Nakit,47.0
+2025-06-04 19:04,Nişantaşı,Cheesecake,tatlı,1,140,140,Kart,
+2025-03-29 12:54,Moda,Türk Kahvesi,sıcak içecek,3,60,180,Yemek Kartı,
+2025-05-23 18:01,Cihangir,Sandviç,yiyecek,4,150,600,Nakit,
+2025-05-04 20:45,Nişantaşı,Sandviç,yiyecek,3,150,450,Kart,
+2025-04-04 08:31,Nişantaşı,Latte,sıcak içecek,2,95,190,Kart,
+2025-06-10 13:16,Moda,Tost,yiyecek,1,120,120,Nakit,
+2025-03-16 20:59,Nişantaşı,Tost,yiyecek,1,120,120,Kart,
+2025-05-23 21:22,Cihangir,Cheesecake,tatlı,1,140,140,Nakit,6.0
+2025-04-03 09:50,Cihangir,Latte,sıcak içecek,1,95,95,Kart,
+2025-04-08 10:44,Nişantaşı,Türk Kahvesi,sıcak içecek,1,60,60,Nakit,
+2025-03-06 09:43,Cihangir,Latte,sıcak içecek,2,95,190,Yemek Kartı,7.0
+2025-06-07 08:07,Nişantaşı,Latte,sıcak içecek,2,95,190,Nakit,
+2025-04-22 16:24,Nişantaşı,Latte,sıcak içecek,4,95,380,Yemek Kartı,43.0
+2025-05-05 21:00,Moda,Soğuk Kahve,soğuk içecek,1,110,110,Nakit,
+2025-06-12 15:09,Cihangir,Tost,yiyecek,2,120,240,Nakit,
+2025-04-15 11:56,Moda,Çay,sıcak içecek,3,25,75,Kart,
+2025-03-28 17:43,Cihangir,Tost,yiyecek,1,120,120,Yemek Kartı,
+2025-05-29 11:43,Moda,Cheesecake,tatlı,1,140,140,Nakit,10.0
+2025-03-22 18:03,Moda,Çay,sıcak içecek,1,25,25,Kart,42.0
+2025-03-26 09:18,Nişantaşı,Brownie,tatlı,2,115,230,Nakit,
+2025-04-28 08:50,Moda,Cheesecake,tatlı,3,140,420,Kart,
+2025-05-19 13:58,Cihangir,Latte,sıcak içecek,2,95,190,Nakit,21.0
+2025-04-13 11:11,Nişantaşı,Tost,yiyecek,2,120,240,Kart,16.0
+2025-05-25 11:31,Moda,Türk Kahvesi,sıcak içecek,3,60,180,Kart,
+2025-05-30 20:53,Moda,Çay,sıcak içecek,1,25,25,Kart,41.0
+2025-04-08 21:45,Moda,Brownie,tatlı,4,115,460,Kart,
+2025-04-19 11:43,Cihangir,Soğuk Kahve,soğuk içecek,2,110,220,Kart,
+2025-03-18 10:12,Cihangir,Limonata,soğuk içecek,1,80,80,Kart,
+2025-03-20 14:33,Cihangir,Brownie,tatlı,1,115,115,Nakit,34.0
+2025-04-14 20:16,Nişantaşı,Çay,sıcak içecek,1,25,25,Kart,22.0
+2025-05-31 21:01,Cihangir,Çay,sıcak içecek,2,25,50,Kart,12.0
+2025-03-21 14:51,Moda,Tost,yiyecek,1,120,120,Kart,
+2025-04-22 11:10,Cihangir,Sandviç,yiyecek,4,150,600,Kart,
+2025-05-28 09:31,Moda,Sandviç,yiyecek,2,150,300,Nakit,
+2025-05-26 14:50,Nişantaşı,Sandviç,yiyecek,1,150,150,Nakit,
+2025-05-18 20:57,Cihangir,Çay,sıcak içecek,1,25,25,Kart,35.0
+2025-03-19 15:59,Cihangir,Cheesecake,tatlı,2,140,280,Nakit,
+2025-03-05 10:39,Nişantaşı,Cheesecake,tatlı,1,140,140,Kart,
+2025-05-08 14:05,Moda,Sandviç,yiyecek,1,150,150,Yemek Kartı,
+2025-06-17 20:56,Cihangir,Limonata,soğuk içecek,1,80,80,Nakit,
+2025-05-10 10:33,Nişantaşı,Çay,sıcak içecek,2,25,50,Yemek Kartı,
+2025-04-28 17:47,Moda,Tost,yiyecek,1,120,120,Kart,9.0
+2025-06-11 17:35,Cihangir,Brownie,tatlı,1,115,115,Nakit,
+2025-04-02 18:31,Cihangir,Sandviç,yiyecek,2,150,300,Nakit,
+2025-05-15 21:03,Cihangir,Brownie,tatlı,1,115,115,Nakit,40.0
+2025-06-18 11:13,Moda,Limonata,soğuk içecek,3,80,240,Yemek Kartı,
+2025-05-17 20:40,Cihangir,Tost,yiyecek,2,120,240,Kart,50.0
+2025-03-05 13:13,Nişantaşı,Türk Kahvesi,sıcak içecek,4,60,240,Kart,34.0
+2025-06-04 19:29,Moda,Soğuk Kahve,soğuk içecek,3,110,330,Kart,
+2025-03-24 08:41,Moda,Brownie,tatlı,1,115,115,Kart,8.0
+2025-05-03 18:11,Moda,Çay,sıcak içecek,1,25,25,Kart,
+2025-04-15 10:14,Moda,Cheesecake,tatlı,3,140,420,Nakit,
+2025-04-28 15:02,Moda,Cheesecake,tatlı,1,140,140,Kart,
+2025-03-15 09:31,Moda,Soğuk Kahve,soğuk içecek,1,110,110,Kart,
+2025-05-13 10:28,Moda,Tost,yiyecek,4,120,480,Yemek Kartı,
+2025-05-17 08:20,Cihangir,Limonata,soğuk içecek,1,80,80,Nakit,
+2025-05-16 13:12,Nişantaşı,Limonata,soğuk içecek,4,80,320,Nakit,29.0
+2025-03-07 16:02,Cihangir,Türk Kahvesi,sıcak içecek,4,60,240,Nakit,
+2025-05-28 11:28,Cihangir,Cheesecake,tatlı,2,140,280,Nakit,
+2025-04-07 12:12,Moda,Çay,sıcak içecek,4,25,100,Kart,
+2025-06-06 11:07,Moda,Çay,sıcak içecek,3,25,75,Kart,34.0
+2025-03-09 11:03,Cihangir,Cheesecake,tatlı,4,140,560,Nakit,
+2025-04-03 13:22,Nişantaşı,Cheesecake,tatlı,1,140,140,Yemek Kartı,
+2025-03-19 08:49,Cihangir,Çay,sıcak içecek,3,25,75,Kart,
+2025-04-10 18:53,Moda,Türk Kahvesi,sıcak içecek,1,60,60,Yemek Kartı,38.0
+2025-06-15 11:38,Nişantaşı,Soğuk Kahve,soğuk içecek,1,110,110,Kart,
+2025-04-11 20:12,Nişantaşı,Çay,sıcak içecek,1,25,25,Kart,
+2025-06-02 10:24,Moda,Tost,yiyecek,1,120,120,Yemek Kartı,
+2025-04-24 08:29,Nişantaşı,Çay,sıcak içecek,2,25,50,Kart,
+2025-03-02 09:42,Moda,Tost,yiyecek,3,120,360,Kart,42.0
+2025-03-08 09:59,Moda,Tost,yiyecek,3,120,360,Nakit,
+2025-04-11 09:54,Nişantaşı,Soğuk Kahve,soğuk içecek,1,110,110,Kart,
+2025-04-05 14:34,Moda,Çay,sıcak içecek,1,25,25,Nakit,26.0
+2025-04-12 21:19,Moda,Soğuk Kahve,soğuk içecek,3,110,330,Kart,9.0
+2025-03-21 21:58,Cihangir,Türk Kahvesi,sıcak içecek,1,60,60,Kart,
+2025-05-19 15:19,Cihangir,Türk Kahvesi,sıcak içecek,1,60,60,Kart,
+2025-03-17 08:45,Moda,Latte,sıcak içecek,2,95,190,Kart,
+2025-05-24 08:57,Moda,Limonata,soğuk içecek,2,80,160,Kart,34.0
+2025-04-24 16:42,Nişantaşı,Soğuk Kahve,soğuk içecek,1,110,110,Kart,
+2025-03-06 11:31,Moda,Soğuk Kahve,soğuk içecek,3,110,330,Kart,
+2025-06-11 09:17,Moda,Çay,sıcak içecek,1,25,25,Kart,
+2025-06-17 19:27,Cihangir,Brownie,tatlı,3,115,345,Kart,
+2025-06-11 10:13,Moda,Çay,sıcak içecek,1,25,25,Kart,
+2025-03-03 11:33,Cihangir,Sandviç,yiyecek,4,150,600,Kart,
+2025-06-22 18:06,Nişantaşı,Latte,sıcak içecek,1,95,95,Kart,25.0
+2025-06-21 14:21,Cihangir,Soğuk Kahve,soğuk içecek,2,110,220,Kart,
+2025-05-13 09:15,Moda,Brownie,tatlı,2,115,230,Kart,
+2025-05-04 08:31,Cihangir,Çay,sıcak içecek,4,25,100,Kart,
+2025-04-22 21:19,Cihangir,Brownie,tatlı,4,115,460,Nakit,15.0
+2025-03-05 21:50,Cihangir,Latte,sıcak içecek,3,95,285,Kart,
+2025-03-20 20:28,Cihangir,Cheesecake,tatlı,1,140,140,Yemek Kartı,29.0
+2025-04-30 15:44,Nişantaşı,Tost,yiyecek,3,120,360,Kart,
+2025-04-04 09:42,Nişantaşı,Latte,sıcak içecek,4,95,380,Yemek Kartı,
+2025-06-09 21:03,Nişantaşı,Sandviç,yiyecek,2,150,300,Kart,
+2025-04-02 08:11,Moda,Çay,sıcak içecek,4,25,100,Kart,14.0
+2025-06-19 09:50,Moda,Latte,sıcak içecek,1,95,95,Kart,
+2025-05-18 17:00,Nişantaşı,Brownie,tatlı,1,115,115,Kart,
+2025-05-29 20:08,Nişantaşı,Soğuk Kahve,soğuk içecek,2,110,220,Nakit,
+2025-04-17 17:02,Nişantaşı,Tost,yiyecek,2,120,240,Kart,31.0
+2025-05-09 11:22,Moda,Çay,sıcak içecek,2,25,50,Kart,
+2025-06-23 10:24,Cihangir,Limonata,soğuk içecek,1,80,80,Kart,
+2025-06-06 19:04,Cihangir,Cheesecake,tatlı,3,140,420,Nakit,
+2025-05-29 09:59,Moda,Sandviç,yiyecek,3,150,450,Kart,
+2025-03-19 09:10,Moda,Brownie,tatlı,3,115,345,Yemek Kartı,
+2025-04-03 20:43,Cihangir,Çay,sıcak içecek,1,25,25,Kart,
+2025-06-23 16:23,Nişantaşı,Sandviç,yiyecek,2,150,300,Kart,
+2025-03-20 15:22,Nişantaşı,Tost,yiyecek,2,120,240,Kart,
+2025-03-27 09:08,Nişantaşı,Soğuk Kahve,soğuk içecek,2,110,220,Kart,6.0
+2025-04-09 09:01,Moda,Limonata,soğuk içecek,2,80,160,Nakit,
+2025-03-15 18:10,Moda,Latte,sıcak içecek,2,95,190,Nakit,
+2025-05-04 19:47,Moda,Limonata,soğuk içecek,3,80,240,Kart,
+2025-05-07 16:49,Moda,Limonata,soğuk içecek,2,80,160,Kart,
+2025-04-28 18:38,Moda,Türk Kahvesi,sıcak içecek,4,60,240,Kart,
+2025-04-19 17:27,Moda,Limonata,soğuk içecek,1,80,80,Kart,6.0
+2025-05-19 20:05,Cihangir,Çay,sıcak içecek,2,25,50,Nakit,11.0
+2025-03-20 09:08,Moda,Çay,sıcak içecek,4,25,100,Kart,
+2025-06-15 19:26,Cihangir,Soğuk Kahve,soğuk içecek,2,110,220,Kart,20.0
+2025-03-05 11:58,Cihangir,Limonata,soğuk içecek,3,80,240,Kart,
+2025-04-23 16:01,Nişantaşı,Tost,yiyecek,1,120,120,Kart,
+2025-03-19 21:10,Cihangir,Brownie,tatlı,2,115,230,Kart,20.0
+2025-03-28 19:00,Moda,Soğuk Kahve,soğuk içecek,1,110,110,Nakit,
+2025-05-15 17:21,Moda,Türk Kahvesi,sıcak içecek,2,60,120,Yemek Kartı,
+2025-03-13 21:39,Nişantaşı,Cheesecake,tatlı,1,140,140,Nakit,38.0
+2025-06-02 15:01,Cihangir,Cheesecake,tatlı,3,140,420,Nakit,
+2025-04-13 13:02,Cihangir,Sandviç,yiyecek,4,150,600,Nakit,30.0
+2025-06-19 19:28,Nişantaşı,Sandviç,yiyecek,2,150,300,Kart,
+2025-03-30 16:28,Nişantaşı,Soğuk Kahve,soğuk içecek,4,110,440,Kart,
+2025-04-24 16:02,Nişantaşı,Limonata,soğuk içecek,3,80,240,Kart,
+2025-05-05 18:38,Cihangir,Türk Kahvesi,sıcak içecek,3,60,180,Kart,
+2025-04-08 08:56,Cihangir,Soğuk Kahve,soğuk içecek,2,110,220,Yemek Kartı,
+2025-03-12 10:47,Moda,Tost,yiyecek,2,120,240,Kart,
+2025-05-12 20:18,Nişantaşı,Brownie,tatlı,2,115,230,Kart,
+2025-05-09 13:03,Moda,Çay,sıcak içecek,3,25,75,Kart,
+2025-06-06 08:41,Cihangir,Çay,sıcak içecek,1,25,25,Kart,
+2025-06-03 14:43,Cihangir,Cheesecake,tatlı,1,140,140,Yemek Kartı,
+2025-05-13 16:51,Moda,Tost,yiyecek,4,120,480,Yemek Kartı,34.0
+2025-04-22 13:01,Moda,Brownie,tatlı,4,115,460,Kart,39.0
+2025-04-10 14:48,Moda,Brownie,tatlı,2,115,230,Nakit,19.0
+2025-03-25 16:48,Cihangir,Soğuk Kahve,soğuk içecek,3,110,330,Kart,
+2025-05-04 12:20,Nişantaşı,Cheesecake,tatlı,1,140,140,Kart,
+2025-03-19 09:15,Cihangir,Sandviç,yiyecek,1,150,150,Kart,
+2025-05-25 15:44,Moda,Brownie,tatlı,1,115,115,Yemek Kartı,16.0
+2025-05-29 20:20,Moda,Çay,sıcak içecek,4,25,100,Kart,
+2025-05-14 15:51,Cihangir,Latte,sıcak içecek,4,95,380,Kart,
+2025-05-22 10:33,Moda,Latte,sıcak içecek,1,95,95,Nakit,31.0
+2025-03-07 10:16,Cihangir,Brownie,tatlı,2,115,230,Kart,
+2025-03-20 14:37,Nişantaşı,Türk Kahvesi,sıcak içecek,2,60,120,Kart,28.0
+2025-06-04 12:49,Cihangir,Türk Kahvesi,sıcak içecek,4,60,240,Kart,
+2025-03-28 10:04,Cihangir,Brownie,tatlı,1,115,115,Kart,
+2025-06-15 15:16,Cihangir,Tost,yiyecek,2,120,240,Kart,46.0
+2025-04-14 17:52,Nişantaşı,Soğuk Kahve,soğuk içecek,2,110,220,Kart,
+2025-03-25 14:41,Nişantaşı,Soğuk Kahve,soğuk içecek,2,110,220,Kart,
+2025-05-13 17:22,Nişantaşı,Brownie,tatlı,1,115,115,Kart,
+2025-03-12 21:35,Cihangir,Soğuk Kahve,soğuk içecek,1,110,110,Kart,
+2025-06-03 10:59,Nişantaşı,Limonata,soğuk içecek,2,80,160,Kart,
+2025-06-07 11:48,Moda,Türk Kahvesi,sıcak içecek,3,60,180,Kart,21.0
+2025-03-12 10:10,Nişantaşı,Limonata,soğuk içecek,1,80,80,Kart,
+2025-05-29 18:23,Moda,Latte,sıcak içecek,1,95,95,Kart,
+2025-04-07 21:37,Moda,Latte,sıcak içecek,3,95,285,Kart,
+2025-03-11 09:45,Nişantaşı,Çay,sıcak içecek,2,25,50,Nakit,
+2025-06-02 12:18,Nişantaşı,Limonata,soğuk içecek,2,80,160,Kart,
+2025-06-25 20:50,Cihangir,Sandviç,yiyecek,2,150,300,Kart,
+2025-04-26 19:28,Cihangir,Türk Kahvesi,sıcak içecek,2,60,120,Kart,
+2025-05-08 08:16,Moda,Limonata,soğuk içecek,1,80,80,Nakit,
+2025-05-09 11:29,Nişantaşı,Latte,sıcak içecek,1,95,95,Kart,
+2025-03-15 15:11,Moda,Soğuk Kahve,soğuk içecek,1,110,110,Kart,
+2025-04-28 20:01,Moda,Tost,yiyecek,1,120,120,Kart,7.0
+2025-06-26 09:13,Cihangir,Soğuk Kahve,soğuk içecek,2,110,220,Nakit,
+2025-03-05 16:42,Cihangir,Brownie,tatlı,1,115,115,Kart,
+2025-06-15 15:11,Nişantaşı,Çay,sıcak içecek,4,25,100,Nakit,
+2025-05-05 09:22,Moda,Latte,sıcak içecek,1,95,95,Kart,
+2025-06-05 19:09,Nişantaşı,Sandviç,yiyecek,2,150,300,Kart,
+2025-05-05 11:20,Cihangir,Çay,sıcak içecek,1,25,25,Kart,27.0
+2025-03-23 15:01,Cihangir,Çay,sıcak içecek,2,25,50,Kart,
+2025-03-28 15:07,Cihangir,Tost,yiyecek,4,120,480,Kart,
+2025-04-25 14:40,Nişantaşı,Brownie,tatlı,2,115,230,Kart,
+2025-04-07 10:21,Nişantaşı,Soğuk Kahve,soğuk içecek,4,110,440,Nakit,22.0
+2025-05-30 19:07,Cihangir,Latte,sıcak içecek,4,95,380,Kart,
+2025-05-09 10:18,Cihangir,Çay,sıcak içecek,4,25,100,Kart,
+2025-03-28 14:05,Moda,Soğuk Kahve,soğuk içecek,2,110,220,Kart,
+2025-06-28 20:12,Moda,Çay,sıcak içecek,4,25,100,Kart,
+2025-05-04 21:32,Moda,Brownie,tatlı,2,115,230,Nakit,
+2025-04-09 21:13,Nişantaşı,Limonata,soğuk içecek,3,80,240,Kart,
+2025-05-31 20:58,Moda,Çay,sıcak içecek,1,25,25,Yemek Kartı,22.0
+2025-06-09 11:15,Cihangir,Türk Kahvesi,sıcak içecek,1,60,60,Nakit,27.0
+2025-06-13 17:36,Moda,Soğuk Kahve,soğuk içecek,2,110,220,Kart,
+2025-06-20 15:37,Moda,Latte,sıcak içecek,2,95,190,Nakit,
+2025-04-29 17:30,Moda,Limonata,soğuk içecek,1,80,80,Kart,47.0
+2025-06-06 15:15,Nişantaşı,Çay,sıcak içecek,1,25,25,Kart,
+2025-06-02 19:32,Moda,Tost,yiyecek,3,120,360,Yemek Kartı,
+2025-04-12 11:17,Moda,Cheesecake,tatlı,1,140,140,Nakit,
+2025-05-14 14:21,Nişantaşı,Türk Kahvesi,sıcak içecek,1,60,60,Kart,
+2025-04-19 20:04,Moda,Tost,yiyecek,1,120,120,Yemek Kartı,
+2025-06-04 12:58,Cihangir,Tost,yiyecek,1,120,120,Kart,
+2025-05-28 14:06,Moda,Türk Kahvesi,sıcak içecek,2,60,120,Nakit,
+2025-04-24 12:03,Cihangir,Türk Kahvesi,sıcak içecek,1,60,60,Nakit,
+2025-04-19 10:54,Cihangir,Brownie,tatlı,2,115,230,Nakit,40.0
+2025-05-03 17:29,Cihangir,Türk Kahvesi,sıcak içecek,1,60,60,Kart,
+2025-05-13 13:52,Cihangir,Tost,yiyecek,4,120,480,Kart,
+2025-03-08 15:14,Moda,Sandviç,yiyecek,2,150,300,Yemek Kartı,
+2025-03-20 18:17,Moda,Tost,yiyecek,2,120,240,Yemek Kartı,
+2025-06-18 19:06,Cihangir,Türk Kahvesi,sıcak içecek,1,60,60,Kart,
+2025-05-23 13:06,Cihangir,Soğuk Kahve,soğuk içecek,1,110,110,Kart,
+2025-05-23 13:52,Moda,Cheesecake,tatlı,1,140,140,Kart,
+2025-06-02 14:01,Cihangir,Sandviç,yiyecek,1,150,150,Kart,
+2025-03-03 21:39,Cihangir,Latte,sıcak içecek,1,95,95,Kart,
+2025-06-14 08:24,Nişantaşı,Çay,sıcak içecek,1,25,25,Kart,
+2025-06-26 21:40,Moda,Latte,sıcak içecek,3,95,285,Nakit,
+2025-03-02 15:21,Cihangir,Tost,yiyecek,2,120,240,Kart,
+2025-06-23 15:05,Nişantaşı,Tost,yiyecek,2,120,240,Kart,45.0
+2025-04-04 13:40,Moda,Çay,sıcak içecek,1,25,25,Kart,
+2025-06-21 14:01,Moda,Sandviç,yiyecek,1,150,150,Kart,
+2025-05-09 11:42,Nişantaşı,Türk Kahvesi,sıcak içecek,1,60,60,Yemek Kartı,
+2025-03-20 21:04,Nişantaşı,Limonata,soğuk içecek,4,80,320,Kart,
+2025-05-01 12:50,Cihangir,Türk Kahvesi,sıcak içecek,3,60,180,Nakit,6.0
+2025-05-02 12:11,Cihangir,Latte,sıcak içecek,1,95,95,Yemek Kartı,
+2025-05-14 14:22,Nişantaşı,Çay,sıcak içecek,1,25,25,Nakit,
+2025-05-14 14:48,Cihangir,Tost,yiyecek,2,120,240,Nakit,6.0
+2025-05-25 10:58,Cihangir,Çay,sıcak içecek,1,25,25,Kart,
+2025-04-03 14:20,Nişantaşı,Çay,sıcak içecek,1,25,25,Nakit,
+2025-03-21 15:37,Moda,Brownie,tatlı,1,115,115,Nakit,
+2025-05-06 11:38,Moda,Çay,sıcak içecek,2,25,50,Kart,
+2025-03-09 08:51,Cihangir,Latte,sıcak içecek,4,95,380,Yemek Kartı,
+2025-05-31 10:03,Cihangir,Limonata,soğuk içecek,2,80,160,Nakit,22.0
+2025-05-26 09:59,Cihangir,Cheesecake,tatlı,1,140,140,Nakit,
+2025-05-03 11:21,Cihangir,Cheesecake,tatlı,3,140,420,Kart,
+2025-04-17 09:23,Moda,Tost,yiyecek,1,120,120,Yemek Kartı,
+2025-04-11 17:52,Moda,Brownie,tatlı,4,115,460,Kart,
+2025-05-10 19:55,Moda,Çay,sıcak içecek,4,25,100,Kart,6.0
+2025-06-18 11:50,Nişantaşı,Çay,sıcak içecek,2,25,50,Kart,
+2025-04-19 11:13,Cihangir,Limonata,soğuk içecek,1,80,80,Yemek Kartı,45.0
+2025-06-03 10:40,Nişantaşı,Cheesecake,tatlı,1,140,140,Kart,
+2025-03-31 15:35,Cihangir,Çay,sıcak içecek,1,25,25,Kart,
+2025-05-07 11:39,Moda,Latte,sıcak içecek,2,95,190,Yemek Kartı,
+2025-05-13 20:33,Moda,Latte,sıcak içecek,2,95,190,Kart,
+2025-03-21 15:21,Moda,Limonata,soğuk içecek,1,80,80,Kart,
+2025-06-25 19:09,Moda,Çay,sıcak içecek,2,25,50,Yemek Kartı,48.0
+2025-05-18 18:16,Moda,Çay,sıcak içecek,3,25,75,Kart,
+2025-04-17 10:38,Moda,Çay,sıcak içecek,3,25,75,Yemek Kartı,
+2025-04-18 17:33,Moda,Brownie,tatlı,2,115,230,Kart,
+2025-04-01 10:00,Moda,Sandviç,yiyecek,1,150,150,Nakit,
+2025-04-21 16:39,Moda,Cheesecake,tatlı,4,140,560,Kart,16.0
+2025-03-03 08:58,Cihangir,Sandviç,yiyecek,3,150,450,Kart,
+2025-05-26 15:09,Nişantaşı,Limonata,soğuk içecek,3,80,240,Kart,
+2025-05-05 18:16,Moda,Türk Kahvesi,sıcak içecek,1,60,60,Kart,7.0
+2025-03-31 08:23,Moda,Tost,yiyecek,1,120,120,Yemek Kartı,40.0
+2025-03-18 14:31,Moda,Tost,yiyecek,1,120,120,Yemek Kartı,
+2025-05-18 19:33,Cihangir,Tost,yiyecek,2,120,240,Nakit,48.0
+2025-03-15 12:06,Cihangir,Tost,yiyecek,1,120,120,Nakit,
+2025-04-13 14:52,Moda,Sandviç,yiyecek,1,150,150,Kart,47.0
+2025-03-07 18:13,Nişantaşı,Limonata,soğuk içecek,1,80,80,Kart,34.0
+2025-05-21 21:57,Nişantaşı,Brownie,tatlı,2,115,230,Yemek Kartı,
+2025-05-19 18:08,Moda,Sandviç,yiyecek,1,150,150,Kart,
+2025-04-27 21:23,Moda,Türk Kahvesi,sıcak içecek,3,60,180,Kart,38.0
+2025-03-16 19:12,Moda,Latte,sıcak içecek,1,95,95,Kart,
+2025-03-22 12:49,Moda,Çay,sıcak içecek,1,25,25,Nakit,
+2025-06-09 21:43,Moda,Tost,yiyecek,1,120,120,Kart,
+2025-06-11 14:00,Moda,Limonata,soğuk içecek,1,80,80,Kart,
+2025-05-26 09:40,Moda,Limonata,soğuk içecek,3,80,240,Kart,40.0
+2025-05-30 18:43,Moda,Brownie,tatlı,3,115,345,Kart,17.0
+2025-05-01 15:36,Nişantaşı,Çay,sıcak içecek,1,25,25,Kart,37.0
+2025-03-03 18:31,Moda,Brownie,tatlı,2,115,230,Kart,
+2025-05-12 15:40,Cihangir,Soğuk Kahve,soğuk içecek,1,110,110,Kart,
+2025-04-20 20:31,Moda,Cheesecake,tatlı,2,140,280,Kart,
+2025-05-02 17:48,Moda,Latte,sıcak içecek,2,95,190,Kart,39.0
+2025-04-17 15:19,Cihangir,Brownie,tatlı,2,115,230,Kart,24.0
+2025-04-30 10:06,Nişantaşı,Brownie,tatlı,4,115,460,Kart,
+2025-06-19 10:05,Nişantaşı,Brownie,tatlı,2,115,230,Kart,
+2025-03-19 14:40,Moda,Soğuk Kahve,soğuk içecek,2,110,220,Kart,
+2025-03-14 10:10,Nişantaşı,Latte,sıcak içecek,3,95,285,Kart,13.0
+2025-06-25 15:17,Cihangir,Limonata,soğuk içecek,1,80,80,Yemek Kartı,
+2025-04-28 10:09,Moda,Brownie,tatlı,2,115,230,Nakit,
+2025-05-29 18:36,Cihangir,Tost,yiyecek,3,120,360,Kart,38.0
+2025-04-04 09:19,Moda,Türk Kahvesi,sıcak içecek,4,60,240,Kart,
+2025-03-19 15:43,Cihangir,Limonata,soğuk içecek,4,80,320,Nakit,47.0
+2025-05-06 18:09,Cihangir,Soğuk Kahve,soğuk içecek,2,110,220,Nakit,
+2025-03-31 18:33,Cihangir,Brownie,tatlı,1,115,115,Kart,
+2025-03-27 17:50,Nişantaşı,Limonata,soğuk içecek,3,80,240,Yemek Kartı,
+2025-06-17 14:45,Moda,Sandviç,yiyecek,1,150,150,Kart,
+2025-04-07 14:35,Nişantaşı,Cheesecake,tatlı,2,140,280,Kart,5.0
+2025-06-11 14:17,Cihangir,Brownie,tatlı,2,115,230,Kart,40.0
+2025-06-07 21:13,Cihangir,Limonata,soğuk içecek,1,80,80,Kart,
+2025-04-19 09:38,Moda,Tost,yiyecek,2,120,240,Nakit,
+2025-04-30 08:44,Moda,Brownie,tatlı,4,115,460,Kart,
+2025-06-04 13:02,Moda,Brownie,tatlı,2,115,230,Yemek Kartı,30.0
+2025-03-31 12:02,Moda,Çay,sıcak içecek,2,25,50,Kart,
+2025-06-19 21:02,Cihangir,Türk Kahvesi,sıcak içecek,1,60,60,Kart,
+2025-03-31 18:18,Cihangir,Latte,sıcak içecek,1,95,95,Kart,44.0
+2025-03-14 12:09,Moda,Latte,sıcak içecek,3,95,285,Nakit,31.0
+2025-03-08 20:56,Moda,Brownie,tatlı,2,115,230,Kart,
+2025-04-05 09:58,Cihangir,Brownie,tatlı,1,115,115,Kart,
+2025-06-08 11:45,Nişantaşı,Cheesecake,tatlı,1,140,140,Kart,
+2025-03-30 19:51,Cihangir,Latte,sıcak içecek,3,95,285,Kart,
+2025-03-02 14:51,Cihangir,Cheesecake,tatlı,4,140,560,Kart,
+2025-04-05 11:54,Moda,Brownie,tatlı,2,115,230,Yemek Kartı,
+2025-06-26 14:03,Moda,Tost,yiyecek,2,120,240,Kart,
+2025-04-25 15:27,Nişantaşı,Soğuk Kahve,soğuk içecek,4,110,440,Yemek Kartı,
+2025-04-02 13:45,Cihangir,Soğuk Kahve,soğuk içecek,1,110,110,Kart,
+2025-03-19 08:52,Nişantaşı,Limonata,soğuk içecek,1,80,80,Kart,
+2025-06-02 10:23,Moda,Limonata,soğuk içecek,1,80,80,Yemek Kartı,
+2025-06-16 21:01,Cihangir,Tost,yiyecek,1,120,120,Kart,

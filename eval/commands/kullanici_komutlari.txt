@@ -1,0 +1,30 @@
+# veri | komut      (rehber: eval/commands/KOMUT_YAZMA.md)
+# örnek:  emlak | Ortahisardaki 3+1 evlerin ortalama fiyatı
+
+ayakkabi|Bakırköyde bulunan mağazalarda ortalama ayakkabı satışını hesapla.
+ayakkabi|Adidas marka ayakkabıların en çok hangi ayakkabı numarasında satılmış.
+ayakkabi|2025 yılında satılan ayakkabıların ortalama fiyatı nedir
+ayakkabi|2024 yılının trend renk nedir
+ayakkabi|2024 yılında satılan en pahalı ayakkabı fiyatı nedir
+kafe|en çok bahşiş bırakılan kafe şubesini listele
+kafe|100 tl altında tatlı bulunmayan kafeleri listele
+kafe|Çay fiyatı en ucuz olan kafeyi listele
+kafe|müşteriler hangi ödeme yönteminde dah çok bahşiş bırakma eğilimindedir.
+kafe|tek seferde maksimum satılan çay sayısı ve hangi şubede satıldığını bul.
+kafe|cihangir şubede en çok tercih edilen ürünü görüntüle.
+kutuphane|ortalama en kısa sürede iade edilen kitap türünü bul.
+kutuphane|en erken sürede teslim edilen kitap hangi şubeden ödünç alındıyı görüntüle
+kutuphane|Öğrenciler daha çok hangi kitap türüne yönelmektedir.
+kutuphane|üye tipine göre en çok geç teslim yapan üye tipini görüntüle.
+kutuphane|roman türündeki kitapların ortalama sayfa sayısını bul.
+kutuphane|tıp fakültesi şubesindeki şiir kitaplarının maksimum sayfa sayısını görüntüle.
+emlak| en pahalı beş evin ilçe ve ısınma türünü listele.
+emlak| Of da bulunan 2+1 dairelerin ortalama fiyatını bul.
+emlak| her ilçedeki aynı yaştaki 3+1 evlerin kaydını listele.
+emlak| yaş ortalaması en yüksek beş ilçeyi listele.
+emlak| ısınma türü doğalgaz olup 25 yaş üzerindeki ev kayıtlarını görüntüle.
+kargo|teslim süresi ortalama olarak en az olan firmayı bul.
+kargo|kargosu ulaştırılamamış gönderi kayıtlarını listele.
+kargo|kayıp kargolar daha çok hangi firmada kaybolmuş bul.
+kargo|istanbul-trabzon arası en az ücret alan firma bul.
+kargo|teslim süresi belli olmayan kaargo kayıtlarını listele.

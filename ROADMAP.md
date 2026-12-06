@@ -14,7 +14,14 @@ Türkçe açıklama → sonuç tablosu; grafik türü seçiliyor ama çizilmiyor
    çalıştırılan plan + ayrıca "ilk 3 seçenekte doğru" (H4) · 2a tam plan grafik hariç, grafik ayrı · 3a ayrıca
    yürütme doğruluğu (sonuç tablosu aynı). Kilitli dosyalar yalnız `--kilitli-olcum` ile çalışır. Ablasyon
    `--no-case-roles` adil hale getirildi: zaman ifadeleri (1a) kalır, yalnız 1c'nin ek ayrımları kapanır
-2. Geliştirme kümesi (~400 komut, 8 veri kümesi): şablon + elle + arkadaşlardan; hataya bakmak serbest
+2. ✅ Geliştirme kümesi (2026-12-06): şablon 191 (`sablon_uret.py`) + elle 163 (`elle_yazilan.py`, planlar sistem
+   çalıştırılmadan yazıldı; kullanıcı kontrolü yapılmadı, raporda belirtilecek) + forum (sonra). 2 görülmemiş veri
+   kümesi (`uret_yeni.py`: ayakkabı, kafe). **İlk ölçüm, düzeltmeden önce** (`eval/results/2026-12-06_*_ilk.md`):
+   şablon tam plan 157/191 (%82,2) · elle 72/151 (%47,7), anlamamalı 6/12 · elle, görülmüş 8 veri 64/125 (%51,2)
+   · **görülmemiş veri (ayakkabı + kafe) 14/38 (%36,8)**: bu sayı genelleme sonucu olarak raporda kalır
+   · **kullanıcının yazdığı 27 komut, 5 görülmemiş veri** (`kullanici_yazilan.py`; ham: `kullanici_komutlari.txt`;
+   planları kullanıcı onayladı): tam plan **1/22 (%4,5)**, anlamamalı 0/5. 5 komut şemanın dışında (iki tarih farkı,
+   boş hücre, iki boyut, grup sonrası filtre): 2. dönem için şema genişletme adayı
 3. Ölç → hata analizi → düzelt → tekrar ölç (bekleyen iyileştirmeler: "1000 üzeri", ay aralığı, iki yönlü eş
    anlam, İngilizce sütun adları, τ, TF-IDF sınıflandırıcı)
 4. Baseline B1–B3 + ablasyonlar → H1–H4 tabloları
