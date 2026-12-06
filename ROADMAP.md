@@ -34,6 +34,10 @@ Türkçe açıklama → sonuç tablosu; grafik türü seçiliyor ama çizilmiyor
    - D3 sütun adı parçası (zaman ifadesindeki kelime sütun rolü almaz; tek başına niteleyici eşleşme rol almaz,
      istisna: ölçü sütunu, yan yana parçalar, "göre/bazında/her X", "5 müze"/"alan müze"; belirsiz baş kelimeyi
      komşu niteleyici çözer; tarih seçiminde alternatif sütunlar, Karar a): 168 · 98 · 6, bozulan 0
+   - D4 İngilizce sütun adları (`resources/ingilizce.json`, 119 kelime + kısaltmalar; dış hata analizi
+     paketinden taşındı, KS 1; büyük "I" düzeltmesi eklendi; ablasyon `--no-english`): 189 · 106 · 6, bozulan 0.
+     Not: sözlük raylı sistem sütunlarına bakılarak başlatıldı; gerçek etkisi için görülmemiş, İngilizce adlı
+     bir veri kümesi gerekir.
    Ölç → hata analizi → düzelt → tekrar ölç (bekleyen iyileştirmeler: "1000 üzeri", ay aralığı, iki yönlü eş
    anlam, İngilizce sütun adları, τ, TF-IDF sınıflandırıcı)
 4. Baseline B1–B3 + ablasyonlar → H1–H4 tabloları

@@ -183,6 +183,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--no-case-roles", action="store_true")
     p.add_argument("--no-roles", action="store_true")
     p.add_argument("--no-validator", action="store_true")
+    p.add_argument("--no-english", action="store_true")
     p.add_argument("--kilitli-olcum", action="store_true",
                    help="kilitli kümeyi ölç (dönem sonunda BİR KEZ; sonuç değiştirilmeden raporlanır)")
     a = p.parse_args(argv)
@@ -194,7 +195,8 @@ def main(argv: list[str] | None = None) -> int:
         return 2
 
     ayarlar = Ayarlar(hal_eki_rolleri=not a.no_case_roles, rol_tespiti=not a.no_roles,
-                      gecerlilik_denetimi=not a.no_validator, anlam=not a.no_anlam)
+                      gecerlilik_denetimi=not a.no_validator, anlam=not a.no_anlam,
+                      ingilizce_sozluk=not a.no_english)
     anlam = None
     if not a.no_anlam:
         from nlu.anlam import anlam_modeli
@@ -207,7 +209,8 @@ def main(argv: list[str] | None = None) -> int:
     ornekler = [o for d in a.dosyalar for o in ornekleri_oku(d)]
     sonuclar = [c.degerlendir(o) for o in ornekler]
     kapali = [ad for ad, deger in (("--no-anlam", a.no_anlam), ("--no-case-roles", a.no_case_roles),
-                                   ("--no-roles", a.no_roles), ("--no-validator", a.no_validator)) if deger]
+                                   ("--no-roles", a.no_roles), ("--no-validator", a.no_validator),
+                                   ("--no-english", a.no_english)) if deger]
     baslik = (f"Ölçüm: {', '.join(d.name for d in a.dosyalar)} · {len(ornekler)} komut · bugün={bugun}"
               + (f" · kapalı: {' '.join(kapali)}" if kapali else " · tam sistem"))
     metin = rapor(ozetle(sonuclar), baslik)

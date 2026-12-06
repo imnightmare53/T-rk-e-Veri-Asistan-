@@ -55,6 +55,7 @@ class Ayarlar:
     rol_tespiti: bool = True          # Faz 1d ad ipuçları (nlu/roles.py)
     gecerlilik_denetimi: bool = True  # nlu/validator.py
     anlam: bool = True                # anlam modeli (nlu/anlam.py)
+    ingilizce_sozluk: bool = True     # resources/ingilizce.json: İngilizce sütun adlarının Türkçesi (D4)
 
 
 @dataclass
@@ -83,7 +84,7 @@ class Planlayici:
         self.ayarlar = ayarlar or Ayarlar()
         self.anlam = anlam if self.ayarlar.anlam else None
         self.bugun = bugun
-        self.sozluk = veri_sozlugu(profil)
+        self.sozluk = veri_sozlugu(profil, ingilizce=self.ayarlar.ingilizce_sozluk)
         self.roller: dict[str, SutunRolu] = rolleri_belirle(profil.sutunlar, self.ayarlar.rol_tespiti)
         self.olculer = olcu_sutunlari(self.roller)
         self.tarih_sutunlari = [ad for ad, r in self.roller.items()

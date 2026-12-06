@@ -13,6 +13,7 @@ sütun eşleştirici (Faz 1b) ise kayıtların kaynağını kullanır.
 """
 from __future__ import annotations
 
+import difflib
 import json
 import re
 from collections import defaultdict
@@ -46,6 +47,7 @@ class Sozluk:
         self._ascii: dict[str, set[Kayit]] = defaultdict(set)
         self._ascii_yazilan: dict[str, set[Kayit]] = defaultdict(set)   # Türkçe karaktersiz yazılmış kaynaklar
         self.ifadeler: dict[tuple[str, ...], set[Kayit]] = defaultdict(set)   # çok kelimeli (ascii)
+        self.sutun_cevirileri: dict[str, tuple[str, ...]] = {}   # İngilizce ad -> Türkçesi: passanger_cnt -> yolcu sayı
         self.sutun_kelimeleri: dict[str, tuple[str, ...]] = {}   # sütun adı -> kökleri ("Satış Tutarı" -> satış, tutar)
 
     # --- ekleme ------------------------------------------------------------
@@ -71,6 +73,7 @@ class Sozluk:
             for k, v in kaynak.ifadeler.items():
                 yeni.ifadeler[k] |= v
             yeni.sutun_kelimeleri.update(kaynak.sutun_kelimeleri)
+            yeni.sutun_cevirileri.update(kaynak.sutun_cevirileri)
         return yeni
 
     # --- sorgu -------------------------------------------------------------
@@ -139,8 +142,9 @@ def alan_sozlugu() -> Sozluk:
 # ---------------------------------------------------------------------------
 # Katman 1: veriden otomatik
 # ---------------------------------------------------------------------------
-def veri_sozlugu(profil: VeriProfili) -> Sozluk:
-    """Yüklenen verinin sütun adları ve kategorik değerlerinden sözlük kurar; alan sözlüğüyle birleştirir."""
+def veri_sozlugu(profil: VeriProfili, ingilizce: bool = True) -> Sozluk:
+    """Yüklenen verinin sütun adları ve kategorik değerlerinden sözlük kurar; alan sözlüğüyle birleştirir.
+    ingilizce=False: İngilizce sütun adları çevrilmez (D4 ablasyonu)."""
     from data.profiler import METIN
 
     alan = alan_sozlugu()
@@ -153,6 +157,13 @@ def veri_sozlugu(profil: VeriProfili) -> Sozluk:
             s.ekle(k, kayit)
         if len(kelimeler) > 1:
             s.ifade_ekle(tuple(kelimeler), kayit)
+        ceviri = sutun_adi_cevirisi(ad) if ingilizce else None
+        if ceviri:                                           # passanger_cnt -> yolcu sayı
+            s.sutun_cevirileri[ad] = tuple(ceviri)
+            for k in ceviri:
+                s.ekle(k, kayit)
+            if len(ceviri) > 1:
+                s.ifade_ekle(tuple(ceviri), kayit)
 
         if sp.tip != METIN or sp.benzersiz_sayi > DEGER_SINIRI:
             continue
@@ -166,6 +177,37 @@ def veri_sozlugu(profil: VeriProfili) -> Sozluk:
             elif kelimeler:
                 s.ifade_ekle(tuple(kelimeler), kayit)   # "iç anadolu": parçaları tek başına eklenmez
     return alan.birlestir(s)
+
+
+@lru_cache(maxsize=1)
+def _ingilizce() -> dict:
+    return json.loads((KAYNAKLAR / "ingilizce.json").read_text(encoding="utf-8"))
+
+
+def sutun_adi_cevirisi(ad: str) -> list[str] | None:
+    """D4: İngilizce sütun adının Türkçe kelimeleri: 'passanger_cnt' -> ['yolcu', 'sayı'], 'line' -> ['hat'].
+    Adın BÜTÜN kelimeleri çevrilebiliyorsa döner (Türkçe ya da karışık adlar çevrilmez: 'ogr_no', 'BrutMaas').
+    Yazım hatası için yakın yazım (en az 6 harf, benzerlik >= 0,85): 'passanger' -> passenger."""
+    veri = _ingilizce()
+    sozluk, kisaltma = veri["kelimeler"], veri["kisaltmalar"]
+    birimsiz = re.sub(r"[(\[][^)\]]*[)\]]", " ", ad)
+    if re.search(r"[çğıöşüÇĞİÖŞÜ]", birimsiz):
+        return None                                          # Türkçe karakter: Türkçe ad
+    # İngilizce adda büyük I, i'dir (Türkçe küçük harfe çevirme "Id" -> "ıd" yapardı)
+    birimsiz = re.sub(r"(?<=[a-z])(?=[A-Z])", " ", birimsiz).replace("I", "i")
+    kelimeler = [ascii_katla(k) for k in _kelimeler(birimsiz) if not k.isdigit()]
+    if not kelimeler:
+        return None
+    sonuc = []
+    for k in kelimeler:
+        k = kisaltma.get(k, k)
+        if k not in sozluk and len(k) >= 6:
+            yakin = difflib.get_close_matches(k, list(sozluk), n=1, cutoff=0.85)
+            k = yakin[0] if yakin else k
+        if k not in sozluk:
+            return None
+        sonuc.append(sozluk[k])
+    return sonuc
 
 
 def sutun_adi_kelimeleri(ad: str, alan: Sozluk | None = None) -> list[str]:

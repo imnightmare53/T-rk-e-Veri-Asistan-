@@ -167,6 +167,8 @@ class _EsanlamCozucu:
     """
     def __init__(self, sozluk: Sozluk) -> None:
         self._sutunlar = {tuple(ascii_katla(k) for k in v): ad for ad, v in sozluk.sutun_kelimeleri.items()}
+        for ad, v in sozluk.sutun_cevirileri.items():                       # "revenue" -> ciro
+            self._sutunlar.setdefault(tuple(ascii_katla(k) for k in v), ad)
         self._onbellek: dict[str, str | None] = {}
 
     def sutun(self, karsilik: str) -> str | None:
@@ -194,8 +196,21 @@ def _kayit_kanitlari(kayitlar, token: Token | None, sozluk: Sozluk,
     return sonuc
 
 
+GENEL_CEVIRI_KELIMELERI = {"sayi", "numara", "ad", "deger", "toplam", "tur", "tarih", "zaman"}
+
+
 def _sutun_kaniti(sutun: str, token: Token | None, sozluk: Sozluk) -> Kanit:
     kelimeler = sozluk.sutun_kelimeleri.get(sutun, ())
+    ceviri = tuple(ascii_katla(k) for k in sozluk.sutun_cevirileri.get(sutun, ()))
+    if ceviri and token is not None and ascii_katla(token.kok) in ceviri             and ascii_katla(token.kok) not in {ascii_katla(k) for k in kelimeler}:
+        # D4: "yolcu" -> passanger_cnt (yolcu sayı). Çeviride son kelime genelse ("sayı", "ad") asıl anlam
+        # niteleyicidedir; bu yüzden genel olmayan kelime baş kelime sayılır.
+        kok = ascii_katla(token.kok)
+        if len(ceviri) == 1:
+            return Kanit(TAM_AD, KANIT_PUANLARI[TAM_AD], f"İngilizce sütun adının Türkçesi ({sutun} = {kok})")
+        if kok in GENEL_CEVIRI_KELIMELERI:
+            return Kanit(NITELEYICI, KANIT_PUANLARI[NITELEYICI], f"İngilizce adın genel kelimesi ({sutun})")
+        return Kanit(BAS, KANIT_PUANLARI[BAS], f"İngilizce sütun adının asıl kelimesi ({sutun} = {' '.join(ceviri)})")
     if token is None or len(kelimeler) <= 1:
         return Kanit(TAM_AD, KANIT_PUANLARI[TAM_AD], "sütun adının tamamı")
     if ascii_katla(token.kok) == ascii_katla(kelimeler[-1]):

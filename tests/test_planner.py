@@ -328,3 +328,29 @@ def test_zaman_ifadesindeki_kelime_sutun_rolu_almaz():
 def test_belirsiz_bas_kelimeyi_komsu_niteleyici_cozer():
     pl = _planlayici(yukle(VERI / "ibb_dogalgaz_musteri.csv").df)
     assert pl.planla("kullanıcı sayısının toplamı").plan.olcu == "gaz_kullanici_sayisi"
+
+
+# --- İngilizce sütun adları (düzeltme 4) ---------------------------------------------------------
+@pytest.mark.parametrize("ad,beklenen", [
+    ("passanger_cnt", ["yolcu", "sayı"]),        # kısaltma açılır, yazım hatası yakın yazımla bulunur
+    ("station_name", ["istasyon", "ad"]),
+    ("CustomerId", ["müşteri", "kimlik"]),
+    ("BrutMaas", None),                            # karışık/Türkçe ad çevrilmez
+    ("Satış Tutarı", None),
+])
+def test_ingilizce_sutun_cevirisi(ad, beklenen):
+    from nlu.sozluk import sutun_adi_cevirisi
+    assert sutun_adi_cevirisi(ad) == beklenen
+
+
+def test_ingilizce_sutunlu_tablo():
+    df = pd.DataFrame({"district": ["Kadıköy", "Şişli", "Kadıköy"], "unit_price": [10.0, 20.0, 30.0],
+                       "order_qty": [1, 2, 3]})
+    pl = _planlayici(df)
+    p = pl.planla("ilçelere göre ortalama birim fiyat").plan
+    assert (p.islem, p.olcu, p.boyut) == (Islem.ORTALAMA, "unit_price", "district")
+    p = pl.planla("Kadıköy'deki toplam sipariş miktarı").plan
+    assert (p.olcu, [(f.sutun, f.deger) for f in p.filtreler]) == ("order_qty", [("district", "Kadıköy")])
+    kapali = Planlayici(profille(df), Ayarlar(anlam=False, ingilizce_sozluk=False))
+    assert kapali.planla("ilçelere göre ortalama birim fiyat").plan is None or \
+        kapali.planla("ilçelere göre ortalama birim fiyat").plan.boyut != "district"
