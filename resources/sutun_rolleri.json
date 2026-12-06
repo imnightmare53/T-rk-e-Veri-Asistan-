@@ -1,0 +1,17 @@
+{
+  "_aciklama": "Sütun rolü ad ipuçları (Faz 1d, nlu/roles.py). Kelimeler Türkçe karaktersiz yazılır; sütun adı kelimelerine ayrılıp iyelik eki atıldıktan sonra karşılaştırılır ('ilce_kodu' -> ilce, kod). Hata analizinde yeni kelimeler buraya eklenir.",
+
+  "kimlik": ["no", "numara", "id", "kod", "tc", "kimlik", "sicil", "protokol", "number", "code"],
+
+  "_zaman_aciklama": "Ad ipucu tek başına yetmez, değerler de uymalı (Karar 4a). gün ve hafta süre birimi de olabilir ('izin günü', 'devamsızlık günü'): takvim günü sayılmaları için ayın/yılın günlerinin çoğunu içermeleri gerekir.",
+  "zaman": {
+    "yil": ["yil", "sene", "year"],
+    "ay": ["ay", "month"],
+    "ceyrek": ["ceyrek", "quarter"],
+    "hafta": ["hafta", "week"],
+    "gun": ["gun", "day"]
+  },
+
+  "_boyut_aciklama": "Sayısal ama gruplama için kullanılan sütunlar (Karar 2a): 'sinif' 1-4, 'kat' 1-10.",
+  "boyut": ["sinif", "kat", "seviye", "kademe", "grup", "bolum", "derece", "sube", "donem", "blok", "level", "grade"]
+}

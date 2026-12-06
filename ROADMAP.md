@@ -261,9 +261,16 @@ modeli özgün katkıyı ortadan kaldırır.
       1f'de plana bağlanacak)
 
 #### 1d. Anlamsal sütun rolü (Hafta 4) 
-- [ ] Kurallar: sayısal + yüksek benzersizlik → ölçü; düşük kardinalite → boyut; tarih ayrıştırılabilir → zaman; her satırda benzersiz + ad ipucu (`id`, `no`, `kod`) → kimlik
-- [ ] Ad ipuçları: "yıl", "ay", "tarih" → zaman; "no", "kod", "tc" → kimlik
-- [ ] Tuzak testleri: sayısal posta kodu, yıl sütunu (sayı ama zaman/boyut), 1–5 puan sütunu
+- [x] `nlu/roles.py` (2026-12-06; `tests/test_roles.py`, `--profil`'de "rol:" satırı). Kararlar: 1b ana rol + yan
+      roller (`Yıl`: zaman + boyut) · 2a sayısal varsayılan ölçü, ≤ 12 değerliyse yan rol boyut; ana rol boyut
+      yalnız ad ipucuyla ("sınıf", "kat"…, ≤ 20 değer) · 3a kimlik = adında no/kod/id/tc… ya da kod biçimli metin;
+      "hepsi farklı" tek başına yetmez (`Satış Tutarı` ölçü) · 4a sayısal zaman = ad ipucu (yıl/ay/gün, İngilizce
+      dahil) + değer aralığı; gün/hafta takvimin çoğunu kapsamalı (süre sütunu "izin günü" zaman değil)
+- [x] Ad ipuçları `resources/sutun_rolleri.json`'da; ablasyon `--no-roles` (yalnız veri tipi)
+- [x] 1c'nin geçici ölçü kestirimi kaldırıldı; 1c sütun türünü 1d'den alır
+- [x] Tuzak testleri: yıl sütunu (zaman + boyut), 1–5 puan (ölçü), sınıf 1–4 (boyut, ay değil), "Ay No" (zaman,
+      kimlik değil), izin günü (ölçü), çalışma yılı 1–12 (ölçü)
+- [ ] Sayısal posta kodu (adında "posta"/"zip" yok ise yakalanmaz), bozuk koordinat sütunları (`longitude` metin)
 
 #### 1e. Niyet/işlem çıkarımı (Hafta 4–5)
 - [ ] Önce kurallar: "toplam", "ortalama", "kaç tane", "en çok/en yüksek", "dağılım", "zamanla/aylık/eğilim", "karşılaştır"

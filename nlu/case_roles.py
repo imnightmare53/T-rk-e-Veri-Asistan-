@@ -17,6 +17,7 @@ Karar 1a: bu modül karar VERMEZ; her ifade için rol İPUCU ve puanı üretir. 
 sütun eşleşmesi, niyet ve geçerlilik denetimiyle birlikte verir.
 Karar 3a: ilgi tamlamasında rol, tamlayanın sütun türüne göre belirlenir (sayısal -> ölçü, kategorik -> boyut).
 Karar 4a: tek ölçü kuralı yalnız tabloda tam olarak bir ölçü sütunu varsa çalışır.
+Sütunların türü (ölçü / boyut / zaman / kimlik) Faz 1d'den gelir (nlu/roles.py).
 
 Ablasyon (--no-case-roles): ekler_kullanilsin=False ile ekler ve kalıplar yok sayılır; her sütun yalnız
 türüne göre düşük puanlı ipucu alır (sayısal -> ölçü, kategorik -> boyut). H2 bu iki durumu karşılaştırır.
@@ -27,13 +28,13 @@ from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
 from nlu.normalizer import KELIME, SAYI, Token
-from nlu.sozluk import ALAN, DEGER, ISLEV, SUTUN, sutun_adi_kelimeleri
+from nlu.roles import Rol, SutunRolu
+from nlu.sozluk import ALAN, DEGER, ISLEV, SUTUN
 from nlu.stemmer import BULUNMA, CIKMA, ILGI, IYELIK, KI, LIK, YONELME, Ek
 from nlu.zaman import AY_ARALIGI, ARALIK, PERIYOT, YIL, ZamanIfadesi
 from ortak.metin import ascii_katla
 
 if TYPE_CHECKING:
-    from data.profiler import SutunProfili
     from nlu.column_matcher import Eslesme
 
 # Roller
@@ -69,7 +70,6 @@ P_TUR_BOYUT = 0.3
 BUYUK_KELIMELERI = {"fazla", "cok", "buyuk", "yuksek", "yukari", "ust", "uzeri"}
 KUCUK_KELIMELERI = {"az", "kucuk", "dusuk", "asagi"}
 SAYI_KELIMELERI = {"sayi", "adet", "miktar"}         # tamlanan "sayısı": sayım ipucu (müşterilerin sayısı)
-KIMLIK_ADLARI = {"no", "numara", "numarasi", "id", "kod", "kodu", "tc", "sicil"}
 KARSILASTIRMA_PENCERESI = 4  # karşılaştırmanın sütunu en çok bu kadar kelime uzakta aranır
 
 
@@ -88,30 +88,19 @@ class RolIpucu:
 
 
 # ---------------------------------------------------------------------------
-def olcu_sutunlari(profiller: dict[str, SutunProfili]) -> set[str]:
-    """Ölçü olabilecek sütunlar: sayısal, yıl/ay/ikili değil, adı kimlik belirtmiyor.
-    Faz 1d (nlu/roles.py) yazılınca onun sonucu kullanılacak; bu geçici, kaba bir kestirimdir."""
-    sonuc = set()
-    for ad, p in profiller.items():
-        if p.tip != "sayisal":
-            continue
-        if {"yil_olabilir", "ay_olabilir", "ikili_olabilir"} & set(p.ipuclari):
-            continue
-        kelimeler = sutun_adi_kelimeleri(ad)            # 'PersonelNo', 'musteri_no', 'Müşteri No'
-        if kelimeler and ascii_katla(kelimeler[-1]) in KIMLIK_ADLARI:
-            continue
-        sonuc.add(ad)
-    return sonuc
+def olcu_sutunlari(sutun_rolleri: dict[str, SutunRolu]) -> set[str]:
+    """Ana rolü ölçü olan sütunlar (Faz 1d, nlu/roles.py)."""
+    return {ad for ad, r in sutun_rolleri.items() if r.ana == Rol.OLCU}
 
 
 def rolleri_cikar(tokenler: list[Token], eslesmeler: list[Eslesme], zamanlar: list[ZamanIfadesi],
-                  profiller: dict[str, SutunProfili], ekler_kullanilsin: bool = True) -> list[RolIpucu]:
+                  sutun_rolleri: dict[str, SutunRolu], ekler_kullanilsin: bool = True) -> list[RolIpucu]:
     """Her sütun/değer eşleşmesi ve zaman ifadesi için en güçlü rol ipucunu, ayrıca karşılaştırma filtrelerini
     ve tek ölçü kuralının bağladığı kelimeleri döndürür. Sonuç komuttaki sıraya göredir."""
-    olculer = olcu_sutunlari(profiller)
+    olculer = olcu_sutunlari(sutun_rolleri)
     ipuclari: list[RolIpucu] = []
     if not ekler_kullanilsin:
-        ipuclari = [_tur_ipucu(e, olculer, profiller) for e in eslesmeler if e.deger is None]
+        ipuclari = [_tur_ipucu(e, olculer, sutun_rolleri) for e in eslesmeler if e.deger is None]
         ipuclari += [RolIpucu(e.bas, e.bit, e.ifade, DEGER_FILTRESI, P_DEGER_YALIN, "verideki bir değer",
                               e.sutun, e.deger) for e in eslesmeler if e.deger is not None]
         return sorted(ipuclari, key=lambda r: r.bas)
@@ -125,7 +114,7 @@ def rolleri_cikar(tokenler: list[Token], eslesmeler: list[Eslesme], zamanlar: li
     for i, e in enumerate(eslesmeler):
         sonraki = eslesmeler[i + 1] if i + 1 < len(eslesmeler) else None
         onceki = eslesmeler[i - 1] if i > 0 else None
-        ipuclari.append(_eslesme_ipucu(e, onceki, sonraki, tokenler, olculer, profiller))
+        ipuclari.append(_eslesme_ipucu(e, onceki, sonraki, tokenler, olculer, sutun_rolleri))
     ipuclari += _tek_olcu(tokenler, eslesmeler, zamanlar, olculer)
     return sorted(ipuclari, key=lambda r: (r.bas, r.bit))
 
@@ -161,20 +150,20 @@ def _niteleyicileri_atla(tokenler: list[Token], i: int) -> int:
     return i
 
 
-def _sutun_turu(sutun: str, olculer: set[str], profiller: dict[str, SutunProfili]) -> str:
+def _sutun_turu(sutun: str, olculer: set[str], sutun_rolleri: dict[str, SutunRolu]) -> str:
     """'olcu' | 'tarih' | 'kategorik' (Karar 3a)."""
     if sutun in olculer:
         return "olcu"
-    p = profiller.get(sutun)
-    return "tarih" if p is not None and p.tip == "tarih" else "kategorik"
+    r = sutun_rolleri.get(sutun)
+    return "tarih" if r is not None and r.ana == Rol.ZAMAN else "kategorik"
 
 
 def _ipucu(e: Eslesme, rol: str, puan: float, kanit: str) -> RolIpucu:
     return RolIpucu(e.bas, e.bit, e.ifade, rol, puan, kanit, e.sutun, e.deger)
 
 
-def _tur_ipucu(e: Eslesme, olculer: set[str], profiller: dict[str, SutunProfili]) -> RolIpucu:
-    if _sutun_turu(e.sutun, olculer, profiller) == "olcu":
+def _tur_ipucu(e: Eslesme, olculer: set[str], sutun_rolleri: dict[str, SutunRolu]) -> RolIpucu:
+    if _sutun_turu(e.sutun, olculer, sutun_rolleri) == "olcu":
         return _ipucu(e, OLCU, P_TUR_OLCU, "ek ipucu yok: sayısal sütun")
     return _ipucu(e, BOYUT, P_TUR_BOYUT, "ek ipucu yok: kategorik sütun")
 
@@ -183,7 +172,7 @@ def _tur_ipucu(e: Eslesme, olculer: set[str], profiller: dict[str, SutunProfili]
 # Sütun ve değer eşleşmeleri
 # ---------------------------------------------------------------------------
 def _eslesme_ipucu(e: Eslesme, onceki: Eslesme | None, sonraki: Eslesme | None, tokenler: list[Token],
-                   olculer: set[str], profiller: dict[str, SutunProfili]) -> RolIpucu:
+                   olculer: set[str], sutun_rolleri: dict[str, SutunRolu]) -> RolIpucu:
     hal = _hal(e.ekler)
     arkasi = _al(tokenler, e.bit)
 
@@ -206,7 +195,7 @@ def _eslesme_ipucu(e: Eslesme, onceki: Eslesme | None, sonraki: Eslesme | None, 
     if _kok(arkasi) == "baz" or _kok(arkasi).startswith("bazin"):
         return _ipucu(e, BOYUT, P_BAZINDA, "bazında")
 
-    tur = _sutun_turu(e.sutun, olculer, profiller)
+    tur = _sutun_turu(e.sutun, olculer, sutun_rolleri)
 
     # 3. Tamlayan (ilgi eki): iki kelimeye de bakılır (Karar 2a)
     if hal == ILGI:
@@ -237,7 +226,7 @@ def _eslesme_ipucu(e: Eslesme, onceki: Eslesme | None, sonraki: Eslesme | None, 
         return _ipucu(e, OLCU, P_ISLEM_SONRASI, f"'{onu.yuzey}' kelimesinden sonra sayısal sütun")
 
     # 6. Ek ipucu yok: yalnız sütun türü
-    return _tur_ipucu(e, olculer, profiller)
+    return _tur_ipucu(e, olculer, sutun_rolleri)
 
 
 # ---------------------------------------------------------------------------

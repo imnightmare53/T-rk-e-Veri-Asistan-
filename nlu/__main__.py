@@ -21,12 +21,13 @@ from nlu.case_roles import DEGER_FILTRESI, KARSILASTIRMA, PERIYOT_ROLU, rolleri_
 from nlu.column_matcher import eslestir
 from nlu.normalizer import ISLEV, SAYI, normalize
 from nlu.planner import Ayarlar, planla
+from nlu.roles import SutunRolu, rolleri_belirle
 from nlu.schema import AnalizPlani
 from nlu.sozluk import Sozluk, veri_sozlugu
 from nlu.zaman import zaman_ifadeleri
 
 
-def _profil_yazdir(profil: VeriProfili) -> None:
+def _profil_yazdir(profil: VeriProfili, roller: dict[str, SutunRolu]) -> None:
     for s in profil.sutunlar.values():
         print(f"\n  {s.ad}  [{s.tip}{', ' + s.tarih_bicimi if s.tarih_bicimi else ''}]")
         print(f"    eksik: {s.eksik_sayi} (%{s.eksik_oran * 100:.0f}) · "
@@ -37,10 +38,13 @@ def _profil_yazdir(profil: VeriProfili) -> None:
         print("    " + " · ".join(f"{k}: {v}" for k, v in ist.items()))
         if s.ipuclari:
             print(f"    ipuçları: {', '.join(s.ipuclari)}")
+        r = roller[s.ad]
+        yan = f" (yan: {', '.join(y.value for y in r.yanlar)})" if r.yanlar else ""
+        print(f"    rol: {r.ana.value}{yan} · {r.gerekce}")
     print()
 
 
-def _cozumleme_yazdir(komut: str, sozluk: Sozluk, anlam=None, profil: VeriProfili | None = None,
+def _cozumleme_yazdir(komut: str, sozluk: Sozluk, anlam=None, roller: dict[str, SutunRolu] | None = None,
                       hal_ekleri: bool = True) -> None:
     print()
     print(f"  {'kelime':<16} {'tür':<7} {'kök':<12} {'ekler':<26} {'kaynak':<7} sözlük kaydı")
@@ -69,12 +73,12 @@ def _cozumleme_yazdir(komut: str, sozluk: Sozluk, anlam=None, profil: VeriProfil
         for a in e.alternatifler[:3]:
             alt = f"{a.sutun} == {a.deger!r}" if a.deger is not None else a.sutun
             print(f"  {'':<24}   alternatif: {alt} ({a.puan:.2f})")
-    if profil is not None:
-        roller = rolleri_cikar(tokenler, eslesmeler, zamanlar, profil.sutunlar, ekler_kullanilsin=hal_ekleri)
-        if roller:
+    if roller is not None:
+        ipuclari = rolleri_cikar(tokenler, eslesmeler, zamanlar, roller, ekler_kullanilsin=hal_ekleri)
+        if ipuclari:
             print()
             print("  Rol ipuçları:" + ("" if hal_ekleri else "  (--no-case-roles: ekler kullanılmadı)"))
-        for r in roller:
+        for r in ipuclari:
             if r.rol == KARSILASTIRMA:
                 hedef = f"{r.sutun or '?'} {r.op} {r.deger:g}"
             elif r.rol == DEGER_FILTRESI:
@@ -178,8 +182,9 @@ def main(argv: list[str] | None = None) -> int:
     df = profil.df
     for u in profil.uyarilar:
         print("[Uyarı]", u)
+    roller = rolleri_belirle(profil.sutunlar, ad_ipuclari_kullanilsin=not a.no_roles)
     if a.profil:
-        _profil_yazdir(profil)
+        _profil_yazdir(profil, roller)
 
     if a.plan:
         try:
@@ -199,13 +204,13 @@ def main(argv: list[str] | None = None) -> int:
                   "Üretmek için: python -m eval.anlam.kur")
     if a.komut:
         if a.cozumle:
-            _cozumleme_yazdir(a.komut, sozluk, anlam, profil, not a.no_case_roles)
+            _cozumleme_yazdir(a.komut, sozluk, anlam, roller, not a.no_case_roles)
         _isle(a.komut, df, ayarlar)
         return 0
     print("Komut girin (çıkmak için boş satır):")
     while komut := input("> ").strip():
         if a.cozumle:
-            _cozumleme_yazdir(komut, sozluk, anlam, profil, not a.no_case_roles)
+            _cozumleme_yazdir(komut, sozluk, anlam, roller, not a.no_case_roles)
         _isle(komut, df, ayarlar)
     return 0
 

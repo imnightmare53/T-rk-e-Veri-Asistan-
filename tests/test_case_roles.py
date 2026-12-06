@@ -13,6 +13,7 @@ from nlu.case_roles import (
 )
 from nlu.column_matcher import eslestir
 from nlu.normalizer import normalize
+from nlu.roles import rolleri_belirle
 from nlu.sozluk import veri_sozlugu
 from nlu.zaman import zaman_ifadeleri
 
@@ -38,7 +39,8 @@ def muze():
 def roller(komut, veri, ekler=True):
     profil, sozluk = veri
     t = normalize(komut, sozluk).tokenler
-    return rolleri_cikar(t, eslestir(t, sozluk), zaman_ifadeleri(t), profil.sutunlar, ekler_kullanilsin=ekler)
+    return rolleri_cikar(t, eslestir(t, sozluk), zaman_ifadeleri(t), rolleri_belirle(profil.sutunlar),
+                         ekler_kullanilsin=ekler)
 
 
 def rol(komut, veri, ifade, ekler=True):
@@ -47,19 +49,13 @@ def rol(komut, veri, ifade, ekler=True):
     return bulunan[0]
 
 
-# --- ölçü sütunları (1d gelene kadar geçici kestirim) ---------------------------
+# --- ölçü sütunları (Faz 1d'den) -----------------------------------------------
 def test_olcu_sutunlari_satis(satis):
-    assert olcu_sutunlari(satis[0].sutunlar) == {"Satış Adedi", "Satış Tutarı"}     # Müşteri No: kimlik
+    assert olcu_sutunlari(rolleri_belirle(satis[0].sutunlar)) == {"Satış Adedi", "Satış Tutarı"}
 
 
 def test_olcu_sutunlari_yil_haric(muze):
-    assert olcu_sutunlari(muze[0].sutunlar) == {"Değer"}                              # Yıl: yil_olabilir
-
-
-def test_olcu_sutunlari_ikili_ay_kimlik():
-    df = pd.DataFrame({"Ay": [1, 2, 3, 4], "Aktif": [0, 1, 1, 0], "PersonelNo": [11, 12, 13, 14],
-                       "Maas": [100.5, 200.0, 150.0, 120.0]})
-    assert olcu_sutunlari(profille(df).sutunlar) == {"Maas"}
+    assert olcu_sutunlari(rolleri_belirle(muze[0].sutunlar)) == {"Değer"}
 
 
 # --- boyut: yönelme + göre ---------------------------------------------------------
