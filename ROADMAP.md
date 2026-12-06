@@ -64,6 +64,16 @@ Türkçe açıklama → sonuç tablosu; grafik türü seçiliyor ama çizilmiyor
    Ölç → hata analizi → düzelt → tekrar ölç (bekleyen iyileştirmeler: "1000 üzeri", ay aralığı, iki yönlü eş
    anlam, İngilizce sütun adları, τ, TF-IDF sınıflandırıcı)
 4. Baseline B1–B3 + ablasyonlar → H1–H4 tabloları
+   - **Melez yol (karar 2026-12-06):** kurallar iskelet, öğrenebilen parçalara model. İlk parça işlem
+     sınıflandırıcısı (`nlu/siniflandirici.py`, TF-IDF + lojistik regresyon; eğitim kümesi
+     `eval/egitim/islem_uret.py`, 3536 örnek, geliştirme komutları çıkarıldı). Kural işlem bulamazsa ve güven
+     ≥ 0.6 ise tahmin kullanılır; sıralama/üstünlük varsa devreye girmez ("en çok" maks değil). Geliştirme
+     kümesinde 1 komutta devreye giriyor, bozulan 0 (kurallar zaten kapsıyor; yararı yeni söyleyişlerde ölçülecek).
+   - B3 (`--b3`: işlem yalnız sınıflandırıcıdan, denetim yok): tam plan %77.2, çalışmayan plan 9 (tam sistem 0)
+   - Ablasyonlar (geliştirme, 364 komut, tam sistem %92.9): `--no-roles` %77.7 · `--no-case-roles` %81.6 ·
+     `--no-english` %84.9 · `--no-validator` %90.7 (çalışmayan plan 4) · `--no-anlam` %92.9 (katkı yok: kurallar
+     artık kapsıyor; kilitli kümede yeniden bakılacak) · `--no-scope` %92.9 (anlamamalı %64.7 -> %41.2)
+   - Sonraki: B1 (anahtar kelime), B2 (eksiz eşleştirme) + sütun F1, H1–H4 tabloları `eval/results/`
 5. Dönem sonu: **kilitli küme bir kez açılır** (`kilitli_plan.csv` doldurulmuş olmalı), sonuç rapora girer.
    2. dönem için yeni bir kilitli küme yazılır.
 
@@ -346,9 +356,10 @@ modeli özgün katkıyı ortadan kaldırır.
       Ek: "dağılım grafiği" + iki sayısal sütun → ilişki; "ilk/son N", "en çok satılan 5 şehir" → n; satis.jsonl
       11/11 (ayar için kullanıldı, ölçüm değil)
 - [ ] "karşılaştır" (iki değer/grup karşılaştırması) için işlem yok: şimdilik toplam + boyut
-- [ ] Sonra sınıflandırıcı: karakter n-gram TF-IDF + `LogisticRegression` (scikit-learn), şablon komutlarla eğit
-      (7. adıma ertelendi: önce uçtan uca akış)
-- [ ] Birleştirme: güçlü kural eşleşmesi varsa kural, yoksa sınıflandırıcı; ikisinin güveni plana yazılır
+- [x] Sonra sınıflandırıcı: karakter n-gram TF-IDF + `LogisticRegression` (scikit-learn), şablon komutlarla eğit
+      (2026-12-06: `nlu/siniflandirici.py`, eğitim `eval/egitim/`)
+- [x] Birleştirme: güçlü kural eşleşmesi varsa kural, yoksa sınıflandırıcı; ikisinin güveni plana yazılır
+      (`Niyet.kaynak = "siniflandirici"`, kanıtta güven; kuralın varsayılanı seçeneklerde kalır)
 - [x] Grafik türü açıkça söylenmişse ("pasta grafikte", "çizgi ile") yakala → `Niyet.istenen_grafik` (plana 1f yazar)
 
 #### 1f. Plan üretimi, geçerlilik, açıklama (Hafta 5–6) — İG-8, İG-10

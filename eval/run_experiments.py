@@ -93,6 +93,9 @@ class Calistirici:
         except PlanHatasi as e:
             sonuc.hata = f"bulunan plan çalışmıyor: {e}"
             return False
+        except Exception as e:  # denetimsiz plan yürütücüyü çökertti (B3, --no-validator): H3'ün ölçtüğü durum
+            sonuc.hata = f"bulunan plan çalışmıyor (çöktü): {type(e).__name__}: {e}"
+            return False
 
 
 # ---------------------------------------------------------------------------
@@ -117,6 +120,7 @@ def rapor(o: Ozet, baslik: str) -> str:
         f"{'yanlışlıkla anlamadı':<24}{o.yanlis_anlasilmadi:>4}",
         f"{'etiket hatası':<24}{o.etiket_hatasi:>4}   (beklenen plan veride çalışmıyor)",
         f"{'sistem hatası':<24}{o.sistem_hatasi:>4}   (planlayıcı çöktü)",
+        f"{'çalışmayan plan':<24}{o.calismayan_plan:>4}   (sistemin planı veride çalışmıyor)",
         f"{'yanıt süresi':<24}ort. {o.ort_sure_ms:.1f} ms · en uzun {o.en_uzun_sure_ms:.1f} ms",
         "```",
     ]
@@ -185,6 +189,9 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--no-validator", action="store_true")
     p.add_argument("--no-english", action="store_true")
     p.add_argument("--no-scope", action="store_true")
+    p.add_argument("--no-classifier", action="store_true", help="işlem sınıflandırıcısı yedeği kapalı")
+    p.add_argument("--b3", action="store_true",
+                   help="B3 baseline: işlemi yalnız sınıflandırıcı belirler, geçerlilik denetimi yok")
     p.add_argument("--kilitli-olcum", action="store_true",
                    help="kilitli kümeyi ölç (dönem sonunda BİR KEZ; sonuç değiştirilmeden raporlanır)")
     a = p.parse_args(argv)
@@ -197,7 +204,10 @@ def main(argv: list[str] | None = None) -> int:
 
     ayarlar = Ayarlar(hal_eki_rolleri=not a.no_case_roles, rol_tespiti=not a.no_roles,
                       gecerlilik_denetimi=not a.no_validator, anlam=not a.no_anlam,
-                      ingilizce_sozluk=not a.no_english, kapsam_denetimi=not a.no_scope)
+                      ingilizce_sozluk=not a.no_english, kapsam_denetimi=not a.no_scope,
+                      siniflandirici=not a.no_classifier, yalniz_siniflandirici=a.b3)
+    if a.b3:
+        ayarlar.gecerlilik_denetimi = False
     anlam = None
     if not a.no_anlam:
         from nlu.anlam import anlam_modeli
@@ -212,7 +222,8 @@ def main(argv: list[str] | None = None) -> int:
     kapali = [ad for ad, deger in (("--no-anlam", a.no_anlam), ("--no-case-roles", a.no_case_roles),
                                    ("--no-roles", a.no_roles), ("--no-validator", a.no_validator),
                                    ("--no-english", a.no_english),
-                                   ("--no-scope", a.no_scope)) if deger]
+                                   ("--no-scope", a.no_scope), ("--no-classifier", a.no_classifier),
+                                   ("--b3", a.b3)) if deger]
     baslik = (f"Ölçüm: {', '.join(d.name for d in a.dosyalar)} · {len(ornekler)} komut · bugün={bugun}"
               + (f" · kapalı: {' '.join(kapali)}" if kapali else " · tam sistem"))
     metin = rapor(ozetle(sonuclar), baslik)

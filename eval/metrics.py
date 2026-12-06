@@ -153,6 +153,7 @@ class Ozet:
     yanlis_anlasilmadi: int = 0           # anlaşılması gereken komutta "anlayamadım"
     sistem_hatasi: int = 0                # planlayıcı çöktü
     etiket_hatasi: int = 0                # beklenen plan veride çalışmıyor
+    calismayan_plan: int = 0              # sistemin planı veride çalışmıyor (H3)
     ort_sure_ms: float = 0.0
     en_uzun_sure_ms: float = 0.0
 
@@ -173,6 +174,7 @@ def ozetle(sonuclar: list[KomutSonucu]) -> Ozet:
         o.yanlis_anlasilmadi += s.anlasilmadi
         o.etiket_hatasi += s.hata.startswith("beklenen")
         o.sistem_hatasi += s.hata.startswith("sistem")
+        o.calismayan_plan += s.hata.startswith("bulunan")
         if s.ornek.belirsiz:
             o.belirsiz_toplam += 1
             o.belirsiz_tam += s.tam

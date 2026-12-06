@@ -72,6 +72,8 @@ class Ayarlar:
     anlam: bool = True                # anlam modeli (nlu/anlam.py)
     ingilizce_sozluk: bool = True     # resources/ingilizce.json: İngilizce sütun adlarının Türkçesi (D4)
     kapsam_denetimi: bool = True      # nlu/kapsam.py: veri değiştirme ve tahmin istekleri; bilinmeyen özel ad (D6)
+    siniflandirici: bool = True       # nlu/siniflandirici.py: kural işlem bulamazsa öğrenilmiş tahmin (melez yol)
+    yalniz_siniflandirici: bool = False  # B3: işlemi her zaman sınıflandırıcı belirler
 
 
 @dataclass
@@ -138,6 +140,8 @@ class Planlayici:
 
         if not ip and not ad_filtreleri and n.kaynak == "varsayilan" and n.siralama is None:
             return PlanSonucu(None, anlasilmadi=True, mesaj=self._anlasilmadi_mesaji(), adimlar=adimlar)
+        n = self._siniflandir(komut, n)
+        adimlar["niyet"] = n
         if n.kaynak == "varsayilan" and n.islem is Islem.SAYIM and len(self.olculer) == 1:
             # İşlem ve ölçü söylenmedi ama tabloda tek ölçü var ("en çok ziyaret edilen 5 müze" -> Değer):
             # Karar 1b gibi seçenekli toplam; ölçü, tek ölçü kuralıyla bağlanır (Karar 4a)
@@ -209,6 +213,30 @@ class Planlayici:
                 for deger in self.profil.df[ad].dropna().astype(str).unique():
                     self._metinler.setdefault(tr_kucuk_harf(deger).strip(), []).append((ad, deger))
         return self._metinler
+
+    def _siniflandir(self, metin: str, n: Niyet) -> Niyet:
+        """Melez yol: kural işlem kelimesi bulamadıysa (varsayılan) ve sınıflandırıcı yeterince eminse onun
+        tahmini kullanılır; kuralın varsayılanı seçeneklerde kalır. B3'te işlem her zaman sınıflandırıcıdan."""
+        a = self.ayarlar
+        if not (a.yalniz_siniflandirici or (a.siniflandirici and n.kaynak == "varsayilan")):
+            return n
+        from nlu.siniflandirici import GUVEN_ESIGI, islem_tahmini
+        tahmin = islem_tahmini(metin)
+        if tahmin is None:
+            return n
+        islem, guven = tahmin
+        if a.yalniz_siniflandirici:
+            return replace(n, islem=islem, guven=guven, kaynak="siniflandirici", alternatifler=[],
+                           kanit=f"sınıflandırıcı: {islem.value} (güven {guven:.2f})")
+        if guven < GUVEN_ESIGI or islem is n.islem:
+            return n
+        if n.siralama is not None or n.olcu_parcalari:
+            # "en çok satılan 3 ürün": "en çok" sıralamadır, maks değil; ölçüyü fiil/üstünlük söylemiştir
+            return n
+        digerleri = [n.islem] + [x for x in n.alternatifler if x is not islem and x is not n.islem]
+        return replace(n, islem=islem, guven=guven, kaynak="siniflandirici", belirsiz=True,
+                       alternatifler=digerleri,
+                       kanit=f"işlem kelimesi yok; sınıflandırıcı: {islem.value} (güven {guven:.2f})")
 
     def _anlasilmadi_mesaji(self) -> str:
         """Karar 3a: veriye göre 2-3 örnek komut. Ek uyumu gerektirmeyen kalıplar ("X bazında")."""
