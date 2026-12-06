@@ -4,6 +4,25 @@
 > **Kaynak:** Mühendislik Tasarımı Proje Planı (KTÜ, 2026-2027 Güz) · Danışman: Prof. Dr. Murat Ekinci
 > **Sıralama kararı:** Önce **Türkçe komut anlama sistemi**, ardından **görselleştirme/arayüz**.
 
+## ⭐ Dönem planı (karar: 2026-12-06)
+
+Danışman bu dönem tam sürüm beklemiyor. **Görselleştirme ve arayüz (Faz 3) 2. döneme** kaldı; bu dönem komut
+anlama **ölçerek** iyileştirilecek. Dönem sonunda **demo** (komut satırı uçtan uca çalışıyor: komut → plan →
+Türkçe açıklama → sonuç tablosu; grafik türü seçiliyor ama çizilmiyor).
+
+1. ✅ Ölçüm düzeneği: `eval/metrics.py` + `eval/run_experiments.py` (2026-12-06). Kararlar: 1a ana ölçü yalnız
+   çalıştırılan plan + ayrıca "ilk 3 seçenekte doğru" (H4) · 2a tam plan grafik hariç, grafik ayrı · 3a ayrıca
+   yürütme doğruluğu (sonuç tablosu aynı). Kilitli dosyalar yalnız `--kilitli-olcum` ile çalışır. Ablasyon
+   `--no-case-roles` adil hale getirildi: zaman ifadeleri (1a) kalır, yalnız 1c'nin ek ayrımları kapanır
+2. Geliştirme kümesi (~400 komut, 8 veri kümesi): şablon + elle + arkadaşlardan; hataya bakmak serbest
+3. Ölç → hata analizi → düzelt → tekrar ölç (bekleyen iyileştirmeler: "1000 üzeri", ay aralığı, iki yönlü eş
+   anlam, İngilizce sütun adları, τ, TF-IDF sınıflandırıcı)
+4. Baseline B1–B3 + ablasyonlar → H1–H4 tabloları
+5. Dönem sonu: **kilitli küme bir kez açılır** (`kilitli_plan.csv` doldurulmuş olmalı), sonuç rapora girer.
+   2. dönem için yeni bir kilitli küme yazılır.
+
+Grafik tasarımı (Karar 1–3: çok seri, çok kategori, sütun yönü) 2. döneme bekletildi.
+
 ---
 
 ## 0. Plana göre sıralama farkı (önemli)

@@ -1,6 +1,182 @@
 """Değerlendirme ölçütleri (Faz 2).
 
-niyet doğruluğu, sütun eşleştirme P/R/F1, tam plan eşleşmesi,
-yürütme doğruluğu, uygun grafik oranı, yanıt süresi.
+Her komut için bulunan plan beklenen planla alan alan karşılaştırılır:
+
+    işlem · ölçü (olcu + olcu2) · boyut · filtreler · zaman · sıralama · grafik
+    TAM PLAN  = grafik dışındaki bütün alanlar doğru (Karar 2a: grafik seçimi 2. dönemin konusu, ayrı raporlanır)
+    İLK 3     = beklenen plan, ana plan ya da ilk 2 seçenekten biriyle aynı (Karar 1a; H4)
+    YÜRÜTME   = plan farklı olsa da iki plan çalıştırılınca sonuç tablosu aynı (Karar 3a)
+    ANLAMAMALI = "anlamamali": true komutlarda sistem "anlayamadım" demeli
+
+Karşılaştırma kuralları: filtrelerin sırası önemsizdir; sayılar 2024 ile 2024.0 aynıdır; metin değerleri Türkçe
+küçük harfe göre karşılaştırılır; tarihler gün çözünürlüğündedir.
 """
 from __future__ import annotations
+
+import math
+from dataclasses import dataclass, field
+from typing import Any
+
+import pandas as pd
+
+from nlu.schema import AnalizPlani
+from ortak.metin import tr_kucuk_harf
+
+ALANLAR = ["islem", "olcu", "boyut", "filtreler", "zaman", "siralama", "grafik"]
+TAM_PLAN_ALANLARI = [a for a in ALANLAR if a != "grafik"]
+ILK_K = 3
+
+
+@dataclass
+class Ornek:
+    veri: str
+    komut: str
+    beklenen: AnalizPlani | None          # anlamamalı komutlarda None
+    belirsiz: bool = False
+    alternatifler: list[AnalizPlani] = field(default_factory=list)
+    anlamamali: bool = False
+    olgular: list[str] = field(default_factory=list)
+    satir: int = 0                        # dosyadaki satır numarası (hata listesinde)
+
+    @classmethod
+    def from_dict(cls, d: dict[str, Any], satir: int = 0) -> "Ornek":
+        anlamamali = bool(d.get("anlamamali"))
+        beklenen = None if anlamamali else AnalizPlani.from_dict(d["beklenen_plan"])
+        return cls(d["veri"], d["komut"], beklenen, bool(d.get("belirsiz")),
+                   [AnalizPlani.from_dict(p) for p in d.get("alternatif_planlar", [])],
+                   anlamamali, list(d.get("olgular", [])), satir)
+
+
+@dataclass
+class KomutSonucu:
+    ornek: Ornek
+    bulunan: AnalizPlani | None
+    secenekler: list[AnalizPlani]
+    anlasilmadi: bool
+    sure_ms: float
+    alanlar: dict[str, bool] = field(default_factory=dict)
+    tam: bool = False
+    ilk3: bool = False
+    yurutme: bool | None = None           # None: hesaplanmadı (anlamamalı komut)
+    hata: str = ""                        # beklenen plan çalışmıyorsa (etiket hatası) ya da sistem hatası
+
+    @property
+    def dogru(self) -> bool:
+        return self.anlasilmadi if self.ornek.anlamamali else self.tam
+
+
+# ---------------------------------------------------------------------------
+# Plan karşılaştırma
+# ---------------------------------------------------------------------------
+def _deger(d: Any) -> Any:
+    """Karşılaştırma için tek biçim: sayı -> float, metin -> Türkçe küçük harf, tarih -> 'YYYY-AA-GG', liste -> demet."""
+    if isinstance(d, bool):
+        return d
+    if isinstance(d, (int, float)):
+        return float(d)
+    if isinstance(d, (list, tuple)):
+        return tuple(_deger(x) for x in d)
+    if isinstance(d, str):
+        if len(d) >= 10 and d[4] == "-" and d[7] == "-":
+            return d[:10]
+        try:
+            return float(d)
+        except ValueError:
+            return tr_kucuk_harf(d.strip())
+    return d
+
+
+def _filtreler(p: AnalizPlani) -> frozenset:
+    sonuc = set()
+    for f in p.filtreler:
+        deger = _deger(f.deger)
+        if f.op == "in":
+            deger = tuple(sorted(deger, key=str))
+        sonuc.add((f.sutun, f.op, deger))
+    return frozenset(sonuc)
+
+
+def alanlari_karsilastir(beklenen: AnalizPlani, bulunan: AnalizPlani | None) -> dict[str, bool]:
+    if bulunan is None:
+        return {a: False for a in ALANLAR}
+    return {
+        "islem": beklenen.islem == bulunan.islem,
+        "olcu": (beklenen.olcu, beklenen.olcu2) == (bulunan.olcu, bulunan.olcu2),
+        "boyut": beklenen.boyut == bulunan.boyut,
+        "filtreler": _filtreler(beklenen) == _filtreler(bulunan),
+        "zaman": beklenen.zaman == bulunan.zaman,
+        "siralama": beklenen.siralama == bulunan.siralama,
+        "grafik": beklenen.grafik is None or beklenen.grafik == bulunan.grafik,
+    }
+
+
+def tam_plan_ayni(beklenen: AnalizPlani, bulunan: AnalizPlani | None) -> bool:
+    alanlar = alanlari_karsilastir(beklenen, bulunan)
+    return all(alanlar[a] for a in TAM_PLAN_ALANLARI)
+
+
+# ---------------------------------------------------------------------------
+# Yürütme doğruluğu
+# ---------------------------------------------------------------------------
+def tablolar_ayni(a: pd.DataFrame, b: pd.DataFrame) -> bool:
+    """Sütun adları ve satır sırası dahil aynı; sayılar 1e-9 göreli farkla."""
+    if list(a.columns) != list(b.columns) or a.shape != b.shape:
+        return False
+    for ad in a.columns:
+        x, y = a[ad].reset_index(drop=True), b[ad].reset_index(drop=True)
+        if pd.api.types.is_numeric_dtype(x) and pd.api.types.is_numeric_dtype(y):
+            for p, q in zip(x, y):
+                if pd.isna(p) and pd.isna(q):
+                    continue
+                if pd.isna(p) or pd.isna(q) or not math.isclose(float(p), float(q), rel_tol=1e-9, abs_tol=1e-9):
+                    return False
+        elif not x.astype(str).equals(y.astype(str)):
+            return False
+    return True
+
+
+# ---------------------------------------------------------------------------
+# Özet
+# ---------------------------------------------------------------------------
+@dataclass
+class Ozet:
+    toplam: int = 0                       # beklenen planı olan komutlar
+    alanlar: dict[str, int] = field(default_factory=dict)
+    tam: int = 0
+    ilk3: int = 0
+    yurutme: int = 0
+    belirsiz_toplam: int = 0
+    belirsiz_tam: int = 0
+    belirsiz_ilk3: int = 0
+    anlamamali_toplam: int = 0
+    anlamamali_dogru: int = 0
+    yanlis_anlasilmadi: int = 0           # anlaşılması gereken komutta "anlayamadım"
+    etiket_hatasi: int = 0                # beklenen plan veride çalışmıyor
+    ort_sure_ms: float = 0.0
+    en_uzun_sure_ms: float = 0.0
+
+
+def ozetle(sonuclar: list[KomutSonucu]) -> Ozet:
+    o = Ozet(alanlar={a: 0 for a in ALANLAR})
+    for s in sonuclar:
+        if s.ornek.anlamamali:
+            o.anlamamali_toplam += 1
+            o.anlamamali_dogru += s.anlasilmadi
+            continue
+        o.toplam += 1
+        for a in ALANLAR:
+            o.alanlar[a] += s.alanlar.get(a, False)
+        o.tam += s.tam
+        o.ilk3 += s.ilk3
+        o.yurutme += bool(s.yurutme)
+        o.yanlis_anlasilmadi += s.anlasilmadi
+        o.etiket_hatasi += s.hata.startswith("beklenen")
+        if s.ornek.belirsiz:
+            o.belirsiz_toplam += 1
+            o.belirsiz_tam += s.tam
+            o.belirsiz_ilk3 += s.ilk3
+    sureler = [s.sure_ms for s in sonuclar]
+    if sureler:
+        o.ort_sure_ms = sum(sureler) / len(sureler)
+        o.en_uzun_sure_ms = max(sureler)
+    return o

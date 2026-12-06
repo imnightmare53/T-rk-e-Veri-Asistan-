@@ -20,7 +20,9 @@ Karar 4a: tek ölçü kuralı yalnız tabloda tam olarak bir ölçü sütunu var
 Sütunların türü (ölçü / boyut / zaman / kimlik) Faz 1d'den gelir (nlu/roles.py).
 
 Ablasyon (--no-case-roles): ekler_kullanilsin=False ile ekler ve kalıplar yok sayılır; her sütun yalnız
-türüne göre düşük puanlı ipucu alır (sayısal -> ölçü, kategorik -> boyut). H2 bu iki durumu karşılaştırır.
+türüne göre düşük puanlı ipucu alır (sayısal -> ölçü, kategorik -> boyut). Zaman ifadeleri ayrı bir bileşenden
+(nlu/zaman.py, 1a) geldiği için kalır, ama ek ayrımı yapılmaz: hepsi aynı puanla zamandır, "2024'ten fazla" da
+zaman sayılır. Böylece fark yalnız 1c'nin katkısını ölçer. H2 bu iki durumu karşılaştırır.
 """
 from __future__ import annotations
 
@@ -66,6 +68,7 @@ P_KARSILASTIRMA = 0.9
 P_TEK_OLCU = 0.6             # Karar 4a
 P_TUR_OLCU = 0.4             # ek yok: yalnız sütun türü (ablasyonda tek kanıt)
 P_TUR_BOYUT = 0.3
+P_TUR_ZAMAN = 0.5            # ablasyonda her zaman ifadesi (ek ayrımı yok)
 
 BUYUK_KELIMELERI = {"fazla", "cok", "buyuk", "yuksek", "yukari", "ust", "uzeri"}
 KUCUK_KELIMELERI = {"az", "kucuk", "dusuk", "asagi"}
@@ -103,7 +106,17 @@ def rolleri_cikar(tokenler: list[Token], eslesmeler: list[Eslesme], zamanlar: li
         ipuclari = [_tur_ipucu(e, olculer, sutun_rolleri) for e in eslesmeler if e.deger is None]
         ipuclari += [RolIpucu(e.bas, e.bit, e.ifade, DEGER_FILTRESI, P_DEGER_YALIN, "verideki bir değer",
                               e.sutun, e.deger) for e in eslesmeler if e.deger is not None]
-        return sorted(ipuclari, key=lambda r: r.bas)
+        # Zaman ifadeleri ayrı bir bileşenden (1a) gelir ve kalır; yalnız 1c'nin ek ayrımları kapanır:
+        # her ifade aynı puanla zamandır ("2024'te" = "2024"; "2024'ten fazla" de zaman sayılır)
+        for z in zamanlar:
+            ifade = " ".join(t.yuzey for t in tokenler[z.bas:z.bit])
+            if z.tur == PERIYOT:
+                ipuclari.append(RolIpucu(z.bas, z.bit, ifade, PERIYOT_ROLU, P_TUR_ZAMAN, "zaman ifadesi (ek yok sayıldı)",
+                                         deger=z.periyot, zaman=z))
+            elif z.tur != AY_ARALIGI:
+                ipuclari.append(RolIpucu(z.bas, z.bit, ifade, ZAMAN_FILTRESI, P_TUR_ZAMAN,
+                                         "zaman ifadesi (ek yok sayıldı)", zaman=z))
+        return sorted(ipuclari, key=lambda r: (r.bas, r.bit))
 
     karsilastirmalar = _karsilastirmalar(tokenler, eslesmeler, zamanlar, olculer)
     karsilastirma_yerleri = {(r.bas, r.bit) for r in karsilastirmalar}

@@ -190,9 +190,17 @@ def test_tek_olcu_ilgisiz_kelimeye_baglanmaz(muze):
 def test_ablasyon_yalniz_sutun_turu(satis):
     komut = "2024'te İstanbul'daki satışların bölgelere göre toplamı"
     rs = roller(komut, satis, ekler=False)
-    assert {r.rol for r in rs} <= {OLCU, BOYUT, DEGER_FILTRESI}
+    assert {r.rol for r in rs} <= {OLCU, BOYUT, DEGER_FILTRESI, ZAMAN_FILTRESI}
     assert all(r.puan <= 0.75 for r in rs)
-    assert not any(r.rol in (ZAMAN_FILTRESI, KARSILASTIRMA, PERIYOT_ROLU) for r in rs)
+    # zaman ifadesi (1a) kalır ama ek ayrımı yoktur
+    assert next(r for r in rs if r.ifade == "2024'te").puan == 0.5
+
+
+def test_ablasyon_karsilastirmayi_ayirt_etmez(satis):
+    """Ek olmadan '2024'ten fazla' da zaman sayılır: 1c'nin katkısı bu ayrımdır."""
+    rs = roller("satış tutarı 2024'ten fazla olanlar", satis, ekler=False)
+    assert not any(r.rol == KARSILASTIRMA for r in rs)
+    assert any(r.rol == ZAMAN_FILTRESI for r in rs)
 
 
 def test_ekli_ipucu_turden_guclu(satis):

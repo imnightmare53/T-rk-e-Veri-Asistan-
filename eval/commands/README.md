@@ -9,6 +9,11 @@ Her satır bir JSON nesnesi (JSONL):
 | `beklenen_plan` | `nlu/schema.py` biçiminde beklenen plan; belirtilmeyen alanlar varsayılandır |
 | `belirsiz` | Birden fazla makul yorum varsa `true` (ayrı alt küme olarak raporlanır) |
 | `alternatif_planlar` | Yalnızca belirsiz komutlarda: diğer makul yorumların planları (isteğe bağlı) |
+| `anlamamali` | Sistemin "anlayamadım" demesi gereken komutlarda `true` (`beklenen_plan` yazılmaz) |
+| `olgular` | İsteğe bağlı olgu etiketleri: `cekimli_sutun`, `esanlam`, `deger_filtresi`, `gore_kalibi`... |
+
+Ölçüm: `python -m eval.run_experiments eval/commands/<dosya>.jsonl --hatalar` (ölçütler: `eval/metrics.py`).
+`//` ile başlayan satırlar yorumdur.
 
 ## Etiketleme kuralları
 
