@@ -39,7 +39,7 @@ if TYPE_CHECKING:
     from nlu.column_matcher import Eslesme
     from nlu.zaman import ZamanIfadesi
 
-DEGISTIRME, TAHMIN, BILINMEYEN_AD = "veri_degistirme", "tahmin", "bilinmeyen_ad"
+DEGISTIRME, TAHMIN, BILINMEYEN_AD, DESTEKSIZ = "veri_degistirme", "tahmin", "bilinmeyen_ad", "desteksiz"
 _KELIME_RE = re.compile(r"[^\W\d_][\w'’`´]*")
 
 
@@ -95,8 +95,25 @@ def _kapali(eslesmeler: list[Eslesme], zamanlar: list[ZamanIfadesi] = ()) -> set
 
 # ---------------------------------------------------------------------------
 def kapsam_disi(tokenler: list[Token], eslesmeler: list[Eslesme]) -> KapsamSonucu | None:
-    """Veri değiştirme ya da tahmin isteği (1. ve 2. denetim)."""
-    return _degistirme(tokenler) or _tahmin(tokenler, eslesmeler)
+    """Veri değiştirme ya da tahmin isteği (1. ve 2. denetim); plan şemasında olmayan hesap (4. denetim)."""
+    return _degistirme(tokenler) or _tahmin(tokenler, eslesmeler) or _desteksiz(tokenler, eslesmeler)
+
+
+def _desteksiz(tokenler: list[Token], eslesmeler: list[Eslesme]) -> KapsamSonucu | None:
+    """Şemada karşılığı olmayan hesaplar (README: desteklenmeyen istek anlamamalıdır): oran/yüzde ("SGK'lı
+    hastaların oranı") ve farklı değer sayımı ("kaç farklı müşteri"). Kelime bir sütunun adıysa ("İndirim Oranı")
+    durdurulmaz."""
+    kapali = _kapali(eslesmeler)
+    for i, t in enumerate(tokenler):
+        if i in kapali or t.tur != KELIME:
+            continue
+        y, onceki = _y(t), _y(tokenler[i - 1] if i > 0 else None)
+        if y.startswith(("oran", "yuzde")) or (y.startswith(("farkli", "benzersiz")) and onceki == "kac"):
+            ne = "oran / yüzde" if y.startswith(("oran", "yuzde")) else "farklı değer sayımı"
+            return KapsamSonucu(DESTEKSIZ, t.yuzey,
+                                f"'{t.yuzey}': {ne} hesabı henüz desteklenmiyor. Sayıları ayrı ayrı sorabilirsiniz "
+                                "(ör. \"sigorta türlerine göre hasta sayısı\").")
+    return None
 
 
 def _degistirme(tokenler: list[Token]) -> KapsamSonucu | None:

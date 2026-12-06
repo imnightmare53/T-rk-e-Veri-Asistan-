@@ -413,3 +413,104 @@ def test_ozel_ad_veride_varsa_filtre():
     df = pd.DataFrame({"AdSoyad": ["Ali Kaya", "Ayşe Demir"], "Maas": [100.0, 200.0]})
     p = _planlayici(df).planla("Ayşe Demir'in maaşı ne kadar").plan
     assert ("AdSoyad", "==", "Ayşe Demir") in [(f.sutun, f.op, f.deger) for f in p.filtreler]
+
+
+# --- sayıyla değer filtresi (düzeltme 7) ---------------------------------------------------------
+@pytest.mark.parametrize("veri,komut,beklenen", [
+    ("sentetik_okul.csv", "11. sınıfların ortalama final notu", ("sinif", "==", 11)),
+    ("sentetik_okul.csv", "sınıfı 9 olan öğrenci sayısı", ("sinif", "==", 9)),
+    ("sentetik_ik.xlsx", "1985 doğumlu personelin ortalama brüt maaşı", ("DogumYili", "yil==", 1985)),
+    ("gorulmemis_ayakkabi.csv", "40 numara ayakkabılardan kaç çift satılmış", ("Ayakkabı Numarası", "==", 40)),
+])
+def test_sayi_deger_filtresi(veri, komut, beklenen):
+    df = yukle(VERI / veri).df
+    p = _planlayici(df).planla(komut).plan
+    assert beklenen in [(f.sutun, f.op, f.deger) for f in p.filtreler] and p.boyut != beklenen[0]
+
+
+def test_veride_olmayan_sayi_filtre_olmaz(satis):
+    p = satis.planla("en çok satış yapılan 5 şehir").plan          # "5 şehir": sıralama, Şehir == 5 değil
+    assert p.filtreler == [] and p.siralama.n == 5
+
+
+def test_hangi_ile_gelen_niteleyici_boyuttur():
+    pl = _planlayici(yukle(VERI / "ibb_dogalgaz_aylik.xlsx").df)
+    assert pl.planla("Adalar'da hangi ay en çok gaz tüketilmiş").plan.boyut == "Ay No"
+
+
+# --- dış paketten taşınan son parçalar (düzeltme 8-11) -------------------------------------------
+def _f(p):
+    return [(f.sutun, f.op, f.deger) for f in p.filtreler]
+
+
+@pytest.mark.parametrize("komut,beklenen", [
+    ("ocak-mart arası toplam satış", ("Tarih", "ay_in", [1, 2, 3])),
+    ("ikinci çeyrekte bölgelere göre satış", ("Tarih", "ay_in", [4, 5, 6])),
+])
+def test_yil_ici_donem(satis, komut, beklenen):
+    assert beklenen in _f(satis.planla(komut).plan)
+
+
+def test_olay_tarih_sutunu_ve_dolu():
+    pl = _planlayici(yukle(VERI / "sentetik_ik.xlsx").df)
+    assert _f(pl.planla("2023'te işe alınan personel sayısı").plan) == [("IseGirisTarihi", "yil==", 2023)]
+    p = pl.planla("işten ayrılan personel sayısı").plan
+    assert p.zaman is None and _f(p) == [("AyrilisTarihi", "dolu", None)]
+
+
+def test_baska_sutun_adindaki_olay_kelimesi(hastane):
+    assert _f(hastane.planla("Taburcu şekline göre hasta sayısı").plan) == []
+
+
+def test_deger_takma_adi_ve_iyeliksiz_deger():
+    okul = _planlayici(yukle(VERI / "sentetik_okul.csv").df)
+    assert ("cinsiyet", "==", "K") in _f(okul.planla("Kız öğrencilerin ortalama final notu").plan)
+    kafe = _planlayici(yukle(VERI / "gorulmemis_kafe.csv").df)
+    assert _f(kafe.planla("Yemek kartıyla ödenen sipariş sayısı").plan) == [("ödeme yöntemi", "==", "Yemek Kartı")]
+    assert _f(kafe.planla("Latte ve Çay dışındaki ürünlerin toplam tutarı").plan) == [
+        ("ürün", "not in", ["Latte", "Çay"])]
+
+
+def test_iliski_iki_sayisal_yoksa_cokmez(satis):
+    s = satis.planla("şehir ile kategori arasındaki ilişki")
+    assert s.plan is not None and s.plan.islem is not Islem.ILISKI
+
+
+def test_yogun_olcu_ortalama(hastane):
+    p = hastane.planla("kliniklere göre yaş").plan
+    assert p.islem is Islem.ORTALAMA
+
+
+# --- hata analizi 2. tur (düzeltme 12) ------------------------------------------------------------
+def test_esik_ve_islem_yok_satir_listesi():
+    pl = _planlayici(yukle(VERI / "sentetik_ik.xlsx").df)
+    p = pl.planla("brüt maaşı 90 binden az olan çalışanlar").plan
+    assert (p.islem, p.olcu, _f(p)) == (Islem.LISTE, None, [("BrutMaas", "<", 90000)])
+
+
+def test_ustunluk_sifati_olcuyu_soyler(hastane):
+    p = hastane.planla("en yaşlı 3 hasta").plan
+    assert (p.islem, p.olcu, p.siralama) == (Islem.LISTE, "Yaş", Siralama("azalan", 3))
+
+
+def test_yil_ve_ardisik_aylar_tarih_araligi(satis):
+    assert _f(satis.planla("2023 ikinci yarısında toplam satış").plan) == [
+        ("Tarih", "arasi", ["2023-07-01", "2023-12-31"])]
+
+
+def test_mevsim_ay_listesi(satis):
+    assert _f(satis.planla("yaz aylarında toplam satış tutarı").plan) == [("Tarih", "ay_in", [6, 7, 8])]
+
+
+@pytest.mark.parametrize("komut", ["Ankara'daki satışların yüzdesi", "kaç farklı şehir var"])
+def test_desteklenmeyen_hesap_anlasilmadi(satis, komut):
+    assert satis.planla(komut).plan is None
+
+
+def test_toplam_kac_sayimdir(satis):
+    assert satis.planla("toplam kaç satış yapılmış").plan.islem is Islem.SAYIM
+
+
+def test_arttikca_iliski(hastane):
+    p = hastane.planla("yaş arttıkça tedavi maliyeti artıyor mu").plan
+    assert p.islem is Islem.ILISKI and {p.olcu, p.olcu2} == {"Yaş", "Tedavi Maliyeti (TL)"}

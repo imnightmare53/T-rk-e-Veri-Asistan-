@@ -114,6 +114,18 @@ def genel_olcu(sutun: str) -> bool:
 
 
 @lru_cache(maxsize=1)
+def ustunluk_sifatlari() -> dict[str, tuple[str, tuple[str, ...]]]:
+    """resources/ustunluk.json: sıfat başı -> (yön, ölçü sütunu parçaları): "pahalı" -> azalan, fiyat/tutar..."""
+    veri = json.loads((KAYNAKLAR / "ustunluk.json").read_text(encoding="utf-8"))["sifatlar"]
+    return {k: (v["yon"], tuple(v["sutun_parcalari"])) for k, v in veri.items()}
+
+
+def _ustunluk(t: Token | None) -> tuple[str, tuple[str, ...]] | None:
+    y = ascii_katla(t.yuzey.split("'")[0]) if t is not None else ""
+    return next((v for k, v in ustunluk_sifatlari().items() if y.startswith(k)), None)
+
+
+@lru_cache(maxsize=1)
 def fiil_olculeri() -> dict[str, tuple[str, ...]]:
     """resources/fiil_olculeri.json: fiil başı -> ölçü sütunu parçaları ("satıl" -> adet, miktar...)."""
     veri = json.loads((KAYNAKLAR / "fiil_olculeri.json").read_text(encoding="utf-8"))["fiiller"]
@@ -211,6 +223,11 @@ def niyet_bul(tokenler: list[Token], eslesmeler: list[Eslesme], rol_ipuclari: li
             continue
         if i in sutunda:
             continue                                   # "abone sayısı" sütunun adı: işlem kelimesi değil
+        if ascii_katla(t.yuzey).endswith(("dikca", "dukca", "tikca", "tukca", "dikce", "dukce", "tikce", "tukce"))                 and len(sayisal_sutunlar) >= 2:
+            adaylar.append((P_IKI_OLCU, i, Islem.ILISKI, f"'{t.yuzey}': biri arttıkça diğeri (ilişki)"))
+            continue
+        if kok == "toplam" and _kok(_al(tokenler, i + 1)) == "kac":
+            continue                                   # "toplam kaç satış var": 'kaç' karar verir (sayım)
         if kok in ISLEM_KELIMELERI:
             islem, puan = ISLEM_KELIMELERI[kok]
             adaylar.append((puan, i, islem, f"'{t.yuzey}' kelimesi"))
@@ -225,6 +242,8 @@ def niyet_bul(tokenler: list[Token], eslesmeler: list[Eslesme], rol_ipuclari: li
                 adaylar.append((P_KAC, i, Islem.SAYIM, f"'{t.yuzey}' kelimesi"))
         elif kok in SAYIM_KELIMELERI:
             onceki = next((r for r in olculer if r.bit == i), None)
+            if onceki is not None and onceki.sutun in esik_sutunlari:
+                continue                               # "ziyaretçi sayısı 1 milyonu geçen": eşiğin sütun adı
             if onceki is not None and (sayilabilir_sutun(onceki.sutun) or genel_olcu(onceki.sutun)):
                 adaylar.append((P_SAYI_KELIMESI, i, Islem.TOPLAM,           # müzelerin ziyaretçi sayısı -> Değer
                                 f"'{onceki.ifade} {t.yuzey}': {onceki.sutun} sütununun toplamı"))
@@ -253,6 +272,7 @@ def niyet_bul(tokenler: list[Token], eslesmeler: list[Eslesme], rol_ipuclari: li
     #    "kayıp kargolar daha çok hangi firmada"
     hangi_var = any(_kok(t) in HANGI_KELIMELERI for t in tokenler)
     siralama: Siralama | None = None
+    ustunluk_parcalari: tuple[str, ...] = ()
     for i, t in enumerate(tokenler):
         if (_kok(t) != "en" and not (_kok(t) == "daha" and hangi_var)) or i in karsilastirmada:
             continue                                   # "en az 15 adet": eşik (karşılaştırma), sıralama değil
@@ -261,6 +281,11 @@ def niyet_bul(tokenler: list[Token], eslesmeler: list[Eslesme], rol_ipuclari: li
         sonraki = next((k for k in (_kok(s), ascii_katla(s.yuzey) if s else "")
                         if k in COK_KELIMELERI | AZ_KELIMELERI), _kok(s))
         yon = "azalan" if sonraki in COK_KELIMELERI else "artan" if sonraki in AZ_KELIMELERI else None
+        if (ust := _ustunluk(s)) is not None and not olculer:
+            # "en pahalı 5 satış", "en yaşlı hasta": sıfat ölçünün türünü söyler (dış paket KS 4)
+            yon, ustunluk_parcalari = ust
+            sonraki = "pahali" if yon == "azalan" else "ucuz"
+            notlar.append(f"'{t.yuzey} {s.yuzey}': ölçü adında {'/'.join(ustunluk_parcalari[:3])}...")
         if yon is None:
             continue
         ifade = f"{t.yuzey} {tokenler[i + 1].yuzey}"
@@ -328,14 +353,15 @@ def niyet_bul(tokenler: list[Token], eslesmeler: list[Eslesme], rol_ipuclari: li
                 notlar.append(f"diğer işlem kanıtı: {x.value} ({k})")
         kac_genel = islem is Islem.SAYIM and _kac_genel_olcu(tokenler, sutunda, olcu_sutunlari)
         return Niyet(islem, puan, kanit, alternatifler=digerleri, siralama=siralama, istenen_grafik=grafik,
-                     notlar=notlar, olcu_parcalari=fiil[1] if fiil else (), kac_genel_olcu=kac_genel)
+                     notlar=notlar, olcu_parcalari=ustunluk_parcalari or (fiil[1] if fiil else ()),
+                     kac_genel_olcu=kac_genel)
     if fiil is not None:
         notlar.append(f"'{fiil[0]}': ölçü adında {'/'.join(fiil[1][:3])}...")
-    if olculer or fiil is not None:                # "en çok satılan ürün": ölçüyü fiil söyler (D5)
+    if olculer or fiil is not None or ustunluk_parcalari:   # "en çok satılan ürün": ölçüyü fiil söyler (D5)
         return Niyet(Islem.TOPLAM, P_VARSAYILAN, "işlem belirtilmedi: toplam alındı, seçenekler sunuluyor",
                      kaynak="varsayilan", belirsiz=True, alternatifler=[Islem.ORTALAMA, Islem.SAYIM],
                      siralama=siralama, istenen_grafik=grafik, notlar=notlar,
-                     olcu_parcalari=fiil[1] if fiil else ())
+                     olcu_parcalari=ustunluk_parcalari or (fiil[1] if fiil else ()))
     return Niyet(Islem.SAYIM, P_OLCU_YOK, "işlem belirtilmedi, sayısal sütun yok: satırlar sayıldı",
                  kaynak="varsayilan", siralama=siralama, istenen_grafik=grafik, notlar=notlar)
 

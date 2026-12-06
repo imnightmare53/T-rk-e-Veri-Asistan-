@@ -32,8 +32,8 @@ from typing import TYPE_CHECKING
 from nlu.normalizer import KELIME, SAYI, Token
 from nlu.roles import Rol, SutunRolu
 from nlu.sozluk import ALAN, DEGER, ISLEV, SUTUN
-from nlu.stemmer import BULUNMA, CIKMA, ILGI, IYELIK, KI, LIK, YONELME, Ek
-from nlu.zaman import AY_ARALIGI, ARALIK, PERIYOT, YIL, ZamanIfadesi
+from nlu.stemmer import BULUNMA, CIKMA, COGUL, ILGI, IYELIK, KI, LIK, YONELME, Ek
+from nlu.zaman import AY_ARALIGI, ARALIK, DONEM, PERIYOT, YIL, ZamanIfadesi
 from ortak.metin import ascii_katla
 
 if TYPE_CHECKING:
@@ -64,6 +64,7 @@ P_YIL_YALIN = 0.5            # 2024 satışları (sayı da olabilir)
 P_YIL_DIGER = 0.4
 P_ARALIK_ADAY = 0.6          # 2023-2024 arası (sayı aralığı da olabilir)
 P_PERIYOT = 0.95
+P_SAYI_DEGER = 0.9           # 10. sınıflar, 1990 doğumlu (sayı + sayısal boyut/yıl sütunu, D7)
 P_KARSILASTIRMA = 0.9
 P_TEK_OLCU = 0.6             # Karar 4a
 P_TUR_OLCU = 0.4             # ek yok: yalnız sütun türü (ablasyonda tek kanıt)
@@ -97,9 +98,12 @@ def olcu_sutunlari(sutun_rolleri: dict[str, SutunRolu]) -> set[str]:
 
 
 def rolleri_cikar(tokenler: list[Token], eslesmeler: list[Eslesme], zamanlar: list[ZamanIfadesi],
-                  sutun_rolleri: dict[str, SutunRolu], ekler_kullanilsin: bool = True) -> list[RolIpucu]:
+                  sutun_rolleri: dict[str, SutunRolu], ekler_kullanilsin: bool = True,
+                  deger_kumeleri: dict[str, set] | None = None) -> list[RolIpucu]:
     """Her sütun/değer eşleşmesi ve zaman ifadesi için en güçlü rol ipucunu, ayrıca karşılaştırma filtrelerini
-    ve tek ölçü kuralının bağladığı kelimeleri döndürür. Sonuç komuttaki sıraya göredir."""
+    ve tek ölçü kuralının bağladığı kelimeleri döndürür. Sonuç komuttaki sıraya göredir.
+
+    deger_kumeleri: sayısal boyut sütunlarının verideki değerleri ("10. sınıflar": sinif'te 10 var mı?, D7)."""
     olculer = olcu_sutunlari(sutun_rolleri)
     ipuclari: list[RolIpucu] = []
     if not ekler_kullanilsin:
@@ -113,7 +117,7 @@ def rolleri_cikar(tokenler: list[Token], eslesmeler: list[Eslesme], zamanlar: li
             if z.tur == PERIYOT:
                 ipuclari.append(RolIpucu(z.bas, z.bit, ifade, PERIYOT_ROLU, P_TUR_ZAMAN, "zaman ifadesi (ek yok sayıldı)",
                                          deger=z.periyot, zaman=z))
-            elif z.tur != AY_ARALIGI:
+            else:
                 ipuclari.append(RolIpucu(z.bas, z.bit, ifade, ZAMAN_FILTRESI, P_TUR_ZAMAN,
                                          "zaman ifadesi (ek yok sayıldı)", zaman=z))
         return sorted(ipuclari, key=lambda r: (r.bas, r.bit))
@@ -121,21 +125,69 @@ def rolleri_cikar(tokenler: list[Token], eslesmeler: list[Eslesme], zamanlar: li
     karsilastirmalar = _karsilastirmalar(tokenler, eslesmeler, zamanlar, olculer)
     karsilastirma_yerleri = {(r.bas, r.bit) for r in karsilastirmalar}
     ipuclari += karsilastirmalar
+    kullanilan_sayilar = {i for r in karsilastirmalar for i in range(r.bas, r.bit) if tokenler[i].tur == SAYI}
+    esitlikler, esitlik_eslesmeleri = _sayi_esitlikleri(tokenler, eslesmeler, zamanlar, sutun_rolleri, olculer,
+                                                        kullanilan_sayilar, deger_kumeleri)
+    ipuclari += esitlikler
+    esitlikte = {i for r in esitlikler for i in range(r.bas, r.bit)}
     for z in zamanlar:
+        if any(i in esitlikte for i in range(z.bas, z.bit)):
+            continue                                   # "1990 doğumlu": DogumYili filtresi, tarih değil
         if (z.bas, z.bit) not in karsilastirma_yerleri and (r := _zaman_ipucu(z, tokenler)):
             ipuclari.append(r)
     zaman_filtresinde = {i for z in zamanlar if z.tur != PERIYOT for i in range(z.bas, z.bit)}
     for i, e in enumerate(eslesmeler):
         sonraki = eslesmeler[i + 1] if i + 1 < len(eslesmeler) else None
         onceki = eslesmeler[i - 1] if i > 0 else None
+        if any(e is x for x in esitlik_eslesmeleri):
+            continue                                   # "10. sınıfların": sinif filtresi, ayrıca boyut değil
         if e.deger is None and all(j in zaman_filtresinde for j in range(e.bas, e.bit)):
             continue                                   # "haziran ayında": zaman bileşeninin, Ay No sütunu değil
-        if _tek_basina_niteleyici(e, onceki, sonraki, olculer, tokenler):
+        komsular = [k if not any(k is x for x in esitlik_eslesmeleri) else None for k in (onceki, sonraki)]
+        if _tek_basina_niteleyici(e, *komsular, olculer, tokenler):
             continue                                   # "siyah ayakkabıların": satırlar, Ayakkabı Numarası değil
         ipuclari.append(_eslesme_ipucu(e, onceki, sonraki, tokenler, olculer, sutun_rolleri))
     ipuclari += _tek_olcu(tokenler, eslesmeler, zamanlar, olculer)
     ipuclari = [_olumsuzla(r, tokenler) if r.rol == DEGER_FILTRESI else r for r in ipuclari]
+    _olumsuzlugu_yay(ipuclari, tokenler)
     return sorted(ipuclari, key=lambda r: (r.bas, r.bit))
+
+
+def _sayi_esitlikleri(tokenler: list[Token], eslesmeler: list[Eslesme], zamanlar: list[ZamanIfadesi],
+                      sutun_rolleri: dict[str, SutunRolu], olculer: set[str], kullanilan: set[int],
+                      deger_kumeleri: dict[str, set] | None) -> tuple[list[RolIpucu], list[Eslesme]]:
+    """D7 (dış paket KS 7): '10. sınıfların' -> sinif == 10, '42 numara' -> Ayakkabı Numarası == 42,
+    '1990 doğumlu' -> DogumYili yil== 1990, 'sınıfı 10 olan' -> sinif == 10. Eskiden sayı atlanıyor, sütun boyut
+    sayılıyordu. Yalnız sayısal boyut ya da sayısal yıl sütunlarına uygulanır; yıl dışındaki sütunlarda sayı
+    verideki değerler arasında olmalıdır ("5 şehir" filtre değildir)."""
+    from nlu.roles import Rol
+    zaman_kesin = {i for z in zamanlar if z.kesin for i in range(z.bas, z.bit)}
+    bas_eslesme = {e.bas: e for e in eslesmeler}
+    bit_eslesme = {e.bit: e for e in eslesmeler}
+    sonuc, kullanilan_eslesmeler = [], []
+    for i, t in enumerate(tokenler):
+        if (t.tur != SAYI or t.deger is None or t.deger != int(t.deger) or i in zaman_kesin or i in kullanilan
+                or t.ekler):
+            continue
+        e = bas_eslesme.get(i + 1)
+        kalip = "sayı + sütun adı"
+        if e is None and (onceki := bit_eslesme.get(i)) is not None and _kok(_al(tokenler, i + 1)).startswith("olan"):
+            e, kalip = onceki, "sütun adı + sayı + olan"
+        if e is None or e.deger is not None or any(e is x for x in kullanilan_eslesmeler):
+            continue
+        r = sutun_rolleri.get(e.sutun)
+        if r is None or e.sutun in olculer or not r.olabilir(Rol.BOYUT):
+            continue
+        yil_sutunu = r.ana is Rol.ZAMAN and r.birim == "yil"
+        n = int(t.deger)
+        if not yil_sutunu and (deger_kumeleri is None or n not in deger_kumeleri.get(e.sutun, ())):
+            continue
+        bas, bit = min(i, e.bas), max(i + 1, e.bit)
+        ifade = " ".join(x.yuzey for x in tokenler[bas:bit])
+        sonuc.append(RolIpucu(bas, bit, ifade, DEGER_FILTRESI, P_SAYI_DEGER, f"{kalip}: {e.sutun} = {n}", e.sutun, n,
+                              op="yil==" if yil_sutunu else None))
+        kullanilan_eslesmeler.append(e)
+    return sonuc, kullanilan_eslesmeler
 
 
 def _tek_basina_niteleyici(e: Eslesme, onceki: Eslesme | None, sonraki: Eslesme | None, olculer: set[str],
@@ -145,11 +197,14 @@ def _tek_basina_niteleyici(e: Eslesme, onceki: Eslesme | None, sonraki: Eslesme 
     "personel" (PersonelNo). İstisnalar: ölçü sütunu ("satışların toplamı" -> Satış Tutarı, README kuralı) ve
     yan yana parçalar ("doğalgaz tüketimi") ve açık gruplama kalıbı ("müzelere göre", "her müzede": Müze Adı).
     Eşleşme yine durur: tarih sütunu seçimi onu kullanır (taburcu)."""
-    from nlu.column_matcher import NITELEYICI
-    if e.deger is not None or e.sutun in olculer or any(k.tur != NITELEYICI for k in e.secilen.kanitlar):
+    from nlu.column_matcher import ANLAM, NITELEYICI
+    if e.deger is not None or e.sutun in olculer or any(k.tur not in (NITELEYICI, ANLAM) for k in e.secilen.kanitlar)            or all(k.tur == ANLAM for k in e.secilen.kanitlar):
         return False
-    if _kok(_al(tokenler, e.bit)) in ("gore", "bazinda", "basina") or _kok(_al(tokenler, e.bas - 1)) == "her":
-        return False
+    if _kok(_al(tokenler, e.bit)) in ("gore", "bazinda", "basina") or _kok(_al(tokenler, e.bas - 1)) in ("her", "hangi"):
+        return False                                   # "müzelere göre", "her müzede", "hangi ay"
+    son = tokenler[e.bit - 1]
+    if e.bas == 0 and COGUL in son.ek_turleri and ILGI in son.ek_turleri:
+        return False                                   # "Müzelerin ortalama ...": niteleyicisiz, her müze için
     onceki_kelime = _al(tokenler, e.bas - 1)
     yalin = e.bit - e.bas == 1 and not tokenler[e.bas].ekler
     if yalin and onceki_kelime is not None and (
@@ -165,6 +220,16 @@ def _tek_basina_niteleyici(e: Eslesme, onceki: Eslesme | None, sonraki: Eslesme 
 
 OLUMSUZ_KELIMELER = {"haric", "haricinde", "disinda", "disindaki", "disindakiler", "olmayan", "olmayanlar",
                      "olmayanlarin", "degil"}
+
+
+def _olumsuzlugu_yay(ipuclari: list[RolIpucu], tokenler: list[Token]) -> None:
+    """D10: "Mocha ve Çay dışındaki": olumsuzluk bağlaçla bağlı aynı sütunun önceki değerlerine de geçer."""
+    degerler = sorted((r for r in ipuclari if r.rol == DEGER_FILTRESI), key=lambda r: r.bas)
+    for a, b in reversed(list(zip(degerler, degerler[1:]))):
+        arada = [ascii_katla(x.yuzey) for x in tokenler[a.bit:b.bas]]
+        if b.op == "!=" and a.op is None and a.sutun == b.sutun and arada and all(
+                k in ("ve", "veya", "ile", ",", "ya", "da") for k in arada):
+            a.op = "!="
 
 
 def _olumsuzla(r: RolIpucu, tokenler: list[Token]) -> RolIpucu:
@@ -293,8 +358,8 @@ def _eslesme_ipucu(e: Eslesme, onceki: Eslesme | None, sonraki: Eslesme | None, 
 # ---------------------------------------------------------------------------
 def _zaman_ipucu(z: ZamanIfadesi, tokenler: list[Token]) -> RolIpucu | None:
     ifade = " ".join(t.yuzey for t in tokenler[z.bas:z.bit])
-    if z.tur == AY_ARALIGI:
-        return None                                       # şemada karşılığı yok (ROADMAP)
+    if z.tur in (AY_ARALIGI, DONEM):                      # ocak-mart arası, ilk yarı, ikinci çeyrek -> ay_in (D8)
+        return RolIpucu(z.bas, z.bit, ifade, ZAMAN_FILTRESI, P_ZAMAN_KESIN, "yıl içi dönem / ay aralığı", zaman=z)
     if z.tur == PERIYOT:
         kanit = "-lık eki" if LIK in [e.tur for e in z.ekler] else "periyot kalıbı (göre / her / bazında)"
         return RolIpucu(z.bas, z.bit, ifade, PERIYOT_ROLU, P_PERIYOT, kanit, deger=z.periyot, zaman=z)

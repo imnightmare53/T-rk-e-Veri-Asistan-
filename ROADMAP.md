@@ -45,6 +45,22 @@ Türkçe açıklama → sonuç tablosu; grafik türü seçiliyor ama çizilmiyor
    - D6 kapsam denetimi (`nlu/kapsam.py`, dış paket KS 6; ablasyon `--no-scope`): veri değiştirme ("sil",
      "güncelle") ve tahmin ("yarın", "önümüzdeki", "-ecek") istekleri durdurulur. Veride olmayan özel ad
      **Karar 6b**: durdurulmaz, uyarıyla yanıtlanır (verideyse filtre olur): 189 · 118 · 7, bozulan 0
+   - D7 sayıyla değer filtresi (dış paket KS 7): "10. sınıflar" / "sınıfı 9 olan" / "42 numara" -> ==, sayı
+     verideki değerlerden olmalı ("5 şehir" filtre değil); "1990 doğumlu" -> yil==. Ayrıca D3 düzeltildi: anlam
+     modeli açıkken niteleyiciye eklenen anlam kanıtı kuralı atlatıyordu (anlam kanıtı niteleyici gibi sayılır);
+     yeni istisnalar "hangi X" ve cümle başında niteleyicisiz çoğul ilgi ("Müzelerin ..."): 189 · 126 · 9, bozulan 0
+   - D8–D11 (dış paketin kalan parçaları, KS 4/5/8/9/10/11): yıl içi dönem ve ay aralığı `ay_in`, ay/yıl
+     koşulları birleşir (`yil_in`); olay sözlüğü tarih sütununu seçer ("ayrılan" -> AyrilisTarihi, tarihsiz
+     kullanımda `dolu`; başka sütunun adındaki kelime olay sayılmaz: "Taburcu şekli"); tarih sütunu yalnız açık
+     gruplama ipucuyla eksen olur; değer takma adları ("kız" -> K), iyeliksiz/-lı'sız değer ("Yemek kartıyla",
+     "özel sigortalı"), çoklu hariç `not in`; ilişki için iki sayısal yoksa en yakın analiz, `planla` çökmez;
+     yoğun ölçü (fiyat, puan, yaş, maaş, izin) işlem söylenmezse ortalama: 189 · 133 · 10, bozulan 0
+   - D12 hata analizi 2. tur: işlem yok + eşik + gruplama yok -> satır listesi; üstünlük sıfatı ölçüyü söyler
+     (`ustunluk.json`; "başarılı" çıkarıldı); kimlik sütunu yalnız ad parçasıyla anıldıysa gruplanmaz; tek yıl +
+     ardışık aylar -> `arasi`; mevsimler -> ay listesi, sayısal Ay sütununda `in`; "toplam kaç" sayımdır; "tercih
+     edilen" adet; desteklenmeyen oran/yüzde ve "kaç farklı" anlaşılmadı (kapsam); kategorik dağılımda ölçü yok;
+     "-dıkça" ilişki. **Karar değişikliği:** "satış sayısı" artık Satış Adedi'nin eş anlamlısı değil, sayım
+     (etiket kuralına uyuldu; eski test güncellendi): 191 · 147 · 11, bozulan 0
    Ölç → hata analizi → düzelt → tekrar ölç (bekleyen iyileştirmeler: "1000 üzeri", ay aralığı, iki yönlü eş
    anlam, İngilizce sütun adları, τ, TF-IDF sınıflandırıcı)
 4. Baseline B1–B3 + ablasyonlar → H1–H4 tabloları

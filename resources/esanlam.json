@@ -1,10 +1,40 @@
 {
-  "satış tutarı": ["ciro", "gelir", "hasılat", "satış", "kazanç", "tutar"],
-  "satış adedi": ["adet", "miktar", "satılan ürün sayısı", "satış sayısı", "çift", "tane"],
-  "şehir": ["il", "kent"],
-  "bölge": ["coğrafi bölge"],
-  "tarih": ["zaman", "gün"],
-  "ürün kategorisi": ["kategori", "ürün grubu", "ürün türü"],
-  "müşteri no": ["müşteri", "müşteri numarası"],
-  "yıl": ["sene"]
+  "satış tutarı": [
+    "ciro",
+    "gelir",
+    "hasılat",
+    "satış",
+    "kazanç",
+    "tutar"
+  ],
+  "satış adedi": [
+    "adet",
+    "miktar",
+    "satılan ürün sayısı",
+    "çift",
+    "tane"
+  ],
+  "şehir": [
+    "il",
+    "kent"
+  ],
+  "bölge": [
+    "coğrafi bölge"
+  ],
+  "tarih": [
+    "zaman",
+    "gün"
+  ],
+  "ürün kategorisi": [
+    "kategori",
+    "ürün grubu",
+    "ürün türü"
+  ],
+  "müşteri no": [
+    "müşteri",
+    "müşteri numarası"
+  ],
+  "yıl": [
+    "sene"
+  ]
 }

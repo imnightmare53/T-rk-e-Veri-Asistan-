@@ -1,0 +1,70 @@
+{
+  "_aciklama": "Üstünlük sıfatları (Faz 1e, hata analizi KS 4, 2026-12-06): 'en pahalı 5 ürün' toplam alıyordu. Sıfat sıralamanın yönünü ve ölçünün türünü söyler; komutta ölçü sütunu geçmiyorsa ölçü, adında 'sutun_parcalari'ndan biri geçen ilk ölçü sütunudur (parçaların sırasına göre). Anahtar: sıfatın yazılışının başı (Türkçe karaktersiz). 'başarılı/başarısız' çıkarıldı (2026-12-06): neyin başarısı olduğu (öğrenci, öğretmen) tabloya göre değişir; tabloda olmayan bir varlık için yanlış yanıt veriyordu.",
+  "sifatlar": {
+    "pahali": {
+      "yon": "azalan",
+      "sutun_parcalari": [
+        "fiyat",
+        "price",
+        "ucret",
+        "tutar",
+        "maliyet",
+        "amount",
+        "cost"
+      ]
+    },
+    "ucuz": {
+      "yon": "artan",
+      "sutun_parcalari": [
+        "fiyat",
+        "price",
+        "ucret",
+        "tutar",
+        "maliyet",
+        "amount",
+        "cost"
+      ]
+    },
+    "yasli": {
+      "yon": "azalan",
+      "sutun_parcalari": [
+        "yas",
+        "age"
+      ]
+    },
+    "genc": {
+      "yon": "artan",
+      "sutun_parcalari": [
+        "yas",
+        "age"
+      ]
+    },
+    "uzun": {
+      "yon": "azalan",
+      "sutun_parcalari": [
+        "sure",
+        "gun",
+        "duration"
+      ]
+    },
+    "kisa": {
+      "yon": "artan",
+      "sutun_parcalari": [
+        "sure",
+        "gun",
+        "duration"
+      ]
+    },
+    "kalabalik": {
+      "yon": "azalan",
+      "sutun_parcalari": [
+        "kisi",
+        "yolcu",
+        "ziyaretci",
+        "passanger",
+        "passenger",
+        "deger"
+      ]
+    }
+  }
+}

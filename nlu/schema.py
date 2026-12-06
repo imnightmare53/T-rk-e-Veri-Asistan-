@@ -62,9 +62,14 @@ class Periyot(str, Enum):
 # ("En çok satış yapılan 5 şehir" = islem: toplam + siralama: {azalan, 5}). Böylece her komutun tek doğru planı olur.
 
 # yil== / ay==   : tarih sütununun yılı / ayı (1-12). Sayısal yıl sütununda yil== düz eşitliktir.
+# ay_in          : tarih sütununun ayı listede (tüm yıllar): "ocak-mart arası" [1, 2, 3], "ilk yarı" [1..6]
+# yil_in         : tarih sütununun yılı listede: "2022 ve 2024'te" [2022, 2024] (iki yil== hiçbir satıra uymaz)
 # arasi          : [alt, üst], iki uç dahil
 # son_n_gun/ay   : verideki SON tarihe göre son N gün / ay (bugüne göre değil)
-FILTRE_OPLARI = {"==", "!=", ">", ">=", "<", "<=", "in", "arasi", "yil==", "ay==", "son_n_gun", "son_n_ay"}
+# not in         : değer listede değil ("Mocha ve Çay dışındaki"); boş değerler koşulu sağlamaz
+# dolu           : değer boş değil (deger kullanılmaz): "işten ayrılan çalışanlar" -> ayrılış tarihi dolu
+FILTRE_OPLARI = {"==", "!=", ">", ">=", "<", "<=", "in", "not in", "arasi", "yil==", "ay==", "ay_in", "yil_in",
+                 "son_n_gun", "son_n_ay", "dolu"}
 
 
 @dataclass

@@ -16,6 +16,9 @@ Kurallar (sırayla, ilk uyan kazanır):
     6. sayısal + adında boyut kelimesi (sınıf, kat...) + az değer (2a)   -> boyut (yan: ölçü)
     7. sayısal                                                 -> ölçü (yan: boyut, en çok 12 farklı değer varsa)
 
+Yoğun ölçü (hata analizi KS 4, RISKLER 11): adında fiyat, puan, not, yaş, oran... geçen ölçüler toplanmaz;
+işlem söylenmemişse ortalama alınır, toplam istenirse uyarılır (SutunRolu.yogun).
+
 Ad ipuçları resources/sutun_rolleri.json'dadır. Ablasyon (--no-roles): ad_ipuclari=False ile yalnız veri tipine
 bakılır (sayısal -> ölçü, tarih -> zaman, diğerleri -> boyut).
 """
@@ -47,6 +50,7 @@ class SutunRolu:
     yanlar: tuple[Rol, ...] = ()
     gerekce: str = ""
     birim: str | None = None        # sayısal zaman sütununun birimi: "yil" | "ay" | "ceyrek" | "hafta" | "gun"
+    yogun: bool = False             # toplanması anlamsız ölçü: fiyat, puan, yaş, oran (KS 4)
 
     def olabilir(self, rol: Rol) -> bool:
         return rol == self.ana or rol in self.yanlar
@@ -68,6 +72,7 @@ def ad_ipuclari() -> dict:
         "kimlik": frozenset(veri["kimlik"]),
         "zaman": {kelime: birim for birim, kelimeler in veri["zaman"].items() for kelime in kelimeler},
         "boyut": frozenset(veri["boyut"]),
+        "yogun": frozenset(veri.get("yogun", ())),
     }
 
 
@@ -112,9 +117,12 @@ def sutun_rolu(p: SutunProfili, ad_ipuclari_kullanilsin: bool = True) -> SutunRo
     boyut_kelimesi = next((k for k in kelimeler if k in ipucu["boyut"]), None)
     if boyut_kelimesi and p.benzersiz_sayi <= BOYUT_EN_COK:
         return SutunRolu(Rol.BOYUT, (Rol.OLCU,), f"adında '{boyut_kelimesi}' var, {p.benzersiz_sayi} farklı değer")
+    yogun_kelimesi = next((k for k in kelimeler if k in ipucu["yogun"]), None)
+    yogun_not = f"; adında '{yogun_kelimesi}' var: toplanmaz" if yogun_kelimesi else ""
     if p.benzersiz_sayi <= AZ_DEGER:
-        return SutunRolu(Rol.OLCU, (Rol.BOYUT,), f"sayısal sütun ({p.benzersiz_sayi} farklı değer: gruplanabilir)")
-    return SutunRolu(Rol.OLCU, (), "sayısal sütun")
+        return SutunRolu(Rol.OLCU, (Rol.BOYUT,), f"sayısal sütun ({p.benzersiz_sayi} farklı değer: gruplanabilir)"
+                         + yogun_not, yogun=yogun_kelimesi is not None)
+    return SutunRolu(Rol.OLCU, (), "sayısal sütun" + yogun_not, yogun=yogun_kelimesi is not None)
 
 
 def _aralikta(p: SutunProfili, birim: str) -> bool:

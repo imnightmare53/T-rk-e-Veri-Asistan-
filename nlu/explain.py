@@ -74,6 +74,20 @@ def _filtre(f: Filtre) -> str:
         return f"{f.sutun} {_deger(d[0])}–{_deger(d[1])} arası"
     if f.op == "in":
         return f"{f.sutun} = {' / '.join(map(_deger, d))}"
+    if f.op == "not in":
+        return f"{f.sutun} ≠ {' / '.join(map(_deger, d))}"
+    if f.op == "ay_in":
+        aylar = sorted(int(a) for a in d)
+        if len(aylar) > 2 and aylar == list(range(aylar[0], aylar[-1] + 1)):
+            return f"{_AYLAR[aylar[0] - 1]}–{_AYLAR[aylar[-1] - 1]} ayları"
+        return ", ".join(_AYLAR[a - 1] for a in aylar) + " ayları"
+    if f.op == "yil_in":
+        yillar = sorted(int(y) for y in d)
+        if len(yillar) > 2 and yillar == list(range(yillar[0], yillar[-1] + 1)):
+            return f"{yillar[0]}–{yillar[-1]} yılları"
+        return ", ".join(map(str, yillar)) + " yılları"
+    if f.op == "dolu":
+        return f"{f.sutun} dolu olanlar"
     return f"{f.sutun} {_OP[f.op]} {_deger(d)}"
 
 

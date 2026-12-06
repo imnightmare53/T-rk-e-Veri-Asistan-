@@ -1,0 +1,8 @@
+{
+  "_aciklama": "Kodlu kategorik değerlerin takma adları (Faz 1b, hata analizi KS 10, 2026-12-06): okulda cinsiyet 'K'/'E' kodluyken 'kız öğrenciler' K'yi bulamıyordu. Bir grup yalnızca adı 'sutun' kelimelerinden birini içeren sütuna, sütunun değerleri gruplarla örtüşüyorsa uygulanır; grubun komuttaki her yazılışı o sütundaki gerçek değere bağlanır ('kız' -> 'K', hastanede 'kız' -> 'Kadın'). 'bay' bilerek yok: 'bayi' çözümleyicide bay + ı olur.",
+  "gruplar": [
+    {"sutun": ["cinsiyet", "gender", "sex"],
+     "degerler": [["k", "kadın", "kız", "bayan", "female", "f"],
+                  ["e", "erkek", "oğlan", "male", "m"]]}
+  ]
+}

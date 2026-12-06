@@ -1,0 +1,87 @@
+{
+  "_aciklama": "Olay -> tarih sütunu (Faz 1f, hata analizi KS 9, 2026-12-06). Birden çok tarih sütunu varken 'ayrılan', 'işe alınan' gibi ifadeler başka bir tarih sütununa uygulanıyordu. 'komut': komutta aranan kelime başları (Türkçe karaktersiz; çok kelimeliler sırayla aranır: 'ise al' = 'işe alınan'). 'sutun': bu olayın tarih sütununun adında aranan parçalar. Tarihsiz kullanımda ('işten ayrılan çalışan sayısı') olayın sütununda boş değer varsa 'dolu' filtresi uygulanır. 'yonelmeli_baska_anlam': önündeki kelime yönelme ekli ise başka anlama gelen kalıplar: 'pazarlamaya ayrılan bütçe' (ayırmak), 'bankaya yatırılan' (para yatırmak) olay değildir.",
+  "olaylar": {
+    "giris": {
+      "komut": [
+        "ise al",
+        "ise gir",
+        "ise basla",
+        "ise alin",
+        "katil",
+        "kaydol",
+        "yatir",
+        "yatis",
+        "yatan"
+      ],
+      "sutun": [
+        "giris",
+        "baslangic",
+        "alim",
+        "alinma",
+        "kayit",
+        "yatis",
+        "hire",
+        "start",
+        "join"
+      ]
+    },
+    "cikis": {
+      "komut": [
+        "ayril",
+        "isten cik",
+        "istifa",
+        "kovul",
+        "emekli",
+        "taburcu",
+        "cikis"
+      ],
+      "sutun": [
+        "ayril",
+        "cikis",
+        "bitis",
+        "taburcu",
+        "istifa",
+        "exit",
+        "end",
+        "termination",
+        "leave"
+      ]
+    },
+    "dogum": {
+      "komut": [
+        "dogum",
+        "dogan"
+      ],
+      "sutun": [
+        "dogum",
+        "birth",
+        "dob"
+      ]
+    },
+    "siparis": {
+      "komut": [
+        "siparis"
+      ],
+      "sutun": [
+        "siparis",
+        "order"
+      ]
+    },
+    "teslim": {
+      "komut": [
+        "teslim",
+        "kargola"
+      ],
+      "sutun": [
+        "teslim",
+        "kargo",
+        "delivery",
+        "ship"
+      ]
+    }
+  },
+  "yonelmeli_baska_anlam": [
+    "ayril",
+    "yatir"
+  ]
+}

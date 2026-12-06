@@ -222,9 +222,10 @@ def test_zaman_kelimesi_ascii_sutunu_bulur(zaman_sozlugu, komut):
     assert [e.sutun for e in esles(komut, zaman_sozlugu)] == ["yil"]
 
 
-def test_satis_sayisi_adet(sozluk):
-    # K1a ("satış" -> Satış Tutarı) "satış sayısı"nı ezmesin
-    assert [e.sutun for e in esles("satış sayısı", sozluk)] == ["Satış Adedi"]
+def test_satis_sayisi_adet_degil(sozluk):
+    # 2026-12-06 etiket kuralı (eval/commands/README.md): "satış sayısı" satırların sayımıdır, Satış Adedi değil
+    # (eskiden esanlam.json'da Satış Adedi'nin eş anlamlısıydı)
+    assert "Satış Adedi" not in [e.sutun for e in esles("satış sayısı", sozluk)]
 
 
 @pytest.mark.parametrize("komut", ["satıcı adı", "fatura"])

@@ -145,7 +145,8 @@ def _ifade_kayitlari(parca: list[Token], sozluk: Sozluk) -> frozenset[Kayit]:
     if any(t.tur != KELIME for t in parca):
         return frozenset()
     secenekler = [{ascii_katla(t.kok), ascii_katla(_kesmesiz(t.yuzey))} for t in parca[:-1]]
-    secenekler.append({ascii_katla(parca[-1].kok)})
+    son = ascii_katla(parca[-1].kok)
+    secenekler.append({son, son[:-2]} if len(son) >= 6 and son[-2:] in ("li", "lu") else {son})   # D10: sigortalı
     kayitlar: set[Kayit] = set()
     for anahtar in product(*secenekler):
         kayitlar |= sozluk.ifadeler.get(anahtar, set())

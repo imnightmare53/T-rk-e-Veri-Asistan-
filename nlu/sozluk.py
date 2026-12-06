@@ -172,13 +172,19 @@ def veri_sozlugu(profil: VeriProfili, ingilizce: bool = True) -> Sozluk:
             continue
         if {"kod_olabilir", "tarih_olabilir", "tamamen_bos"} & set(sp.ipuclari):
             continue
-        for deger in profil.df[ad].dropna().unique():
-            kayit = Kayit(DEGER, ad, str(deger))
-            kelimeler = _kelimeler(str(deger))
+        degerler = [str(d) for d in profil.df[ad].dropna().unique()]
+        for deger in degerler:
+            kayit = Kayit(DEGER, ad, deger)
+            kelimeler = _kelimeler(deger)
             if len(kelimeler) == 1:
                 s.ekle(kelimeler[0], kayit)
             elif kelimeler:
                 s.ifade_ekle(tuple(kelimeler), kayit)   # "iç anadolu": parçaları tek başına eklenmez
+                kok = _iyelik_ayir(kelimeler[-1], alan)
+                if kok:                                 # D10: "Yemek Kartı" -> (yemek, kart) da: komuttaki
+                    s.ifade_ekle(tuple(kelimeler[:-1]) + (kok,), kayit)   # "kartıyla" köke indirilir
+        for kelime, deger in deger_takma_adlari(ad, degerler).items():   # D10: cinsiyet 'K' -> "kız", "kadın"
+            s.ekle(kelime, Kayit(DEGER, ad, deger))
     return alan.birlestir(s)
 
 
@@ -261,3 +267,28 @@ def _kelimeler(metin: str, buyuk_harf_bol: bool = False) -> list[str]:
     if buyuk_harf_bol:
         metin = re.sub(r"(?<=[a-zçğıöşü])(?=[A-ZÇĞİÖŞÜ])", " ", metin)
     return [tr_kucuk_harf(k) for k in re.findall(r"[^\W_]+", metin)]
+
+
+# D10 (dış paket KS 10): kodlu değerlerin takma adları
+@lru_cache(maxsize=1)
+def _takma_ad_gruplari() -> list[dict]:
+    return json.loads((KAYNAKLAR / "deger_takma_adlari.json").read_text(encoding="utf-8"))["gruplar"]
+
+
+def deger_takma_adlari(sutun: str, degerler: list[str]) -> dict[str, str]:
+    """{komuttaki kelime: verideki değer}. Sütunun adı grubun sütun kelimelerinden birini içermeli ve
+    her grup sütunda tam bir değere karşılık gelmeli (cinsiyet K/E ya da Kadın/Erkek)."""
+    ad_kelimeleri = {ascii_katla(k) for k in _kelimeler(sutun, buyuk_harf_bol=True)}
+    sonuc: dict[str, str] = {}
+    for kural in _takma_ad_gruplari():
+        if not ad_kelimeleri & {ascii_katla(k) for k in kural["sutun"]}:
+            continue
+        for grup in kural["degerler"]:
+            grup_k = {tr_kucuk_harf(g) for g in grup}
+            karsilik = [d for d in degerler if tr_kucuk_harf(d) in grup_k]
+            if len(karsilik) != 1:
+                continue
+            for kelime in grup:
+                if len(kelime) >= 3 and tr_kucuk_harf(kelime) != tr_kucuk_harf(karsilik[0]):
+                    sonuc[tr_kucuk_harf(kelime)] = karsilik[0]
+    return sonuc

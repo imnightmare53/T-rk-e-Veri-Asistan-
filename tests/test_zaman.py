@@ -74,9 +74,10 @@ def test_komsu_ay_ipucudur():
     assert [z.kosullar for z in bul("ocak ve mart")] == [[("ay==", 1)], [("ay==", 3)]]
 
 
-def test_ay_araligi_taninir_ama_filtreye_cevrilmez():
+def test_ay_araligi_ay_in_filtresi():
+    """Hata analizi (2026-12-06): ay aralığı artık şemadaki ay_in işlemine çevrilir (eskiden tanınıp atılıyordu)."""
     z = tek("ocak-mart arası")
-    assert (z.tur, z.kosullar) == (AY_ARALIGI, [])
+    assert (z.tur, z.kosullar) == (AY_ARALIGI, [("ay_in", [1, 2, 3])])
 
 
 # --- göreli: verideki son tarihe göre ---------------------------------------

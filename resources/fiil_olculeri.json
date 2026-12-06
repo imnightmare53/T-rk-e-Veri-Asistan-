@@ -1,13 +1,63 @@
 {
   "_aciklama": "Fiilin ima ettiği ölçü (Faz 1e, hata analizi KS 3, 2026-12-06): 'kaç ürün satıldı', 'en çok satılan kategori' satır saymıyor, satılan adedi topluyordu sanılırken sayım yapılıyordu. Komutta ölçü sütunu geçmiyorsa ve bu fiillerden biri geçiyorsa ölçü, adında 'sutun_parcalari'ndan biri geçen ilk ölçü sütunudur. Anahtar: fiilin yazılışının başı (Türkçe karaktersiz). 'satış' (ad) bu kurala girmez: o eş anlamlı sözlüğüyle Satış Tutarı'dır.",
   "fiiller": {
-    "satil":   ["adet", "aded", "miktar", "qty", "quantity"],
-    "satan":   ["adet", "aded", "miktar", "qty", "quantity"],
-    "satti":   ["adet", "aded", "miktar", "qty", "quantity"],
-    "harcan":  ["harcama", "tutar", "maliyet", "gider", "amount", "cost"],
-    "kazanil": ["gelir", "ciro", "kazanc", "tutar", "revenue", "income"],
-    "tuketil": ["tuketim", "consumption"],
-    "tasinan": ["yolcu", "passanger", "passenger"],
-    "tasindi": ["yolcu", "passanger", "passenger"]
+    "satil": [
+      "adet",
+      "aded",
+      "miktar",
+      "qty",
+      "quantity"
+    ],
+    "satan": [
+      "adet",
+      "aded",
+      "miktar",
+      "qty",
+      "quantity"
+    ],
+    "satti": [
+      "adet",
+      "aded",
+      "miktar",
+      "qty",
+      "quantity"
+    ],
+    "harcan": [
+      "harcama",
+      "tutar",
+      "maliyet",
+      "gider",
+      "amount",
+      "cost"
+    ],
+    "kazanil": [
+      "gelir",
+      "ciro",
+      "kazanc",
+      "tutar",
+      "revenue",
+      "income"
+    ],
+    "tuketil": [
+      "tuketim",
+      "consumption"
+    ],
+    "tasinan": [
+      "yolcu",
+      "passanger",
+      "passenger"
+    ],
+    "tasindi": [
+      "yolcu",
+      "passanger",
+      "passenger"
+    ],
+    "tercih": [
+      "adet",
+      "aded",
+      "miktar",
+      "qty",
+      "quantity"
+    ]
   }
 }

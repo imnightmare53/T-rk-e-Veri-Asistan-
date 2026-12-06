@@ -145,6 +145,27 @@ def _filtrele(df: pd.DataFrame, filtreler: list[Filtre], uyarilar: list[str], ek
 def _filtre_maskesi(seri: pd.Series, f: Filtre, uyarilar: list[str], ek: dict) -> pd.Series:
     op, deger = f.op, f.deger
 
+    if op == "dolu":
+        return _bool(seri.notna())
+
+    if op == "yil_in":
+        if _tarih(seri):
+            parca = seri.dt.year
+        elif _sayisal(seri):
+            parca = seri                       # sayısal "Yıl" sütunu
+        else:
+            raise PlanHatasi(f"'{f.sutun}' sütunu tarih değil; yıl filtresi uygulanamaz.")
+        return _bool(parca.isin([int(y) for y in deger]))
+
+    if op == "ay_in":
+        if _tarih(seri):
+            parca = seri.dt.month
+        elif _sayisal(seri):
+            parca = seri                       # sayısal "Ay" sütunu
+        else:
+            raise PlanHatasi(f"'{f.sutun}' sütunu tarih değil; ay filtresi uygulanamaz.")
+        return _bool(parca.isin([int(a) for a in deger]))
+
     if op in ("yil==", "ay=="):
         if _tarih(seri):
             parca = seri.dt.year if op == "yil==" else seri.dt.month
@@ -169,15 +190,18 @@ def _filtre_maskesi(seri: pd.Series, f: Filtre, uyarilar: list[str], ek: dict) -
 
     # Karşılaştırmalar: metin sütunlarında Türkçe kurala göre büyük/küçük harf duyarsız
     if _metin(seri):
-        if op not in ("==", "!=", "in"):
+        if op not in ("==", "!=", "in", "not in"):
             raise PlanHatasi(f"'{f.sutun}' metin sütunu; '{op}' karşılaştırması yapılamaz.")
         seri = seri.map(lambda h: tr_kucuk_harf(str(h)), na_action="ignore")
-        deger = [tr_kucuk_harf(str(d)) for d in deger] if op == "in" else tr_kucuk_harf(str(deger))
+        deger = ([tr_kucuk_harf(str(d)) for d in deger] if op in ("in", "not in")
+                 else tr_kucuk_harf(str(deger)))
     elif _tarih(seri):
-        deger = [pd.Timestamp(d) for d in deger] if op in ("in", "arasi") else pd.Timestamp(deger)
+        deger = [pd.Timestamp(d) for d in deger] if op in ("in", "not in", "arasi") else pd.Timestamp(deger)
 
     if op == "in":
         return _bool(seri.isin(deger))
+    if op == "not in":
+        return _bool(~seri.isin(deger)) & seri.notna()   # boş değerler "dışında" koşulunu da sağlamaz
     if op == "arasi":
         alt, ust = deger
         return _bool(seri.between(alt, ust))

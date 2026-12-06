@@ -9,7 +9,14 @@
     2023-2024 arası               -> arasi [2023-01-01, 2024-12-31]
     2024'ten beri / sonra / önce  -> >= 2024-01-01 / >= 2025-01-01 / < 2024-01-01
     2024'e kadar                  -> <= 2024-12-31
+    ocak-mart arası / ocaktan marta kadar -> ay_in [1, 2, 3]        (tüm yıllar; yıl varsa ayrıca yil==)
+    ilk yarı / ikinci çeyrek / Q3 -> ay_in [1..6] / [4, 5, 6] / [7, 8, 9]
     aylık / aylara göre / her ay  -> periyot ay
+
+Hata analizi (2026-12-06): "2024'ün ilk yarısı", "ocak-mart arası", "2023 ikinci çeyrek" yalnız yıl olarak
+okunuyordu. Yıl içi dönem artık ay_in filtresidir; yıl ifadesi ayrı bir yil== filtresi olarak kalır ve ikisi
+birlikte (VE) uygulanır. "2024 ocak-mart arası" eskiden "Ocak 2024" + "mart" (ay==1 VE ay==3 → boş sonuç)
+okunuyordu: ay aralığı başlıyorsa yıl, ayı yutmaz.
 
 Bu modül hangi SÜTUNA uygulanacağına karar vermez (planlayıcının işi, Faz 1f).
 Yalnız başına duran yıl sayısı ("2024'te", "2024'ten fazla") kesin değildir: kesin=False ile aday olarak
@@ -26,8 +33,10 @@ from nlu.stemmer import BULUNMA, CIKMA, IYELIK, LIK, YONELME, Ek
 from ortak.metin import ascii_katla
 
 # Tür adları
-YIL, AY, YIL_AY, TAM_TARIH, GORELI, TAKVIM, ARALIK, SINIR, PERIYOT, AY_ARALIGI = (
-    "yil", "ay", "yil_ay", "tarih", "goreli", "takvim", "aralik", "sinir", "periyot", "ay_araligi")
+YIL, AY, YIL_AY, TAM_TARIH, GORELI, TAKVIM, ARALIK, SINIR, PERIYOT, AY_ARALIGI, DONEM = (
+    "yil", "ay", "yil_ay", "tarih", "goreli", "takvim", "aralik", "sinir", "periyot", "ay_araligi", "donem")
+SIRA_SOZCUKLERI = {"ilk": 1, "birinci": 1, "ikinci": 2, "ucuncu": 3, "dorduncu": 4}
+DONEM_BOYU = {"yari": 6, "ceyrek": 3}       # yarıyıl 6 ay, çeyrek 3 ay
 
 BIRIMLER = {"gun": "gun", "hafta": "hafta", "ay": "ay", "ceyrek": "ceyrek", "yil": "yil", "sene": "yil"}
 _PERIYOT_ADI = {"gun": "günlük", "hafta": "haftalık", "ay": "aylık", "ceyrek": "çeyreklik", "yil": "yıllık"}
@@ -67,7 +76,7 @@ class _Nokta:
 def zaman_ifadeleri(tokenler: list[Token], bugun: date | None = None) -> list[ZamanIfadesi]:
     """Soldan sağa tarar; her konumda kurallar sırayla denenir, ilk eşleşen ifadeyi alır."""
     bugun = bugun or date.today()
-    kurallar = (_son_n, _takvim, _ay_araligi, _aralik, _sinir, _nokta_ifadesi, _ay_ifadesi, _periyot)
+    kurallar = (_son_n, _takvim, _mevsim, _yil_ici_donem, _ay_araligi, _aralik, _sinir, _nokta_ifadesi, _ay_ifadesi, _periyot)
     sonuc: list[ZamanIfadesi] = []
     i = 0
     while i < len(tokenler):
@@ -149,9 +158,9 @@ def _nokta(t: list[Token], i: int, bugun: date) -> _Nokta | None:
                    aciklama=_tarih_yazisi(d) + ("" if yil else " (yıl belirtilmedi: bu yıl varsayıldı)"))
         return _kelime_yut(t, n, "tarih")
 
-    # ocak 2024 / 2024 ocak
+    # ocak 2024 / 2024 ocak  ("2024 ocak-mart arası": ay aralığı başlıyorsa yıl ayı yutmaz)
     yil = _yil(tok)
-    if ay is not None and yil and _ay_gecerli(t, i + 1, yil_yaninda=True):
+    if ay is not None and yil and _ay_gecerli(t, i + 1, yil_yaninda=True) and _ay_araligi_sonu(t, i + 1) is None:
         return _kelime_yut(t, _ay_noktasi(yil, ay, i + 2), "ay")
     ay = _ay_no(tok)
     yil2 = _yil(_al(t, i + 1))
@@ -181,10 +190,10 @@ def _kelime_yut(t: list[Token], n: _Nokta, *kokler: str) -> _Nokta:
 def _ay_gecerli(t: list[Token], i: int, yil_yaninda: bool = False) -> bool:
     """Çok anlamlı ay adları (ocak, mayıs, ekim, aralık) ancak bir ipucuyla ay sayılır (Karar 3)."""
     tok = t[i]
+    if _kok(tok) not in COK_ANLAMLI_AYLAR:
+        return True                                       # "2024 martında": iyelikli ay adı da aydır
     if IYELIK in tok.ek_turleri:                          # "fiyat aralığında", "ekimi": ay değil
         return False
-    if _kok(tok) not in COK_ANLAMLI_AYLAR:
-        return True
     return (yil_yaninda
             or _kok(_al(t, i + 1)) == "ay"                # aralık ayında
             or BULUNMA in tok.ek_turleri                  # aralıkta
@@ -266,18 +275,90 @@ def _arasi_kelimesi(tok: Token | None) -> bool:
     return _kok(tok).startswith("arasi")                  # arası, arasında, arasındaki
 
 
-def _ay_araligi(t: list[Token], i: int, bugun: date) -> ZamanIfadesi | None:
-    """ocak-mart arası: şemada ay aralığı işlemi yok; tanınır ama filtreye çevrilmez (ROADMAP)."""
-    if not _ay_no(t[i]) or _yil(_al(t, i + 2)):
+def _ay_araligi_sonu(t: list[Token], i: int) -> int | None:
+    """i'de bir ay aralığı başlıyorsa bitiş konumu: 'ocak-mart (arası)', 'ocak ile mart arasında',
+    'ocaktan marta (kadar)'. 'ocak ve mart' aralık değildir (iki ayrı ay)."""
+    if not _ay_no(_al(t, i)) or _yil(_al(t, i + 2)):
         return None
     ayrac = _al(t, i + 1)
+    if CIKMA in t[i].ek_turleri and _ay_no(ayrac) and YONELME in ayrac.ek_turleri:     # ocaktan marta kadar
+        return i + 3 if _kok(_al(t, i + 2)) == "kadar" else i + 2
     if not ayrac or not (ayrac.yuzey == "-" or _kok(ayrac) in ("ile", "ve")) or not _ay_no(_al(t, i + 2)):
         return None
     bit = i + 4 if _arasi_kelimesi(_al(t, i + 3)) else i + 3
     if ayrac.yuzey != "-" and bit == i + 3:
         return None                                       # "ocak ve mart": iki ayrı ay, aralık değil
-    return ZamanIfadesi(i, bit, AY_ARALIGI, [], aciklama="ay aralığı henüz desteklenmiyor",
+    return bit
+
+
+def _ay_araligi(t: list[Token], i: int, bugun: date) -> ZamanIfadesi | None:
+    """ocak-mart arası -> ay_in [1, 2, 3] (tüm yıllar; yıl söylenmişse ayrıca yil== filtresi gelir).
+    Yıl sonunu aşan aralık: 'kasım-şubat' -> [11, 12, 1, 2]."""
+    bit = _ay_araligi_sonu(t, i)
+    if bit is None:
+        return None
+    a1 = _ay_no(t[i])
+    a2 = _ay_no(t[i + 1]) if CIKMA in t[i].ek_turleri else _ay_no(t[i + 2])
+    aylar = list(range(a1, a2 + 1)) if a1 <= a2 else list(range(a1, 13)) + list(range(1, a2 + 1))
+    adi = f"{AY_ADLARI[a1 - 1].capitalize()}–{AY_ADLARI[a2 - 1].capitalize()}"
+    return ZamanIfadesi(i, bit, AY_ARALIGI, [("ay_in", aylar)], aciklama=f"{adi} ayları (tüm yıllar)",
                         ekler=t[bit - 1].ekler)
+
+
+MEVSIMLER = {"kis": [12, 1, 2], "ilkbahar": [3, 4, 5], "bahar": [3, 4, 5], "yaz": [6, 7, 8],
+             "sonbahar": [9, 10, 11], "guz": [9, 10, 11]}
+
+
+def _mevsim(t: list[Token], i: int, bugun: date) -> ZamanIfadesi | None:
+    """"kış aylarında", "yaz mevsiminde", "kışın" -> ay_in (tüm yıllar). Yalnız ardından ay/mevsim kelimesi
+    geliyorsa ya da kelime bulunma/zaman ekiyle ("kışın", "yazın") kullanılmışsa: "yaz" fiili, "Güz" dönemi değil."""
+    tok = t[i]
+    if tok.tur != KELIME:
+        return None
+    yazi = ascii_katla(tok.yuzey.split("'")[0])
+    sonraki = _al(t, i + 1)
+    for ad, aylar in MEVSIMLER.items():
+        if ad == "guz":
+            continue                                       # "Güz dönemi" okulda bir değer; ay listesi değil
+        if yazi in (ad, ad + "in", ad + "ın") and sonraki is not None and _kok(sonraki) in ("ay", "mevsim"):
+            return ZamanIfadesi(i, i + 2, DONEM, [("ay_in", list(aylar))], aciklama=f"{ad} ayları (tüm yıllar)",
+                                ekler=sonraki.ekler)
+        if yazi in (ad + "in", ad + "ın") and ad in ("kis", "yaz"):
+            return ZamanIfadesi(i, i + 1, DONEM, [("ay_in", list(aylar))], aciklama=f"{ad} ayları (tüm yıllar)")
+    return None
+
+
+def _yil_ici_donem(t: list[Token], i: int, bugun: date) -> ZamanIfadesi | None:
+    """ilk yarı, ikinci yarısında, 3. çeyrek, birinci çeyrekte, Q2, ilk 6 ay -> ay_in (tüm yıllar).
+    'son çeyrek' göreli kalır (verideki son 3 ay, _son_n)."""
+    tok, sonraki = t[i], _al(t, i + 1)
+    sira, j = None, i + 1
+    if tok.tur == KELIME and _kok(tok) in SIRA_SOZCUKLERI:
+        sira = SIRA_SOZCUKLERI[_kok(tok)]
+    elif tok.tur == SAYI and not tok.ekler and tok.deger in (1, 2, 3, 4):
+        sira = int(tok.deger)                             # "2. çeyrek" (nokta normalizasyonda düşer)
+    elif _kok(tok) == "q" and sonraki is not None and sonraki.tur == SAYI and sonraki.deger in (1, 2, 3, 4):
+        sira, j = int(sonraki.deger), i + 2               # Q2
+        return _donem_ifadesi(i, j, "ceyrek", sira, sonraki.ekler)
+    if sira is None or sonraki is None:
+        return None
+    # "ilk 6 ay" / "ilk altı ay": 1. yarıyıl
+    if _kok(tok) == "ilk" and sonraki.tur == SAYI and sonraki.deger == 6 and _birim(_al(t, i + 2)) == "ay":
+        return _donem_ifadesi(i, i + 3, "yari", 1, t[i + 2].ekler)
+    birim = _kok(sonraki)
+    if birim not in DONEM_BOYU and ascii_katla(sonraki.yuzey).startswith("yari"):
+        birim = "yari"                                    # "yarıda": çözümleyici yar + ı + da diye ayırıyor
+    if birim not in DONEM_BOYU or sira > 12 // DONEM_BOYU[birim]:
+        return None
+    return _donem_ifadesi(i, j + 1, birim, sira, sonraki.ekler)
+
+
+def _donem_ifadesi(bas: int, bit: int, birim: str, sira: int, ekler: tuple[Ek, ...]) -> ZamanIfadesi:
+    boy = DONEM_BOYU[birim]
+    aylar = list(range((sira - 1) * boy + 1, sira * boy + 1))
+    adi = f"{sira}. {'yarıyıl' if birim == 'yari' else 'çeyrek'}"
+    aralik = f"{AY_ADLARI[aylar[0] - 1].capitalize()}–{AY_ADLARI[aylar[-1] - 1].capitalize()}"
+    return ZamanIfadesi(bas, bit, DONEM, [("ay_in", aylar)], aciklama=f"{adi} ({aralik}, tüm yıllar)", ekler=ekler)
 
 
 def _aralik(t: list[Token], i: int, bugun: date) -> ZamanIfadesi | None:
@@ -358,9 +439,10 @@ def _ay_ifadesi(t: list[Token], i: int, bugun: date) -> ZamanIfadesi | None:
 
 
 def _periyot(t: list[Token], i: int, bugun: date) -> ZamanIfadesi | None:
-    """aylık, yıllara göre, her hafta, ay bazında, 3 aylık (= çeyreklik)."""
+    """aylık, yıllara göre, her hafta, ay bazında, 3 aylık (= çeyreklik); "hangi ay(da)", "hangi yıl" de dönemleri
+    karşılaştırır (hata analizi KS 4: "hangi ay en çok satış yapıldı" en büyük tek satırı veriyordu)."""
     tok = t[i]
-    if _kok(tok) == "her" and (b := _birim(_al(t, i + 1))):
+    if _kok(tok) in ("her", "hangi") and (b := _birim(_al(t, i + 1))):
         return _periyot_ifadesi(i, i + 2, BIRIMLER[_kok(t[i + 1])], t[i + 1].ekler)
     if tok.tur == SAYI and (b := _birim(_al(t, i + 1))) and LIK in t[i + 1].ek_turleri:
         donusum = {(1, b): b, (3, "ay"): "ceyrek", (12, "ay"): "yil", (7, "gun"): "hafta"}
