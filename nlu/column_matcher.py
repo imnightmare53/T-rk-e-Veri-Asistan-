@@ -26,7 +26,7 @@ Ekler yorumlanmaz, yalnızca Eslesme.ekler ile aktarılır.
 """
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from itertools import product
 from typing import TYPE_CHECKING
 
@@ -93,6 +93,21 @@ class Eslesme:
     @property
     def puan(self) -> float:
         return self.secilen.puan
+
+
+def komsu_ile_coz(eslesmeler: list[Eslesme]) -> list[Eslesme]:
+    """Belirsiz baş kelimeyi hemen önündeki niteleyici seçer: "kullanıcı sayısı" -> sayısı abone/kullanıcı
+    sayısına eşit benziyor; "kullanıcı" niteleyicisi gaz_kullanici_sayisi'ni gösteriyor (D3)."""
+    sonuc = []
+    for e in eslesmeler:
+        onceki = next((x for x in sonuc if x.bit == e.bas and x.deger is None), None)
+        if onceki is not None and e.deger is None and e.alternatifler:
+            uyan = next((a for a in e.alternatifler if a.sutun == onceki.sutun and a.puan >= e.secilen.puan), None)
+            if uyan is not None:
+                e = replace(e, secilen=uyan, alternatifler=[a for a in [e.secilen, *e.alternatifler] if a is not uyan],
+                            belirsiz=False)
+        sonuc.append(e)
+    return sonuc
 
 
 def eslestir(tokenler: list[Token], sozluk: Sozluk, anlam: AnlamModeli | None = None) -> list[Eslesme]:

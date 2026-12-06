@@ -26,7 +26,7 @@ zaman sayılır. Böylece fark yalnız 1c'nin katkısını ölçer. H2 bu iki du
 """
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from typing import TYPE_CHECKING
 
 from nlu.normalizer import KELIME, SAYI, Token
@@ -86,7 +86,7 @@ class RolIpucu:
     kanit: str                     # gerekçe: "yönelme eki + göre"
     sutun: str | None = None       # bağlandığı sütun (zaman ifadelerinde None: sütunu 1f seçer)
     deger: object = None           # değer filtresi: verideki değer; karşılaştırma: sayı
-    op: str | None = None          # karşılaştırma: ">" | "<"
+    op: str | None = None          # karşılaştırma: ">" ">=" "<" "<="; değer filtresi: "!=" (hariç)
     zaman: ZamanIfadesi | None = None
 
 
@@ -124,12 +124,56 @@ def rolleri_cikar(tokenler: list[Token], eslesmeler: list[Eslesme], zamanlar: li
     for z in zamanlar:
         if (z.bas, z.bit) not in karsilastirma_yerleri and (r := _zaman_ipucu(z, tokenler)):
             ipuclari.append(r)
+    zaman_filtresinde = {i for z in zamanlar if z.tur != PERIYOT for i in range(z.bas, z.bit)}
     for i, e in enumerate(eslesmeler):
         sonraki = eslesmeler[i + 1] if i + 1 < len(eslesmeler) else None
         onceki = eslesmeler[i - 1] if i > 0 else None
+        if e.deger is None and all(j in zaman_filtresinde for j in range(e.bas, e.bit)):
+            continue                                   # "haziran ayında": zaman bileşeninin, Ay No sütunu değil
+        if _tek_basina_niteleyici(e, onceki, sonraki, olculer, tokenler):
+            continue                                   # "siyah ayakkabıların": satırlar, Ayakkabı Numarası değil
         ipuclari.append(_eslesme_ipucu(e, onceki, sonraki, tokenler, olculer, sutun_rolleri))
     ipuclari += _tek_olcu(tokenler, eslesmeler, zamanlar, olculer)
+    ipuclari = [_olumsuzla(r, tokenler) if r.rol == DEGER_FILTRESI else r for r in ipuclari]
     return sorted(ipuclari, key=lambda r: (r.bas, r.bit))
+
+
+def _tek_basina_niteleyici(e: Eslesme, onceki: Eslesme | None, sonraki: Eslesme | None, olculer: set[str],
+                           tokenler: list[Token]) -> bool:
+    """D3 (Karar a): sütun adının yalnız niteleyici kelimesine benzeyen, yanında aynı sütunun başka parçası
+    olmayan kelime sütun rolü almaz: "ayakkabıların" (Ayakkabı Numarası), "siparişlerin" (sipariş zamanı),
+    "personel" (PersonelNo). İstisnalar: ölçü sütunu ("satışların toplamı" -> Satış Tutarı, README kuralı) ve
+    yan yana parçalar ("doğalgaz tüketimi") ve açık gruplama kalıbı ("müzelere göre", "her müzede": Müze Adı).
+    Eşleşme yine durur: tarih sütunu seçimi onu kullanır (taburcu)."""
+    from nlu.column_matcher import NITELEYICI
+    if e.deger is not None or e.sutun in olculer or any(k.tur != NITELEYICI for k in e.secilen.kanitlar):
+        return False
+    if _kok(_al(tokenler, e.bit)) in ("gore", "bazinda", "basina") or _kok(_al(tokenler, e.bas - 1)) == "her":
+        return False
+    onceki_kelime = _al(tokenler, e.bas - 1)
+    yalin = e.bit - e.bas == 1 and not tokenler[e.bas].ekler
+    if yalin and onceki_kelime is not None and (
+            onceki_kelime.tur == SAYI or ascii_katla(onceki_kelime.yuzey).endswith(("an", "en"))):
+        return False                                   # "en çok ziyaret edilen 5 müze", "en az ziyaretçi alan müze"
+    sutunlari = {a.sutun for a in [e.secilen, *e.alternatifler]}
+    for k in (onceki, sonraki):
+        if k is not None and k.deger is None and (k.bit == e.bas or k.bas == e.bit):
+            if sutunlari & {a.sutun for a in [k.secilen, *k.alternatifler]}:
+                return False
+    return True
+
+
+OLUMSUZ_KELIMELER = {"haric", "haricinde", "disinda", "disindaki", "disindakiler", "olmayan", "olmayanlar",
+                     "olmayanlarin", "degil"}
+
+
+def _olumsuzla(r: RolIpucu, tokenler: list[Token]) -> RolIpucu:
+    """"Elektronik hariç", "metro dışında", "Kart olmayan": değer filtresi tersine döner (!=)."""
+    sonraki = _al(tokenler, r.bit)
+    if sonraki is None or ascii_katla(sonraki.yuzey) not in OLUMSUZ_KELIMELER:
+        return r
+    return replace(r, bit=r.bit + 1, ifade=f"{r.ifade} {sonraki.yuzey}", op="!=",
+                   kanit=f"{r.kanit}; '{sonraki.yuzey}': hariç tutulur")
 
 
 # ---------------------------------------------------------------------------
@@ -273,17 +317,57 @@ def _zaman_ipucu(z: ZamanIfadesi, tokenler: list[Token]) -> RolIpucu | None:
 # ---------------------------------------------------------------------------
 # Karşılaştırma: sayı + çıkma eki + fazla/az
 # ---------------------------------------------------------------------------
-def _karsilastirma_yonu(tokenler: list[Token], i: int) -> tuple[str, int] | None:
-    """Sayının ardında (araya 'daha' girebilir) fazla/az kelimesi var mı? (op, son token)."""
-    j = i + 1
-    if _kok(_al(tokenler, j)) == "daha":
-        j += 1
-    kok = _kok(_al(tokenler, j))
+def _karsilastirma_kelimesi(t: Token | None) -> str | None:
+    """'ust' (üstü/üzeri/geçen/aşan: ek gerekmez), 'alt' (altında/altı), 'buyuk' (fazla/çok: sayıda ya da
+    birimde -den gerekir), 'kucuk' (az/küçük) ya da None. Yazılışa da bakılır: "altı" kök bulucuda 6 olur."""
+    if t is None:
+        return None
+    kok, yazi = _kok(t), ascii_katla(t.yuzey)
+    if kok in ("ust", "uzer", "uzeri", "yukari") or yazi.startswith(("ustu", "uzeri", "uzerind", "gecen", "asan")):
+        return "ust"
+    if kok in ("alt", "asagi") or yazi.startswith(("alti", "altind")):
+        return "alt"
     if kok in BUYUK_KELIMELERI:
-        return ">", j
+        return "buyuk"
     if kok in KUCUK_KELIMELERI:
-        return "<", j
+        return "kucuk"
     return None
+
+
+def _karsilastirma_yonu(tokenler: list[Token], i: int) -> tuple[str, int] | None:
+    """Sayının ardındaki karşılaştırma: (op, son token). Araya en çok iki birim kelimesi girebilir ("65 yaş
+    üstü", "300 TL'den fazla", "5 günden fazla"); "ve" kapsayıcıdır ("4 ve üzeri" >=, "3 ve altı" <=);
+    "daha" yok sayılır. fazla/az için sayıda ya da birimde çıkma eki gerekir ("5 kişiden az")."""
+    cikma = CIKMA in tokenler[i].ek_turleri
+    kapsayici = False
+    j = i + 1
+    birim = 0
+    while (t := _al(tokenler, j)) is not None:
+        k = _kok(t)
+        if k == "ve" and not kapsayici:
+            kapsayici = True
+        elif k == "daha":
+            pass
+        elif (tur := _karsilastirma_kelimesi(t)) is not None:
+            if tur in ("buyuk", "kucuk") and not cikma and not (kapsayici and ascii_katla(t.yuzey).startswith("fazla")):
+                return None
+            buyuk = tur in ("ust", "buyuk")
+            op = (">=" if buyuk else "<=") if kapsayici else (">" if buyuk else "<")
+            return op, j
+        elif t.tur == KELIME and birim < 2 and not kapsayici:
+            birim += 1
+            cikma = cikma or CIKMA in t.ek_turleri
+        else:
+            return None
+        j += 1
+    return None
+
+
+def _en_az_esigi(tokenler: list[Token], i: int) -> str | None:
+    """"en az 15 adet" -> >=, "en fazla 3 gün" -> <= (sayının önünde)."""
+    if _kok(_al(tokenler, i - 2)) != "en":
+        return None
+    return {"az": ">=", "fazla": "<="}.get(_kok(_al(tokenler, i - 1)))
 
 
 def _karsilastirmalar(tokenler: list[Token], eslesmeler: list[Eslesme], zamanlar: list[ZamanIfadesi],
@@ -291,23 +375,31 @@ def _karsilastirmalar(tokenler: list[Token], eslesmeler: list[Eslesme], zamanlar
     zaman_icinde = {i: z for z in zamanlar if z.kesin for i in range(z.bas, z.bit)}
     sonuc = []
     for i, t in enumerate(tokenler):
-        if t.tur != SAYI or CIKMA not in t.ek_turleri or i in zaman_icinde:
+        if t.tur != SAYI or i in zaman_icinde:
             continue
-        yon = _karsilastirma_yonu(tokenler, i)
-        if yon is None:
+        if (op := _en_az_esigi(tokenler, i)) is not None:
+            bas, son = i - 2, i
+            kanit = f"'{tokenler[i - 2].yuzey} {tokenler[i - 1].yuzey}' + sayı"
+        elif (yon := _karsilastirma_yonu(tokenler, i)) is not None:
+            (op, son), bas = yon, i
+            kanit = f"sayı + {tokenler[son].yuzey}"
+        else:
             continue
-        op, son = yon
         sutun, nereden = _karsilastirma_sutunu(i, son, eslesmeler, olculer)
-        ifade = " ".join(x.yuzey for x in tokenler[i:son + 1])
-        kanit = f"sayı + çıkma eki (-den) + {tokenler[son].yuzey}" + (f"; sütun: {nereden}" if nereden else "")
-        sonuc.append(RolIpucu(i, i + 1, ifade, KARSILASTIRMA, P_KARSILASTIRMA, kanit, sutun, t.deger, op))
+        ifade = " ".join(x.yuzey for x in tokenler[bas:son + 1])
+        kanit += f"; sütun: {nereden}" if nereden else ""
+        sonuc.append(RolIpucu(bas, i + 1, ifade, KARSILASTIRMA, P_KARSILASTIRMA, kanit, sutun, t.deger, op))
     return sonuc
 
 
 def _karsilastirma_sutunu(i: int, son: int, eslesmeler: list[Eslesme],
                           olculer: set[str]) -> tuple[str | None, str]:
-    """Önce soldaki en yakın ölçü sütunu ("satış tutarı 1000'den fazla"), yoksa sağdaki ("1000'den fazla
-    satış"), o da yoksa tablodaki tek ölçü (Karar 4a)."""
+    """Önce sayı ile karşılaştırma kelimesi arasındaki sütun ("65 yaş üstü"), sonra soldaki en yakın ölçü sütunu
+    ("satış tutarı 1000'den fazla"), yoksa sağdaki ("1000'den fazla satış"), o da yoksa tablodaki tek ölçü
+    (Karar 4a)."""
+    aradakiler = [e for e in eslesmeler if e.deger is None and e.sutun in olculer and i < e.bas and e.bit <= son]
+    if aradakiler:
+        return aradakiler[0].sutun, "aradaki sayısal sütun"
     soldakiler = [e for e in eslesmeler if e.deger is None and e.sutun in olculer
                   and e.bit <= i and i - e.bit < KARSILASTIRMA_PENCERESI]
     if soldakiler:

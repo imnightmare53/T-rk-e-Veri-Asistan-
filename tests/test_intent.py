@@ -177,3 +177,45 @@ def test_tek_olcu_dagilim_grafigi_istenmis_sayilmaz(satis):
     """'dağılım grafiği' tek ölçüde serpme değil, değer dağılımıdır: grafik türünü 1f seçer."""
     n = niyet("satış tutarının dağılım grafiği", satis)
     assert n.islem == Islem.DAGILIM and n.istenen_grafik is None
+
+
+# --- sıralama: tekil/çoğul, "hangi", ilk N satır (düzeltme 1, Karar a) -------------------------------
+@pytest.mark.parametrize("komut,n", [
+    ("hangi şehirde ortalama satış tutarı en yüksek", 1),     # 'hangi' sorusu
+    ("en az satış adedi olan şehir", 1),                      # tekil boyut
+    ("şehirlere göre en çok satış tutarı", None),             # 'göre': hepsi sıralı
+    ("en çok satış tutarı olan şehirler", None),              # çoğul: hepsi sıralı
+    ("en çok satış tutarı olan 4 şehir", 4),                  # sayı verilmiş
+])
+def test_tekil_cogul_ilk_n(satis, komut, n):
+    s = niyet(komut, satis).siralama
+    assert s is not None and s.n == n
+
+
+def test_daha_cok_hangi_ile_siralama(hastane):
+    s = niyet("hastalar daha çok hangi klinikte yatmış", hastane).siralama
+    assert (s.yon, s.n) == ("azalan", 1)
+
+
+def test_daha_cok_hangi_olmadan_siralama_degil(satis):
+    assert niyet("ege bölgesinde daha çok satış tutarı", satis).siralama is None
+
+
+def test_en_pahali_n_gruplamasiz_satir_listesi(satis):
+    n = niyet("satış tutarı en yüksek 7 kayıt", satis)
+    assert n.islem is Islem.LISTE and (n.siralama.yon, n.siralama.n) == ("azalan", 7)
+
+
+def test_en_az_sayi_esiktir_ilk_n_degil(satis):
+    n = niyet("en az 12 satış adedi olan satışlar", satis)
+    assert n.islem is not Islem.LISTE or n.siralama is None or n.siralama.n != 12
+
+
+def test_kok_bulucu_uzun_kelimesini_bozsa_da_siralama(hastane):
+    s = niyet("ortalama yatış süresi en uzun 2 klinik", hastane).siralama
+    assert (s.yon, s.n) == ("azalan", 2)
+
+
+def test_listele_gruplamayla_islem_degil(satis):
+    n = niyet("en çok satış tutarı olan bölgeyi listele", satis)
+    assert n.islem is not Islem.LISTE and n.siralama.n == 1

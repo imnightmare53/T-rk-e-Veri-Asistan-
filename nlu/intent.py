@@ -12,6 +12,9 @@
     en çok / en yüksek                            boyut varsa azalan sıralama, yoksa maks (Karar 2a)
     en az / en düşük                              boyut varsa artan sıralama, yoksa min
     ilk 5, en çok satan 5 şehir, son 3            sıralamanın n'si
+    hangi X, tekil X ("en az tüketen ilçe")       yalnız birinci (n=1); çoğul ya da "göre" ise hepsi sıralı
+    en pahalı 5 (gruplama yok)                    sıralı ilk 5 satır (liste); "en az 15" ise eşiktir
+    listele + gruplama + en çok                   "göster" anlamında, işlem değil
     pasta, çizgi, sütun grafik, histogram...      istenen grafik
 
 İşlem söylenmemişse (Karar 1b) komut belirsizdir: ölçü varsa toplam çalıştırılır, ortalama ve sayım seçenek
@@ -25,7 +28,7 @@ from typing import TYPE_CHECKING
 from nlu.case_roles import BOYUT, KARSILASTIRMA, OLCU, SAYILAN, RolIpucu
 from nlu.normalizer import SAYI, Token
 from nlu.schema import Grafik, Islem, Siralama
-from nlu.stemmer import ARAC, BULUNMA
+from nlu.stemmer import ARAC, BULUNMA, COGUL
 from ortak.metin import ascii_katla
 
 if TYPE_CHECKING:
@@ -56,8 +59,11 @@ P_DAGILIM_GRAFIGI = 0.95        # dağılım grafiği + iki sayısal sütun ("da
 P_VARSAYILAN = 0.5              # işlem belirtilmedi (Karar 1b)
 P_OLCU_YOK = 0.7                # ölçü yok: yalnız sayım
 
-COK_KELIMELERI = {"cok", "fazla", "yuksek", "buyuk"}
-AZ_KELIMELERI = {"az", "dusuk", "kucuk"}
+COK_KELIMELERI = {"cok", "fazla", "yuksek", "buyuk", "uzun", "pahali"}
+AZ_KELIMELERI = {"az", "dusuk", "kucuk", "kisa", "ucuz"}
+ESIK_KELIMELERI = {"cok", "fazla", "az"}        # "en az 15 adet": sayı eşiktir (karşılaştırma), ilk N değil
+HANGI_KELIMELERI = {"hangi", "hangisi"}
+GORE_KELIMELERI = {"gore", "bazinda", "basina"}
 YON_KELIMELERI = {"azalan": "azalan", "artan": "artan"}
 
 GRAFIK_GUCLU = {"pasta": Grafik.PASTA, "histogram": Grafik.HISTOGRAM, "cizgi": Grafik.CIZGI,
@@ -86,6 +92,29 @@ def _kok(t: Token | None) -> str:
 
 def _al(t: list[Token], i: int) -> Token | None:
     return t[i] if 0 <= i < len(t) else None
+
+
+def _eksiz_sayi(tokenler: list[Token], disarida: set[int], bas: int = 0) -> int | None:
+    """bas'tan itibaren ilk eksiz, zaman/karşılaştırma dışı küçük tam sayı ("en pahalı 5", "en çok satan 3")."""
+    for i in range(bas, len(tokenler)):
+        t = tokenler[i]
+        if (t.tur == SAYI and not t.ekler and i not in disarida
+                and t.deger and t.deger == int(t.deger) and t.deger <= 1000):
+            return int(t.deger)
+    return None
+
+
+def _tekil_boyut(tokenler: list[Token], rol_ipuclari: list[RolIpucu], olcu_sutunlari: set[str]) -> str | None:
+    """Gruplama sütununu anan kelime tekil ve 'göre/bazında' kalıbında değilse o ifade ("en az tüketen ilçe",
+    "en çok bahşiş bırakılan şubeyi"); yoksa None."""
+    for r in rol_ipuclari:
+        if r.rol != BOYUT or r.sutun in olcu_sutunlari:
+            continue
+        son = tokenler[r.bit - 1]
+        if COGUL in son.ek_turleri or _kok(_al(tokenler, r.bit)) in GORE_KELIMELERI:
+            continue
+        return r.ifade
+    return None
 
 
 def sayim_kelimesi_mi(e: Eslesme, tokenler: list[Token], eslesmeler: list[Eslesme]) -> bool:
@@ -146,12 +175,17 @@ def niyet_bul(tokenler: list[Token], eslesmeler: list[Eslesme], rol_ipuclari: li
             adaylar.append((P_DAGILIM_GRAFIGI, i, Islem.ILISKI,
                             f"dağılım grafiği + iki sayısal sütun ({', '.join(sorted(sayisal_sutunlar))})"))
 
-    # 2. "en çok / en az": sıralama ya da maks/min (Karar 2a)
+    # 2. "en çok / en az": sıralama ya da maks/min (Karar 2a). Soru kalıbında "daha çok" da aynıdır:
+    #    "kayıp kargolar daha çok hangi firmada"
+    hangi_var = any(_kok(t) in HANGI_KELIMELERI for t in tokenler)
     siralama: Siralama | None = None
     for i, t in enumerate(tokenler):
-        if _kok(t) != "en":
-            continue
-        sonraki = _kok(_al(tokenler, i + 1))
+        if (_kok(t) != "en" and not (_kok(t) == "daha" and hangi_var)) or i in karsilastirmada:
+            continue                                   # "en az 15 adet": eşik (karşılaştırma), sıralama değil
+        s = _al(tokenler, i + 1)
+        # kök bulucu "uzun"u uz+un sanabilir: yazılışa da bakılır
+        sonraki = next((k for k in (_kok(s), ascii_katla(s.yuzey) if s else "")
+                        if k in COK_KELIMELERI | AZ_KELIMELERI), _kok(s))
         yon = "azalan" if sonraki in COK_KELIMELERI else "artan" if sonraki in AZ_KELIMELERI else None
         if yon is None:
             continue
@@ -159,6 +193,11 @@ def niyet_bul(tokenler: list[Token], eslesmeler: list[Eslesme], rol_ipuclari: li
         if boyut_var:
             siralama = siralama or Siralama(yon)
             notlar.append(f"'{ifade}' + gruplama: {yon} sıralama")
+            continue
+        n_satir = None if sonraki in ESIK_KELIMELERI else _eksiz_sayi(tokenler, zamanda | karsilastirmada, i + 2)
+        if n_satir:                                    # "en pahalı 5 satış": sıralı ilk N satır
+            siralama = Siralama(yon, n_satir)
+            adaylar.append((P_EN_COK_MAKS, i, Islem.LISTE, f"'{ifade} {n_satir}' (gruplama yok): ilk {n_satir} satır"))
         else:
             islem = Islem.MAKS if yon == "azalan" else Islem.MIN
             adaylar.append((P_EN_COK_MAKS, i, islem, f"'{ifade}' (gruplama yok)"))
@@ -182,12 +221,22 @@ def niyet_bul(tokenler: list[Token], eslesmeler: list[Eslesme], rol_ipuclari: li
             notlar.append("'sırala' (yön belirtilmedi: azalan)")
     if siralama is not None and siralama.n is None:
         # "en çok satış yapılan 5 şehir": eksiz, zaman/karşılaştırma dışı tam sayı
-        for i, t in enumerate(tokenler):
-            if (t.tur == SAYI and not t.ekler and i not in zamanda and i not in karsilastirmada
-                    and t.deger and t.deger == int(t.deger) and t.deger <= 1000):
-                siralama = Siralama(siralama.yon, int(t.deger))
-                notlar.append(f"'{t.yuzey}': ilk {int(t.deger)}")
-                break
+        if (n_ := _eksiz_sayi(tokenler, zamanda | karsilastirmada)) is not None:
+            siralama = Siralama(siralama.yon, n_)
+            notlar.append(f"ilk {n_}")
+    if siralama is not None and siralama.n is None and boyut_var:
+        # Tekil/çoğul (Karar a): "hangi ilçe", "en az tüketen ilçe" -> yalnız birinci;
+        # "ilçelere göre", "en çok tüketen ilçeler" -> hepsi sıralı
+        tekil = _tekil_boyut(tokenler, rol_ipuclari, olcu_sutunlari)
+        if hangi_var or tekil:
+            siralama = Siralama(siralama.yon, 1)
+            notlar.append("'hangi' sorusu: yalnız birinci" if hangi_var else f"tekil '{tekil}': yalnız birinci")
+    if siralama is not None and boyut_var and siralama.n in (None, 1):
+        # "en çok bahşiş bırakılan şubeyi listele": gruplama varken 'listele' yalnız 'göster' demektir
+        liste_kaniti = [a for a in adaylar if a[2] is Islem.LISTE]
+        if liste_kaniti:
+            adaylar = [a for a in adaylar if a[2] is not Islem.LISTE]
+            notlar.append(f"{liste_kaniti[0][3]} gruplamayla birlikte: 'göster' anlamında, işlem değil")
 
     # 4. İstenen grafik
     grafik = _istenen_grafik(tokenler, len(sayisal_sutunlar) >= 2)

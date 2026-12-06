@@ -75,6 +75,8 @@ def denetle(plan: AnalizPlani, roller: dict[str, SutunRolu], profil: VeriProfili
     if p.islem is Islem.LISTE and p.siralama and not p.olcu:
         u.append("Satırları sıralamak için sayısal sütun bulunamadı; sıralama yapılmadı.")
         p.siralama = None
+    if p.islem is Islem.LISTE and not p.siralama:
+        p.olcu = None                                  # sıralamasız listede ölçü yok (etiket kuralı, Karar a)
 
     # 6. Sayımda ölçü gereksiz
     if p.islem is Islem.SAYIM:

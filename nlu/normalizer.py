@@ -114,6 +114,14 @@ def _sayi_kelimelerini_birlestir(hamlar: list[tuple[str, str]], sozluk: Sozluk) 
             adaylar = cozumle(yuzey, sozluk)
             # "bir" buraya yalnızca önünde sayı kelimesi varken gelir ("on bir"); tek başına işlev kelimesidir
             sayi = _turkce_karsilik(adaylar[0].kok, sayi_ascii, sozluk)
+            onceki = tokenler[-1] if tokenler else None
+            if (sayi and sayilar[sayi] >= 1000 and not grup and onceki is not None and onceki.tur == SAYI
+                    and not onceki.ekler and onceki.kaynak == "kesme"):
+                # rakam + çarpan kelimesi: "100 binden" -> 100000, "2,5 milyon" -> 2500000
+                deger = onceki.deger * sayilar[sayi]
+                tokenler[-1] = Token(f"{onceki.yuzey} {yuzey}", _sayi_metni(deger), adaylar[0].ekler, SAYI, deger,
+                                     "kesme")
+                continue
             if sayi:
                 grup.append((yuzey, Cozumleme(sayi, adaylar[0].ekler, adaylar[0].kaynak)))
                 if adaylar[0].ekler:        # ek almış sayı kelimesi grubu bitirir: "on ikiye"

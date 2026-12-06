@@ -22,7 +22,19 @@ Türkçe açıklama → sonuç tablosu; grafik türü seçiliyor ama çizilmiyor
    · **kullanıcının yazdığı 27 komut, 5 görülmemiş veri** (`kullanici_yazilan.py`; ham: `kullanici_komutlari.txt`;
    planları kullanıcı onayladı): tam plan **1/22 (%4,5)**, anlamamalı 0/5. 5 komut şemanın dışında (iki tarih farkı,
    boş hücre, iki boyut, grup sonrası filtre): 2. dönem için şema genişletme adayı
-3. Ölç → hata analizi → düzelt → tekrar ölç (bekleyen iyileştirmeler: "1000 üzeri", ay aralığı, iki yönlü eş
+3. Ölç → hata analizi → düzelt → tekrar ölç. Düzeltme günlüğü (doğru sayısı; şablon/191 · elle/163 · kullanıcı/27,
+   anlamamalılar dahil; her adımda bozulan komutlar sayılır):
+   - başlangıç: 157 · 78 · 1
+   - D1 sıralama (tekil/çoğul + "hangi" → ilk 1; gruplamasız "en pahalı 5" → satır listesi; gruplamayla
+     "listele" = göster; sıralamasız listede ölçü yok; "en uzun/kısa/pahalı/ucuz", "daha çok" + hangi):
+     163 · 86 · 5, bozulan 0
+   - D2 eşik + olumsuzluk ("üstü/üzeri/altında/aşan/geçen", "ve üzeri" ≥, "en az N" ≥, "en fazla N" ≤, birim
+     araya girebilir; "100 bin" → 100000; "hariç/dışında/olmayan" ≠; olumsuz fiil + iki kelimelik değer ≠,
+     Karar a): 163 · 93 · 5, bozulan 0
+   - D3 sütun adı parçası (zaman ifadesindeki kelime sütun rolü almaz; tek başına niteleyici eşleşme rol almaz,
+     istisna: ölçü sütunu, yan yana parçalar, "göre/bazında/her X", "5 müze"/"alan müze"; belirsiz baş kelimeyi
+     komşu niteleyici çözer; tarih seçiminde alternatif sütunlar, Karar a): 168 · 98 · 6, bozulan 0
+   Ölç → hata analizi → düzelt → tekrar ölç (bekleyen iyileştirmeler: "1000 üzeri", ay aralığı, iki yönlü eş
    anlam, İngilizce sütun adları, τ, TF-IDF sınıflandırıcı)
 4. Baseline B1–B3 + ablasyonlar → H1–H4 tabloları
 5. Dönem sonu: **kilitli küme bir kez açılır** (`kilitli_plan.csv` doldurulmuş olmalı), sonuç rapora girer.

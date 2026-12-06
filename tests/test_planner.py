@@ -256,3 +256,75 @@ def test_aciklama():
 ])
 def test_aciklama_parcalari(p, parca):
     assert parca in acikla(p)
+
+
+# --- eşik filtreleri ve olumsuzluk (düzeltme 2) ------------------------------------------------
+def _filtreler(pl, komut):
+    return [(f.sutun, f.op, f.deger) for f in pl.planla(komut).plan.filtreler]
+
+
+@pytest.mark.parametrize("komut,beklenen", [
+    ("80 yaş üstü hastaların ortalama maliyeti", ("Yaş", ">", 80)),            # birim araya girer, ek gerekmez
+    ("12 yaşından küçük hasta sayısı", ("Yaş", "<", 12)),                     # çıkma eki birimde
+    ("yatış süresi 3 ve üzeri olan hasta sayısı", ("Yatış Süresi (gün)", ">=", 3)),
+    ("yatış süresi en fazla 2 gün olan hasta sayısı", ("Yatış Süresi (gün)", "<=", 2)),
+    ("tedavi maliyeti 20 bini aşan hasta sayısı", ("Tedavi Maliyeti (TL)", ">", 20000)),
+])
+def test_esik_filtreleri(hastane, komut, beklenen):
+    assert beklenen in _filtreler(hastane, komut)
+
+
+def test_en_az_sayi_esik(satis):
+    assert ("Satış Adedi", ">=", 10) in _filtreler(satis, "en az 10 adet satılan satışların toplam tutarı")
+
+
+def test_hesaplanan_ifade_sayi_birlestirme():
+    from nlu.normalizer import normalize
+    t = normalize("maaşı 150 binden fazla").tokenler
+    assert [(x.deger, x.ek_turleri) for x in t if x.deger] == [(150000.0, ("cikma",))]
+
+
+@pytest.mark.parametrize("komut,beklenen", [
+    ("Gıda hariç toplam satış tutarı", ("Ürün Kategorisi", "!=", "Gıda")),
+    ("Ankara dışındaki satışların toplam adedi", ("Şehir", "!=", "Ankara")),
+])
+def test_haric_tutma(satis, komut, beklenen):
+    assert _filtreler(satis, komut) == [beklenen]
+
+
+def test_olumsuz_fiil_degeri_haric_tutar(hastane):
+    """Karar a (D2): olumsuz fiilin önündeki kelime iki kelimelik bir değerin başıysa o değer hariç tutulur."""
+    pl = _planlayici(yukle(VERI / "gorulmemis_kargo.csv").df)
+    assert _filtreler(pl, "teslim edilmeyen gönderilerin sayısı") == [("durum", "!=", "Teslim Edildi")]
+
+
+# --- sütun adının parçası (düzeltme 3, Karar a) ----------------------------------------------------
+@pytest.fixture(scope="module")
+def ayakkabi():
+    return _planlayici(yukle(VERI / "gorulmemis_ayakkabi.csv").df)
+
+
+def test_tek_basina_niteleyici_gruplama_olmaz(ayakkabi):
+    p = ayakkabi.planla("beyaz ayakkabıların ortalama fiyatı").plan
+    assert (p.boyut, p.zaman, p.olcu) == (None, None, "Fiyat")
+
+
+def test_tek_basina_niteleyici_tarih_gruplamasi_olmaz():
+    pl = _planlayici(yukle(VERI / "gorulmemis_kafe.csv").df)
+    p = pl.planla("nakitle ödenen siparişlerin ortalama tutarı").plan
+    assert p.zaman is None and p.boyut is None
+
+
+def test_gore_kalibinda_niteleyici_sutundur(ayakkabi):
+    assert ayakkabi.planla("ayakkabı numaralarına göre ortalama fiyat").plan.boyut == "Ayakkabı Numarası"
+
+
+def test_zaman_ifadesindeki_kelime_sutun_rolu_almaz():
+    pl = _planlayici(yukle(VERI / "ibb_dogalgaz_aylik.xlsx").df)
+    p = pl.planla("mart ayında ortalama doğalgaz tüketimi").plan
+    assert p.boyut is None and ("Ay No", "==", 3) in [(f.sutun, f.op, f.deger) for f in p.filtreler]
+
+
+def test_belirsiz_bas_kelimeyi_komsu_niteleyici_cozer():
+    pl = _planlayici(yukle(VERI / "ibb_dogalgaz_musteri.csv").df)
+    assert pl.planla("kullanıcı sayısının toplamı").plan.olcu == "gaz_kullanici_sayisi"

@@ -17,6 +17,7 @@ Her bileşen ablasyon için ayrı ayrı kapatılabilir (Ayarlar).
 from __future__ import annotations
 
 import copy
+import re
 from dataclasses import dataclass, field, replace
 from datetime import date
 from typing import TYPE_CHECKING, Any
@@ -25,7 +26,7 @@ from nlu.case_roles import (
     BOYUT, DEGER_FILTRESI, KARSILASTIRMA, OLCU, PERIYOT_ROLU, ZAMAN_FILTRESI, RolIpucu,
     olcu_sutunlari, rolleri_cikar,
 )
-from nlu.column_matcher import eslestir
+from nlu.column_matcher import eslestir, komsu_ile_coz
 from nlu.explain import acikla
 from nlu.intent import Niyet, niyet_bul, sayim_kelimesi_mi
 from nlu.normalizer import normalize
@@ -34,12 +35,16 @@ from nlu.schema import AnalizPlani, Filtre, Grafik, Islem, Periyot, Zaman
 from nlu.sozluk import veri_sozlugu
 from nlu.validator import OLCU_GEREKEN, denetle
 from nlu.zaman import zaman_ifadeleri
+from ortak.metin import ascii_katla, tr_kucuk_harf
 from viz.chart_selector import grafik_sec
 
 if TYPE_CHECKING:
     from data.profiler import VeriProfili
     from nlu.anlam import AnlamModeli
 
+P_OLUMSUZ_FIIL = 0.7
+# olumsuz sıfat-fiil: edilmeyen, edilmemiş, gelmeyen, ulaştırılamamış, satılmadı (yazılış, ascii)
+OLUMSUZ_FIIL = re.compile(r"(m[ae](y[ae]n|mis|dik|di|z)|[ae]m[ae](y[ae]n|mis|di|dik))(l[ae]r)?([ia]n|[ui]n|i|ı)?$")
 _PERIYOT_ADI = {"gun": "günlük", "hafta": "haftalık", "ay": "aylık", "ceyrek": "çeyreklik", "yil": "yıllık"}
 
 
@@ -87,7 +92,7 @@ class Planlayici:
     # ------------------------------------------------------------------
     def planla(self, komut: str) -> PlanSonucu:
         t = normalize(komut, self.sozluk).tokenler
-        es = eslestir(t, self.sozluk, self.anlam)
+        es = komsu_ile_coz(eslestir(t, self.sozluk, self.anlam))
         es = [e for e in es if not sayim_kelimesi_mi(e, t, es)]       # "kayıt sayısı": sütun değil (1e, 3a)
         zs = zaman_ifadeleri(t, self.bugun)
         ip = rolleri_cikar(t, es, zs, self.roller, ekler_kullanilsin=self.ayarlar.hal_eki_rolleri)
@@ -288,7 +293,8 @@ class _Kurulum:
         tarihler = self.pl.tarih_sutunlari
         if not tarihler:
             return None, []
-        adi_gecen = next((e.sutun for e in self.es if e.deger is None and e.sutun in tarihler), None)
+        adi_gecen = next((a.sutun for e in self.es if e.deger is None                  # "taburcu": Taburcu
+                          for a in [e.secilen, *e.alternatifler] if a.sutun in tarihler), None)  # Şekli de olabilir
         if adi_gecen:
             return adi_gecen, []
         return tarihler[0], tarihler[1:]
@@ -361,11 +367,35 @@ class _Kurulum:
     # --- değer ve karşılaştırma filtreleri -------------------------------
     def _deger_filtreleri(self) -> list[Filtre]:
         gruplar: dict[str, list] = {}
+        haric: list[Filtre] = []
         for r in self.roller(DEGER_FILTRESI):
             self.puanlar.append(r.puan)
-            if r.deger not in gruplar.setdefault(r.sutun, []):
+            if r.op == "!=":                               # "Elektronik hariç"
+                haric.append(Filtre(r.sutun, "!=", r.deger))
+            elif r.deger not in gruplar.setdefault(r.sutun, []):
                 gruplar[r.sutun].append(r.deger)
-        return [Filtre(s, "==", d[0]) if len(d) == 1 else Filtre(s, "in", d) for s, d in gruplar.items()]
+        esit = [Filtre(s, "==", d[0]) if len(d) == 1 else Filtre(s, "in", d) for s, d in gruplar.items() if d]
+        return esit + haric + self._olumsuz_fiil_filtreleri()
+
+    def _olumsuz_fiil_filtreleri(self) -> list[Filtre]:
+        """Karar a (D2): olumsuz fiilin önündeki kelime bir metin değerinin başıysa o değer hariç tutulur:
+        "teslim edilmeyen" -> durum != 'Teslim Edildi'. Değere benzemeyen fiiller ("ulaştırılamamış") yakalanmaz."""
+        filtreler = []
+        for i, t in enumerate(self.t[1:], 1):
+            yazi = ascii_katla(t.yuzey)
+            if not OLUMSUZ_FIIL.search(yazi):
+                continue
+            onceki = ascii_katla(self.t[i - 1].kok)
+            for ad, sp in self.pl.profil.sutunlar.items():
+                if sp.tip != "metin" or sp.benzersiz_sayi > 50:
+                    continue
+                for deger in self.pl.profil.df[ad].dropna().unique():
+                    kelimeler = ascii_katla(tr_kucuk_harf(str(deger))).split()
+                    if (len(kelimeler) >= 2 and kelimeler[0] == onceki
+                            and kelimeler[1][:3] == yazi[:3]):
+                        filtreler.append(Filtre(ad, "!=", deger))
+                        self.puanlar.append(P_OLUMSUZ_FIIL)
+        return filtreler
 
     def _karsilastirmalar(self) -> list[Filtre]:
         filtreler = []
