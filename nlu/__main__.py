@@ -17,8 +17,9 @@ from data.executor import PlanHatasi, Sonuc, calistir
 from data.loader import VeriOkumaHatasi, yukle
 from data.profiler import VeriProfili, profille
 from data.reshape import duzenle
-from nlu.case_roles import DEGER_FILTRESI, KARSILASTIRMA, PERIYOT_ROLU, rolleri_cikar
+from nlu.case_roles import DEGER_FILTRESI, KARSILASTIRMA, PERIYOT_ROLU, olcu_sutunlari, rolleri_cikar
 from nlu.column_matcher import eslestir
+from nlu.intent import niyet_bul
 from nlu.normalizer import ISLEV, SAYI, normalize
 from nlu.planner import Ayarlar, planla
 from nlu.roles import SutunRolu, rolleri_belirle
@@ -88,6 +89,17 @@ def _cozumleme_yazdir(komut: str, sozluk: Sozluk, anlam=None, roller: dict[str, 
             else:
                 hedef = r.sutun or "—"
             print(f"  {r.ifade:<24} {r.rol:<15} {hedef:<28} {r.puan:.2f}  {r.kanit}")
+        n = niyet_bul(tokenler, eslesmeler, ipuclari, zamanlar, olcu_sutunlari(roller))
+        print()
+        print(f"  İşlem: {n.islem.value} ({n.guven:.2f}) · {n.kanit}")
+        if n.belirsiz:
+            print(f"    Bunu mu demek istediniz? {' / '.join(a.value for a in [n.islem, *n.alternatifler])}")
+        if n.siralama:
+            print(f"    Sıralama: {n.siralama.yon}" + (f", ilk {n.siralama.n}" if n.siralama.n else ""))
+        if n.istenen_grafik:
+            print(f"    İstenen grafik: {n.istenen_grafik.value}")
+        for notu in n.notlar:
+            print(f"    · {notu}")
     print()
 
 

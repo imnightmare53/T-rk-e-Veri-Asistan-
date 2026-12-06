@@ -1,22 +1,227 @@
-"""Niyet / işlem çıkarımı (Faz 1e).
+"""Niyet / işlem çıkarımı (Faz 1e): işlem, sıralama ve açıkça istenen grafik türü.
 
-Önce kurallar, kural yoksa karakter n-gram TF-IDF + LogisticRegression sınıflandırıcı.
-Açıkça istenen grafik türü ("pasta grafikte") da burada yakalanır.
+Şimdilik yalnız kurallar (karakter n-gram TF-IDF sınıflandırıcı 7. adıma ertelendi).
+
+    Kelime                                        Sonuç
+    toplam, ortalama, min, maks                   işlem
+    kaç / "X sayısı" (X sütun değilse, Karar 3a)  sayım ("abone sayısı" bir sütunsa ölçüdür: 1b eşleştirir)
+    dağılım                                       dağılım
+    değişim, trend, seyir, gidişat, zamanla       eğilim (yalnız "aylık" eğilim DEĞİLDİR: periyottur, Karar 4a)
+    ilişki, korelasyon, "X ile Y" (iki ölçü)      ilişki
+    listele, liste                                liste
+    en çok / en yüksek                            boyut varsa azalan sıralama, yoksa maks (Karar 2a)
+    en az / en düşük                              boyut varsa artan sıralama, yoksa min
+    ilk 5, en çok satan 5 şehir, son 3            sıralamanın n'si
+    pasta, çizgi, sütun grafik, histogram...      istenen grafik
+
+İşlem söylenmemişse (Karar 1b) komut belirsizdir: ölçü varsa toplam çalıştırılır, ortalama ve sayım seçenek
+olarak sunulur ("Bunu mu demek istediniz?"); ölçü yoksa yalnız sayım mümkündür, seçenek sunulmaz.
 """
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
+from typing import TYPE_CHECKING
 
-from nlu.schema import Grafik, Islem
+from nlu.case_roles import BOYUT, KARSILASTIRMA, OLCU, SAYILAN, RolIpucu
+from nlu.normalizer import SAYI, Token
+from nlu.schema import Grafik, Islem, Siralama
+from nlu.stemmer import ARAC, BULUNMA
+from ortak.metin import ascii_katla
+
+if TYPE_CHECKING:
+    from nlu.column_matcher import Eslesme
+    from nlu.zaman import ZamanIfadesi
+
+# Kökler Türkçe karaktersiz yazılır
+ISLEM_KELIMELERI = {
+    "toplam": (Islem.TOPLAM, 0.95), "topla": (Islem.TOPLAM, 0.95),
+    "ortalama": (Islem.ORTALAMA, 0.95), "ort": (Islem.ORTALAMA, 0.9),
+    "minimum": (Islem.MIN, 0.95), "min": (Islem.MIN, 0.95),
+    "maksimum": (Islem.MAKS, 0.95), "maks": (Islem.MAKS, 0.95),
+    "dagilim": (Islem.DAGILIM, 0.9),
+    "egilim": (Islem.EGILIM, 0.9), "degisim": (Islem.EGILIM, 0.9), "trend": (Islem.EGILIM, 0.9),
+    "seyir": (Islem.EGILIM, 0.9), "gidisat": (Islem.EGILIM, 0.9),
+    "iliski": (Islem.ILISKI, 0.95), "korelasyon": (Islem.ILISKI, 0.95),
+    "liste": (Islem.LISTE, 0.9), "listele": (Islem.LISTE, 0.9),
+    "pay": (Islem.TOPLAM, 0.6), "oran": (Islem.TOPLAM, 0.6),
+}
+SAYIM_KELIMELERI = {"sayi", "sayim", "adet"}      # sütun adının parçası değilse sayım (Karar 3a)
+P_KAC = 0.9
+P_SAYI_KELIMESI = 0.85
+P_SAYILAN = 0.85
+P_ZAMANLA = 0.85
+P_EN_COK_MAKS = 0.85            # en yüksek maaş (boyut yok)
+P_IKI_OLCU = 0.7                # satış tutarı ile adet
+P_DAGILIM_GRAFIGI = 0.95        # dağılım grafiği + iki sayısal sütun ("dağılım" kelimesinin 0.9'unu geçer)
+P_VARSAYILAN = 0.5              # işlem belirtilmedi (Karar 1b)
+P_OLCU_YOK = 0.7                # ölçü yok: yalnız sayım
+
+COK_KELIMELERI = {"cok", "fazla", "yuksek", "buyuk"}
+AZ_KELIMELERI = {"az", "dusuk", "kucuk"}
+YON_KELIMELERI = {"azalan": "azalan", "artan": "artan"}
+
+GRAFIK_GUCLU = {"pasta": Grafik.PASTA, "histogram": Grafik.HISTOGRAM, "cizgi": Grafik.CIZGI,
+                "cubuk": Grafik.SUTUN, "serpme": Grafik.DAGILIM}
+GRAFIK_ZAYIF = {"sutun": Grafik.SUTUN, "dilim": Grafik.PASTA, "tablo": Grafik.TABLO, "nokta": Grafik.DAGILIM,
+                "kart": Grafik.SAYI}
+GRAFIK_ARDINDAN = {"grafik", "cizelge", "olarak", "halinde", "seklinde", "biciminde"}
 
 
 @dataclass
 class Niyet:
     islem: Islem
     guven: float
-    kaynak: str                     # "kural" | "siniflandirici"
+    kanit: str
+    kaynak: str = "kural"                       # "kural" | "varsayilan" | "siniflandirici" (7. adım)
+    belirsiz: bool = False
+    alternatifler: list[Islem] = field(default_factory=list)    # "Bunu mu demek istediniz?" seçenekleri
+    siralama: Siralama | None = None
     istenen_grafik: Grafik | None = None
+    notlar: list[str] = field(default_factory=list)            # diğer kanıtlar (açıklama ve hata analizi)
 
 
-def niyet_bul(tokenler: list[str]) -> Niyet:
-    raise NotImplementedError("nlu.intent.niyet_bul henüz yazılmadı (Faz 1e)")
+def _kok(t: Token | None) -> str:
+    return ascii_katla(t.kok) if t is not None else ""
+
+
+def _al(t: list[Token], i: int) -> Token | None:
+    return t[i] if 0 <= i < len(t) else None
+
+
+def sayim_kelimesi_mi(e: Eslesme, tokenler: list[Token], eslesmeler: list[Eslesme]) -> bool:
+    """Karar 3a: "sayısı" tek başına yalnız sütun adının baş kelimesine benzediği için eşleştiyse
+    ("kayıt sayısı" ~ gaz_abone_sayisi) sütun değil, sayım kelimesidir. Sütun adının tamamı / eş anlamlısı
+    eşleşmişse ya da hemen önündeki kelime aynı sütunun niteleyicisiyse ("abone sayısı" ~ gaz_abone_sayisi)
+    ölçüdür."""
+    from nlu.column_matcher import BAS
+    if not (e.bit - e.bas == 1 and _kok(tokenler[e.bas]) in SAYIM_KELIMELERI and e.secilen.kanitlar[0].tur == BAS):
+        return False
+    sutunlari = {a.sutun for a in [e.secilen, *e.alternatifler]}
+    onceki = next((x for x in eslesmeler if x.bit == e.bas), None)
+    return onceki is None or not ({a.sutun for a in [onceki.secilen, *onceki.alternatifler]} & sutunlari)
+
+
+def niyet_bul(tokenler: list[Token], eslesmeler: list[Eslesme], rol_ipuclari: list[RolIpucu],
+              zamanlar: list[ZamanIfadesi], olcu_sutunlari: set[str] = frozenset()) -> Niyet:
+    """olcu_sutunlari: ana rolü ölçü olan sütunlar (1d). "Satış tutarını satış adedine göre dağılım grafiği":
+    1c ikinci ölçüyü 'göre' yüzünden boyut sayar; burada iki sayısal sütun olarak görülür (ilişki)."""
+    sutunda = {i for e in eslesmeler if not sayim_kelimesi_mi(e, tokenler, eslesmeler) for i in range(e.bas, e.bit)}
+    zamanda = {i for z in zamanlar for i in range(z.bas, z.bit)}
+    karsilastirmada = {i for r in rol_ipuclari if r.rol == KARSILASTIRMA for i in range(r.bas, r.bit + 2)}
+    olculer = [r for r in rol_ipuclari if r.rol == OLCU]
+    sayisal_sutunlar = {r.sutun for r in rol_ipuclari if r.rol in (OLCU, BOYUT) and r.sutun in olcu_sutunlari}
+    sayisal_sutunlar |= {r.sutun for r in olculer}
+    boyut_var = any(r.rol == BOYUT and r.sutun not in olcu_sutunlari for r in rol_ipuclari)
+    notlar: list[str] = []
+
+    # 1. İşlem adayları: (puan, sıra, işlem, kanıt)
+    adaylar: list[tuple[float, int, Islem, str]] = []
+    for i, t in enumerate(tokenler):
+        kok = _kok(t)
+        if kok == "zaman" and ARAC in t.ek_turleri:     # "zamanla": eş anlamlısı Tarih sütunu olsa da
+            adaylar.append((P_ZAMANLA, i, Islem.EGILIM, "'zamanla' kelimesi"))
+            continue
+        if i in sutunda:
+            continue                                   # "abone sayısı" sütunun adı: işlem kelimesi değil
+        if kok in ISLEM_KELIMELERI:
+            islem, puan = ISLEM_KELIMELERI[kok]
+            adaylar.append((puan, i, islem, f"'{t.yuzey}' kelimesi"))
+        elif kok == "kac":
+            adaylar.append((P_KAC, i, Islem.SAYIM, f"'{t.yuzey}' kelimesi"))
+        elif kok in SAYIM_KELIMELERI:
+            adaylar.append((P_SAYI_KELIMESI, i, Islem.SAYIM, f"'{t.yuzey}' bir sütun adı değil: satırlar sayılır"))
+    for r in rol_ipuclari:
+        if r.rol == SAYILAN:
+            adaylar.append((P_SAYILAN, r.bas, Islem.SAYIM, f"{r.ifade}: {r.kanit}"))
+
+    # İki ölçü "ile/ve" ile bağlıysa ve başka işlem yoksa ilişki: "satış tutarı ile satış adedi"
+    for a, b in zip(olculer, olculer[1:]):
+        arada = [_kok(x) for x in tokenler[a.bit:b.bas]]
+        if arada in (["ile"], ["ve"]) and a.sutun != b.sutun:
+            adaylar.append((P_IKI_OLCU, a.bas, Islem.ILISKI, f"iki sayısal sütun: {a.ifade} {arada[0]} {b.ifade}"))
+    # "dağılım grafiği" + iki sayısal sütun: serpme grafik, yani ilişki
+    for i, t in enumerate(tokenler):
+        if (_kok(t) == "dagilim" and _kok(_al(tokenler, i + 1)) in ("grafik", "cizelge")
+                and len(sayisal_sutunlar) >= 2):
+            adaylar.append((P_DAGILIM_GRAFIGI, i, Islem.ILISKI,
+                            f"dağılım grafiği + iki sayısal sütun ({', '.join(sorted(sayisal_sutunlar))})"))
+
+    # 2. "en çok / en az": sıralama ya da maks/min (Karar 2a)
+    siralama: Siralama | None = None
+    for i, t in enumerate(tokenler):
+        if _kok(t) != "en":
+            continue
+        sonraki = _kok(_al(tokenler, i + 1))
+        yon = "azalan" if sonraki in COK_KELIMELERI else "artan" if sonraki in AZ_KELIMELERI else None
+        if yon is None:
+            continue
+        ifade = f"{t.yuzey} {tokenler[i + 1].yuzey}"
+        if boyut_var:
+            siralama = siralama or Siralama(yon)
+            notlar.append(f"'{ifade}' + gruplama: {yon} sıralama")
+        else:
+            islem = Islem.MAKS if yon == "azalan" else Islem.MIN
+            adaylar.append((P_EN_COK_MAKS, i, islem, f"'{ifade}' (gruplama yok)"))
+
+    # 3. ilk N / son N / sırala / azalan-artan
+    n = None
+    for i, t in enumerate(tokenler):
+        kok = _kok(t)
+        if kok in ("ilk", "son") and i not in zamanda:
+            sayi = _al(tokenler, i + 1)
+            if sayi is not None and sayi.tur == SAYI and sayi.deger and sayi.deger == int(sayi.deger):
+                n = int(sayi.deger)
+                yon = "azalan" if kok == "ilk" else "artan"
+                siralama = Siralama(siralama.yon if siralama else yon, n)
+                notlar.append(f"'{t.yuzey} {sayi.yuzey}': ilk {n}")
+        elif kok in YON_KELIMELERI:
+            siralama = Siralama(YON_KELIMELERI[kok], siralama.n if siralama else None)
+            notlar.append(f"'{t.yuzey}' sıralama")
+        elif kok == "sirala" and siralama is None:
+            siralama = Siralama("azalan")
+            notlar.append("'sırala' (yön belirtilmedi: azalan)")
+    if siralama is not None and siralama.n is None:
+        # "en çok satış yapılan 5 şehir": eksiz, zaman/karşılaştırma dışı tam sayı
+        for i, t in enumerate(tokenler):
+            if (t.tur == SAYI and not t.ekler and i not in zamanda and i not in karsilastirmada
+                    and t.deger and t.deger == int(t.deger) and t.deger <= 1000):
+                siralama = Siralama(siralama.yon, int(t.deger))
+                notlar.append(f"'{t.yuzey}': ilk {int(t.deger)}")
+                break
+
+    # 4. İstenen grafik
+    grafik = _istenen_grafik(tokenler, len(sayisal_sutunlar) >= 2)
+    if grafik is not None:
+        notlar.append(f"istenen grafik: {grafik.value}")
+
+    # 5. Karar
+    if adaylar:
+        adaylar.sort(key=lambda a: (-a[0], a[1]))
+        puan, _, islem, kanit = adaylar[0]
+        digerleri = []
+        for _, _, x, k in adaylar[1:]:
+            if x != islem and x not in digerleri:
+                digerleri.append(x)
+                notlar.append(f"diğer işlem kanıtı: {x.value} ({k})")
+        return Niyet(islem, puan, kanit, alternatifler=digerleri, siralama=siralama, istenen_grafik=grafik,
+                     notlar=notlar)
+    if olculer:
+        return Niyet(Islem.TOPLAM, P_VARSAYILAN, "işlem belirtilmedi: toplam alındı, seçenekler sunuluyor",
+                     kaynak="varsayilan", belirsiz=True, alternatifler=[Islem.ORTALAMA, Islem.SAYIM],
+                     siralama=siralama, istenen_grafik=grafik, notlar=notlar)
+    return Niyet(Islem.SAYIM, P_OLCU_YOK, "işlem belirtilmedi, sayısal sütun yok: satırlar sayıldı",
+                 kaynak="varsayilan", siralama=siralama, istenen_grafik=grafik, notlar=notlar)
+
+
+def _istenen_grafik(tokenler: list[Token], iki_olcu: bool) -> Grafik | None:
+    """'pasta grafikte', 'çizgi ile', 'sütun grafik', 'tablo olarak'. 'sütun', 'tablo' gibi genel kelimeler
+    ancak ardından 'grafik/olarak/şeklinde' gelirse ya da bulunma eki alırsa ('tabloda') grafik sayılır."""
+    for i, t in enumerate(tokenler):
+        kok, sonraki = _kok(t), _kok(_al(tokenler, i + 1))
+        if kok in GRAFIK_GUCLU:
+            return GRAFIK_GUCLU[kok]
+        if kok in GRAFIK_ZAYIF and (sonraki in GRAFIK_ARDINDAN or BULUNMA in t.ek_turleri):
+            return GRAFIK_ZAYIF[kok]
+        if kok == "dagilim" and sonraki in ("grafik", "cizelge") and iki_olcu:
+            return Grafik.DAGILIM
+    return None

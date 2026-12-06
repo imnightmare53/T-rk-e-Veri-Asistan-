@@ -165,6 +165,8 @@ def _ipucu(e: Eslesme, rol: str, puan: float, kanit: str) -> RolIpucu:
 def _tur_ipucu(e: Eslesme, olculer: set[str], sutun_rolleri: dict[str, SutunRolu]) -> RolIpucu:
     if _sutun_turu(e.sutun, olculer, sutun_rolleri) == "olcu":
         return _ipucu(e, OLCU, P_TUR_OLCU, "ek ipucu yok: sayısal sütun")
+    if _sutun_turu(e.sutun, olculer, sutun_rolleri) == "tarih":
+        return _ipucu(e, BOYUT, P_TUR_BOYUT, "ek ipucu yok: zaman sütunu")
     return _ipucu(e, BOYUT, P_TUR_BOYUT, "ek ipucu yok: kategorik sütun")
 
 

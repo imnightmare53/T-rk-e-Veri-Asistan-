@@ -273,10 +273,18 @@ modeli özgün katkıyı ortadan kaldırır.
 - [ ] Sayısal posta kodu (adında "posta"/"zip" yok ise yakalanmaz), bozuk koordinat sütunları (`longitude` metin)
 
 #### 1e. Niyet/işlem çıkarımı (Hafta 4–5)
-- [ ] Önce kurallar: "toplam", "ortalama", "kaç tane", "en çok/en yüksek", "dağılım", "zamanla/aylık/eğilim", "karşılaştır"
+- [x] Kurallar (`nlu/intent.py`, 2026-12-06; `tests/test_intent.py`, `--cozumle`'de "İşlem"). Kararlar:
+      1b işlem söylenmemişse belirsiz: ölçü varsa toplam çalışır, ortalama/sayım seçenek ("Bunu mu demek
+      istediniz?"); ölçü yoksa yalnız sayım · 2a "en çok/en yüksek" boyut varsa sıralama, yoksa maks · 3a
+      "sayısı/kaç": sütun adıysa ölçü ("abone sayısı" ~ gaz_abone_sayisi; önündeki kelime aynı sütunun niteleyicisi),
+      değilse sayım ("kayıt sayısı", "hasta sayısı") · 4a "aylık" yalnız periyot, eğilim değil
+      Ek: "dağılım grafiği" + iki sayısal sütun → ilişki; "ilk/son N", "en çok satılan 5 şehir" → n; satis.jsonl
+      11/11 (ayar için kullanıldı, ölçüm değil)
+- [ ] "karşılaştır" (iki değer/grup karşılaştırması) için işlem yok: şimdilik toplam + boyut
 - [ ] Sonra sınıflandırıcı: karakter n-gram TF-IDF + `LogisticRegression` (scikit-learn), şablon komutlarla eğit
+      (7. adıma ertelendi: önce uçtan uca akış)
 - [ ] Birleştirme: güçlü kural eşleşmesi varsa kural, yoksa sınıflandırıcı; ikisinin güveni plana yazılır
-- [ ] Grafik türü açıkça söylenmişse ("pasta grafikte", "çizgi ile") yakala → plana zorunlu grafik olarak yaz
+- [x] Grafik türü açıkça söylenmişse ("pasta grafikte", "çizgi ile") yakala → `Niyet.istenen_grafik` (plana 1f yazar)
 
 #### 1f. Plan üretimi, geçerlilik, açıklama (Hafta 5–6) — İG-8, İG-10
 - [ ] `planner.py`: tüm parçaları JSON plana birleştir
