@@ -236,7 +236,13 @@ modeli özgün katkıyı ortadan kaldırır.
 - [ ] Türkçe komut ↔ İngilizce sütun adı ("yolcu sayısı" ↔ `passanger_cnt`): İBB raylı sistem verisi
 
 #### 1c. Hâl eki → rol çıkarımı (Hafta 4) — Katkı 1, ana katkı
-- [ ] `nlu/case_roles.py`: ek ve kalıplardan plan rolü
+- [x] `nlu/case_roles.py`: ek ve kalıplardan plan rolü (2026-12-06; `tests/test_case_roles.py`, `--cozumle`'de
+      "Rol ipuçları"). Kararlar: 1a yalnız ipucu + puan, kararı 1f verir · 2a/3a ilgi tamlamasında iki kelimeye
+      bakılır, tamlayanın türü belirler (sayısal → ölçü, kategorik → boyut, değer → filtre, kategorik + "sayısı" →
+      sayılan); araya eksiz işlem kelimesi girebilir ("kliniklerin ortalama yatış süresi") · puan ekin gücüne göre
+      (-daki 0,95 > -da 0,9 > -ın 0,85 > yalın 0,75; yıl + -de 0,85 > yalın yıl 0,5); ek ipucu yoksa yalnız sütun
+      türü (0,4 / 0,3) · "2024'ten fazla" karşılaştırmadır, zaman değil · karşılaştırmanın sütunu: soldaki, yoksa
+      sağdaki ölçü, yoksa tek ölçü. Ölçü sütunu kestirimi geçicidir (`olcu_sutunlari`; 1d gelince değişir)
   | Kalıp | Örnek | Rol |
   |---|---|---|
   | sayı + bulunma (-de/-da/-te/-ta) | 2024'te | zaman filtresi (`yil==`) |
@@ -245,11 +251,14 @@ modeli özgün katkıyı ortadan kaldırır.
   | yönelme + "göre" | bölgelere göre | boyut |
   | -lık/-lik (zaman kelimesi) | aylık | zaman periyodu |
   | çıkma (-den/-dan) + "fazla/az/büyük" | 1000'den fazla | karşılaştırma filtresi |
-- [ ] Rol bilgisi sütun eşleştirme ve niyet çıkarımına ek kanıt olarak verilir (tek başına karar vermez)
-- [ ] Tek ölçü kuralı: tabloda tek ölçü sütunu varsa, ölçü rolündeki ama hiçbir sütuna eşleşmeyen kelime ona
+- [ ] Rol bilgisi sütun eşleştirme ve niyet çıkarımına ek kanıt olarak verilir (tek başına karar vermez): 1f'de
+- [ ] "1000 üzeri/üstünde/altında" kalıpları ("altı" sayı kelimesiyle karışıyor), "en az 5" (sıralama mı eşik mi)
+- [x] Tek ölçü kuralı (Karar 4a: yalnız tam bir ölçü sütunu varsa; ölçü konumu: ilgi ekli tamlayan, işlem
+      kelimesinden sonra, iyelikli işlem kelimesinden önce): tabloda tek ölçü sütunu varsa, ölçü rolündeki ama hiçbir sütuna eşleşmeyen kelime ona
       bağlanır ve açıklamada belirtilir ("ziyaretçi → Değer, tablodaki tek ölçü olduğu için"). Geniş tablodan gelen
       `Değer` sütunu için gerekli
-- [ ] Ablasyon bayrağı: `--no-case-roles`
+- [x] Ablasyon bayrağı: `--no-case-roles` (ekler yok sayılır, yalnız sütun türü ipucu; şimdilik `--cozumle`'de,
+      1f'de plana bağlanacak)
 
 #### 1d. Anlamsal sütun rolü (Hafta 4) 
 - [ ] Kurallar: sayısal + yüksek benzersizlik → ölçü; düşük kardinalite → boyut; tarih ayrıştırılabilir → zaman; her satırda benzersiz + ad ipucu (`id`, `no`, `kod`) → kimlik

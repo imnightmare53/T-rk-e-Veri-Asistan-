@@ -1,0 +1,52 @@
+
+Satış|Ege bölgesinde satılan ürünlerin kategorisini listele.
+Satış|Satış tutarı 6.0000,00 ı geçen satırları listele.
+Satış|09.01.2023-01.06.2023 tarihleri arasındaki kayıtları görüntüle.
+Satış|ürün kategorisi Gıda olup satış adedi 10dan fazla olan bölgeleri listele.
+Satış|Müşteri numarası M1111 olan kaydı bul.
+
+*************************************************************************
+Hastane|Nörolojide tedavi görmüş erkek hasta sayısını bul.
+Hastane|Hastanede 5 günden fazla yatan hastaları listele.
+Hastane|Taburcu olma nedeni sevk olan kadın hastaların ilçesini listele.
+Hastane|Çocuk hastaları listele.
+Hastane|Taburcu olma nedeni ölüm olan hastaları görüntüle.
+Hastane|sgklı hastaların ortalama tedavi maliyeti ile ücretli sigorta türündeki hastaların tedavi maliyetlerini karşılaştır.
+**************************************************************************
+Doğalgaz müşteri|müşteri tipi ibadethane olan ve gaz tüketimi 50.000.000 aşan satırları bul.
+Doğalgaz müşteri|Ticari türündeki tüketicilerin gaz abone sayılarını listele.
+Doğalgaz müşteri|Silivrideki müşteri tiplerini listele.
+Doğalgaz müşteri|Müşteri türü ibadethane olan kayıtların ortalama gaz abone sayısını hesapla.
+Doğalgaz müşteri|Müze türündeki kayıtların yıllarını bul.
+***************************************************************************
+Okul|vize notu ve final notu ortalaması 50 yi geçen öğrenci notlarını görüntüle.
+Okul|final notu ellinin altındaki öğrencileri listele.
+Okul|erkek öğrencilerin not ortalamalarını kızlara göre kıyasla.
+Okul|Okula tam devamlılık sağlayan öğrencilerin numarasını bul.
+Okul|en çok devamsızlık yapan öğrencinin dersini bul.
+Okul|En düşük final not ortalamasına sahip dersi bul.
+
+***************************************************************************
+İnsan kaynakları|Müdür pozisyonunda çalışan kişilerin yaş ortalamasını hesapla.
+İnsan kaynakları|5 yıl ve daha fazla çalışanların bölümlerini listele.
+İnsan kaynakları|kadın çalışanın erkek çalışandan fazla olduğu departmanı listele.
+İnsan kaynakları|halihazırda çalışmakta olan çalışanları listele.
+İnsan kaynakları|performans puanı 3 ün üzerinde aynı zamanda pozisyonu uzman olan çalışanları görüntüle.
+İnsan kaynakları|65 yaşından büyük olup işten ayrılmayan çalışanları listele.
+***************************************************************************
+müze|Haliç Sanat1 müzesini son 2 yılda ortalama ziyaret sayısını hesapla.
+müze|2025 yılında 10.000 den fazla ziyaret edilen müzeleri listele.
+müze|2024 yılında en çok ve en az ziyaret edilen müzeleri bul.
+müze|tüm zamanları göz önünde bulundurarak en çok ziyaret alan yeri göster.
+***************************************************************************
+Raylı Sistem|Hangi hat en çok kayda sahip.
+Raylı Sistem|turnike sayısı ile yolcu sayısı arasındaki farkın en büyük olduğu hattın şehrini görüntüle.
+Raylı Sistem|En yoğun hattı  listele.
+Raylı Sistem|Birden fazla turnike kullanan yolcu sayısının en fazla olduğu haattı bul.
+Raylı Sistem|Sade enlem sütununu göster.
+***************************************************************************
+Doğalgaz aylık|Adalar ilçesinin aylık ortalama doğalgaz miktarını hesapla.
+Doğalgaz aylık|Yıllara göre Doğalgaz tüketimi en çok azalan ilçeyi bul.
+Doğalgaz aylık|2024 yılında en çok doğalgaz tüketen ilçeyi bul.
+Doğalgaz aylık|Pendik ilçesinin 2015 yılındaki doğalgaz tüketimini hesapla.
+Doğalgaz aylık|son beş yılda en çok doğalgaz tüketilen yılı göster.

@@ -17,6 +17,7 @@ from data.executor import PlanHatasi, Sonuc, calistir
 from data.loader import VeriOkumaHatasi, yukle
 from data.profiler import VeriProfili, profille
 from data.reshape import duzenle
+from nlu.case_roles import DEGER_FILTRESI, KARSILASTIRMA, PERIYOT_ROLU, rolleri_cikar
 from nlu.column_matcher import eslestir
 from nlu.normalizer import ISLEV, SAYI, normalize
 from nlu.planner import Ayarlar, planla
@@ -39,7 +40,8 @@ def _profil_yazdir(profil: VeriProfili) -> None:
     print()
 
 
-def _cozumleme_yazdir(komut: str, sozluk: Sozluk, anlam=None) -> None:
+def _cozumleme_yazdir(komut: str, sozluk: Sozluk, anlam=None, profil: VeriProfili | None = None,
+                      hal_ekleri: bool = True) -> None:
     print()
     print(f"  {'kelime':<16} {'tür':<7} {'kök':<12} {'ekler':<26} {'kaynak':<7} sözlük kaydı")
     tokenler = normalize(komut, sozluk).tokenler
@@ -67,6 +69,21 @@ def _cozumleme_yazdir(komut: str, sozluk: Sozluk, anlam=None) -> None:
         for a in e.alternatifler[:3]:
             alt = f"{a.sutun} == {a.deger!r}" if a.deger is not None else a.sutun
             print(f"  {'':<24}   alternatif: {alt} ({a.puan:.2f})")
+    if profil is not None:
+        roller = rolleri_cikar(tokenler, eslesmeler, zamanlar, profil.sutunlar, ekler_kullanilsin=hal_ekleri)
+        if roller:
+            print()
+            print("  Rol ipuçları:" + ("" if hal_ekleri else "  (--no-case-roles: ekler kullanılmadı)"))
+        for r in roller:
+            if r.rol == KARSILASTIRMA:
+                hedef = f"{r.sutun or '?'} {r.op} {r.deger:g}"
+            elif r.rol == DEGER_FILTRESI:
+                hedef = f"{r.sutun} == {r.deger!r}"
+            elif r.rol == PERIYOT_ROLU:
+                hedef = str(r.deger)
+            else:
+                hedef = r.sutun or "—"
+            print(f"  {r.ifade:<24} {r.rol:<15} {hedef:<28} {r.puan:.2f}  {r.kanit}")
     print()
 
 
@@ -182,13 +199,13 @@ def main(argv: list[str] | None = None) -> int:
                   "Üretmek için: python -m eval.anlam.kur")
     if a.komut:
         if a.cozumle:
-            _cozumleme_yazdir(a.komut, sozluk, anlam)
+            _cozumleme_yazdir(a.komut, sozluk, anlam, profil, not a.no_case_roles)
         _isle(a.komut, df, ayarlar)
         return 0
     print("Komut girin (çıkmak için boş satır):")
     while komut := input("> ").strip():
         if a.cozumle:
-            _cozumleme_yazdir(komut, sozluk, anlam)
+            _cozumleme_yazdir(komut, sozluk, anlam, profil, not a.no_case_roles)
         _isle(komut, df, ayarlar)
     return 0
 

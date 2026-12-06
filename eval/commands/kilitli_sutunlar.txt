@@ -1,0 +1,84 @@
+# Kilitli komut kümesinin veri setleri ve sütunları (kilitli.txt sha256 ac5c4a5f26b76aff142916ca4f063799157fde3591aef2bf361ae129afdecc64)
+# Planı doldururken sütun adlarını buradaki gibi yaz.
+
+## satış  (satis.csv, 300 satır)
+  Tarih                               tarih
+  Bölge                               metin  örnek: Ege, Akdeniz, Karadeniz, İç Anadolu, Marmara
+  Şehir                               metin  örnek: Manisa, Aydın, Mersin, Rize, Ankara
+  Ürün Kategorisi                     metin  örnek: Giyim, Mobilya, Gıda, Kırtasiye, Elektronik
+  Satış Adedi                         sayisal
+  Satış Tutarı                        sayisal
+  Müşteri No                          metin
+
+## hastane  (sentetik_hastane.csv, 2000 satır)
+  Protokol No                         sayisal
+  Yatış Tarihi                        tarih
+  Taburcu Tarihi                      tarih
+  Klinik                              metin  örnek: Çocuk Sağlığı ve Hastalıkları, Dahiliye, Ortopedi, Kardiyoloji, Genel Cerrahi
+  Yaş                                 sayisal
+  Cinsiyet                            metin  örnek: Erkek, Kadın
+  İlçe                                metin  örnek: Ortahisar, Sürmene, Akçaabat, Beşikdüzü, Maçka
+  SGK                                 mantiksal
+  Sigorta Türü                        metin  örnek: SGK, Özel Sigorta, Ücretli
+  Yatış Süresi (gün)                  sayisal
+  Tedavi Maliyeti (TL)                sayisal
+  Taburcu Şekli                       metin  örnek: İyileşme, Sevk, Exitus, Kendi İsteğiyle
+
+## doğalgaz müşteri  (ibb_dogalgaz_musteri.csv, 2750 satır)
+  yil                                 sayisal
+  ilce                                metin
+  ilce_kodu                           sayisal
+  musteri_tipi                        metin  örnek: Yabancı Temsilcilik, Ticari, Resmi Kurum, Mesken, İbadethane
+  gaz_abone_sayisi                    sayisal
+  gaz_kullanici_sayisi                sayisal
+  gaz_tuketimi                        sayisal
+
+## okul  (sentetik_okul.csv, 2560 satır)
+  ogr_no                              sayisal
+  sinif                               sayisal
+  sube                                metin  örnek: A, B, C, D
+  cinsiyet                            metin  örnek: K, E
+  donem                               metin  örnek: 2024-2025 Güz, 2024-2025 Bahar
+  ders                                metin  örnek: Matematik, Fizik, Kimya, Biyoloji, Türk Dili ve Edebiyatı
+  haftalik_saat                       sayisal
+  vize_notu                           sayisal
+  final_notu                          sayisal
+  devamsizlik_gun                     sayisal
+
+## insan kaynakları  (sentetik_ik.xlsx, 450 satır)
+  PersonelNo                          metin
+  Departman                           metin  örnek: Satış, Pazarlama, Üretim, İnsan Kaynakları, Muhasebe
+  Unvan                               metin  örnek: Uzman, Uzman Yardımcısı, Kıdemli Uzman, Müdür, Müdür Yardımcısı
+  Cinsiyet                            metin  örnek: Erkek, Kadın
+  DogumYili                           sayisal
+  IseGirisTarihi                      tarih
+  Sehir                               metin  örnek: İstanbul, Bursa, Ankara, İzmir, Kocaeli
+  CalismaSekli                        metin  örnek: Tam Zamanlı, Hibrit, Uzaktan
+  BrutMaas                            sayisal
+  PerformansPuani                     sayisal
+  KullanilanIzinGun                   sayisal
+  AyrilisTarihi                       tarih
+
+## müze  (ibb_muze_ziyaretci.xlsx, 106 satır)
+  Müze Adı                            metin
+  Yıl                                 sayisal
+  Değer                               sayisal
+
+## raylı sistem  (ibb_rayli_sistem_2023.csv, 107963 satır)
+  passage_cnt                         sayisal
+  passanger_cnt                       sayisal
+  transaction_year                    sayisal
+  transaction_month                   sayisal
+  transaction_day                     sayisal
+  line                                metin  örnek: TF2-TELEFERIK EYUP PIYERLOTI, TF1-TELEFERIK MACKA - TASKISLA, TCDD TASIMACILIK A.S., T5 EMINONU-ALIBEYKOY, T4-TOPKAPI-MESCID-I SELAM
+  station_name                        metin
+  station_number                      metin
+  town                                metin
+  longitude                           metin
+  latitude                            sayisal
+
+## doğalgaz aylık  (ibb_dogalgaz_aylik.xlsx, 3900 satır)
+  Yıl                                 sayisal
+  Ay No                               sayisal
+  İlçe                                metin
+  Dogalgaz Tüketim Miktarı (m3)       sayisal
