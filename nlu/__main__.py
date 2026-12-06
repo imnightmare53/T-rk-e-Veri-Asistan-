@@ -170,6 +170,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--no-roles", action="store_true")
     p.add_argument("--no-validator", action="store_true")
     p.add_argument("--no-english", action="store_true", help="İngilizce sütun adlarını çevirme")
+    p.add_argument("--no-scope", action="store_true", help="kapsam denetimini kapat")
     a = p.parse_args(argv)
 
     ayarlar = Ayarlar(
@@ -179,6 +180,7 @@ def main(argv: list[str] | None = None) -> int:
         gecerlilik_denetimi=not a.no_validator,
         anlam=not a.no_anlam,
         ingilizce_sozluk=not a.no_english,
+        kapsam_denetimi=not a.no_scope,
     )
     try:
         yuklenen = yukle(a.veri)

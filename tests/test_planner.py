@@ -354,3 +354,62 @@ def test_ingilizce_sutunlu_tablo():
     kapali = Planlayici(profille(df), Ayarlar(anlam=False, ingilizce_sozluk=False))
     assert kapali.planla("ilçelere göre ortalama birim fiyat").plan is None or \
         kapali.planla("ilçelere göre ortalama birim fiyat").plan.boyut != "district"
+
+
+# --- eş anlamlılar ve "kaç" (düzeltme 5) ----------------------------------------------------------
+@pytest.fixture(scope="module")
+def kafe():
+    return _planlayici(yukle(VERI / "gorulmemis_kafe.csv").df)
+
+
+def test_iki_yonlu_esanlam(kafe):
+    p = kafe.planla("ödeme yöntemlerine göre ortalama ciro").plan          # ciro -> satış tutarı -> tutar (₺)
+    assert (p.islem, p.olcu, p.boyut) == (Islem.ORTALAMA, "tutar (₺)", "ödeme yöntemi")
+
+
+def test_esanlam_basligi_butun_aranir(kafe):
+    assert kafe.planla("Moda şubesinin satış adedi toplamı").plan.olcu == "adet"   # 'satış' tek başına değil
+
+
+def test_kac_sayilabilir_olcu_toplanir(ayakkabi):
+    p = ayakkabi.planla("beyaz renkte kaç çift satılmış").plan
+    assert (p.islem, p.olcu) == (Islem.TOPLAM, "Adet")
+
+
+def test_satilan_fiili_adet_olcusu(kafe):
+    p = kafe.planla("şubelere göre satılan ürün miktarı").plan
+    assert p.olcu == "adet"
+
+
+def test_kac_satis_sayimdir(satis):
+    assert satis.planla("Ankara'da kaç satış yapılmış").plan.islem is Islem.SAYIM
+
+
+def test_kac_kisi_tek_adsiz_olcu(muze):
+    p = muze.planla("2022'de kaç kişi ziyaret etmiş").plan
+    assert (p.islem, p.olcu) == (Islem.TOPLAM, "Değer")
+
+
+# --- kapsam dışı istekler (düzeltme 6, Karar 6b) -------------------------------------------------
+@pytest.mark.parametrize("komut", ["İstanbul'daki satışları silebilir misin", "fiyatları güncelle",
+                                   "önümüzdeki hafta kaç satış olur", "gelecek yıl toplam ciro ne olacak"])
+def test_kapsam_disi_durdurulur(satis, komut):
+    s = satis.planla(komut)
+    assert s.plan is None and s.anlasilmadi
+
+
+@pytest.mark.parametrize("komut", ["kaç kayıt silindi", "İçecek kategorisinin toplam satış tutarı"])
+def test_analiz_sorusu_durdurulmaz(satis, komut):
+    assert satis.planla(komut).plan is not None
+
+
+def test_bilinmeyen_ozel_ad_uyari_ile_yanitlanir():
+    pl = _planlayici(yukle(VERI / "sentetik_ik.xlsx").df)
+    p = pl.planla("Zeynep Karadağlıoğlu'nun brüt maaşı ne kadar").plan
+    assert p is not None and any("Zeynep Karadağlıoğlu" in u and "bulunamadı" in u for u in p.uyarilar)
+
+
+def test_ozel_ad_veride_varsa_filtre():
+    df = pd.DataFrame({"AdSoyad": ["Ali Kaya", "Ayşe Demir"], "Maas": [100.0, 200.0]})
+    p = _planlayici(df).planla("Ayşe Demir'in maaşı ne kadar").plan
+    assert ("AdSoyad", "==", "Ayşe Demir") in [(f.sutun, f.op, f.deger) for f in p.filtreler]

@@ -31,7 +31,8 @@ from itertools import product
 from typing import TYPE_CHECKING
 
 from nlu.normalizer import KELIME, Token
-from nlu.sozluk import ALAN, DEGER, ESANLAM, ISLEV, SUTUN, Kayit, Sozluk, alan_sozlugu, sutun_adi_kelimeleri
+from nlu.sozluk import (ALAN, DEGER, ESANLAM, ISLEV, SUTUN, Kayit, Sozluk, alan_sozlugu, esanlam_gruplari,
+                        sutun_adi_kelimeleri)
 from nlu.stemmer import KESMELER, Ek
 from ortak.metin import ascii_katla
 
@@ -163,19 +164,38 @@ def _kesmesiz(yuzey: str) -> str:
 class _EsanlamCozucu:
     """Eş anlamlının karşılığını ("satış tutarı") verideki sütuna bağlar ("Satış Tutarı" / "satis_tutari").
 
-    Tek yönlü (Karar 5b): karşılık veride sütun olarak yoksa eş anlamlı kullanılmaz.
+    Karar 5b tek yönlüydü (karşılık veride yoksa eş anlamlı kullanılmaz). D5 (dış paket KS 3) ile iki adım
+    eklendi: karşılığın baş kelimesi TEK bir sütunun adının baş kelimesiyse ("satış tutarı" -> "tutar (₺)"),
+    ya da gruptaki başka bir eş anlamlı bir sütunun tam adıysa ("ciro" -> "Gelir").
     """
     def __init__(self, sozluk: Sozluk) -> None:
         self._sutunlar = {tuple(ascii_katla(k) for k in v): ad for ad, v in sozluk.sutun_kelimeleri.items()}
         for ad, v in sozluk.sutun_cevirileri.items():                       # "revenue" -> ciro
             self._sutunlar.setdefault(tuple(ascii_katla(k) for k in v), ad)
+        self._baslar: dict[str, list[str]] = {}
+        for anahtar, ad in self._sutunlar.items():
+            if ad not in self._baslar.setdefault(anahtar[-1], []):
+                self._baslar[anahtar[-1]].append(ad)
         self._onbellek: dict[str, str | None] = {}
 
     def sutun(self, karsilik: str) -> str | None:
         if karsilik not in self._onbellek:
-            anahtar = tuple(ascii_katla(k) for k in sutun_adi_kelimeleri(karsilik, alan_sozlugu()))
-            self._onbellek[karsilik] = self._sutunlar.get(anahtar)
+            self._onbellek[karsilik] = self._bul(karsilik)
         return self._onbellek[karsilik]
+
+    def _anahtar(self, ifade: str) -> tuple[str, ...]:
+        return tuple(ascii_katla(k) for k in sutun_adi_kelimeleri(ifade, alan_sozlugu()))
+
+    def _bul(self, karsilik: str) -> str | None:
+        anahtar = self._anahtar(karsilik)
+        if anahtar in self._sutunlar:
+            return self._sutunlar[anahtar]
+        if len(anahtar) > 1 and len(self._baslar.get(anahtar[-1], [])) == 1:   # "satış tutarı" -> "tutar"
+            return self._baslar[anahtar[-1]][0]
+        for es in esanlam_gruplari().get(karsilik, ()):                       # "ciro" -> "Gelir"
+            if (sutun := self._sutunlar.get(self._anahtar(es))) is not None:
+                return sutun
+        return None
 
 
 def _kayit_kanitlari(kayitlar, token: Token | None, sozluk: Sozluk,

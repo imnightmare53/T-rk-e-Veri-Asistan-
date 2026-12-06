@@ -1,0 +1,10 @@
+{
+  "_aciklama": "Kapsam denetimi kuralları (nlu/kapsam.py, hata analizi KS 6, 2026-12-06). Hepsi Türkçe karaktersiz küçük harfle yazılır. 'degistiren_kokler': veriyi değiştiren fiiller; yalnız istek/emir biçiminde ('sil', 'silin', 'silebilir misin', 'siler misin', 'silmek istiyorum') durdurulur, 'kaç kayıt silindi' ve 'düzenlenen etkinlik sayısı' analiz sorusudur. 'istek_ekleri': kökten sonra gelebilecek istek/emir ekleri (düzenli ifade). 'atlanan_sonlar': yüklemi bulurken sondan atlanan soru ve nezaket kelimeleri. 'gelecek_kelimeleri': yazılışı tam olarak bu olan kelimeler; 'gelecek_baslari': bu harflerle başlayanlar. 'gelecek_donem_kelimeleri': 'gelecek' bunlardan biriyle (ay, yıl...) ya da cümle sonunda gelirse tahmin sorusudur. 'gelecek_zaman_disi': -ecek/-acak ile biten ama gelecek zaman olmayan adlar.",
+  "degistiren_kokler": ["sil", "kaldir", "degistir", "guncelle", "duzenle", "bosalt", "sifirla"],
+  "istek_ekleri": "y?(?:in|un|iniz|unuz|ebilir[a-z]*|abilir[a-z]*|elim|alim|sene|sana|meli|mali|mek|mak|ir|ur|er|ar|r|insin|unsun|ilsin|ulsun)",
+  "atlanan_sonlar": ["mi", "mu", "misin", "musun", "misiniz", "musunuz", "lutfen", "istiyorum", "isterim", "ister", "rica", "ederim", "edebilir", "ediyorum", "bana", "hemen", "simdi"],
+  "gelecek_kelimeleri": ["yarin", "yarina", "yarinki", "yarindan", "haftaya", "seneye", "gelecekte", "gelecekteki"],
+  "gelecek_baslari": ["onumuzdeki", "tahmin", "ongor", "ongoru", "kestirim"],
+  "gelecek_donem_kelimeleri": ["gun", "hafta", "ay", "yil", "sene", "donem", "ceyrek", "sezon"],
+  "gelecek_zaman_disi": ["icecek", "yiyecek", "giyecek", "kacak", "bicak"]
+}

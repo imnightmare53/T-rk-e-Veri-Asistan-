@@ -130,6 +130,9 @@ def alan_sozlugu() -> Sozluk:
 
     esanlam = json.loads((KAYNAKLAR / "esanlam.json").read_text(encoding="utf-8"))
     for karsilik, esler in esanlam.items():
+        kendisi = tuple(sutun_adi_kelimeleri(karsilik))
+        if len(kendisi) > 1:          # D5: "satış adedi" bütün olarak da aranır; yoksa "satış" tek başına
+            s.ifade_ekle(kendisi, Kayit(ESANLAM, karsilik))   # eş anlamlı olarak "satış tutarı"na giderdi
         for es in esler:
             kelimeler = tuple(sutun_adi_kelimeleri(es))     # tamlama kuralı: "satılan ürün sayısı" -> sayı
             if len(kelimeler) == 1:
@@ -177,6 +180,13 @@ def veri_sozlugu(profil: VeriProfili, ingilizce: bool = True) -> Sozluk:
             elif kelimeler:
                 s.ifade_ekle(tuple(kelimeler), kayit)   # "iç anadolu": parçaları tek başına eklenmez
     return alan.birlestir(s)
+
+
+@lru_cache(maxsize=1)
+def esanlam_gruplari() -> dict[str, tuple[str, ...]]:
+    """resources/esanlam.json: karşılık -> eş anlamlılar ("satış tutarı" -> ciro, gelir, ...)."""
+    veri = json.loads((KAYNAKLAR / "esanlam.json").read_text(encoding="utf-8"))
+    return {k: tuple(v) for k, v in veri.items() if not k.startswith("_")}
 
 
 @lru_cache(maxsize=1)

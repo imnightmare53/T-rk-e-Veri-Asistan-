@@ -1,0 +1,132 @@
+{
+  "_aciklama": "Eşik ifadelerindeki birim kelimeleri (Faz 1c, hata analizi 2026-12-06). '65 yaş üstü', '5 günden fazla', '100 bin TL'den fazla': birim, eşiğin hangi sütuna ait olduğunu gösterir. 'kelimeler': komutta geçen kök (Türkçe karaktersiz). 'sutun_parcalari': bu birimi taşıyan sütun adlarında aranan parçalar (Türkçe karaktersiz, parantez içi birimler dahil: 'Yatış Süresi (gün)', 'Tedavi Maliyeti (TL)'). Sütun yalnız ölçü sütunları arasında aranır; birden çok aday varsa komutta adı geçen seçilir.",
+  "birimler": {
+    "yas": {
+      "kelimeler": [
+        "yas"
+      ],
+      "sutun_parcalari": [
+        "yas",
+        "age"
+      ]
+    },
+    "gun": {
+      "kelimeler": [
+        "gun"
+      ],
+      "sutun_parcalari": [
+        "gun",
+        "day",
+        "sure"
+      ]
+    },
+    "saat": {
+      "kelimeler": [
+        "saat"
+      ],
+      "sutun_parcalari": [
+        "saat",
+        "hour"
+      ]
+    },
+    "para": {
+      "kelimeler": [
+        "tl",
+        "lira",
+        "try",
+        "dolar",
+        "usd",
+        "euro",
+        "avro"
+      ],
+      "sutun_parcalari": [
+        "tutar",
+        "maliyet",
+        "maas",
+        "ucret",
+        "fiyat",
+        "ciro",
+        "gelir",
+        "gider",
+        "tl",
+        "try",
+        "amount",
+        "price",
+        "cost",
+        "revenue",
+        "salary"
+      ]
+    },
+    "kisi": {
+      "kelimeler": [
+        "kisi",
+        "yolcu",
+        "ziyaretci"
+      ],
+      "sutun_parcalari": [
+        "kisi",
+        "yolcu",
+        "ziyaretci",
+        "passanger",
+        "passenger",
+        "visitor"
+      ]
+    },
+    "adet": {
+      "kelimeler": [
+        "adet",
+        "tane",
+        "cift",
+        "paket",
+        "kutu"
+      ],
+      "sutun_parcalari": [
+        "adet",
+        "aded",
+        "miktar",
+        "qty",
+        "quantity"
+      ]
+    },
+    "puan": {
+      "kelimeler": [
+        "puan"
+      ],
+      "sutun_parcalari": [
+        "puan",
+        "skor",
+        "score",
+        "rating"
+      ]
+    }
+  },
+  "_sayim_aciklama": "'kaç' sorusunun sayımı mı toplamı mı istediği (hata analizi KS 3). 'kaç adet satıldı', 'kaç yolcu': ardından adında bu parçalardan biri geçen bir ölçü sütunu geliyorsa toplam alınır; 'kaç satış yapıldı' (Satış Tutarı) sayımdır. 'genel_olcu_adlari': adı ne ölçtüğünü söylemeyen ölçüler (müze tablosundaki 'Değer'); tablodaki tek ölçü böyleyse 'kaç kişi/ziyaretçi/yolcu' onun toplamıdır.",
+  "sayim_sutunu_parcalari": [
+    "sayi",
+    "cnt",
+    "count",
+    "adet",
+    "aded",
+    "miktar",
+    "qty",
+    "quantity",
+    "kisi",
+    "yolcu",
+    "passanger",
+    "passenger",
+    "ziyaretci",
+    "visitor",
+    "abone"
+  ],
+  "genel_olcu_adlari": [
+    "deger",
+    "value",
+    "sayi",
+    "adet",
+    "miktar",
+    "toplam",
+    "total",
+    "count",
+    "olcum"
+  ]
+}

@@ -29,6 +29,7 @@ from nlu.case_roles import (
 from nlu.column_matcher import eslestir, komsu_ile_coz
 from nlu.explain import acikla
 from nlu.intent import Niyet, niyet_bul, sayim_kelimesi_mi
+from nlu.kapsam import kapsam_disi, ozel_adlar
 from nlu.normalizer import normalize
 from nlu.roles import Rol, SutunRolu, rolleri_belirle
 from nlu.schema import AnalizPlani, Filtre, Grafik, Islem, Periyot, Zaman
@@ -56,6 +57,7 @@ class Ayarlar:
     gecerlilik_denetimi: bool = True  # nlu/validator.py
     anlam: bool = True                # anlam modeli (nlu/anlam.py)
     ingilizce_sozluk: bool = True     # resources/ingilizce.json: İngilizce sütun adlarının Türkçesi (D4)
+    kapsam_denetimi: bool = True      # nlu/kapsam.py: veri değiştirme ve tahmin istekleri; bilinmeyen özel ad (D6)
 
 
 @dataclass
@@ -81,6 +83,7 @@ class Planlayici:
     def __init__(self, profil: VeriProfili, ayarlar: Ayarlar | None = None, anlam: AnlamModeli | None = None,
                  bugun: date | None = None) -> None:
         self.profil = profil
+        self._metinler: dict[str, list[tuple[str, str]]] | None = None
         self.ayarlar = ayarlar or Ayarlar()
         self.anlam = anlam if self.ayarlar.anlam else None
         self.bugun = bugun
@@ -96,11 +99,19 @@ class Planlayici:
         es = komsu_ile_coz(eslestir(t, self.sozluk, self.anlam))
         es = [e for e in es if not sayim_kelimesi_mi(e, t, es)]       # "kayıt sayısı": sütun değil (1e, 3a)
         zs = zaman_ifadeleri(t, self.bugun)
+        ad_filtreleri: list[Filtre] = []
+        ad_uyarilari: list[str] = []
+        if self.ayarlar.kapsam_denetimi:                   # D6: veri değiştirme / tahmin yanıtlanmaz
+            red = kapsam_disi(t, es)
+            if red is not None:
+                return PlanSonucu(None, anlasilmadi=True, mesaj=red.mesaj,
+                                  adimlar={"eslesmeler": es, "zamanlar": zs, "kapsam": red})
+            ad_filtreleri, ad_uyarilari = self._ozel_adlar(komut, t, es, zs)
         ip = rolleri_cikar(t, es, zs, self.roller, ekler_kullanilsin=self.ayarlar.hal_eki_rolleri)
         n = niyet_bul(t, es, ip, zs, self.olculer)
         adimlar = {"eslesmeler": es, "zamanlar": zs, "rol_ipuclari": ip, "niyet": n}
 
-        if not ip and n.kaynak == "varsayilan" and n.siralama is None:
+        if not ip and not ad_filtreleri and n.kaynak == "varsayilan" and n.siralama is None:
             return PlanSonucu(None, anlasilmadi=True, mesaj=self._anlasilmadi_mesaji(), adimlar=adimlar)
         if n.kaynak == "varsayilan" and n.islem is Islem.SAYIM and len(self.olculer) == 1:
             # İşlem ve ölçü söylenmedi ama tabloda tek ölçü var ("en çok ziyaret edilen 5 müze" -> Değer):
@@ -108,8 +119,13 @@ class Planlayici:
             n = replace(n, islem=Islem.TOPLAM, belirsiz=True, alternatifler=[Islem.ORTALAMA, Islem.SAYIM],
                         kanit="işlem belirtilmedi: tablodaki tek ölçünün toplamı alındı, seçenekler sunuluyor")
             adimlar["niyet"] = n
+        elif n.kac_genel_olcu and not any(r.rol == OLCU for r in ip):
+            # "2023'te kaç kişi ziyaret etti": satırlar müze-yıl, kişi sayısı Değer sütununda (D5)
+            n = replace(n, islem=Islem.TOPLAM, belirsiz=True, alternatifler=[Islem.SAYIM],
+                        kanit=f"'kaç' + kişi/adet: tablodaki tek ölçü ({next(iter(self.olculer))}) toplandı")
+            adimlar["niyet"] = n
 
-        kurulum = _Kurulum(self, t, es, ip, n)
+        kurulum = _Kurulum(self, t, es, ip, n, ad_filtreleri, ad_uyarilari)
         plan, secenekler = kurulum.kur()
         sonuc_plan = self._bitir(plan, n.istenen_grafik)
         alternatifler = []
@@ -131,6 +147,35 @@ class Planlayici:
         if uyari:
             plan.uyarilar.append(uyari)
         return plan
+
+    # --- D6: özel adlar (Karar 6b) --------------------------------------
+    def _ozel_adlar(self, komut, t, es, zs) -> tuple[list[Filtre], list[str]]:
+        """Eşleşmeyen özel adlar metin hücrelerinde aranır: tam olarak bulunursa filtre olur
+        ("Ahmet Yılmaz'ın maaşı" -> AdSoyad == 'Ahmet Yılmaz'); bulunamazsa komut durdurulmaz, uyarı verilir."""
+        filtreler, uyarilar = [], []
+        for ad in ozel_adlar(komut, t, es, zs):
+            anahtar = tr_kucuk_harf(ad.ad).strip()
+            tam = self._metin_dizini().get(anahtar, [])
+            if tam:
+                sutun, deger = tam[0]
+                filtreler.append(Filtre(sutun, "==", deger))
+                continue
+            benzer = sorted({d for k, kayitlar in self._metin_dizini().items() if anahtar in k.split()
+                             or (" " in anahtar and anahtar in k) for _, d in kayitlar})[:3]
+            ek = f" Benzer kayıtlar: {', '.join(benzer)}." if benzer else ""
+            uyarilar.append(f"'{ad.ad}' veride bulunamadı; bu kısıt dikkate alınmadı, sonuç bütün kayıtlar için.{ek}")
+        return filtreler, uyarilar
+
+    def _metin_dizini(self) -> dict[str, list[tuple[str, str]]]:
+        """Metin sütunlarındaki değerler (küçük harf) -> [(sütun, değer)]. İlk özel adda bir kez kurulur."""
+        if self._metinler is None:
+            self._metinler = {}
+            for ad, sp in self.profil.sutunlar.items():
+                if sp.tip != "metin":
+                    continue
+                for deger in self.profil.df[ad].dropna().astype(str).unique():
+                    self._metinler.setdefault(tr_kucuk_harf(deger).strip(), []).append((ad, deger))
+        return self._metinler
 
     def _anlasilmadi_mesaji(self) -> str:
         """Karar 3a: veriye göre 2-3 örnek komut. Ek uyumu gerektirmeyen kalıplar ("X bazında")."""
@@ -164,9 +209,11 @@ def _en_iyi(ipuclari: list[RolIpucu]) -> RolIpucu | None:
 
 
 class _Kurulum:
-    def __init__(self, pl: Planlayici, tokenler, eslesmeler, ipuclari: list[RolIpucu], niyet: Niyet) -> None:
+    def __init__(self, pl: Planlayici, tokenler, eslesmeler, ipuclari: list[RolIpucu], niyet: Niyet,
+                 ad_filtreleri: list[Filtre] | None = None, ad_uyarilari: list[str] | None = None) -> None:
         self.pl, self.t, self.es, self.ip, self.n = pl, tokenler, eslesmeler, ipuclari, niyet
-        self.uyarilar: list[str] = []
+        self.ad_filtreleri = ad_filtreleri or []
+        self.uyarilar: list[str] = list(ad_uyarilari or [])
         self.secenekler: list[tuple[str, AnalizPlani]] = []
         self.puanlar: list[float] = [niyet.guven]
 
@@ -189,7 +236,8 @@ class _Kurulum:
         if islem is Islem.EGILIM and zaman is None and not self._zaman_boyutu_mu(boyut):
             zaman, boyut = self._egilim_ekseni(tarih, boyut)
 
-        filtreler = self._zaman_filtreleri(tarih) + self._deger_filtreleri() + self._karsilastirmalar()
+        filtreler = (self._zaman_filtreleri(tarih) + self._deger_filtreleri() + self._karsilastirmalar()
+                     + self.ad_filtreleri)
         siralama = self.n.siralama
         if siralama and not boyut and not zaman:
             if siralama.n and olcu and islem in (OLCU_GEREKEN | {Islem.LISTE}):
@@ -225,6 +273,11 @@ class _Kurulum:
         return plan, self.secenekler
 
     # --- ölçü -----------------------------------------------------------
+    def _parca_olcusu(self) -> str | None:
+        """Fiilin söylediği ölçü: adında parçalardan biri geçen ilk ölçü sütunu (resources/fiil_olculeri.json)."""
+        sirali = sorted(self.pl.olculer, key=list(self.pl.roller).index)
+        return next((s for p in self.n.olcu_parcalari for s in sirali if p in ascii_katla(s)), None)
+
     def _olcu(self, islem: Islem) -> tuple[str | None, str | None, list[str]]:
         olculer = self.pl.olculer
         olcu_ip = self.roller(OLCU)
@@ -240,6 +293,8 @@ class _Kurulum:
             return y, x, []
         if islem is Islem.SAYIM:
             return None, None, []
+        if self.n.olcu_parcalari and not olcu_ip and (sutun := self._parca_olcusu()):   # "satılan" -> adet (D5)
+            return sutun, None, []
         en_iyi = _en_iyi(olcu_ip)
         if en_iyi is not None:
             self.puanlar.append(en_iyi.puan)

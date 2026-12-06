@@ -38,6 +38,13 @@ Türkçe açıklama → sonuç tablosu; grafik türü seçiliyor ama çizilmiyor
      paketinden taşındı, KS 1; büyük "I" düzeltmesi eklendi; ablasyon `--no-english`): 189 · 106 · 6, bozulan 0.
      Not: sözlük raylı sistem sütunlarına bakılarak başlatıldı; gerçek etkisi için görülmemiş, İngilizce adlı
      bir veri kümesi gerekir.
+   - D5 eş anlam ve "kaç" (dış paket KS 3): iki yönlü eş anlam ("ciro" -> tutar (₺)); "kaç adet/çift/yolcu"
+     ve sayılabilir ölçü + "sayısı" toplamdır; "satılan" adet ölçüsünü söyler (`fiil_olculeri.json`); "kaç kişi"
+     + tek adsız ölçü (Değer) toplamdır. Paketin hatası düzeltildi: eş anlam başlığı ("satış adedi") bütün
+     olarak aranır: 189 · 116 · 7, bozulan 0
+   - D6 kapsam denetimi (`nlu/kapsam.py`, dış paket KS 6; ablasyon `--no-scope`): veri değiştirme ("sil",
+     "güncelle") ve tahmin ("yarın", "önümüzdeki", "-ecek") istekleri durdurulur. Veride olmayan özel ad
+     **Karar 6b**: durdurulmaz, uyarıyla yanıtlanır (verideyse filtre olur): 189 · 118 · 7, bozulan 0
    Ölç → hata analizi → düzelt → tekrar ölç (bekleyen iyileştirmeler: "1000 üzeri", ay aralığı, iki yönlü eş
    anlam, İngilizce sütun adları, τ, TF-IDF sınıflandırıcı)
 4. Baseline B1–B3 + ablasyonlar → H1–H4 tabloları
