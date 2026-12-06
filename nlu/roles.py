@@ -46,6 +46,7 @@ class SutunRolu:
     ana: Rol
     yanlar: tuple[Rol, ...] = ()
     gerekce: str = ""
+    birim: str | None = None        # sayısal zaman sütununun birimi: "yil" | "ay" | "ceyrek" | "hafta" | "gun"
 
     def olabilir(self, rol: Rol) -> bool:
         return rol == self.ana or rol in self.yanlar
@@ -93,7 +94,7 @@ def sutun_rolu(p: SutunProfili, ad_ipuclari_kullanilsin: bool = True) -> SutunRo
             birim = ipucu["zaman"].get(k)
             if birim and _aralikta(p, birim):
                 return SutunRolu(Rol.ZAMAN, (Rol.BOYUT,),
-                                 f"adında '{k}' var, değerler {_BIRIM_ADI[birim]} aralığında")
+                                 f"adında '{k}' var, değerler {_BIRIM_ADI[birim]} aralığında", birim)
 
     # 3. kimlik
     kimlik_kelimesi = next((k for k in kelimeler if k in ipucu["kimlik"]), None)

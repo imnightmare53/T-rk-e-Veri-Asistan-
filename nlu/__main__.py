@@ -21,7 +21,7 @@ from nlu.case_roles import DEGER_FILTRESI, KARSILASTIRMA, PERIYOT_ROLU, olcu_sut
 from nlu.column_matcher import eslestir
 from nlu.intent import niyet_bul
 from nlu.normalizer import ISLEV, SAYI, normalize
-from nlu.planner import Ayarlar, planla
+from nlu.planner import Ayarlar, Planlayici
 from nlu.roles import SutunRolu, rolleri_belirle
 from nlu.schema import AnalizPlani
 from nlu.sozluk import Sozluk, veri_sozlugu
@@ -103,16 +103,21 @@ def _cozumleme_yazdir(komut: str, sozluk: Sozluk, anlam=None, roller: dict[str, 
     print()
 
 
-def _isle(komut: str, df, ayarlar: Ayarlar) -> None:
-    try:
-        sonuc = planla(komut, df, ayarlar)
-    except NotImplementedError as e:
-        print(f"[henüz hazır değil] {e}")
+def _isle(komut: str, planlayici: Planlayici) -> None:
+    sonuc = planlayici.planla(komut)
+    if sonuc.anlasilmadi:
+        print(sonuc.mesaj)
         return
-    for ad, deger in sonuc.adimlar.items():
-        print(f"[{ad}] {deger}")
-    _plani_calistir(sonuc.plan, df)
-    # Faz 1f sonrası: açıklama + seçilen grafik türü
+    plan = sonuc.plan
+    print(f"[Açıklama] {sonuc.aciklama}")
+    print(f"[Grafik] {plan.grafik.value} · güven {plan.guven:.2f}")
+    for u in plan.uyarilar:
+        print("[Uyarı]", u)
+    if sonuc.alternatifler:
+        print("[Bunu mu demek istediniz?]")
+        for i, s in enumerate(sonuc.alternatifler, 1):
+            print(f"  {i}. {s.etiket}: {s.aciklama}")
+    _plani_calistir(plan, planlayici.profil.df)
 
 
 def _plan_oku(deger: str) -> AnalizPlani:
@@ -171,6 +176,7 @@ def main(argv: list[str] | None = None) -> int:
         hal_eki_rolleri=not a.no_case_roles,
         rol_tespiti=not a.no_roles,
         gecerlilik_denetimi=not a.no_validator,
+        anlam=not a.no_anlam,
     )
     try:
         yuklenen = yukle(a.veri)
@@ -206,24 +212,24 @@ def main(argv: list[str] | None = None) -> int:
             return 1
         _plani_calistir(plan, df)
         return 0
-    sozluk = veri_sozlugu(profil)
     anlam = None
-    if a.cozumle and not a.no_anlam:
+    if not a.no_anlam:
         from nlu.anlam import MODEL_DOSYASI, anlam_modeli
         anlam = anlam_modeli()
         if anlam is None:
             print(f"[Uyarı] Anlam modeli yok ({MODEL_DOSYASI}); yalnız kurallarla eşleştiriliyor. "
                   "Üretmek için: python -m eval.anlam.kur")
+    planlayici = Planlayici(profil, ayarlar, anlam)
     if a.komut:
         if a.cozumle:
-            _cozumleme_yazdir(a.komut, sozluk, anlam, roller, not a.no_case_roles)
-        _isle(a.komut, df, ayarlar)
+            _cozumleme_yazdir(a.komut, planlayici.sozluk, anlam, planlayici.roller, not a.no_case_roles)
+        _isle(a.komut, planlayici)
         return 0
     print("Komut girin (çıkmak için boş satır):")
     while komut := input("> ").strip():
         if a.cozumle:
-            _cozumleme_yazdir(komut, sozluk, anlam, roller, not a.no_case_roles)
-        _isle(komut, df, ayarlar)
+            _cozumleme_yazdir(komut, planlayici.sozluk, anlam, planlayici.roller, not a.no_case_roles)
+        _isle(komut, planlayici)
     return 0
 
 

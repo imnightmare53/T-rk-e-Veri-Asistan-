@@ -287,29 +287,38 @@ modeli özgün katkıyı ortadan kaldırır.
 - [x] Grafik türü açıkça söylenmişse ("pasta grafikte", "çizgi ile") yakala → `Niyet.istenen_grafik` (plana 1f yazar)
 
 #### 1f. Plan üretimi, geçerlilik, açıklama (Hafta 5–6) — İG-8, İG-10
-- [ ] `planner.py`: tüm parçaları JSON plana birleştir
-- [ ] `validator.py` kuralları:
-  - kategorik/kimlik sütunun ortalaması/toplamı alınamaz → sayım öner
-  - eğilim istendi ama zaman sütunu yok → uyarı
-  - pasta grafik + 12'den fazla kategori → sütun grafiğe düşür
-  - filtre değeri sütunda yok → en yakın değeri öner
-  - zaman filtresi verinin tarih aralığının dışında ("bu yıl" = 2026, veri 2024'te bitiyor) → boş sonuç yerine
-    açıklayıcı uyarı: "Verideki tarihler 01.2024–12.2024; 2026 yılına ait kayıt yok"
-  - hedef sütun sayısal "Yıl" sütunuysa tarih aralığı/sınırı yıl sayısına çevrilir (arasi [2023, 2024])
-- [ ] `explain.py`: "Bölgeye göre gruplandı, satış tutarı toplandı, 2024 yılı filtrelendi."
-- [ ] `chart_selector.py` (kurallı, Mackinlay tarzı):
+- [x] `planner.py` (2026-12-06; `tests/test_planner.py`): `Planlayici` veri başına bir kez kurulur, `planla(komut)`
+      → plan + açıklama + "Bunu mu demek istediniz?" seçenekleri. Her rol için en yüksek puanlı ipucu. Kararlar:
+      1a birden çok tarih sütunu: adı geçen, yoksa ilki + diğerleri seçenek · 2a mantıksız plan otomatik düzeltilir
+      + uyarı · 3a anlaşılmayan komut: plan yok, "Komutu anlayamadım" + veriye göre örnek komutlar · 4a tarih
+      sütunu yoksa "yıllık / yıllara göre" sayısal Yıl sütunu boyut (grafik çizgi). Ek: işlem ve ölçü söylenmemiş,
+      tabloda tek ölçü var → seçenekli toplam; "tarihe göre" → zaman ekseni; gruplamasız "ilk N" → liste
+      Geliştirici komutları (satis.jsonl) tam plan 11/11 (ayar için kullanıldı, ölçüm değil)
+- [x] `validator.py` kuralları (kopya döndürür, uyarı ekler):
+  - kategorik/kimlik sütunun ortalaması/toplamı → sayım (sütun boyut olur)
+  - ölçü gereken işlemde ölçü yok → sayım; dağılımda sütun yok → sayım
+  - ilişki için iki sayısal sütun yok → dağılım / sayım
+  - eğilim istendi ama zaman sütunu yok → toplam + uyarı (sayısal Yıl boyutsa ona göre)
+  - liste sıralaması için ölçü yok → sıralama kaldırılır
+  - zaman filtresi verinin tarih aralığının dışında → uyarı (tarih ve sayısal Yıl sütunlarında)
+- [x] Sayısal "Yıl" sütununa tarih aralığı/sınırı yıl sayısına çevrilir (arasi [2023, 2024], ">= 2023"): planner
+- [ ] Filtre değeri sütunda yok → en yakın değeri öner (değerler veriden geldiği için şimdilik gerekmiyor;
+      arayüzden elle düzenlemede gerekecek)
+- [x] `explain.py`: "2024 yılı, Şehir = İstanbul filtrelendi; Bölge sütununa ve aylara göre Satış Tutarı toplandı."
+      (sütun adları ekli çekim yerine "X sütununa göre": ASCII/İngilizce adlarda ek uyumu güvenilmez)
+- [x] `chart_selector.py` (kurallı, Mackinlay tarzı); istenen grafik önce, pasta en çok 8 dilim:
 
 | İşlem / roller | Grafik |
 |---|---|
-| boyut + ölçü toplam/ortalama | sütun |
-| zaman + ölçü (eğilim) | çizgi |
-| boyut payı, ≤ 6–8 kategori | pasta |
+| boyut + ölçü toplam/ortalama/sayım | sütun |
+| zaman sütunu ya da sayısal zaman boyutu (Yıl) + ölçü | çizgi (sıralanmışsa sütun) |
+| boyut payı | pasta (yalnız istenirse; "pay" kelimesiyle otomatik seçim: Faz 3) |
 | ölçü + ölçü (`iliski`: olcu2 → X, olcu → Y) | dağılım |
-| tek ölçü dağılımı | histogram |
+| tek ölçü dağılımı / kategorik dağılım | histogram / sütun |
 | tek sayı sonucu | sayı kartı |
-| ilk N / liste | tablo veya yatay sütun |
+| liste | tablo |
 
-**K2'nin erken sürümü:** `python -m nlu "Bölgelere göre toplam satışları göster" veri.csv` komut satırından doğru plan + sonuç üretiyor.
+**K2'nin erken sürümü:** ✅ `python -m nlu veri.csv "Bölgelere göre toplam satışları göster"` komut satırından plan + açıklama + sonuç üretiyor (2026-12-06).
 
 ---
 

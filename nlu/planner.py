@@ -1,32 +1,379 @@
-"""Komut anlama hattını birleştirir: komut + veri -> AnalizPlani.
+"""Komut anlama hattını birleştirir: komut + veri profili -> AnalizPlani (Faz 1f).
+
+    normalize (1a) -> sütun eşleştirme (1b) -> zaman ifadeleri -> hâl eki rolleri (1c) -> işlem (1e)
+    -> plan kurma (burada) -> geçerlilik denetimi (validator) -> grafik seçimi (viz) -> açıklama (explain)
+
+Plan kurma: her rol için en yüksek puanlı ipucu seçilir (eşitlikte komutta önce geçen). Seçilmeyen ama
+anlamlı yorumlar "Bunu mu demek istediniz?" seçenekleri olarak döner (İG-12).
+
+Kararlar (Faz 1f):
+    1a  birden çok tarih sütunu: komutta adı geçen; geçmiyorsa ilki, diğerleri seçenek
+    2a  mantıksız plan otomatik düzeltilir + uyarı (nlu/validator.py)
+    3a  komut anlaşılmazsa plan yok: "Komutu anlayamadım" + veriye göre örnek komutlar
+    4a  tarih sütunu yoksa "yıllık / yıllara göre": sayısal Yıl sütunu boyut olur (grafik çizgi)
 
 Her bileşen ablasyon için ayrı ayrı kapatılabilir (Ayarlar).
 """
 from __future__ import annotations
 
-from dataclasses import dataclass, field
-from typing import Any
+import copy
+from dataclasses import dataclass, field, replace
+from datetime import date
+from typing import TYPE_CHECKING, Any
 
-import pandas as pd
+from nlu.case_roles import (
+    BOYUT, DEGER_FILTRESI, KARSILASTIRMA, OLCU, PERIYOT_ROLU, ZAMAN_FILTRESI, RolIpucu,
+    olcu_sutunlari, rolleri_cikar,
+)
+from nlu.column_matcher import eslestir
+from nlu.explain import acikla
+from nlu.intent import Niyet, niyet_bul, sayim_kelimesi_mi
+from nlu.normalizer import normalize
+from nlu.roles import Rol, SutunRolu, rolleri_belirle
+from nlu.schema import AnalizPlani, Filtre, Grafik, Islem, Periyot, Zaman
+from nlu.sozluk import veri_sozlugu
+from nlu.validator import OLCU_GEREKEN, denetle
+from nlu.zaman import zaman_ifadeleri
+from viz.chart_selector import grafik_sec
 
-from nlu.schema import AnalizPlani
+if TYPE_CHECKING:
+    from data.profiler import VeriProfili
+    from nlu.anlam import AnlamModeli
+
+_PERIYOT_ADI = {"gun": "günlük", "hafta": "haftalık", "ay": "aylık", "ceyrek": "çeyreklik", "yil": "yıllık"}
 
 
 @dataclass
 class Ayarlar:
-    normalizasyon: bool = True
+    normalizasyon: bool = True        # (ablasyonu Faz 2'de: ek ayırmasız eşleştirme = B2)
     hal_eki_rolleri: bool = True      # Katkı 1 (nlu/case_roles.py)
-    rol_tespiti: bool = True
-    gecerlilik_denetimi: bool = True
+    rol_tespiti: bool = True          # Faz 1d ad ipuçları (nlu/roles.py)
+    gecerlilik_denetimi: bool = True  # nlu/validator.py
+    anlam: bool = True                # anlam modeli (nlu/anlam.py)
+
+
+@dataclass
+class Secenek:
+    etiket: str                       # "ortalama", "ölçü: Satış Adedi", "tarih sütunu: Taburcu Tarihi"
+    plan: AnalizPlani
+    aciklama: str
 
 
 @dataclass
 class PlanSonucu:
-    """Plan + ara adımlar (CLI'de ve hata analizinde gösterilir)."""
-    plan: AnalizPlani
-    adimlar: dict[str, Any] = field(default_factory=dict)
-    alternatifler: list[AnalizPlani] = field(default_factory=list)
+    plan: AnalizPlani | None          # anlaşılmadıysa None (Karar 3a)
+    aciklama: str = ""
+    alternatifler: list[Secenek] = field(default_factory=list)
+    anlasilmadi: bool = False
+    mesaj: str = ""                   # anlaşılmadıysa kullanıcıya gösterilecek metin
+    adimlar: dict[str, Any] = field(default_factory=dict)   # ara sonuçlar (CLI ve hata analizi)
 
 
-def planla(komut: str, df: pd.DataFrame, ayarlar: Ayarlar | None = None) -> PlanSonucu:
-    raise NotImplementedError("nlu.planner.planla henüz yazılmadı (Faz 1f)")
+class Planlayici:
+    """Bir veri kümesi için bir kez kurulur (sözlük, sütun rolleri), her komut için planla() çağrılır."""
+
+    def __init__(self, profil: VeriProfili, ayarlar: Ayarlar | None = None, anlam: AnlamModeli | None = None,
+                 bugun: date | None = None) -> None:
+        self.profil = profil
+        self.ayarlar = ayarlar or Ayarlar()
+        self.anlam = anlam if self.ayarlar.anlam else None
+        self.bugun = bugun
+        self.sozluk = veri_sozlugu(profil)
+        self.roller: dict[str, SutunRolu] = rolleri_belirle(profil.sutunlar, self.ayarlar.rol_tespiti)
+        self.olculer = olcu_sutunlari(self.roller)
+        self.tarih_sutunlari = [ad for ad, r in self.roller.items()
+                                if r.ana is Rol.ZAMAN and profil.sutunlar[ad].tip == "tarih"]
+
+    # ------------------------------------------------------------------
+    def planla(self, komut: str) -> PlanSonucu:
+        t = normalize(komut, self.sozluk).tokenler
+        es = eslestir(t, self.sozluk, self.anlam)
+        es = [e for e in es if not sayim_kelimesi_mi(e, t, es)]       # "kayıt sayısı": sütun değil (1e, 3a)
+        zs = zaman_ifadeleri(t, self.bugun)
+        ip = rolleri_cikar(t, es, zs, self.roller, ekler_kullanilsin=self.ayarlar.hal_eki_rolleri)
+        n = niyet_bul(t, es, ip, zs, self.olculer)
+        adimlar = {"eslesmeler": es, "zamanlar": zs, "rol_ipuclari": ip, "niyet": n}
+
+        if not ip and n.kaynak == "varsayilan" and n.siralama is None:
+            return PlanSonucu(None, anlasilmadi=True, mesaj=self._anlasilmadi_mesaji(), adimlar=adimlar)
+        if n.kaynak == "varsayilan" and n.islem is Islem.SAYIM and len(self.olculer) == 1:
+            # İşlem ve ölçü söylenmedi ama tabloda tek ölçü var ("en çok ziyaret edilen 5 müze" -> Değer):
+            # Karar 1b gibi seçenekli toplam; ölçü, tek ölçü kuralıyla bağlanır (Karar 4a)
+            n = replace(n, islem=Islem.TOPLAM, belirsiz=True, alternatifler=[Islem.ORTALAMA, Islem.SAYIM],
+                        kanit="işlem belirtilmedi: tablodaki tek ölçünün toplamı alındı, seçenekler sunuluyor")
+            adimlar["niyet"] = n
+
+        kurulum = _Kurulum(self, t, es, ip, n)
+        plan, secenekler = kurulum.kur()
+        sonuc_plan = self._bitir(plan, n.istenen_grafik)
+        alternatifler = []
+        gorulen = {sonuc_plan.to_json()}
+        for etiket, p in secenekler:
+            p = self._bitir(p, n.istenen_grafik)
+            if p.to_json() not in gorulen:
+                gorulen.add(p.to_json())
+                alternatifler.append(Secenek(etiket, p, acikla(p)))
+        return PlanSonucu(sonuc_plan, acikla(sonuc_plan), alternatifler, adimlar=adimlar)
+
+    # ------------------------------------------------------------------
+    def _bitir(self, plan: AnalizPlani, istenen: Grafik | None) -> AnalizPlani:
+        """Geçerlilik denetimi + grafik seçimi."""
+        if self.ayarlar.gecerlilik_denetimi:
+            plan = denetle(plan, self.roller, self.profil)
+        kategori = self.profil.sutunlar[plan.boyut].benzersiz_sayi if plan.boyut in self.profil.sutunlar else None
+        plan.grafik, uyari = grafik_sec(plan, self.roller, kategori, istenen)
+        if uyari:
+            plan.uyarilar.append(uyari)
+        return plan
+
+    def _anlasilmadi_mesaji(self) -> str:
+        """Karar 3a: veriye göre 2-3 örnek komut. Ek uyumu gerektirmeyen kalıplar ("X bazında")."""
+        boyut = next((ad for ad, r in self.roller.items() if r.ana is Rol.BOYUT), None)
+        olcu = next(iter(sorted(self.olculer, key=list(self.roller).index)), None)
+        ornekler = []
+        if boyut and olcu:
+            ornekler.append(f"{boyut} bazında toplam {olcu}")
+        if olcu:
+            ornekler.append(f"ortalama {olcu}")
+            if self.tarih_sutunlari:
+                ornekler.append(f"aylık toplam {olcu}")
+        if boyut:
+            ornekler.append(f"{boyut} bazında kayıt sayısı")
+        satirlar = ["Komutu anlayamadım: veride buna karşılık gelen bir sütun ya da işlem bulamadım."]
+        if ornekler:
+            satirlar.append("Örnek komutlar: " + " · ".join(f"\"{o}\"" for o in ornekler[:3]))
+        return "\n".join(satirlar)
+
+
+def planla(komut: str, profil: VeriProfili, ayarlar: Ayarlar | None = None,
+           anlam: AnlamModeli | None = None) -> PlanSonucu:
+    return Planlayici(profil, ayarlar, anlam).planla(komut)
+
+
+# ---------------------------------------------------------------------------
+# Plan kurma
+# ---------------------------------------------------------------------------
+def _en_iyi(ipuclari: list[RolIpucu]) -> RolIpucu | None:
+    return min(ipuclari, key=lambda r: (-r.puan, r.bas), default=None)
+
+
+class _Kurulum:
+    def __init__(self, pl: Planlayici, tokenler, eslesmeler, ipuclari: list[RolIpucu], niyet: Niyet) -> None:
+        self.pl, self.t, self.es, self.ip, self.n = pl, tokenler, eslesmeler, ipuclari, niyet
+        self.uyarilar: list[str] = []
+        self.secenekler: list[tuple[str, AnalizPlani]] = []
+        self.puanlar: list[float] = [niyet.guven]
+
+    def roller(self, *adlar: str) -> list[RolIpucu]:
+        return [r for r in self.ip if r.rol in adlar]
+
+    def kur(self) -> tuple[AnalizPlani, list[tuple[str, AnalizPlani]]]:
+        islem = self.n.islem
+        olcu, olcu2, olcu_secenekleri = self._olcu(islem)
+        boyut, zaman_boyutu = self._boyut(islem, {olcu, olcu2})
+        tarih, tarih_secenekleri = self._tarih_sutunu()
+        zaman = None
+        if zaman_boyutu:                                   # "tarihe göre": boyut değil, zaman ekseni
+            periyot = self._periyot()
+            zaman = Zaman(zaman_boyutu, Periyot(periyot) if periyot else self._onerilen_periyot(zaman_boyutu))
+            tarih = zaman_boyutu
+        periyot_secenegi = None
+        if self._periyot() and zaman is None:
+            zaman, boyut, periyot_secenegi = self._periyot_gruplamasi(self._periyot(), tarih, boyut)
+        if islem is Islem.EGILIM and zaman is None and not self._zaman_boyutu_mu(boyut):
+            zaman, boyut = self._egilim_ekseni(tarih, boyut)
+
+        filtreler = self._zaman_filtreleri(tarih) + self._deger_filtreleri() + self._karsilastirmalar()
+        siralama = self.n.siralama
+        if siralama and not boyut and not zaman:
+            if siralama.n and olcu and islem in (OLCU_GEREKEN | {Islem.LISTE}):
+                islem = Islem.LISTE                        # "satış tutarı en yüksek ilk 10": satırlar
+            elif islem is not Islem.LISTE:
+                siralama = None                            # tek sayının sıralaması olmaz
+
+        plan = AnalizPlani(islem, olcu, olcu2, boyut, zaman, filtreler, siralama,
+                           guven=round(min(self.puanlar), 2), uyarilar=list(self.uyarilar))
+
+        # Seçenekler (İG-12)
+        if self.n.belirsiz:
+            for alt in self.n.alternatifler:
+                p = copy.deepcopy(plan)
+                p.islem = alt
+                if alt is Islem.SAYIM:
+                    p.olcu = None
+                self.secenekler.append((alt.value, p))
+        for sutun in olcu_secenekleri:
+            p = copy.deepcopy(plan)
+            p.olcu = sutun
+            self.secenekler.append((f"ölçü: {sutun}", p))
+        for sutun in tarih_secenekleri if (plan.zaman or self._tarih_filtresi_var(plan, tarih)) else []:
+            p = copy.deepcopy(plan)
+            if p.zaman and p.zaman.sutun == tarih:
+                p.zaman = Zaman(sutun, p.zaman.periyot)
+            p.filtreler = [Filtre(sutun, f.op, f.deger) if f.sutun == tarih else f for f in p.filtreler]
+            self.secenekler.append((f"tarih sütunu: {sutun}", p))
+        if periyot_secenegi:
+            p = copy.deepcopy(plan)
+            p.boyut = periyot_secenegi
+            self.secenekler.append((f"gruplama: {periyot_secenegi}", p))
+        return plan, self.secenekler
+
+    # --- ölçü -----------------------------------------------------------
+    def _olcu(self, islem: Islem) -> tuple[str | None, str | None, list[str]]:
+        olculer = self.pl.olculer
+        olcu_ip = self.roller(OLCU)
+        if islem is Islem.ILISKI:
+            sayisal = sorted(olcu_ip + [r for r in self.roller(BOYUT) if r.sutun in olculer], key=lambda r: r.bas)
+            sutunlar = list(dict.fromkeys(r.sutun for r in sayisal))
+            if len(sutunlar) < 2:
+                return (sutunlar[0] if sutunlar else None), None, []
+            gore = next((r.sutun for r in sayisal if r.rol == BOYUT), None)   # "adedine göre": X ekseni
+            x = gore or sutunlar[0]
+            y = next(s for s in sutunlar if s != x)
+            self.puanlar += [r.puan for r in sayisal if r.sutun in (x, y)]
+            return y, x, []
+        if islem is Islem.SAYIM:
+            return None, None, []
+        en_iyi = _en_iyi(olcu_ip)
+        if en_iyi is not None:
+            self.puanlar.append(en_iyi.puan)
+            secenekler = [r.sutun for r in olcu_ip if r.sutun != en_iyi.sutun]
+            eslesme = next((e for e in self.es if (e.bas, e.bit) == (en_iyi.bas, en_iyi.bit)), None)
+            if eslesme is not None and eslesme.belirsiz:
+                secenekler += [a.sutun for a in eslesme.alternatifler if a.deger is None and a.sutun in olculer]
+            return en_iyi.sutun, None, list(dict.fromkeys(s for s in secenekler if s != en_iyi.sutun))
+        if islem in OLCU_GEREKEN:
+            # "kliniklerin ortalaması": ölçü yerine kategorik sütun; geçerlilik denetimi sayıma çevirir (2a)
+            tamlayan = next((r for r in self.roller(BOYUT) if "tamlayan" in r.kanit), None)
+            if tamlayan is not None:
+                return tamlayan.sutun, None, []
+            if len(olculer) == 1:
+                tek = next(iter(olculer))
+                self.uyarilar.append(f"Ölçü belirtilmedi; tablodaki tek sayısal sütun {tek} kullanıldı.")
+                return tek, None, []
+            return None, None, sorted(olculer, key=list(self.pl.roller).index)[:4]
+        if islem is Islem.DAGILIM and not self.roller(BOYUT) and len(olculer) == 1:
+            return next(iter(olculer)), None, []
+        return None, None, []
+
+    # --- boyut ----------------------------------------------------------
+    def _boyut(self, islem: Islem, kullanilan: set[str | None]) -> tuple[str | None, str | None]:
+        """(boyut, zaman_boyutu): boyut bir tarih sütunuysa ("tarihe göre") zaman ekseni olur."""
+        adaylar = [r for r in self.roller(BOYUT) if r.sutun not in kullanilan]
+        en_iyi = _en_iyi(adaylar)
+        if en_iyi is None:
+            return None, None
+        self.puanlar.append(en_iyi.puan)
+        if en_iyi.sutun in self.pl.tarih_sutunlari:
+            return None, en_iyi.sutun
+        return en_iyi.sutun, None
+
+    def _zaman_boyutu_mu(self, sutun: str | None) -> bool:
+        return sutun is not None and self.pl.roller[sutun].ana is Rol.ZAMAN
+
+    # --- zaman ----------------------------------------------------------
+    def _periyot(self) -> str | None:
+        r = next(iter(self.roller(PERIYOT_ROLU)), None)
+        return r.deger if r else None
+
+    def _onerilen_periyot(self, sutun: str) -> Periyot:
+        oneri = self.pl.profil.sutunlar[sutun].istatistik.get("onerilen_periyot")
+        try:
+            return Periyot(oneri)
+        except ValueError:
+            return Periyot.AY
+
+    def _tarih_sutunu(self) -> tuple[str | None, list[str]]:
+        """Karar 1a: komutta adı geçen tarih sütunu; yoksa ilki, diğerleri seçenek."""
+        tarihler = self.pl.tarih_sutunlari
+        if not tarihler:
+            return None, []
+        adi_gecen = next((e.sutun for e in self.es if e.deger is None and e.sutun in tarihler), None)
+        if adi_gecen:
+            return adi_gecen, []
+        return tarihler[0], tarihler[1:]
+
+    def _sayisal_zaman(self, birim: str) -> str | None:
+        return next((ad for ad, r in self.pl.roller.items()
+                     if r.ana is Rol.ZAMAN and r.birim == birim and self.pl.profil.sutunlar[ad].tip == "sayisal"), None)
+
+    def _periyot_gruplamasi(self, periyot: str, tarih: str | None,
+                            boyut: str | None) -> tuple[Zaman | None, str | None, str | None]:
+        """(zaman, boyut, seçenek olarak önerilecek boyut). Karar 4a: tarih yoksa sayısal Yıl/Ay sütunu boyut."""
+        if tarih:
+            return Zaman(tarih, Periyot(periyot)), boyut, None
+        sutun = self._sayisal_zaman(periyot)
+        if sutun is None:
+            self.uyarilar.append(f"Veride tarih sütunu yok; {_PERIYOT_ADI[periyot]} gruplama yapılamadı.")
+            return None, boyut, None
+        if boyut is None or boyut == sutun:
+            return None, sutun, None
+        self.uyarilar.append(f"Tarih sütunu yok; {_PERIYOT_ADI[periyot]} gruplama için {sutun} sütunu da "
+                             f"seçenek olarak sunuldu.")
+        return None, boyut, sutun
+
+    def _egilim_ekseni(self, tarih: str | None, boyut: str | None) -> tuple[Zaman | None, str | None]:
+        if tarih:
+            return Zaman(tarih, self._onerilen_periyot(tarih)), boyut
+        sutun = self._sayisal_zaman("yil") or self._sayisal_zaman("ay")
+        if sutun and boyut is None:
+            return None, sutun
+        return None, boyut
+
+    def _zaman_filtreleri(self, tarih: str | None) -> list[Filtre]:
+        filtreler = []
+        for r in self.roller(ZAMAN_FILTRESI):
+            self.puanlar.append(r.puan)
+            for op, deger in r.zaman.kosullar:
+                f = self._zaman_filtresi(op, deger, tarih)
+                if f is None:
+                    self.uyarilar.append(f"'{r.ifade}' için uygun zaman sütunu bulunamadı; bu filtre uygulanmadı.")
+                else:
+                    filtreler.append(f)
+        return filtreler
+
+    def _zaman_filtresi(self, op: str, deger, tarih: str | None) -> Filtre | None:
+        if tarih:
+            return Filtre(tarih, op, deger)
+        yil = self._sayisal_zaman("yil")
+        if op == "yil==" and yil:
+            return Filtre(yil, "yil==", int(deger))
+        if op == "ay==" and (ay := self._sayisal_zaman("ay")):
+            return Filtre(ay, "==", int(deger))
+        if yil is None:
+            return None
+        # Sayısal Yıl sütunu: tarih aralığı/sınırı yıl sayısına çevrilir (ROADMAP 1f)
+        if op == "arasi":
+            a, b = (date.fromisoformat(str(d)[:10]) for d in deger)
+            return Filtre(yil, "arasi", [a.year, b.year])
+        if op in (">=", ">", "<", "<="):
+            d = date.fromisoformat(str(deger)[:10])
+            if op == ">=":
+                return Filtre(yil, ">=", d.year if (d.month, d.day) == (1, 1) else d.year + 1)
+            if op == "<":
+                return Filtre(yil, "<", d.year if (d.month, d.day) == (1, 1) else d.year + 1)
+            return Filtre(yil, op, d.year)
+        return None
+
+    def _tarih_filtresi_var(self, plan: AnalizPlani, tarih: str | None) -> bool:
+        return tarih is not None and any(f.sutun == tarih for f in plan.filtreler)
+
+    # --- değer ve karşılaştırma filtreleri -------------------------------
+    def _deger_filtreleri(self) -> list[Filtre]:
+        gruplar: dict[str, list] = {}
+        for r in self.roller(DEGER_FILTRESI):
+            self.puanlar.append(r.puan)
+            if r.deger not in gruplar.setdefault(r.sutun, []):
+                gruplar[r.sutun].append(r.deger)
+        return [Filtre(s, "==", d[0]) if len(d) == 1 else Filtre(s, "in", d) for s, d in gruplar.items()]
+
+    def _karsilastirmalar(self) -> list[Filtre]:
+        filtreler = []
+        for r in self.roller(KARSILASTIRMA):
+            if r.sutun is None:
+                self.uyarilar.append(f"'{r.ifade}' hangi sütun için anlaşılamadı; bu filtre uygulanmadı.")
+                continue
+            self.puanlar.append(r.puan)
+            deger = int(r.deger) if isinstance(r.deger, float) and r.deger == int(r.deger) else r.deger
+            filtreler.append(Filtre(r.sutun, r.op, deger))
+        return filtreler
