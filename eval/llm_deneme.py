@@ -29,8 +29,8 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--cikti", type=Path, help="komut başına ayrıntının yazılacağı klasör")
     p.add_argument("--en-fazla", type=int, default=0, help="ilk N komut (0: hepsi)")
     a = p.parse_args(argv)
-    if any("kilitli" in d.name.lower() for d in a.dosyalar):
-        print("Kilitli küme bu betikle ölçülmez.", file=sys.stderr)
+    if any(("kilitli" in d.name.lower() or "taze" in d.name.lower()) for d in a.dosyalar):
+        print("Kilitli küme ve taze tur bu betikle ölçülmez (komut başına çıktı yazar).", file=sys.stderr)
         return 2
 
     model = YerelModel()

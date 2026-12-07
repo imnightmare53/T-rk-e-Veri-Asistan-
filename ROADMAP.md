@@ -154,6 +154,17 @@ Türkçe açıklama → sonuç tablosu; grafik türü seçiliyor ama çizilmiyor
      kademeli düzende denetim açık / kapalı (hâl eki denetimi Katkı 1'in kanıtı buradan gelir). "İlk 2'de doğru"
      kullanıcının doğru seçeneği seçtiğini varsayar, raporda yazılır. Turdan sonra yapılan düzeltmeler o turun
      sayılarını değiştirmez (sayılar dondurulmuş commit'le alınır).
+   - **Taze tur dosyası (karar 2026-12-07):** veri `eval/datasets/taze/` klasörüne, komutlar ve etiketler
+     `eval/commands/taze_tur.jsonl`'e (geliştirme kümeleriyle aynı JSONL biçimi: `veri` = "taze/<dosya>",
+     `komut`, `beklenen_plan`; isteğe bağlı `anlamamali`, `belirsiz` + `alternatif_planlar`). Etiketleri kullanıcı
+     yazar, sistem komutları görmeden; düz Türkçe beklenen sonuç ayrı tutulabilir, plana çevirme sistem
+     çalışmadan önce yapılır (`python -m nlu <veri> --plan '{...}'` ile denetlenir). Geliştirici (Claude) bu
+     dosyaları açmaz: okumaz, yazdırmaz, aramalara katmaz (`eval/datasets/taze/` ve `taze*` arama dışı).
+     Ölçüm yalnız `--taze-tur` bayrağıyla çalışır (adında "taze" geçen dosya bayraksız reddedilir;
+     `run_experiments --hatalar` ve `llm_deneme` taze dosyada çalışmaz): ekrana yalnız özet tablolar, komut başına
+     ham kayıt `eval/results/<tarih>_taze_tur/` klasörüne yazılır ve tur kapanıp sayılar kaydedilene kadar
+     geliştirici tarafından açılmaz. Tur kapandıktan sonra hata analizi yapılabilir (2. dönem işi); o andan
+     itibaren küme "görülmüş" sayılır.
    - **Reddetme eşiği (Grup 5, karar 2026-12-07):** açıklanamayan kelime eşiği, maliyeti en düşük olan seçilir:
      yanlış cevap 2, cevaplanabilir komutu reddetmek 1, doğru cevap ve anlamamalıyı reddetmek 0 (anlamamalıya cevap
      yanlış sayılır). Kademeli sistemin tamamıyla (Grup 5, 2, 3 bittikten sonra) geliştirme kümelerinde (elle +

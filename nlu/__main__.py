@@ -197,7 +197,9 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--plan", help="NLU olmadan çalıştırılacak plan: .json dosyası ya da JSON metni")
     p.add_argument("--genis-kalsin", action="store_true",
                    help="geniş tabloyu (yıllar sütun adı) uzun biçime çevirme")
-    p.add_argument("--no-anlam", action="store_true", help="anlam modeli olmadan, yalnız kurallarla eşleştir")
+    p.add_argument("--anlam", action="store_true",
+                   help="anlam modelini de kullan (varsayılan kapalı; taze turda ablasyon satırı)")
+    p.add_argument("--no-anlam", action="store_true", help=argparse.SUPPRESS)   # eski bayrak: varsayılan zaten
     p.add_argument("--no-normalize", action="store_true")
     p.add_argument("--no-case-roles", action="store_true")
     p.add_argument("--no-roles", action="store_true")
@@ -220,7 +222,7 @@ def main(argv: list[str] | None = None) -> int:
         hal_eki_rolleri=not a.no_case_roles,
         rol_tespiti=not a.no_roles,
         gecerlilik_denetimi=not a.no_validator,
-        anlam=not a.no_anlam,
+        anlam=a.anlam and not a.no_anlam,
         ingilizce_sozluk=not a.no_english,
         kapsam_denetimi=not a.no_scope,
         siniflandirici=not a.no_classifier,
@@ -261,7 +263,7 @@ def main(argv: list[str] | None = None) -> int:
         _plani_calistir(plan, df)
         return 0
     anlam = None
-    if not a.no_anlam:
+    if a.anlam and not a.no_anlam:
         from nlu.anlam import MODEL_DOSYASI, anlam_modeli
         anlam = anlam_modeli()
         if anlam is None:

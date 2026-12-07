@@ -188,7 +188,9 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--hatalar", action="store_true", help="yanlış komutları listele")
     p.add_argument("--cikti", type=Path, help="raporu Markdown dosyasına da yaz")
     p.add_argument("--bugun", type=date.fromisoformat, help="göreli tarihler için gün (YYYY-AA-GG)")
-    p.add_argument("--no-anlam", action="store_true")
+    p.add_argument("--anlam", action="store_true",
+                   help="anlam modelini aç (varsayılan kapalı; taze turda önceden ilan edilmiş ablasyon)")
+    p.add_argument("--no-anlam", action="store_true", help=argparse.SUPPRESS)   # eski bayrak: varsayılan zaten
     p.add_argument("--no-case-roles", action="store_true")
     p.add_argument("--no-roles", action="store_true")
     p.add_argument("--no-validator", action="store_true")
@@ -199,10 +201,18 @@ def main(argv: list[str] | None = None) -> int:
                    help="B3 baseline: işlemi yalnız sınıflandırıcı belirler, geçerlilik denetimi yok")
     p.add_argument("--b1", action="store_true",
                    help="B1 baseline: anahtar kelimeye dayalı basit kural sistemi (nlu/ kullanılmaz)")
+    p.add_argument("--taze-tur", action="store_true",
+                   help="taze tur dosyası (adında 'taze'): yalnız özet; komut listesi (--hatalar) verilmez")
     p.add_argument("--kilitli-olcum", action="store_true",
                    help="kilitli kümeyi ölç (dönem sonunda BİR KEZ; sonuç değiştirilmeden raporlanır)")
     a = p.parse_args(argv)
+    a.anlam = a.anlam and not a.no_anlam
 
+    taze = [d for d in a.dosyalar if "taze" in d.name.lower()]
+    if taze and (not a.taze_tur or a.hatalar):
+        print("Taze tur dosyası yalnız --taze-tur ile ve --hatalar olmadan ölçülür (komutlar ekrana yazılmaz; "
+              "ROADMAP 'Taze tur dosyası').", file=sys.stderr)
+        return 2
     kilitli = [d for d in a.dosyalar if "kilitli" in d.name.lower()]
     if kilitli and not a.kilitli_olcum:
         print(f"Kilitli küme ({', '.join(map(str, kilitli))}) yalnız --kilitli-olcum ile ölçülür "
@@ -210,13 +220,13 @@ def main(argv: list[str] | None = None) -> int:
         return 2
 
     ayarlar = Ayarlar(hal_eki_rolleri=not a.no_case_roles, rol_tespiti=not a.no_roles,
-                      gecerlilik_denetimi=not a.no_validator, anlam=not a.no_anlam,
+                      gecerlilik_denetimi=not a.no_validator, anlam=a.anlam,
                       ingilizce_sozluk=not a.no_english, kapsam_denetimi=not a.no_scope,
                       siniflandirici=not a.no_classifier, yalniz_siniflandirici=a.b3)
     if a.b3:
         ayarlar.gecerlilik_denetimi = False
     anlam = None
-    if not a.no_anlam and not a.b1:
+    if a.anlam and not a.b1:
         from nlu.anlam import anlam_modeli
         anlam = anlam_modeli()
         if anlam is None:
@@ -226,13 +236,14 @@ def main(argv: list[str] | None = None) -> int:
 
     ornekler = [o for d in a.dosyalar for o in ornekleri_oku(d)]
     sonuclar = [c.degerlendir(o) for o in ornekler]
-    kapali = [ad for ad, deger in (("--no-anlam", a.no_anlam), ("--no-case-roles", a.no_case_roles),
+    kapali = [ad for ad, deger in (("--no-case-roles", a.no_case_roles),
                                    ("--no-roles", a.no_roles), ("--no-validator", a.no_validator),
                                    ("--no-english", a.no_english),
                                    ("--no-scope", a.no_scope), ("--no-classifier", a.no_classifier),
                                    ("--b3", a.b3), ("--b1", a.b1)) if deger]
     baslik = (f"Ölçüm: {', '.join(d.name for d in a.dosyalar)} · {len(ornekler)} komut · bugün={bugun}"
-              + (f" · kapalı: {' '.join(kapali)}" if kapali else " · tam sistem"))
+              + (f" · kapalı: {' '.join(kapali)}" if kapali else " · tam sistem")
+              + (" · anlam modeli AÇIK (ablasyon)" if a.anlam else ""))
     metin = rapor(ozetle(sonuclar), baslik)
     if (k := kirilim(sonuclar)):
         metin += "\n\n" + k

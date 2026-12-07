@@ -1,8 +1,7 @@
 # Donan sürüm (taze turdan önce)
 
-**Durum: TASLAK.** Etiket (`dondurma-2026-12-07`) aşağıdaki iki açık madde kapanınca konur:
-1. Sanal kullanıcı akışı yazılıp geliştirme kümesinde denenmeli; o da donan sürümün parçasıdır.
-2. Anlam modeli kararı (aşağıda "Yapılandırma").
+**Durum: TASLAK.** Sanal kullanıcı akışı ve anlam modeli kararı kapandı (aşağıda). Etiket
+(`dondurma-2026-12-07`) taze tur ölçüm betiği de yazılıp geliştirme kümesinde denenince konur (açık madde).
 
 Etiketten sonra `nlu/`, `data/`, `resources/`, `eval/` (ölçüm ve sanal kullanıcı kodu dahil) ve aşağıdaki dosyalar
 taze tur bitene kadar değişmez. Doğrulama (taze turdan hemen önce):
@@ -21,9 +20,12 @@ taze tur bitene kadar değişmez. Doğrulama (taze turdan hemen önce):
   yazılır). Taze turda bütün eşiklerin eğrisi (yok, ≤0…≤5) raporlanır; ana sayı ≤3 ile verilir.
 - Kademeli: `KademeliPlanlayici`, `KademeAyarlari()` varsayılanları (bütün denetimler açık); kural planı yoksa
   model çağrılmaz; kapsam reddi modele gitmez.
-- **Açık karar: anlam modeli.** `Ayarlar.anlam` varsayılanı açık (`models/anlam_tr.npz`), ama eşik seçimi ve
-  381 komutluk kademeli ölçüm `anlam=False` ile yapıldı (ablasyonda geliştirme kümesinde katkısı yoktu:
-  %92,9 / %92,9). Taze turda hangisinin ölçüleceği etiketten önce seçilir.
+- **Anlam modeli kapalı** (karar 2026-12-07): `Ayarlar.anlam = False` varsayılan; eşik seçimi ve ölçümler bu
+  ayarla yapıldı, ölçülen ve sunulan sistem aynı. Ana sayılar `anlam=False` ile verilir.
+- **Önceden ilan edilmiş ablasyon:** taze turda `anlam=True` satırı da ölçülür (`--anlam`, `models/anlam_tr.npz`,
+  özeti `eval/dondurma.json`'da) ve sonucu ne olursa olsun raporlanır. Gerekçe: anlam modeli kuralların
+  tanımadığı kelimelerde yarar; geliştirme kümesinde katkısı yoktu (%92,9 / %92,9), çünkü kurallar o kümenin
+  kelimelerini zaten tanıyor. Taze turdaki yeni kelimelerde farklı çıkabilir.
 
 ## Yerel dil modeli
 | | |
@@ -59,6 +61,19 @@ sabit `random_state`), `eval/datasets/` (13 veri dosyası), `models/*.npz` (git 
 - Ölçülecek satırlar ROADMAP "Taze tur ölçüm planı"nda; "ilk 2'de doğru" kullanıcının doğru seçeneği seçtiğini
   varsayar, sanal kullanıcı akışı bunu ayrıca ölçer.
 
-## Sanal kullanıcı akışı
-Açık (tasarım onayı bekleniyor). Yazılıp geliştirme kümesinde denendikten sonra bu dosyaya eklenir ve etiketle
-birlikte donar; taze tur sonuçları görüldükten sonra değiştirilmez.
+## Sanal kullanıcı akışı (`eval/sanal_kullanici.py`, karar 2026-12-07)
+- Her veri dosyası bir oturum; komutlar dosya sırasıyla; seçimler sisteme bildirilir (tarih sütunu hafızası
+  sonraki komutları etkiler).
+- **Soru engelleyici değil:** sistem ilk planı çalıştırıp sonucu gösterir, seçenekleri ve görünümleri altına
+  koyar (`nlu/__main__.py` `_isle`). İlk plan doğruysa 0 tık, doğru olan bir seçenekse 1 tık. Plan yoksa
+  (anlaşılmadı) yalnız seçenekler gösterilir, cevap için seçim gerekir. `--engelleyici` satırı: arayüz soruyu
+  cevaptan önce sorsaydı, seçenek sunulan her komutta ilk plan doğru olsa da 1 tık sayılırdı; bu da raporlanır.
+- **Politika a (gerçekçi, ANA SAYI):** kullanıcı yalnız ilk 2 öğeye bakar (ana plan + ilk seçenek/görünüm).
+  **Politika b (bilge, ÜST SINIR):** bütün listeye bakar.
+- Anlaşılmayan / kısmi komut yeniden yazılmaz, kısmi sonuç istenmez: cevapsız. Anlamamalı: plan da seçenek de
+  yoksa doğru red.
+- Model cevapları istem özetiyle ham kayda yazılır; `--kayittan` sunucusuz aynı sonucu verir (geliştirme
+  kümesinde denendi: aynı).
+- Geliştirme kümesi (381, `eval/results/2026-12-07_sanal_kullanici/`): kademeli a = b: 0 tıkta 349, 1 tıkta 7,
+  doğru 356/364, yanlış 7, cevapsız 1, anlamamalı red 15/17, toplam 7 tık; engelleyici olsaydı 0 tıkta 337,
+  19 tık. Hafıza hiç devreye girmedi: geliştirme kümesindeki tarih sorularında ilk plan zaten doğruydu.

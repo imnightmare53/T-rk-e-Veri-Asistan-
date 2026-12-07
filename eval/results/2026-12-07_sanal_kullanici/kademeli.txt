@@ -1,0 +1,5 @@
+Sanal kullanıcı · 381 komut · 13 oturum · kademeli · soru engelleyici değil
+| politika | doğru (0 tık) | doğru (1 tık) | doğru toplam | yanlış cevap | cevapsız | anlamamalı doğru red | toplam tık | hafızanın kaldırdığı tarih sorusu |
+|---|---|---|---|---|---|---|---|---|
+| a (gerçekçi, ana sayı) | 349 | 7 | 356/364 (%97.8) | 7 | 1 | 15/17 | 7 | 0 |
+| b (bilge, üst sınır) | 349 | 7 | 356/364 (%97.8) | 7 | 1 | 15/17 | 7 | 0 |

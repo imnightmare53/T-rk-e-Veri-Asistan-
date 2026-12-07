@@ -92,7 +92,9 @@ class Ayarlar:
     hal_eki_rolleri: bool = True      # Katkı 1 (nlu/case_roles.py)
     rol_tespiti: bool = True          # Faz 1d ad ipuçları (nlu/roles.py)
     gecerlilik_denetimi: bool = True  # nlu/validator.py
-    anlam: bool = True                # anlam modeli (nlu/anlam.py)
+    anlam: bool = False               # anlam modeli (nlu/anlam.py). Kapalı (karar 2026-12-07): eşik ve ölçümler
+                                      # böyle yapıldı, ölçülen ve sunulan sistem aynı; açık hâli taze turda
+                                      # önceden ilan edilmiş ablasyon (DONDURMA.md)
     ingilizce_sozluk: bool = True     # resources/ingilizce.json: İngilizce sütun adlarının Türkçesi (D4)
     kapsam_denetimi: bool = True      # nlu/kapsam.py: veri değiştirme ve tahmin istekleri; bilinmeyen özel ad (D6)
     siniflandirici: bool = True       # nlu/siniflandirici.py: kural işlem bulamazsa öğrenilmiş tahmin (melez yol)
