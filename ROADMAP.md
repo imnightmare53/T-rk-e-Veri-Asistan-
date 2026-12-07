@@ -117,8 +117,13 @@ Türkçe açıklama → sonuç tablosu; grafik türü seçiliyor ama çizilmiyor
      = ana plan + ilk seçenek ya da görünüm. 381 komut: soru 13, alternatif 43, ilk 2'de doğru 361 -> 361;
      belirsiz etiketli komutlardan soru ya da alternatif sunulan 14 -> 14. Etiketler değişmedi
    - **Dondurmadan önce (karar 2026-12-07):** sunum senaryosunda bellek ölçümü (Gemma sunucusu + Streamlit +
-     tarayıcı aynı anda; 16 GB makinede arka plan işleri bellek yetersizliğinden iki kez kapatıldı). Sığmazsa
-     seçenekler: bağlam 4096'nın altı, Qwen yedeği (`--qwen`), tarayıcı sekmelerini kapatmak
+     tarayıcı aynı anda; 16 GB makinede arka plan işleri bellek yetersizliğinden iki kez kapatıldı). Ölçüldü
+     (2026-12-07, `eval/results/2026-12-07_kademeli381/bellek*.csv`, kademeli ölçüm sürerken): GPU 3,3/6 GB
+     (model tamamen GPU'da), llama-server 2,6–3,2 GB çalışan / 4,5 GB ayrılmış, Streamlit (taslak) ~0,1 GB,
+     Chrome (23 süreç, diğer sekmeler dahil) 1,9–3,4 GB, boş RAM 0,3–2,2 GB, ayrılmış bellek 27,9–29,6 / 30,7 GB
+     sınır: sığıyor ama pay dar. Bağlam 4096'nın altına inemez (en uzun istem 2709 + cevap 400 jeton). Arayüz
+     Faz 3'te bitince ölçüm tekrarlanır. **Sunum günü listesi:** tarayıcıda yalnız uygulama sekmesi; `mysqld`
+     kapalı (~0,6 GB); Claude ve diğer uygulamalar kapalı; sığmazsa yedek `python -m nlu.model_sunucu --qwen`
    Ölç → hata analizi → düzelt → tekrar ölç (bekleyen iyileştirmeler: "1000 üzeri", ay aralığı, iki yönlü eş
    anlam, İngilizce sütun adları, τ, TF-IDF sınıflandırıcı)
 4. Baseline B1–B3 + ablasyonlar → H1–H4 tabloları
@@ -139,6 +144,10 @@ Türkçe açıklama → sonuç tablosu; grafik türü seçiliyor ama çizilmiyor
      (`python -m nlu.model_sunucu`) çağrılır, kural planı ilk plan kalır, modelin farklı planı denetimlerden
      geçerse seçenek olur; sunucu yoksa yalnız kurallar. Model seçimi: `eval/results/2026-12-07_model_secimi/OZET.md`.
      Geliştirme kümesinde elenen sorular Katkı 1'e kanıt sayılmaz (kurallar ve istem bu kümeye bakılarak yazıldı).
+     Karar 2026-12-07: kurallar hiç plan bulamadıysa model çağrılmaz. 381 komutluk ilk tam ölçümde
+     (`eval/results/2026-12-07_kademeli381/`) bu yolla sunulan 7 model seçeneğinin hepsi anlamamalı komutlardaydı
+     ("merhaba", "asdfgh"; şemaya bağlı model her girdiye plan uydurur), yararlı 6 seçeneğin hepsinde kural planı
+     vardı. Kural bu ölçüme bakılarak seçildi; geliştirme verisinde kanıt sayılmaz
    - **Taze tur ölçüm planı (karar 2026-12-07):** rapora girecek her şey (kalan hata grupları 5, 2, 3 dahil) bitince
      sistem dondurulur (commit), sonra sanal kullanıcı akışı ve taze tur. Taze turda ölçülecek satırlar: yalnız
      kurallar · yalnız model · kademeli; modele giden komutlarda "önce kural" ve "önce model" sıraları ayrı;
@@ -151,6 +160,10 @@ Türkçe açıklama → sonuç tablosu; grafik türü seçiliyor ama çizilmiyor
      kullanıcı) bir kez seçilir, taze turdan önce sabitlenir; seçilen eşikte "eksik cevap"a düşen doğru kural planı
      sayısı raporlanır. Taze turda kapsama, cevaplananda doğruluk ve anlamamalı reddi ayrı raporlanır. Ön ölçüm
      (yalnız kurallar, 190 komut): ≤0 maliyet 69 (43 doğru plan düşer) · ≤1 47 (8) · **≤2 46 (1)** · ≤3 49.
+     Kademeli sistemin tamamıyla (2026-12-07, `eval/results/2026-12-07_kademeli381/esik.txt`, elle + kullanıcı,
+     190 komut): eşiksiz 34 · ≤0 67 (46 doğru plan düşer) · ≤1 36 (8) · ≤2 34 (1) · **≤3 33 (0)** · ≤4 34. Fark
+     tek komuttan ("bahşiş bırakma eğilimindedir": 4 açıklanamayan kelime, ilk plan zaten yanlış): eşik geliştirme
+     kümesinde neredeyse etkisiz. ≤3'te kapsama 172/173, cevaplananda doğruluk %91,9, anlamamalıya cevap 2
    - **Karar 2026-12-07:** kısmi plan kendiliğinden çalıştırılmaz; istenirse "sorunun tamamı değil" uyarısıyla
      gösterilir ve ölçümde cevaplanmamış sayılır. "X-Y arası" (yer çifti) için şema değişmez: X→Y ilk plan, Y→X
      seçenek, "her iki yön" kısmen anlaşıldı (geliştirme kümelerinde 381 komutta 1 kez geçiyor).

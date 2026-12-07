@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "C:\Users\Tunahan\AppData\Local\Temp\claude\s\497151479428\scratchpad\kademeli_ozet.py", line 9, in <module>
+    kural = json.load(open(S / "o2_sonra.json", encoding="utf-8"))           # yalnız kurallar (bugünkü kod)
+                      ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'eval\\results\\2026-12-07_kademeli381\\o2_sonra.json'

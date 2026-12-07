@@ -1,9 +1,10 @@
 """Kademeli planlama: önce kurallar, gerekince yerel model (K3b, karar 2026-12-07).
 
-    Kurallar planı kurar. Planın açıklayamadığı kelime varsa (ya da plan kurulamadıysa) model çağrılır; model
-    zengin girdiyi (kuralların çözümlemesi) görür. Kuralların planı ilk plan olarak kalır; modelin planı farklıysa
-    ve aşağıdaki denetimlerden geçerse SEÇENEK olarak eklenir (kullanıcıya soru). Kural planı yoksa modelin planı
-    yine çalıştırılmaz, "bunu mu demek istediniz" seçeneği olur (anlamamalı komutlarda model de bir plan uydurur).
+    Kurallar planı kurar. Planın açıklayamadığı kelime varsa model çağrılır; model zengin girdiyi (kuralların
+    çözümlemesi) görür. Kuralların planı ilk plan olarak kalır; modelin planı farklıysa ve aşağıdaki denetimlerden
+    geçerse SEÇENEK olarak eklenir (kullanıcıya soru). Kurallar hiç plan bulamadıysa ("merhaba", "asdfgh") model
+    çağrılmaz (karar 2026-12-07): şemaya bağlı model her girdiye bir plan uydurur; 381 komutta bu yolla sunulan
+    7 seçeneğin hepsi anlamamalı komutlardaydı, yararlı 6 seçeneğin hepsinde kural planı vardı.
 
 Modelin planı seçenek olarak sunulmaz:
     ayni_plan        kuralların planıyla aynı
@@ -106,9 +107,9 @@ def elenme_nedenleri(pl: Planlayici, kural: PlanSonucu, model: AnalizPlani, komu
 def modele_gider(kural: PlanSonucu) -> bool:
     """Kapsam reddi (veri değiştirme, tahmin, şemanın ifade edemediği yapı) modele gitmez: model de bir plan
     uydurur ("satışları sil" -> toplam satış)."""
-    if "kapsam" in kural.adimlar:
+    if "kapsam" in kural.adimlar or kural.plan is None:   # plan yok: anlaşılmadı / kısmen anlaşıldı
         return False
-    return kural.plan is None or bool(kural.aciklanamayan)
+    return bool(kural.aciklanamayan)
 
 
 class KademeliPlanlayici:

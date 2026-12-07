@@ -46,6 +46,31 @@ def _model_plani(pl, veri, komut, plan, ayar=None):
     return elenme_nedenleri(p, kural, AnalizPlani.from_dict({**temel, **plan}), komut, ayar)
 
 
+# --- kural planı yoksa modele gidilmez (karar 2026-12-07) --------------------
+@pytest.mark.parametrize("veri,komut", [
+    ("satis.csv", "merhaba"), ("satis.csv", "asdfgh"), ("satis.csv", "bana bir şiir yaz"),
+    ("sentetik_okul.csv", "merhaba"), ("sentetik_okul.csv", "hava nasıl"),
+])
+def test_kural_plani_yoksa_model_cagrilmaz(pl, veri, komut):
+    m = SahteModel({"islem": "sayim"})
+    s = KademeliPlanlayici(pl(veri), m).planla(komut)
+    assert m.cagri == 0 and s.plan is None and s.alternatifler == []
+    assert s.adimlar["kademe"].yol == "yalniz_kural"
+
+
+@pytest.mark.parametrize("komut,model_plani", [
+    ("Kadın ve erkek çalışanların ortalama maaşı", {"islem": "ortalama", "olcu": "BrutMaas", "boyut": "Cinsiyet"}),
+    ("Yıllara göre işe alınan personel sayısı", {"zaman": {"sutun": "IseGirisTarihi", "periyot": "yil"}}),
+])
+def test_kural_plani_varsa_yararli_model_secenegi_korunur(pl, komut, model_plani):
+    m = SahteModel(model_plani)
+    s = KademeliPlanlayici(pl("sentetik_ik.xlsx"), m).planla(komut)
+    assert m.cagri == 1 and s.alternatifler[0].etiket == MODEL_ETIKETI
+    beklenen = AnalizPlani.from_dict({"islem": "sayim", **model_plani})
+    assert (s.alternatifler[0].plan.islem, s.alternatifler[0].plan.boyut, s.alternatifler[0].plan.zaman) == (
+        beklenen.islem, beklenen.boyut, beklenen.zaman)
+
+
 # --- sunucu yoksa yalnız kurallar ------------------------------------------
 def test_sunucu_kapaliysa_kurallar_doner(pl):
     k = KademeliPlanlayici(pl("sentetik_hastane.csv"), YerelModel("http://127.0.0.1:9", zaman_asimi=1))

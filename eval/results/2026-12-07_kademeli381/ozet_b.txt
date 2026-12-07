@@ -1,0 +1,51 @@
+
+## kademeli, tamamı (n=381; cevaplanmalı 364, anlamamalı 17)
+ilk planda doğru: 349  ilk 2'de doğru: 356
+anlamamalı doğru reddedildi: 11/17
+soru: 23  (model seçeneği: 12)  alternatif: 43  kısmi teklif: 4
+gereksiz soru (ilk plan doğru, belirsiz değil): 9  (model seçeneği olan: 2)
+model seçeneği yararlı (kural ✗, model ✓): 6; gereksiz (kural ✓): 2
+yol: {'yalniz_kural': 318, 'model_ayni': 37, 'model_elendi': 14, 'model_secenek': 12}
+elenme: {'ayni_plan': 37, 'hal_eki_zaman': 2, 'hal_eki_esik': 1, 'tablo_ayni': 4, 'toplanabilirlik': 7}
+
+## sablon (n=191; cevaplanmalı 191, anlamamalı 0)
+ilk planda doğru: 191  ilk 2'de doğru: 191
+anlamamalı doğru reddedildi: 0/0
+soru: 4  (model seçeneği: 0)  alternatif: 0  kısmi teklif: 0
+gereksiz soru (ilk plan doğru, belirsiz değil): 4  (model seçeneği olan: 0)
+model seçeneği yararlı (kural ✗, model ✓): 0; gereksiz (kural ✓): 0
+yol: {'yalniz_kural': 185, 'model_ayni': 6}
+elenme: {'ayni_plan': 6}
+
+## elle (n=163; cevaplanmalı 151, anlamamalı 12)
+ilk planda doğru: 142  ilk 2'de doğru: 147
+anlamamalı doğru reddedildi: 11/12
+soru: 11  (model seçeneği: 7)  alternatif: 36  kısmi teklif: 0
+gereksiz soru (ilk plan doğru, belirsiz değil): 3  (model seçeneği olan: 1)
+model seçeneği yararlı (kural ✗, model ✓): 5; gereksiz (kural ✓): 1
+yol: {'yalniz_kural': 119, 'model_ayni': 28, 'model_elendi': 9, 'model_secenek': 7}
+elenme: {'ayni_plan': 28, 'hal_eki_zaman': 2, 'hal_eki_esik': 1, 'tablo_ayni': 2, 'toplanabilirlik': 4}
+
+## kullanici (n=27; cevaplanmalı 22, anlamamalı 5)
+ilk planda doğru: 16  ilk 2'de doğru: 18
+anlamamalı doğru reddedildi: 0/5
+soru: 8  (model seçeneği: 5)  alternatif: 7  kısmi teklif: 4
+gereksiz soru (ilk plan doğru, belirsiz değil): 2  (model seçeneği olan: 1)
+model seçeneği yararlı (kural ✗, model ✓): 1; gereksiz (kural ✓): 1
+yol: {'yalniz_kural': 14, 'model_elendi': 5, 'model_secenek': 5, 'model_ayni': 3}
+elenme: {'toplanabilirlik': 3, 'ayni_plan': 3, 'tablo_ayni': 2}
+
+## yalnız kural -> kademeli
+ilk: 360 -> 360  ilk2: 361 -> 367  soru: 13 -> 23
+  elle:Kadın ve erkek çalışanların ortalama maaşı: ilk False->False ilk2 False->True yol=model_secenek []
+  elle:Yıllara göre işe alınan personel sayısı: ilk False->False ilk2 False->True yol=model_secenek []
+  elle:Doğum yılına göre çalışan sayısı: ilk False->False ilk2 False->True yol=model_secenek []
+  elle:Müzelerin ortalama yıllık ziyaretçisi: ilk False->False ilk2 False->True yol=model_secenek []
+  elle:İade edilen ayakkabıların markalara göre sayısı: ilk False->False ilk2 False->True yol=model_secenek []
+  kullanici: ısınma türü doğalgaz olup 25 yaş üzerindeki ev kayıtlarını görüntüle.: ilk False->False ilk2 False->True yol=model_secenek []
+
+modele giden ve anlamamalı: [("Ahmet Yılmaz'ın maaşı ne kadar", 'model_secenek'), ('teslim süresi belli olmayan kaargo kayıtlarını lis', 'model_secenek')]
+
+model çağrısı: 63 komut, süre medyan 2.7s, en çok 4.2s
+istem jeton en çok: 2709
+model_yok: []
