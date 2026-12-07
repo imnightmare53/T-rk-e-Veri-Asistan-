@@ -82,6 +82,10 @@ OLUMSUZ_FIIL = re.compile(r"(m[ae](y[ae]n|mis|dik|di|z)|[ae]m[ae](y[ae]n|mis|di|
 _PERIYOT_ADI = {"gun": "günlük", "hafta": "haftalık", "ay": "aylık", "ceyrek": "çeyreklik", "yil": "yıllık"}
 
 
+RED_ESIGI = 3   # karar 2026-12-07: maliyet ölçütü (yanlış 2, gereksiz red 1), kademeli sistem, elle + kullanıcı.
+                # Geliştirme kümesinde neredeyse etkisiz: eşiksiz maliyet 34, ≤3 33 (fark tek komut)
+
+
 @dataclass
 class Ayarlar:
     normalizasyon: bool = True        # (ablasyonu Faz 2'de: ek ayırmasız eşleştirme = B2)
@@ -93,8 +97,9 @@ class Ayarlar:
     kapsam_denetimi: bool = True      # nlu/kapsam.py: veri değiştirme ve tahmin istekleri; bilinmeyen özel ad (D6)
     siniflandirici: bool = True       # nlu/siniflandirici.py: kural işlem bulamazsa öğrenilmiş tahmin (melez yol)
     yalniz_siniflandirici: bool = False  # B3: işlemi her zaman sınıflandırıcı belirler
-    red_esigi: int | None = None      # Grup 5 katman 1: açıklanamayan kelime bu sayıyı geçerse kısmen anlaşıldı
-                                      # (None: kapalı; eşik geliştirme kümelerinde maliyetle seçilir, ROADMAP)
+    red_esigi: int | None = RED_ESIGI  # Grup 5 katman 1: açıklanamayan kelime bu sayıyı geçerse kısmen anlaşıldı
+                                      # (None: kapalı, eşik eğrisi için). Sabit 3: maliyet ölçütüyle seçildi,
+                                      # dondurmayla sabitlendi (ROADMAP, DONDURMA.md)
 
 
 TARIH_ETIKETI = "tarih sütunu: "

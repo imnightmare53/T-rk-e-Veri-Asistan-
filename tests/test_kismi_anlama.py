@@ -99,3 +99,23 @@ def test_kapsam_reddinde_model_cagrilmaz(pl, veri, komut):
     _SahteModel.cagri = 0
     s = KademeliPlanlayici(pl(veri), _SahteModel()).planla(komut)
     assert _SahteModel.cagri == 0 and s.plan is None and not s.alternatifler
+
+
+# --- sabit eşik (dondurma 2026-12-07) ----------------------------------------
+def test_varsayilan_red_esigi_3():
+    from nlu.planner import RED_ESIGI
+    assert RED_ESIGI == 3 and Ayarlar().red_esigi == 3
+
+
+@pytest.mark.parametrize("veri,komut,reddedilir", [
+    # 4 açıklanamayan kelime ("müşteriler", "dah", "bırakma", "eğilimindedir"): eşik 3'ü geçer
+    ("gorulmemis_kafe.csv", "müşteriler hangi ödeme yönteminde dah çok bahşiş bırakma eğilimindedir.", True),
+    # 3 açıklanamayan kelime ("kişi", "ziyaret", "etmiş"): eşikte kalır, cevaplanır
+    ("ibb_muze_ziyaretci.xlsx", "Kemal Sunal Müzesini kaç kişi ziyaret etmiş", False),
+])
+def test_esik_3_siniri(veri, komut, reddedilir):
+    p = Planlayici(profille(duzenle(yukle(KOK / "eval" / "datasets" / veri).df).df), Ayarlar(anlam=False))
+    s = p.planla(komut)
+    assert (s.plan is None) is reddedilir
+    kapali = Planlayici(p.profil, Ayarlar(anlam=False, red_esigi=None)).planla(komut)
+    assert kapali.plan is not None                       # eşik kapalıyken (eğri için) ikisi de cevaplanır

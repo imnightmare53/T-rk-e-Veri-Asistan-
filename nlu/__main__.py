@@ -21,7 +21,7 @@ from nlu.case_roles import DEGER_FILTRESI, KARSILASTIRMA, PERIYOT_ROLU, olcu_sut
 from nlu.column_matcher import eslestir
 from nlu.intent import niyet_bul
 from nlu.normalizer import ISLEV, SAYI, normalize
-from nlu.planner import Ayarlar, Planlayici
+from nlu.planner import RED_ESIGI, Ayarlar, Planlayici
 from nlu.roles import SutunRolu, rolleri_belirle
 from nlu.schema import AnalizPlani
 from nlu.sozluk import Sozluk, veri_sozlugu
@@ -210,8 +210,9 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--model", action="store_true",
                    help="kademeli: kuralların açıklayamadığı kelime varsa yerel dil modeline de sor "
                         "(sunucu: python -m nlu.model_sunucu; yoksa yalnız kurallar)")
-    p.add_argument("--red-esigi", type=int, default=None,
-                   help="açıklanamayan kelime sayısı bunu geçerse kısmen anlaşıldı (varsayılan: kapalı)")
+    p.add_argument("--red-esigi", type=int, default=RED_ESIGI,
+                   help=f"açıklanamayan kelime sayısı bunu geçerse kısmen anlaşıldı (varsayılan {RED_ESIGI}; "
+                        "-1: kapalı)")
     a = p.parse_args(argv)
 
     ayarlar = Ayarlar(
@@ -223,7 +224,7 @@ def main(argv: list[str] | None = None) -> int:
         ingilizce_sozluk=not a.no_english,
         kapsam_denetimi=not a.no_scope,
         siniflandirici=not a.no_classifier,
-        red_esigi=a.red_esigi,
+        red_esigi=None if a.red_esigi < 0 else a.red_esigi,
     )
     try:
         yuklenen = yukle(a.veri)
