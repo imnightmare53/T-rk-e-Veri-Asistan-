@@ -12,7 +12,10 @@ Model bilgisayarda llama.cpp sunucusuyla çalışır (bulut yok). Veri dışarı
   zengin_girdi() : komut + şema özeti + kuralların çözümlemesi (kök, ekler, bağlanan sütun/değer, hâl eki rolü).
                    Hipotez: ek çözümlemesi verilen küçük model, ham komut verilenden daha doğru plan üretir.
 
-Sunucu: llama-server -m <model.gguf> -ngl 99 -c 8192 --port 8080 --jinja   (adres: TVA_MODEL_SUNUCU)
+Sunucu: llama-server -m <model.gguf> -ngl 99 -c 8192 --port 8080 --jinja --reasoning off --reasoning-budget 0
+        (adres: TVA_MODEL_SUNUCU). Seçilen model Gemma-4-E4B (2026-12-07). "--reasoning off" şart: Gemma
+        chat_template_kwargs enable_thinking=false'a uymuyor, kendiliğinden düşünmeye başlıyor; düşünce şema
+        dilbilgisine tabi değil ve 400 jetonu bitirip boş cevap bırakıyordu (151 komutta 21 boş çıktı).
 """
 from __future__ import annotations
 
