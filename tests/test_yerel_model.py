@@ -63,3 +63,42 @@ def test_sunucu_yoksa_hata_doner_cokmez(kargo):
     assert not m.hazir_mi()
     c = m.plan_uret(ham_girdi(kargo, "en ucuz firma"), plan_semasi(kargo))
     assert c.plan is None and c.hata.startswith("sunucu")
+
+
+# --- biçim düzeltici: anlamı değiştirmeyen kesin kurallar ------------------
+def _plan(**d):
+    temel = {"islem": "toplam", "olcu": None, "olcu2": None, "boyut": None, "zaman": None, "filtreler": [],
+             "siralama": None}
+    return AnalizPlani.from_dict({**temel, **d})
+
+
+def test_bicim_ayni_sutuna_iki_esitlik_in_olur():
+    from nlu.yerel_model import bicim_duzelt
+    p = bicim_duzelt(_plan(filtreler=[{"sutun": "Şehir", "op": "==", "deger": "İstanbul"},
+                                      {"sutun": "Şehir", "op": "==", "deger": "Ankara"}]))
+    assert [(f.sutun, f.op, f.deger) for f in p.filtreler] == [("Şehir", "in", ["İstanbul", "Ankara"])]
+
+
+def test_bicim_tek_yil_ardisik_aylar_arasi():
+    from nlu.yerel_model import bicim_duzelt
+    p = bicim_duzelt(_plan(filtreler=[{"sutun": "Tarih", "op": "ay==", "deger": m} for m in (1, 2, 3)]
+                           + [{"sutun": "Tarih", "op": "yil==", "deger": 2024}]), tarih_sutunlari=["Tarih"])
+    assert [(f.op, f.deger) for f in p.filtreler] == [("arasi", ["2024-01-01", "2024-03-31"])]
+
+
+def test_bicim_iliski_ekseni_anilma_sirasi():
+    from nlu.yerel_model import bicim_duzelt
+    p = bicim_duzelt(_plan(islem="iliski", olcu="vize", olcu2="final"), sira={"vize": 0, "final": 2})
+    assert (p.olcu2, p.olcu) == ("vize", "final")
+
+
+def test_bicim_siralamasiz_listede_olcu_yok():
+    from nlu.yerel_model import bicim_duzelt
+    assert bicim_duzelt(_plan(islem="liste", olcu="fiyat")).olcu is None
+    assert bicim_duzelt(_plan(islem="liste", olcu="fiyat", siralama={"yon": "azalan", "n": 3})).olcu == "fiyat"
+
+
+def test_bicim_farkli_sutunlar_dokunulmaz():
+    from nlu.yerel_model import bicim_duzelt
+    f = [{"sutun": "Bölge", "op": "==", "deger": "Ege"}, {"sutun": "Şehir", "op": "!=", "deger": "İzmir"}]
+    assert len(bicim_duzelt(_plan(filtreler=f)).filtreler) == 2

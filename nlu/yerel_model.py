@@ -135,20 +135,34 @@ def sema_ozeti(pl: Planlayici) -> str:
 SISTEM = """Sen bir veri analizi asistanının komut anlama parçasısın. Kullanıcının Türkçe komutunu, verilen tablo için bir analiz planına (JSON) çevirirsin. Yalnız JSON yaz.
 
 Alanlar:
-- islem: toplam | ortalama | sayim (kayıt sayısı; olcu boş) | min | maks | dagilim (bir ölçünün dağılımı) | egilim (zaman içindeki değişim) | liste (satırları göster) | iliski (iki ölçü arasındaki ilişki: olcu ve olcu2)
+- islem: toplam | ortalama | sayim (kayıt sayısı; olcu null) | min | maks | dagilim | egilim (zaman içindeki değişim) | liste (satırları göster) | iliski (iki sayısal sütun arasındaki ilişki: olcu ve olcu2)
 - olcu: hesaplanan sayısal sütun. olcu2 yalnız iliski işleminde.
 - boyut: gruplanan sütun ("bölgelere göre", "her şube için", "hangi şube ...").
-- zaman: tarih sütununa göre gruplama ve periyot ("aylık", "yıllara göre"). Yoksa null.
-- filtreler: koşullar. Değerler tablodaki yazılışıyla. Yıl için tarih sütununda "yil==", ay için "ay==" (1-12).
-- siralama: {"yon": "azalan"|"artan", "n": sayı}. "en çok / en fazla / en yüksek" azalan, "en az / en düşük / en ucuz" artan; sayı yoksa n = 1.
+- zaman: tarih sütununa göre gruplama ve periyot (gun|hafta|ay|ceyrek|yil). Yoksa null.
+- filtreler: koşullar, değerler tablodaki yazılışıyla.
+- siralama: {"yon": "azalan"|"artan", "n": sayı}.
 
-Kurallar:
-- "en çok X olan Y", "hangi Y en çok X": islem toplam (X fiyat, yaş, puan, süre gibi toplanması anlamsız bir ölçüyse ortalama), olcu X, boyut Y, siralama.
-- Sıralama bir işlem değildir; her işlemle birlikte siralama alanıyla yazılır.
-- "kaç tane", "sayısı": sayim, olcu null.
-- Komutta olmayan alanlar null (filtreler boş liste)."""
+Kurallar (bu tablonun etiketleme kuralları; uy):
+1. Sıralama bir işlem değildir. "en çok / en fazla / en yüksek / en pahalı" azalan, "en az / en düşük / en ucuz" artan.
+2. "En ... olan Y", "hangi Y en ...": Y bir grup sütunuysa islem ortalama (ölçü fiyat, yaş, puan, süre, saat gibi toplanması anlamsızsa) ya da toplam (adet, tutar gibi), boyut Y, siralama n = 1 (komutta sayı varsa o sayı). Bu sorularda min/maks KULLANMA.
+3. min/maks yalnız değerin kendisi sorulduğunda ve Y yokken: "en yüksek satış tutarı nedir".
+4. Y satırın kendisiyse ("en pahalı 5 satış", "tek seferde en çok"): islem liste, olcu sıralanan sütun, boyut null.
+5. "kaç", "sayısı": satırlar sayılır (sayim). AMA tabloda "Değer" gibi tek bir genel ölçü sütunu varsa (satırlar önceden özetlenmiş: kişi sayısı, yolcu sayısı orada) o sütunun toplamı alınır. Adında sayı/adet geçen bir sütun anılıyorsa ("abone sayısı") o sütun toplanır.
+6. "en çok + sütun olmayan bir ad" ("en çok hasta yatan klinik"): sayim.
+7. "satan / satılan" (fiil): adet sütunu; "satış" (isim), "ciro", "gelir": tutar sütunu.
+8. İşlem söylenmemişse: fiyat, yaş, puan, maaş, süre gibi ölçülerde ortalama, diğerlerinde toplam.
+9. Tarih: "2023'te" tarih sütununda yil== 2023; "mart ayında" ay== 3; birden çok yıl yil_in, birden çok ay ay_in; "ocak-mart 2024" arasi ["2024-01-01","2024-03-31"]; "son 3 ay" son_n_ay 3; "2020'den sonra" >= "2021-01-01".
+10. Tarih sütunu yoksa ve sayısal bir yıl sütunu varsa: "yıllara göre" boyut o sütun; yıl filtresi o sütunda yil==, ay filtresi ay sütununda ==.
+11. "aylık", "yıllara göre" (tarih sütunu varsa): zaman alanı, boyut değil.
+12. Eşik: "üzeri / fazla / geçen" >, "ve üzeri / en az" >=, "altında / az" <. İşlem söylenmemiş, gruplama yok ve eşik varsa: islem liste, olcu null.
+13. "X dışındaki / hariç": != (birden çoksa not in). "İstanbul ve Ankara'daki": in.
+14. Sıralamasız listede olcu null.
+15. Kategorik bir sütunun dağılımı: dagilim + boyut (olcu null); sayısal sütunun dağılımı: dagilim + olcu.
+16. "zaman içinde nasıl değişti", "trend": egilim, tarih sütunu varsa zaman ay (periyot söylenmişse o).
+17. "A ile B arasındaki ilişki": iliski, olcu2 = A, olcu = B.
+18. Komutta olmayan alanlar null, filtreler boş liste."""
 
-ORNEKLER = [  # satis.csv şeması üzerinde, geliştirme ve sınav komutlarından farklı, elle yazıldı
+ORNEKLER = [  # satis.csv şeması üzerinde, geliştirme ve sınav komutlarından farklı, elle yazıldı (denetlendi)
     ("Ege'de kategorilere göre ortalama satış adedi",
      {"islem": "ortalama", "olcu": "Satış Adedi", "olcu2": None, "boyut": "Ürün Kategorisi", "zaman": None,
       "filtreler": [{"sutun": "Bölge", "op": "==", "deger": "Ege"}], "siralama": None}),
@@ -162,6 +176,21 @@ ORNEKLER = [  # satis.csv şeması üzerinde, geliştirme ve sınav komutlarınd
     ("Marmara'da kaç satış yapılmış",
      {"islem": "sayim", "olcu": None, "olcu2": None, "boyut": None, "zaman": None,
       "filtreler": [{"sutun": "Bölge", "op": "==", "deger": "Marmara"}], "siralama": None}),
+    ("Satış tutarı 20000'den fazla olan kayıtları listele",
+     {"islem": "liste", "olcu": None, "olcu2": None, "boyut": None, "zaman": None,
+      "filtreler": [{"sutun": "Satış Tutarı", "op": ">", "deger": 20000}], "siralama": None}),
+    ("En yüksek tutarlı 4 satış",
+     {"islem": "liste", "olcu": "Satış Tutarı", "olcu2": None, "boyut": None, "zaman": None,
+      "filtreler": [], "siralama": {"yon": "azalan", "n": 4}}),
+    ("aylık satış tutarı nasıl değişmiş",
+     {"islem": "egilim", "olcu": "Satış Tutarı", "olcu2": None, "boyut": None,
+      "zaman": {"sutun": "Tarih", "periyot": "ay"}, "filtreler": [], "siralama": None}),
+    ("Kayıtların bölgelere dağılımı",
+     {"islem": "dagilim", "olcu": None, "olcu2": None, "boyut": "Bölge", "zaman": None,
+      "filtreler": [], "siralama": None}),
+    ("Adet ile tutar arasında bağ var mı",
+     {"islem": "iliski", "olcu": "Satış Tutarı", "olcu2": "Satış Adedi", "boyut": None, "zaman": None,
+      "filtreler": [], "siralama": None}),
 ]
 
 
@@ -222,6 +251,67 @@ def zengin_girdi(pl: Planlayici, komut: str, tablo_adi: str = "") -> list[dict]:
     mesajlar[-1]["content"] += ("\n\nKuralların çözümlemesi (Türkçe ek bilgisi; doğru olması beklenir ama eksik "
                                 "olabilir):\n" + cozumleme_metni(pl, komut))
     return mesajlar
+
+
+# ---------------------------------------------------------------------------
+# Biçim düzeltici: anlamı değiştirmeyen, kesin yazım kuralları (karar 2026-12-07: kesin kurallar isteme değil
+# buraya). Modelin planını kuralların ürettiği biçime getirir; plan bundan sonra yine geçerlilik denetiminden geçer.
+# ---------------------------------------------------------------------------
+_BIRLESTIR = {"==": "in", "ay==": "ay_in", "yil==": "yil_in"}
+
+
+def _liste(deger) -> list:
+    return list(deger) if isinstance(deger, (list, tuple)) else [deger]
+
+
+def bicim_duzelt(plan: AnalizPlani, sira: dict[str, int] | None = None, tarih_sutunlari=()) -> AnalizPlani:
+    """sira: sütun -> komutta ilk anıldığı kelime sırası (kuralların eşleşmelerinden)."""
+    import calendar
+    import copy
+    from nlu.schema import Filtre
+    p = copy.deepcopy(plan)
+    # 1. İlişki: komutta önce anılan sütun X ekseni (olcu2) - "A ile B arasındaki ilişki" (etiket kuralı)
+    if p.islem is Islem.ILISKI and p.olcu and p.olcu2 and sira:
+        a, b = p.olcu2, p.olcu
+        if sira.get(b, 10**6) < sira.get(a, 10**6):
+            p.olcu, p.olcu2 = a, b
+    # 2. Aynı sütuna birden çok eşitlik: aynı anda iki değere eşit olunamaz -> liste ("İstanbul ve Ankara")
+    gruplar: dict[tuple[str, str], list] = {}
+    digerleri = []
+    for f in p.filtreler:
+        if f.op in _BIRLESTIR or f.op in _BIRLESTIR.values():
+            tek = next((k for k, v in _BIRLESTIR.items() if v == f.op), f.op)
+            liste = gruplar.setdefault((f.sutun, tek), [])
+            liste += [d for d in _liste(f.deger) if d not in liste]
+        else:
+            digerleri.append(f)
+    yeni = []
+    for (sutun, op), degerler in gruplar.items():
+        yeni.append(Filtre(sutun, op, degerler[0]) if len(degerler) == 1 else Filtre(sutun, _BIRLESTIR[op], degerler))
+    # 3. Tek yıl + ardışık aylar -> tarih aralığı ("ocak-mart 2024"), kuralların biçimi
+    for sutun in {f.sutun for f in yeni} & set(tarih_sutunlari):
+        yil = next((f for f in yeni if f.sutun == sutun and f.op == "yil=="), None)
+        ay = next((f for f in yeni if f.sutun == sutun and f.op == "ay_in"), None)
+        if yil and ay:
+            aylar = sorted(int(x) for x in ay.deger)
+            if aylar == list(range(aylar[0], aylar[-1] + 1)):
+                y = int(yil.deger)
+                son = calendar.monthrange(y, aylar[-1])[1]
+                yeni = [f for f in yeni if f not in (yil, ay)]
+                yeni.append(Filtre(sutun, "arasi", [f"{y}-{aylar[0]:02d}-01", f"{y}-{aylar[-1]:02d}-{son:02d}"]))
+    p.filtreler = yeni + digerleri
+    # 4. Sıralamasız satır listesinde ölçü yazılmaz (etiket kuralı)
+    if p.islem is Islem.LISTE and not p.siralama:
+        p.olcu = None
+    return p
+
+
+def anilma_sirasi(pl: Planlayici, komut: str) -> dict[str, int]:
+    """Sütun -> komutta ilk anıldığı kelime sırası (kuralların eşleşmelerinden)."""
+    sira: dict[str, int] = {}
+    for e in pl.planla(komut).adimlar.get("eslesmeler", []):
+        sira.setdefault(e.sutun, e.bas)
+    return sira
 
 
 # ---------------------------------------------------------------------------
