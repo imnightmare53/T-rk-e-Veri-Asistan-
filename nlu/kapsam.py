@@ -40,6 +40,9 @@ if TYPE_CHECKING:
     from nlu.zaman import ZamanIfadesi
 
 DEGISTIRME, TAHMIN, BILINMEYEN_AD, DESTEKSIZ = "veri_degistirme", "tahmin", "bilinmeyen_ad", "desteksiz"
+DESTEKSIZ_KISIM = "desteksiz_kisim"      # komutun bir kısmı şemada ifade edilemiyor (Grup 5): kısmi cevap
+OLUMSUZ_VARLIK = ("bulunmayan", "olmayan", "icermeyen", "almayan", "barindirmayan")
+TEKRAR_FIILI = ("eden", "edilen", "lanan", "lenen")
 _KELIME_RE = re.compile(r"[^\W\d_][\w'’`´]*")
 
 
@@ -113,6 +116,50 @@ def _desteksiz(tokenler: list[Token], eslesmeler: list[Eslesme]) -> KapsamSonucu
             return KapsamSonucu(DESTEKSIZ, t.yuzey,
                                 f"'{t.yuzey}': {ne} hesabı henüz desteklenmiyor. Sayıları ayrı ayrı sorabilirsiniz "
                                 "(ör. \"sigorta türlerine göre hasta sayısı\").")
+    return None
+
+
+def kismen_desteksiz(tokenler: list[Token], eslesmeler: list[Eslesme], tarih_sayisi: int,
+                     grup_sutunlari: set[str] = frozenset()) -> KapsamSonucu | None:
+    """Komutun bir kısmı plan şemasında ifade edilemiyor (Grup 5, katman 2; karar 2026-12-07). Komut reddedilmez,
+    kısmen anlaşıldı denir: anlaşılan kısmın planı ancak istenirse ve "sorunun tamamı değil" uyarısıyla gösterilir.
+
+        aynı / tekrar eden       "her ilçedeki aynı yaştaki evler"   kayıtları birbiriyle eşleştirme
+        grup düzeyinde olumsuz   "tatlı bulunmayan kafeler"          değer + olumsuz varlık fiili + grup adı
+                                                                    ("teslim edilmemiş kargolar" satır düzeyinde:
+                                                                    olumsuzluk değere bağlı, desteklenir)
+        iki tarih arası süre     "en kısa sürede iade edilen"       "süre" bir sütuna bağlanmadı, iki tarih var
+    """
+    kapali = _kapali(eslesmeler)
+    # grup adı: değerin kendi sütunu dışında gruplanabilir bir sütun ("kafeler" -> şube); ölçüye bağlanan ad
+    # ("satışlar") satırın kendisidir, olumsuzluk satır düzeyindedir
+    grup = {i for e in eslesmeler if e.deger is None and e.sutun in grup_sutunlari for i in range(e.bas, e.bit)}
+    for i, t in enumerate(tokenler):
+        if i in kapali or t.tur != KELIME:
+            continue
+        y = _y(t)
+        sonraki = tokenler[i + 1] if i + 1 < len(tokenler) else None
+        if y.startswith("ayni") and sonraki is not None and sonraki.tur == KELIME:
+            ifade = f"{t.yuzey} {sonraki.yuzey}"
+            return KapsamSonucu(DESTEKSIZ_KISIM, ifade, f"'{ifade}': kayıtları birbiriyle eşleştirme (aynı değere "
+                                                        "sahip olanları bulma) henüz desteklenmiyor")
+        if y.startswith("tekrar") and sonraki is not None and _y(sonraki).startswith(TEKRAR_FIILI):
+            ifade = f"{t.yuzey} {sonraki.yuzey}"
+            return KapsamSonucu(DESTEKSIZ_KISIM, ifade, f"'{ifade}': tekrar eden kayıtları bulma henüz "
+                                                        "desteklenmiyor")
+        # değer + (satır adı) + olumsuz varlık fiili + hemen ardından grup adı: "tatlı bulunmayan kafeler",
+        # "Kayıp gönderisi bulunmayan firmalar"; grup adı değerin kendi sütunu olmamalı
+        if y.startswith(OLUMSUZ_VARLIK) and i + 1 in grup:
+            d = next((e for e in eslesmeler if e.deger is not None and e.bit in (i, i - 1)
+                      and (e.bit == i or tokenler[i - 1].tur == KELIME)), None)
+            g = next(e for e in eslesmeler if e.bas <= i + 1 < e.bit)
+            if d is not None and g.sutun != d.sutun:
+                ifade = " ".join(x.yuzey for x in tokenler[d.bas:i + 1])
+                return KapsamSonucu(DESTEKSIZ_KISIM, ifade, f"'{ifade}': hiç böyle satırı olmayan grupları bulma "
+                                                            "henüz desteklenmiyor (satır düzeyinde sorulabilir)")
+        if y.startswith("sure") and tarih_sayisi >= 2:
+            return KapsamSonucu(DESTEKSIZ_KISIM, t.yuzey, f"'{t.yuzey}': iki tarih arasındaki süre hesabı henüz "
+                                                          "desteklenmiyor (tabloda süre sütunu yok)")
     return None
 
 

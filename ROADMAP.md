@@ -79,6 +79,13 @@ Türkçe açıklama → sonuç tablosu; grafik türü seçiliyor ama çizilmiyor
      kategorikler seçenek, ilgi ekli yer adı hedef değil; E ilk N'de eşitler gösterilir (yürütücü).
      Düzelen 4, bozulan 0 (şablon 191 · elle 139 · kullanıcı 14). Her kural 2 veri kümesinde test edildi
      (`tests/test_ustunluk_kurallari.py`); yama testi B'de ikinci veri kümesinde yakaladı (kimlik sütunu)
+   - **5. grup, desteklenmeyen kısım** (2026-12-07, `nlu/kapsam.py` kismen_desteksiz): "aynı / tekrar eden",
+     grup düzeyinde olumsuzluk (değer + "bulunmayan/olmayan" + hemen ardından başka bir gruplanabilir sütun;
+     satır düzeyi "tatlı olmayan satışlar" desteklenir), iki tarih arası süre (süre sütunu yok, ≥2 tarih) ->
+     kısmen anlaşıldı: "Şunu anladım: …; 'aynı yaştaki' kısmını anlayamadım", kısmi plan yalnız `--kismi` ile ve
+     uyarıyla. Kapsam reddi modele gitmez. Açıklanamayan kelime eşiği `Ayarlar.red_esigi` (kapalı; seçimi
+     aşağıda). Düzelen 4 (kullanıcı kümesi; tanımı bu komutlardan çıktı, kanıt değil), bozulan 0 ·
+     `tests/test_kismi_anlama.py` her yapıyı ikinci veri kümesinde sınar
    Ölç → hata analizi → düzelt → tekrar ölç (bekleyen iyileştirmeler: "1000 üzeri", ay aralığı, iki yönlü eş
    anlam, İngilizce sütun adları, τ, TF-IDF sınıflandırıcı)
 4. Baseline B1–B3 + ablasyonlar → H1–H4 tabloları
@@ -105,6 +112,15 @@ Türkçe açıklama → sonuç tablosu; grafik türü seçiliyor ama çizilmiyor
      kademeli düzende denetim açık / kapalı (hâl eki denetimi Katkı 1'in kanıtı buradan gelir). "İlk 2'de doğru"
      kullanıcının doğru seçeneği seçtiğini varsayar, raporda yazılır. Turdan sonra yapılan düzeltmeler o turun
      sayılarını değiştirmez (sayılar dondurulmuş commit'le alınır).
+   - **Reddetme eşiği (Grup 5, karar 2026-12-07):** açıklanamayan kelime eşiği, maliyeti en düşük olan seçilir:
+     yanlış cevap 2, cevaplanabilir komutu reddetmek 1, doğru cevap ve anlamamalıyı reddetmek 0 (anlamamalıya cevap
+     yanlış sayılır). Kademeli sistemin tamamıyla (Grup 5, 2, 3 bittikten sonra) geliştirme kümelerinde (elle +
+     kullanıcı) bir kez seçilir, taze turdan önce sabitlenir; seçilen eşikte "eksik cevap"a düşen doğru kural planı
+     sayısı raporlanır. Taze turda kapsama, cevaplananda doğruluk ve anlamamalı reddi ayrı raporlanır. Ön ölçüm
+     (yalnız kurallar, 190 komut): ≤0 maliyet 69 (43 doğru plan düşer) · ≤1 47 (8) · **≤2 46 (1)** · ≤3 49.
+   - **Karar 2026-12-07:** kısmi plan kendiliğinden çalıştırılmaz; istenirse "sorunun tamamı değil" uyarısıyla
+     gösterilir ve ölçümde cevaplanmamış sayılır. "X-Y arası" (yer çifti) için şema değişmez: X→Y ilk plan, Y→X
+     seçenek, "her iki yön" kısmen anlaşıldı (geliştirme kümelerinde 381 komutta 1 kez geçiyor).
 5. Dönem sonu: **kilitli küme bir kez açılır** (`kilitli_plan.csv` doldurulmuş olmalı), sonuç rapora girer.
    2. dönem için yeni bir kilitli küme yazılır.
 

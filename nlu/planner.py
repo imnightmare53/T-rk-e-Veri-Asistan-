@@ -32,7 +32,7 @@ from nlu.case_roles import (
 from nlu.column_matcher import Aday, Eslesme, Kanit, eslestir, komsu_ile_coz
 from nlu.explain import acikla
 from nlu.intent import Niyet, niyet_bul, sayim_kelimesi_mi
-from nlu.kapsam import kapsam_disi, ozel_adlar
+from nlu.kapsam import kapsam_disi, kismen_desteksiz, ozel_adlar
 from nlu.normalizer import normalize
 from nlu.roles import Rol, SutunRolu, rolleri_belirle
 from nlu.schema import AnalizPlani, Filtre, Grafik, Islem, Periyot, Siralama, Zaman
@@ -85,6 +85,8 @@ class Ayarlar:
     kapsam_denetimi: bool = True      # nlu/kapsam.py: veri değiştirme ve tahmin istekleri; bilinmeyen özel ad (D6)
     siniflandirici: bool = True       # nlu/siniflandirici.py: kural işlem bulamazsa öğrenilmiş tahmin (melez yol)
     yalniz_siniflandirici: bool = False  # B3: işlemi her zaman sınıflandırıcı belirler
+    red_esigi: int | None = None      # Grup 5 katman 1: açıklanamayan kelime bu sayıyı geçerse kısmen anlaşıldı
+                                      # (None: kapalı; eşik geliştirme kümelerinde maliyetle seçilir, ROADMAP)
 
 
 @dataclass
@@ -101,6 +103,9 @@ class PlanSonucu:
     alternatifler: list[Secenek] = field(default_factory=list)
     anlasilmadi: bool = False
     mesaj: str = ""                   # anlaşılmadıysa kullanıcıya gösterilecek metin
+    kismi_plan: AnalizPlani | None = None   # kısmen anlaşıldıysa anlaşılan kısmın planı (Grup 5): kendiliğinden
+                                            # çalıştırılmaz; istenirse "sorunun tamamı değil" uyarısıyla gösterilir
+    anlasilmayan_kisim: str = ""            # "aynı yaştaki"
     adimlar: dict[str, Any] = field(default_factory=dict)   # ara sonuçlar (CLI ve hata analizi)
 
     @property
@@ -151,6 +156,9 @@ class Planlayici:
                 return PlanSonucu(None, anlasilmadi=True, mesaj=red.mesaj,
                                   adimlar={"eslesmeler": es, "zamanlar": zs, "kapsam": red})
             ad_filtreleri, ad_uyarilari = self._ozel_adlar(komut, t, es, zs)
+        kismi = (kismen_desteksiz(t, es, len(self.tarih_sutunlari),
+                                  {a for a, r in self.roller.items() if r.ana in (Rol.BOYUT, Rol.KIMLIK)})
+                 if self.ayarlar.kapsam_denetimi else None)
         ip = rolleri_cikar(t, es, zs, self.roller, ekler_kullanilsin=self.ayarlar.hal_eki_rolleri,
                            deger_kumeleri=self.deger_kumeleri)
         n = niyet_bul(t, es, ip, zs, self.olculer, {ad for ad, r in self.roller.items() if r.yogun})
@@ -184,7 +192,27 @@ class Planlayici:
             if p.to_json() not in gorulen:
                 gorulen.add(p.to_json())
                 alternatifler.append(Secenek(etiket, p, acikla(p)))
+        if kismi is not None:
+            adimlar["kapsam"] = kismi
+            return self._kismen(sonuc_plan, kismi.kanit, kismi.mesaj, adimlar)
+        esik = self.ayarlar.red_esigi
+        if esik is not None and len(adimlar["aciklanamayan"]) > esik:
+            kelimeler = ", ".join(f"'{k}'" for k in adimlar["aciklanamayan"])
+            return self._kismen(sonuc_plan, " ".join(adimlar["aciklanamayan"]),
+                                f"{kelimeler} kelimelerini tabloya bağlayamadım", adimlar)
         return PlanSonucu(sonuc_plan, acikla(sonuc_plan), alternatifler, adimlar=adimlar)
+
+    def _kismen(self, plan: AnalizPlani, kisim: str, neden: str, adimlar: dict) -> PlanSonucu:
+        """Kısmen anlaşıldı (Grup 5, karar 1a): anlaşılan kısmın planı çalıştırılmaz, yalnız istenirse gösterilir.
+        Anlaşılan kısım boşsa (filtresiz, sıralamasız satır listesi: bütün tablo) kısmi sonuç sunulmaz,
+        "anlayamadım" ve örnek komutlar gösterilir (karar 2026-12-07)."""
+        if plan.islem is Islem.LISTE and not plan.filtreler and not plan.siralama:   # listede boyut kullanılmaz
+            return PlanSonucu(None, anlasilmadi=True, anlasilmayan_kisim=kisim, adimlar=adimlar,
+                              mesaj=f"{neden[0].upper()}{neden[1:]}.\n\n{self._anlasilmadi_mesaji()}")
+        mesaj = (f"Şunu anladım: {acikla(plan)}\n\nAma {neden}. Bu yüzden sonucu göstermiyorum; anladığım kısmın "
+                 "sonucu sorunuzun tamamı olmaz.")
+        return PlanSonucu(None, anlasilmadi=True, mesaj=mesaj, kismi_plan=plan, anlasilmayan_kisim=kisim,
+                          adimlar=adimlar)
 
     # ------------------------------------------------------------------
     def _bitir(self, plan: AnalizPlani, istenen: Grafik | None) -> AnalizPlani:

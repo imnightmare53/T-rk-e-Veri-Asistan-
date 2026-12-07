@@ -104,6 +104,10 @@ def elenme_nedenleri(pl: Planlayici, kural: PlanSonucu, model: AnalizPlani, komu
 
 
 def modele_gider(kural: PlanSonucu) -> bool:
+    """Kapsam reddi (veri değiştirme, tahmin, şemanın ifade edemediği yapı) modele gitmez: model de bir plan
+    uydurur ("satışları sil" -> toplam satış)."""
+    if "kapsam" in kural.adimlar:
+        return False
     return kural.plan is None or bool(kural.aciklanamayan)
 
 
@@ -115,9 +119,10 @@ class KademeliPlanlayici:
         self.pl, self.model, self.ayar, self.tablo_adi = pl, model, ayar or KademeAyarlari(), tablo_adi
         self._sema = None
 
-    @property
-    def profil(self):
-        return self.pl.profil
+    def __getattr__(self, ad):                 # profil, sozluk, roller...: kuralların planlayıcısından
+        if ad == "pl":
+            raise AttributeError(ad)
+        return getattr(self.pl, ad)
 
     def planla(self, komut: str) -> PlanSonucu:
         kural = self.pl.planla(komut)

@@ -103,10 +103,24 @@ def _cozumleme_yazdir(komut: str, sozluk: Sozluk, anlam=None, roller: dict[str, 
     print()
 
 
-def _isle(komut: str, planlayici: Planlayici) -> None:
+def _isle(komut: str, planlayici, kismi_goster: bool = False) -> None:
     sonuc = planlayici.planla(komut)
+    kademe = sonuc.adimlar.get("kademe")
+    if kademe is not None and kademe.yol == "model_yok":
+        print(f"[Uyarı] Dil modeline ulaşılamadı ({kademe.neden}); yalnız kurallar kullanıldı.")
     if sonuc.anlasilmadi:
         print(sonuc.mesaj)
+        if sonuc.alternatifler:
+            print("[Bunu mu demek istediniz?]")
+            for i, s in enumerate(sonuc.alternatifler, 1):
+                print(f"  {i}. {s.etiket}: {s.aciklama}")
+        if sonuc.kismi_plan is not None:
+            if not kismi_goster:
+                print("[Kısmi sonuç] Yalnız anladığım kısmı görmek için --kismi ile çalıştırın.")
+                return
+            print(f"[UYARI] Bu sonuç sorunuzun tamamı DEĞİL: '{sonuc.anlasilmayan_kisim}' kısmı uygulanmadı.")
+            _plani_calistir(sonuc.kismi_plan, planlayici.profil.df)
+            print(f"[UYARI] Yukarıdaki tablo sorunuzun tamamı değil: '{sonuc.anlasilmayan_kisim}' uygulanmadı.")
         return
     plan = sonuc.plan
     print(f"[Açıklama] {sonuc.aciklama}")
@@ -172,6 +186,13 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--no-english", action="store_true", help="İngilizce sütun adlarını çevirme")
     p.add_argument("--no-scope", action="store_true", help="kapsam denetimini kapat")
     p.add_argument("--no-classifier", action="store_true", help="işlem sınıflandırıcısı yedeğini kapat")
+    p.add_argument("--kismi", action="store_true",
+                   help="kısmen anlaşılan komutta anlaşılan kısmın sonucunu uyarıyla göster (Grup 5)")
+    p.add_argument("--model", action="store_true",
+                   help="kademeli: kuralların açıklayamadığı kelime varsa yerel dil modeline de sor "
+                        "(sunucu: python -m nlu.model_sunucu; yoksa yalnız kurallar)")
+    p.add_argument("--red-esigi", type=int, default=None,
+                   help="açıklanamayan kelime sayısı bunu geçerse kısmen anlaşıldı (varsayılan: kapalı)")
     a = p.parse_args(argv)
 
     ayarlar = Ayarlar(
@@ -183,6 +204,7 @@ def main(argv: list[str] | None = None) -> int:
         ingilizce_sozluk=not a.no_english,
         kapsam_denetimi=not a.no_scope,
         siniflandirici=not a.no_classifier,
+        red_esigi=a.red_esigi,
     )
     try:
         yuklenen = yukle(a.veri)
@@ -226,16 +248,20 @@ def main(argv: list[str] | None = None) -> int:
             print(f"[Uyarı] Anlam modeli yok ({MODEL_DOSYASI}); yalnız kurallarla eşleştiriliyor. "
                   "Üretmek için: python -m eval.anlam.kur")
     planlayici = Planlayici(profil, ayarlar, anlam)
+    if a.model:
+        from nlu.kademeli import KademeliPlanlayici
+        from nlu.yerel_model import YerelModel
+        planlayici = KademeliPlanlayici(planlayici, YerelModel(zaman_asimi=60), tablo_adi=Path(a.veri).name)
     if a.komut:
         if a.cozumle:
             _cozumleme_yazdir(a.komut, planlayici.sozluk, anlam, planlayici.roller, not a.no_case_roles)
-        _isle(a.komut, planlayici)
+        _isle(a.komut, planlayici, a.kismi)
         return 0
     print("Komut girin (çıkmak için boş satır):")
     while komut := input("> ").strip():
         if a.cozumle:
             _cozumleme_yazdir(komut, planlayici.sozluk, anlam, planlayici.roller, not a.no_case_roles)
-        _isle(komut, planlayici)
+        _isle(komut, planlayici, a.kismi)
     return 0
 
 
