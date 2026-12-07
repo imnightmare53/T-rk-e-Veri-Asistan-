@@ -153,7 +153,8 @@ Türkçe açıklama → sonuç tablosu; grafik türü seçiliyor ama çizilmiyor
      kurallar · yalnız model · kademeli; modele giden komutlarda "önce kural" ve "önce model" sıraları ayrı;
      kademeli düzende denetim açık / kapalı (hâl eki denetimi Katkı 1'in kanıtı buradan gelir). "İlk 2'de doğru"
      kullanıcının doğru seçeneği seçtiğini varsayar, raporda yazılır. Turdan sonra yapılan düzeltmeler o turun
-     sayılarını değiştirmez (sayılar dondurulmuş commit'le alınır).
+     sayılarını değiştirmez (sayılar dondurulmuş commit'le alınır). Ölçüm betiği `eval/taze_tur.py` (bütün satırlar
+     tek model kaydından; DONDURMA.md). **Dondurma: 2026-12-07, etiket `dondurma-2026-12-07`.**
    - **Taze tur dosyası (karar 2026-12-07):** veri `eval/datasets/taze/` klasörüne, komutlar ve etiketler
      `eval/commands/taze_tur.jsonl`'e (geliştirme kümeleriyle aynı JSONL biçimi: `veri` = "taze/<dosya>",
      `komut`, `beklenen_plan`; isteğe bağlı `anlamamali`, `belirsiz` + `alternatif_planlar`). Etiketleri kullanıcı

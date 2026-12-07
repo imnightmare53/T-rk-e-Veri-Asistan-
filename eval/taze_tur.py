@@ -1,0 +1,371 @@
+"""Taze tur ölçümü: ROADMAP "Taze tur ölçüm planı"ndaki bütün satırlar tek kayıttan (karar 2026-12-07; donan sürümün
+parçası, DONDURMA.md).
+
+İki aşama:
+  1. --calistir (sunucu açık): model BÜTÜN komutlarda bir kez çalışır (yalnız model satırı), ayrıca kademeli
+     düzenin, anlam ablasyonunun ve sanal kullanıcı oturumlarının sorduğu her istem sorulur. Ham cevaplar istem
+     özetiyle <klasör>/model_kaydi.jsonl'e yazılır (yarıda kalırsa kaldığı yerden sürer).
+  2. Her çalıştırmada: bütün satırlar yalnız bu kayıttan hesaplanır (sunucu gerekmez, yeniden üretilebilir).
+     Kayıtta olmayan istem sayılır ve raporlanır ("kayıtta yok"; 0 olmalı).
+
+Satırlar (ana satır: kademeli, önce kural, denetimler açık, eşik 3, anlam kapalı):
+  yalnız kural · yalnız model (zengin girdi: kuralların çözümlemesi istemde; modelin planı tek cevap) ·
+  kademeli · kademeli önce model (modelin planı seçenek olarak sunulduğunda ilk sıraya, kuralınki seçeneğe) ·
+  kademeli denetimler kapalı / + aynı tablo ve geçerlilik / + toplanabilirlik / + hâl eki (= ana) ·
+  anlam modeli açık (önceden ilan edilmiş ablasyon): yalnız kural ve kademeli ·
+  eşik eğrisi (yok, ≤0…≤5; ana ≤3) · sanal kullanıcı a (ana), b (üst sınır), a engelleyici.
+
+Ölçütler: ilk planda doğru, ilk 2'de doğru (ana plan + ilk seçenek/görünüm; kullanıcının doğru seçeneği seçtiğini
+varsayar), soru (seçenek sunulan komut), kapsama (plan var), cevaplananda doğruluk, anlamamalı doğru red (plan da
+seçenek de yok; kısmi teklif red sayılır), maliyet (yanlış cevap 2, cevaplanabilir komutu reddetmek 1,
+anlamamalıya cevap 2). McNemar (tam, iki yönlü) önceden belirlenmiş üç karşılaştırmada.
+
+Ekrana ve <klasör>/ozet.md'ye yalnız özet tablolar yazılır. Komut başına sonuç <klasör>/komutlar.jsonl'de:
+taze turda tur kapanana kadar açılmaz (ROADMAP "Taze tur dosyası").
+
+    python -m eval.taze_tur eval/commands/taze_tur.jsonl --taze-tur --klasor eval/results/<tarih>_taze_tur --calistir
+    python -m eval.taze_tur eval/commands/taze_tur.jsonl --taze-tur --klasor eval/results/<tarih>_taze_tur
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from dataclasses import dataclass, field
+from datetime import date
+from pathlib import Path
+
+from eval.metrics import Ornek, tam_plan_ayni
+from eval.run_experiments import Calistirici, ornekleri_oku
+from eval.sanal_kullanici import KayitliModel, calistir as sanal_calistir, istem_ozeti, ozet as sanal_ozet
+from nlu.kademeli import KademeAyarlari, KademeliPlanlayici
+from nlu.planner import RED_ESIGI, Ayarlar, Planlayici, PlanSonucu
+from nlu.schema import AnalizPlani
+
+ESIKLER = [None, 0, 1, 2, 3, 4, 5]
+DENETIMLER = {                         # birikimli: kapalı -> hepsi açık
+    "denetimler kapalı": KademeAyarlari(tablo_ayni=False, gecerlilik=False, toplanabilirlik=False, hal_eki=False),
+    "+ aynı tablo, geçerlilik": KademeAyarlari(toplanabilirlik=False, hal_eki=False),
+    "+ toplanabilirlik": KademeAyarlari(hal_eki=False),
+    "+ hâl eki (= ana)": KademeAyarlari(),
+}
+MODEL_CAGRILDI = ("model_ayni", "model_secenek", "model_elendi")
+
+
+# --- komut başına sonuç ---------------------------------------------------------
+@dataclass
+class Sonuc:
+    plan: AnalizPlani | None
+    ikinci: AnalizPlani | None = None      # ilk seçenek ya da görünüm
+    soru: bool = False
+    yol: str = ""
+    ek: dict = field(default_factory=dict)
+
+
+def _sonuc(s: PlanSonucu) -> Sonuc:
+    sec = s.alternatifler + s.gorunumler
+    k = s.adimlar.get("kademe")
+    return Sonuc(s.plan, sec[0].plan if sec else None, bool(s.alternatifler), k.yol if k else "")
+
+
+def _dogru(o: Ornek, p: AnalizPlani | None) -> bool:
+    return p is not None and o.beklenen is not None and tam_plan_ayni(o.beklenen, p)
+
+
+def model_plani(pl: Planlayici, komut: str, cevap) -> AnalizPlani | None:
+    """Kademeli düzenin yaptığı gibi: biçim düzeltici + geçerlilik ve grafik (KademeliPlanlayici.planla)."""
+    from nlu.yerel_model import anilma_sirasi, bicim_duzelt
+    if cevap is None or cevap.plan is None:
+        return None
+    return pl._bitir(bicim_duzelt(cevap.plan, anilma_sirasi(pl, komut), pl.tarih_sutunlari), None)
+
+
+# --- satırlar ---------------------------------------------------------------------
+class Olcum:
+    def __init__(self, ornekler: list[Ornek], model: KayitliModel, bugun: date) -> None:
+        self.ornekler, self.model, self.bugun = ornekler, model, bugun
+        self._anlam = None
+        self._profiller: dict = {}                     # veri -> profil (yükleme bir kez; planlayıcılar ayrı)
+        self._calistiricilar: dict = {}
+
+    def anlam(self):
+        if self._anlam is None:
+            from nlu.anlam import anlam_modeli
+            self._anlam = anlam_modeli()
+            if self._anlam is None:
+                raise SystemExit("anlam modeli yok (models/anlam_tr.npz): ablasyon satırı ölçülemez")
+        return self._anlam
+
+    def calistirici(self, red_esigi=RED_ESIGI, anlam=False) -> Calistirici:
+        """Ayar başına bir Calistirici; veri profili hepsinde ortak (planlayıcının hafızası yalnız sanal kullanıcı
+        oturumlarında kullanılır, onlar kendi planlayıcılarını kurar)."""
+        anahtar = (red_esigi, anlam)
+        if anahtar not in self._calistiricilar:
+            c = Calistirici(Ayarlar(red_esigi=red_esigi, anlam=anlam), self.anlam() if anlam else None, self.bugun)
+            for veri in dict.fromkeys(o.veri for o in self.ornekler):
+                if veri not in self._profiller:
+                    self._profiller[veri] = Calistirici(Ayarlar(), None, self.bugun).planlayici(veri).profil
+                c._planlayicilar[veri] = Planlayici(self._profiller[veri], c.ayarlar, c.anlam, self.bugun)
+            self._calistiricilar[anahtar] = c
+        return self._calistiricilar[anahtar]
+
+    def kural(self, **k) -> list[Sonuc]:
+        c = self.calistirici(**k)
+        return [_sonuc(c.planlayici(o.veri).planla(o.komut)) for o in self.ornekler]
+
+    def kademeli(self, ayar: KademeAyarlari | None = None, **k) -> list[Sonuc]:
+        c = self.calistirici(**k)
+        kp: dict[str, KademeliPlanlayici] = {}
+        sonuc = []
+        for o in self.ornekler:
+            if o.veri not in kp:
+                kp[o.veri] = KademeliPlanlayici(c.planlayici(o.veri), self.model, ayar, tablo_adi=o.veri)
+            sonuc.append(_sonuc(kp[o.veri].planla(o.komut)))
+        return sonuc
+
+    def yalniz_model(self) -> list[Sonuc]:
+        from nlu.yerel_model import plan_semasi, zengin_girdi
+        c = self.calistirici()
+        sonuc = []
+        for o in self.ornekler:
+            pl = c.planlayici(o.veri)
+            cevap = self.model.plan_uret(zengin_girdi(pl, o.komut, o.veri), plan_semasi(pl))
+            sonuc.append(Sonuc(model_plani(pl, o.komut, cevap), yol="model", ek={"hata": cevap.hata}))
+        return sonuc
+
+    def once_model(self) -> list[Sonuc]:
+        """Yalnız sıra farkı: modelin planı denetimlerden geçip seçenek olduğunda (model_secenek) modelin planı ilk,
+        kuralların planı ilk seçenek; diğer bütün komutlar kademeliyle aynı (denetimler açık)."""
+        c = self.calistirici()
+        kp: dict[str, KademeliPlanlayici] = {}
+        sonuc = []
+        for o in self.ornekler:
+            if o.veri not in kp:
+                kp[o.veri] = KademeliPlanlayici(c.planlayici(o.veri), self.model, tablo_adi=o.veri)
+            s = kp[o.veri].planla(o.komut)
+            k = s.adimlar.get("kademe")
+            mp = model_plani(c.planlayici(o.veri), o.komut, k.model) if k and k.yol == "model_secenek" else None
+            if mp is None:
+                sonuc.append(_sonuc(s))
+                continue
+            ayni = s.plan is not None and mp.to_json() == s.plan.to_json()
+            ikinci = None if ayni else s.plan
+            if ikinci is None:
+                sec = [a for a in s.alternatifler + s.gorunumler if a.plan.to_json() != mp.to_json()]
+                ikinci = sec[0].plan if sec else None
+            sonuc.append(Sonuc(mp, ikinci, not ayni or bool(s.alternatifler), "once_model"))
+        return sonuc
+
+
+def gereksiz_soru(o: Ornek, s: Sonuc) -> bool:
+    """Soru sorulan ama ilk planı zaten doğru olan, belirsiz etiketli olmayan komut (Katkı 1: denetimler bunu
+    azaltmalı, doğru cevabı kaybetmeden)."""
+    return s.soru and not o.anlamamali and not o.belirsiz and _dogru(o, s.plan)
+
+
+def metrikler(ornekler: list[Ornek], sonuclar: list[Sonuc]) -> dict:
+    m = {"n": 0, "ilk": 0, "ilk2": 0, "soru": 0, "gereksiz": 0, "cevap": 0, "cevap_dogru": 0, "an": 0,
+         "an_red": 0, "yanlis": 0, "red": 0, "an_cevap": 0}
+    for o, s in zip(ornekler, sonuclar):
+        m["soru"] += s.soru
+        if o.anlamamali:
+            m["an"] += 1
+            red = s.plan is None and not s.soru
+            m["an_red"] += red
+            m["an_cevap"] += s.plan is not None
+            continue
+        m["n"] += 1
+        m["gereksiz"] += gereksiz_soru(o, s)
+        d = _dogru(o, s.plan)
+        m["ilk"] += d
+        m["ilk2"] += d or _dogru(o, s.ikinci)
+        if s.plan is None:
+            m["red"] += 1
+        else:
+            m["cevap"] += 1
+            m["cevap_dogru"] += d
+            m["yanlis"] += not d
+    m["maliyet"] = 2 * (m["yanlis"] + m["an_cevap"]) + m["red"]
+    return m
+
+
+def _yuzde(a: int, b: int) -> str:
+    return f"{a}/{b} (%{100 * a / b:.1f})" if b else "-"
+
+
+def satir_tablosu(satirlar: dict[str, dict]) -> str:
+    t = ["| satır | ilk planda doğru | ilk 2'de doğru | soru | gereksiz soru | kapsama | cevaplananda doğruluk |"
+         " anlamamalı red | maliyet |", "|---|---|---|---|---|---|---|---|---|"]
+    for ad, m in satirlar.items():
+        t.append(f"| {ad} | {_yuzde(m['ilk'], m['n'])} | {_yuzde(m['ilk2'], m['n'])} | {m['soru']} | {m['gereksiz']} | "
+                 f"{_yuzde(m['cevap'], m['n'])} | {_yuzde(m['cevap_dogru'], m['cevap'])} | "
+                 f"{_yuzde(m['an_red'], m['an'])} | {m['maliyet']} |")
+    return "\n".join(t)
+
+
+def mcnemar(ornekler, a: list[Sonuc], b: list[Sonuc], olcut: str) -> tuple[int, int, float]:
+    """olcut: "ilk" | "ilk2" | "gereksiz_soru_yok" (komut başına ikili; uyuşmayan çiftlerde tam binom testi)."""
+    from scipy.stats import binomtest
+
+    def d(o, s):
+        if olcut == "gereksiz_soru_yok":
+            return not gereksiz_soru(o, s)
+        return _dogru(o, s.plan) or (olcut == "ilk2" and _dogru(o, s.ikinci))
+    yalniz_a = sum(d(o, x) and not d(o, y) for o, x, y in zip(ornekler, a, b) if not o.anlamamali)
+    yalniz_b = sum(d(o, y) and not d(o, x) for o, x, y in zip(ornekler, a, b) if not o.anlamamali)
+    n = yalniz_a + yalniz_b
+    return yalniz_a, yalniz_b, (binomtest(yalniz_a, n, 0.5).pvalue if n else 1.0)
+
+
+# --- kayıt ------------------------------------------------------------------------
+def kaydi_oku(yol: Path) -> dict[str, dict]:
+    if not yol.exists():
+        return {}
+    return {d["istem"]: d["cevap"] for d in map(json.loads, yol.read_text(encoding="utf-8").splitlines()) if d}
+
+
+class KaydedenModel(KayitliModel):
+    """Canlı model; her yeni cevabı hemen kayıt dosyasına ekler (yarıda kalırsa sürer)."""
+
+    def __init__(self, ic, kayit: dict, yol: Path) -> None:
+        super().__init__(ic, kayit)
+        self.yol, self.yeni = yol, 0
+
+    def plan_uret(self, mesajlar, sema):
+        k = istem_ozeti(mesajlar)
+        yeni = k not in self.kayit
+        c = super().plan_uret(mesajlar, sema)
+        if yeni:
+            with self.yol.open("a", encoding="utf-8") as f:
+                f.write(json.dumps({"istem": k, "cevap": self.kayit[k]}, ensure_ascii=False) + "\n")
+            self.yeni += 1
+            if self.yeni % 25 == 0:
+                print(f"  ... {self.yeni} yeni model cevabı", file=sys.stderr, flush=True)
+        return c
+
+
+class SayanModel(KayitliModel):
+    """Yalnız kayıttan; kayıtta olmayan istemleri sayar."""
+
+    def __init__(self, kayit: dict) -> None:
+        super().__init__(None, kayit)
+        self.eksik: set[str] = set()
+
+    def plan_uret(self, mesajlar, sema):
+        k = istem_ozeti(mesajlar)
+        if k not in self.kayit:
+            self.eksik.add(k)
+        return super().plan_uret(mesajlar, sema)
+
+
+def calistir_asamasi(ornekler: list[Ornek], kayit_yolu: Path, bugun: date) -> None:
+    from nlu.yerel_model import YerelModel
+    m = KaydedenModel(YerelModel(zaman_asimi=120), kaydi_oku(kayit_yolu), kayit_yolu)
+    o = Olcum(ornekler, m, bugun)
+    print("1/4 yalnız model (bütün komutlar)", file=sys.stderr, flush=True)
+    o.yalniz_model()
+    print("2/4 kademeli (ana) ve denetim satırları", file=sys.stderr, flush=True)
+    for ayar in DENETIMLER.values():
+        o.kademeli(ayar)
+    for esik in ESIKLER:
+        o.kademeli(red_esigi=esik)
+    print("3/4 anlam ablasyonu", file=sys.stderr, flush=True)
+    o.kademeli(anlam=True)
+    print("4/4 sanal kullanıcı oturumları", file=sys.stderr, flush=True)
+    c = o.calistirici()
+    for pol in ("a", "b"):
+        sanal_calistir(ornekler, c, m, pol, False)
+    print(f"model: {m.yeni} yeni cevap, kayıtta toplam {len(m.kayit)}", file=sys.stderr)
+
+
+def hesapla(ornekler: list[Ornek], kayit: dict, bugun: date) -> tuple[str, list[dict]]:
+    m = SayanModel(kayit)
+    o = Olcum(ornekler, m, bugun)
+    s = {"yalnız kural": o.kural(), "yalnız model (zengin girdi)": o.yalniz_model()}
+    s["**kademeli (ana)**"] = o.kademeli()
+    s["kademeli, önce model"] = o.once_model()
+    denetim = {ad: o.kademeli(ayar) for ad, ayar in DENETIMLER.items()}
+    anlam = {"anlam açık: yalnız kural": o.kural(anlam=True), "anlam açık: kademeli": o.kademeli(anlam=True)}
+    esik = {("yok" if t is None else f"≤{t}") + (" (ana)" if t == RED_ESIGI else ""): o.kademeli(red_esigi=t)
+            for t in ESIKLER}
+    c = o.calistirici()
+    sanal = {"a (gerçekçi, ana)": sanal_calistir(ornekler, c, m, "a", False),
+             "b (bilge, üst sınır)": sanal_calistir(ornekler, c, m, "b", False),
+             "a, soru engelleyici olsaydı": sanal_calistir(ornekler, c, m, "a", True)}
+
+    n_cev = sum(not x.anlamamali for x in ornekler)
+    model_cevaplari = s["yalnız model (zengin girdi)"]
+    bas = [f"# Taze tur ölçümü · {len(ornekler)} komut (cevaplanmalı {n_cev}, anlamamalı {len(ornekler) - n_cev})"
+           f" · {len({x.veri for x in ornekler})} veri dosyası",
+           f"Model kaydı: {len(kayit)} istem; kayıtta olmayan istem: **{len(m.eksik)}** (0 olmalı); yalnız modelde "
+           f"cevapsız/hatalı: {sum(bool(x.ek.get('hata')) for x in model_cevaplari)}.",
+           "Ana satır: kademeli, önce kural, denetimler açık, eşik ≤3, anlam kapalı. \"İlk 2'de doğru\" kullanıcının "
+           "doğru seçeneği seçtiğini varsayar.", "",
+           "## Ana satırlar", satir_tablosu({k: metrikler(ornekler, v) for k, v in s.items()}), "",
+           "## Kademeli: denetimler (birikimli)", satir_tablosu({k: metrikler(ornekler, v) for k, v in denetim.items()}),
+           "", "## Anlam modeli açık (önceden ilan edilmiş ablasyon)",
+           satir_tablosu({k: metrikler(ornekler, v) for k, v in anlam.items()}), "",
+           "## Reddetme eşiği eğrisi (kademeli; ana sayı ≤3; geliştirme kümesinde neredeyse etkisizdi)",
+           satir_tablosu({k: metrikler(ornekler, v) for k, v in esik.items()}), "",
+           "## Sanal kullanıcı (eval/sanal_kullanici.py)",
+           __import__("eval.sanal_kullanici", fromlist=["tablo"]).tablo({k: sanal_ozet(v) for k, v in sanal.items()}),
+           "", "## McNemar (tam, iki yönlü; yalnız cevaplanmalı komutlar)",
+           "Denetim satırı Katkı 1'in kanıtıdır: gereksiz soruyu azaltmalı (gereksiz_soru_yok), ilk 2'de doğruyu "
+           "kaybetmeden (ilk2).", "",
+           "| karşılaştırma | ölçüt | yalnız A iyi | yalnız B iyi | p |", "|---|---|---|---|---|"]
+    for ad, a, b, olcut in [
+            ("A kademeli / B yalnız kural", s["**kademeli (ana)**"], s["yalnız kural"], "ilk2"),
+            ("A önce kural / B önce model", s["**kademeli (ana)**"], s["kademeli, önce model"], "ilk"),
+            ("A denetimler açık / B kapalı", denetim["+ hâl eki (= ana)"], denetim["denetimler kapalı"],
+             "gereksiz_soru_yok"),
+            ("A denetimler açık / B kapalı", denetim["+ hâl eki (= ana)"], denetim["denetimler kapalı"], "ilk2")]:
+        ya, yb, p = mcnemar(ornekler, a, b, olcut)
+        bas.append(f"| {ad} | {olcut} | {ya} | {yb} | {p:.3f} |")
+
+    komutlar = []
+    hepsi = {**s, **denetim, **anlam, **{f"eşik {k}": v for k, v in esik.items()}}
+    for i, x in enumerate(ornekler):
+        komutlar.append({"veri": x.veri, "satir": x.satir, "komut": x.komut, "anlamamali": x.anlamamali,
+                         **{ad: {"ilk": _dogru(x, v[i].plan), "ilk2": _dogru(x, v[i].plan) or _dogru(x, v[i].ikinci),
+                                 "plan": v[i].plan is not None, "soru": v[i].soru,
+                                 "gereksiz": gereksiz_soru(x, v[i]), "yol": v[i].yol}
+                            for ad, v in hepsi.items()},
+                         "sanal": {ad: v[i].sonuc for ad, v in sanal.items()}})
+    return "\n".join(bas), komutlar
+
+
+def main(argv: list[str] | None = None) -> int:
+    sys.stdout.reconfigure(encoding="utf-8")
+    p = argparse.ArgumentParser(prog="python -m eval.taze_tur")
+    p.add_argument("dosyalar", nargs="+", type=Path)
+    p.add_argument("--klasor", type=Path, required=True, help="model kaydı, özet ve komut başına sonuçlar")
+    p.add_argument("--calistir", action="store_true", help="1. aşama: modeli çalıştır, kaydı doldur (sunucu açık)")
+    p.add_argument("--bugun", type=date.fromisoformat, default=None, help="göreli tarihler için gün")
+    p.add_argument("--taze-tur", action="store_true")
+    p.add_argument("--kilitli-olcum", action="store_true")
+    a = p.parse_args(argv)
+    if any("taze" in d.name.lower() for d in a.dosyalar) and not a.taze_tur:
+        print("Taze tur dosyası yalnız --taze-tur ile.", file=sys.stderr)
+        return 2
+    if any("kilitli" in d.name.lower() for d in a.dosyalar) and not a.kilitli_olcum:
+        print("Kilitli küme yalnız --kilitli-olcum ile (dönem sonunda bir kez).", file=sys.stderr)
+        return 2
+    a.klasor.mkdir(parents=True, exist_ok=True)
+    kayitli_gun = a.klasor / "bugun.txt"               # yeniden hesaplarken kaydın günü kullanılır
+    bugun = a.bugun or (date.fromisoformat(kayitli_gun.read_text().strip()) if kayitli_gun.exists() else date.today())
+    kayitli_gun.write_text(bugun.isoformat(), encoding="utf-8")
+    ornekler = [o for d in a.dosyalar for o in ornekleri_oku(d)]
+    kayit_yolu = a.klasor / "model_kaydi.jsonl"
+    if a.calistir:
+        calistir_asamasi(ornekler, kayit_yolu, bugun)
+    metin, komutlar = hesapla(ornekler, kaydi_oku(kayit_yolu), bugun)
+    (a.klasor / "ozet.md").write_text(metin + "\n", encoding="utf-8")
+    with (a.klasor / "komutlar.jsonl").open("w", encoding="utf-8") as f:
+        for k in komutlar:
+            f.write(json.dumps(k, ensure_ascii=False) + "\n")
+    print(metin)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

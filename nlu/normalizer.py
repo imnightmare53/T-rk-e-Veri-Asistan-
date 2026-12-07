@@ -70,13 +70,19 @@ def normalize(metin: str, sozluk: Sozluk | None = None) -> NormalMetin:
 
 
 # ---------------------------------------------------------------------------
-def _turkce_karsilik(kelime: str, sozlukte: dict[str, str], sozluk: Sozluk) -> str | None:
+def _ascii_karsiliklari(kelimeler) -> dict[str, str]:
+    """Türkçe karaktersiz yazılış -> kelime. Sıralı kurulur: "mi"/"mı" gibi aynı yazılışa düşen kelimelerde
+    sonuç süreçten sürece değişmez (kümenin sırası PYTHONHASHSEED'e bağlı; 2026-12-07'de bulunan hata)."""
+    return {ascii_katla(k): k for k in sorted(kelimeler)}
+
+
+def _turkce_karsilik(kelime: str, tam, sozlukte: dict[str, str], sozluk: Sozluk) -> str | None:
     """Kelime bir işlev/sayı kelimesi mi? Türkçe yazılışla birebir ya da Türkçe karaktersiz yazılışla.
 
     Karaktersiz eşleşme ("cok" -> "çok", "bes" -> "beş") yalnızca kelime karaktersiz yazılmışsa ve
     verideki bir sütun adı ya da değer değilse kullanılır: "şu" -> "su" ile "Su Tüketimi" sütunu karışmasın.
     """
-    if kelime in sozlukte.values():
+    if kelime in tam:                              # tam yazılış: bütün kümeye ("mı" de "mi" de işlev kelimesi)
         return kelime
     if ascii_katla(kelime) != kelime:
         return None
@@ -86,9 +92,10 @@ def _turkce_karsilik(kelime: str, sozlukte: dict[str, str], sozluk: Sozluk) -> s
 
 
 def _sayi_kelimelerini_birlestir(hamlar: list[tuple[str, str]], sozluk: Sozluk) -> list[Token]:
-    islev = {ascii_katla(k): k for k in islev_kelimeleri()}
+    islev_tam = islev_kelimeleri()
+    islev = _ascii_karsiliklari(islev_tam)
     sayilar = sayi_kelimeleri()
-    sayi_ascii = {ascii_katla(k): k for k in sayilar}
+    sayi_ascii = _ascii_karsiliklari(sayilar)
     tokenler: list[Token] = []
     grup: list[tuple[str, Cozumleme]] = []      # ardışık sayı kelimeleri
 
@@ -105,7 +112,7 @@ def _sayi_kelimelerini_birlestir(hamlar: list[tuple[str, str]], sozluk: Sozluk) 
         grup.clear()
 
     for tur, yuzey in hamlar:
-        islev_karsiligi = _turkce_karsilik(yuzey, islev, sozluk) if tur == "kelime" else None
+        islev_karsiligi = _turkce_karsilik(yuzey, islev_tam, islev, sozluk) if tur == "kelime" else None
         if islev_karsiligi and not (grup and islev_karsiligi == "bir"):
             grubu_bitir()
             tokenler.append(Token(yuzey, islev_karsiligi, tur=ISLEV, kayitlar=sozluk.kayitlar(yuzey)))
@@ -113,7 +120,7 @@ def _sayi_kelimelerini_birlestir(hamlar: list[tuple[str, str]], sozluk: Sozluk) 
         if tur == "kelime":
             adaylar = cozumle(yuzey, sozluk)
             # "bir" buraya yalnızca önünde sayı kelimesi varken gelir ("on bir"); tek başına işlev kelimesidir
-            sayi = _turkce_karsilik(adaylar[0].kok, sayi_ascii, sozluk)
+            sayi = _turkce_karsilik(adaylar[0].kok, sayilar, sayi_ascii, sozluk)
             onceki = tokenler[-1] if tokenler else None
             if (sayi and sayilar[sayi] >= 1000 and not grup and onceki is not None and onceki.tur == SAYI
                     and not onceki.ekler and onceki.kaynak == "kesme"):

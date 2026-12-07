@@ -63,3 +63,43 @@ def test_taze_tur_dosyasi_korunur(tmp_path):
     assert olc([str(d)]) == 2 and olc([str(d), "--taze-tur", "--hatalar"]) == 2
     assert olc([str(d), "--taze-tur", "--bugun", "2026-12-06"]) == 0
     assert sanal([str(d)]) == 2 and sanal([str(d), "--taze-tur"]) == 0
+
+
+def test_cozumleme_tohumdan_bagimsiz():
+    """Modelin istemi ve kuralların çözümlemesi PYTHONHASHSEED'e bağlı olmamalı ("mi"/"mı" işlev kelimesi çakışması,
+    2026-12-07): model cevapları istem özetiyle kaydedildiğinden istem süreçten sürece aynı olmalı."""
+    import os
+    import subprocess
+    import sys
+    from pathlib import Path
+    kod = ("from datetime import date\nfrom eval.run_experiments import Calistirici\nfrom nlu.planner import Ayarlar\n"
+           "from nlu.yerel_model import zengin_girdi\nc = Calistirici(Ayarlar(), None, date(2026, 12, 6))\n"
+           "for v, k in [('satis.csv', 'Satış adedi ile tutar arasında ilişki var mı'), "
+           "('gorulmemis_ayakkabi.csv', 'Bu ayakkabılar rahat mı'), ('satis.csv', 'bölge mü şehir mi')]:\n"
+           "    print(zengin_girdi(c.planlayici(v), k, v)[-1]['content'])\n")
+    kok = Path(__file__).resolve().parent.parent
+    ciktilar = set()
+    for tohum in ("1", "2", "3"):
+        ortam = {**os.environ, "PYTHONHASHSEED": tohum, "PYTHONIOENCODING": "utf-8", "PYTHONPATH": str(kok)}
+        r = subprocess.run([sys.executable, "-c", kod], cwd=kok, env=ortam, capture_output=True, text=True,
+                           encoding="utf-8")
+        assert r.returncode == 0, r.stderr[-500:]
+        ciktilar.add(r.stdout)
+    assert len(ciktilar) == 1
+
+
+def test_taze_tur_betigi_kayittan_hesaplar(tmp_path):
+    """Sunucusuz: kayıt boşsa model satırları cevapsız, eksik istem sayılır; korumalar çalışır."""
+    from eval.taze_tur import main as taze
+    d = tmp_path / "deneme.jsonl"
+    d.write_text('{"veri": "satis.csv", "komut": "Bölgelere göre toplam satış tutarı", "beklenen_plan": '
+                 '{"islem": "toplam", "olcu": "Satış Tutarı", "boyut": "Bölge"}}\n'
+                 '{"veri": "satis.csv", "komut": "merhaba", "anlamamali": true}\n', encoding="utf-8")
+    k = tmp_path / "sonuc"
+    assert taze([str(d), "--klasor", str(k), "--bugun", "2026-12-06"]) == 0
+    ozet = (k / "ozet.md").read_text(encoding="utf-8")
+    assert "| yalnız kural | 1/1 (%100.0)" in ozet and "anlamamalı 1" in ozet
+    assert (k / "bugun.txt").read_text().strip() == "2026-12-06"
+    t = tmp_path / "taze_tur.jsonl"
+    t.write_text(d.read_text(encoding="utf-8"), encoding="utf-8")
+    assert taze([str(t), "--klasor", str(k)]) == 2

@@ -1,7 +1,7 @@
 # Donan sürüm (taze turdan önce)
 
-**Durum: TASLAK.** Sanal kullanıcı akışı ve anlam modeli kararı kapandı (aşağıda). Etiket
-(`dondurma-2026-12-07`) taze tur ölçüm betiği de yazılıp geliştirme kümesinde denenince konur (açık madde).
+**Durum: DONDURULDU** (2026-12-07, git etiketi `dondurma-2026-12-07`). Sistem, sanal kullanıcı akışı ve taze tur
+ölçüm betiği yazıldı, geliştirme kümesinde denendi; taze tur bu sürümle ölçülür.
 
 Etiketten sonra `nlu/`, `data/`, `resources/`, `eval/` (ölçüm ve sanal kullanıcı kodu dahil) ve aşağıdaki dosyalar
 taze tur bitene kadar değişmez. Doğrulama (taze turdan hemen önce):
@@ -9,7 +9,7 @@ taze tur bitene kadar değişmez. Doğrulama (taze turdan hemen önce):
     python -m eval.dondurma_dogrula        # 37 dosyanın sha256 özeti eval/dondurma.json ile aynı mı
 
 ## Kod
-- git etiketi `dondurma-2026-12-07` (taban commit 6af3e58 + eşik ve bu dosya).
+- git etiketi `dondurma-2026-12-07` (bu dosyayı içeren commit).
 - Python 3.14.0; pandas 3.1.2, numpy 2.5.5, scikit-learn 1.9.1, scipy 1.18.1, openpyxl 3.1.5, requests 2.34.2,
   streamlit 1.68.0, plotly 7.2.0, joblib 1.6.0 (`.venv`).
 
@@ -41,8 +41,10 @@ taze tur bitene kadar değişmez. Doğrulama (taze turdan hemen önce):
 | İstem | `nlu/yerel_model.py` (`SISTEM`, 9 örnek, `bicim_duzelt`); kodla birlikte etiketlenir |
 | Donanım | RTX 4050 Laptop 6 GB (sürücü 610.78), 16 GB RAM |
 
-Sıcaklık 0 olsa da tohum sabit değil ve GPU kayan nokta farkları nadiren farklı çıktı verebilir: taze turda
-modelin ham çıktısı komut başına kaydedilir, sayılar o kayıttan hesaplanır (yeniden çalıştırmadan).
+**Sıcaklık 0'da da belirlenimsiz:** aynı istem iki çalıştırmada farklı plan verebilir (geliştirme kümesinde
+ortak 62 istemin 2'si, ör. "kargosu ulaştırılamamış": bir çalıştırmada `durum == Kayıp`, ötekinde
+`durum != Teslim Edildi`). Bu yüzden taze turda modelin ham çıktısı istem özetiyle kaydedilir ve bütün sayılar
+o kayıttan hesaplanır; kayıt, sonucun kaynağıdır (yeniden çalıştırmak aynı sayıyı vermeyebilir).
 
 ## Sözlükler, eğitim dosyası, veri
 sha256 özetleri `eval/dondurma.json`'da: `resources/` (14 dosya: birimler.json, yon.json, yer_kurum.txt,
@@ -77,3 +79,51 @@ sabit `random_state`), `eval/datasets/` (13 veri dosyası), `models/*.npz` (git 
 - Geliştirme kümesi (381, `eval/results/2026-12-07_sanal_kullanici/`): kademeli a = b: 0 tıkta 349, 1 tıkta 7,
   doğru 356/364, yanlış 7, cevapsız 1, anlamamalı red 15/17, toplam 7 tık; engelleyici olsaydı 0 tıkta 337,
   19 tık. Hafıza hiç devreye girmedi: geliştirme kümesindeki tarih sorularında ilk plan zaten doğruydu.
+
+## Taze tur ölçüm betiği (`eval/taze_tur.py`, karar 2026-12-07)
+İki aşama:
+1. `--calistir` (sunucu açık): model **bütün komutlarda** bir kez çalışır (yalnız model satırı); kademeli düzenin,
+   denetim ve eşik satırlarının, anlam ablasyonunun ve sanal kullanıcı oturumlarının sorduğu her istem de sorulur.
+   Ham cevaplar istem özetiyle `<klasör>/model_kaydi.jsonl`'e yazılır (yarıda kalırsa kaldığı yerden sürer).
+2. Her çalıştırmada bütün satırlar **yalnız bu kayıttan** hesaplanır (sunucu gerekmez). Kayıtta olmayan istem
+   sayılır ve raporlanır (0 olmalı).
+
+    python -m eval.taze_tur eval/commands/taze_tur.jsonl --taze-tur --klasor eval/results/<tarih>_taze_tur --calistir
+    python -m eval.taze_tur eval/commands/taze_tur.jsonl --taze-tur --klasor eval/results/<tarih>_taze_tur
+
+- **Satırlar:** yalnız kural · yalnız model (zengin girdi: kuralların çözümlemesi istemde, modelin planı tek
+  cevap) · **kademeli (ana)** · kademeli önce model (modelin planı seçenek olarak sunulduğunda ilk sıraya,
+  kuralınki seçeneğe; yalnız sıra farkı) · denetimler birikimli (kapalı / + aynı tablo, geçerlilik /
+  + toplanabilirlik / + hâl eki = ana) · anlam açık (yalnız kural, kademeli) · eşik eğrisi (yok, ≤0…≤5; ana ≤3)
+  · sanal kullanıcı (a ana, b üst sınır, a engelleyici).
+- **Ölçütler:** ilk planda doğru, ilk 2'de doğru, soru, gereksiz soru (ilk plan doğru, belirsiz etiketli değil),
+  kapsama, cevaplananda doğruluk, anlamamalı red, maliyet (yanlış 2, gereksiz red 1, anlamamalıya cevap 2).
+- **Önceden belirlenmiş McNemar testleri** (tam, iki yönlü, yalnız cevaplanmalı): kademeli / yalnız kural (ilk 2);
+  önce kural / önce model (ilk plan); denetimler açık / kapalı (gereksiz soru yok — **Katkı 1'in kanıtı**) ve
+  aynı çift ilk 2'de doğruda (denetimler doğru cevabı kaybettirmemeli).
+- Ekrana ve `ozet.md`'ye yalnız özet; komut başına sonuç `komutlar.jsonl`'de (taze turda tur kapanana kadar
+  açılmaz, ROADMAP "Taze tur dosyası").
+- Belirlenimlilik: hesaplama iki ayrı süreçte farklı `PYTHONHASHSEED` ile birebir aynı sonucu verdi.
+
+### Geliştirme kümesinde prova (381 komut, `eval/results/2026-12-07_taze_tur_provasi/`)
+Bugünkü ölçümlerle karşılaştırma (eşik ≤3):
+
+| satır | prova | bugünkü ölçüm | not |
+|---|---|---|---|
+| yalnız kural: ilk / ilk 2 / soru / anlamamalı red | 349 / 350 / 13 / 15 | 349 / 350 / 13 / 15 | aynı |
+| kademeli: ilk / ilk 2 / soru / anlamamalı red | 349 / **357** / 23 / 15 | 349 / 356 / 23 / 15 | +1: model belirlenimsizliği ("kargosu ulaştırılamamış") |
+| eşik eğrisi maliyeti (yok, ≤0…≤5) | 34, 73, 36, 34, 33, 34, 34 | 34, 73, 36, 34, 33, 34, 34 | aynı |
+| sanal kullanıcı a: 0 tık / 1 tık / doğru | 349 / 8 / 357 | 349 / 7 / 356 | aynı komut (+1) |
+| yalnız model, elle 151 | 111 | 110 (model seçimi v5) | kural çözümlemesi o günden beri değişti; belirlenimsizlik |
+
+Provada ayrıca: önce model ilk planda 353 (önce kural 349; 7'ye 3, p = 0,34); denetimler gereksiz soruyu
+21'den 9'a indirdi (12'ye 0, p < 0,001), ilk 2'de doğru değişmedi (357 / 357); anlam açıkken kademeli ilk 2'de
+355 (kapalı 357). Geliştirme kümesi sayıları kanıt değildir.
+
+### Dondurmadan önce düzeltilen yazılım hatası
+Prova sırasında bulundu: işlev kelimeleri listesindeki "mi"/"mı", "mu"/"mü" aynı Türkçe karaktersiz yazılışa
+düştüğü için hangisinin işlev kelimesi sayılacağı süreçten sürece değişiyordu (`PYTHONHASHSEED`). Kuralların
+planı etkilenmiyordu (üç tohumda 381 komutun planı, seçenekleri, açıklanamayan kelimeleri aynı), ama modelin
+istemi 4 komutta değişiyor, kayıttan yeniden hesaplama bu istemleri bulamıyordu. Düzeltme `nlu/normalizer.py`
+(`_ascii_karsiliklari`, tam yazılış kontrolü bütün kümeye); test `tests/test_dondurma.py::test_cozumleme_tohumdan_bagimsiz`
+(eski kodda kalır, yenisinde geçer).
