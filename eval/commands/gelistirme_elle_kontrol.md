@@ -103,7 +103,7 @@ söylemen yeterli. Planlar sistem çalıştırılmadan yazıldı.
 | 78 | Devamsızlığı 5 günden fazla olan kayıtların sayısı | sayim · filtre devamsizlik_gun > 5 |
 | 79 | sinif bazinda ortalama final notu | ortalama · ölçü=final_notu · boyut=sinif |
 | 80 | İngilizce dersinin şubelere göre vize ortalaması | ortalama · ölçü=vize_notu · boyut=sube · filtre ders == İngilizce |
-| 81 | Haftalık ders saati en fazla olan ders | maks · ölçü=haftalik_saat · boyut=ders · sırala azalan ilk 1 |
+| 81 | Haftalık ders saati en fazla olan ders | ortalama · ölçü=haftalik_saat · boyut=ders · sırala azalan ilk 1 |
 | 82 | Okulun en başarılı öğretmeni kim | **anlamamalı** (sistem 'anlayamadım' demeli) |
 
 ## ibb_muze_ziyaretci.xlsx
@@ -199,7 +199,7 @@ söylemen yeterli. Planlar sistem çalıştırılmadan yazıldı.
 | 144 | Ortalama bahşiş ne kadar | ortalama · ölçü=bahşiş |
 | 145 | Kartla ödenen siparişlerin toplam tutarı | toplam · ölçü=tutar (₺) · filtre ödeme yöntemi == Kart |
 | 146 | Haftalık toplam ciro | toplam · ölçü=tutar (₺) · zaman=sipariş zamanı/hafta |
-| 147 | Nisan ayında en çok satan şube | toplam · ölçü=tutar (₺) · boyut=şube · filtre sipariş zamanı ay== 4 · sırala azalan ilk 1 · *belirsiz; seçenekler:* toplam · ölçü=adet · boyut=şube · filtre sipariş zamanı ay== 4 · sırala azalan ilk 1 / sayim · boyut=şube · filtre sipariş zamanı ay== 4 · sırala azalan ilk 1 |
+| 147 | Nisan ayında en çok satan şube | toplam · ölçü=adet · boyut=şube · filtre sipariş zamanı ay== 4 · sırala azalan ilk 1 |
 | 148 | Tatlıların ortalama fiyatı | ortalama · ölçü=fiyat (₺) · filtre kategori == tatlı |
 | 149 | Sıcak içeceklerin toplam satış adedi | toplam · ölçü=adet · filtre kategori == sıcak içecek |
 | 150 | Latte ve Türk kahvesi siparişlerinin toplam tutarı | toplam · ölçü=tutar (₺) · filtre ürün in ['Latte', 'Türk Kahvesi'] |

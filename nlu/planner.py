@@ -24,19 +24,20 @@ from functools import lru_cache
 from datetime import date
 from typing import TYPE_CHECKING, Any
 
+from nlu.aciklama import aciklanamayan
 from nlu.case_roles import (
     BOYUT, DEGER_FILTRESI, KARSILASTIRMA, OLCU, PERIYOT_ROLU, ZAMAN_FILTRESI, RolIpucu,
     olcu_sutunlari, rolleri_cikar,
 )
-from nlu.column_matcher import eslestir, komsu_ile_coz
+from nlu.column_matcher import Aday, Eslesme, Kanit, eslestir, komsu_ile_coz
 from nlu.explain import acikla
 from nlu.intent import Niyet, niyet_bul, sayim_kelimesi_mi
 from nlu.kapsam import kapsam_disi, ozel_adlar
 from nlu.normalizer import normalize
 from nlu.roles import Rol, SutunRolu, rolleri_belirle
-from nlu.schema import AnalizPlani, Filtre, Grafik, Islem, Periyot, Zaman
+from nlu.schema import AnalizPlani, Filtre, Grafik, Islem, Periyot, Siralama, Zaman
 from nlu.sozluk import KAYNAKLAR, veri_sozlugu
-from nlu.stemmer import YONELME
+from nlu.stemmer import BULUNMA, ILGI, YONELME
 from nlu.validator import OLCU_GEREKEN, denetle
 from nlu.zaman import zaman_ifadeleri
 from ortak.metin import ascii_katla, tr_kucuk_harf
@@ -56,6 +57,16 @@ def olaylar() -> dict[str, dict[str, tuple[str, ...]]]:
 
 
 P_OLUMSUZ_FIIL = 0.7
+P_YER_KURUM = 0.6
+# KeNet'te işletmenin BİRİMİ olarak geçen, yer sütunu adlarında sık kelimeler (veri kümesine özgü değil)
+BIRIM_KELIMELERI = frozenset({"sube", "ofis", "depo", "birim", "merkez", "bayi", "magaza", "nokta"})
+
+
+@lru_cache(maxsize=1)
+def yer_kurum_adlari() -> frozenset[str]:
+    """resources/yer_kurum.txt (KeNet'ten üretildi: python -m eval.anlam.yer_kurum_uret)."""
+    satirlar = (KAYNAKLAR / "yer_kurum.txt").read_text(encoding="utf-8").splitlines()
+    return frozenset(s.strip() for s in satirlar if s.strip() and not s.startswith("#"))
 GRUPLAMA_KANITLARI = {"yönelme eki + göre", "göre (yönelme eki yok)", "bazında"}   # nlu/case_roles.py
 DEGER_KUMESI_SINIRI = 50          # "10. sınıflar": sayısal boyut sütununun en çok bu kadar değeri tutulur (D7)
 # olumsuz sıfat-fiil: edilmeyen, edilmemiş, gelmeyen, ulaştırılamamış, satılmadı (yazılış, ascii)
@@ -92,6 +103,11 @@ class PlanSonucu:
     mesaj: str = ""                   # anlaşılmadıysa kullanıcıya gösterilecek metin
     adimlar: dict[str, Any] = field(default_factory=dict)   # ara sonuçlar (CLI ve hata analizi)
 
+    @property
+    def aciklanamayan(self) -> list[str]:
+        """Kuralların açıklayamadığı kelimeler (nlu/aciklama.py): soru / model / reddetme kararının girdisi."""
+        return self.adimlar.get("aciklanamayan", [])
+
 
 class Planlayici:
     """Bir veri kümesi için bir kez kurulur (sözlük, sütun rolleri), her komut için planla() çağrılır."""
@@ -109,6 +125,7 @@ class Planlayici:
         self.tarih_sutunlari = [ad for ad, r in self.roller.items()
                                 if r.ana is Rol.ZAMAN and profil.sutunlar[ad].tip == "tarih"]
         self.deger_kumeleri = self._deger_kumeleri()
+        self.yer_sutunlari = self._yer_sutunlari()
 
     # ------------------------------------------------------------------
     def planla(self, komut: str) -> PlanSonucu:
@@ -125,6 +142,7 @@ class Planlayici:
         es = komsu_ile_coz(eslestir(t, self.sozluk, self.anlam))
         es = [e for e in es if not sayim_kelimesi_mi(e, t, es)]       # "kayıt sayısı": sütun değil (1e, 3a)
         zs = zaman_ifadeleri(t, self.bugun)
+        es = sorted(es + self._yer_kurum_bagla(t, es, zs), key=lambda e: e.bas)     # 1. grup, kural D
         ad_filtreleri: list[Filtre] = []
         ad_uyarilari: list[str] = []
         if self.ayarlar.kapsam_denetimi:                   # D6: veri değiştirme / tahmin yanıtlanmaz
@@ -135,8 +153,9 @@ class Planlayici:
             ad_filtreleri, ad_uyarilari = self._ozel_adlar(komut, t, es, zs)
         ip = rolleri_cikar(t, es, zs, self.roller, ekler_kullanilsin=self.ayarlar.hal_eki_rolleri,
                            deger_kumeleri=self.deger_kumeleri)
-        n = niyet_bul(t, es, ip, zs, self.olculer)
+        n = niyet_bul(t, es, ip, zs, self.olculer, {ad for ad, r in self.roller.items() if r.yogun})
         adimlar = {"eslesmeler": es, "zamanlar": zs, "rol_ipuclari": ip, "niyet": n}
+        adimlar["aciklanamayan"] = [k.yuzey for k in aciklanamayan(t, adimlar)]
 
         if not ip and not ad_filtreleri and n.kaynak == "varsayilan" and n.siralama is None:
             return PlanSonucu(None, anlasilmadi=True, mesaj=self._anlasilmadi_mesaji(), adimlar=adimlar)
@@ -157,6 +176,7 @@ class Planlayici:
         kurulum = _Kurulum(self, t, es, ip, n, ad_filtreleri, ad_uyarilari)
         plan, secenekler = kurulum.kur()
         sonuc_plan = self._bitir(plan, n.istenen_grafik)
+        adimlar["aciklanamayan"] = [k.yuzey for k in aciklanamayan(t, adimlar, sonuc_plan)]
         alternatifler = []
         gorulen = {sonuc_plan.to_json()}
         for etiket, p in secenekler:
@@ -176,6 +196,51 @@ class Planlayici:
         if uyari:
             plan.uyarilar.append(uyari)
         return plan
+
+    # --- 1. grup, kural D: yer / kurum adı -> tablonun yer sütunu ---------
+    def _yer_sutunlari(self) -> list[str]:
+        """Adı bir yer, kurum ya da işletme birimi olan kategorik sütunlar: şube, mağaza, firma, klinik, bayi."""
+        yer = yer_kurum_adlari() | BIRIM_KELIMELERI
+        sonuc = []
+        for ad, r in self.roller.items():
+            if r.ana is not Rol.BOYUT or self.profil.sutunlar[ad].tip != "metin":
+                continue
+            kelimeler = [k for k in re.split(r"[^a-z]+", ascii_katla(tr_kucuk_harf(ad))) if len(k) >= 2]
+            if any(k in yer or any(k.startswith(y) for y in BIRIM_KELIMELERI) for k in kelimeler):
+                sonuc.append(ad)
+        return sonuc
+
+    def _yer_kurum_bagla(self, t, es, zs) -> list[Eslesme]:
+        """Hiçbir sütuna bağlanmamış bir yer/kurum adını ("en ucuz kafe", "en çok satan pastane") tablonun yer
+        sütununa bağlar. Kelimenin yer/kurum adı olduğunu KeNet söyler (resources/yer_kurum.txt); hangi sütun
+        olduğunu veri: adı yer/kurum olan kategorik sütun. Tahmin değil, belirsiz eşleşmedir: diğer kategorik
+        sütunlar seçenek olarak kalır. Yer sütunu yoksa bağlanmaz (kullanıcıya sorulur)."""
+        if not self.yer_sutunlari:
+            return []
+        dolu = {i for x in list(es) + list(zs) for i in range(x.bas, x.bit)}
+        if any(e.sutun in self.yer_sutunlari and e.deger is None for e in es):
+            return []                                   # yer sütunu zaten anıldı ("şube")
+        yer = yer_kurum_adlari()
+        digerleri = [ad for ad, r in self.roller.items() if r.ana is Rol.BOYUT
+                     and self.profil.sutunlar[ad].tip == "metin" and ad not in self.yer_sutunlari]
+        sonuc = []
+        for i, k in enumerate(t):
+            if i in dolu or k.tur != "kelime" or ascii_katla(k.kok) not in yer:
+                continue
+            if ILGI in k.ek_turleri:
+                continue                                # "okulun öğretmeni": tamlayan, hedef ad değil
+            bit = i + 1                                 # "kargo şirketi": art arda yer adları tek ifade
+            while (bit < len(t) and bit not in dolu and t[bit].tur == "kelime"
+                   and (ascii_katla(t[bit].kok) in yer | BIRIM_KELIMELERI or ascii_katla(t[bit].kok) == "sirket")):
+                bit += 1
+            ifade = " ".join(x.yuzey for x in t[i:bit])
+            kanit = Kanit("yer_kurum", P_YER_KURUM,
+                          f"'{ifade}' bir yer/kurum adı (KeNet); tablodaki yer sütunu: {self.yer_sutunlari[0]}")
+            adaylar = [Aday(s, None, P_YER_KURUM, (kanit,)) for s in self.yer_sutunlari + digerleri]
+            sonuc.append(Eslesme(i, bit, ifade, t[bit - 1].ekler, adaylar[0], adaylar[1:],
+                                 belirsiz=len(adaylar) > 1))
+            break                                       # komutta tek hedef ad
+        return sonuc
 
     def _deger_kumeleri(self) -> dict[str, set[int]]:
         """Sayısal, gruplanabilir sütunların tam sayı değerleri: '10. sınıflar' sinif'te 10 varsa filtredir (D7)."""
@@ -300,6 +365,15 @@ class _Kurulum:
                 a for a in self.n.alternatifler if a not in (Islem.TOPLAM, Islem.ORTALAMA)])
             self.uyarilar.append(f"{olcu} toplanacak bir değer değil; işlem belirtilmediği için ortalaması alındı.")
         boyut, zaman_boyutu = self._boyut(islem, {olcu, olcu2})
+        satir_hedefi = self._satir_hedefi()
+        ilk_islem = islem
+        if satir_hedefi and olcu:
+            # 1. grup kural B: "tek seferde en çok satılan çay ve hangi şubede": hedef satırın kendisi
+            islem, boyut = Islem.LISTE, None
+            self.n = replace(self.n, islem=islem, belirsiz=False, alternatifler=[])
+            self.uyarilar.append(f"'{satir_hedefi}': tek tek kayıtlar sıralandı (gruplama yok).")
+        if islem is Islem.LISTE and boyut and self._gosterilecek_sutun(boyut):
+            boyut = None                                   # "evin ilçe ve ısınma türünü listele": gösterilecek sütun
         tarih, tarih_secenekleri = self._tarih_sutunu()
         zaman = None
         if zaman_boyutu:                                   # "tarihe göre": boyut değil, zaman ekseni
@@ -316,6 +390,9 @@ class _Kurulum:
                      + self.ad_filtreleri)
         filtreler += self._olay_filtresi(filtreler, zaman)
         siralama = self.n.siralama
+        if satir_hedefi and olcu and (siralama is None or siralama.n is None):
+            yon = siralama.yon if siralama else ("artan" if ilk_islem is Islem.MIN else "azalan")
+            siralama = Siralama(yon, 1)
         if siralama and not boyut and not zaman:
             if siralama.n and olcu and islem in (OLCU_GEREKEN | {Islem.LISTE}):
                 islem = Islem.LISTE                        # "satış tutarı en yüksek ilk 10": satırlar
@@ -349,6 +426,13 @@ class _Kurulum:
             p = copy.deepcopy(plan)
             p.boyut = self.boyut_secenegi
             self.secenekler.append((f"gruplama: {self.boyut_secenegi}", p))
+        if plan.boyut and (yer := next((e for e in self.es if e.sutun == plan.boyut and e.deger is None
+                                         and any(k.tur == "yer_kurum" for k in e.secilen.kanitlar)), None)):
+            for a in yer.alternatifler[:3]:             # kural D: "kafe" şube mi? diğer kategorik sütunlar seçenek
+                if a.sutun != plan.boyut:
+                    p = copy.deepcopy(plan)
+                    p.boyut = a.sutun
+                    self.secenekler.append((f"'{yer.ifade}' = {a.sutun}", p))
         if periyot_secenegi:
             p = copy.deepcopy(plan)
             p.boyut = periyot_secenegi
@@ -423,6 +507,29 @@ class _Kurulum:
         if en_iyi.sutun in self.pl.tarih_sutunlari:
             return None, en_iyi.sutun
         return en_iyi.sutun, None
+
+    def _satir_hedefi(self) -> str | None:
+        """'tek seferde', 'tek siparişte', 'tek bir': soru tek tek kayıtlarla ilgili (kural B)."""
+        for x, y in zip(self.t, self.t[1:]):
+            if ascii_katla(x.kok) == "tek" and (BULUNMA in y.ek_turleri or ascii_katla(y.kok) in ("bir", "sefer")):
+                return f"{x.yuzey} {y.yuzey}"
+        return None
+
+    def _gosterilecek_sutun(self, boyut: str) -> bool:
+        """Listede boyut aslında gösterilecek sütundur: önünde satırın kendisini anan ilgi ekli bir ad var
+        ("evin ilçe ve ısınma türü", "gönderinin firma ve durumu"). Satırı anan ad: hiçbir sütuna bağlanmamış
+        ya da kimlik sütununa bağlanmış ad (gönderi -> gonderi_no). Kural B."""
+        r = next((r for r in self.roller(BOYUT) if r.sutun == boyut), None)
+        if r is None:
+            return False
+        sutunu = {i: e.sutun for e in self.es for i in range(e.bas, e.bit)}
+        i = r.bas - 1
+        while i >= 0 and ((i in sutunu and ILGI not in self.t[i].ek_turleri)
+                          or ascii_katla(self.t[i].kok) in ("ve", "ile")):
+            i -= 1
+        if i < 0 or ILGI not in self.t[i].ek_turleri or self.t[i].tur != "kelime":
+            return False
+        return i not in sutunu or self.pl.roller[sutunu[i]].ana is Rol.KIMLIK
 
     def _iliski_yerine(self, olcu: str | None) -> tuple[Islem, str | None, None]:
         """İlişki için iki sayısal sütun yok (D11). Kategorik + sayısal: gruplara göre ortalama; iki kategorik:

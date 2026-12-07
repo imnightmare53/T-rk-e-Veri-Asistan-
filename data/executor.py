@@ -259,7 +259,7 @@ def _ozetle(veri: pd.DataFrame, plan: AnalizPlani, uyarilar: list[str]) -> Sonuc
         tablo = tablo.sort_values(deger_adi, ascending=plan.siralama.yon == "artan", kind="stable",
                                   na_position="last")
         if plan.siralama.n:
-            tablo = tablo.head(plan.siralama.n)
+            tablo = _ilk_n_esitlerle(tablo, deger_adi, plan.siralama.n, uyarilar, zaman or plan.boyut)
         tur = "tablo"                    # değere göre sıralanmış dönemler artık bir zaman serisi değil
     else:
         tablo = _tr_sirala(tablo, anahtarlar)
@@ -320,9 +320,31 @@ def _liste(veri: pd.DataFrame, plan: AnalizPlani, uyarilar: list[str]) -> Sonuc:
         tablo = tablo.sort_values(plan.olcu, ascending=plan.siralama.yon == "artan", kind="stable",
                                   na_position="last")
         sinir = min(plan.siralama.n or LISTE_SINIRI, LISTE_SINIRI)
+        if plan.siralama.n:
+            return Sonuc(_ilk_n_esitlerle(tablo, plan.olcu, sinir, uyarilar).reset_index(drop=True), "ham")
     if len(tablo) > sinir and not (plan.siralama and plan.siralama.n):
         uyarilar.append(f"{len(tablo)} satırın ilk {sinir} tanesi gösteriliyor.")
     return Sonuc(tablo.head(sinir).reset_index(drop=True), "ham")
+
+
+def _ilk_n_esitlerle(tablo: pd.DataFrame, sutun: str, n: int, uyarilar: list[str],
+                     etiket: str | None = None) -> pd.DataFrame:
+    """Sıralı tablonun ilk n satırı; n. satırın değerine EŞİT olanlar da eklenir (karar 3a, 2026-12-07):
+    "en ucuz şube" sorusunda üç şube de 25 ₺ ise üçü de gösterilir. Tablo değer sütununa göre sıralı olmalı."""
+    if len(tablo) <= n:
+        return tablo
+    sinir = tablo[sutun].iloc[n - 1]
+    if pd.isna(sinir):
+        return tablo.head(n)
+    esit = tablo.iloc[n:][sutun] == sinir
+    ek = int(esit.sum())
+    if not ek:
+        return tablo.head(n)
+    sonuc = pd.concat([tablo.head(n), tablo.iloc[n:][esit.to_numpy()]])
+    adlar = (", ".join(str(x) for x in sonuc.loc[sonuc[sutun] == sinir, etiket]) if etiket and etiket in sonuc
+             else f"{int((sonuc[sutun] == sinir).sum())} kayıt")
+    uyarilar.append(f"Eşitlik: {adlar} aynı değerde ({sinir}); hepsi gösterildi.")
+    return sonuc
 
 
 # ---------------------------------------------------------------------------

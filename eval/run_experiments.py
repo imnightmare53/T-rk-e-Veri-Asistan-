@@ -3,7 +3,8 @@
 Kullanım:
     python -m eval.run_experiments eval/commands/satis.jsonl
     python -m eval.run_experiments eval/commands/*.jsonl --hatalar          # yanlış komutların listesi
-    python -m eval.run_experiments ... --no-case-roles                      # ablasyon (H2)
+    python -m eval.run_experiments ... --b1                                 # B1 baseline (anahtar kelime)
+    python -m eval.run_experiments ... --no-case-roles                    # ablasyon (H2)
     python -m eval.run_experiments ... --bugun 2026-12-06                   # "geçen yıl" gibi ifadeler için sabit gün
     python -m eval.run_experiments ... --cikti eval/results/olcum.md        # raporu dosyaya da yaz
 
@@ -44,14 +45,18 @@ def ornekleri_oku(yol: Path) -> list[Ornek]:
 class Calistirici:
     """Veri kümesi başına bir Planlayici kurar (yükleme + profil bir kez)."""
 
-    def __init__(self, ayarlar: Ayarlar, anlam=None, bugun: date | None = None) -> None:
-        self.ayarlar, self.anlam, self.bugun = ayarlar, anlam, bugun
+    def __init__(self, ayarlar: Ayarlar, anlam=None, bugun: date | None = None, b1: bool = False) -> None:
+        self.ayarlar, self.anlam, self.bugun, self.b1 = ayarlar, anlam, bugun, b1
         self._planlayicilar: dict[str, Planlayici] = {}
 
     def planlayici(self, veri: str) -> Planlayici:
         if veri not in self._planlayicilar:
             df = duzenle(yukle(VERI_KLASORU / veri).df).df
-            self._planlayicilar[veri] = Planlayici(profille(df), self.ayarlar, self.anlam, self.bugun)
+            if self.b1:  # B1: anahtar kelime baseline'ı, aynı arayüz (.profil, .planla)
+                from eval.baselines.b1 import B1Planlayici
+                self._planlayicilar[veri] = B1Planlayici(profille(df))
+            else:
+                self._planlayicilar[veri] = Planlayici(profille(df), self.ayarlar, self.anlam, self.bugun)
         return self._planlayicilar[veri]
 
     def degerlendir(self, o: Ornek) -> KomutSonucu:
@@ -192,6 +197,8 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--no-classifier", action="store_true", help="işlem sınıflandırıcısı yedeği kapalı")
     p.add_argument("--b3", action="store_true",
                    help="B3 baseline: işlemi yalnız sınıflandırıcı belirler, geçerlilik denetimi yok")
+    p.add_argument("--b1", action="store_true",
+                   help="B1 baseline: anahtar kelimeye dayalı basit kural sistemi (nlu/ kullanılmaz)")
     p.add_argument("--kilitli-olcum", action="store_true",
                    help="kilitli kümeyi ölç (dönem sonunda BİR KEZ; sonuç değiştirilmeden raporlanır)")
     a = p.parse_args(argv)
@@ -209,13 +216,13 @@ def main(argv: list[str] | None = None) -> int:
     if a.b3:
         ayarlar.gecerlilik_denetimi = False
     anlam = None
-    if not a.no_anlam:
+    if not a.no_anlam and not a.b1:
         from nlu.anlam import anlam_modeli
         anlam = anlam_modeli()
         if anlam is None:
             print("[Uyarı] Anlam modeli yok; yalnız kurallarla ölçülüyor.", file=sys.stderr)
     bugun = a.bugun or date.today()
-    c = Calistirici(ayarlar, anlam, bugun)
+    c = Calistirici(ayarlar, anlam, bugun, b1=a.b1)
 
     ornekler = [o for d in a.dosyalar for o in ornekleri_oku(d)]
     sonuclar = [c.degerlendir(o) for o in ornekler]
@@ -223,7 +230,7 @@ def main(argv: list[str] | None = None) -> int:
                                    ("--no-roles", a.no_roles), ("--no-validator", a.no_validator),
                                    ("--no-english", a.no_english),
                                    ("--no-scope", a.no_scope), ("--no-classifier", a.no_classifier),
-                                   ("--b3", a.b3)) if deger]
+                                   ("--b3", a.b3), ("--b1", a.b1)) if deger]
     baslik = (f"Ölçüm: {', '.join(d.name for d in a.dosyalar)} · {len(ornekler)} komut · bugün={bugun}"
               + (f" · kapalı: {' '.join(kapali)}" if kapali else " · tam sistem"))
     metin = rapor(ozetle(sonuclar), baslik)

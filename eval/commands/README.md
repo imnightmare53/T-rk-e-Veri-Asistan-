@@ -37,6 +37,7 @@ Her satır bir JSON nesnesi (JSONL):
 **Ek kurallar (geliştirme kümesi, 2026-12-06; sistem çalıştırılmadan önce yazıldı):**
 - "satış" (isim) → parasal ölçü; "satılan / satılmış / kaç çift / kaç ayakkabı" (fiil, ürün miktarı) → adet toplamı,
   ikisinde de ipucu yoksa belirsiz
+- "satan / satılan" (fiil) her zaman adet, belirsiz değil: "en çok satan şube" → adet toplamı (karar 3b, 2026-12-07)
 - "Hangi X en çok / en yüksek …", "en çok … olan X" (tek) → `siralama: {azalan, n: 1}`
 - "üzeri / üstü / fazla / geçen" → `>`; "ve üzeri / en az" → `>=`; "altında / küçük / az" → `<`
 - "2020'den sonra" (tarih sütunu) → `>= 2021-01-01`
@@ -47,6 +48,12 @@ Her satır bir JSON nesnesi (JSONL):
   sütununda → `islem: toplam, boyut: Yıl` (Karar 4a)
 - Sayısal yıl sütununda yıl filtresi `yil==`, aralık `arasi`; sayısal ay sütununda ay filtresi `==`
 - İşlem yazılmamış ve doğal yorum ortalama olan ölçüler (maaş, izin günü) → beklenen ortalama, seçenek toplam (belirsiz)
+- **Üstünlük soruları (karar 3a, 2026-12-07)**, "X'i en … olan Y", "hangi Y en … X":
+  - Y bir grup sütunuysa (şube, firma, ilçe): yoğun ölçüde (fiyat, süre, yaş, puan, saat) `ortalama`,
+    sayılabilir ölçüde (adet, tutar, bahşiş) `toplam`; `boyut: Y`, `siralama: {yön, n: 1}` (sayı varsa n)
+  - Y satırın kendisiyse (bir ev, bir gönderi; "tek seferde"): `islem: liste`, satırlar sıralanır, ilk 1
+  - Y yoksa ve değerin kendisi soruluyorsa ("en yüksek fiyat nedir"): `maks` / `min`
+  - İlk 1'de eşitlik varsa sistem eşit olanların hepsini gösterir (etiket değişmez)
 - Şemanın ifade edemediği istekler (farklı değer sayısı, oran, tahmin) ve veride olmayan şeyler → `anlamamali`
 
 **Bölümler:** `gelistirme_sablon.jsonl` (`sablon_uret.py`, kolay), `gelistirme_elle.jsonl` (`elle_yazilan.py`,

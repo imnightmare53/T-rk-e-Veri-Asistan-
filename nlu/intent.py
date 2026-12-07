@@ -23,6 +23,7 @@ olarak sunulur ("Bunu mu demek istediniz?"); ölçü yoksa yalnız sayım mümk�
 from __future__ import annotations
 
 import json
+import re
 from dataclasses import dataclass, field
 from functools import lru_cache
 from typing import TYPE_CHECKING
@@ -62,6 +63,11 @@ P_IKI_OLCU = 0.7                # satış tutarı ile adet
 P_DAGILIM_GRAFIGI = 0.95        # dağılım grafiği + iki sayısal sütun ("dağılım" kelimesinin 0.9'unu geçer)
 P_VARSAYILAN = 0.5              # işlem belirtilmedi (Karar 1b)
 P_OLCU_YOK = 0.7                # ölçü yok: yalnız sayım
+P_EN_COK_AD = 0.88              # 1. grup kural C: "en çok hasta yatan klinik" -> sayım (karar 2a, 2026-12-07)
+MIKTAR_KELIMELERI = {"cok", "fazla", "az"}
+# sıfat-fiil (fiil, ad değil): satan, ödenen, gelen, yatmış, alınan, verdiği
+YARDIMCI_FIILLER = ("et", "ed", "ol", "yap", "kil")     # "ziyaret edilen", "tercih edilmiş": ad fiilin parçası
+SIFAT_FIIL = re.compile(r"([ae]n|y[ae]n|m[iıuü]s|d[iıuü]g[iıuü]|t[iıuü]g[iıuü])(l[ae]r)?$")
 
 COK_KELIMELERI = {"cok", "fazla", "yuksek", "buyuk", "uzun", "pahali"}
 AZ_KELIMELERI = {"az", "dusuk", "kucuk", "kisa", "ucuz"}
@@ -196,7 +202,8 @@ def sayim_kelimesi_mi(e: Eslesme, tokenler: list[Token], eslesmeler: list[Eslesm
 
 
 def niyet_bul(tokenler: list[Token], eslesmeler: list[Eslesme], rol_ipuclari: list[RolIpucu],
-              zamanlar: list[ZamanIfadesi], olcu_sutunlari: set[str] = frozenset()) -> Niyet:
+              zamanlar: list[ZamanIfadesi], olcu_sutunlari: set[str] = frozenset(),
+              yogun_sutunlar: set[str] = frozenset()) -> Niyet:
     """olcu_sutunlari: ana rolü ölçü olan sütunlar (1d). "Satış tutarını satış adedine göre dağılım grafiği":
     1c ikinci ölçüyü 'göre' yüzünden boyut sayar; burada iki sayısal sütun olarak görülür (ilişki)."""
     sutunda = {i for e in eslesmeler if not sayim_kelimesi_mi(e, tokenler, eslesmeler) for i in range(e.bas, e.bit)}
@@ -289,6 +296,20 @@ def niyet_bul(tokenler: list[Token], eslesmeler: list[Eslesme], rol_ipuclari: li
         if yon is None:
             continue
         ifade = f"{t.yuzey} {tokenler[i + 1].yuzey}"
+        ad = _al(tokenler, i + 2)
+        ardindan = _al(tokenler, i + 3)
+        tek_genel = len(olcu_sutunlari) == 1 and genel_olcu(next(iter(olcu_sutunlari)))
+        if (sonraki in MIKTAR_KELIMELERI and _kok(t) == "en" and ad is not None and ad.tur == "kelime"
+                and i + 2 not in sutunda | zamanda and ardindan is not None
+                and not ascii_katla(ardindan.yuzey).startswith(YARDIMCI_FIILLER)   # birleşik fiil
+                # "en çok gaz tüketen": sayılabilir ölçü anıldı, o toplanır. Yoğun ölçü (süre, fiyat) "en çok
+                # hasta yatmış"ın cevabı olamaz: sayılan yine hastalardır
+                and not any(r.sutun not in yogun_sutunlar for r in olculer)
+                and not tek_genel                     # satırlar özet: tek genel ölçü (Değer) sayıyı tutar
+                and not SIFAT_FIIL.search(ascii_katla(ad.yuzey)) and not _bilinen_kelime(ad)):
+            # "en çok hasta yatan klinik", "en çok kaydı olan kişi": sütun olmayan ad sayılan şeydir (kural C)
+            adaylar.append((P_EN_COK_AD, i + 2, Islem.SAYIM,
+                            f"'{ifade} {ad.yuzey}': '{ad.yuzey}' bir sütun değil, kayıtlar sayılır"))
         if boyut_var:
             siralama = siralama or Siralama(yon)
             notlar.append(f"'{ifade}' + gruplama: {yon} sıralama")
@@ -364,6 +385,11 @@ def niyet_bul(tokenler: list[Token], eslesmeler: list[Eslesme], rol_ipuclari: li
                      olcu_parcalari=ustunluk_parcalari or (fiil[1] if fiil else ()))
     return Niyet(Islem.SAYIM, P_OLCU_YOK, "işlem belirtilmedi, sayısal sütun yok: satırlar sayıldı",
                  kaynak="varsayilan", siralama=siralama, istenen_grafik=grafik, notlar=notlar)
+
+
+def _bilinen_kelime(t: Token) -> bool:
+    from nlu.aciklama import _bilinen             # döngüsel içe aktarma: aciklama bu modülün kümelerini kullanır
+    return _bilinen(t)
 
 
 def _istenen_grafik(tokenler: list[Token], iki_olcu: bool) -> Grafik | None:

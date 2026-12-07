@@ -20,7 +20,7 @@ söylemen yeterli. Planlar sistem çalıştırılmadan yazıldı.
 |---|---|---|
 | 6 | en çok bahşiş bırakılan kafe şubesini listele | toplam · ölçü=bahşiş · boyut=şube · sırala azalan ilk 1 |
 | 7 | 100 tl altında tatlı bulunmayan kafeleri listele | **anlamamalı** (sistem 'anlayamadım' demeli) |
-| 8 | Çay fiyatı en ucuz olan kafeyi listele | min · ölçü=fiyat (₺) · boyut=şube · filtre ürün == Çay · sırala artan ilk 1 |
+| 8 | Çay fiyatı en ucuz olan kafeyi listele | ortalama · ölçü=fiyat (₺) · boyut=şube · filtre ürün == Çay · sırala artan ilk 1 |
 | 9 | müşteriler hangi ödeme yönteminde dah çok bahşiş bırakma eğilimindedir. | ortalama · ölçü=bahşiş · boyut=ödeme yöntemi · sırala azalan ilk 1 · *belirsiz; seçenekler:* toplam · ölçü=bahşiş · boyut=ödeme yöntemi · sırala azalan ilk 1 |
 | 10 | tek seferde maksimum satılan çay sayısı ve hangi şubede satıldığını bul. | liste · ölçü=adet · filtre ürün == Çay · sırala azalan ilk 1 · *belirsiz; seçenekler:* maks · ölçü=adet · boyut=şube · filtre ürün == Çay · sırala azalan ilk 1 |
 | 11 | cihangir şubede en çok tercih edilen ürünü görüntüle. | toplam · ölçü=adet · boyut=ürün · filtre şube == Cihangir · sırala azalan ilk 1 · *belirsiz; seçenekler:* sayim · boyut=ürün · filtre şube == Cihangir · sırala azalan ilk 1 |

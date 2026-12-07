@@ -188,7 +188,8 @@ K(D, "Devamsızlığı 5 günden fazla olan kayıtların sayısı", P("sayim", f
 K(D, "sinif bazinda ortalama final notu", P("ortalama", FN, boyut=SN), ["ascii"])
 K(D, "İngilizce dersinin şubelere göre vize ortalaması", P("ortalama", V, boyut=SB, f=[F(DR, "==", "İngilizce")]),
   ["deger_filtresi"])
-K(D, "Haftalık ders saati en fazla olan ders", P("maks", HS, boyut=DR, sir=S("azalan", 1)), ["periyot_tuzagi"])
+# 2026-12-07 etiket kuralı 3a: Y grupsa yoğun ölçü ortalaması + ilk 1 (eski etiket: maks)
+K(D, "Haftalık ders saati en fazla olan ders", P("ortalama", HS, boyut=DR, sir=S("azalan", 1)), ["periyot_tuzagi"])
 AN(D, "Okulun en başarılı öğretmeni kim", ["olmayan_sutun"])
 
 # ---------------------------------------------------------------------------
@@ -315,10 +316,9 @@ K(D, "Ödeme yöntemlerine göre sipariş sayısı", P("sayim", boyut=OY), ["gor
 K(D, "Ortalama bahşiş ne kadar", P("ortalama", BH), ["gorulmemis", "bos_hucre"])
 K(D, "Kartla ödenen siparişlerin toplam tutarı", P("toplam", TT, f=[F(OY, "==", "Kart")]), ["gorulmemis", "cekim"])
 K(D, "Haftalık toplam ciro", P("toplam", TT, zaman=Z(SZ, "hafta")), ["gorulmemis", "periyot", "esanlam"])
-K(D, "Nisan ayında en çok satan şube", P("toplam", TT, boyut=SU, f=[F(SZ, "ay==", 4)], sir=S("azalan", 1)),
-  ["gorulmemis", "belirsiz"], True,
-  [P("toplam", AD, boyut=SU, f=[F(SZ, "ay==", 4)], sir=S("azalan", 1)),
-   P("sayim", boyut=SU, f=[F(SZ, "ay==", 4)], sir=S("azalan", 1))])
+# 2026-12-07 karar 3b: "satan / satılan" her zaman adet (eski etiket: belirsiz, beklenen tutar, seçenek adet)
+K(D, "Nisan ayında en çok satan şube", P("toplam", AD, boyut=SU, f=[F(SZ, "ay==", 4)], sir=S("azalan", 1)),
+  ["gorulmemis"])
 K(D, "Tatlıların ortalama fiyatı", P("ortalama", FY, f=[F(KT, "==", "tatlı")]), ["gorulmemis", "kucuk_harf_deger"])
 K(D, "Sıcak içeceklerin toplam satış adedi", P("toplam", AD, f=[F(KT, "==", "sıcak içecek")]),
   ["gorulmemis", "cok_kelimeli_deger"])

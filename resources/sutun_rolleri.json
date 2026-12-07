@@ -15,8 +15,9 @@
   "_boyut_aciklama": "Sayısal ama gruplama için kullanılan sütunlar (Karar 2a): 'sinif' 1-4, 'kat' 1-10.",
   "boyut": ["sinif", "kat", "seviye", "kademe", "grup", "bolum", "derece", "sube", "donem", "blok", "level", "grade"],
 
-  "_yogun_aciklama": "Toplanması anlamsız ölçüler (hata analizi KS 4, RISKLER 11): fiyat, puan, not, yaş, oran, yüzde, ortalama. Toplam istenirse geçerlilik denetimi ortalamaya çevirir ve uyarır ('en pahalı 5 ürün' fiyatları toplamaz).",
+  "_yogun_aciklama": "Toplanması anlamsız ölçüler (hata analizi KS 4, RISKLER 11): fiyat, puan, not, yaş, oran, yüzde, ortalama; süre ve saat (karar 1a, 2026-12-07). Toplam istenirse geçerlilik denetimi ortalamaya çevirir ve uyarır ('en pahalı 5 ürün' fiyatları toplamaz).",
   "yogun": ["fiyat", "price", "puan", "puani", "not", "notu", "score", "rating", "yas", "age", "oran", "orani", "rate",
             "yuzde", "percent", "ortalama", "average", "avg", "sicaklik", "temperature", "enlem", "boylam",
-            "latitude", "longitude", "endeks", "index", "maas", "ucret", "salary", "wage", "izin"]
+            "latitude", "longitude", "endeks", "index", "maas", "ucret", "salary", "wage", "izin",
+            "sure", "suresi", "saat", "saati", "duration", "hour", "hours"]
 }

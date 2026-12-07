@@ -60,8 +60,9 @@ SZ, SU, UR, AD2, FY2, OY, BH = "sipariş zamanı", "şube", "ürün", "adet", "f
 K("kafe", "en çok bahşiş bırakılan kafe şubesini listele", P("toplam", BH, boyut=SU, sir=S("azalan", 1)),
   ["siralama", "listele_tuzagi"])
 AN("kafe", "100 tl altında tatlı bulunmayan kafeleri listele", ["grup_sonrasi_filtre"])  # kullanıcı: en düşük tatlı fiyatı >= 100 olan şubeler
+# 2026-12-07 etiket kuralı 3a: Y (kafe = şube) grupsa yoğun ölçü ortalaması + ilk 1 (eski etiket: min)
 K("kafe", "Çay fiyatı en ucuz olan kafeyi listele",
-  P("min", FY2, boyut=SU, f=[F(UR, "==", "Çay")], sir=S("artan", 1)), ["siralama", "esanlam"])
+  P("ortalama", FY2, boyut=SU, f=[F(UR, "==", "Çay")], sir=S("artan", 1)), ["siralama", "esanlam"])
 K("kafe", "müşteriler hangi ödeme yönteminde dah çok bahşiş bırakma eğilimindedir.",
   P("ortalama", BH, boyut=OY, sir=S("azalan", 1)), ["belirsiz", "yazim_hatasi", "egilim_tuzagi"], True,
   [P("toplam", BH, boyut=OY, sir=S("azalan", 1))])

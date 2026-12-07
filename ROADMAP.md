@@ -61,6 +61,24 @@ Türkçe açıklama → sonuç tablosu; grafik türü seçiliyor ama çizilmiyor
      edilen" adet; desteklenmeyen oran/yüzde ve "kaç farklı" anlaşılmadı (kapsam); kategorik dağılımda ölçü yok;
      "-dıkça" ilişki. **Karar değişikliği:** "satış sayısı" artık Satış Adedi'nin eş anlamlısı değil, sayım
      (etiket kuralına uyuldu; eski test güncellendi): 191 · 147 · 11, bozulan 0
+   - **Etiket değişikliği (2026-12-07, karar 3a):** üstünlük sorularında Y grupsa yoğun ölçünün ortalaması + ilk 1
+     (`eval/commands/README.md`). Gerekçe: aynı kalıba iki etiket verilmişti ("Çay fiyatı en ucuz olan kafe" min,
+     "en az ücret alan firma" ortalama); hiçbir genel kural ikisini birden tutturamaz. Değişen: kullanıcı satır 8
+     (min -> ortalama), elle satır 81 "Haftalık ders saati en fazla olan ders" (maks -> ortalama). Tam plan
+     değişmedi (elle 136, kullanıcı 11); elle ilk 3: 137 -> 138
+   - **Etiket değişikliği (2026-12-07, karar 3b):** "satan / satılan" her zaman adet. Değişen: elle "Nisan ayında en çok
+     satan şube" (belirsiz, beklenen tutar -> adet, belirsiz değil). Karar 1a: süre ve saat yoğun ölçü
+     (`sutun_rolleri.json`): düzelen 1 ("Haftalık ders saati en fazla olan ders"), bozulan 0
+   - **0. adım, açıklanamayan kelime sayacı** (`nlu/aciklama.py`, `resources/komut_kelimeleri.txt`): sütun/değer,
+     zaman, rol ipucuna bağlanmayan, bilinen komut kelimesi olmayan kelimeler. Güven puanından iyi ayırıyor
+     (kullanıcı: ≤1 eşiği 17 cevap %58.8, 1 doğru kaybı, anlamamalı 5/5; güven ≥0.45: 7 cevap %42.9, 8 kayıp)
+   - **1. grup, "en / hangi" soruları** (2026-12-07): A süre/saat yoğun; B hedef satırın kendisi ("tek seferde",
+     "evin ilçe ve ısınma türü": gösterilecek sütun, gruplama değil); C "en çok + sütun olmayan ad" sayım
+     (birleşik fiil, tek genel ölçü ve sayılabilir ölçü anılınca uygulanmaz); D yer/kurum adı ("kafe", "pastane")
+     KeNet'ten (`resources/yer_kurum.txt`, `eval/anlam/yer_kurum_uret.py`) tablonun yer sütununa, diğer
+     kategorikler seçenek, ilgi ekli yer adı hedef değil; E ilk N'de eşitler gösterilir (yürütücü).
+     Düzelen 4, bozulan 0 (şablon 191 · elle 139 · kullanıcı 14). Her kural 2 veri kümesinde test edildi
+     (`tests/test_ustunluk_kurallari.py`); yama testi B'de ikinci veri kümesinde yakaladı (kimlik sütunu)
    Ölç → hata analizi → düzelt → tekrar ölç (bekleyen iyileştirmeler: "1000 üzeri", ay aralığı, iki yönlü eş
    anlam, İngilizce sütun adları, τ, TF-IDF sınıflandırıcı)
 4. Baseline B1–B3 + ablasyonlar → H1–H4 tabloları
@@ -73,7 +91,10 @@ Türkçe açıklama → sonuç tablosu; grafik türü seçiliyor ama çizilmiyor
    - Ablasyonlar (geliştirme, 364 komut, tam sistem %92.9): `--no-roles` %77.7 · `--no-case-roles` %81.6 ·
      `--no-english` %84.9 · `--no-validator` %90.7 (çalışmayan plan 4) · `--no-anlam` %92.9 (katkı yok: kurallar
      artık kapsıyor; kilitli kümede yeniden bakılacak) · `--no-scope` %92.9 (anlamamalı %64.7 -> %41.2)
-   - Sonraki: B1 (anahtar kelime), B2 (eksiz eşleştirme) + sütun F1, H1–H4 tabloları `eval/results/`
+   - B1 (`--b1`, `eval/baselines/b1.py`; karar 2026-12-07: 1b basit değer/yıl filtresi var, 2a nlu/ kullanılmaz):
+     geliştirme 364 komutta tam plan 49 (%13.5), tam sistem 338 (%92.9). Tablo:
+     `eval/results/2026-12-07_baseline_B1_B3.md`. Başlıca hata: ekli sütun adı ("kategorilerine" ↔ "Kategorisi").
+   - Sonraki: B2 (eksiz eşleştirme) + sütun F1, H1–H4 tabloları `eval/results/`
 5. Dönem sonu: **kilitli küme bir kez açılır** (`kilitli_plan.csv` doldurulmuş olmalı), sonuç rapora girer.
    2. dönem için yeni bir kilitli küme yazılır.
 
