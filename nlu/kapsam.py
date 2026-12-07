@@ -120,7 +120,7 @@ def _desteksiz(tokenler: list[Token], eslesmeler: list[Eslesme]) -> KapsamSonucu
 
 
 def kismen_desteksiz(tokenler: list[Token], eslesmeler: list[Eslesme], tarih_sayisi: int,
-                     grup_sutunlari: set[str] = frozenset()) -> KapsamSonucu | None:
+                     grup_sutunlari: set[str] = frozenset(), yon_cifti: bool = False) -> KapsamSonucu | None:
     """Komutun bir kısmı plan şemasında ifade edilemiyor (Grup 5, katman 2; karar 2026-12-07). Komut reddedilmez,
     kısmen anlaşıldı denir: anlaşılan kısmın planı ancak istenirse ve "sorunun tamamı değil" uyarısıyla gösterilir.
 
@@ -131,6 +131,13 @@ def kismen_desteksiz(tokenler: list[Token], eslesmeler: list[Eslesme], tarih_say
         iki tarih arası süre     "en kısa sürede iade edilen"       "süre" bir sütuna bağlanmadı, iki tarih var
     """
     kapali = _kapali(eslesmeler)
+    if yon_cifti:                          # Grup 3, karar 2b: iki yön birlikte şemada ifade edilemez
+        from nlu.planner import yon_kelimeleri
+        metin = " ".join(_y(t) for t in tokenler)
+        ifade = next((i for i in yon_kelimeleri()["her_iki_yon"] if i in metin), None)
+        if ifade is not None:
+            return KapsamSonucu(DESTEKSIZ_KISIM, ifade, f"'{ifade}': iki yönü birlikte sorgulama henüz "
+                                                        "desteklenmiyor; iki yönü ayrı ayrı sorabilirsiniz")
     # grup adı: değerin kendi sütunu dışında gruplanabilir bir sütun ("kafeler" -> şube); ölçüye bağlanan ad
     # ("satışlar") satırın kendisidir, olumsuzluk satır düzeyindedir
     grup = {i for e in eslesmeler if e.deger is None and e.sutun in grup_sutunlari for i in range(e.bas, e.bit)}

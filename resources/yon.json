@@ -1,0 +1,6 @@
+{
+  "_aciklama": "Grup 3 (karar 2026-12-07): değerleri örtüşen iki sütunun yönü sütun adından çıkar. Ad (Türkçe karaktersiz, küçük harf) bu parçalardan birini içeriyorsa sütun kaynak ya da hedeftir. Komutta yönü hâl eki belirler: -dan/-den kaynak, -a/-e hedef; 'X-Y arası' X kaynak, Y hedef (ters yön seçenek). Örtüşme: iki sütunun değer kümelerinin kesişimi küçük olanın en az yarısı.",
+  "kaynak": ["cikis", "kalkis", "gonderen", "kaynak", "baslangic", "binis", "yukleme", "from", "origin", "source", "departure", "sender"],
+  "hedef": ["varis", "alici", "hedef", "inis", "bitis", "teslimat", "bosaltma", "to", "destination", "target", "arrival", "receiver"],
+  "her_iki_yon": ["her iki yon", "iki yonlu", "karsilikli", "gidis donus", "gidisli donuslu"]
+}

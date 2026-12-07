@@ -96,6 +96,13 @@ Türkçe açıklama → sonuç tablosu; grafik türü seçiliyor ama çizilmiyor
      kullanıldı, kanıt değil). İlk denemede 8 bozulma vardı (ziyaretçi, kargo, "en ucuz kargo şirketi"); son 4
      kural bunlara bakılarak eklendi, "bozulan 0" sağlamlık kanıtı değildir. Bilinen hata: "Gazhane" etikette 4,
      sistemde 5 değer ("Yedikule Gazhane Hangar" de geçiyor); bunun için kural eklenmeyecek
+   - **3. grup, iki sütunda aynı tür değer** (2026-12-07): değerleri örtüşen (kesişim küçüğün en az yarısı) ve adı
+     kaynak/hedef söyleyen iki sütun yön çiftidir (`resources/yon.json`: çıkış, kalkış, gönderen / varış, alıcı;
+     origin / destination). Hâl eki yönü seçer: "-dan/-den" kaynak, "-a/-e" hedef; "X-Y arası" X kaynak, Y hedef,
+     ters yön seçenek; "her iki yön / gidiş dönüş" kısmen anlaşıldı (karar 2b). Bulunma ("Trabzon'daki") yön
+     söylemez. 381 komut: düzelen 1 ("istanbul-trabzon arası", tasarımda kullanıldı), bozulan 0. Yan düzeltme
+     (Grup 2): "[ad] sayısı"ndaki ad değer olmaz ("kargo sayısı" "Hızlı Kargo" değil; geliştirme dışında
+     denenirken görüldü). `tests/test_yon.py`: kargo + İngilizce adlı uçuş tablosu
    - **Dondurmadan önce (karar 2026-12-07):** sunum senaryosunda bellek ölçümü (Gemma sunucusu + Streamlit +
      tarayıcı aynı anda; 16 GB makinede arka plan işleri bellek yetersizliğinden iki kez kapatıldı). Sığmazsa
      seçenekler: bağlam 4096'nın altı, Qwen yedeği (`--qwen`), tarayıcı sekmelerini kapatmak

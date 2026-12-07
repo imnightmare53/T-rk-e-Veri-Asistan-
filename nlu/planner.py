@@ -38,7 +38,7 @@ from nlu.normalizer import normalize
 from nlu.roles import Rol, SutunRolu, rolleri_belirle
 from nlu.schema import AnalizPlani, Filtre, Grafik, Islem, Periyot, Siralama, Zaman
 from nlu.sozluk import KAYNAKLAR, veri_sozlugu
-from nlu.stemmer import BULUNMA, ILGI, YONELME
+from nlu.stemmer import BULUNMA, CIKMA, ILGI, YONELME
 from nlu.validator import OLCU_GEREKEN, denetle
 from nlu.zaman import zaman_ifadeleri
 from ortak.metin import ascii_katla, tr_kucuk_harf
@@ -47,6 +47,12 @@ from viz.chart_selector import grafik_sec
 if TYPE_CHECKING:
     from data.profiler import VeriProfili
     from nlu.anlam import AnlamModeli
+
+@lru_cache(maxsize=1)
+def yon_kelimeleri() -> dict[str, list[str]]:
+    """Grup 3: kaynak / hedef sütun adı parçaları ve "her iki yön" ifadeleri (resources/yon.json)."""
+    return json.loads((KAYNAKLAR / "yon.json").read_text(encoding="utf-8"))
+
 
 @lru_cache(maxsize=1)
 def olaylar() -> dict[str, dict[str, tuple[str, ...]]]:
@@ -133,6 +139,7 @@ class Planlayici:
                                 if r.ana is Rol.ZAMAN and profil.sutunlar[ad].tip == "tarih"]
         self.deger_kumeleri = self._deger_kumeleri()
         self.yer_sutunlari = self._yer_sutunlari()
+        self.yon_sutunlari = self._yon_sutunlari()      # Grup 3: {sütun: ("kaynak"|"hedef", eş sütun)}
         self._deger_dizini: DegerDizini | None = None
 
     # ------------------------------------------------------------------
@@ -151,6 +158,7 @@ class Planlayici:
         es = [e for e in es if not sayim_kelimesi_mi(e, t, es)]       # "kayıt sayısı": sütun değil (1e, 3a)
         zs = zaman_ifadeleri(t, self.bugun)
         es, zs = self._deger_parcasi_bagla(t, es, zs)                                # Grup 2
+        es = self._yon_bagla(t, es)                                                  # Grup 3
         es = sorted(es + self._yer_kurum_bagla(t, es, zs), key=lambda e: e.bas)     # 1. grup, kural D
         ad_filtreleri: list[Filtre] = []
         ad_uyarilari: list[str] = []
@@ -161,7 +169,8 @@ class Planlayici:
                                   adimlar={"eslesmeler": es, "zamanlar": zs, "kapsam": red})
             ad_filtreleri, ad_uyarilari = self._ozel_adlar(komut, t, es, zs)
         kismi = (kismen_desteksiz(t, es, len(self.tarih_sutunlari),
-                                  {a for a, r in self.roller.items() if r.ana in (Rol.BOYUT, Rol.KIMLIK)})
+                                  {a for a, r in self.roller.items() if r.ana in (Rol.BOYUT, Rol.KIMLIK)},
+                                  bool(self.yon_sutunlari))
                  if self.ayarlar.kapsam_denetimi else None)
         ip = rolleri_cikar(t, es, zs, self.roller, ekler_kullanilsin=self.ayarlar.hal_eki_rolleri,
                            deger_kumeleri=self.deger_kumeleri)
@@ -242,6 +251,65 @@ class Planlayici:
                 sonuc.append(ad)
         return sonuc
 
+    def _yon_sutunlari(self) -> dict[str, tuple[str, str]]:
+        """Grup 3: değerleri örtüşen iki metin sütunu, adları kaynak / hedef söylüyorsa bir yön çiftidir
+        (cikis_sehri / varis_sehri). Yön sütun adından çıkar (resources/yon.json)."""
+        yon = yon_kelimeleri()
+        metin = [ad for ad, sp in self.profil.sutunlar.items()
+                 if sp.tip == "metin" and self.roller[ad].ana is Rol.BOYUT and sp.benzersiz_sayi <= 1000]
+
+        def yonu(ad: str) -> str | None:
+            kelimeler = [k for k in re.split(r"[^a-z]+", ascii_katla(tr_kucuk_harf(
+                re.sub(r"([a-z])([A-Z])", r"\1 \2", ad)))) if k]
+            for tur in ("kaynak", "hedef"):
+                if any(k == p or (len(p) >= 4 and k.startswith(p)) for k in kelimeler for p in yon[tur]):
+                    return tur
+            return None
+
+        degerler = {ad: set(self.profil.df[ad].dropna().astype(str)) for ad in metin}
+        sonuc: dict[str, tuple[str, str]] = {}
+        for a in metin:
+            for b in metin:
+                if a >= b or yonu(a) is None or yonu(b) is None or yonu(a) == yonu(b):
+                    continue
+                ortak = degerler[a] & degerler[b]
+                if ortak and len(ortak) >= min(len(degerler[a]), len(degerler[b])) / 2:
+                    sonuc[a], sonuc[b] = (yonu(a), b), (yonu(b), a)
+        return sonuc
+
+    def _yon_bagla(self, t, es) -> list[Eslesme]:
+        """Grup 3, hâl eki: iki yön sütununda da geçen bir değerin sütununu ek seçer. "-dan/-den" kaynak,
+        "-a/-e" hedef ("İstanbul'dan Trabzon'a"); "X-Y arası" X kaynak, Y hedef (ters yön seçenek, kur()).
+        Bulunma ("Trabzon'daki") ve eksiz değer yön söylemez: bugünkü gibi belirsiz kalır."""
+        if not self.yon_sutunlari:
+            return es
+
+        def yonlu(e: Eslesme, tur: str) -> Eslesme:
+            for a in [e.secilen, *e.alternatifler]:
+                if a.deger is not None and self.yon_sutunlari.get(a.sutun, ("",))[0] == tur:
+                    digerleri = [x for x in [e.secilen, *e.alternatifler] if x is not a]
+                    kanit = Kanit("yon", a.puan, f"{'-dan/-den: kaynak' if tur == 'kaynak' else '-a/-e: hedef'}")
+                    return replace(e, secilen=replace(a, kanitlar=(*a.kanitlar, kanit)), alternatifler=digerleri,
+                                   belirsiz=False)
+            return e
+
+        sonuc = list(es)
+        for k, e in enumerate(sonuc):
+            if e.deger is None or not any(a.sutun in self.yon_sutunlari for a in [e.secilen, *e.alternatifler]):
+                continue
+            hal = next((x.tur for x in reversed(e.ekler) if x.tur in (CIKMA, YONELME, BULUNMA, ILGI)), None)
+            if hal == CIKMA:
+                sonuc[k] = yonlu(e, "kaynak")
+            elif hal == YONELME:
+                sonuc[k] = yonlu(e, "hedef")
+        # "X-Y arası / arasında": X kaynak, Y hedef
+        for k in range(len(sonuc) - 1):
+            x, y = sonuc[k], sonuc[k + 1]
+            if (x.deger is not None and y.deger is not None and y.bas == x.bit + 1 and t[x.bit].tur == "isaret"
+                    and y.bit < len(t) and ascii_katla(t[y.bit].kok).startswith("ara")):
+                sonuc[k], sonuc[k + 1] = yonlu(x, "kaynak"), yonlu(y, "hedef")
+        return sonuc
+
     def _yer_kurum_bagla(self, t, es, zs) -> list[Eslesme]:
         """Hiçbir sütuna bağlanmamış bir yer/kurum adını ("en ucuz kafe", "en çok satan pastane") tablonun yer
         sütununa bağlar. Kelimenin yer/kurum adı olduğunu KeNet söyler (resources/yer_kurum.txt); hangi sütun
@@ -315,6 +383,7 @@ class Planlayici:
                 if len(kelimeler) == 1 and kelimeler[0].tur == "kelime" and (
                         (_bilinen(kelimeler[0]) and ascii_katla(kelimeler[0].kok) not in zaman_adlari)
                         or ascii_katla(kelimeler[0].kok) in sayilan
+                        or (i + uzunluk < len(t) and ascii_katla(t[i + uzunluk].kok) in ("sayi", "adet", "miktar"))
                         or "iyelik" in kelimeler[0].ek_turleri):
                     # iyelik ekli tek ad tamlamanın başıdır, bir tür bildirir ("kargosu", "ziyaretçisi"); değer
                     # adı tamlayan / yalın / bulunma hâlinde gelir ("Ar-Ge departmanının", "Güz döneminde")
@@ -543,6 +612,9 @@ class _Kurulum:
             p = copy.deepcopy(plan)
             p.boyut = periyot_secenegi
             self.secenekler.append((f"gruplama: {periyot_secenegi}", p))
+        ters = self._ters_yon(plan)                     # Grup 3: "X-Y arası" -> Y -> X seçenek
+        if ters is not None:
+            self.secenekler.append(ters)
         for e in self.es:                               # Grup 2: parça birden çok değere uydu, tek değer seçenek
             if not e.ek_degerler:
                 continue
@@ -553,6 +625,22 @@ class _Kurulum:
                                and d in f.deger else f for f in p.filtreler]
                 self.secenekler.append((f"'{e.ifade}' = {d}", p))
         return plan, self.secenekler
+
+    def _ters_yon(self, plan: AnalizPlani):
+        """'X-Y arası' kalıbında ters yön (Y -> X) seçenektir (karar 2b: "her iki yön" şemada yok)."""
+        if not any(k.tur == "yon" and "kaynak" in k.aciklama for e in self.es for k in e.secilen.kanitlar):
+            return None
+        if not any(ascii_katla(x.kok).startswith("ara") for x in self.t):
+            return None
+        yon = self.pl.yon_sutunlari
+        esit = {f.sutun: f for f in plan.filtreler if f.op == "==" and f.sutun in yon}
+        cift = next(((a, yon[a][1]) for a in esit if yon[a][0] == "kaynak" and yon[a][1] in esit), None)
+        if cift is None:
+            return None
+        a, b = cift
+        p = copy.deepcopy(plan)
+        p.filtreler = [Filtre(b if f.sutun == a else a, f.op, f.deger) if f.sutun in cift else f for f in p.filtreler]
+        return (f"ters yön: {esit[b].deger} -> {esit[a].deger}", p)
 
     # --- ölçü -----------------------------------------------------------
     def _parca_olcusu(self) -> str | None:
