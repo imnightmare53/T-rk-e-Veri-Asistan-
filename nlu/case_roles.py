@@ -109,7 +109,8 @@ def rolleri_cikar(tokenler: list[Token], eslesmeler: list[Eslesme], zamanlar: li
     if not ekler_kullanilsin:
         ipuclari = [_tur_ipucu(e, olculer, sutun_rolleri) for e in eslesmeler if e.deger is None]
         ipuclari += [RolIpucu(e.bas, e.bit, e.ifade, DEGER_FILTRESI, P_DEGER_YALIN, "verideki bir değer",
-                              e.sutun, e.deger) for e in eslesmeler if e.deger is not None]
+                              e.sutun, e.degerler if e.ek_degerler else e.deger)
+                     for e in eslesmeler if e.deger is not None]
         # Zaman ifadeleri ayrı bir bileşenden (1a) gelir ve kalır; yalnız 1c'nin ek ayrımları kapanır:
         # her ifade aynı puanla zamandır ("2024'te" = "2024"; "2024'ten fazla" de zaman sayılır)
         for z in zamanlar:
@@ -281,7 +282,8 @@ def _sutun_turu(sutun: str, olculer: set[str], sutun_rolleri: dict[str, SutunRol
 
 
 def _ipucu(e: Eslesme, rol: str, puan: float, kanit: str) -> RolIpucu:
-    return RolIpucu(e.bas, e.bit, e.ifade, rol, puan, kanit, e.sutun, e.deger)
+    deger = e.degerler if e.ek_degerler else e.deger          # Grup 2: birden çok değer -> in
+    return RolIpucu(e.bas, e.bit, e.ifade, rol, puan, kanit, e.sutun, deger)
 
 
 def _tur_ipucu(e: Eslesme, olculer: set[str], sutun_rolleri: dict[str, SutunRolu]) -> RolIpucu:

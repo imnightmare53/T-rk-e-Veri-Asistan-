@@ -82,10 +82,15 @@ class Eslesme:
     secilen: Aday
     alternatifler: list[Aday] = field(default_factory=list)
     belirsiz: bool = False
+    ek_degerler: tuple[str, ...] = ()   # değer parçası birden çok değere uyduysa (Grup 2): "Gazhane" -> 4 değer
 
     @property
     def sutun(self) -> str:
         return self.secilen.sutun
+
+    @property
+    def degerler(self) -> list[str]:
+        return [self.secilen.deger, *self.ek_degerler] if self.secilen.deger is not None else []
 
     @property
     def deger(self) -> str | None:

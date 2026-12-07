@@ -37,6 +37,7 @@ def _kisim(pl, veri, komut):
 
 @pytest.mark.parametrize("veri,komut,kisim", [
     ("sentetik_hastane.csv", "aynı klinikte yatan hastaların sayısı", "aynı klinikte"),
+    ("gorulmemis_emlak.csv", "her ilçedeki aynı yaştaki 3+1 evlerin kaydını listele", "aynı yaştaki"),  # Grup 2: 3+1
     ("gorulmemis_kargo.csv", "aynı şehre giden kargoların ortalama ücreti", "aynı şehre"),
     ("satis.csv", "tekrar eden müşterilerin sayısı", "tekrar eden"),
     ("gorulmemis_kafe.csv", "100 tl altında tatlı bulunmayan kafeleri listele", "tatlı bulunmayan"),
@@ -53,8 +54,8 @@ def test_desteklenmeyen_kisim(pl, veri, komut, kisim):
 
 
 @pytest.mark.parametrize("veri,komut", [
-    ("gorulmemis_emlak.csv", "her ilçedeki aynı yaştaki 3+1 evlerin kaydını listele"),
     ("sentetik_okul.csv", "aynı yaştaki öğrencileri listele"),
+    ("sentetik_hastane.csv", "aynı yaştaki hastaları listele"),
 ])
 def test_anlasilan_kisim_bossa_kismi_sunulmaz(pl, veri, komut):
     """Anlaşılan kısım bütün tabloyu listelemekse kısmi sonuç yok: anlayamadım + örnek komutlar."""

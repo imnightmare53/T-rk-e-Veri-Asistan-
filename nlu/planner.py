@@ -30,6 +30,7 @@ from nlu.case_roles import (
     olcu_sutunlari, rolleri_cikar,
 )
 from nlu.column_matcher import Aday, Eslesme, Kanit, eslestir, komsu_ile_coz
+from nlu.deger_parcalari import EN_UZUN_DIZI, DegerDizini
 from nlu.explain import acikla
 from nlu.intent import Niyet, niyet_bul, sayim_kelimesi_mi
 from nlu.kapsam import kapsam_disi, kismen_desteksiz, ozel_adlar
@@ -58,6 +59,7 @@ def olaylar() -> dict[str, dict[str, tuple[str, ...]]]:
 
 P_OLUMSUZ_FIIL = 0.7
 P_YER_KURUM = 0.6
+P_DEGER_PARCASI = 0.85             # Grup 2: değerin bir kısmı ("doğalgaz" -> "Doğalgaz (Kombi)"); tam değer 1.0
 # KeNet'te işletmenin BİRİMİ olarak geçen, yer sütunu adlarında sık kelimeler (veri kümesine özgü değil)
 BIRIM_KELIMELERI = frozenset({"sube", "ofis", "depo", "birim", "merkez", "bayi", "magaza", "nokta"})
 
@@ -131,6 +133,7 @@ class Planlayici:
                                 if r.ana is Rol.ZAMAN and profil.sutunlar[ad].tip == "tarih"]
         self.deger_kumeleri = self._deger_kumeleri()
         self.yer_sutunlari = self._yer_sutunlari()
+        self._deger_dizini: DegerDizini | None = None
 
     # ------------------------------------------------------------------
     def planla(self, komut: str) -> PlanSonucu:
@@ -147,6 +150,7 @@ class Planlayici:
         es = komsu_ile_coz(eslestir(t, self.sozluk, self.anlam))
         es = [e for e in es if not sayim_kelimesi_mi(e, t, es)]       # "kayıt sayısı": sütun değil (1e, 3a)
         zs = zaman_ifadeleri(t, self.bugun)
+        es, zs = self._deger_parcasi_bagla(t, es, zs)                                # Grup 2
         es = sorted(es + self._yer_kurum_bagla(t, es, zs), key=lambda e: e.bas)     # 1. grup, kural D
         ad_filtreleri: list[Filtre] = []
         ad_uyarilari: list[str] = []
@@ -269,6 +273,80 @@ class Planlayici:
                                  belirsiz=len(adaylar) > 1))
             break                                       # komutta tek hedef ad
         return sonuc
+
+    def _deger_parcasi_bagla(self, t, es, zs) -> tuple[list[Eslesme], list]:
+        """Grup 2: tabloya bağlanmamış ardışık kelimeler bir değerin parçasıysa değer filtresi olur
+        (nlu/deger_parcalari.py). En uzun dizi önce denenir. Hemen önünde ya da ardında aynı sütunun adı varsa
+        ("ısınma türü doğalgaz", "Güz döneminde") o da ifadeye katılır (değer + sütun adı: tek filtre).
+        Tabloda tarih sütunu yoksa zaman ifadesi uygulanamaz; verideki değer önce gelir ("Güz" mevsim değil,
+        "2024-2025 Güz" dönemi). İşlem kelimesinin hemen ardındaki ad ve sayılan varlık adı (kişi, yolcu,
+        ziyaretçi; resources/birimler.json) ölçüdür, değer olarak bağlanmaz ("ziyaretçi sayısı" "Ziyaretçi
+        Merkezi" değil). "en + sıfat"tan sonraki ad sıralanan hedeftir ("en ucuz kargo şirketi")."""
+        from nlu.aciklama import _bilinen
+        from nlu.intent import ISLEM_KELIMELERI, _sayim_bilgisi
+        sayilan = _sayim_bilgisi()[2]                   # kişi, yolcu, ziyaretçi...: sayılan varlık, ölçüdür
+        from nlu import zaman as _zaman
+        # tarih sütunu yoksa mevsim / ay adı zaman ifadesi olamaz, verideki değerdir ("Güz" -> "2024-2025 Güz")
+        zaman_adlari = set() if self.tarih_sutunlari else {ascii_katla(k) for k in
+                                                            [*_zaman.MEVSIMLER, *_zaman.AY_ADLARI]}
+        if self._deger_dizini is None:
+            self._deger_dizini = DegerDizini({
+                ad: [str(d) for d in self.profil.df[ad].dropna().unique()]
+                for ad, sp in self.profil.sutunlar.items()
+                if sp.tip == "metin" and self.roller[ad].ana is not Rol.OLCU})
+        dolu = {i for x in list(es) + (list(zs) if self.tarih_sutunlari else []) for i in range(x.bas, x.bit)}
+        yeni: list[Eslesme] = []
+        i = 0
+        while i < len(t):
+            bulundu = None
+            if i > 0 and ascii_katla(t[i - 1].kok) in ISLEM_KELIMELERI:
+                i += 1
+                continue
+            if "en" in (ascii_katla(t[j].kok) for j in range(max(0, i - 2), i)):
+                i += 1                                  # "en ucuz kargo şirketi": üstünlükten sonraki ad sıralanan
+                continue                                # hedeftir, filtre değeri değil (1. grup)
+            for uzunluk in range(min(EN_UZUN_DIZI, len(t) - i), 0, -1):
+                aralik = range(i, i + uzunluk)
+                if any(j in dolu for j in aralik) or t[i].tur == "isaret" or t[i + uzunluk - 1].tur == "isaret":
+                    continue
+                kelimeler = [t[j] for j in aralik if t[j].tur != "isaret"]
+                if any(k.tur not in ("kelime", "sayi") for k in kelimeler):
+                    continue
+                if len(kelimeler) == 1 and kelimeler[0].tur == "kelime" and (
+                        (_bilinen(kelimeler[0]) and ascii_katla(kelimeler[0].kok) not in zaman_adlari)
+                        or ascii_katla(kelimeler[0].kok) in sayilan
+                        or "iyelik" in kelimeler[0].ek_turleri):
+                    # iyelik ekli tek ad tamlamanın başıdır, bir tür bildirir ("kargosu", "ziyaretçisi"); değer
+                    # adı tamlayan / yalın / bulunma hâlinde gelir ("Ar-Ge departmanının", "Güz döneminde")
+                    continue                            # "en", "ve", "göre", "toplam", "sayısı"; "ziyaretçi sayısı"
+                dizi = tuple(p for k in kelimeler for p in _parca_kokleri(k))
+                uyanlar = self._deger_dizini.ara(dizi)
+                if uyanlar:
+                    bulundu = (i + uzunluk, uyanlar)
+                    break
+            if bulundu is None:
+                i += 1
+                continue
+            bit, uyanlar = bulundu
+            bas = i
+            ilk = uyanlar[0].sutun
+            onceki = next((e for e in es if e.bit == bas and e.deger is None and e.sutun == ilk), None)
+            sonraki = next((e for e in es if e.bas == bit and e.deger is None and e.sutun == ilk), None)
+            for e in (onceki, sonraki):
+                if e is not None:
+                    es = [x for x in es if x is not e]
+                    bas, bit = min(bas, e.bas), max(bit, e.bit)
+            ifade = " ".join(x.yuzey for x in t[bas:bit])
+            adaylar = [Aday(u.sutun, u.degerler[0], P_DEGER_PARCASI,
+                            (Kanit("deger_parcasi", P_DEGER_PARCASI,
+                                   f"'{ifade}' {u.sutun} sütununda {len(u.degerler)} değerin parçası"),))
+                       for u in uyanlar]
+            yeni.append(Eslesme(bas, bit, ifade, t[bit - 1].ekler, adaylar[0], adaylar[1:],
+                                belirsiz=len(adaylar) > 1, ek_degerler=tuple(uyanlar[0].degerler[1:])))
+            dolu |= set(range(bas, bit))
+            zs = [z for z in zs if z.bit <= bas or z.bas >= bit]
+            i = bit
+        return sorted(es + yeni, key=lambda e: e.bas), zs
 
     def _deger_kumeleri(self) -> dict[str, set[int]]:
         """Sayısal, gruplanabilir sütunların tam sayı değerleri: '10. sınıflar' sinif'te 10 varsa filtredir (D7)."""
@@ -465,6 +543,15 @@ class _Kurulum:
             p = copy.deepcopy(plan)
             p.boyut = periyot_secenegi
             self.secenekler.append((f"gruplama: {periyot_secenegi}", p))
+        for e in self.es:                               # Grup 2: parça birden çok değere uydu, tek değer seçenek
+            if not e.ek_degerler:
+                continue
+            for d in e.degerler[:3]:
+                p = copy.deepcopy(plan)
+                p.filtreler = [Filtre(f.sutun, "==" if f.op == "in" else "!=", d)
+                               if f.sutun == e.sutun and f.op in ("in", "not in") and isinstance(f.deger, list)
+                               and d in f.deger else f for f in p.filtreler]
+                self.secenekler.append((f"'{e.ifade}' = {d}", p))
         return plan, self.secenekler
 
     # --- ölçü -----------------------------------------------------------
@@ -587,7 +674,8 @@ class _Kurulum:
         return e is not None and all(k.tur in (NITELEYICI, ANLAM) for k in e.secilen.kanitlar)
 
     def _tek_degere_suzulen(self, sutun: str) -> bool:
-        degerler = {r.deger for r in self.roller(DEGER_FILTRESI) if r.sutun == sutun and r.op != "!="}
+        degerler = {d for r in self.roller(DEGER_FILTRESI) if r.sutun == sutun and r.op != "!="
+                    for d in (r.deger if isinstance(r.deger, list) else [r.deger])}     # Grup 2: liste değer
         return len(degerler) == 1
 
     def _zaman_boyutu_mu(self, sutun: str | None) -> bool:
@@ -760,10 +848,12 @@ class _Kurulum:
         haric: list[Filtre] = []
         for r in self.roller(DEGER_FILTRESI):
             self.puanlar.append(r.puan)
+            degerler = r.deger if isinstance(r.deger, list) else [r.deger]     # Grup 2: birden çok değer
             if r.op in ("!=", "yil=="):                    # "Elektronik hariç"; "1990 doğumlu" (D7)
-                haric.append(Filtre(r.sutun, r.op, r.deger))
-            elif r.deger not in gruplar.setdefault(r.sutun, []):
-                gruplar[r.sutun].append(r.deger)
+                haric += [Filtre(r.sutun, r.op, d) for d in degerler]
+            else:
+                liste = gruplar.setdefault(r.sutun, [])
+                liste += [d for d in degerler if d not in liste]
         esit = [Filtre(s, "==", d[0]) if len(d) == 1 else Filtre(s, "in", d) for s, d in gruplar.items() if d]
         haric_gruplari: dict[str, list] = {}
         digerleri = []
@@ -806,3 +896,12 @@ class _Kurulum:
             deger = int(r.deger) if isinstance(r.deger, float) and r.deger == int(r.deger) else r.deger
             filtreler.append(Filtre(r.sutun, r.op, deger))
         return filtreler
+
+
+def _parca_kokleri(t) -> list[str]:
+    """Komuttaki kelimenin değer parçası karşılığı: kökü, harf-rakam sınırından bölünmüş ("m2" -> m, 2)."""
+    from nlu.deger_parcalari import parcalar
+    if t.tur == "sayi":
+        return [str(t.yuzey)] if str(t.yuzey).isdigit() else ["#"]
+    kok = parcalar(t.kok)
+    return list(kok) if kok else []

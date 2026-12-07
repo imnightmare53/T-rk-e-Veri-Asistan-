@@ -86,6 +86,19 @@ Türkçe açıklama → sonuç tablosu; grafik türü seçiliyor ama çizilmiyor
      uyarıyla. Kapsam reddi modele gitmez. Açıklanamayan kelime eşiği `Ayarlar.red_esigi` (kapalı; seçimi
      aşağıda). Düzelen 4 (kullanıcı kümesi; tanımı bu komutlardan çıktı, kanıt değil), bozulan 0 ·
      `tests/test_kismi_anlama.py` her yapıyı ikinci veri kümesinde sınar
+   - **2. grup, değerin bir kısmı** (2026-12-07, `nlu/deger_parcalari.py`): değerler parçalara ayrılır (boşluk,
+     noktalama, harf-rakam sınırı; iki tarafta da kök: "Binası" = "binaları"); bağlanmamış ardışık kelimeler bir
+     değerde art arda geçerse filtre ("Ar-Ge", "M2" -> M2-YENIKAPI-…, "2+1", "Güz" -> 2024-2025 Güz). Birden çok
+     değere uyarsa hepsi `in`, tek tek değerler seçenek. Eşleşmeyenler: işlev/işlem kelimesi, sayılan varlık
+     (ziyaretçi, yolcu), iyelik ekli tür adı ("kargosu"), "en + sıfat"tan sonraki hedef ad, yalnız rakam (değerin
+     tamamı değilse), tek harf, değerlerin yarısından çoğunda geçen parça. Tarih sütunu yoksa mevsim/ay adı
+     değerdir. 381 komut: düzelen 4, bozulan 0, seçenekli komut 55 -> 56 (bu 4 + "Gazhane" tasarımda
+     kullanıldı, kanıt değil). İlk denemede 8 bozulma vardı (ziyaretçi, kargo, "en ucuz kargo şirketi"); son 4
+     kural bunlara bakılarak eklendi, "bozulan 0" sağlamlık kanıtı değildir. Bilinen hata: "Gazhane" etikette 4,
+     sistemde 5 değer ("Yedikule Gazhane Hangar" de geçiyor); bunun için kural eklenmeyecek
+   - **Dondurmadan önce (karar 2026-12-07):** sunum senaryosunda bellek ölçümü (Gemma sunucusu + Streamlit +
+     tarayıcı aynı anda; 16 GB makinede arka plan işleri bellek yetersizliğinden iki kez kapatıldı). Sığmazsa
+     seçenekler: bağlam 4096'nın altı, Qwen yedeği (`--qwen`), tarayıcı sekmelerini kapatmak
    Ölç → hata analizi → düzelt → tekrar ölç (bekleyen iyileştirmeler: "1000 üzeri", ay aralığı, iki yönlü eş
    anlam, İngilizce sütun adları, τ, TF-IDF sınıflandırıcı)
 4. Baseline B1–B3 + ablasyonlar → H1–H4 tabloları
