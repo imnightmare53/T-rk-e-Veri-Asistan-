@@ -68,11 +68,11 @@ def test_uctan_uca_calisir(satis):
 
 
 # --- Karar 1b (1e): seçenekler ------------------------------------------------------------
-def test_islem_yoksa_secenekler(satis):
+def test_islem_yoksa_toplam_soru_yok(satis):
+    """Karar 1b (değişti 2026-12-07): işlem söylenmemişse toplanabilir ölçü toplanır, soru sorulmaz."""
     s = satis.planla("Bölgelere göre satışlar")
     assert s.plan.islem is Islem.TOPLAM
-    assert [x.etiket for x in s.alternatifler] == ["ortalama", "sayim"]
-    assert s.alternatifler[1].plan.olcu is None
+    assert s.alternatifler == []
 
 
 def test_belirsiz_olcu_secenegi():
@@ -156,10 +156,10 @@ def test_tarih_araligi_yil_sayisina(muze):
     assert plan(muze, "2023'ten beri toplam ziyaretçi").filtreler == [Filtre("Yıl", ">=", 2023)]
 
 
-def test_tek_olcu_secenekli_toplam(muze):
+def test_tek_olcu_toplam(muze):
     s = muze.planla("2023'te en çok ziyaret edilen 5 müze")
     assert (s.plan.islem, s.plan.olcu, s.plan.siralama) == (Islem.TOPLAM, "Değer", Siralama("azalan", 5))
-    assert [x.etiket for x in s.alternatifler] == ["ortalama", "sayim"]
+    assert s.alternatifler == []                                   # Karar 1b (2026-12-07)
 
 
 def test_egilim_tarihsiz_yil(muze):

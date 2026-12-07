@@ -71,7 +71,7 @@ class Calistirici:
                 sonuc.alanlar = alanlari_karsilastir(o.beklenen, None)
             return sonuc
         sure = (time.perf_counter() - bas) * 1000
-        secenekler = [x.plan for x in s.alternatifler]
+        secenekler = [x.plan for x in s.alternatifler + s.gorunumler]   # görünüm soru değil ama ulaşılabilir
         sonuc = KomutSonucu(o, s.plan, secenekler, s.anlasilmadi, sure)
         if o.anlamamali:
             return sonuc

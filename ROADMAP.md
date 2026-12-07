@@ -103,6 +103,19 @@ Türkçe açıklama → sonuç tablosu; grafik türü seçiliyor ama çizilmiyor
      söylemez. 381 komut: düzelen 1 ("istanbul-trabzon arası", tasarımda kullanıldı), bozulan 0. Yan düzeltme
      (Grup 2): "[ad] sayısı"ndaki ad değer olmaz ("kargo sayısı" "Hızlı Kargo" değil; geliştirme dışında
      denenirken görüldü). `tests/test_yon.py`: kargo + İngilizce adlı uçuş tablosu
+   - **Soru azaltma** (karar 2026-12-07): 381 komutta 56 sorunun 36'sı gereksizdi (ilk plan doğru, komut
+     etikette belirsiz değil); 31'i Karar 1b'nin işlem seçeneklerinden. (1) Karar 1b değişti: işlem söylenmemişse
+     soru yok; toplanabilir ölçü toplanır, yoğun ölçünün ortalaması alınır ve uyarılır. (2) Tarih sütunu seçimi
+     tablo için hatırlanır (`Planlayici.secenek_secildi`, CLI'da seçenek numarası); komutta sütun adı ya da olay
+     geçerse o sütun. (3) "[ad] sayısı" kuralı daraltıldı: yalnız kurum/yer türü adı değer olmaz ("kargo
+     sayısı"); "kombi sayısı" değerdir (Grup 3'te eklenen kural emlakta kombili evleri saymıyordu). Sonuç: ilk
+     planda doğru 360 -> 360, seçeneklerle ulaşılabilir 361 -> 361, soru 56 -> 13, gereksiz 36 -> 7. Etikette
+     belirsiz 18 komuttan 11'inde artık soru yok (önce işlem sorusu soruluyordu; 10'unda ilk plan etiketle aynı,
+     birinde -bahşiş eğilimi- doğru plan önce de seçeneklerde değildi). Karar (a ile b arası): soru yok, ilk
+     plan çalışır; işlem varsayılanla seçildiyse sonucun altında tek tıklık görünüm ("Satır sayısına göre gör" /
+     "Toplamına göre gör"; `PlanSonucu.gorunumler`). Ölçümde "soru" değil "alternatif" sayılır; "ilk 2'de doğru"
+     = ana plan + ilk seçenek ya da görünüm. 381 komut: soru 13, alternatif 43, ilk 2'de doğru 361 -> 361;
+     belirsiz etiketli komutlardan soru ya da alternatif sunulan 14 -> 14. Etiketler değişmedi
    - **Dondurmadan önce (karar 2026-12-07):** sunum senaryosunda bellek ölçümü (Gemma sunucusu + Streamlit +
      tarayıcı aynı anda; 16 GB makinede arka plan işleri bellek yetersizliğinden iki kez kapatıldı). Sığmazsa
      seçenekler: bağlam 4096'nın altı, Qwen yedeği (`--qwen`), tarayıcı sekmelerini kapatmak
@@ -417,7 +430,8 @@ modeli özgün katkıyı ortadan kaldırır.
 #### 1e. Niyet/işlem çıkarımı (Hafta 4–5)
 - [x] Kurallar (`nlu/intent.py`, 2026-12-06; `tests/test_intent.py`, `--cozumle`'de "İşlem"). Kararlar:
       1b işlem söylenmemişse belirsiz: ölçü varsa toplam çalışır, ortalama/sayım seçenek ("Bunu mu demek
-      istediniz?"); ölçü yoksa yalnız sayım · 2a "en çok/en yüksek" boyut varsa sıralama, yoksa maks · 3a
+      istediniz?"); ölçü yoksa yalnız sayım [değişti 2026-12-07: soru sorulmaz; toplanabilir ölçü toplanır, yoğun
+      ölçünün ortalaması alınır ve uyarılır; bkz. 4. adım "soru azaltma"] · 2a "en çok/en yüksek" boyut varsa sıralama, yoksa maks · 3a
       "sayısı/kaç": sütun adıysa ölçü ("abone sayısı" ~ gaz_abone_sayisi; önündeki kelime aynı sütunun niteleyicisi),
       değilse sayım ("kayıt sayısı", "hasta sayısı") · 4a "aylık" yalnız periyot, eğilim değil
       Ek: "dağılım grafiği" + iki sayısal sütun → ilişki; "ilk/son N", "en çok satılan 5 şehir" → n; satis.jsonl

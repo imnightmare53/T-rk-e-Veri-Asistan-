@@ -103,7 +103,8 @@ def _cozumleme_yazdir(komut: str, sozluk: Sozluk, anlam=None, roller: dict[str, 
     print()
 
 
-def _isle(komut: str, planlayici, kismi_goster: bool = False) -> None:
+def _isle(komut: str, planlayici, kismi_goster: bool = False):
+    """Komutu planlar ve çalıştırır; sonucu döndürür (etkileşimli modda seçenek numarasıyla seçim için)."""
     sonuc = planlayici.planla(komut)
     kademe = sonuc.adimlar.get("kademe")
     if kademe is not None and kademe.yol == "model_yok":
@@ -117,11 +118,11 @@ def _isle(komut: str, planlayici, kismi_goster: bool = False) -> None:
         if sonuc.kismi_plan is not None:
             if not kismi_goster:
                 print("[Kısmi sonuç] Yalnız anladığım kısmı görmek için --kismi ile çalıştırın.")
-                return
+                return sonuc
             print(f"[UYARI] Bu sonuç sorunuzun tamamı DEĞİL: '{sonuc.anlasilmayan_kisim}' kısmı uygulanmadı.")
             _plani_calistir(sonuc.kismi_plan, planlayici.profil.df)
             print(f"[UYARI] Yukarıdaki tablo sorunuzun tamamı değil: '{sonuc.anlasilmayan_kisim}' uygulanmadı.")
-        return
+        return sonuc
     plan = sonuc.plan
     print(f"[Açıklama] {sonuc.aciklama}")
     print(f"[Grafik] {plan.grafik.value} · güven {plan.guven:.2f}")
@@ -131,7 +132,25 @@ def _isle(komut: str, planlayici, kismi_goster: bool = False) -> None:
         print("[Bunu mu demek istediniz?]")
         for i, s in enumerate(sonuc.alternatifler, 1):
             print(f"  {i}. {s.etiket}: {s.aciklama}")
+        print("  (seçmek için numarasını yazın)")
     _plani_calistir(plan, planlayici.profil.df)
+    for i, s in enumerate(sonuc.gorunumler, len(sonuc.alternatifler) + 1):
+        print(f"[{i}] {s.etiket}")
+    return sonuc
+
+
+def _sec(numara: int, sonuc, planlayici) -> None:
+    """Etkileşimli modda son komutun seçeneklerinden birini çalıştırır; tarih sütunu seçimi hatırlanır."""
+    secenekler = [] if sonuc is None else sonuc.alternatifler + sonuc.gorunumler
+    if not 1 <= numara <= len(secenekler):
+        print("Bu numarada bir seçenek yok.")
+        return
+    secenek = secenekler[numara - 1]
+    planlayici.secenek_secildi(secenek)
+    print(f"[Seçilen] {secenek.etiket}: {secenek.aciklama}")
+    if planlayici.tarih_tercihi:
+        print(f"[Not] Bu tabloda tarih sütunu olarak {planlayici.tarih_tercihi} kullanılacak.")
+    _plani_calistir(secenek.plan, planlayici.profil.df)
 
 
 def _plan_oku(deger: str) -> AnalizPlani:
@@ -258,10 +277,14 @@ def main(argv: list[str] | None = None) -> int:
         _isle(a.komut, planlayici, a.kismi)
         return 0
     print("Komut girin (çıkmak için boş satır):")
+    son = None
     while komut := input("> ").strip():
+        if komut.isdigit():
+            _sec(int(komut), son, planlayici)
+            continue
         if a.cozumle:
             _cozumleme_yazdir(komut, planlayici.sozluk, anlam, planlayici.roller, not a.no_case_roles)
-        _isle(komut, planlayici, a.kismi)
+        son = _isle(komut, planlayici, a.kismi)
     return 0
 
 

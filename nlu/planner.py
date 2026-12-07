@@ -97,6 +97,10 @@ class Ayarlar:
                                       # (None: kapalı; eşik geliştirme kümelerinde maliyetle seçilir, ROADMAP)
 
 
+TARIH_ETIKETI = "tarih sütunu: "
+GORUNUM_SAYIM, GORUNUM_TOPLAM = "Satır sayısına göre gör", "Toplamına göre gör"
+
+
 @dataclass
 class Secenek:
     etiket: str                       # "ortalama", "ölçü: Satış Adedi", "tarih sütunu: Taburcu Tarihi"
@@ -114,6 +118,8 @@ class PlanSonucu:
     kismi_plan: AnalizPlani | None = None   # kısmen anlaşıldıysa anlaşılan kısmın planı (Grup 5): kendiliğinden
                                             # çalıştırılmaz; istenirse "sorunun tamamı değil" uyarısıyla gösterilir
     anlasilmayan_kisim: str = ""            # "aynı yaştaki"
+    gorunumler: list[Secenek] = field(default_factory=list)   # sonucun altında tek tıklık başka görünüm; soru
+                                            # değildir ("Satır sayısına göre gör"; karar 2026-12-07, Karar 1b)
     adimlar: dict[str, Any] = field(default_factory=dict)   # ara sonuçlar (CLI ve hata analizi)
 
     @property
@@ -140,9 +146,21 @@ class Planlayici:
         self.deger_kumeleri = self._deger_kumeleri()
         self.yer_sutunlari = self._yer_sutunlari()
         self.yon_sutunlari = self._yon_sutunlari()      # Grup 3: {sütun: ("kaynak"|"hedef", eş sütun)}
+        self.tarih_tercihi: str | None = None           # kullanıcının bu tabloda seçtiği tarih sütunu (2026-12-07)
         self._deger_dizini: DegerDizini | None = None
 
     # ------------------------------------------------------------------
+    def secenek_secildi(self, secenek: Secenek) -> None:
+        """Kullanıcı bir seçeneği seçti. Tarih sütunu seçimi bu tablo için hatırlanır: aynı soru bir daha
+        sorulmaz (karar 2026-12-07). Planlayıcı tabloya bağlıdır; başka tabloda tercih yoktur."""
+        if secenek.etiket.startswith(TARIH_ETIKETI):
+            self.tarih_sutunu_sec(secenek.etiket[len(TARIH_ETIKETI):])
+
+    def tarih_sutunu_sec(self, sutun: str | None) -> None:
+        if sutun is not None and sutun not in self.tarih_sutunlari:
+            raise ValueError(f"{sutun} bu tablonun bir tarih sütunu değil")
+        self.tarih_tercihi = sutun
+
     def planla(self, komut: str) -> PlanSonucu:
         """Hiçbir komutta çökmez (D11): beklenmeyen bir hata 'anlaşılamadı' olarak döner, adimlar['hata']'da
         saklanır (hata analizi için)."""
@@ -205,6 +223,12 @@ class Planlayici:
             if p.to_json() not in gorulen:
                 gorulen.add(p.to_json())
                 alternatifler.append(Secenek(etiket, p, acikla(p)))
+        gorunumler = []
+        for etiket, p in kurulum.gorunumler:
+            p = self._bitir(p, n.istenen_grafik)
+            if p.to_json() not in gorulen:
+                gorulen.add(p.to_json())
+                gorunumler.append(Secenek(etiket, p, acikla(p)))
         if kismi is not None:
             adimlar["kapsam"] = kismi
             return self._kismen(sonuc_plan, kismi.kanit, kismi.mesaj, adimlar)
@@ -213,7 +237,7 @@ class Planlayici:
             kelimeler = ", ".join(f"'{k}'" for k in adimlar["aciklanamayan"])
             return self._kismen(sonuc_plan, " ".join(adimlar["aciklanamayan"]),
                                 f"{kelimeler} kelimelerini tabloya bağlayamadım", adimlar)
-        return PlanSonucu(sonuc_plan, acikla(sonuc_plan), alternatifler, adimlar=adimlar)
+        return PlanSonucu(sonuc_plan, acikla(sonuc_plan), alternatifler, adimlar=adimlar, gorunumler=gorunumler)
 
     def _kismen(self, plan: AnalizPlani, kisim: str, neden: str, adimlar: dict) -> PlanSonucu:
         """Kısmen anlaşıldı (Grup 5, karar 1a): anlaşılan kısmın planı çalıştırılmaz, yalnız istenirse gösterilir.
@@ -383,7 +407,10 @@ class Planlayici:
                 if len(kelimeler) == 1 and kelimeler[0].tur == "kelime" and (
                         (_bilinen(kelimeler[0]) and ascii_katla(kelimeler[0].kok) not in zaman_adlari)
                         or ascii_katla(kelimeler[0].kok) in sayilan
-                        or (i + uzunluk < len(t) and ascii_katla(t[i + uzunluk].kok) in ("sayi", "adet", "miktar"))
+                        or (i + uzunluk < len(t) and ascii_katla(t[i + uzunluk].kok) in ("sayi", "adet", "miktar")
+                            and ascii_katla(kelimeler[0].kok) in yer_kurum_adlari())
+                        # "kargo sayısı", "şube sayısı": sayılan kurum / yer türüdür, "Hızlı Kargo" değeri değil;
+                        # "kombi sayısı" ise değerdir (Isınma = Doğalgaz (Kombi))
                         or "iyelik" in kelimeler[0].ek_turleri):
                     # iyelik ekli tek ad tamlamanın başıdır, bir tür bildirir ("kargosu", "ziyaretçisi"); değer
                     # adı tamlayan / yalın / bulunma hâlinde gelir ("Ar-Ge departmanının", "Güz döneminde")
@@ -518,6 +545,8 @@ class _Kurulum:
         self.olay: tuple[str, str] | None = None                    # D9: (olay, tarih sütunu)
         self.boyut_secenegi: str | None = None                      # D11: iki kategorik sütunda diğeri
         self.secenekler: list[tuple[str, AnalizPlani]] = []
+        self.gorunumler: list[tuple[str, AnalizPlani]] = []    # soru değil: sonucun altında başka görünüm
+        self.varsayilan_islem = False                          # işlem söylenmedi, Karar 1b ile seçildi
         self.puanlar: list[float] = [niyet.guven]
 
     def roller(self, *adlar: str) -> list[RolIpucu]:
@@ -534,11 +563,15 @@ class _Kurulum:
             # "maaşı 100 binden fazla olan çalışanlar": işlem yok, eşik var, gruplama yok -> koşula uyan satırlar
             islem, olcu, olcu2, olcu_secenekleri = Islem.LISTE, None, None, []
             self.n = replace(self.n, islem=islem, belirsiz=False, alternatifler=[])
-        if islem is Islem.TOPLAM and self.n.belirsiz and olcu and self.pl.roller[olcu].yogun:
-            islem = Islem.ORTALAMA                                     # fiyat/puan/yaş/maaş toplanmaz (dış paket KS 4)
-            self.n = replace(self.n, islem=islem, alternatifler=[Islem.TOPLAM] + [
-                a for a in self.n.alternatifler if a not in (Islem.TOPLAM, Islem.ORTALAMA)])
-            self.uyarilar.append(f"{olcu} toplanacak bir değer değil; işlem belirtilmediği için ortalaması alındı.")
+        if islem is Islem.TOPLAM and self.n.belirsiz and self.n.kaynak == "varsayilan" and olcu:
+            # Karar 1b (değişti 2026-12-07): işlem söylenmemişse soru sorulmaz. Toplanabilir ölçü (ciro, adet)
+            # toplanır; yoğun ölçünün (fiyat/puan/yaş/maaş) ortalaması alınır ve uyarılır (dış paket KS 4)
+            if self.pl.roller[olcu].yogun:
+                islem = Islem.ORTALAMA
+                self.uyarilar.append(f"{olcu} toplanacak bir değer değil; işlem belirtilmediği için ortalaması "
+                                     "alındı.")
+            self.n = replace(self.n, islem=islem, belirsiz=False, alternatifler=[])
+            self.varsayilan_islem = True
         boyut, zaman_boyutu = self._boyut(islem, {olcu, olcu2})
         satir_hedefi = self._satir_hedefi()
         ilk_islem = islem
@@ -579,6 +612,16 @@ class _Kurulum:
         plan = AnalizPlani(islem, olcu, olcu2, boyut, zaman, filtreler, siralama,
                            guven=round(min(self.puanlar), 2), uyarilar=list(self.uyarilar))
 
+        # Karar 1b görünümü (2026-12-07): işlem varsayılanla seçildiyse soru yerine tek tıklık başka görünüm
+        if self.varsayilan_islem and plan.islem in (Islem.TOPLAM, Islem.ORTALAMA):
+            p = copy.deepcopy(plan)
+            if plan.islem is Islem.TOPLAM:
+                p.islem, p.olcu, p.uyarilar = Islem.SAYIM, None, []
+                self.gorunumler.append((GORUNUM_SAYIM, p))
+            else:
+                p.islem, p.uyarilar = Islem.TOPLAM, []
+                self.gorunumler.append((GORUNUM_TOPLAM, p))
+
         # Seçenekler (İG-12)
         if self.n.belirsiz:
             for alt in self.n.alternatifler:
@@ -596,7 +639,7 @@ class _Kurulum:
             if p.zaman and p.zaman.sutun == tarih:
                 p.zaman = Zaman(sutun, p.zaman.periyot)
             p.filtreler = [Filtre(sutun, f.op, f.deger) if f.sutun == tarih else f for f in p.filtreler]
-            self.secenekler.append((f"tarih sütunu: {sutun}", p))
+            self.secenekler.append((f"{TARIH_ETIKETI}{sutun}", p))
         if self.boyut_secenegi:                                       # D11: iki kategorik sütun
             p = copy.deepcopy(plan)
             p.boyut = self.boyut_secenegi
@@ -792,8 +835,11 @@ class _Kurulum:
                           for a in [e.secilen, *e.alternatifler] if a.sutun in tarihler), None)  # Şekli de olabilir
         if adi_gecen:
             return adi_gecen, []
-        if self.olay is not None:
-            return self.olay[1], [s for s in tarihler if s != self.olay[1]]
+        tercih = self.pl.tarih_tercihi                  # kullanıcı bu tabloda seçti: bir daha sorulmaz
+        if self.olay is not None:                       # olay ("taburcu edilen") yine kendi sütununu seçer
+            return self.olay[1], [] if tercih else [s for s in tarihler if s != self.olay[1]]
+        if tercih is not None:
+            return tercih, []
         return tarihler[0], tarihler[1:]
 
     def _olay_tarihi(self) -> tuple[str, str] | None:

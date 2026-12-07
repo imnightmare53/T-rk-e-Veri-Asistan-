@@ -102,6 +102,25 @@ def test_olcu_ve_tur_adi_deger_olmaz(pl, veri, komut):
     assert not any(k.tur == "deger_parcasi" for e in s.adimlar["eslesmeler"] for k in e.secilen.kanitlar)
 
 
+@pytest.mark.parametrize("komut,beklenen", [
+    ("kombi sayısı", 302),                                  # Isınma = Doğalgaz (Kombi): değerin parçası
+    ("soba sayısı", 57),
+])
+def test_ad_sayisi_deger_ise_kayitlar_sayilir(pl, komut, beklenen):
+    """"[ad] sayısı": ad bir kurum/yer türü değilse ("kargo sayısı" değil) değerdir ve o kayıtlar sayılır."""
+    from data.executor import calistir
+    p = pl("gorulmemis_emlak.csv").planla(komut).plan
+    assert p.islem.value == "sayim" and len(p.filtreler) == 1
+    assert int(calistir(pl("gorulmemis_emlak.csv").profil.df, p).deger) == beklenen
+
+
+def test_ad_sayisi_tam_deger_ikinci_veri():
+    df = pd.DataFrame({"isinma": ["Kombi", "Soba", "Klima", "Merkezi"] * 5, "ilce": ["A", "B"] * 10,
+                       "fiyat": range(20)})
+    p = _pl_df(df).planla("ilçelere göre kombi sayısı").plan
+    assert [(f.sutun, f.deger) for f in p.filtreler] == [("isinma", "Kombi")] and p.boyut == "ilce"
+
+
 def test_islev_ve_islem_kelimeleri_deger_olmaz():
     df = pd.DataFrame({"ad": ["En İyi Kafe", "Ve Ortakları", "Göre Ltd", "Toplam Yapı", "Ortalama A.Ş.",
                               "Sayısı Bilinmez", "Merkez"] * 3, "tutar": range(21)})

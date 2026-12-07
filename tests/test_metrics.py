@@ -76,14 +76,15 @@ def test_dogru_ve_yanlis_ve_anlamamali(tmp_path, calistirici):
         {"veri": "satis.csv", "komut": "Bölgelere göre toplam satış tutarı",
          "beklenen_plan": {"islem": "ortalama", "olcu": "Satış Tutarı", "boyut": "Bölge"}},
         {"veri": "satis.csv", "komut": "hava nasıl", "anlamamali": True},
-        {"veri": "satis.csv", "komut": "Bölgelere göre satışlar", "belirsiz": True,
-         "beklenen_plan": {"islem": "sayim", "boyut": "Bölge"}},
+        {"veri": "sentetik_okul.csv", "komut": "derslere göre ortalama not", "belirsiz": True,
+         "beklenen_plan": {"islem": "ortalama", "olcu": "vize_notu", "boyut": "ders"}},
     ])
     sonuclar = [calistirici.degerlendir(o) for o in ornekleri_oku(yol)]
     o = ozetle(sonuclar)
     assert (o.toplam, o.tam, o.anlamamali_toplam, o.anlamamali_dogru) == (3, 1, 1, 1)
-    assert o.alanlar["islem"] == 1 and o.alanlar["olcu"] == 2      # sayımda ölçü yok, bulunan toplamda var
-    # belirsiz: sayım ana plan değil ama seçeneklerde (Karar 1a)
+    assert o.alanlar["islem"] == 2 and o.alanlar["olcu"] == 2      # ikinci: ortalama beklendi; okul: ölçü farklı
+    # belirsiz: vize_notu ana plan değil ama seçeneklerde (ölçü belirsizliği; Karar 1b 2026-12-07'den beri
+    # işlem söylenmemişse seçenek sunulmuyor)
     assert not sonuclar[3].tam and sonuclar[3].ilk3
     assert (o.belirsiz_toplam, o.belirsiz_tam, o.belirsiz_ilk3) == (1, 0, 1)
 
