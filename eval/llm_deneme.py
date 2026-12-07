@@ -46,10 +46,12 @@ def main(argv: list[str] | None = None) -> int:
     sure = {"ham": 0.0, "zengin": 0.0}
     hata = {"ham": 0, "zengin": 0}
     kayitlar = []
+    kural_sonuclari = {}                      # komut -> (planlayıcı, kural sonucu): kademeli özet için
     for i, o in enumerate(ornekler, 1):
         pl = c.planlayici(o.veri)
         sema = plan_semasi(pl)
         ks = pl.planla(o.komut)
+        kural_sonuclari[o.komut] = (pl, ks)
         kural = ks.plan
         sira = anilma_sirasi(pl, o.komut)
         satir = {"veri": o.veri, "komut": o.komut, "beklenen": o.beklenen.to_dict(),
@@ -64,7 +66,7 @@ def main(argv: list[str] | None = None) -> int:
             sayac[ad] += dogru
             sure[ad] += cevap.sure_ms
             hata[ad] += bool(cevap.hata)
-            satir[ad] = {"plan": duz.to_dict() if duz else None, "dogru": dogru,
+            satir[ad] = {"plan": duz.to_dict() if duz else None, "dogru": dogru, "istem_jeton": cevap.istem_jeton,
                          "cikti": cevap.plan.to_dict() if cevap.plan else None,
                          "sure_ms": round(cevap.sure_ms), "hata": cevap.hata}
         kayitlar.append(satir)
@@ -79,20 +81,41 @@ def main(argv: list[str] | None = None) -> int:
     for ad in ("ham", "zengin"):
         metin.append(f"| model, {ad} girdi | {sayac[ad]} (%{100 * sayac[ad] / n:.1f}) | {sayac[ad + '_cikti']} | "
                      f"{sure[ad] / n:.0f} ms | {hata[ad]} |")
-    # Kademeli düzen: kural planı yoksa ya da açıklanamayan kelime varsa model çağrılır
+    # Kademeli düzen (nlu/kademeli.py): model, kural planı yoksa ya da açıklanamayan kelime varsa çağrılır;
+    # kural planı ilk plan, modelin planı elenmezse seçenek (soru). Denetimler tek tek açılarak ölçülür.
+    from nlu.kademeli import KademeAyarlari, elenme_nedenleri
+    from nlu.schema import AnalizPlani
     giden = [k for k in kayitlar if k["kurallar"] is None or k["aciklanamayan"]]
     kalan_dogru = sum(k["kural_dogru"] for k in kayitlar if k not in giden)
-    from nlu.schema import AnalizPlani
-    def ayni(k):
-        return (k["kurallar"] is not None and k["zengin"]["plan"] is not None
-                and tam_plan_ayni(AnalizPlani.from_dict(k["kurallar"]), AnalizPlani.from_dict(k["zengin"]["plan"])))
-    farkli = [k for k in giden if not ayni(k)]
-    metin += ["", f"Kademeli (zengin girdi): modele giden {len(giden)} komut (%{100 * len(giden) / n:.0f}); "
-              f"bunlarda kurallar {sum(k['kural_dogru'] for k in giden)}, model {sum(k['zengin']['dogru'] for k in giden)} "
-              f"doğru. Model kuralın yerine geçerse: {kalan_dogru + sum(k['zengin']['dogru'] for k in giden)}/{n}. "
-              f"Kural ilk plan, model farklıysa seçenek: ilk plan {sayac['kurallar']}/{n}, ilk 2'de "
-              f"{kalan_dogru + sum(1 for k in giden if k['kural_dogru'] or k['zengin']['dogru'])}/{n}, "
-              f"soru sorulan {len(farkli)} komut (%{100 * len(farkli) / n:.0f})."]
+    metin += ["", f"Kademeli (zengin girdi): modele giden {len(giden)} komut (%{100 * len(giden) / n:.0f}); bunlarda "
+              f"kurallar {sum(k['kural_dogru'] for k in giden)}, model {sum(k['zengin']['dogru'] for k in giden)} doğru. "
+              f"İlk plan her satırda kuralların: {sayac['kurallar']}/{n}. \"İlk 2'de\" kullanıcının her soruda doğru "
+              f"seçeneği seçtiğini varsayar.", "",
+              "| denetimler | soru | ilk 2'de doğru | kural✗ model✓ | kural✓ model✗ | ikisi✗ |", "|---|---|---|---|---|---|"]
+    kapali = dict(tablo_ayni=False, gecerlilik=False, toplanabilirlik=False, hal_eki=False)
+    for ad, ayar in (("yok (yalnız aynı plan elenir)", KademeAyarlari(**kapali)),
+                     ("+ aynı tablo, geçerlilik", KademeAyarlari(**{**kapali, "tablo_ayni": True, "gecerlilik": True})),
+                     ("+ toplanabilirlik", KademeAyarlari(hal_eki=False)),
+                     ("+ hâl eki (hepsi)", KademeAyarlari())):
+        dokum = {"kural✗ model✓": 0, "kural✓ model✗": 0, "ikisi✗": 0}
+        ilk2 = kalan_dogru
+        for k in giden:
+            pl, ks = kural_sonuclari[k["komut"]]
+            mp = k["zengin"]["plan"]
+            if ks.plan is None:              # kural planı yok: model tek seçenek
+                ilk2 += k["zengin"]["dogru"]
+                continue
+            if mp is None or elenme_nedenleri(pl, ks, AnalizPlani.from_dict(mp), k["komut"], ayar):
+                ilk2 += k["kural_dogru"]
+                continue
+            kd, md = k["kural_dogru"], k["zengin"]["dogru"]
+            ilk2 += kd or md
+            dokum["kural✗ model✓" if md and not kd else "kural✓ model✗" if kd and not md else "ikisi✗"] += 1
+        soru = sum(dokum.values())
+        metin.append(f"| {ad} | {soru} (%{100 * soru / n:.1f}) | {ilk2} | " + " | ".join(map(str, dokum.values())) + " |")
+    jetonlar = [k["zengin"]["istem_jeton"] for k in kayitlar if k["zengin"].get("istem_jeton")]
+    if jetonlar:
+        metin += ["", f"İstem uzunluğu (zengin): en çok {max(jetonlar)} jeton, ortalama {sum(jetonlar) / len(jetonlar):.0f}."]
     print("\n".join(metin))
     if a.cikti:
         a.cikti.mkdir(parents=True, exist_ok=True)

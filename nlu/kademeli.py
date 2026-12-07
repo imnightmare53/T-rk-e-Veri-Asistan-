@@ -1,0 +1,143 @@
+"""Kademeli planlama: önce kurallar, gerekince yerel model (K3b, karar 2026-12-07).
+
+    Kurallar planı kurar. Planın açıklayamadığı kelime varsa (ya da plan kurulamadıysa) model çağrılır; model
+    zengin girdiyi (kuralların çözümlemesi) görür. Kuralların planı ilk plan olarak kalır; modelin planı farklıysa
+    ve aşağıdaki denetimlerden geçerse SEÇENEK olarak eklenir (kullanıcıya soru). Kural planı yoksa modelin planı
+    yine çalıştırılmaz, "bunu mu demek istediniz" seçeneği olur (anlamamalı komutlarda model de bir plan uydurur).
+
+Modelin planı seçenek olarak sunulmaz:
+    ayni_plan        kuralların planıyla aynı
+    tablo_ayni       kuralların planıyla aynı sonuç tablosunu veriyor (soru gereksiz)
+    gecerlilik       geçerlilik denetimi planı değiştiriyor ya da plan çalışmıyor
+    toplanabilirlik  toplanabilir bir ölçünün ortalaması, ama komutta "ortalama" yok
+    hal_eki_zaman    zaman ifadesi bulunma ekli / filtre ("mart ayında"), gruplama işareti yok, model gruplamış
+    hal_eki_esik     "-den sonra / önce" eşiği var, model eşitlik filtresi yazmış ("2020 yılı")
+
+Sunucu yanıt vermezse (kapalı, hata, zaman aşımı) yalnız kuralların sonucu döner.
+Denetimler KademeAyarlari ile tek tek kapatılabilir (taze turda açık / kapalı karşılaştırması).
+"""
+from __future__ import annotations
+
+import re
+from dataclasses import dataclass, field, replace
+from typing import TYPE_CHECKING
+
+from nlu.explain import acikla
+from nlu.intent import ISLEM_KELIMELERI
+from nlu.planner import PlanSonucu, Secenek
+from nlu.schema import AnalizPlani, Islem
+from nlu.validator import denetle
+from ortak.metin import ascii_katla, tr_kucuk_harf
+
+if TYPE_CHECKING:
+    from nlu.planner import Planlayici
+    from nlu.yerel_model import ModelCevabi, YerelModel
+
+ORTALAMA_KOKLERI = tuple(k for k, (islem, _) in ISLEM_KELIMELERI.items() if islem is Islem.ORTALAMA)
+ESIK_OPLARI = {">", ">=", "<", "<=", "arasi", "son_n_gun", "son_n_ay"}
+ESITLIK_OPLARI = {"==", "yil==", "ay==", "yil_in", "ay_in", "in"}
+MODEL_ETIKETI = "dil modelinin önerisi"
+
+
+@dataclass
+class KademeAyarlari:
+    model: bool = True
+    tablo_ayni: bool = True
+    gecerlilik: bool = True
+    toplanabilirlik: bool = True
+    hal_eki: bool = True
+
+
+@dataclass
+class Kademe:
+    """Kademeli kararın kaydı (PlanSonucu.adimlar["kademe"])."""
+    yol: str                               # yalniz_kural | model_ayni | model_secenek | model_elendi | model_yok
+    neden: str = ""
+    model: ModelCevabi | None = None
+    elenme: list[str] = field(default_factory=list)
+
+
+def _kelimeler(komut: str) -> list[str]:
+    return [ascii_katla(k) for k in re.findall(r"\w+", tr_kucuk_harf(komut))]
+
+
+def _tablo(pl: Planlayici, plan: AnalizPlani):
+    from data.executor import calistir
+    try:
+        return calistir(pl.profil.df, plan).tablo
+    except Exception:                       # noqa: BLE001 - çalışmayan plan seçenek olamaz
+        return None
+
+
+def elenme_nedenleri(pl: Planlayici, kural: PlanSonucu, model: AnalizPlani, komut: str,
+                     ayar: KademeAyarlari | None = None) -> list[str]:
+    """Modelin planı neden seçenek olarak sunulmamalı (boş liste: sunulur)."""
+    from eval.metrics import tablolar_ayni, tam_plan_ayni
+    ayar = ayar or KademeAyarlari()
+    K = kural.plan
+    if K is not None and tam_plan_ayni(K, model):
+        return ["ayni_plan"]
+    neden = []
+    tm = _tablo(pl, model)
+    if ayar.tablo_ayni and K is not None and tm is not None:
+        tk = _tablo(pl, K)
+        if tk is not None and tablolar_ayni(tk, tm):
+            neden.append("tablo_ayni")
+    if ayar.gecerlilik and (tm is None or not tam_plan_ayni(model, denetle(model, pl.roller, pl.profil))):
+        neden.append("gecerlilik")
+    if (ayar.toplanabilirlik and model.islem is Islem.ORTALAMA and model.olcu in pl.roller
+            and not pl.roller[model.olcu].yogun
+            and not any(k.startswith(ORTALAMA_KOKLERI) for k in _kelimeler(komut))):
+        neden.append("toplanabilirlik")
+    if ayar.hal_eki:
+        ipuclari = kural.adimlar.get("rol_ipuclari", [])
+        filtre = [r for r in ipuclari if r.rol == "zaman_filtresi"]
+        gruplama = any(r.rol == "periyot" for r in ipuclari) or any(
+            r.rol == "boyut" and r.sutun in pl.tarih_sutunlari for r in ipuclari)
+        if model.zaman is not None and filtre and not gruplama:
+            neden.append("hal_eki_zaman")
+        if any(r.zaman is not None and r.zaman.tur == "sinir" for r in filtre):
+            tarih_oplari = {f.op for f in model.filtreler if f.sutun in pl.tarih_sutunlari}
+            if not (tarih_oplari & ESIK_OPLARI) and (tarih_oplari & ESITLIK_OPLARI):
+                neden.append("hal_eki_esik")
+    return neden
+
+
+def modele_gider(kural: PlanSonucu) -> bool:
+    return kural.plan is None or bool(kural.aciklanamayan)
+
+
+class KademeliPlanlayici:
+    """Planlayici ile aynı arayüz: planla(komut) -> PlanSonucu."""
+
+    def __init__(self, pl: Planlayici, model: YerelModel | None = None, ayar: KademeAyarlari | None = None,
+                 tablo_adi: str = "") -> None:
+        self.pl, self.model, self.ayar, self.tablo_adi = pl, model, ayar or KademeAyarlari(), tablo_adi
+        self._sema = None
+
+    @property
+    def profil(self):
+        return self.pl.profil
+
+    def planla(self, komut: str) -> PlanSonucu:
+        kural = self.pl.planla(komut)
+        if not (self.ayar.model and self.model is not None and modele_gider(kural)):
+            kural.adimlar["kademe"] = Kademe("yalniz_kural")
+            return kural
+        from nlu.yerel_model import anilma_sirasi, bicim_duzelt, plan_semasi, zengin_girdi
+        if self._sema is None:
+            self._sema = plan_semasi(self.pl)
+        cevap = self.model.plan_uret(zengin_girdi(self.pl, komut, self.tablo_adi), self._sema)
+        if cevap.plan is None:              # sunucu yok / hata: yalnız kurallar
+            kural.adimlar["kademe"] = Kademe("model_yok", cevap.hata, cevap)
+            return kural
+        plan = bicim_duzelt(cevap.plan, anilma_sirasi(self.pl, komut), self.pl.tarih_sutunlari)
+        plan = self.pl._bitir(plan, None)
+        elenme = elenme_nedenleri(self.pl, kural, plan, komut, self.ayar)
+        if elenme:
+            kural.adimlar["kademe"] = Kademe("model_ayni" if elenme == ["ayni_plan"] else "model_elendi",
+                                             ", ".join(elenme), cevap, elenme)
+            return kural
+        secenek = Secenek(MODEL_ETIKETI, plan, acikla(plan))
+        kural.adimlar["kademe"] = Kademe("model_secenek", "", cevap)
+        return replace(kural, alternatifler=[secenek] + kural.alternatifler)

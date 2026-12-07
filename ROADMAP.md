@@ -95,6 +95,16 @@ Türkçe açıklama → sonuç tablosu; grafik türü seçiliyor ama çizilmiyor
      geliştirme 364 komutta tam plan 49 (%13.5), tam sistem 338 (%92.9). Tablo:
      `eval/results/2026-12-07_baseline_B1_B3.md`. Başlıca hata: ekli sütun adı ("kategorilerine" ↔ "Kategorisi").
    - Sonraki: B2 (eksiz eşleştirme) + sütun F1, H1–H4 tabloları `eval/results/`
+   - **Kademeli yerel model (2026-12-07, K3b):** `nlu/kademeli.py`; açıklanamayan kelime varsa Gemma-4-E4B
+     (`python -m nlu.model_sunucu`) çağrılır, kural planı ilk plan kalır, modelin farklı planı denetimlerden
+     geçerse seçenek olur; sunucu yoksa yalnız kurallar. Model seçimi: `eval/results/2026-12-07_model_secimi/OZET.md`.
+     Geliştirme kümesinde elenen sorular Katkı 1'e kanıt sayılmaz (kurallar ve istem bu kümeye bakılarak yazıldı).
+   - **Taze tur ölçüm planı (karar 2026-12-07):** rapora girecek her şey (kalan hata grupları 5, 2, 3 dahil) bitince
+     sistem dondurulur (commit), sonra sanal kullanıcı akışı ve taze tur. Taze turda ölçülecek satırlar: yalnız
+     kurallar · yalnız model · kademeli; modele giden komutlarda "önce kural" ve "önce model" sıraları ayrı;
+     kademeli düzende denetim açık / kapalı (hâl eki denetimi Katkı 1'in kanıtı buradan gelir). "İlk 2'de doğru"
+     kullanıcının doğru seçeneği seçtiğini varsayar, raporda yazılır. Turdan sonra yapılan düzeltmeler o turun
+     sayılarını değiştirmez (sayılar dondurulmuş commit'le alınır).
 5. Dönem sonu: **kilitli küme bir kez açılır** (`kilitli_plan.csv` doldurulmuş olmalı), sonuç rapora girer.
    2. dönem için yeni bir kilitli küme yazılır.
 

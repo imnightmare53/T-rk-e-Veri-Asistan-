@@ -12,14 +12,14 @@ Model bilgisayarda llama.cpp sunucusuyla çalışır (bulut yok). Veri dışarı
   zengin_girdi() : komut + şema özeti + kuralların çözümlemesi (kök, ekler, bağlanan sütun/değer, hâl eki rolü).
                    Hipotez: ek çözümlemesi verilen küçük model, ham komut verilenden daha doğru plan üretir.
 
-Sunucu: llama-server -m <model.gguf> -ngl 99 -c 8192 --port 8080 --jinja --reasoning off --reasoning-budget 0
-        (adres: TVA_MODEL_SUNUCU). Seçilen model Gemma-4-E4B (2026-12-07). "--reasoning off" şart: Gemma
+Sunucu: python -m nlu.model_sunucu (ayarlar ve nedenleri orada; adres: TVA_MODEL_SUNUCU). Seçilen model Gemma-4-E4B (2026-12-07). "--reasoning off" şart: Gemma
         chat_template_kwargs enable_thinking=false'a uymuyor, kendiliğinden düşünmeye başlıyor; düşünce şema
         dilbilgisine tabi değil ve 400 jetonu bitirip boş cevap bırakıyordu (151 komutta 21 boş çıktı).
 """
 from __future__ import annotations
 
 import json
+import logging
 import os
 import time
 import urllib.error
@@ -36,6 +36,9 @@ if TYPE_CHECKING:
 SUNUCU = os.environ.get("TVA_MODEL_SUNUCU", "http://127.0.0.1:8080")
 DEGER_SINIRI = 60          # bundan çok farklı değeri olan sütunun değerleri şemaya enum olarak girmez
 ORNEK_DEGER = 6            # şema özetinde sütun başına gösterilen örnek değer
+CEVAP_JETON = 400          # bir plan ~60-120 jeton; sınır yalnız kaçak üretime karşı
+BAGLAM_ESIGI = 0.85        # istem + cevap bağlamın bu oranını geçerse uyarı (sütun sayısı artınca istem büyür)
+log = logging.getLogger(__name__)
 
 METIN_OPLARI = ["==", "!=", "in", "not in", "dolu"]
 SAYI_OPLARI = ["==", "!=", ">", ">=", "<", "<=", "arasi", "in", "not in", "dolu"]
@@ -326,11 +329,25 @@ class ModelCevabi:
     ham: str
     sure_ms: float
     hata: str = ""
+    istem_jeton: int = 0          # sunucunun saydığı istem uzunluğu (her istekte kaydedilir)
+    uyari: str = ""               # istem bağlam sınırına yaklaştıysa
 
 
 class YerelModel:
     def __init__(self, adres: str = SUNUCU, zaman_asimi: float = 120.0) -> None:
         self.adres, self.zaman_asimi = adres.rstrip("/"), zaman_asimi
+        self._baglam: int | None = None
+
+    def baglam(self) -> int:
+        """Sunucunun bağlam uzunluğu (n_ctx); öğrenilemezse 0."""
+        if self._baglam is None:
+            try:
+                with urllib.request.urlopen(f"{self.adres}/props", timeout=3) as y:
+                    d = json.loads(y.read().decode("utf-8"))
+                self._baglam = int(d.get("default_generation_settings", {}).get("n_ctx") or d.get("n_ctx") or 0)
+            except (urllib.error.URLError, OSError, ValueError):
+                return 0
+        return self._baglam
 
     def hazir_mi(self) -> bool:
         try:
@@ -343,9 +360,9 @@ class YerelModel:
         govde = {
             "messages": mesajlar,
             "temperature": 0,
-            "max_tokens": 400,
+            "max_tokens": CEVAP_JETON,
             "response_format": {"type": "json_schema", "json_schema": {"name": "plan", "schema": sema}},
-            "chat_template_kwargs": {"enable_thinking": False},
+            "chat_template_kwargs": {"enable_thinking": False},   # Qwen için; Gemma'da sunucu --reasoning off
         }
         istek = urllib.request.Request(f"{self.adres}/v1/chat/completions", json.dumps(govde).encode("utf-8"),
                                        {"Content-Type": "application/json"})
@@ -357,7 +374,16 @@ class YerelModel:
             return ModelCevabi(None, "", (time.perf_counter() - bas) * 1000, f"sunucu: {e}")
         sure = (time.perf_counter() - bas) * 1000
         ham = cevap["choices"][0]["message"].get("content") or ""
+        jeton = int(cevap.get("usage", {}).get("prompt_tokens") or 0)
+        uyari = ""
+        n_ctx = self.baglam()
+        if n_ctx and jeton + CEVAP_JETON > BAGLAM_ESIGI * n_ctx:
+            uyari = (f"istem {jeton} jeton, bağlam {n_ctx}: sınıra yakın (sütun sayısı çok olabilir; "
+                     f"sunucuyu daha büyük -c ile başlatın)")
+            log.warning(uyari)
         try:
-            return ModelCevabi(AnalizPlani.from_dict(json.loads(ham)), ham, sure)
+            return ModelCevabi(AnalizPlani.from_dict(json.loads(ham)), ham, sure, istem_jeton=jeton, uyari=uyari)
         except (ValueError, KeyError, TypeError) as e:
-            return ModelCevabi(None, ham, sure, f"plan kurulamadı: {e}")
+            if cevap["choices"][0].get("finish_reason") == "length":
+                e = f"cevap {CEVAP_JETON} jetonda kesildi ({e})"
+            return ModelCevabi(None, ham, sure, f"plan kurulamadı: {e}", istem_jeton=jeton, uyari=uyari)
