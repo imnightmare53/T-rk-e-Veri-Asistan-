@@ -208,6 +208,27 @@ Türkçe açıklama → sonuç tablosu; grafik türü seçiliyor ama çizilmiyor
      sütunlu; 100+ komut; sonuçlar veri diline göre (Türkçe / İngilizce-kısaltmalı) ayrı raporlanır. Dosya
      kuralları taze tur 1 ile aynı (`eval/datasets/taze/`, `eval/commands/taze_tur.jsonl`, geliştirici açmaz,
      etiketler ölçümden önce commitlenir). Ö1-Ö5 ve K2 bittikten sonra, sistem yeniden dondurularak ölçülür.
+   - **Yerel modelin ince ayarı (karar 2026-12-08):** Gemma-4-E4B, QLoRA. Ekran kartı RTX 4050 Laptop 6 GB
+     (< 8 GB sınırı) olduğu için **eğitim ücretsiz Colab'da** (T4, hesap türü fp16; `eval/egitim/colab_lora.ipynb`):
+     veri üretimi yerelde, adaptör geri indirilir. **Birleştirme yok:** adaptör `convert_lora_to_gguf.py` ile GGUF'a
+     çevrilip `llama-server --lora` ile yüklenir; model, ortam ve adaptörler OneDrive dışında
+     (`C:\Users\Tunahan\yerel_modeller\`). Kısa istem yalnız sunucuda LoRA adaptörü yüklüyken kullanılır
+     (`istem_sec`), yoksa uzun istem. Eğitim verisi: yeni tablolarda (yarısı Türkçe, yarısı İngilizce/kısaltmalı sütunlu) şablonla
+     üretilen "şema + kural çözümlemesi + karşılıklar + komut → plan" örnekleri ve elle yazılan 163 komut; her
+     örnek tabloda çalıştırılıp doğrulayıcıdan geçer. Model cümlesi eğitime girmez.
+     - Sıra: önce **uçtan uca küçük deneme** (50 örnek, birkaç adım LoRA → adaptör GGUF → llama.cpp'de
+       `--lora` ile çalıştırma; ekran kartı belleği ve süre raporlanır). Binlerce örnek ancak bu deneme geçince üretilir.
+     - Doğrulama kümesi **tablo bazında** ayrılır: bazı tabloların hiçbir örneği eğitimde yer almaz.
+     - Etiketi değiştirmeyen gürültü eklenir: Türkçe karakter düşürme, kısaltma (ort, top), harf hatası.
+     - E1: ince ayarlı model kısa istemle (kural çözümlemesi ve karşılıklar kalır, 18 kurallık yönerge çıkar)
+       çalışır. Uzun istem silinmez, eğitimsiz model için kodda kalır. Raporda "temel model + uzun istem" ve
+       "LoRA + kısa istem" ayrı satırlardır.
+     - E2: reddetme kurallarda kalır; modele reddetme öğretilmez (anlamamalı örnek eğitim verisine girmez).
+     - E3: tur 1'in 47 komutu ve kullanıcının 27 komutu eğitime girmez. **Tur 1 yalnız "ara kontrol"dür, kanıt
+       sayılmaz:** komutları hata analizinde (2026-12-08) incelendi.
+     - **Temiz önce/sonra ölçümü `taze_tur2_yz` ile:** eğitimden ÖNCE ve Colab eğitiminden önce, **dondurma
+       etiketindeki sürümle** (ayrı bir git worktree'de; değişmiş kodla değil) bir kez ölçülür (yalnız özet tablo),
+       eğitimden sonra bir kez daha. Geliştirici dosyayı açmaz.
 5. Dönem sonu: **kilitli küme bir kez açılır** (`kilitli_plan.csv` doldurulmuş olmalı), sonuç rapora girer.
    2. dönem için yeni bir kilitli küme yazılır.
 
