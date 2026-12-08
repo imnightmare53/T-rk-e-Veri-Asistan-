@@ -336,12 +336,12 @@ def _ilk_n_esitlerle(tablo: pd.DataFrame, sutun: str, n: int, uyarilar: list[str
     sinir = tablo[sutun].iloc[n - 1]
     if pd.isna(sinir):
         return tablo.head(n)
-    esit = tablo.iloc[n:][sutun] == sinir
+    esit = (tablo.iloc[n:][sutun] == sinir).fillna(False).astype(bool)   # boş hücre: eşit değil (NA maskesi çökertiyordu)
     ek = int(esit.sum())
     if not ek:
         return tablo.head(n)
     sonuc = pd.concat([tablo.head(n), tablo.iloc[n:][esit.to_numpy()]])
-    adlar = (", ".join(str(x) for x in sonuc.loc[sonuc[sutun] == sinir, etiket]) if etiket and etiket in sonuc
+    adlar = (", ".join(str(x) for x in sonuc.loc[(sonuc[sutun] == sinir).fillna(False).astype(bool), etiket]) if etiket and etiket in sonuc
              else f"{int((sonuc[sutun] == sinir).sum())} kayıt")
     uyarilar.append(f"Eşitlik: {adlar} aynı değerde ({sinir}); hepsi gösterildi.")
     return sonuc
