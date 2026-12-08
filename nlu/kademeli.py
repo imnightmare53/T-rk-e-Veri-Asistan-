@@ -130,10 +130,11 @@ class KademeliPlanlayici:
         if not (self.ayar.model and self.model is not None and modele_gider(kural)):
             kural.adimlar["kademe"] = Kademe("yalniz_kural")
             return kural
-        from nlu.yerel_model import anilma_sirasi, bicim_duzelt, plan_semasi, zengin_girdi
+        from nlu.yerel_model import anilma_sirasi, bicim_duzelt, istem_sec, plan_semasi
         if self._sema is None:
             self._sema = plan_semasi(self.pl)
-        cevap = self.model.plan_uret(zengin_girdi(self.pl, komut, self.tablo_adi), self._sema)
+        girdi = istem_sec(self.model)              # LoRA yüklüyse kısa istem, değilse uzun (zengin)
+        cevap = self.model.plan_uret(girdi(self.pl, komut, self.tablo_adi), self._sema)
         if cevap.plan is None:              # sunucu yok / hata: yalnız kurallar
             kural.adimlar["kademe"] = Kademe("model_yok", cevap.hata, cevap)
             return kural

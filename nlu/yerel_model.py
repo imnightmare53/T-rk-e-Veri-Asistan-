@@ -11,6 +11,8 @@ Model bilgisayarda llama.cpp sunucusuyla çalışır (bulut yok). Veri dışarı
   ham_girdi()    : komut + şema özeti.
   zengin_girdi() : komut + şema özeti + kuralların çözümlemesi (kök, ekler, bağlanan sütun/değer, hâl eki rolü).
                    Hipotez: ek çözümlemesi verilen küçük model, ham komut verilenden daha doğru plan üretir.
+  kisa_girdi()   : ince ayarlı (LoRA) model için: şema özeti + çözümleme, 18 kurallık yönerge ve örnekler yok.
+                   istem_sec(): yalnız sunucuda LoRA adaptörü yüklüyse kısa, değilse uzun (zengin) istem.
 
 Sunucu: python -m nlu.model_sunucu (ayarlar ve nedenleri orada; adres: TVA_MODEL_SUNUCU). Seçilen model Gemma-4-E4B (2026-12-07). "--reasoning off" şart: Gemma
         chat_template_kwargs enable_thinking=false'a uymuyor, kendiliğinden düşünmeye başlıyor; düşünce şema
@@ -259,6 +261,33 @@ def zengin_girdi(pl: Planlayici, komut: str, tablo_adi: str = "") -> list[dict]:
     return mesajlar
 
 
+# İnce ayarlı model için (karar 2026-12-08, E1-a): 18 kurallık yönerge ve örnekler yok, model onları eğitim
+# verisinden öğrenir; tablo tanımı ve kuralların çözümlemesi kalır. Uzun istem (zengin_girdi) eğitimsiz model için.
+KISA_SISTEM = "Türkçe komutu verilen tablo için analiz planına (JSON) çevir. Yalnız JSON yaz."
+
+
+def kisa_girdi(pl: Planlayici, komut: str, tablo_adi: str = "") -> list[dict]:
+    return [{"role": "system", "content": KISA_SISTEM},
+            {"role": "user", "content": f"Tablo: {tablo_adi}\nSütunlar:\n{sema_ozeti(pl)}\nKomut: {komut}\n\n"
+                                        f"Kuralların çözümlemesi:\n{cozumleme_metni(pl, komut)}"}]
+
+
+def istem_sec(model):
+    """Kısa istem yalnız LoRA adaptörü yüklüyken (ince ayarlı model); adaptör yoksa ya da model bunu bildiremiyorsa
+    (kayıttan okuyan ölçüm modelleri) uzun istem (zengin_girdi). Karar 2026-12-08."""
+    lora = getattr(model, "lora_yuklu", None)
+    return kisa_girdi if lora is not None and lora() else zengin_girdi
+
+
+PLAN_ALANLARI = ("islem", "olcu", "olcu2", "boyut", "zaman", "filtreler", "siralama")
+
+
+def hedef_metni(plan: AnalizPlani) -> str:
+    """Eğitim hedefi: modelin üreteceği plan JSON'u (şemadaki alanlar, sabit sırayla)."""
+    d = plan.to_dict()
+    return json.dumps({k: d.get(k) for k in PLAN_ALANLARI}, ensure_ascii=False)
+
+
 # ---------------------------------------------------------------------------
 # Biçim düzeltici: anlamı değiştirmeyen, kesin yazım kuralları (karar 2026-12-07: kesin kurallar isteme değil
 # buraya). Modelin planını kuralların ürettiği biçime getirir; plan bundan sonra yine geçerlilik denetiminden geçer.
@@ -337,6 +366,7 @@ class YerelModel:
     def __init__(self, adres: str = SUNUCU, zaman_asimi: float = 120.0) -> None:
         self.adres, self.zaman_asimi = adres.rstrip("/"), zaman_asimi
         self._baglam: int | None = None
+        self._lora: bool | None = None
 
     def baglam(self) -> int:
         """Sunucunun bağlam uzunluğu (n_ctx); öğrenilemezse 0."""
@@ -348,6 +378,18 @@ class YerelModel:
             except (urllib.error.URLError, OSError, ValueError):
                 return 0
         return self._baglam
+
+    def lora_yuklu(self) -> bool:
+        """Sunucuda etkin (ölçeği 0 olmayan) bir LoRA adaptörü var mı (llama-server /lora-adapters)? Sunucuya
+        ulaşılamazsa False (bir sonraki çağrıda yeniden sorulur)."""
+        if self._lora is None:
+            try:
+                with urllib.request.urlopen(f"{self.adres}/lora-adapters", timeout=3) as y:
+                    liste = json.loads(y.read().decode("utf-8"))
+            except (urllib.error.URLError, OSError, ValueError):
+                return False
+            self._lora = any(float(a.get("scale", 1.0)) != 0 for a in liste if isinstance(a, dict))
+        return self._lora
 
     def hazir_mi(self) -> bool:
         try:
