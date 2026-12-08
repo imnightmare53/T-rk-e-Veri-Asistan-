@@ -16,7 +16,7 @@ TURLER = {"kontrol", "esanlam", "yakin_kavram", "aciklama", "kisaltma", "ingiliz
 @pytest.mark.parametrize("dosya", DOSYALAR, ids=lambda p: p.name)
 def test_komut_dosyasi_gecerli(dosya):
     for satir in dosya.read_text(encoding="utf-8").splitlines():
-        if not satir.strip():
+        if not satir.strip() or satir.lstrip().startswith("//"):   # yorum (ornekleri_oku gibi)
             continue
         kayit = json.loads(satir)
         assert (KOK / "eval" / "datasets" / kayit["veri"]).exists()

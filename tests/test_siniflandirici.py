@@ -28,7 +28,7 @@ def test_egitimde_gelistirme_komutu_yok():
               for s in EGITIM.read_text(encoding="utf-8").splitlines() if s.strip()}
     for yol in (KOK / "eval" / "commands").glob("gelistirme_*.jsonl"):
         for s in yol.read_text(encoding="utf-8").splitlines():
-            if s.strip():
+            if s.strip() and not s.lstrip().startswith("//"):
                 assert tr_kucuk_harf(json.loads(s)["komut"]).strip(" .?") not in egitim
 
 

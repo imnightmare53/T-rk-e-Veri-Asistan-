@@ -179,6 +179,27 @@ Türkçe açıklama → sonuç tablosu; grafik türü seçiliyor ama çizilmiyor
    - **Karar 2026-12-07:** kısmi plan kendiliğinden çalıştırılmaz; istenirse "sorunun tamamı değil" uyarısıyla
      gösterilir ve ölçümde cevaplanmamış sayılır. "X-Y arası" (yer çifti) için şema değişmez: X→Y ilk plan, Y→X
      seçenek, "her iki yön" kısmen anlaşıldı (geliştirme kümelerinde 381 komutta 1 kez geçiyor).
+   - **Taze tur 1 sonucu (2026-12-08, commit a23d604, `eval/results/2026-12-08_taze_tur/ozet.md`):** 47 komut
+     (38 cevaplanmalı, 9 anlamamalı), 3 Kaggle verisi (sütunlar VE değerler İngilizce). Yalnız kural ilk planda
+     1/38, yalnız model 20/38, kademeli (ana) ilk 2'de 6/38, anlamamalı red 7/9. Sayılar değişmez. Hata analizi
+     (tur kapandıktan sonra): Türkçe kelime ↔ İngilizce sütun ~26, Türkçe değer ↔ İngilizce değer ~8, satır
+     kelimesi ("öğrenci") kimlik sütununa 9, doğru kural planı reddedildi 3, dil kalıbı 2-3; modelin doğru
+     bildiği 13 komut kurallar reddettiği için modele hiç sorulmadı. **Tur kapandı; 47 komut ve 3 veri artık
+     geliştirme verisi:** `eval/commands/gelistirme_tur1.jsonl`, `eval/datasets/tur1/`.
+   - **Düzeltmeler (karar 2026-12-08):** her biri ayrı commit ve ayrı ölçüm: 381 komutta gerileme (kademeli ilk 2
+     ve anlamamalı reddi korunmalı) + tur 1'in 47 komutunda değişim ("geliştirme" olarak, genelleme değil).
+     Ö1 sütun anlamlandırma (model veri başına bir kez sütunların 2-4 ve ≤30 değerli kategorik değerlerin Türkçe
+     karşılığını verir; şemayla alınır ve denetlenir; orijinal adlara eklenir; saklanır; kullanıcı düzeltebilir;
+     sunucu kapalıysa "sınırlı çalışıyorum" uyarısı) · Ö2 kimlik sütunu (satır başına benzersiz ya da adı
+     id/no/kod ile biten) adı açıkça geçmedikçe gruplama/ölçü olmaz · Ö3 Grup 5 red kalıbı, tetikleyen kelime bir
+     sütun adının ya da değerin parçasıysa çalışmaz · Ö5 "X ve Y'yi karşılaştır" kalıbı · K2: Grup 5 yapısal reddi
+     modele gitmez; komutta ne veri bağı ne Türkçe işlem kelimesi varsa red; bunların dışında kural reddederse ya
+     da plan bulamazsa modele sorulur, plan "hiçbiri" seçeneğiyle sunulur (381'de anlamamalı reddindeki düşüş
+     raporlanır).
+   - **Taze tur 2 (karar 2026-12-08):** yeni veri setleri, en az 2 Türkçe sütunlu ve en az 2 İngilizce/kısaltmalı
+     sütunlu; 100+ komut; sonuçlar veri diline göre (Türkçe / İngilizce-kısaltmalı) ayrı raporlanır. Dosya
+     kuralları taze tur 1 ile aynı (`eval/datasets/taze/`, `eval/commands/taze_tur.jsonl`, geliştirici açmaz,
+     etiketler ölçümden önce commitlenir). Ö1-Ö5 ve K2 bittikten sonra, sistem yeniden dondurularak ölçülür.
 5. Dönem sonu: **kilitli küme bir kez açılır** (`kilitli_plan.csv` doldurulmuş olmalı), sonuç rapora girer.
    2. dönem için yeni bir kilitli küme yazılır.
 
