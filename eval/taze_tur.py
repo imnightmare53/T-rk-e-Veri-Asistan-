@@ -260,9 +260,34 @@ class SayanModel(KayitliModel):
         return super().plan_uret(mesajlar, sema)
 
 
+def anlamlandirma_uret(veriler: list[str]) -> None:
+    """Ö1: önbellekte olmayan verinin sütun karşılıkları modelle bir kez üretilir (arayüzdeki gibi). Ekrana yalnız
+    durum yazılır, sütun adları yazılmaz (taze tur dosyaları açılmaz)."""
+    from data.loader import yukle
+    from data.profiler import profille
+    from data.reshape import duzenle
+    from eval.run_experiments import ANLAMLANDIRMA_KLASORU, VERI_KLASORU
+    from nlu.anlamlandirma import anlamlandir
+    from nlu.yerel_model import YerelModel
+    for i, veri in enumerate(veriler, 1):
+        profil = profille(duzenle(yukle(VERI_KLASORU / veri).df).df)
+        s = anlamlandir(profil, model=YerelModel(zaman_asimi=300), klasor=ANLAMLANDIRMA_KLASORU)
+        print(f"0/4 sütun anlamlandırma: veri {i}/{len(veriler)}: {s.durum}, {len(s.hatalar)} denetim notu",
+              file=sys.stderr, flush=True)
+
+
+def veri_dili(profil) -> str:
+    """Taze tur 2 raporu (karar 2026-12-08): sütun adlarının çoğu Türkçeyse "Türkçe", değilse
+    "İngilizce/kısaltmalı"."""
+    from nlu.anlamlandirma import turkce_ad_mi
+    adlar = list(profil.sutunlar)
+    return "Türkçe sütunlu" if sum(map(turkce_ad_mi, adlar)) * 2 > len(adlar) else "İngilizce/kısaltmalı sütunlu"
+
+
 def calistir_asamasi(ornekler: list[Ornek], kayit_yolu: Path, bugun: date) -> None:
     from nlu.yerel_model import YerelModel
     m = KaydedenModel(YerelModel(zaman_asimi=120), kaydi_oku(kayit_yolu), kayit_yolu)
+    anlamlandirma_uret(sorted({x.veri for x in ornekler}))
     o = Olcum(ornekler, m, bugun)
     print("1/4 yalnız model (bütün komutlar)", file=sys.stderr, flush=True)
     o.yalniz_model()
@@ -280,7 +305,8 @@ def calistir_asamasi(ornekler: list[Ornek], kayit_yolu: Path, bugun: date) -> No
     print(f"model: {m.yeni} yeni cevap, kayıtta toplam {len(m.kayit)}", file=sys.stderr)
 
 
-def hesapla(ornekler: list[Ornek], kayit: dict, bugun: date) -> tuple[str, list[dict]]:
+def hesapla(ornekler: list[Ornek], kayit: dict, bugun: date,
+            diller: dict[str, str] | None = None) -> tuple[str, list[dict]]:
     m = SayanModel(kayit)
     o = Olcum(ornekler, m, bugun)
     s = {"yalnız kural": o.kural(), "yalnız model (zengin girdi)": o.yalniz_model()}
@@ -303,7 +329,15 @@ def hesapla(ornekler: list[Ornek], kayit: dict, bugun: date) -> tuple[str, list[
            f"cevapsız/hatalı: {sum(bool(x.ek.get('hata')) for x in model_cevaplari)}.",
            "Ana satır: kademeli, önce kural, denetimler açık, eşik ≤3, anlam kapalı. \"İlk 2'de doğru\" kullanıcının "
            "doğru seçeneği seçtiğini varsayar.", "",
-           "## Ana satırlar", satir_tablosu({k: metrikler(ornekler, v) for k, v in s.items()}), "",
+           "## Ana satırlar", satir_tablosu({k: metrikler(ornekler, v) for k, v in s.items()}), ""]
+    diller = diller or {}
+    dil = {v: diller.get(v) or veri_dili(c.planlayici(v).profil) + " (sezgisel)" for v in {x.veri for x in ornekler}}
+    for d in sorted(set(dil.values())):
+        idx = [i for i, x in enumerate(ornekler) if dil[x.veri] == d]
+        alt = [ornekler[i] for i in idx]
+        bas += [f"## Veri diline göre: {d} ({len({x.veri for x in alt})} veri, {len(alt)} komut)",
+                satir_tablosu({k: metrikler(alt, [v[i] for i in idx]) for k, v in s.items()}), ""]
+    bas += [
            "## Kademeli: denetimler (birikimli)", satir_tablosu({k: metrikler(ornekler, v) for k, v in denetim.items()}),
            "", "## Anlam modeli açık (önceden ilan edilmiş ablasyon)",
            satir_tablosu({k: metrikler(ornekler, v) for k, v in anlam.items()}), "",
@@ -360,7 +394,9 @@ def main(argv: list[str] | None = None) -> int:
     kayit_yolu = a.klasor / "model_kaydi.jsonl"
     if a.calistir:
         calistir_asamasi(ornekler, kayit_yolu, bugun)
-    metin, komutlar = hesapla(ornekler, kaydi_oku(kayit_yolu), bugun)
+    dil_yolu = a.dosyalar[0].with_name(a.dosyalar[0].stem + "_dil.json")   # {"veri": "Türkçe sütunlu" | ...}
+    diller = json.loads(dil_yolu.read_text(encoding="utf-8")) if dil_yolu.exists() else None
+    metin, komutlar = hesapla(ornekler, kaydi_oku(kayit_yolu), bugun, diller)
     (a.klasor / "ozet.md").write_text(metin + "\n", encoding="utf-8")
     with (a.klasor / "komutlar.jsonl").open("w", encoding="utf-8") as f:
         for k in komutlar:
