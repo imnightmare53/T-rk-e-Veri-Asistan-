@@ -1,0 +1,74 @@
+{
+ "anahtar": "2c576d37b7d22aee",
+ "sutun_adlari": [
+  "İlan Tarihi",
+  "İlçe",
+  "Oda Sayısı",
+  "Brüt m²",
+  "Bina Yaşı",
+  "Kat",
+  "Isınma",
+  "Eşyalı",
+  "Fiyat (TL)"
+ ],
+ "model": "gemma-4-E4B-it-Q4_K_M.gguf",
+ "tarih": "2026-12-08",
+ "sutunlar": {
+  "İlan Tarihi": [
+   "ilan zamanı"
+  ],
+  "İlçe": [
+   "ilçeler",
+   "konum"
+  ],
+  "Oda Sayısı": [
+   "oda tipi",
+   "daire tipi"
+  ],
+  "Brüt m²": [
+   "brüt metrekare",
+   "alan"
+  ],
+  "Bina Yaşı": [
+   "bina eski mi",
+   "yapım yılı"
+  ],
+  "Kat": [
+   "kat numarası",
+   "kat sayısı"
+  ],
+  "Isınma": [
+   "ısıtma tipi",
+   "ısıtma",
+   "ısıtma sistemi"
+  ],
+  "Eşyalı": [
+   "eşyalı mı",
+   "mobilyalı",
+   "eşya durumu"
+  ],
+  "Fiyat (TL)": [
+   "fiyat",
+   "tutar",
+   "fiyat tutarı"
+  ]
+ },
+ "degerler": {
+  "İlçe": {
+   "Akçaabat": [],
+   "Araklı": [],
+   "Of": [],
+   "Ortahisar": [],
+   "Yomra": []
+  },
+  "Isınma": {
+   "Doğalgaz (Kombi)": [
+    "doğalgaz kombi"
+   ],
+   "Klima": [],
+   "Merkezi": [],
+   "Soba": []
+  }
+ },
+ "duzeltildi": false
+}

@@ -1,0 +1,80 @@
+{
+ "anahtar": "f3666863625a26c0",
+ "sutun_adlari": [
+  "Satış Tarihi",
+  "Mağaza",
+  "Marka",
+  "Model Türü",
+  "Renk",
+  "Ayakkabı Numarası",
+  "Fiyat",
+  "Adet",
+  "İade"
+ ],
+ "model": "gemma-4-E4B-it-Q4_K_M.gguf",
+ "tarih": "2026-12-08",
+ "sutunlar": {
+  "Satış Tarihi": [
+   "satış zamanı"
+  ],
+  "Mağaza": [
+   "şube",
+   "lokasyon"
+  ],
+  "Marka": [
+   "üretici",
+   "marka adı"
+  ],
+  "Model Türü": [
+   "ürün tipi",
+   "model"
+  ],
+  "Renk": [
+   "ürün rengi"
+  ],
+  "Ayakkabı Numarası": [
+   "numara"
+  ],
+  "Fiyat": [
+   "birim fiyat"
+  ],
+  "Adet": [
+   "miktar"
+  ],
+  "İade": [
+   "geri alma",
+   "iptal etme",
+   "geri verme"
+  ]
+ },
+ "degerler": {
+  "Mağaza": {
+   "Ataşehir": [],
+   "Bakırköy": [],
+   "Beşiktaş": [],
+   "Kadıköy": []
+  },
+  "Marka": {
+   "Adidas": [],
+   "Kinetix": [],
+   "Lescon": [],
+   "Nike": [],
+   "Puma": [],
+   "Skechers": []
+  },
+  "Model Türü": {
+   "Bot": [],
+   "Günlük": [],
+   "Sandalet": [],
+   "Spor": []
+  },
+  "Renk": {
+   "Beyaz": [],
+   "Gri": [],
+   "Kırmızı": [],
+   "Lacivert": [],
+   "Siyah": []
+  }
+ },
+ "duzeltildi": false
+}

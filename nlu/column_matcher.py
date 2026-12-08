@@ -178,6 +178,9 @@ class _EsanlamCozucu:
         self._sutunlar = {tuple(ascii_katla(k) for k in v): ad for ad, v in sozluk.sutun_kelimeleri.items()}
         for ad, v in sozluk.sutun_cevirileri.items():                       # "revenue" -> ciro
             self._sutunlar.setdefault(tuple(ascii_katla(k) for k in v), ad)
+        for ad, liste in sozluk.sutun_karsiliklari.items():                 # Ö1: "uyku süresi" -> Sleep Duration
+            for v in liste:
+                self._sutunlar.setdefault(tuple(ascii_katla(k) for k in v), ad)
         self._baslar: dict[str, list[str]] = {}
         for anahtar, ad in self._sutunlar.items():
             if ad not in self._baslar.setdefault(anahtar[-1], []):
@@ -237,11 +240,34 @@ def _sutun_kaniti(sutun: str, token: Token | None, sozluk: Sozluk) -> Kanit:
         if kok in GENEL_CEVIRI_KELIMELERI:
             return Kanit(NITELEYICI, KANIT_PUANLARI[NITELEYICI], f"İngilizce adın genel kelimesi ({sutun})")
         return Kanit(BAS, KANIT_PUANLARI[BAS], f"İngilizce sütun adının asıl kelimesi ({sutun} = {' '.join(ceviri)})")
+    karsilik = _karsilik_kaniti(sutun, token, sozluk, kelimeler)
+    if karsilik is not None:
+        return karsilik
     if token is None or len(kelimeler) <= 1:
         return Kanit(TAM_AD, KANIT_PUANLARI[TAM_AD], "sütun adının tamamı")
     if ascii_katla(token.kok) == ascii_katla(kelimeler[-1]):
         return Kanit(BAS, KANIT_PUANLARI[BAS], f"tamlamanın baş kelimesi ({kelimeler[-1]})")
     return Kanit(NITELEYICI, KANIT_PUANLARI[NITELEYICI], "tamlamanın niteleyici kelimesi")
+
+
+def _karsilik_kaniti(sutun: str, token: Token | None, sozluk: Sozluk, kelimeler) -> Kanit | None:
+    """Ö1: kelime sütunun orijinal adında değil, modelin verdiği Türkçe karşılıkta ("uyku" -> Sleep Duration =
+    "uyku süresi"). Türkçe tamlama kuralı karşılığa uygulanır: tek kelimelik karşılık ya da baş kelime güçlü,
+    niteleyici zayıf. Çok kelimeli ifade eşleşmesi (token None) tam ad sayılır."""
+    karsiliklar = sozluk.sutun_karsiliklari.get(sutun)
+    if not karsiliklar or token is None:
+        return None
+    kok = ascii_katla(token.kok)
+    if kok in {ascii_katla(k) for k in kelimeler}:
+        return None
+    ilgili = [v for v in karsiliklar if kok in {ascii_katla(k) for k in v}]
+    if not ilgili:
+        return None
+    if any(len(v) == 1 for v in ilgili):
+        return Kanit(TAM_AD, KANIT_PUANLARI[TAM_AD], f"sütunun Türkçe karşılığı ({sutun} = {kok})")
+    if any(ascii_katla(v[-1]) == kok for v in ilgili):
+        return Kanit(BAS, KANIT_PUANLARI[BAS], f"Türkçe karşılığın baş kelimesi ({sutun} = {' '.join(ilgili[0])})")
+    return Kanit(NITELEYICI, KANIT_PUANLARI[NITELEYICI], f"Türkçe karşılığın niteleyicisi ({sutun})")
 
 
 def _bulanik_kanitlar(t: Token, sozluk: Sozluk, esanlam: _EsanlamCozucu) -> list[tuple[str, str | None, Kanit]]:
@@ -256,7 +282,8 @@ def _bulanik_kanitlar(t: Token, sozluk: Sozluk, esanlam: _EsanlamCozucu) -> list
     kokler = {ascii_katla(t.kok)} | {ascii_katla(c.kok) for c in t.alternatifler if len(c.kok) >= BULANIK_EN_KISA}
     gercek_kelime = t.kaynak == "genel"
     sonuc = []
-    for kelime in sozluk.kelimeler(SUTUN) | sozluk.kelimeler(DEGER):
+    for kelime in (sozluk.kelimeler(SUTUN) | sozluk.kelimeler(DEGER)) - sozluk.karsilik_kelimeleri:
+        # Ö1: modelin karşılıklarına yazım hatası aranmaz ("kıyasla" ~ "asla" -> Never olmasın)
         hedef = ascii_katla(kelime)
         if gercek_kelime and not any(_icerir(k, hedef) for k in kokler):
             continue

@@ -1,0 +1,186 @@
+{
+ "anahtar": "3ab5b33f60d88d53",
+ "sutun_adlari": [
+  "Student_ID",
+  "Age",
+  "Gender",
+  "Academic_Level",
+  "Primary_Platform",
+  "Daily_Usage_Hours",
+  "Weekend_Extra_Hours",
+  "Device_Type",
+  "Sleep_Duration_Hours",
+  "Sleep_Quality_Score",
+  "Late_Night_Usage",
+  "Social_Comparison_Frequency",
+  "Perceived_Stress_Score",
+  "Mental_Health_Index",
+  "Academic_Performance_GPA",
+  "Overall_Impact"
+ ],
+ "model": "gemma-4-E4B-it-Q4_K_M.gguf",
+ "tarih": "2026-12-08",
+ "sutunlar": {
+  "Student_ID": [
+   "öğrenci kimliği",
+   "öğrenci no",
+   "öğrenci kodu"
+  ],
+  "Age": [
+   "yaş",
+   "yaş bilgisi"
+  ],
+  "Gender": [
+   "cinsiyet",
+   "cinsiyet bilgisi"
+  ],
+  "Academic_Level": [
+   "eğitim seviyesi",
+   "okul düzeyi",
+   "akademik seviye"
+  ],
+  "Primary_Platform": [
+   "ana platform",
+   "birincil uygulama",
+   "tercih edilen platform"
+  ],
+  "Daily_Usage_Hours": [
+   "günlük kullanım süresi",
+   "günlük saat",
+   "kullanım süresi"
+  ],
+  "Weekend_Extra_Hours": [
+   "hafta sonu saat",
+   "ek hafta sonu"
+  ],
+  "Device_Type": [
+   "cihaz tipi",
+   "kullanılan cihaz",
+   "telefon tipi"
+  ],
+  "Sleep_Duration_Hours": [
+   "uyku süresi",
+   "uyku",
+   "uyku saatleri"
+  ],
+  "Sleep_Quality_Score": [
+   "uyku kalitesi puanı",
+   "kalite",
+   "uyku puanı"
+  ],
+  "Late_Night_Usage": [
+   "geç saat kullanımı",
+   "gece kullanımı",
+   "geç saat"
+  ],
+  "Social_Comparison_Frequency": [
+   "sosyal karşılaştırma sıklığı",
+   "karşılaştırma sıklığı",
+   "sosyal karşılaştırma"
+  ],
+  "Perceived_Stress_Score": [
+   "algılanan stres puanı",
+   "stres puanı",
+   "algılanan stres"
+  ],
+  "Mental_Health_Index": [
+   "ruh sağlığı endeksi",
+   "zihinsel sağlık",
+   "ruh sağlığı"
+  ],
+  "Academic_Performance_GPA": [
+   "akademik başarı gpa",
+   "not ortalaması",
+   "başarı puanı"
+  ],
+  "Overall_Impact": [
+   "genel etki",
+   "toplam etki",
+   "etki"
+  ]
+ },
+ "degerler": {
+  "Gender": {
+   "Female": [
+    "kadın",
+    "dişi"
+   ],
+   "Male": [
+    "erkek",
+    "eril"
+   ],
+   "Non-Binary": [
+    "belirtmek istemiyor"
+   ],
+   "Prefer not to say": [
+    "belirtmek istemiyor"
+   ]
+  },
+  "Academic_Level": {
+   "High School": [
+    "lise"
+   ],
+   "Postgraduate": [
+    "yüksek lisans",
+    "doktora"
+   ],
+   "Undergraduate": [
+    "lisans"
+   ]
+  },
+  "Primary_Platform": {
+   "Instagram": [],
+   "LinkedIn": [],
+   "Reddit": [],
+   "Snapchat": [],
+   "TikTok": [],
+   "X (Twitter)": [],
+   "YouTube": []
+  },
+  "Device_Type": {
+   "Laptop/PC": [
+    "dizüstü bilgisayar",
+    "masaüstü"
+   ],
+   "Smartphone": [
+    "akıllı telefon"
+   ],
+   "Tablet": []
+  },
+  "Social_Comparison_Frequency": {
+   "Always": [
+    "sürekli"
+   ],
+   "Frequently": [
+    "sık sık",
+    "çoğunlukla"
+   ],
+   "Never": [
+    "asla",
+    "hiç"
+   ],
+   "Rarely": [
+    "nadiren"
+   ],
+   "Sometimes": [
+    "bazen",
+    "ara sıra"
+   ]
+  },
+  "Overall_Impact": {
+   "Beneficial": [
+    "faydalı",
+    "olumlu"
+   ],
+   "Negative": [
+    "olumsuz",
+    "zararlı"
+   ],
+   "Neutral": [
+    "nötr",
+    "orta"
+   ]
+  }
+ },
+ "duzeltildi": false
+}

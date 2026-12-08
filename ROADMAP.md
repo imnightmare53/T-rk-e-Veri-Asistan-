@@ -196,6 +196,14 @@ Türkçe açıklama → sonuç tablosu; grafik türü seçiliyor ama çizilmiyor
      modele gitmez; komutta ne veri bağı ne Türkçe işlem kelimesi varsa red; bunların dışında kural reddederse ya
      da plan bulamazsa modele sorulur, plan "hiçbiri" seçeneğiyle sunulur (381'de anlamamalı reddindeki düşüş
      raporlanır).
+     - **Ö1 ölçümü (2026-12-08, `eval/results/2026-12-08_o1_kademeli/`, önce = dondurma provası + taze tur 1):**
+       381 komut: kurallar değişmedi (ilk 349/364, red 15/17); kademeli ilk 2'de 357 -> 356: kayıp tek komut ve
+       modelden ("kargosu ulaştırılamamış", Grup 4 olumsuzluk; kademeli istem kuralların çözümlemesini içerdiği
+       için istem değişti). Tur 1 (47): yalnız kural ilk 1 -> 8/38, kademeli ilk 2'de 6 -> 15/38, önce model
+       6 -> 15/38; anlamamalı red 7/9 -> 2/9 (karşılıklar kelimeleri "açıklanmış" yaptı, Grup 5 eşiği tetiklenmiyor:
+       K2'nin konusu). Yan bulgu: modelin karşılıklarına yazım hatası araması kapatıldı ("kıyasla" ~ "asla" ->
+       Never). Karşılıklar `eval/anlamlandirma/` (git'te; ölçüm sunucusuz yeniden üretilir), üretim:
+       `python -m nlu.anlamlandirma eval/commands/gelistirme_*.jsonl`.
    - **Taze tur 2 (karar 2026-12-08):** yeni veri setleri, en az 2 Türkçe sütunlu ve en az 2 İngilizce/kısaltmalı
      sütunlu; 100+ komut; sonuçlar veri diline göre (Türkçe / İngilizce-kısaltmalı) ayrı raporlanır. Dosya
      kuralları taze tur 1 ile aynı (`eval/datasets/taze/`, `eval/commands/taze_tur.jsonl`, geliştirici açmaz,

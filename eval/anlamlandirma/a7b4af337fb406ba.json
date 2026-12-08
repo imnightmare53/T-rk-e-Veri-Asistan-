@@ -1,0 +1,84 @@
+{
+ "anahtar": "a7b4af337fb406ba",
+ "sutun_adlari": [
+  "sipariş zamanı",
+  "şube",
+  "ürün",
+  "kategori",
+  "adet",
+  "fiyat (₺)",
+  "tutar (₺)",
+  "ödeme yöntemi",
+  "bahşiş"
+ ],
+ "model": "gemma-4-E4B-it-Q4_K_M.gguf",
+ "tarih": "2026-12-08",
+ "sutunlar": {
+  "sipariş zamanı": [
+   "sipariş tarihi",
+   "sipariş"
+  ],
+  "şube": [
+   "şube adı",
+   "lokasyon"
+  ],
+  "ürün": [
+   "ürün adı",
+   "ürün türü"
+  ],
+  "kategori": [
+   "ürün kategorisi",
+   "ürün grubu"
+  ],
+  "adet": [
+   "miktar"
+  ],
+  "fiyat (₺)": [
+   "birim fiyat",
+   "adet fiyatı"
+  ],
+  "tutar (₺)": [
+   "toplam tutar",
+   "ciro",
+   "ödeme tutarı"
+  ],
+  "ödeme yöntemi": [
+   "ödeme şekli",
+   "ödeme türü"
+  ],
+  "bahşiş": [
+   "baksış",
+   "bahşiş miktarı"
+  ]
+ },
+ "degerler": {
+  "şube": {
+   "Cihangir": [],
+   "Moda": [],
+   "Nişantaşı": []
+  },
+  "ürün": {
+   "Brownie": [],
+   "Cheesecake": [],
+   "Latte": [],
+   "Limonata": [],
+   "Sandviç": [],
+   "Soğuk Kahve": [],
+   "Tost": [],
+   "Türk Kahvesi": [],
+   "Çay": []
+  },
+  "kategori": {
+   "soğuk içecek": [],
+   "sıcak içecek": [],
+   "tatlı": [],
+   "yiyecek": []
+  },
+  "ödeme yöntemi": {
+   "Kart": [],
+   "Nakit": [],
+   "Yemek Kartı": []
+  }
+ },
+ "duzeltildi": false
+}

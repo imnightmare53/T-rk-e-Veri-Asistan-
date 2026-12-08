@@ -1,0 +1,57 @@
+{
+ "anahtar": "d6a5a1014ec80a7b",
+ "sutun_adlari": [
+  "yil",
+  "ilce",
+  "ilce_kodu",
+  "musteri_tipi",
+  "gaz_abone_sayisi",
+  "gaz_kullanici_sayisi",
+  "gaz_tuketimi"
+ ],
+ "model": "gemma-4-E4B-it-Q4_K_M.gguf",
+ "tarih": "2026-12-08",
+ "sutunlar": {
+  "yil": [
+   "yıl bilgisi"
+  ],
+  "ilce": [
+   "ilçe adı"
+  ],
+  "ilce_kodu": [
+   "ilçe kimliği"
+  ],
+  "musteri_tipi": [
+   "müşteri türü"
+  ],
+  "gaz_abone_sayisi": [
+   "abone sayısı"
+  ],
+  "gaz_kullanici_sayisi": [
+   "kullanıcı sayısı"
+  ],
+  "gaz_tuketimi": [
+   "tüketim miktarı"
+  ]
+ },
+ "degerler": {
+  "musteri_tipi": {
+   "Diğer": [],
+   "Hayır Kurumu ve Müze": [
+    "hayır kurumu",
+    "müze"
+   ],
+   "Mesken": [
+    "konut"
+   ],
+   "Resmi Kurum": [],
+   "Sanayi Tesisleri": [
+    "sanayi tesisi"
+   ],
+   "Ticari": [],
+   "Yabancı Temsilcilik": [],
+   "İbadethane": []
+  }
+ },
+ "duzeltildi": false
+}

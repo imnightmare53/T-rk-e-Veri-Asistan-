@@ -1,0 +1,26 @@
+{
+ "anahtar": "41d3b2b480bb1c2e",
+ "sutun_adlari": [
+  "Yıl",
+  "Ay No",
+  "İlçe",
+  "Dogalgaz Tüketim Miktarı (m3)"
+ ],
+ "model": "gemma-4-E4B-it-Q4_K_M.gguf",
+ "tarih": "2026-12-08",
+ "sutunlar": {
+  "Yıl": [],
+  "Ay No": [
+   "ay numarası"
+  ],
+  "İlçe": [
+   "bölge"
+  ],
+  "Dogalgaz Tüketim Miktarı (m3)": [
+   "doğalgaz tüketimi",
+   "tüketim miktarı"
+  ]
+ },
+ "degerler": {},
+ "duzeltildi": false
+}

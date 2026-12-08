@@ -1,0 +1,105 @@
+{
+ "anahtar": "90449a66ca6ad846",
+ "sutun_adlari": [
+  "PersonelNo",
+  "Departman",
+  "Unvan",
+  "Cinsiyet",
+  "DogumYili",
+  "IseGirisTarihi",
+  "Sehir",
+  "CalismaSekli",
+  "BrutMaas",
+  "PerformansPuani",
+  "KullanilanIzinGun",
+  "AyrilisTarihi"
+ ],
+ "model": "gemma-4-E4B-it-Q4_K_M.gguf",
+ "tarih": "2026-12-08",
+ "sutunlar": {
+  "PersonelNo": [
+   "personel numarası",
+   "personel kodu"
+  ],
+  "Departman": [
+   "bölüm",
+   "departman adı"
+  ],
+  "Unvan": [
+   "pozisyon",
+   "görev"
+  ],
+  "Cinsiyet": [
+   "cinsiyet türü"
+  ],
+  "DogumYili": [],
+  "IseGirisTarihi": [
+   "başlangıç tarihi"
+  ],
+  "Sehir": [
+   "bulunduğu şehir"
+  ],
+  "CalismaSekli": [
+   "çalışma modu"
+  ],
+  "BrutMaas": [
+   "maaş",
+   "brüt ücret"
+  ],
+  "PerformansPuani": [
+   "puan",
+   "performans"
+  ],
+  "KullanilanIzinGun": [
+   "kullanılan izin günü",
+   "izin günü",
+   "izin"
+  ],
+  "AyrilisTarihi": [
+   "işten ayrılış"
+  ]
+ },
+ "degerler": {
+  "Departman": {
+   "Ar-Ge": [
+    "ar ge"
+   ],
+   "Bilgi İşlem": [],
+   "Lojistik": [],
+   "Muhasebe": [],
+   "Pazarlama": [],
+   "Satış": [],
+   "Üretim": [],
+   "İnsan Kaynakları": []
+  },
+  "Unvan": {
+   "Kıdemli Uzman": [],
+   "Müdür": [],
+   "Müdür Yardımcısı": [
+    "müdür yardımcı"
+   ],
+   "Uzman": [],
+   "Uzman Yardımcısı": [
+    "uzman yardımcı"
+   ]
+  },
+  "Cinsiyet": {
+   "Erkek": [],
+   "Kadın": []
+  },
+  "Sehir": {
+   "Ankara": [],
+   "Bursa": [],
+   "Kocaeli": [],
+   "Trabzon": [],
+   "İstanbul": [],
+   "İzmir": []
+  },
+  "CalismaSekli": {
+   "Hibrit": [],
+   "Tam Zamanlı": [],
+   "Uzaktan": []
+  }
+ },
+ "duzeltildi": false
+}

@@ -205,6 +205,8 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--no-roles", action="store_true")
     p.add_argument("--no-validator", action="store_true")
     p.add_argument("--no-english", action="store_true", help="İngilizce sütun adlarını çevirme")
+    p.add_argument("--no-anlamlandirma", action="store_true",
+                   help="sütun anlamlandırmayı (modelin Türkçe karşılıkları, Ö1) kapat")
     p.add_argument("--no-scope", action="store_true", help="kapsam denetimini kapat")
     p.add_argument("--no-classifier", action="store_true", help="işlem sınıflandırıcısı yedeğini kapat")
     p.add_argument("--kismi", action="store_true",
@@ -224,6 +226,7 @@ def main(argv: list[str] | None = None) -> int:
         gecerlilik_denetimi=not a.no_validator,
         anlam=a.anlam and not a.no_anlam,
         ingilizce_sozluk=not a.no_english,
+        sutun_anlamlandirma=not a.no_anlamlandirma,
         kapsam_denetimi=not a.no_scope,
         siniflandirici=not a.no_classifier,
         red_esigi=None if a.red_esigi < 0 else a.red_esigi,
@@ -269,7 +272,16 @@ def main(argv: list[str] | None = None) -> int:
         if anlam is None:
             print(f"[Uyarı] Anlam modeli yok ({MODEL_DOSYASI}); yalnız kurallarla eşleştiriliyor. "
                   "Üretmek için: python -m eval.anlam.kur")
-    planlayici = Planlayici(profil, ayarlar, anlam)
+    karsiliklar = None
+    if ayarlar.sutun_anlamlandirma:
+        from nlu.anlamlandirma import anlamlandir
+        sonuc = anlamlandir(profil)
+        karsiliklar = sonuc.anlamlandirma
+        if sonuc.uyari:
+            print(f"[Uyarı] {sonuc.uyari}")
+        if karsiliklar is not None:
+            _anlamlandirma_yazdir(karsiliklar)
+    planlayici = Planlayici(profil, ayarlar, anlam, anlamlandirma=karsiliklar)
     if a.model:
         from nlu.kademeli import KademeliPlanlayici
         from nlu.yerel_model import YerelModel
@@ -285,10 +297,50 @@ def main(argv: list[str] | None = None) -> int:
         if komut.isdigit():
             _sec(int(komut), son, planlayici)
             continue
+        if komut.startswith("#"):          # #Sütun Adı = karşılık1, karşılık2  (ya da #Sütun Adı / Değer = ...)
+            planlayici = _anlamlandirma_duzelt(komut[1:], planlayici, profil, ayarlar, anlam, a)
+            continue
         if a.cozumle:
             _cozumleme_yazdir(komut, planlayici.sozluk, anlam, planlayici.roller, not a.no_case_roles)
         son = _isle(komut, planlayici, a.kismi)
     return 0
+
+
+def _anlamlandirma_yazdir(k) -> None:
+    satirlar = [s for s in k.tablo() if s["Türkçesi"]]
+    if not satirlar:
+        return
+    print(f"Sütunları şöyle anladım ({k.kaynak}; düzeltmek için: #Sütun = karşılık1, karşılık2 "
+          "ya da #Sütun / Değer = karşılık):")
+    for s in satirlar:
+        print(f"  {s['sütun']}{' / ' + s['değer'] if s['değer'] else ''}: {s['Türkçesi']}")
+
+
+def _anlamlandirma_duzelt(metin: str, planlayici, profil, ayarlar, anlam, a):
+    """Kullanıcı düzeltmesi: tablo satırı güncellenir, saklanır (duzeltildi), sözlük yeniden kurulur."""
+    from nlu.anlamlandirma import Anlamlandirma, kaydet
+    taban = getattr(planlayici, "pl", planlayici)
+    eski = taban.anlamlandirma
+    if eski is None or "=" not in metin:
+        print("Düzeltme: #Sütun = karşılık1, karşılık2  (anlamlandırma yoksa düzeltilemez)")
+        return planlayici
+    sol, sag = (x.strip() for x in metin.split("=", 1))
+    sutun, _, deger = (x.strip() for x in sol.partition("/"))
+    satirlar = eski.tablo()
+    hedef = [s for s in satirlar if s["sütun"] == sutun and s["değer"] == deger]
+    if hedef:
+        hedef[0]["Türkçesi"] = sag
+    else:
+        satirlar.append({"sütun": sutun, "değer": deger, "Türkçesi": sag})
+    yeni = Anlamlandirma.tablodan(satirlar, eski)
+    kaydet(profil, yeni)
+    _anlamlandirma_yazdir(yeni)
+    yeni_pl = Planlayici(profil, ayarlar, anlam, anlamlandirma=yeni)
+    if yeni_pl is not taban and taban is not planlayici:
+        from nlu.kademeli import KademeliPlanlayici
+        from nlu.yerel_model import YerelModel
+        return KademeliPlanlayici(yeni_pl, YerelModel(zaman_asimi=60), tablo_adi=Path(a.veri).name)
+    return yeni_pl
 
 
 if __name__ == "__main__":

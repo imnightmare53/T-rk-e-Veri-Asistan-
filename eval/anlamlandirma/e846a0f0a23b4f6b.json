@@ -1,0 +1,134 @@
+{
+ "anahtar": "e846a0f0a23b4f6b",
+ "sutun_adlari": [
+  "student_id",
+  "student_name",
+  "branch",
+  "semester",
+  "study_hours_per_day",
+  "attendance_percentage",
+  "assignments_completed",
+  "total_assignments",
+  "previous_score",
+  "class_participation_score",
+  "sleep_hours_per_day",
+  "extracurricular_hours_per_week",
+  "commute_minutes",
+  "internet_access",
+  "study_group",
+  "final_score",
+  "pass_status"
+ ],
+ "model": "gemma-4-E4B-it-Q4_K_M.gguf",
+ "tarih": "2026-12-08",
+ "sutunlar": {
+  "student_id": [
+   "öğrenci kimliği",
+   "öğrenci no"
+  ],
+  "student_name": [
+   "öğrenci adı",
+   "isim"
+  ],
+  "branch": [
+   "bölüm",
+   "alan"
+  ],
+  "semester": [],
+  "study_hours_per_day": [
+   "günlük çalışma saati",
+   "çalışma süresi"
+  ],
+  "attendance_percentage": [
+   "devam oranı",
+   "katılım yüzdesi"
+  ],
+  "assignments_completed": [
+   "tamamlanan ödev",
+   "yapılan ödev sayısı"
+  ],
+  "total_assignments": [
+   "toplam ödev",
+   "ödev sayısı"
+  ],
+  "previous_score": [
+   "önceki puan",
+   "önceki not",
+   "önceki başarı"
+  ],
+  "class_participation_score": [
+   "sınıf katılım puanı",
+   "katılım notu",
+   "ders katılımı"
+  ],
+  "sleep_hours_per_day": [
+   "günlük uyku süresi",
+   "uyku saatleri",
+   "uyku"
+  ],
+  "extracurricular_hours_per_week": [
+   "ekstra aktivite süresi",
+   "sosyal aktivite"
+  ],
+  "commute_minutes": [
+   "ulaşım süresi",
+   "yolculuk dakikası",
+   "gidip gelme"
+  ],
+  "internet_access": [
+   "internet erişimi",
+   "internet durumu"
+  ],
+  "study_group": [
+   "çalışma grubu",
+   "grup çalışması",
+   "ders çalışma"
+  ],
+  "final_score": [
+   "final puanı",
+   "sonuç notu",
+   "nihai başarı"
+  ],
+  "pass_status": [
+   "geçme durumu",
+   "başarı durumu",
+   "durum"
+  ]
+ },
+ "degerler": {
+  "branch": {
+   "CIVIL": [
+    "inşaat"
+   ],
+   "COMPUTER": [
+    "bilgisayar"
+   ],
+   "E&E": [
+    "elektrik elektronik"
+   ],
+   "ETC": [
+    "diğer"
+   ],
+   "IT": [
+    "bilgi teknolojileri"
+   ],
+   "MECHANICAL": [
+    "mekanik"
+   ],
+   "VLSI": []
+  },
+  "internet_access": {
+   "Average": [
+    "orta"
+   ],
+   "Good": [
+    "iyi",
+    "güzel"
+   ],
+   "Limited": [
+    "sınırlı"
+   ]
+  }
+ },
+ "duzeltildi": false
+}

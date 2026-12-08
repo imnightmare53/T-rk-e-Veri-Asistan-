@@ -104,8 +104,10 @@ class Olcum:
             c = Calistirici(Ayarlar(red_esigi=red_esigi, anlam=anlam), self.anlam() if anlam else None, self.bugun)
             for veri in dict.fromkeys(o.veri for o in self.ornekler):
                 if veri not in self._profiller:
-                    self._profiller[veri] = Calistirici(Ayarlar(), None, self.bugun).planlayici(veri).profil
-                c._planlayicilar[veri] = Planlayici(self._profiller[veri], c.ayarlar, c.anlam, self.bugun)
+                    taban = Calistirici(Ayarlar(), None, self.bugun).planlayici(veri)
+                    self._profiller[veri] = (taban.profil, taban.anlamlandirma)   # Ö1 karşılıkları da ortak
+                profil, karsiliklar = self._profiller[veri]
+                c._planlayicilar[veri] = Planlayici(profil, c.ayarlar, c.anlam, self.bugun, karsiliklar)
             self._calistiricilar[anahtar] = c
         return self._calistiricilar[anahtar]
 

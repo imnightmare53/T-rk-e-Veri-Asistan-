@@ -356,6 +356,33 @@ class YerelModel:
         except (urllib.error.URLError, OSError):
             return False
 
+    def json_uret(self, mesajlar: list[dict], sema: dict, en_cok_jeton: int) -> tuple[Any, str, str]:
+        """Şemaya bağlı serbest JSON (plan dışı işler, ör. sütun anlamlandırma): (nesne | None, ham, hata)."""
+        govde = {"messages": mesajlar, "temperature": 0, "max_tokens": en_cok_jeton,
+                 "response_format": {"type": "json_schema", "json_schema": {"name": "cevap", "schema": sema}},
+                 "chat_template_kwargs": {"enable_thinking": False}}
+        istek = urllib.request.Request(f"{self.adres}/v1/chat/completions", json.dumps(govde).encode("utf-8"),
+                                       {"Content-Type": "application/json"})
+        try:
+            with urllib.request.urlopen(istek, timeout=self.zaman_asimi) as y:
+                cevap = json.loads(y.read().decode("utf-8"))
+        except (urllib.error.URLError, OSError, ValueError) as e:
+            return None, "", f"sunucu: {e}"
+        ham = cevap["choices"][0]["message"].get("content") or ""
+        try:
+            return json.loads(ham), ham, ""
+        except ValueError as e:
+            kesik = cevap["choices"][0].get("finish_reason") == "length"
+            return None, ham, f"{'cevap jeton sınırında kesildi; ' if kesik else ''}JSON okunamadı: {e}"
+
+    def model_adi(self) -> str:
+        try:
+            with urllib.request.urlopen(f"{self.adres}/props", timeout=3) as y:
+                d = json.loads(y.read().decode("utf-8"))
+            return os.path.basename(str(d.get("model_path") or d.get("model_alias") or ""))
+        except (urllib.error.URLError, OSError, ValueError):
+            return ""
+
     def plan_uret(self, mesajlar: list[dict], sema: dict) -> ModelCevabi:
         govde = {
             "messages": mesajlar,

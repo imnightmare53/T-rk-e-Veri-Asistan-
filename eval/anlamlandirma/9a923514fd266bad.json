@@ -1,0 +1,24 @@
+{
+ "anahtar": "9a923514fd266bad",
+ "sutun_adlari": [
+  "Müze Adı",
+  "Yıl",
+  "Değer"
+ ],
+ "model": "gemma-4-E4B-it-Q4_K_M.gguf",
+ "tarih": "2026-12-08",
+ "sutunlar": {
+  "Müze Adı": [
+   "müze",
+   "isim"
+  ],
+  "Yıl": [
+   "yıl bilgisi"
+  ],
+  "Değer": [
+   "miktar"
+  ]
+ },
+ "degerler": {},
+ "duzeltildi": false
+}

@@ -30,6 +30,8 @@ from nlu.planner import Ayarlar, Planlayici
 
 KOK = Path(__file__).resolve().parent.parent
 VERI_KLASORU = KOK / "eval" / "datasets"
+ANLAMLANDIRMA_KLASORU = KOK / "eval" / "anlamlandirma"   # Ö1: deney verilerinin sütun karşılıkları (git'te; ölçüm
+                                                         # sunucusuz yeniden üretilebilsin)
 _ALAN_ADI = {"islem": "işlem", "olcu": "ölçü", "boyut": "boyut", "filtreler": "filtreler", "zaman": "zaman",
              "siralama": "sıralama", "grafik": "grafik türü"}
 
@@ -56,7 +58,16 @@ class Calistirici:
                 from eval.baselines.b1 import B1Planlayici
                 self._planlayicilar[veri] = B1Planlayici(profille(df))
             else:
-                self._planlayicilar[veri] = Planlayici(profille(df), self.ayarlar, self.anlam, self.bugun)
+                profil = profille(df)
+                a = None
+                if self.ayarlar.sutun_anlamlandirma:
+                    from nlu.anlamlandirma import anlamlandir
+                    sonuc = anlamlandir(profil, klasor=ANLAMLANDIRMA_KLASORU, model_cagir=False)
+                    a = sonuc.anlamlandirma
+                    if sonuc.uyari or sonuc.hatalar:
+                        print(f"[anlamlandırma] {veri}: {sonuc.durum} {sonuc.uyari} {sonuc.hatalar[:3]}",
+                              file=sys.stderr)
+                self._planlayicilar[veri] = Planlayici(profil, self.ayarlar, self.anlam, self.bugun, a)
         return self._planlayicilar[veri]
 
     def degerlendir(self, o: Ornek) -> KomutSonucu:

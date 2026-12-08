@@ -47,6 +47,7 @@ from viz.chart_selector import grafik_sec
 if TYPE_CHECKING:
     from data.profiler import VeriProfili
     from nlu.anlam import AnlamModeli
+    from nlu.anlamlandirma import Anlamlandirma
 
 @lru_cache(maxsize=1)
 def yon_kelimeleri() -> dict[str, list[str]]:
@@ -96,6 +97,7 @@ class Ayarlar:
                                       # böyle yapıldı, ölçülen ve sunulan sistem aynı; açık hâli taze turda
                                       # önceden ilan edilmiş ablasyon (DONDURMA.md)
     ingilizce_sozluk: bool = True     # resources/ingilizce.json: İngilizce sütun adlarının Türkçesi (D4)
+    sutun_anlamlandirma: bool = True  # Ö1 (nlu/anlamlandirma.py): modelin verdiği Türkçe karşılıklar (verilirse)
     kapsam_denetimi: bool = True      # nlu/kapsam.py: veri değiştirme ve tahmin istekleri; bilinmeyen özel ad (D6)
     siniflandirici: bool = True       # nlu/siniflandirici.py: kural işlem bulamazsa öğrenilmiş tahmin (melez yol)
     yalniz_siniflandirici: bool = False  # B3: işlemi her zaman sınıflandırıcı belirler
@@ -139,13 +141,14 @@ class Planlayici:
     """Bir veri kümesi için bir kez kurulur (sözlük, sütun rolleri), her komut için planla() çağrılır."""
 
     def __init__(self, profil: VeriProfili, ayarlar: Ayarlar | None = None, anlam: AnlamModeli | None = None,
-                 bugun: date | None = None) -> None:
+                 bugun: date | None = None, anlamlandirma: Anlamlandirma | None = None) -> None:
         self.profil = profil
         self._metinler: dict[str, list[tuple[str, str]]] | None = None
         self.ayarlar = ayarlar or Ayarlar()
         self.anlam = anlam if self.ayarlar.anlam else None
         self.bugun = bugun
-        self.sozluk = veri_sozlugu(profil, ingilizce=self.ayarlar.ingilizce_sozluk)
+        self.anlamlandirma = anlamlandirma if self.ayarlar.sutun_anlamlandirma else None
+        self.sozluk = veri_sozlugu(profil, ingilizce=self.ayarlar.ingilizce_sozluk, karsiliklar=self.anlamlandirma)
         self.roller: dict[str, SutunRolu] = rolleri_belirle(profil.sutunlar, self.ayarlar.rol_tespiti)
         self.olculer = olcu_sutunlari(self.roller)
         self.tarih_sutunlari = [ad for ad, r in self.roller.items()

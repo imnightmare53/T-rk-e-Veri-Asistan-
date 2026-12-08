@@ -1,0 +1,104 @@
+{
+ "anahtar": "d75faa1ab573dbad",
+ "sutun_adlari": [
+  "Protokol No",
+  "Yatış Tarihi",
+  "Taburcu Tarihi",
+  "Klinik",
+  "Yaş",
+  "Cinsiyet",
+  "İlçe",
+  "SGK",
+  "Sigorta Türü",
+  "Yatış Süresi (gün)",
+  "Tedavi Maliyeti (TL)",
+  "Taburcu Şekli"
+ ],
+ "model": "gemma-4-E4B-it-Q4_K_M.gguf",
+ "tarih": "2026-12-08",
+ "sutunlar": {
+  "Protokol No": [
+   "protokol numarası",
+   "numara"
+  ],
+  "Yatış Tarihi": [
+   "giriş tarihi",
+   "yatış"
+  ],
+  "Taburcu Tarihi": [
+   "çıkış tarihi"
+  ],
+  "Klinik": [
+   "uzmanlık alanı",
+   "bölüm"
+  ],
+  "Yaş": [],
+  "Cinsiyet": [],
+  "İlçe": [],
+  "SGK": [
+   "sosyal güvenlik",
+   "sgk durumu"
+  ],
+  "Sigorta Türü": [
+   "sigorta",
+   "sigorta tipi"
+  ],
+  "Yatış Süresi (gün)": [
+   "yatış süresi",
+   "gün sayısı",
+   "kalış süresi"
+  ],
+  "Tedavi Maliyeti (TL)": [
+   "tedavi maliyeti",
+   "maliyet",
+   "tutar"
+  ],
+  "Taburcu Şekli": [
+   "çıkış durumu"
+  ]
+ },
+ "degerler": {
+  "Klinik": {
+   "Dahiliye": [],
+   "Genel Cerrahi": [],
+   "Göğüs Hastalıkları": [],
+   "Kadın Hastalıkları ve Doğum": [],
+   "Kardiyoloji": [],
+   "Nöroloji": [],
+   "Ortopedi": [],
+   "Çocuk Sağlığı ve Hastalıkları": []
+  },
+  "Cinsiyet": {
+   "Erkek": [],
+   "Kadın": []
+  },
+  "İlçe": {
+   "Akçaabat": [],
+   "Araklı": [],
+   "Arsin": [],
+   "Beşikdüzü": [],
+   "Maçka": [],
+   "Of": [],
+   "Ortahisar": [],
+   "Sürmene": [],
+   "Vakfıkebir": [],
+   "Yomra": []
+  },
+  "Sigorta Türü": {
+   "SGK": [
+    "sosyal güvenlik"
+   ],
+   "Özel Sigorta": [],
+   "Ücretli": []
+  },
+  "Taburcu Şekli": {
+   "Exitus": [
+    "vefat"
+   ],
+   "Kendi İsteğiyle": [],
+   "Sevk": [],
+   "İyileşme": []
+  }
+ },
+ "duzeltildi": false
+}

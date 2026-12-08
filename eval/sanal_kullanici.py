@@ -130,7 +130,7 @@ def calistir(ornekler: list[Ornek], c: Calistirici, model, politika: str, engell
     adimlar = []
     for veri, liste in oturumlar(ornekler).items():
         taze = c.planlayici(veri)                                  # hafızasız: sorulacak soruyu görmek için
-        oturum = Planlayici(taze.profil, c.ayarlar, c.anlam, c.bugun)   # bu oturumun hafızası
+        oturum = Planlayici(taze.profil, c.ayarlar, c.anlam, c.bugun, taze.anlamlandirma)   # bu oturumun hafızası
         pl = KademeliPlanlayici(oturum, model, tablo_adi=veri) if model is not None else oturum
         for o in liste:
             adimlar.append(adim(o, pl, taze, POLITIKALAR[politika], engelleyici))

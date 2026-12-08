@@ -1,0 +1,81 @@
+{
+ "anahtar": "f8e9409010019e4b",
+ "sutun_adlari": [
+  "passage_cnt",
+  "passanger_cnt",
+  "transaction_year",
+  "transaction_month",
+  "transaction_day",
+  "line",
+  "station_name",
+  "station_number",
+  "town",
+  "longitude",
+  "latitude"
+ ],
+ "model": "gemma-4-E4B-it-Q4_K_M.gguf",
+ "tarih": "2026-12-08",
+ "sutunlar": {
+  "passage_cnt": [
+   "geçiş sayısı",
+   "geçiş"
+  ],
+  "passanger_cnt": [
+   "yolcu sayısı",
+   "yolcu"
+  ],
+  "transaction_year": [
+   "işlem yılı"
+  ],
+  "transaction_month": [
+   "işlem ayı"
+  ],
+  "transaction_day": [
+   "işlem günü"
+  ],
+  "line": [
+   "hat",
+   "hat adı",
+   "hat numarası"
+  ],
+  "station_name": [
+   "durak adı",
+   "istasyon",
+   "durak"
+  ],
+  "station_number": [
+   "durak numarası",
+   "istasyon kodu",
+   "numara"
+  ],
+  "town": [
+   "ilçe",
+   "mahalle",
+   "yer"
+  ],
+  "longitude": [],
+  "latitude": []
+ },
+ "degerler": {
+  "line": {
+   "F1-TAKSIM-KABATAS FUNIKILER HATTI": [],
+   "IETT NOSTALJIK TRAMVAY": [],
+   "IETT TUNEL": [],
+   "M1-YENIKAPI-HAVALIMANI": [],
+   "M2-YENIKAPI-HACIOSMAN": [],
+   "M3-BASAKSEHIR-OLIMPIYATKOY": [],
+   "M4-KADIKOY-TAVSANTEPE": [],
+   "M5-USKUDAR CEKMEKOY METROSU": [],
+   "M6-LEVENT - RUMELI HISARUSTU": [],
+   "M7-KABATAS-MAHMUTBEY": [],
+   "T1-KABATAS-BAGCILAR": [],
+   "T3-KADIKOY-MODA": [],
+   "T4-TOPKAPI-MESCID-I SELAM": [],
+   "T5 EMINONU-ALIBEYKOY": [],
+   "TCDD TASIMACILIK A.S.": [],
+   "TF1-TELEFERIK MACKA - TASKISLA": [],
+   "TF2-TELEFERIK EYUP PIYERLOTI": []
+  }
+ },
+ "duzeltildi": false
+}

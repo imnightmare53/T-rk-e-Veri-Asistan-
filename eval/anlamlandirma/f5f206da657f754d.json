@@ -1,0 +1,88 @@
+{
+ "anahtar": "f5f206da657f754d",
+ "sutun_adlari": [
+  "gonderi_no",
+  "cikis_zamani",
+  "firma",
+  "cikis_sehri",
+  "varis_sehri",
+  "agirlik_kg",
+  "teslim_suresi_saat",
+  "ucret_tl",
+  "durum"
+ ],
+ "model": "gemma-4-E4B-it-Q4_K_M.gguf",
+ "tarih": "2026-12-08",
+ "sutunlar": {
+  "gonderi_no": [
+   "gönderi numarası",
+   "takip no",
+   "kargo no"
+  ],
+  "cikis_zamani": [
+   "gönderim tarihi",
+   "çıkış saati"
+  ],
+  "firma": [
+   "kargo şirketi",
+   "taşıyıcı"
+  ],
+  "cikis_sehri": [
+   "gönderim şehri",
+   "başlangıç şehri"
+  ],
+  "varis_sehri": [
+   "teslimat şehri",
+   "bitiş şehri"
+  ],
+  "agirlik_kg": [
+   "ağırlık",
+   "kilo",
+   "kg"
+  ],
+  "teslim_suresi_saat": [
+   "teslim süresi",
+   "saat"
+  ],
+  "ucret_tl": [
+   "ücret",
+   "fiyat",
+   "tutar"
+  ],
+  "durum": [
+   "hal",
+   "sevkiyat durumu"
+  ]
+ },
+ "degerler": {
+  "firma": {
+   "Anadolu Lojistik": [],
+   "Hızlı Kargo": [],
+   "Kuzey Ekspres": [],
+   "Yurtiçi Dağıtım": []
+  },
+  "cikis_sehri": {
+   "Ankara": [],
+   "Bursa": [],
+   "Trabzon": [],
+   "İstanbul": [],
+   "İzmir": []
+  },
+  "varis_sehri": {
+   "Ankara": [],
+   "Antalya": [],
+   "Erzurum": [],
+   "Trabzon": [],
+   "Van": [],
+   "İstanbul": [],
+   "İzmir": []
+  },
+  "durum": {
+   "Kayıp": [],
+   "Teslim Edildi": [],
+   "Yolda": [],
+   "İade": []
+  }
+ },
+ "duzeltildi": false
+}

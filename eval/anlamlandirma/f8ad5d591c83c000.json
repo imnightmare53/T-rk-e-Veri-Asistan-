@@ -1,0 +1,72 @@
+{
+ "anahtar": "f8ad5d591c83c000",
+ "sutun_adlari": [
+  "Tarih",
+  "Bölge",
+  "Şehir",
+  "Ürün Kategorisi",
+  "Satış Adedi",
+  "Satış Tutarı",
+  "Müşteri No"
+ ],
+ "model": "gemma-4-E4B-it-Q4_K_M.gguf",
+ "tarih": "2026-12-08",
+ "sutunlar": {
+  "Tarih": [
+   "kayıt tarihi"
+  ],
+  "Bölge": [
+   "coğrafi bölge"
+  ],
+  "Şehir": [
+   "il"
+  ],
+  "Ürün Kategorisi": [
+   "ürün grubu"
+  ],
+  "Satış Adedi": [
+   "adet"
+  ],
+  "Satış Tutarı": [
+   "ciro"
+  ],
+  "Müşteri No": [
+   "müşteri numarası",
+   "müşteri kodu"
+  ]
+ },
+ "degerler": {
+  "Bölge": {
+   "Akdeniz": [],
+   "Ege": [],
+   "Karadeniz": [],
+   "Marmara": [],
+   "İç Anadolu": []
+  },
+  "Şehir": {
+   "Adana": [],
+   "Ankara": [],
+   "Antalya": [],
+   "Aydın": [],
+   "Bursa": [],
+   "Eskişehir": [],
+   "Kocaeli": [],
+   "Konya": [],
+   "Manisa": [],
+   "Mersin": [],
+   "Rize": [],
+   "Samsun": [],
+   "Trabzon": [],
+   "İstanbul": [],
+   "İzmir": []
+  },
+  "Ürün Kategorisi": {
+   "Elektronik": [],
+   "Giyim": [],
+   "Gıda": [],
+   "Kırtasiye": [],
+   "Mobilya": []
+  }
+ },
+ "duzeltildi": false
+}

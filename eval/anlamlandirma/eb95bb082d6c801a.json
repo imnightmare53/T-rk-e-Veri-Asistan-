@@ -1,0 +1,95 @@
+{
+ "anahtar": "eb95bb082d6c801a",
+ "sutun_adlari": [
+  "ogr_no",
+  "sinif",
+  "sube",
+  "cinsiyet",
+  "donem",
+  "ders",
+  "haftalik_saat",
+  "vize_notu",
+  "final_notu",
+  "devamsizlik_gun"
+ ],
+ "model": "gemma-4-E4B-it-Q4_K_M.gguf",
+ "tarih": "2026-12-08",
+ "sutunlar": {
+  "ogr_no": [
+   "öğrenci numarası",
+   "öğrenci no",
+   "numara"
+  ],
+  "sinif": [
+   "seviye"
+  ],
+  "sube": [
+   "bölüm",
+   "şube kodu"
+  ],
+  "cinsiyet": [
+   "cinsiyet kodu",
+   "cinsiyet türü"
+  ],
+  "donem": [
+   "eğitim dönemi",
+   "dönem adı"
+  ],
+  "ders": [
+   "ders adı",
+   "dersin adı"
+  ],
+  "haftalik_saat": [
+   "saat sayısı",
+   "haftalık ders saati"
+  ],
+  "vize_notu": [
+   "vize puanı",
+   "vize sonucu"
+  ],
+  "final_notu": [
+   "sonuç notu",
+   "sınav notu"
+  ],
+  "devamsizlik_gun": [
+   "devamsızlık günü",
+   "devamsızlık sayısı",
+   "kaç gün yok"
+  ]
+ },
+ "degerler": {
+  "sube": {
+   "A": [],
+   "B": [],
+   "C": [],
+   "D": []
+  },
+  "cinsiyet": {
+   "E": [
+    "erkek"
+   ],
+   "K": [
+    "kadın"
+   ]
+  },
+  "donem": {
+   "2024-2025 Bahar": [
+    "bahar dönemi"
+   ],
+   "2024-2025 Güz": [
+    "güz dönemi"
+   ]
+  },
+  "ders": {
+   "Biyoloji": [],
+   "Coğrafya": [],
+   "Fizik": [],
+   "Kimya": [],
+   "Matematik": [],
+   "Tarih": [],
+   "Türk Dili ve Edebiyatı": [],
+   "İngilizce": []
+  }
+ },
+ "duzeltildi": false
+}

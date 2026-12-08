@@ -1,0 +1,126 @@
+{
+ "anahtar": "0283a4e15f2869d3",
+ "sutun_adlari": [
+  "Person ID",
+  "Gender",
+  "Age",
+  "Occupation",
+  "Sleep Duration",
+  "Quality of Sleep",
+  "Physical Activity Level",
+  "Stress Level",
+  "BMI Category",
+  "Blood Pressure"
+ ],
+ "model": "gemma-4-E4B-it-Q4_K_M.gguf",
+ "tarih": "2026-12-08",
+ "sutunlar": {
+  "Person ID": [
+   "kişi kimliği",
+   "kişi no",
+   "id"
+  ],
+  "Gender": [
+   "cinsiyet"
+  ],
+  "Age": [
+   "yaş",
+   "yaş aralığı"
+  ],
+  "Occupation": [
+   "meslek",
+   "iş",
+   "mesleği"
+  ],
+  "Sleep Duration": [
+   "uyku süresi"
+  ],
+  "Quality of Sleep": [
+   "uyku kalitesi",
+   "kalite"
+  ],
+  "Physical Activity Level": [
+   "fiziksel aktivite",
+   "hareketlilik",
+   "aktivite seviyesi"
+  ],
+  "Stress Level": [
+   "stres seviyesi",
+   "stres",
+   "baskı"
+  ],
+  "BMI Category": [
+   "kilo kategorisi",
+   "bmi kategorisi"
+  ],
+  "Blood Pressure": [
+   "kan basıncı",
+   "tansiyon",
+   "kan basıncı değeri"
+  ]
+ },
+ "degerler": {
+  "Gender": {
+   "Female": [
+    "kadın"
+   ],
+   "Male": [
+    "erkek"
+   ]
+  },
+  "Occupation": {
+   "Accountant": [
+    "muhasebeci"
+   ],
+   "Doctor": [
+    "doktor",
+    "hekim"
+   ],
+   "Engineer": [
+    "mühendis"
+   ],
+   "Lawyer": [
+    "avukat"
+   ],
+   "Manager": [
+    "yönetici"
+   ],
+   "Nurse": [
+    "hemşire"
+   ],
+   "Sales Representative": [
+    "satış temsilcisi"
+   ],
+   "Salesperson": [
+    "satışçı"
+   ],
+   "Scientist": [
+    "bilimci"
+   ],
+   "Software Engineer": [
+    "yazılım mühendisi"
+   ],
+   "Teacher": [
+    "öğretmen"
+   ]
+  },
+  "BMI Category": {
+   "Normal": [
+    "sağlıklı"
+   ],
+   "Normal Weight": [
+    "normal kilo",
+    "sağlıklı kilo"
+   ],
+   "Obese": [
+    "obez",
+    "şişman"
+   ],
+   "Overweight": [
+    "fazla kilolu",
+    "kilolu"
+   ]
+  }
+ },
+ "duzeltildi": false
+}

@@ -1,0 +1,64 @@
+{
+ "anahtar": "6f773fb4012a40c2",
+ "sutun_adlari": [
+  "OduncTarihi",
+  "IadeTarihi",
+  "KitapTuru",
+  "SayfaSayisi",
+  "UyeTipi",
+  "Sube",
+  "GecikmeGun",
+  "GecikmeCezasi"
+ ],
+ "model": "gemma-4-E4B-it-Q4_K_M.gguf",
+ "tarih": "2026-12-08",
+ "sutunlar": {
+  "OduncTarihi": [
+   "ödünç alma tarihi"
+  ],
+  "IadeTarihi": [
+   "geri verme tarihi"
+  ],
+  "KitapTuru": [
+   "tür"
+  ],
+  "SayfaSayisi": [
+   "sayfa"
+  ],
+  "UyeTipi": [
+   "üyelik türü"
+  ],
+  "Sube": [
+   "bölüm"
+  ],
+  "GecikmeGun": [
+   "gecikme günü",
+   "gecikme"
+  ],
+  "GecikmeCezasi": [
+   "ceza"
+  ]
+ },
+ "degerler": {
+  "KitapTuru": {
+   "Bilim": [],
+   "Felsefe": [],
+   "Roman": [],
+   "Tarih": [],
+   "Çocuk": [],
+   "Şiir": []
+  },
+  "UyeTipi": {
+   "Akademisyen": [],
+   "Misafir": [],
+   "Personel": [],
+   "Öğrenci": []
+  },
+  "Sube": {
+   "Kanuni": [],
+   "Merkez": [],
+   "Tıp Fakültesi": []
+  }
+ },
+ "duzeltildi": false
+}

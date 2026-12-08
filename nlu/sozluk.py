@@ -27,6 +27,7 @@ from ortak.metin import ascii_katla, tr_kucuk_harf
 
 if TYPE_CHECKING:
     from data.profiler import VeriProfili
+    from nlu.anlamlandirma import Anlamlandirma
 
 KAYNAKLAR = Path(__file__).resolve().parent.parent / "resources"
 DEGER_SINIRI = 500          # bundan çok farklı değeri olan metin sütunlarının değerleri alınmaz (serbest metin)
@@ -49,6 +50,8 @@ class Sozluk:
         self.ifadeler: dict[tuple[str, ...], set[Kayit]] = defaultdict(set)   # çok kelimeli (ascii)
         self.sutun_cevirileri: dict[str, tuple[str, ...]] = {}   # İngilizce ad -> Türkçesi: passanger_cnt -> yolcu sayı
         self.sutun_kelimeleri: dict[str, tuple[str, ...]] = {}   # sütun adı -> kökleri ("Satış Tutarı" -> satış, tutar)
+        self.sutun_karsiliklari: dict[str, list[tuple[str, ...]]] = {}   # Ö1: modelin Türkçe karşılıkları (kökler)
+        self.karsilik_kelimeleri: set[str] = set()   # Ö1: YALNIZ karşılıktan gelen kelimeler (yazım hatası aranmaz)
 
     # --- ekleme ------------------------------------------------------------
     def ekle(self, kelime: str, kayit: Kayit) -> None:
@@ -74,6 +77,8 @@ class Sozluk:
                 yeni.ifadeler[k] |= v
             yeni.sutun_kelimeleri.update(kaynak.sutun_kelimeleri)
             yeni.sutun_cevirileri.update(kaynak.sutun_cevirileri)
+            yeni.sutun_karsiliklari.update(kaynak.sutun_karsiliklari)
+            yeni.karsilik_kelimeleri |= kaynak.karsilik_kelimeleri
         return yeni
 
     # --- sorgu -------------------------------------------------------------
@@ -145,9 +150,10 @@ def alan_sozlugu() -> Sozluk:
 # ---------------------------------------------------------------------------
 # Katman 1: veriden otomatik
 # ---------------------------------------------------------------------------
-def veri_sozlugu(profil: VeriProfili, ingilizce: bool = True) -> Sozluk:
+def veri_sozlugu(profil: VeriProfili, ingilizce: bool = True, karsiliklar: Anlamlandirma | None = None) -> Sozluk:
     """Yüklenen verinin sütun adları ve kategorik değerlerinden sözlük kurar; alan sözlüğüyle birleştirir.
-    ingilizce=False: İngilizce sütun adları çevrilmez (D4 ablasyonu)."""
+    ingilizce=False: İngilizce sütun adları çevrilmez (D4 ablasyonu).
+    karsiliklar: Ö1 sütun anlamlandırma (nlu/anlamlandirma.py); orijinal adlara EK olarak girer."""
     from data.profiler import METIN
 
     alan = alan_sozlugu()
@@ -185,7 +191,45 @@ def veri_sozlugu(profil: VeriProfili, ingilizce: bool = True) -> Sozluk:
                     s.ifade_ekle(tuple(kelimeler[:-1]) + (kok,), kayit)   # "kartıyla" köke indirilir
         for kelime, deger in deger_takma_adlari(ad, degerler).items():   # D10: cinsiyet 'K' -> "kız", "kadın"
             s.ekle(kelime, Kayit(DEGER, ad, deger))
+    if karsiliklar is not None:
+        onceki = set(s._tam)
+        _karsiliklari_ekle(s, profil, karsiliklar, alan)
+        s.karsilik_kelimeleri = set(s._tam) - onceki
     return alan.birlestir(s)
+
+
+def _karsiliklari_ekle(s: Sozluk, profil: VeriProfili, a: Anlamlandirma, alan: Sozluk) -> None:
+    """Ö1: karşılık Türkçe sütun adı gibi girer ("uyku süresi" -> uyku, süre; ifade olarak da). Tek başına
+    alan/işlev kelimesi olan parça ("sayı", "toplam") tek kelime olarak eklenmez; ifadenin içinde kalır."""
+    for ad, liste in a.sutunlar.items():
+        if ad not in profil.sutunlar:
+            continue
+        kayit = Kayit(SUTUN, ad)
+        for karsilik in liste:
+            kelimeler = tuple(sutun_adi_kelimeleri(karsilik, alan))
+            if not kelimeler:
+                continue
+            s.sutun_karsiliklari.setdefault(ad, []).append(kelimeler)
+            for k in kelimeler:
+                if not any(x.tur in (ALAN, ISLEV) for x in alan.kayitlar(k)):
+                    s.ekle(k, kayit)
+            if len(kelimeler) > 1:
+                s.ifade_ekle(kelimeler, kayit)
+    for ad, d in a.degerler.items():
+        if ad not in profil.sutunlar:
+            continue
+        for deger, liste in d.items():
+            kayit = Kayit(DEGER, ad, deger)
+            for karsilik in liste:
+                kelimeler = _kelimeler(karsilik)
+                if len(kelimeler) == 1:
+                    if not any(x.tur in (ALAN, ISLEV) for x in alan.kayitlar(kelimeler[0])):
+                        s.ekle(kelimeler[0], kayit)
+                elif kelimeler:
+                    s.ifade_ekle(tuple(kelimeler), kayit)
+                    kok = _iyelik_ayir(kelimeler[-1], alan)
+                    if kok:
+                        s.ifade_ekle(tuple(kelimeler[:-1]) + (kok,), kayit)
 
 
 @lru_cache(maxsize=1)
