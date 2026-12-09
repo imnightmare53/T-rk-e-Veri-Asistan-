@@ -130,3 +130,22 @@ def test_kilitli_ve_sonuc_klasoru_proje_disindan(tmp_path, monkeypatch):
     assert tk.sonuc_yolu(Path("2026-01-01_taban")) == eski
     metin = taban_karsilastir(eski / "komutlar.jsonl", [satir(i, i < 3) for i in range(4)])
     assert "ortak 4 komut" in metin and "ilk: yalnız yeni doğru 1, yalnız eski doğru 0" in metin
+
+
+def test_kilitli_grup_ayri_ve_plan_bekler(tmp_path, monkeypatch):
+    from eval import dondurma_dogrula as dd
+    k = tmp_path / "kilitli"
+    k.mkdir()
+    for ad in ("kilitli.txt", "kilitli_sutunlar.txt", "kilitli_plan.csv"):
+        (k / ad).write_text("x", encoding="utf-8")
+    monkeypatch.setattr(dd, "KILITLI_KLASORU", k)
+    monkeypatch.setattr(dd, "taze_dosyalari", lambda: {})
+    monkeypatch.setattr(dd, "sistem_dosyalari", lambda: {})
+    ekli = dd.kilitli_dosyalari()
+    assert sorted(p.name for p in ekli.values()) == ["kilitli.txt", "kilitli_sutunlar.txt"]   # plan henüz değil
+    kayit = {"taze": {}, "kilitli": {ad: dd.ozet(y) for ad, y in ekli.items()}, "sistem": {}}
+    hata, rapor = dd.dogrula(kayit)
+    assert hata == 0 and any(r.startswith("[kilitli] 2 dosya") for r in rapor)
+    assert any("bekliyor kilitli_plan.csv" in r for r in rapor)
+    (k / "kilitli.txt").write_text("y", encoding="utf-8")
+    assert dd.dogrula(kayit)[0] == 1

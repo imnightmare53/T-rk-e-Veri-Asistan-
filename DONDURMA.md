@@ -116,6 +116,13 @@ sabit `random_state`), `eval/datasets/` (13 veri dosyası), `models/*.npz` (git 
   - Komut satırı aracının sütun anlamlandırma önbelleği zaten proje dışında (`~/.turkce_veri_asistani/`).
   - Projedeki `eval/anlamlandirma/` önbelleğinin 16 dosyası yalnız geliştirme tablolarına ait (anahtar
     karşılaştırmasıyla doğrulandı).
+- **Kilitli grup (karar 2026-12-09):** `eval/dondurma.json`'da ayrı `kilitli` grubu var; `dondurma_dogrula`
+  bunu ayrı bir satırda raporlar.
+  - `kilitli.txt` ve `kilitli_sutunlar.txt` içerikleri açılmadan, yalnız sha256 özetiyle kilitlendi
+    (`--kilitli-ekle`).
+  - Taze grubu gibi, farklı ya da eksik dosya hatadır (çıkış kodu 1).
+  - `kilitli_plan.csv` kullanıcı doldurduktan sonra `--kilitli-ekle --plan` ile kilitlenecek. O zamana kadar
+    raporda "bekliyor" görünür.
 - **Taşıma tamam (2026-12-09, kullanıcı taşıdı).**
   - `kilitli.txt`, `kilitli_plan.csv` ve `kilitli_sutunlar.txt` artık `taze_testler\kilitli\` içinde. Git'teki
     silme commit edildi.

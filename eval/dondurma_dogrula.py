@@ -7,9 +7,13 @@
     sistem  donan sürümün dosyaları (resources/, işlem eğitim dosyası, geliştirme verisi, models/*.npz, gguf'lar,
             LoRA adaptörü). Geliştirme sürdükçe değişir; farkı YALNIZ BİLGİDİR. Ölçümden hemen önce yeni etiketle
             yeniden kilitlenir (ör. eğitim sonrası ölçümden önce "dondurma-2", adaptör özetiyle birlikte).
+    kilitli dönem sonu kilitli kümesi: proje DIŞINDA, ~/taze_testler/kilitli/ (karar 2026-12-09). İçeriklerine
+            bakılmadan eklenir ve HİÇ değişmez (taze gibi: farklı ya da eksik dosya HATADIR). kilitli_plan.csv
+            kullanıcı doldurduktan sonra --kilitli-ekle --plan ile kilitlenir; o zamana kadar yalnız "bekliyor".
 
     python -m eval.dondurma_dogrula                                   # iki grubu doğrula
     python -m eval.dondurma_dogrula --taze-ekle                       # kayıtsız taze dosyaları ekle (eskiler değişmez)
+    python -m eval.dondurma_dogrula --kilitli-ekle [--plan]           # kilitli küme dosyalarını ekle (eskiler değişmez)
     python -m eval.dondurma_dogrula --sistem-yaz dondurma-2 --adaptor ~/yerel_modeller/.../adaptor.gguf
 
 git dışındaki dosyalar için ad ve sha256 özeti; git içindekiler için de özet (çalışma kopyasında değişmiş
@@ -25,13 +29,16 @@ import subprocess
 import sys
 from pathlib import Path
 
-from eval.taze_klasoru import TAZE_KLASORU, TAZE_ONEKI
+from eval.taze_klasoru import KILITLI_KLASORU, TAZE_KLASORU, TAZE_ONEKI
 from eval.taze_klasoru import taze_dosyalari as _klasordeki_taze
 
 KOK = Path(__file__).resolve().parent.parent
 KAYIT = KOK / "eval" / "dondurma.json"
 YEREL = Path(os.environ.get("TVA_YEREL_MODELLER", Path.home() / "yerel_modeller"))
 YEREL_ONEKI = "~/yerel_modeller/"
+KILITLI_ONEKI = TAZE_ONEKI + "kilitli/"
+KILITLI_ADLARI = ("kilitli.txt", "kilitli_sutunlar.txt")      # komutlar ve sütun listesi: şimdi kilitlenir
+KILITLI_PLAN = "kilitli_plan.csv"                             # kullanıcı doldurduktan sonra (--plan)
 
 
 def ozet(yol: Path) -> str:
@@ -44,6 +51,8 @@ def ozet(yol: Path) -> str:
 
 def yol_coz(ad: str) -> Path:
     """Kayıttaki ad -> dosya yolu ("~/yerel_modeller/..." git dışı model dizinidir)."""
+    if ad.startswith(KILITLI_ONEKI):
+        return KILITLI_KLASORU / ad[len(KILITLI_ONEKI):]
     if ad.startswith(TAZE_ONEKI):
         return _klasordeki_taze().get(ad, TAZE_KLASORU / ad[len(TAZE_ONEKI):])
     return YEREL / ad[len(YEREL_ONEKI):] if ad.startswith(YEREL_ONEKI) else KOK / ad
@@ -70,6 +79,12 @@ def taze_dosyalari() -> dict[str, Path]:
     return _klasordeki_taze()
 
 
+def kilitli_dosyalari(plan: bool = False) -> dict[str, Path]:
+    """Kilitli kümenin kilide alınacak dosyaları (var olanlar); içerik okunmaz, yalnız özet alınır."""
+    adlar = KILITLI_ADLARI + ((KILITLI_PLAN,) if plan else ())
+    return {KILITLI_ONEKI + ad: KILITLI_KLASORU / ad for ad in adlar if (KILITLI_KLASORU / ad).is_file()}
+
+
 def sistem_dosyalari() -> dict[str, Path]:
     """Donan sürümün dosyaları (adaptör burada değil: kilitlenirken --adaptor ile verilir, kayıttan okunur)."""
     sonuc = {f"resources/{p.name}": p for p in sorted((KOK / "resources").iterdir()) if p.is_file()}
@@ -93,7 +108,7 @@ def karsilastir(kayit: dict[str, str], simdi: dict[str, str]) -> list[tuple[str,
 
 
 def dogrula(kayit: dict) -> tuple[int, list[str]]:
-    """Hata sayısı (yalnız taze grup) ve rapor satırları."""
+    """Hata sayısı (taze ve kilitli gruplar) ve rapor satırları."""
     rapor: list[str] = []
     taze = kayit.get("taze", {})
     simdi_taze = {ad: ozet(y) for ad, y in taze_dosyalari().items()}
@@ -108,6 +123,21 @@ def dogrula(kayit: dict) -> tuple[int, list[str]]:
                  else f"  {hata} taze dosya değişmiş ya da eksik: ölçüm bu dosyalarla karşılaştırılamaz")
     rapor += [f"  UYARI    PROJE İÇİNDE {ad} (taze dosyalar {TAZE_KLASORU} altında durmalı)"
               for ad in proje_icindeki_taze()]
+
+    kilitli = kayit.get("kilitli", {})
+    plan_kilitli = KILITLI_ONEKI + KILITLI_PLAN in kilitli
+    simdi_kilitli = {ad: ozet(y) for ad, y in kilitli_dosyalari(plan_kilitli).items()}
+    kilitli_sat = karsilastir(kilitli, simdi_kilitli)
+    kilitli_hata = sum(d != "KAYITSIZ" for d, _ in kilitli_sat)
+    hata += kilitli_hata
+    rapor.append(f"[kilitli] {len(kilitli)} dosya kayıtlı ({KILITLI_KLASORU})")
+    for d, ad in kilitli_sat:
+        rapor.append(f"  HATA     {d:<8} {ad}" if d != "KAYITSIZ"
+                     else f"  UYARI    KİLİTSİZ {ad} (python -m eval.dondurma_dogrula --kilitli-ekle)")
+    if not plan_kilitli:
+        rapor.append(f"  bekliyor {KILITLI_PLAN}: doldurulunca --kilitli-ekle --plan ile kilitlenir")
+    rapor.append("  tamam: kilitli dosyalar kilitli hâlleriyle aynı" if not kilitli_hata
+                 else f"  {kilitli_hata} kilitli dosya değişmiş ya da eksik")
 
     sistem = kayit.get("sistem", {})
     dosyalar = sistem.get("dosyalar", {})
@@ -124,11 +154,19 @@ def dogrula(kayit: dict) -> tuple[int, list[str]]:
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser()
     p.add_argument("--taze-ekle", action="store_true", help="kayıtsız taze dosyaları ekle (kayıtlılar değişmez)")
+    p.add_argument("--kilitli-ekle", action="store_true", help="kilitli küme dosyalarını ekle (kayıtlılar değişmez)")
+    p.add_argument("--plan", action="store_true", help=f"--kilitli-ekle ile {KILITLI_PLAN} de kilitlenir")
     p.add_argument("--sistem-yaz", metavar="ETIKET", help="sistem grubunu bu etiketle yeniden kilitle")
     p.add_argument("--adaptor", action="append", default=[], type=Path, help="sistem grubuna eklenecek LoRA adaptörü")
     a = p.parse_args(argv)
     kayit = json.loads(KAYIT.read_text(encoding="utf-8"))
-    if a.taze_ekle or a.sistem_yaz:
+    if a.taze_ekle or a.sistem_yaz or a.kilitli_ekle:
+        if a.kilitli_ekle:
+            grup = kayit.setdefault("kilitli", {})
+            for ad, yol in kilitli_dosyalari(a.plan).items():
+                if ad not in grup:
+                    grup[ad] = ozet(yol)
+                    print(f"kilitli eklendi: {ad}")
         if a.taze_ekle:
             for ad, yol in taze_dosyalari().items():
                 if ad not in kayit["taze"]:

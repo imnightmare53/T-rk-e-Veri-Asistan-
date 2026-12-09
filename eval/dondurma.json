@@ -48,5 +48,9 @@
    "~/yerel_modeller/gguf/gemma-4-E4B-it-Q4_K_M.gguf": "85a896a047553e842f25297ee5b031d64ff30147d9c4af17b1e4b394cd1fab87",
    "~/yerel_modeller/gguf/Qwen3.5-4B-Q4_K_M.gguf": "00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4"
   }
+ },
+ "kilitli": {
+  "~/taze_testler/kilitli/kilitli.txt": "ac5c4a5f26b76aff142916ca4f063799157fde3591aef2bf361ae129afdecc64",
+  "~/taze_testler/kilitli/kilitli_sutunlar.txt": "c91607061fc692d2c0689824fcd125f5dc5c72fbe9da8ac24c549eef36f53f30"
  }
 }
