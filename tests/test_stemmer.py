@@ -249,3 +249,15 @@ def test_sifat_fiil_yalnizca_fiil_koklerinde():
 ])
 def test_birinci_cogul_iyelik(kelime, kok):
     assert coz(kelime)[0] == kok and IYELIK in coz(kelime)[1]
+
+
+def test_kesin_sinirli_cozumleme_karma_tohumundan_bagimsiz():
+    """'70i': belirtme ile iyelik eşit; seçim küme sırasına bırakılmaz (eşitlikte iyelik)."""
+    import subprocess
+    import sys
+    kod = "from nlu.stemmer import cozumle; print(cozumle('70i')[0].ek_turleri)"
+    ciktilar = {subprocess.run([sys.executable, "-c", kod], capture_output=True, text=True,
+                               env={**__import__("os").environ, "PYTHONHASHSEED": str(t)}).stdout.strip()
+                for t in range(8)}
+    assert len(ciktilar) == 1, ciktilar
+    assert "iyelik" in ciktilar.pop()

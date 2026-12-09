@@ -374,7 +374,9 @@ def _sinirli_cozumle(kelime: str, sinir: int, sozluk: Container[str]) -> list[Co
                       if govde == kok + unlu]
     if not sonuc:
         return [Cozumleme(kok, (Ek("bilinmiyor", ek_kismi),), kaynak)]
-    return sorted(set(sonuc), key=lambda c: len(c.ekler))
+    # Sıra korunarak tekilleştirilir (küme sırası süreçten sürece değişir: "70i" bazen belirtme bazen iyelik
+    # çıkıyordu, karar 2026-12-09); eşitlikte iyelik belirtmeden önce (_siralama ile aynı gerekçe).
+    return sorted(dict.fromkeys(sonuc), key=lambda c: (len(c.ekler), BELIRTME in c.ek_turleri))
 
 
 def govde(kelime: str, sozluk: Container[str] = frozenset()) -> str:
