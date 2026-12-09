@@ -255,3 +255,26 @@ planı etkilenmiyordu (üç tohumda 381 komutun planı, seçenekleri, açıklana
 istemi 4 komutta değişiyor, kayıttan yeniden hesaplama bu istemleri bulamıyordu. Düzeltme `nlu/normalizer.py`
 (`_ascii_karsiliklari`, tam yazılış kontrolü bütün kümeye); test `tests/test_dondurma.py::test_cozumleme_tohumdan_bagimsiz`
 (eski kodda kalır, yenisinde geçer).
+
+### Aynı türden ikinci hata (2026-12-09)
+2026-12-09 kademeli ölçümünde 1 istem kayıtta bulunamadı: tur 1:35 ("… devam yüzdesi 70i geçen …"). Gövde ayırıcı,
+kesin sınırlı kelimede ("70i", "2024te") aynı uzunluktaki "belirtme" ve "iyelik" çözümlemelerini kümeden geçirip
+yalnız ek sayısına göre sıralıyordu; seçim tohuma bağlıydı (8 tohumdan 1'inde farklı). Düzeltme `nlu/stemmer.py`
+(`_sinirli_cozumle`: sıra korunarak tekilleştirme, eşitlikte iyelik); test
+`tests/test_stemmer.py::test_kesin_sinirli_cozumleme_karma_tohumundan_bagimsiz`. Kayıttaki istem yeni kodun
+istemiyle aynı çıktı: model yeniden çağrılmadı, yeniden hesaplamada kayıtta olmayan istem 0; sonuçlar değişmedi.
+Gerileme kontrolü (381 + tur 1 + kapsam + çoklu): fark yok.
+
+## Eğitimden ve doğrulamadan çıkarılan tablolar (karar 2026-12-09)
+Kilitli kümeyle olası çakışma, ihtiyaten: kilitli kümenin hangi tabloları kullandığını bilmiyoruz (dosyalar
+açılmadı). Bu yüzden kullanıcı güvenli yolu seçti; aşağıdaki tablolar ve geliştirme komutları LoRA eğitimine de,
+doğrulamasına da girmez:
+- sentetik_okul
+- sentetik_ik
+- ibb_rayli_sistem_2023
+- ibb_dogalgaz_aylik
+- ibb_muze_ziyaretci (yalnız doğrulamadaydı)
+
+Doğrulama: gerçek ayakkabı komutları (17) + sentetik sigorta hasar (100). Eksilen eğitim örnekleri kalan tablolara
+aynı oranla (yeni alan 200'e proje tablosu 82) yeniden üretildi (`eval/egitim/uretec.py: KILITLI_IHTIYAT`).
+Kuralların geliştirme ölçümü bu tabloları kullanmaya devam eder; yalnız modelin eğitim verisinden çıktılar.

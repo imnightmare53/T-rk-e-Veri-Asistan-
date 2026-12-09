@@ -141,3 +141,9 @@ atılanlardan sonra korunacak şekilde yeniden doldurulur.
 - Geliştirme komutları (elle + şablon) aynı yoldan eklenir. Doğrulama tabloları, kullanıcı komutları, tur 1, kapsam
   ve çoklu dosyası girmez.
 - Çıktı proje dışına yazılır: egitim.jsonl, dogrulama_sentetik.jsonl, rapor.txt.
+
+## Kilitli kümeyle olası çakışma (kullanıcı, 2026-12-09)
+İhtiyaten sentetik_okul, sentetik_ik, ibb_rayli_sistem_2023 ve ibb_dogalgaz_aylik eğitimden ve doğrulamadan
+çıktı; ibb_muze_ziyaretci doğrulamadan çıktı (DONDURMA.md). Alan ağırlığı yeni alan 200, proje tablosu 82
+oranında korunarak 2000'e tamamlandı. Geliştirme komutu 157 (önce 299), üretilmiş 1843. Doğrulama 117 örnek:
+17 gerçek ayakkabı komutu ve 100 sentetik sigorta hasar örneği.

@@ -30,7 +30,12 @@ from nlu.yerel_model import anilma_sirasi, hedef_metni, kisa_girdi, ret_metni
 from ortak.metin import ascii_katla
 
 KOK = Path(__file__).resolve().parents[2]
-YASAK_VERI = ("gorulmemis_ayakkabi", "ibb_muze_ziyaretci", "tur1/", "taze", "kilitli")
+# Kilitli kümeyle olası çakışma, ihtiyaten (kullanıcı kararı 2026-12-09): eğitimden ve doğrulamadan çıkar.
+KILITLI_IHTIYAT = ("sentetik_okul", "sentetik_ik", "ibb_rayli_sistem_2023", "ibb_dogalgaz_aylik")
+YASAK_VERI = ("gorulmemis_ayakkabi", "ibb_muze_ziyaretci", "tur1/", "taze", "kilitli") + KILITLI_IHTIYAT
+# Alan ağırlıkları (2026-12-09 ilk üretim): yeni alan 200, proje tablosu (2000 - 299 - 800) / 11 ≈ 82 örnek.
+# Tablo çıkınca eksilen örnekler kalan tablolara bu oranla dağılır.
+YENI_ALAN_AGIRLIGI, PROJE_TABLOSU_AGIRLIGI = 200, 82
 DOGRULAMA_TABLOLARI = ("egitim/sigorta_hasar.csv",)
 GELISTIRME = ("gelistirme_elle.jsonl", "gelistirme_sablon.jsonl")   # kullanıcı, tur 1, kapsam, çoklu girmez
 BUGUN = date(2026, 12, 6)
@@ -119,17 +124,6 @@ TABLOLAR = [
        "Cinsiyet": ("cinsiyet", "cinsiyete göre", "cinsiyeti", False),
        "Sigorta Türü": ("sigorta türü", "sigorta türlerine göre", "sigorta türü", False)},
       "Yatış Tarihi", False, {}, {"Klinik": ("kliniğin adında", ["Hastalıkları", "Cerrahi"])}),
-    T("sentetik_ik.xlsx", ("çalışan", "çalışanlar", "çalışanların", "çalışanlarda"),
-      {"BrutMaas": ("maaş", "maaşı", True), "PerformansPuani": ("performans puanı", "performans puanı", True),
-       "KullanilanIzinGun": ("kullanılan izin günü", "kullanılan izin günü", True)},
-      {"Departman": ("departman", "departmanlara göre", "departmanı", False),
-       "Unvan": ("unvan", "unvanlara göre", "unvanı", False), "Sehir": ("şehir", "şehirlere göre", "şehri", True)},
-      "IseGirisTarihi", False, {}, {"Unvan": ("unvanında", ["Uzman", "Müdür", "Yardımcısı"])}),
-    T("sentetik_okul.csv", ("öğrenci kaydı", "öğrenci kayıtları", "öğrencilerin", "öğrencilerde"),
-      {"vize_notu": ("vize notu", "vize notu", True), "final_notu": ("final notu", "final notu", True),
-       "devamsizlik_gun": ("devamsızlık günü", "devamsızlık günü", True)},
-      {"ders": ("ders", "derslere göre", "dersi", False), "sube": ("şube", "şubelere göre", "şubesi", False),
-       "cinsiyet": ("cinsiyet", "cinsiyete göre", "cinsiyeti", False)}),
     T("gorulmemis_emlak.csv", ("ilan", "ilanlar", "ilanların", "ilanlarda"),
       {"Fiyat (TL)": ("fiyat", "fiyatı", True), "Brüt m²": ("metrekare", "metrekaresi", True),
        "Bina Yaşı": ("bina yaşı", "bina yaşı", True)},
@@ -161,12 +155,6 @@ TABLOLAR = [
        "gaz_abone_sayisi": ("abone sayısı", "abone sayısı", False)},
       {"ilce": ("ilçe", "ilçelere göre", "ilçesi", True), "musteri_tipi": ("müşteri tipi", "müşteri tiplerine göre",
                                                                          "müşteri tipi", False)}),
-    T("ibb_dogalgaz_aylik.xlsx", ("kayıt", "kayıtlar", "kayıtların", "kayıtlarda"),
-      {"Dogalgaz Tüketim Miktarı (m3)": ("doğalgaz tüketimi", "doğalgaz tüketimi", False)},
-      {"İlçe": ("ilçe", "ilçelere göre", "ilçesi", True)}),
-    T("ibb_rayli_sistem_2023.csv", ("kayıt", "kayıtlar", "kayıtların", "kayıtlarda"),
-      {"passanger_cnt": ("yolcu sayısı", "yolcu sayısı", False), "passage_cnt": ("geçiş sayısı", "geçiş sayısı", False)},
-      {"line": ("hat", "hatlara göre", "hattı", False), "town": ("ilçe", "ilçelere göre", "ilçesi", True)}),
 ]
 
 
@@ -653,14 +641,16 @@ def main(argv: list[str] | None = None) -> int:
     n_gelistirme = len(egitim)
 
     # 2) üretilmiş örnekler: tür payına göre hedef sayılar, tablolar sırayla (yeni alanlar 200'er)
-    egitim_tablolari = [t for t in TABLOLAR if t.veri not in DOGRULAMA_TABLOLARI]
+    egitim_tablolari = [t for t in TABLOLAR if t.veri not in DOGRULAMA_TABLOLARI
+                        and not any(y in t.veri for y in YASAK_VERI)]
     yeni = [t for t in egitim_tablolari if t.veri.startswith("egitim/")]
     eski = [t for t in egitim_tablolari if not t.veri.startswith("egitim/")]
     n_uret = a.toplam - n_gelistirme
-    alan_hedef = {t.veri: 200 for t in yeni}
-    kalan = n_uret - sum(alan_hedef.values())
-    for i, t in enumerate(eski):
-        alan_hedef[t.veri] = kalan // len(eski) + (1 if i < kalan % len(eski) else 0)
+    agirlik = {t.veri: YENI_ALAN_AGIRLIGI if t in yeni else PROJE_TABLOSU_AGIRLIGI for t in egitim_tablolari}
+    toplam_agirlik = sum(agirlik.values())
+    alan_hedef = {v: int(n_uret * w / toplam_agirlik) for v, w in agirlik.items()}
+    for v in sorted(agirlik, key=lambda v: -((n_uret * agirlik[v] / toplam_agirlik) % 1))[:n_uret - sum(alan_hedef.values())]:
+        alan_hedef[v] += 1                         # yuvarlamadan kalan örnekler en büyük kesirlilere
     atilan, gorulen = Counter(), set()
     uretilen: list[tuple[Ornek, AnalizPlani | None]] = []
     plan_hedef = paylastir(egitim_tablolari, alan_hedef, n_uret, a.toplam)

@@ -130,6 +130,10 @@ def ara_kaydet(model, opt, klasor: Path, durum: dict) -> None:
     if klasor.exists():
         shutil.rmtree(klasor)
     gecici.rename(klasor)           # yarım kalmış yazım "son kayıt" sanılmasın
+    eskiler = sorted((k for k in klasor.parent.glob("adim_*") if k.name.split("_")[-1].isdigit()),
+                     key=lambda k: int(k.name.split("_")[-1]))
+    for k in eskiler[:-2]:          # son iki ara kayıt kalır (Drive alanı; biri bozulursa öbürü)
+        shutil.rmtree(k)
 
 
 def son_ara_kayit(cikti: Path) -> Path | None:
@@ -152,13 +156,17 @@ def main() -> int:
                    help="yerel: 6 GB, PLE ve ses/görüntü işlemcide; colab: hepsi ekran kartında (T4 15 GB)")
     p.add_argument("--hesap", choices=["bf16", "fp16"], default="bf16",
                    help="4 bit katmanların hesap türü; T4 bf16'yı yavaş taklit eder, sorun olursa fp16")
-    p.add_argument("--kayit-araligi", type=int, default=100, help="kaç adımda bir ara kayıt (+ doğrulama)")
+    p.add_argument("--kayit-araligi", type=int, default=100, help="kaç adımda bir ara kayıt (Drive)")
+    p.add_argument("--dogrulama-araligi", type=int, default=None,
+                   help="kaç adımda bir doğrulama (varsayılan: --kayit-araligi); son adımda her zaman yapılır")
+    p.add_argument("--sure-olcum", type=int, default=10, help="bu kadar adımdan sonra adım başı süre ve tahmin yazılır")
     p.add_argument("--devam", action="store_true", help="<cikti>/ara/ içindeki son ara kayıttan sür")
     p.add_argument("--dogrulama", type=Path, help="lora_veri.py --dogrulama satırları")
     p.add_argument("--kod", type=Path, help="proje kodunun klasörü (data/, nlu/, ortak/, eval/): doğrulama için")
     p.add_argument("--veri-klasoru", type=Path, help="doğrulama tablolarının klasörü")
     p.add_argument("--toplu", type=int, default=8, help="doğrulamada aynı anda üretilen örnek")
     a = p.parse_args()
+    a.dogrulama_araligi = a.dogrulama_araligi or a.kayit_araligi
     if a.dogrulama and not (a.kod and a.veri_klasoru):
         p.error("--dogrulama için --kod ve --veri-klasoru gerekli")
     a.cikti.mkdir(parents=True, exist_ok=True)
@@ -250,8 +258,19 @@ def main() -> int:
               f"{torch.cuda.max_memory_allocated() / 2**30:.2f} GB", flush=True)
 
         n = adim + 1
-        if n % a.kayit_araligi == 0 or n == a.adim:
-            if dogrulama:
+        if n - bas_adim == a.sure_olcum and n < a.adim:
+            adim_sn = (time.time() - t1 - dogrulama_sn) / a.sure_olcum
+            kalan = a.adim - n
+            n_dog = sum(1 for k in range(n + 1, a.adim + 1) if k % a.dogrulama_araligi == 0 or k == a.adim)
+            print(f"SÜRE: adım başına {adim_sn:.1f} sn (ilk {a.sure_olcum} adımın ortalaması). Tahmini toplam eğitim "
+                  f"süresi {a.adim} adım için {a.adim * adim_sn / 3600:.1f} saat; kalan {kalan} adım "
+                  f"{kalan * adim_sn / 3600:.1f} saat. Üstüne {n_dog} doğrulama gelir (ilki bitince süresi yazılır). "
+                  f"Doğrulamalar hariç tahmini bitiş: "
+                  f"{time.strftime('%H:%M', time.localtime(time.time() + kalan * adim_sn))} (Colab saati, UTC).",
+                  flush=True)
+        dogrulama_zamani = n % a.dogrulama_araligi == 0 or n == a.adim
+        if n % a.kayit_araligi == 0 or dogrulama_zamani:
+            if dogrulama and dogrulama_zamani:
                 ozet, ayrinti, sure = dogrula(model, tok, dogrulama, tablolar, a.toplu)
                 dogrulama_sn += sure
                 gecmis.append({"adim": n, **ozet, "sure_sn": round(sure)})
