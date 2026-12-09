@@ -27,7 +27,7 @@ from nlu.explain import acikla
 from nlu.planner import PlanSonucu, Secenek
 from nlu.schema import AnalizPlani, Islem
 from nlu.validator import denetle
-from nlu.yerlesme import yerlesmeyenler
+from nlu.yerlesme import bilinmeyen_uyarisi, yerlesmeyenler
 from ortak.metin import ascii_katla, tr_kucuk_harf
 
 if TYPE_CHECKING:
@@ -157,6 +157,13 @@ class KademeliPlanlayici:
         plan = bicim_duzelt(cevap.plan, anilma_sirasi(self.pl, komut), self.pl.tarih_sutunlari)
         plan = self.pl._bitir(plan, None)
         elenme = elenme_nedenleri(self.pl, kural, plan, komut, self.ayar)
+        bilinmeyen = bilinmeyen_uyarisi(kural.adimlar.get("bilinmeyen", []))
+        if bilinmeyen and kural.plan is not None and ({"ayni_plan", "tablo_ayni"} & set(elenme)):
+            # Model eşdeğer planı (aynı plan ya da aynı sonuç tablosu) bulduysa bilinmeyen kelime planı
+            # etkilememiştir: uyarı kalkar (karar 2026-12-09, seçenek b). Farklıysa ya da model yoksa kalır.
+            kural.plan.uyarilar = [u for u in kural.plan.uyarilar if u != bilinmeyen]
+        elif bilinmeyen and bilinmeyen not in plan.uyarilar:
+            plan.uyarilar.append(bilinmeyen)          # model planı ilk ya da seçenek olursa uyarıyı o da taşır
         if elenme:
             kural.adimlar["kademe"] = Kademe("model_ayni" if elenme == ["ayni_plan"] else "model_elendi",
                                              ", ".join(elenme), cevap, elenme)

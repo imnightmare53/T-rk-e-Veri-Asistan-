@@ -429,6 +429,22 @@ Türkçe açıklama → sonuç tablosu; grafik türü seçiliyor ama çizilmiyor
              hata, ayrı düzeltilmeli.
          - 381, tur 1 ve kapsam'da (yalnız kurallar) değişen komut 0.
        - Tam bölücü sonraya kaldı; bu sınır tespitini (`sinir`, `metni_bol`) kullanacak.
+       - Rapor notu: 10/10 ve 0/10 geliştirme kümesinin sonucudur. "olanı / hangisi" kuralı tur 1:15'teki bir
+         yanlış alarmdan sonra eklendi.
+     - **YAPILDI (2026-12-09): bilinmeyen kelime uyarısı, seçenek (b).**
+       - Bilinmeyen kelime yüzünden model çağrıldı ve modelin planı eşdeğer çıktıysa uyarı kalkar. Eşdeğer: aynı
+         plan ya da aynı sonuç tablosu (`ayni_plan` / `tablo_ayni`). Plan farklıysa ya da model yoksa uyarı kalır;
+         modelin planı ilk ya da seçenek olunca uyarıyı o da taşır.
+       - (a) reddedildi: satırı anlatan adların listesi veri setine bağlı olur, görülmemiş veride çalışmaz.
+       - Metinler ayrıldı:
+         - Yerleşmeyen parça: "Uygulayamadım: '…' (neden)."
+         - Bilinmeyen kelime: "Tanımadığım kelime: '…'. Sonuç bu kelime dikkate alınmadan hesaplandı."
+       - Ölçüm, kayıtlı model planlarıyla (Gemma yeniden çalışmadı):
+         - 381: doğru plandaki 50 uyarının 39'u kalktı; yanlış plandaki 10 uyarının 10'u korundu.
+         - tur 1: doğru plandaki 3 uyarının 3'ü kalktı; yanlış plandaki 27 uyarının 22'si korundu.
+         - tur 1'de 5 uyarı kaybı: model de aynı yanlış planı buldu (23, 34, 38, 65, anlamamalı 53). Bunlar artık
+           sessiz yanlış; ölçütün bilinen bedeli.
+         - İlk plan doğruluğu değişmedi.
 5. Dönem sonu: **kilitli küme bir kez açılır** (`kilitli_plan.csv` doldurulmuş olmalı), sonuç rapora girer.
    2. dönem için yeni bir kilitli küme yazılır.
 

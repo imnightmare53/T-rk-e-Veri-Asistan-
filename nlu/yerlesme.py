@@ -153,10 +153,27 @@ def _islem_baska_yerde(plan: AnalizPlani, islem: Islem) -> bool:
     return islem is Islem.TOPLAM and (plan.pay is not None or plan.islem is Islem.SAYIM)
 
 
-def uyari_metni(yerlesmeyen: list[Yerlesmeyen], aciklanamayan: list[str]) -> str | None:
-    """Kısmi cevap uyarısı: "Şu kısmı uygulayamadım: ..." (boşsa None)."""
-    parcalar = [f"'{y.ifade}' ({y.neden})" for y in yerlesmeyen]
-    parcalar += [f"'{k}' (tabloya bağlanamadı)" for k in aciklanamayan]
-    if not parcalar:
+YERLESMEYEN_ONEKI = "Uygulayamadım: "
+BILINMEYEN_ONEKI = "Tanımadığım kelime"
+
+
+def yerlesmeyen_uyarisi(yerlesmeyen: list[Yerlesmeyen]) -> str | None:
+    """Tanınıp plana yerleşmeyen parça: "Uygulayamadım: '…' (neden)." (boşsa None; karar 2026-12-09)."""
+    if not yerlesmeyen:
         return None
-    return "Şu kısmı uygulayamadım: " + "; ".join(parcalar) + ". Sonuç bu kısım olmadan hesaplandı."
+    return YERLESMEYEN_ONEKI + "; ".join(f"'{y.ifade}' ({y.neden})" for y in yerlesmeyen) + "."
+
+
+def bilinmeyen_uyarisi(bilinmeyen: list[str]) -> str | None:
+    """Tabloya bağlanamayan kelime. Kademeli yolda model aynı (eşdeğer) planı bulursa kaldırılır: kelime planı
+    etkilememiştir (karar 2026-12-09, seçenek b)."""
+    if not bilinmeyen:
+        return None
+    kelimeler = ", ".join(f"'{k}'" for k in bilinmeyen)
+    if len(bilinmeyen) == 1:
+        return f"{BILINMEYEN_ONEKI}: {kelimeler}. Sonuç bu kelime dikkate alınmadan hesaplandı."
+    return f"{BILINMEYEN_ONEKI}ler: {kelimeler}. Sonuç bu kelimeler dikkate alınmadan hesaplandı."
+
+
+def kismi_uyari_mi(u: str) -> bool:
+    return u.startswith(YERLESMEYEN_ONEKI) or u.startswith(BILINMEYEN_ONEKI)

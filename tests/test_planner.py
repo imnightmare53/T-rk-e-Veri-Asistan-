@@ -512,7 +512,7 @@ def test_yuzde_reddedilmez_modele_gider(satis):
     from nlu.kademeli import modele_gider
     s = satis.planla("Ankara'daki satışların yüzdesi")
     assert s.plan is not None and modele_gider(s)
-    assert any("Şu kısmı uygulayamadım: 'yüzdesi'" in u for u in s.plan.uyarilar)
+    assert any(u.startswith("Uygulayamadım: 'yüzdesi'") for u in s.plan.uyarilar)
 
 
 def test_toplam_kac_sayimdir(satis):

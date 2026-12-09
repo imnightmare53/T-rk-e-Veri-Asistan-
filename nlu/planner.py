@@ -28,7 +28,8 @@ from nlu.aciklama import aciklanamayan
 from nlu.iki_istek import UYARI as IKI_ISTEK_UYARISI
 from nlu.iki_istek import metni_bol as iki_istek_bol
 from nlu.iki_istek import sinir as iki_istek_siniri
-from nlu.yerlesme import kapsananlar, uyari_metni, yerlesmeyenler
+from nlu.yerlesme import (bilinmeyen_uyarisi, kapsananlar, kismi_uyari_mi, yerlesmeyen_uyarisi,
+                          yerlesmeyenler)
 from nlu.case_roles import (
     BOYUT, DEGER_FILTRESI, KARSILASTIRMA, OLCU, PERIYOT_ROLU, ZAMAN_FILTRESI, RolIpucu,
     olcu_sutunlari, rolleri_cikar,
@@ -280,9 +281,9 @@ class Planlayici:
             kelimeler = ", ".join(f"'{k}'" for k in bilinmeyen)
             return self._kismen(sonuc_plan, " ".join(bilinmeyen),
                                 f"{kelimeler} kelimelerini tabloya bağlayamadım", adimlar)
-        uyari = uyari_metni(adimlar["yerlesmeyen"], bilinmeyen)
-        if uyari:
-            sonuc_plan.uyarilar.append(uyari)
+        for uyari in (yerlesmeyen_uyarisi(adimlar["yerlesmeyen"]), bilinmeyen_uyarisi(bilinmeyen)):
+            if uyari:
+                sonuc_plan.uyarilar.append(uyari)
         return PlanSonucu(sonuc_plan, acikla(sonuc_plan), alternatifler, adimlar=adimlar, gorunumler=gorunumler)
 
     def _iki_istek(self, ilk: str, ikinci: str) -> PlanSonucu:
@@ -309,7 +310,7 @@ class Planlayici:
         if len(parcalar) <= esik:
             return sonuc
         kural_plani = sonuc.plan
-        kural_plani.uyarilar = [u for u in kural_plani.uyarilar if not u.startswith("Şu kısmı uygulayamadım")]
+        kural_plani.uyarilar = [u for u in kural_plani.uyarilar if not kismi_uyari_mi(u)]
         return self._kismen(kural_plani, " ".join(parcalar),
                             ", ".join(f"'{k}'" for k in parcalar) + " kısımlarını uygulayamadım", a)
 

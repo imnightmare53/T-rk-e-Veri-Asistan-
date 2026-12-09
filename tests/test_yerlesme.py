@@ -38,7 +38,7 @@ def test_yerlesmeyen_parca_modele_gider_ve_uyarilir(satis, komut, ifade):
     s = satis.planla(komut)
     assert ifade in _ifadeler(s)
     assert ifade in s.aciklanamayan and modele_gider(s)
-    assert any(u.startswith("Şu kısmı uygulayamadım") and f"'{ifade}'" in u for u in s.plan.uyarilar)
+    assert any(u.startswith("Uygulayamadım") and f"'{ifade}'" in u for u in s.plan.uyarilar)
 
 
 @pytest.mark.parametrize("komut", [
@@ -64,7 +64,7 @@ def test_sutun_adindaki_oran_kelimesi_pay_sayilmaz():
 
 def test_bilinmeyen_kelime_de_sessiz_atlanmaz(satis):
     s = satis.planla("fiyat ve adet ortalaması")
-    assert any("'fiyat' (tabloya bağlanamadı)" in u for u in s.plan.uyarilar)
+    assert "Tanımadığım kelime: 'fiyat'. Sonuç bu kelime dikkate alınmadan hesaplandı." in s.plan.uyarilar
 
 
 class _Model:
@@ -92,7 +92,7 @@ def test_model_de_yerlestiremezse_kismi_cevap_uyariyla():
     m = _Model({"islem": "toplam", "olcu": "Satış Tutarı", "boyut": "Bölge"})     # pazartesi yine yok
     s = KademeliPlanlayici(pl, m).planla("pazartesi günleri toplam satış")
     assert s.adimlar["kademe"].yol != "model_ilk"
-    assert s.plan.boyut is None and any("uygulayamadım" in u for u in s.plan.uyarilar)
+    assert s.plan.boyut is None and any(u.startswith("Uygulayamadım") for u in s.plan.uyarilar)
 
 
 # --- eşik ayrımı (karar 2026-12-09): eşiğe yalnız bilinmeyen kelimeler sayılır ----------------------------------
@@ -124,3 +124,23 @@ def test_model_yerlestirirse_esik_asilmaz(sosyal):
     m = _Model({"islem": "ortalama", "olcu": olcu, "filtreler": [{"sutun": "Academic_Performance_GPA", "op": ">", "deger": 3}]})
     s = KademeliPlanlayici(sosyal, m).planla(KOMUT_47)
     assert s.adimlar["kademe"].yol == "model_ilk" and s.plan is not None and s.plan.olcu == olcu
+
+
+# --- bilinmeyen kelime uyarısı (karar 2026-12-09, seçenek b) ------------------------------------------------------
+def test_model_ayni_plani_bulursa_bilinmeyen_uyarisi_kalkar():
+    pl = _pl("satis.csv")
+    kural = pl.planla("şehirlere göre toplam sepet tutarı")
+    assert any(u.startswith("Tanımadığım kelime") for u in kural.plan.uyarilar)
+    m = _Model(kural.plan.to_dict())                                          # model aynı planı buluyor
+    s = KademeliPlanlayici(pl, m).planla("şehirlere göre toplam sepet tutarı")
+    assert m.cagri == 1 and s.adimlar["kademe"].yol == "model_ayni"
+    assert not any(u.startswith("Tanımadığım kelime") for u in s.plan.uyarilar)
+
+
+def test_model_farkli_plan_bulursa_bilinmeyen_uyarisi_kalir():
+    pl = _pl("satis.csv")
+    m = _Model({"islem": "ortalama", "olcu": "Satış Adedi", "boyut": "Bölge"})
+    s = KademeliPlanlayici(pl, m).planla("şehirlere göre toplam sepet tutarı")
+    assert s.adimlar["kademe"].yol != "model_ayni"
+    assert any(u.startswith("Tanımadığım kelime") for u in s.plan.uyarilar)
+    assert all(any(u.startswith("Tanımadığım kelime") for u in a.plan.uyarilar) for a in s.alternatifler[:1])
