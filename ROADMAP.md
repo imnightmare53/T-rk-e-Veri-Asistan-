@@ -262,6 +262,16 @@ Türkçe açıklama → sonuç tablosu; grafik türü seçiliyor ama çizilmiyor
        komutları da eğitime girmez); `sentetik_okul.csv` eğitimde kalır. Sentetik tabloların bir kısmı da yalnız doğrulamadadır (sentetik
        doğrulama). En iyi ara kayıt iki kümenin yürütme doğruluğunun ortalamasıyla seçilir; iki küme ayrı
        raporlanır.
+     - **Üreteç alan kuralı (karar 2026-12-09):**
+       - Taze veri setlerinin alanları eğitim verisinde hiç kullanılmaz: elektrikli araç şarjı, kültür-sanat
+         etkinlikleri, hava kalitesi, hal fiyatları.
+       - Doğrulama kümesinin alanları da eğitime girmez: ayakkabı satışı, müze ziyaretçi.
+       - Gerekçe: projenin ana iddiası, sistemin görmediği bir veri setini Türkçe komutla birlikte anlamasıdır.
+       - Tablo ve alan listesi tasarımdan önce kullanıcıya verilir; kilitli kümeyle çakışmayı kullanıcı
+         denetler.
+       - Üreteç `SEMA.md`'deki şemayı ve gelenekleri (döngüsel zaman yalnız açık işaretle, kısa filtre
+         yazımları) izler.
+       - Her örneğin planı yürütücüde çalıştırılır; hata ya da boş sonuç veren örnek atılır.
      - **381 üzerindeki eğitim sonrası sonuç "iyileşme" sayılmaz:** geliştirme komutlarının çoğu (elle + şablon)
        eğitim verisindedir; modelin bunları doğru çözmesi ezber olabilir. Eğitimin etkisinin kanıtı yalnız
        `taze_tur2_yz` önce/sonra ölçümü ve dönem sonundaki kilitli kümedir; doğrulama kümesi ara kayıt seçiminde
