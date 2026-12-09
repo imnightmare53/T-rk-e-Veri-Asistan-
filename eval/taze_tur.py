@@ -160,12 +160,13 @@ class Olcum:
         return sonuc
 
     def yalniz_model(self) -> list[Sonuc]:
-        from nlu.yerel_model import cevap_semasi, zengin_girdi
+        from nlu.yerel_model import cevap_semasi, istem_sec
         c = self.calistirici()
+        girdi = istem_sec(self.model)        # LoRA'lı kayıtta kısa istem (eğitimdeki gibi), değilse uzun (zengin)
         sonuc = []
         for o in self.ornekler:
             pl = c.planlayici(o.veri)
-            cevap = self.model.plan_uret(zengin_girdi(pl, o.komut, o.veri), cevap_semasi(pl))
+            cevap = self.model.plan_uret(girdi(pl, o.komut, o.veri), cevap_semasi(pl))
             sonuc.append(Sonuc(model_plani(pl, o.komut, cevap), yol="model", ek={"hata": cevap.hata}))
         return sonuc
 
@@ -269,8 +270,8 @@ def kaydi_oku(yol: Path) -> dict[str, dict]:
 class KaydedenModel(KayitliModel):
     """Canlı model; her yeni cevabı hemen kayıt dosyasına ekler (yarıda kalırsa sürer)."""
 
-    def __init__(self, ic, kayit: dict, yol: Path) -> None:
-        super().__init__(ic, kayit)
+    def __init__(self, ic, kayit: dict, yol: Path, lora: bool | None = None) -> None:
+        super().__init__(ic, kayit, lora)
         self.yol, self.yeni = yol, 0
 
     def plan_uret(self, mesajlar, sema):
@@ -289,8 +290,8 @@ class KaydedenModel(KayitliModel):
 class SayanModel(KayitliModel):
     """Yalnız kayıttan; kayıtta olmayan istemleri sayar."""
 
-    def __init__(self, kayit: dict) -> None:
-        super().__init__(None, kayit)
+    def __init__(self, kayit: dict, lora: bool = False) -> None:
+        super().__init__(None, kayit, lora)
         self.eksik: set[str] = set()
 
     def plan_uret(self, mesajlar, sema):
@@ -325,9 +326,9 @@ def veri_dili(profil) -> str:
     return "Türkçe sütunlu" if sum(map(turkce_ad_mi, adlar)) * 2 > len(adlar) else "İngilizce/kısaltmalı sütunlu"
 
 
-def calistir_asamasi(ornekler: list[Ornek], kayit_yolu: Path, bugun: date) -> None:
+def calistir_asamasi(ornekler: list[Ornek], kayit_yolu: Path, bugun: date, lora: bool) -> None:
     from nlu.yerel_model import YerelModel
-    m = KaydedenModel(YerelModel(zaman_asimi=120), kaydi_oku(kayit_yolu), kayit_yolu)
+    m = KaydedenModel(YerelModel(zaman_asimi=120), kaydi_oku(kayit_yolu), kayit_yolu, lora)
     anlamlandirma_uret(sorted({x.veri for x in ornekler}))
     o = Olcum(ornekler, m, bugun)
     print("1/4 yalnız model (bütün komutlar)", file=sys.stderr, flush=True)
@@ -347,8 +348,8 @@ def calistir_asamasi(ornekler: list[Ornek], kayit_yolu: Path, bugun: date) -> No
 
 
 def hesapla(ornekler: list[Ornek], kayit: dict, bugun: date,
-            diller: dict[str, str] | None = None) -> tuple[str, list[dict]]:
-    m = SayanModel(kayit)
+            diller: dict[str, str] | None = None, lora: bool = False) -> tuple[str, list[dict]]:
+    m = SayanModel(kayit, lora)
     o = Olcum(ornekler, m, bugun)
     s = {"yalnız kural": o.kural(), "yalnız model (zengin girdi)": o.yalniz_model()}
     s["**kademeli (ana)**"] = o.kademeli()
@@ -367,7 +368,10 @@ def hesapla(ornekler: list[Ornek], kayit: dict, bugun: date,
     bas = [f"# Taze tur ölçümü · {len(ornekler)} komut (cevaplanmalı {n_cev}, anlamamalı {len(ornekler) - n_cev})"
            f" · {len({x.veri for x in ornekler})} veri dosyası",
            f"Model kaydı: {len(kayit)} istem; kayıtta olmayan istem: **{len(m.eksik)}** (0 olmalı); yalnız modelde "
-           f"cevapsız/hatalı: {sum(bool(x.ek.get('hata')) for x in model_cevaplari)}.",
+           f"cevapsız/hatalı: {sum(bool(x.ek.get('hata')) and not x.ek['hata'].startswith('ret:') for x in model_cevaplari)}"
+           f", modelin reddi: {sum(x.ek.get('hata', '').startswith('ret:') for x in model_cevaplari)}.",
+           "Model istemi: " + ("**kısa** (LoRA adaptörü yüklü; eğitimdeki istem)" if lora else "uzun (zengin girdi)")
+           + ".",
            "Ana satır: kademeli, önce kural, denetimler açık, eşik ≤3, anlam kapalı. \"İlk 2'de doğru\" kullanıcının "
            "doğru seçeneği seçtiğini varsayar.", "",
            "## Ana satırlar", satir_tablosu({k: metrikler(ornekler, v) for k, v in s.items()}), ""]
@@ -441,13 +445,23 @@ def main(argv: list[str] | None = None) -> int:
     kayitli_gun.write_text(bugun.isoformat(), encoding="utf-8")
     ornekler = [o for d in a.dosyalar for o in ornekleri_oku(d)]
     kayit_yolu = a.klasor / "model_kaydi.jsonl"
+    istem_dosyasi = a.klasor / "istem.txt"             # kısa (LoRA) | uzun; yoksa uzun (eski kayıtlar)
+    kayitli_istem = istem_dosyasi.read_text().strip() if istem_dosyasi.exists() else None
     if a.calistir:
-        calistir_asamasi(ornekler, kayit_yolu, bugun)
+        from nlu.yerel_model import YerelModel
+        istem = "kisa" if YerelModel().lora_yuklu() else "uzun"
+        if kayit_yolu.exists() and (kayitli_istem or "uzun") != istem:
+            print(f"Bu klasörün kaydı '{kayitli_istem or 'uzun'}' istemle; sunucu şimdi '{istem}' istem gerektiriyor. "
+                  "Yeni klasör kullanın.", file=sys.stderr)
+            return 2
+        istem_dosyasi.write_text(istem, encoding="utf-8")
+        kayitli_istem = istem
+        calistir_asamasi(ornekler, kayit_yolu, bugun, istem == "kisa")
     diller = json.loads(DILLER.read_text(encoding="utf-8"))   # açık dil etiketleri (dosya adı -> etiket)
     dil_yolu = a.dosyalar[0].with_name(a.dosyalar[0].stem + "_dil.json")   # {"veri": "Türkçe sütunlu" | ...}
     if dil_yolu.exists():
         diller |= json.loads(dil_yolu.read_text(encoding="utf-8"))
-    metin, komutlar = hesapla(ornekler, kaydi_oku(kayit_yolu), bugun, diller)
+    metin, komutlar = hesapla(ornekler, kaydi_oku(kayit_yolu), bugun, diller, kayitli_istem == "kisa")
     (a.klasor / "ozet.md").write_text(metin + "\n", encoding="utf-8")
     with (a.klasor / "komutlar.jsonl").open("w", encoding="utf-8") as f:
         for k in komutlar:

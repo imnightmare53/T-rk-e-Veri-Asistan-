@@ -55,8 +55,15 @@ def istem_ozeti(mesajlar: list[dict]) -> str:
 class KayitliModel:
     """Modeli sarar: aynı istem bir kez sorulur. ic None ise yalnız kayıttan cevap verir."""
 
-    def __init__(self, ic=None, kayit: dict[str, dict] | None = None) -> None:
-        self.ic, self.kayit = ic, dict(kayit or {})
+    def __init__(self, ic=None, kayit: dict[str, dict] | None = None, lora: bool | None = None) -> None:
+        self.ic, self.kayit, self.lora = ic, dict(kayit or {}), lora
+
+    def lora_yuklu(self) -> bool:
+        """istem_sec() için: verilmişse kaydın istem türü (kayıttan okurken), yoksa iç modelin cevabı."""
+        if self.lora is not None:
+            return self.lora
+        f = getattr(self.ic, "lora_yuklu", None)
+        return bool(f()) if f else False
 
     def plan_uret(self, mesajlar: list[dict], sema: dict):
         from nlu.yerel_model import ModelCevabi

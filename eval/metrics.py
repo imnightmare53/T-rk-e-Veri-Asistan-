@@ -116,7 +116,8 @@ def _filtreler(p: AnalizPlani, filtreler=None) -> frozenset:
         if f.op in ("icerir", "icermez"):                 # yürütücü gibi Türkçe karaktersiz karşılaştırır
             deger = tuple(sorted(ascii_katla(str(x)) for x in (f.deger if isinstance(f.deger, list) else [f.deger])))
         if f.op in ("in", "not in", "gun_in", "ay_in", "yil_in"):
-            deger = tuple(sorted(deger, key=str))
+            # model tek değer ya da null yazabilir (2026-12-09, LoRA: 'not in' + null kademeliyi çökertti)
+            deger = tuple(sorted(deger if isinstance(deger, (list, tuple)) else [deger], key=str))
         sonuc.add((f.sutun, f.op, deger))
     return frozenset(sonuc)
 
