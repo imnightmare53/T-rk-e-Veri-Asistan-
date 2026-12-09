@@ -267,6 +267,7 @@ Türkçe açıklama → sonuç tablosu; grafik türü seçiliyor ama çizilmiyor
          etkinlikleri, hava kalitesi, hal fiyatları.
        - Doğrulama kümesinin alanları da eğitime girmez: ayakkabı satışı, müze ziyaretçi.
        - Gerekçe: projenin ana iddiası, sistemin görmediği bir veri setini Türkçe komutla birlikte anlamasıdır.
+       - Tasarım: `eval/egitim/URETEC_TASARIM.md`. Kilitli tablo listesi ve sütun onayı gelmeden üretime başlanmaz.
        - Tablo ve alan listesi tasarımdan önce kullanıcıya verilir; kilitli kümeyle çakışmayı kullanıcı
          denetler.
        - Üreteç `SEMA.md`'deki şemayı ve gelenekleri (döngüsel zaman yalnız açık işaretle, kısa filtre
