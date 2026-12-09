@@ -135,6 +135,7 @@ def test_model_ayni_plani_bulursa_bilinmeyen_uyarisi_kalkar():
     s = KademeliPlanlayici(pl, m).planla("şehirlere göre toplam sepet tutarı")
     assert m.cagri == 1 and s.adimlar["kademe"].yol == "model_ayni"
     assert not any(u.startswith("Tanımadığım kelime") for u in s.plan.uyarilar)
+    assert s.notlar == ["Tanımadığım kelime: 'sepet'. Sonuç bu kelime dikkate alınmadan hesaplandı."]   # bilgi kalır
 
 
 def test_model_farkli_plan_bulursa_bilinmeyen_uyarisi_kalir():

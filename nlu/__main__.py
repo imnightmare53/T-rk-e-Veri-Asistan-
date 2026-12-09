@@ -136,6 +136,8 @@ def _isle(komut: str, planlayici, kismi_goster: bool = False):
             print(f"  {i}. {s.etiket}: {s.aciklama}")
         print("  (seçmek için numarasını yazın)")
     _plani_calistir(plan, planlayici.profil.df)
+    for n in sonuc.notlar:
+        print("[Not]", n)
     for i, s in enumerate(sonuc.gorunumler, len(sonuc.alternatifler) + 1):
         print(f"[{i}] {s.etiket}")
     return sonuc

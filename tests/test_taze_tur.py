@@ -18,3 +18,14 @@ def test_uc_sinif_on_kaydi():
     assert sinif(an, Sonuc(None)) == "dogru"
     assert sinif(an, Sonuc(p("liste"), uyarili=True)) == "uyarili"
     assert sinif(an, Sonuc(p("liste"))) == "sessiz_yanlis"
+
+
+def test_suzgecli_ve_suzgecsiz_sinif():
+    from eval.metrics import Ornek
+    from eval.taze_tur import Sonuc, sinif
+    from nlu.schema import AnalizPlani
+    p = lambda islem: AnalizPlani.from_dict({"islem": islem, "olcu": None, "olcu2": None, "boyut": None, "zaman": None,
+                                             "filtreler": [], "siralama": None})
+    o = Ornek.from_dict({"veri": "v.csv", "komut": "k", "beklenen_plan": p("sayim").to_dict()})
+    s = Sonuc(p("liste"), notlu=True)                  # model de aynı yanlış planı buldu: not
+    assert sinif(o, s) == "sessiz_yanlis" and sinif(o, s, suzgecsiz=True) == "uyarili"

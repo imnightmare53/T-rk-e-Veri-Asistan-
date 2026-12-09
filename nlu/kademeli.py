@@ -160,8 +160,10 @@ class KademeliPlanlayici:
         bilinmeyen = bilinmeyen_uyarisi(kural.adimlar.get("bilinmeyen", []))
         if bilinmeyen and kural.plan is not None and ({"ayni_plan", "tablo_ayni"} & set(elenme)):
             # Model eşdeğer planı (aynı plan ya da aynı sonuç tablosu) bulduysa bilinmeyen kelime planı
-            # etkilememiştir: uyarı kalkar (karar 2026-12-09, seçenek b). Farklıysa ya da model yoksa kalır.
+            # etkilememiştir: uyarı değil, sonucun altında not olur (karar 2026-12-09, seçenek b; bilgi
+            # kaybolmaz). Farklıysa ya da model yoksa uyarı kalır.
             kural.plan.uyarilar = [u for u in kural.plan.uyarilar if u != bilinmeyen]
+            kural.notlar.append(bilinmeyen)
         elif bilinmeyen and bilinmeyen not in plan.uyarilar:
             plan.uyarilar.append(bilinmeyen)          # model planı ilk ya da seçenek olursa uyarıyı o da taşır
         if elenme:

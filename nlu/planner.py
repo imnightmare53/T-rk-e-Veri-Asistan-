@@ -138,6 +138,8 @@ class PlanSonucu:
     gorunumler: list[Secenek] = field(default_factory=list)   # sonucun altında tek tıklık başka görünüm; soru
                                             # değildir ("Satır sayısına göre gör"; karar 2026-12-07, Karar 1b)
     adimlar: dict[str, Any] = field(default_factory=dict)   # ara sonuçlar (CLI ve hata analizi)
+    notlar: list[str] = field(default_factory=list)   # sonucun altında küçük not; uyarı değildir, ölçümde uyarı
+                                                      # sayılmaz (ör. model aynı planı bulunca "Tanımadığım kelime")
 
     @property
     def aciklanamayan(self) -> list[str]:

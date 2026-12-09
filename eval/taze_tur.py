@@ -31,7 +31,7 @@ from __future__ import annotations
 import argparse
 import json
 import sys
-from dataclasses import dataclass, field
+from dataclasses import replace, dataclass, field
 from datetime import date
 from pathlib import Path
 
@@ -63,13 +63,14 @@ class Sonuc:
     yol: str = ""
     ek: dict = field(default_factory=dict)
     uyarili: bool = False                  # kısmi cevap uyarısı ya da "kısmen anlaşıldı" (sessiz değil)
+    notlu: bool = False                    # süzgeçle uyarıdan nota inen "Tanımadığım kelime" (süzgeçsiz sayımda uyarı)
 
 
 def _sonuc(s: PlanSonucu) -> Sonuc:
     sec = s.alternatifler + s.gorunumler
     k = s.adimlar.get("kademe")
     return Sonuc(s.plan, sec[0].plan if sec else None, bool(s.alternatifler), k.yol if k else "",
-                 uyarili=kismi_cevap(s))
+                 uyarili=kismi_cevap(s), notlu=bool(s.notlar))
 
 
 def kismi_cevap(s: PlanSonucu) -> bool:
@@ -83,12 +84,15 @@ def kismi_cevap(s: PlanSonucu) -> bool:
     return any(kismi_uyari_mi(u) or u.startswith(ayri) for u in s.plan.uyarilar)
 
 
-def sinif(o: Ornek, s: Sonuc) -> str:
+def sinif(o: Ornek, s: Sonuc, suzgecsiz: bool = False) -> str:
     """Ön kayıt (karar 2026-12-09), birincil ölçütün yanında: doğru | uyarılı | sessiz_yanlis.
     Cevaplanabilir: ilk plan doğruysa doğru (birincil ölçütle aynı); değilse kullanıcı bir eksiklik işareti
     görüyorsa (kısmi cevap uyarısı, "kısmen anlaşıldı", "anlayamadım", seçenekli soru) uyarılı; hiçbiri yoksa sessiz
     yanlış. Anlamamalı: ret doğru (birincil ölçütle aynı); cevap verilmiş ama uyarılı ya da soruluysa uyarılı;
-    düz cevapsa sessiz yanlış."""
+    düz cevapsa sessiz yanlış. Süzgeçli (ana): sonucun altındaki not uyarı sayılmaz; süzgeçsiz: sayılır (model
+    aynı planı bulmasaydı uyarı olurdu). İkisi de raporlanır (ön kayıt 2026-12-09)."""
+    if suzgecsiz and s.notlu:
+        s = replace(s, uyarili=True)
     if o.anlamamali:
         if s.plan is None and not s.soru:
             return "dogru"
@@ -197,9 +201,11 @@ def gereksiz_soru(o: Ornek, s: Sonuc) -> bool:
 
 def metrikler(ornekler: list[Ornek], sonuclar: list[Sonuc]) -> dict:
     m = {"n": 0, "ilk": 0, "ilk2": 0, "soru": 0, "gereksiz": 0, "cevap": 0, "cevap_dogru": 0, "an": 0,
-         "an_red": 0, "yanlis": 0, "red": 0, "an_cevap": 0, "dogru": 0, "uyarili": 0, "sessiz_yanlis": 0}
+         "an_red": 0, "yanlis": 0, "red": 0, "an_cevap": 0, "dogru": 0, "uyarili": 0, "sessiz_yanlis": 0,
+         "suzgecsiz_dogru": 0, "suzgecsiz_uyarili": 0, "suzgecsiz_sessiz_yanlis": 0}
     for o, s in zip(ornekler, sonuclar):
         m[sinif(o, s)] += 1
+        m["suzgecsiz_" + sinif(o, s, suzgecsiz=True)] += 1
         m["soru"] += s.soru
         if o.anlamamali:
             m["an"] += 1
@@ -228,13 +234,14 @@ def _yuzde(a: int, b: int) -> str:
 
 def satir_tablosu(satirlar: dict[str, dict]) -> str:
     t = ["| satır | ilk planda doğru | ilk 2'de doğru | soru | gereksiz soru | kapsama | cevaplananda doğruluk |"
-         " anlamamalı red | maliyet | sessiz yanlış (tüm komutlar) | uyarılı |",
-         "|---|---|---|---|---|---|---|---|---|---|---|"]
+         " anlamamalı red | maliyet | sessiz yanlış (tüm komutlar) | uyarılı | sessiz yanlış, süzgeçsiz |"
+         " uyarılı, süzgeçsiz |", "|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
     for ad, m in satirlar.items():
         t.append(f"| {ad} | {_yuzde(m['ilk'], m['n'])} | {_yuzde(m['ilk2'], m['n'])} | {m['soru']} | {m['gereksiz']} | "
                  f"{_yuzde(m['cevap'], m['n'])} | {_yuzde(m['cevap_dogru'], m['cevap'])} | "
                  f"{_yuzde(m['an_red'], m['an'])} | {m['maliyet']} | "
-                 f"{_yuzde(m['sessiz_yanlis'], m['n'] + m['an'])} | {m['uyarili']} |")
+                 f"{_yuzde(m['sessiz_yanlis'], m['n'] + m['an'])} | {m['uyarili']} | "
+                 f"{_yuzde(m['suzgecsiz_sessiz_yanlis'], m['n'] + m['an'])} | {m['suzgecsiz_uyarili']} |")
     return "\n".join(t)
 
 
@@ -398,7 +405,8 @@ def hesapla(ornekler: list[Ornek], kayit: dict, bugun: date,
         komutlar.append({"veri": x.veri, "satir": x.satir, "komut": x.komut, "anlamamali": x.anlamamali,
                          **{ad: {"ilk": _dogru(x, v[i].plan), "ilk2": _dogru(x, v[i].plan) or _dogru(x, v[i].ikinci),
                                  "plan": v[i].plan is not None, "soru": v[i].soru,
-                                 "gereksiz": gereksiz_soru(x, v[i]), "yol": v[i].yol, "sinif": sinif(x, v[i])}
+                                 "gereksiz": gereksiz_soru(x, v[i]), "yol": v[i].yol, "sinif": sinif(x, v[i]),
+                                 "sinif_suzgecsiz": sinif(x, v[i], suzgecsiz=True)}
                             for ad, v in hepsi.items()},
                          "sanal": {ad: v[i].sonuc for ad, v in sanal.items()}})
     return "\n".join(bas), komutlar

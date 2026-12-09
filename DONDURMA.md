@@ -203,6 +203,14 @@ sabit `random_state`), `eval/datasets/` (13 veri dosyası), `models/*.npz` (git 
     - Sessiz yanlış: işaretsiz yanlış plan ya da anlamamalı komuta düz cevap.
   - Sessiz yanlış oranı, tüm komutlar (cevaplanabilir + anlamamalı) paydada olmak üzere her satırda ayrıca
     raporlanır.
+  - Kullanıcı onayı (2026-12-09): cevaplanabilir komutta "anlayamadım" ve seçenekli soru uyarılı sayılır.
+  - **Süzgeçli ve süzgeçsiz (2026-12-09).**
+    - Kural ile model eşdeğer planı bulunca "Tanımadığım kelime" uyarı değil, sonucun altında küçük bir nottur
+      (`PlanSonucu.notlar`). Süzgeçli sayımda (ana) not uyarı sayılmaz.
+    - Taze ölçümlerde üç sınıf hem süzgeçli hem süzgeçsiz raporlanır. Süzgeçsiz sayımda not uyarı sayılır.
+    - Süzgecin bedeli raporda açıkça yazılır. Geliştirme kümesinde, kayıtlı model planlarıyla:
+      - 381'de doğru plandaki 50 uyarının 39'u kalktı.
+      - tur 1'de 5 gerçek uyarı sessiz yanlışa döndü (model de aynı yanlış planı buldu).
 - **Ön kayıt: eşdeğer planlar (karar 2026-12-09).**
   - Doğruluk plan eşitliğiyle belirlenir (`eval/metrics.py: tam_plan_ayni`). Sonuç tablosu eşitliği
     (`tablolar_ayni`, "yürütme doğruluğu") yalnız ikincil ölçüttür; kademeli yolda bir de modelin planını
