@@ -628,6 +628,10 @@ def _en_iyi(ipuclari: list[RolIpucu]) -> RolIpucu | None:
     return min(ipuclari, key=lambda r: (-r.puan, r.bas), default=None)
 
 
+def _kok_al(tokenler: list, i: int) -> str:
+    return tokenler[i].kok if 0 <= i < len(tokenler) else ""
+
+
 class _Kurulum:
     def __init__(self, pl: Planlayici, tokenler, eslesmeler, ipuclari: list[RolIpucu], niyet: Niyet,
                  ad_filtreleri: list[Filtre] | None = None, ad_uyarilari: list[str] | None = None) -> None:
@@ -793,7 +797,8 @@ class _Kurulum:
             sutunlar = list(dict.fromkeys(r.sutun for r in sayisal))
             if len(sutunlar) < 2:
                 return (sutunlar[0] if sutunlar else None), None, []
-            gore = next((r.sutun for r in sayisal if r.rol == BOYUT), None)   # "adedine göre": X ekseni
+            gore = next((r.sutun for r in sayisal if r.rol == BOYUT                # "adedine göre": X ekseni
+                         and ascii_katla(_kok_al(self.t, r.bit)) == "gore"), None)
             x = gore or sutunlar[0]
             y = next(s for s in sutunlar if s != x)
             self.puanlar += [r.puan for r in sayisal if r.sutun in (x, y)]

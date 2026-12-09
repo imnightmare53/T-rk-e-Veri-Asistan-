@@ -37,3 +37,9 @@ def test_sayilarini_listele_sayimdir(kafe):
     p = kafe.planla("şubelere göre sipariş sayılarını listele").plan
     assert p.islem is Islem.SAYIM and p.boyut == "şube"
     assert kafe.planla("tutarı 300'den fazla olan siparişleri listele").plan.islem is Islem.LISTE
+
+
+def test_iliski_var_mi_iliskidir():
+    from nlu.schema import Islem
+    p = _pl("gorulmemis_ayakkabi.csv").planla("Fiyat ile ayakkabı numarası arasında ilişki var mı").plan
+    assert (p.islem, p.olcu2, p.olcu) == (Islem.ILISKI, "Fiyat", "Ayakkabı Numarası")   # "A ile B": olcu2 = A

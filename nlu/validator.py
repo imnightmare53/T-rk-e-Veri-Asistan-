@@ -65,9 +65,12 @@ def denetle(plan: AnalizPlani, roller: dict[str, SutunRolu], profil: VeriProfili
         u.append("Dağılımı gösterilecek sütun anlaşılamadı; kayıtlar sayıldı.")
         p.islem = Islem.SAYIM
 
-    # 3. İlişki
-    if p.islem is Islem.ILISKI and not (olcu_olabilir(p.olcu) and olcu_olabilir(p.olcu2)):
-        tek = next((s for s in (p.olcu, p.olcu2) if olcu_olabilir(s)), None)
+    # 3. İlişki. Açıkça ilişkisi sorulan sayısal sütun (rolü kimlik olsa da: "ayakkabı numarası") ölçü olabilir
+    def iliski_olcusu(sutun: str | None) -> bool:
+        return olcu_olabilir(sutun) or (profil is not None and sutun in profil.sutunlar
+                                        and profil.sutunlar[sutun].tip == "sayisal")
+    if p.islem is Islem.ILISKI and not (iliski_olcusu(p.olcu) and iliski_olcusu(p.olcu2)):
+        tek = next((s for s in (p.olcu, p.olcu2) if iliski_olcusu(s)), None)
         u.append("İlişki için iki sayısal sütun gerekli" + (f"; yalnız {tek} bulundu, dağılımı gösterildi." if tek
                                                           else "; kayıtlar sayıldı."))
         p.islem, p.olcu, p.olcu2 = (Islem.DAGILIM, tek, None) if tek else (Islem.SAYIM, None, None)
