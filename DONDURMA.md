@@ -211,6 +211,15 @@ sabit `random_state`), `eval/datasets/` (13 veri dosyası), `models/*.npz` (git 
     - Süzgecin bedeli raporda açıkça yazılır. Geliştirme kümesinde, kayıtlı model planlarıyla:
       - 381'de doğru plandaki 50 uyarının 39'u kalktı.
       - tur 1'de 5 gerçek uyarı sessiz yanlışa döndü (model de aynı yanlış planı buldu).
+- **Liste geleneği ve etiket düzeltmesi (karar 2026-12-09).**
+  - Soru: sıralamasız listede kullanıcı bir sütun adı verirse o sütun ölçü olsun mu?
+  - Geliştirme etiketlerinde adı verilen ama ölçüye yazılmayan sütun 4 kez geçiyor:
+    - kullanıcı 10 (şube), kullanıcı 18 (ilçe ve ısınma türü), tur 1:6 (meslek): ölçüde yok;
+    - tur 1:58 ("tüm cihaz türleri"): boyutta.
+  - Ölçüye yazılan 1 kez: tur 1:7.
+  - Çoğunluk kural: listede `olcu` yalnız sıralanan sütundur; sıralamasız listede null (uzun istem kural 14,
+    SEMA.md, üreteç).
+  - Aykırı etiket düzeltildi: `gelistirme_tur1.jsonl` satır 7'de `olcu` "Quality of Sleep" -> null.
 - **Ön kayıt: eşdeğer planlar (karar 2026-12-09).**
   - Doğruluk plan eşitliğiyle belirlenir (`eval/metrics.py: tam_plan_ayni`). Sonuç tablosu eşitliği
     (`tablolar_ayni`, "yürütme doğruluğu") yalnız ikincil ölçüttür; kademeli yolda bir de modelin planını

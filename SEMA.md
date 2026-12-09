@@ -30,6 +30,10 @@ Satış Tutarı, Müşteri No). Boş alanlar `null`, filtreler boş liste. `ek_o
   - Sayısal sütunda: {islem: dagilim, olcu: Satış Tutarı}.
 - **egilim**: "satış tutarı zaman içinde nasıl değişti" → {islem: egilim, olcu: Satış Tutarı, zaman: {Tarih, ay}}
 - **liste**: "en pahalı 5 satış" → {islem: liste, olcu: Satış Tutarı, siralama: {azalan, 5}}
+  - Listede `olcu` yalnız sıralanan sütundur.
+  - Sıralamasız listede `olcu` null'dur; kullanıcı gösterilecek bir sütunun adını verse de böyledir.
+  - Örnek: "Obese olan kişilerin uyku kalitesini listele" → {islem: liste, olcu: null, filtreler:
+    [BMI Category == Obese]}. Liste bütün sütunları gösterir. Karar 2026-12-09; geliştirme etiketlerinde 4'e 1.
 - **iliski**: "satış adedi ile satış tutarı arasındaki ilişki" → {islem: iliski, olcu2: Satış Adedi, olcu: Satış Tutarı}
 
 ## Diğer alanlar, birer örnek
