@@ -34,7 +34,7 @@ def bilinen_kelimeler() -> tuple[frozenset[str], tuple[str, ...]]:
     for satir in (KAYNAKLAR / "komut_kelimeleri.txt").read_text(encoding="utf-8").splitlines():
         if satir.strip() and not satir.startswith("#"):
             tam.add(ascii_katla(satir.strip()))
-    tam |= set(intent.ISLEM_KELIMELERI) | intent.SAYIM_KELIMELERI | intent.COK_KELIMELERI | intent.AZ_KELIMELERI
+    tam |= set(intent.ISLEM_KELIMELERI) | {intent.SAPMA_KOKU, intent.STANDART_KOKU} | intent.SAYIM_KELIMELERI | intent.COK_KELIMELERI | intent.AZ_KELIMELERI
     tam |= intent.HANGI_KELIMELERI | intent.GORE_KELIMELERI | set(intent.YON_KELIMELERI)
     tam |= set(intent.GRAFIK_GUCLU) | set(intent.GRAFIK_ZAYIF) | intent.GRAFIK_ARDINDAN
     tam |= case_roles.BUYUK_KELIMELERI | case_roles.KUCUK_KELIMELERI | case_roles.SAYI_KELIMELERI

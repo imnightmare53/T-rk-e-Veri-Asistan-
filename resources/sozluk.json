@@ -20,6 +20,7 @@
   "kategoriler": {
     "islem": [
       "toplam", "topla", "ortalama", "ort", "sayı", "sayım", "say", "minimum", "maksimum", "min", "maks",
+      "medyan", "ortanca", "standart", "sapma", "std",
       "dağılım", "eğilim", "değişim", "trend", "seyir", "gidişat", "ilişki", "korelasyon",
       "liste", "listele", "karşılaştır", "karşılaştırma", "pay", "oran", "özet", "özetle"
     ],

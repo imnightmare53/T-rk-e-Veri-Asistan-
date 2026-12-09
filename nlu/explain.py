@@ -13,7 +13,8 @@ from nlu.schema import AnalizPlani, Filtre, Islem
 
 _PERIYOT = {"gun": "günlere", "hafta": "haftalara", "ay": "aylara", "ceyrek": "çeyreklere", "yil": "yıllara"}
 _FIIL = {Islem.TOPLAM: "toplandı", Islem.ORTALAMA: "ortalaması alındı", Islem.MIN: "en düşük değeri bulundu",
-         Islem.MAKS: "en yüksek değeri bulundu", Islem.EGILIM: "toplandı (değişim)"}
+         Islem.MAKS: "en yüksek değeri bulundu", Islem.EGILIM: "toplandı (değişim)",
+         Islem.MEDYAN: "medyanı alındı", Islem.STD_SAPMA: "örneklem standart sapması (n−1) hesaplandı"}
 _AYLAR = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"]
 _OP = {"==": "=", "!=": "≠", ">": ">", ">=": "≥", "<": "<", "<=": "≤"}
 

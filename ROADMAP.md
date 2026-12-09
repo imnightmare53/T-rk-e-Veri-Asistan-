@@ -302,6 +302,16 @@ Türkçe açıklama → sonuç tablosu; grafik türü seçiliyor ama çizilmiyor
          belirsiz, seçenek Sigorta Türü == SGK; ikisi aynı satırlar); tur1 37 "ders geçme oranı en yüksek bölüm"
          anlamamalı → pay. Tur1 28 ("ödevlerin yüzde kaçı", iki sütunun oranı) anlamamalı kalır. 381 komut yeni
          etiketle: tam plan 349/365, anlamamalı 14/16 (elle 45 eskiden doğru reddediliyordu, şimdi yanlış sayılır).
+       - **Adım 2 / K3 kuralları (2026-12-09):** "medyan", "ortanca" → medyan; "standart sapma", "std" → std_sapma
+         her zaman (sözcük çiftine yarım sütun eşleşmesi, ör. "sapması" → "Bütçe Sapması", geçersiz; sütunun adı
+         "Standart Sapma" ise sütun kazanır); tek başına "sapma" yalnız tablodaki hiçbir sütunun adında
+         geçmiyorsa. "Varyans", "değişkenlik", "yayılım" tanınmaz (K3-1a). Açıklama: "… medyanı alındı",
+         "… örneklem standart sapması (n−1) hesaplandı", sütun adları tablodaki özgün adla. Tek kayıtlı grupta
+         std tanımsız: değer boş kalır, tabloda "—", hangi gruplar olduğu uyarıyla söylenir. Kademeli yolun
+         "komutta ortalama var mı" denetimi önekten ("ort…": Ortahisar, Ortaköy, ortaokul, ortak, ortanca) açık
+         kelime listesine çevrildi (`kademeli.ortalama_istendi`). Kategorik sütunda medyan sayıma çevrilir ve
+         uyarı kullanıcıya gösterilir (test). `tests/test_k3_medyan_std.py` (33 test). Ölçüm: kapsam K3 9/9
+         (önce 0/9), kapsam tam plan 6/47 → 15/47; 381 tam plan 349/365, anlamamalı 14/16, tur 1 dahil bozulan 0.
 5. Dönem sonu: **kilitli küme bir kez açılır** (`kilitli_plan.csv` doldurulmuş olmalı), sonuç rapora girer.
    2. dönem için yeni bir kilitli küme yazılır.
 

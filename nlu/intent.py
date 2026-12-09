@@ -4,6 +4,9 @@
 
     Kelime                                        Sonuç
     toplam, ortalama, min, maks                   işlem
+    medyan, ortanca                               medyan (K3)
+    standart sapma, std; "sapma" tek başına       standart sapma (K3); tek "sapma" yalnız tablodaki hiçbir
+                                                  sütunun adında geçmiyorsa ("Bütçe Sapması" olabilir)
     kaç / "X sayısı" (X sütun değilse, Karar 3a)  sayım ("abone sayısı" bir sütunsa ölçüdür: 1b eşleştirir)
     dağılım                                       dağılım
     değişim, trend, seyir, gidişat, zamanla       eğilim (yalnız "aylık" eğilim DEĞİLDİR: periyottur, Karar 4a)
@@ -33,9 +36,11 @@ from nlu.normalizer import SAYI, Token
 from nlu.schema import Grafik, Islem, Siralama
 from nlu.sozluk import KAYNAKLAR
 from nlu.stemmer import ARAC, BULUNMA, COGUL
-from ortak.metin import ascii_katla
+from ortak.metin import ascii_katla, tr_kucuk_harf
 
 if TYPE_CHECKING:
+    from collections.abc import Iterable
+
     from nlu.column_matcher import Eslesme
     from nlu.zaman import ZamanIfadesi
 
@@ -45,6 +50,7 @@ ISLEM_KELIMELERI = {
     "ortalama": (Islem.ORTALAMA, 0.95), "ort": (Islem.ORTALAMA, 0.9),
     "minimum": (Islem.MIN, 0.95), "min": (Islem.MIN, 0.95),
     "maksimum": (Islem.MAKS, 0.95), "maks": (Islem.MAKS, 0.95),
+    "medyan": (Islem.MEDYAN, 0.95), "ortanca": (Islem.MEDYAN, 0.95), "std": (Islem.STD_SAPMA, 0.95),
     "dagilim": (Islem.DAGILIM, 0.9),
     "egilim": (Islem.EGILIM, 0.9), "degisim": (Islem.EGILIM, 0.9), "trend": (Islem.EGILIM, 0.9),
     "seyir": (Islem.EGILIM, 0.9), "gidisat": (Islem.EGILIM, 0.9),
@@ -52,6 +58,9 @@ ISLEM_KELIMELERI = {
     "liste": (Islem.LISTE, 0.9), "listele": (Islem.LISTE, 0.9),
     "pay": (Islem.TOPLAM, 0.6), "oran": (Islem.TOPLAM, 0.6),
 }
+# K3: "standart sapma" ve "std" her zaman standart sapmadır; tek başına "sapma" yalnız sütun adlarında geçmiyorsa
+SAPMA_KOKU, STANDART_KOKU = "sapma", "standart"
+P_SAPMA = 0.9
 SAYIM_KELIMELERI = {"sayi", "sayim", "adet"}      # sütun adının parçası değilse sayım (Karar 3a)
 P_KAC = 0.9
 P_SAYI_KELIMESI = 0.85
@@ -203,9 +212,11 @@ def sayim_kelimesi_mi(e: Eslesme, tokenler: list[Token], eslesmeler: list[Eslesm
 
 def niyet_bul(tokenler: list[Token], eslesmeler: list[Eslesme], rol_ipuclari: list[RolIpucu],
               zamanlar: list[ZamanIfadesi], olcu_sutunlari: set[str] = frozenset(),
-              yogun_sutunlar: set[str] = frozenset()) -> Niyet:
+              yogun_sutunlar: set[str] = frozenset(), sutun_adlari: Iterable[str] = ()) -> Niyet:
     """olcu_sutunlari: ana rolü ölçü olan sütunlar (1d). "Satış tutarını satış adedine göre dağılım grafiği":
-    1c ikinci ölçüyü 'göre' yüzünden boyut sayar; burada iki sayısal sütun olarak görülür (ilişki)."""
+    1c ikinci ölçüyü 'göre' yüzünden boyut sayar; burada iki sayısal sütun olarak görülür (ilişki).
+    sutun_adlari: tablodaki bütün sütunlar; tek başına "sapma" yalnız hiçbirinin adında geçmiyorsa işlemdir (K3)."""
+    sapma_sutunda = any(SAPMA_KOKU in ascii_katla(tr_kucuk_harf(str(s))) for s in sutun_adlari)
     sutunda = {i for e in eslesmeler if not sayim_kelimesi_mi(e, tokenler, eslesmeler) for i in range(e.bas, e.bit)}
     zamanda = {i for z in zamanlar for i in range(z.bas, z.bit)}
     karsilastirmada = {i for r in rol_ipuclari if r.rol == KARSILASTIRMA for i in range(r.bas, r.bit + 2)}
@@ -228,6 +239,13 @@ def niyet_bul(tokenler: list[Token], eslesmeler: list[Eslesme], rol_ipuclari: li
         if kok == "zaman" and ARAC in t.ek_turleri:     # "zamanla": eş anlamlısı Tarih sütunu olsa da
             adaylar.append((P_ZAMANLA, i, Islem.EGILIM, "'zamanla' kelimesi"))
             continue
+        if (kok == SAPMA_KOKU and _kok(_al(tokenler, i - 1)) in (STANDART_KOKU, "std")
+                and i - 1 not in sutunda):
+            # "standart sapma" her zaman işlemdir (karar 2026-12-09): "sapması" yalnız başına "Bütçe Sapması"na
+            # eşleşmiş olsa da. Sütunun adı "Standart Sapma" ise eşleşme iki kelimeyi de kapsar, sütun kazanır.
+            adaylar.append((ISLEM_KELIMELERI["std"][1], i, Islem.STD_SAPMA,
+                            f"'{tokenler[i - 1].yuzey} {t.yuzey}' kelimeleri"))
+            continue
         if i in sutunda:
             continue                                   # "abone sayısı" sütunun adı: işlem kelimesi değil
         if ascii_katla(t.yuzey).endswith(("dikca", "dukca", "tikca", "tukca", "dikce", "dukce", "tikce", "tukce"))                 and len(sayisal_sutunlar) >= 2:
@@ -238,6 +256,8 @@ def niyet_bul(tokenler: list[Token], eslesmeler: list[Eslesme], rol_ipuclari: li
         if kok in ISLEM_KELIMELERI:
             islem, puan = ISLEM_KELIMELERI[kok]
             adaylar.append((puan, i, islem, f"'{t.yuzey}' kelimesi"))
+        elif kok == SAPMA_KOKU and not sapma_sutunda:     # tek başına "sapma" ("standart sapma" yukarıda)
+            adaylar.append((P_SAPMA, i, Islem.STD_SAPMA, f"'{t.yuzey}' kelimesi (sütun adlarında yok)"))
         elif kok == "kac":
             sonraki = kac_olculeri.get(i + 1) or kac_olculeri.get(i + 2)
             if sonraki is not None:                                              # kaç adet, kaç yolcu

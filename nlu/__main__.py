@@ -13,7 +13,9 @@ import json
 import sys
 from pathlib import Path
 
-from data.executor import PlanHatasi, Sonuc, calistir
+import pandas as pd
+
+from data.executor import BOS_GOSTERIM, PlanHatasi, Sonuc, calistir
 from data.loader import VeriOkumaHatasi, yukle
 from data.profiler import VeriProfili, profille
 from data.reshape import duzenle
@@ -179,9 +181,11 @@ def _sonuc_yazdir(s: Sonuc) -> None:
     for k, v in s.ek.items():
         print(f"[{k}] {v:.3f}" if isinstance(v, float) else f"[{k}] {v}")
     if s.tur == "sayi":
-        print(f"  {s.y}: {s.deger:,.2f}" if isinstance(s.deger, float) else f"  {s.y}: {s.deger}")
+        d = s.deger
+        print(f"  {s.y}: {BOS_GOSTERIM}" if pd.isna(d) else f"  {s.y}: {d:,.2f}" if isinstance(d, float)
+              else f"  {s.y}: {d}")
     else:
-        print(s.tablo.to_string(max_rows=30, float_format=lambda x: f"{x:,.2f}"))
+        print(s.tablo.to_string(max_rows=30, float_format=lambda x: f"{x:,.2f}", na_rep=BOS_GOSTERIM))
 
 
 def main(argv: list[str] | None = None) -> int:

@@ -24,7 +24,6 @@ from dataclasses import dataclass, field, replace
 from typing import TYPE_CHECKING
 
 from nlu.explain import acikla
-from nlu.intent import ISLEM_KELIMELERI
 from nlu.planner import PlanSonucu, Secenek
 from nlu.schema import AnalizPlani, Islem
 from nlu.validator import denetle
@@ -34,7 +33,11 @@ if TYPE_CHECKING:
     from nlu.planner import Planlayici
     from nlu.yerel_model import ModelCevabi, YerelModel
 
-ORTALAMA_KOKLERI = tuple(k for k, (islem, _) in ISLEM_KELIMELERI.items() if islem is Islem.ORTALAMA)
+# Komutta ortalama istendi mi: açık kelime listesi (karar 2026-12-09). Önek ("ort...") Ortahisar, Ortaköy,
+# ortaokul, ortak, ortanca'yı da ortalama sayıyordu. "ort." noktası _kelimeler'de düşer: "ort" ile aynıdır.
+ORTALAMA_KELIMELERI = frozenset({
+    "ort", "ortalama", "ortalamasi", "ortalamada", "ortalamasini", "ortalamasina", "ortalamasinin",
+    "ortalamalari", "ortalamalarini", "ortalamalarina", "ortalamalarinin", "ortalamaya", "ortalamayi"})
 ESIK_OPLARI = {">", ">=", "<", "<=", "arasi", "son_n_gun", "son_n_ay"}
 ESITLIK_OPLARI = {"==", "yil==", "ay==", "yil_in", "ay_in", "in"}
 MODEL_ETIKETI = "dil modelinin önerisi"
@@ -60,6 +63,11 @@ class Kademe:
 
 def _kelimeler(komut: str) -> list[str]:
     return [ascii_katla(k) for k in re.findall(r"\w+", tr_kucuk_harf(komut))]
+
+
+def ortalama_istendi(komut: str) -> bool:
+    """Komutta ortalama kelimesi var mı (açık liste; "Ortahisar", "ortaokul", "ortanca" sayılmaz)."""
+    return not ORTALAMA_KELIMELERI.isdisjoint(_kelimeler(komut))
 
 
 def _tablo(pl: Planlayici, plan: AnalizPlani):
@@ -88,7 +96,7 @@ def elenme_nedenleri(pl: Planlayici, kural: PlanSonucu, model: AnalizPlani, komu
         neden.append("gecerlilik")
     if (ayar.toplanabilirlik and model.islem is Islem.ORTALAMA and model.olcu in pl.roller
             and not pl.roller[model.olcu].yogun
-            and not any(k.startswith(ORTALAMA_KOKLERI) for k in _kelimeler(komut))):
+            and not ortalama_istendi(komut)):
         neden.append("toplanabilirlik")
     if ayar.hal_eki:
         ipuclari = kural.adimlar.get("rol_ipuclari", [])

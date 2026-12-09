@@ -30,6 +30,7 @@ _HESAP = {Islem.TOPLAM: "sum", Islem.ORTALAMA: "mean", Islem.MIN: "min", Islem.M
 _ETIKET = {Islem.TOPLAM: "Toplam", Islem.ORTALAMA: "Ortalama", Islem.MIN: "En Düşük", Islem.MAKS: "En Yüksek",
            Islem.MEDYAN: "Medyan", Islem.STD_SAPMA: "Standart Sapma"}
 SAYIM_ADI = "Kayıt Sayısı"
+BOS_GOSTERIM = "—"          # hesaplanamayan değer (tek kayıtlı grupta standart sapma): tabloda böyle gösterilir
 PAY_ADI = "Pay (%)"
 
 AYLAR = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"]
@@ -267,6 +268,20 @@ def _bool(seri: pd.Series) -> pd.Series:
 # ---------------------------------------------------------------------------
 # 3-5. Hesaplama
 # ---------------------------------------------------------------------------
+def _std_bos_notu(tablo: pd.DataFrame, adlar: list[str], anahtarlar: list[str | None],
+                  uyarilar: list[str]) -> None:
+    """Örneklem standart sapması (n-1) tek kayıtlı grupta tanımsızdır (NaN). Değer boş kalır (grafikte boşluk,
+    tabloda BOS_GOSTERIM); hangi gruplarda olduğu uyarıyla söylenir."""
+    bos = tablo[tablo[adlar].isna().any(axis=1)]
+    if bos.empty:
+        return
+    sutunlar = [a for a in dict.fromkeys(anahtarlar) if a is not None]
+    adlar_ = [" / ".join(str(v) for v in satir) for satir in bos[sutunlar].itertuples(index=False)]
+    ornek = ", ".join(adlar_[:5]) + (f" ve {len(adlar_) - 5} grup daha" if len(adlar_) > 5 else "")
+    uyarilar.append(f"Standart sapma en az iki kayıt ister; {len(bos)} grupta ikiden az kayıt olduğu için değer "
+                    f"hesaplanamadı ({BOS_GOSTERIM}): {ornek}.")
+
+
 def _ozetle(veri: pd.DataFrame, plan: AnalizPlani, uyarilar: list[str]) -> Sonuc:
     """toplam / ortalama / min / maks / medyan / std / sayım / eğilim; kategorik dağılım (= sayım).
     Ek ölçüler ayrı değer sütunlarıdır; pay varsa değerler yüzdeye çevrilir."""
@@ -318,6 +333,9 @@ def _ozetle(veri: pd.DataFrame, plan: AnalizPlani, uyarilar: list[str]) -> Sonuc
         tablo[SAYIM_ADI] = tablo[SAYIM_ADI].astype("Int64")
 
     if not anahtarlar:
+        if islem is Islem.STD_SAPMA and tablo[adlar].isna().any(axis=None):
+            uyarilar.append(f"Standart sapma en az iki kayıt ister; {len(veri)} kayıt var, değer hesaplanamadı "
+                            f"({BOS_GOSTERIM}).")
         return Sonuc(tablo, "sayi" if len(adlar) == 1 else "tablo", y=adlar[0])
     tablo = tablo.reset_index()
     if zaman and not dongusel:
@@ -333,6 +351,8 @@ def _ozetle(veri: pd.DataFrame, plan: AnalizPlani, uyarilar: list[str]) -> Sonuc
     else:
         tablo = _tr_sirala(tablo, anahtarlar)
 
+    if islem is Islem.STD_SAPMA:
+        _std_bos_notu(tablo, adlar, [zaman_anahtari or plan.boyut, plan.boyut if zaman else None], uyarilar)
     return Sonuc(
         tablo.reset_index(drop=True), tur,
         x=zaman_anahtari or plan.boyut, y=adlar[0],

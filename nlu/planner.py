@@ -202,7 +202,8 @@ class Planlayici:
                  if self.ayarlar.kapsam_denetimi else None)
         ip = rolleri_cikar(t, es, zs, self.roller, ekler_kullanilsin=self.ayarlar.hal_eki_rolleri,
                            deger_kumeleri=self.deger_kumeleri)
-        n = niyet_bul(t, es, ip, zs, self.olculer, {ad for ad, r in self.roller.items() if r.yogun})
+        n = niyet_bul(t, es, ip, zs, self.olculer, {ad for ad, r in self.roller.items() if r.yogun},
+                      sutun_adlari=self.profil.sutunlar)
         adimlar = {"eslesmeler": es, "zamanlar": zs, "rol_ipuclari": ip, "niyet": n}
         adimlar["aciklanamayan"] = [k.yuzey for k in aciklanamayan(t, adimlar)]
 
