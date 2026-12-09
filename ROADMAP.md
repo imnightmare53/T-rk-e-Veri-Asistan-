@@ -277,6 +277,11 @@ Türkçe açıklama → sonuç tablosu; grafik türü seçiliyor ama çizilmiyor
          kalır, bunların 3'ünde kural doğru model yanlış, 2'sinde tersi (net +1); modelin planı denetimden elenip
          kurala dönülen 2 komutun 1'inde kural doğru, model yanlış (+1). Model seçeneği ilk sıraya çıkan 12 komutta
          ve modelin kuralla aynı plan verdiği 7 komutta fark yok.
+     - **Kilit iki grup (karar 2026-12-09, DONDURMA.md):** `eval/dondurma.json` = **taze** (taze tur komut ve
+       veri dosyaları; içerik açılmadan eklenir, hiç değişmez, fark hata) + **sistem** (sözlükler, veri, modeller;
+       fark yalnız bilgi). Eğitim sonrası ölçümden hemen önce sistem grubu `dondurma-2` etiketiyle yeniden
+       kilitlenir (`--sistem-yaz dondurma-2 --adaptor ...`, adaptör özeti dahil; git etiketi aynı ad). Ölçüm
+       raporu iki grubun doğrulama çıktısını içerir.
      - **Varsayılan sıra karar kuralı (karar 2026-12-08):** varsayılan şimdilik "önce kural" kalır. Eğitimden sonra
        **hem** `taze_tur2_yz`'de **hem** bir sonraki temiz sette "kademeli, önce model" ilk planda doğruda "önce
        kural"dan iyiyse varsayılan "önce model" olur. İkisinden biri sağlanmazsa "önce kural" kalır.

@@ -6,7 +6,7 @@
 Etiketten sonra `nlu/`, `data/`, `resources/`, `eval/` (ölçüm ve sanal kullanıcı kodu dahil) ve aşağıdaki dosyalar
 taze tur bitene kadar değişmez. Doğrulama (taze turdan hemen önce):
 
-    python -m eval.dondurma_dogrula        # 37 dosyanın sha256 özeti eval/dondurma.json ile aynı mı
+    python -m eval.dondurma_dogrula        # taze ve sistem gruplarının sha256 özetleri eval/dondurma.json ile aynı mı
 
 ## Kod
 - git etiketi `dondurma-2026-12-07` (bu dosyayı içeren commit).
@@ -51,10 +51,15 @@ sha256 özetleri `eval/dondurma.json`'da: `resources/` (14 dosya: birimler.json,
 sozluk.json, ...), `eval/egitim/islem_egitim.jsonl` (işlem sınıflandırıcısı her açılışta bundan eğitilir,
 sabit `random_state`), `eval/datasets/` (13 veri dosyası), `models/*.npz` (git dışı), iki gguf (git dışı).
 
-**Taze tur dosyaları (2026-12-09):** `eval/commands/taze_tur2_yz.jsonl` ve `eval/datasets/taze/` altındaki veri
-(`sarj_istasyonlari.csv`) içeriklerine bakılmadan özetlenip `eval/dondurma.json`'a eklendi. Eğitim öncesi
-(2026-12-08) ve eğitim sonrası ölçümün aynı dosyayla yapıldığı `python -m eval.dondurma_dogrula` ile gösterilir.
-Sonraki taze turların dosyaları (`taze_*.jsonl`) da yazıldığı gün aynı yolla eklenir.
+**İki grup (karar 2026-12-09).** `eval/dondurma.json` iki gruptur, doğrulayıcı ikisini ayrı raporlar:
+- **taze**: `eval/commands/taze_*.jsonl` ve `eval/datasets/taze/*` (şimdi `taze_tur2_yz.jsonl`,
+  `sarj_istasyonlari.csv`). İçeriklerine bakılmadan, yazıldıkları gün eklenir (`--taze-ekle`; kayıtlılar yeniden
+  yazılmaz) ve **hiç değişmez**: farklı ya da eksik taze dosya **hatadır** (çıkış kodu 1). Eğitim öncesi
+  (2026-12-08) ve sonrası ölçümün aynı dosyayla yapıldığının kanıtı budur.
+- **sistem**: yukarıdaki 37 dosya, etiket `dondurma-2026-12-07`. Geliştirme sürdükçe değişir (ör. K3'te
+  `sozluk.json`); farkı **yalnız bilgidir**. Eğitim sonrası ölçümden hemen önce `dondurma-2` etiketiyle yeniden
+  kilitlenir, LoRA adaptörünün özeti de girer:
+  `python -m eval.dondurma_dogrula --sistem-yaz dondurma-2 --adaptor <adaptör.gguf>` (aynı anda `git tag dondurma-2`).
 
 ## Taze tur kuralı (karar 2026-12-07)
 - **Yazılım hatası** (çökme, istisna, dosya okunamaması, ölçüm kodunun yanlış saydığı durum) düzeltilebilir.

@@ -1,11 +1,18 @@
-"""Donan sürümün parçalarını doğrular (DONDURMA.md, eval/dondurma.json): taze turdan önce çalıştırılır.
+"""Kilitli dosyaları doğrular (DONDURMA.md, eval/dondurma.json). İki grup ayrı raporlanır (karar 2026-12-09):
 
-    python -m eval.dondurma_dogrula              # sözlükler, eğitim dosyası, veri, model dosyaları
-    python -m eval.dondurma_dogrula --yaz        # özetleri yeniden yazar (YALNIZ dondururken)
+    taze    taze tur komut ve veri dosyaları (eval/commands/taze_*.jsonl, eval/datasets/taze/*). İçeriklerine
+            bakılmadan, yazıldıkları gün eklenir ve HİÇ değişmez: farklı ya da eksik dosya HATADIR (çıkış kodu 1).
+            Eğitim öncesi ve sonrası ölçümün aynı dosyayla yapıldığının kanıtıdır.
+    sistem  donan sürümün dosyaları (resources/, işlem eğitim dosyası, geliştirme verisi, models/*.npz, gguf'lar,
+            LoRA adaptörü). Geliştirme sürdükçe değişir; farkı YALNIZ BİLGİDİR. Ölçümden hemen önce yeni etiketle
+            yeniden kilitlenir (ör. eğitim sonrası ölçümden önce "dondurma-2", adaptör özetiyle birlikte).
 
-git dışındaki dosyalar (Gemma/Qwen gguf, models/*.npz) için ad ve sha256 özeti; git içindekiler için de özet
-(çalışma kopyasında değişmiş olmasınlar). Kod donan etiketle (git tag) kaydedilir. Eksik ya da farklı dosya varsa
-çıkış kodu 1.
+    python -m eval.dondurma_dogrula                                   # iki grubu doğrula
+    python -m eval.dondurma_dogrula --taze-ekle                       # kayıtsız taze dosyaları ekle (eskiler değişmez)
+    python -m eval.dondurma_dogrula --sistem-yaz dondurma-2 --adaptor ~/yerel_modeller/.../adaptor.gguf
+
+git dışındaki dosyalar için ad ve sha256 özeti; git içindekiler için de özet (çalışma kopyasında değişmiş
+olmasınlar). Kod, sistem grubunun etiketiyle (git tag) kaydedilir.
 """
 from __future__ import annotations
 
@@ -20,6 +27,7 @@ from pathlib import Path
 KOK = Path(__file__).resolve().parent.parent
 KAYIT = KOK / "eval" / "dondurma.json"
 YEREL = Path(os.environ.get("TVA_YEREL_MODELLER", Path.home() / "yerel_modeller"))
+YEREL_ONEKI = "~/yerel_modeller/"
 
 
 def ozet(yol: Path) -> str:
@@ -30,49 +38,99 @@ def ozet(yol: Path) -> str:
     return h.hexdigest()
 
 
-def dosyalar() -> dict[str, Path]:
-    """Donan sürümün dosyaları: anahtar = kayıttaki ad."""
+def yol_coz(ad: str) -> Path:
+    """Kayıttaki ad -> dosya yolu ("~/yerel_modeller/..." git dışı model dizinidir)."""
+    return YEREL / ad[len(YEREL_ONEKI):] if ad.startswith(YEREL_ONEKI) else KOK / ad
+
+
+def kayit_adi(yol: Path) -> str:
+    yol = yol.expanduser().resolve()
+    try:
+        return YEREL_ONEKI + yol.relative_to(YEREL.resolve()).as_posix()
+    except ValueError:
+        return yol.relative_to(KOK).as_posix()
+
+
+def taze_dosyalari() -> dict[str, Path]:
+    sonuc = {f"eval/commands/{p.name}": p for p in sorted((KOK / "eval" / "commands").glob("taze_*.jsonl"))}
+    for p in sorted((KOK / "eval" / "datasets" / "taze").glob("*")):
+        if p.is_file():
+            sonuc[f"eval/datasets/taze/{p.name}"] = p
+    return sonuc
+
+
+def sistem_dosyalari() -> dict[str, Path]:
+    """Donan sürümün dosyaları (adaptör burada değil: kilitlenirken --adaptor ile verilir, kayıttan okunur)."""
     sonuc = {f"resources/{p.name}": p for p in sorted((KOK / "resources").iterdir()) if p.is_file()}
     sonuc["eval/egitim/islem_egitim.jsonl"] = KOK / "eval" / "egitim" / "islem_egitim.jsonl"
     veri = subprocess.run(["git", "ls-files", "eval/datasets"], cwd=KOK, capture_output=True, text=True).stdout
     for ad in veri.split():
-        if ad.endswith((".csv", ".xlsx")):
+        if ad.endswith((".csv", ".xlsx")) and not ad.startswith("eval/datasets/taze/"):
             sonuc[ad] = KOK / ad
-    # Taze tur dosyaları (karar 2026-12-09): içeriklerine bakılmadan özetlenir; eğitim öncesi ve sonrası
-    # ölçümün aynı dosyayla yapıldığının kanıtı. Kayıttakiler bu ad listesinden bağımsız kalır.
-    for p in sorted((KOK / "eval" / "commands").glob("taze_*.jsonl")):
-        sonuc[f"eval/commands/{p.name}"] = p
-    for p in sorted((KOK / "eval" / "datasets" / "taze").glob("*")):
-        if p.is_file():
-            sonuc[f"eval/datasets/taze/{p.name}"] = p
     for p in sorted((KOK / "models").glob("*.npz")):
         sonuc[f"models/{p.name}"] = p
     for p in sorted((YEREL / "gguf").glob("*.gguf")):
-        sonuc[f"~/yerel_modeller/gguf/{p.name}"] = p
+        sonuc[f"{YEREL_ONEKI}gguf/{p.name}"] = p
     return sonuc
+
+
+def karsilastir(kayit: dict[str, str], simdi: dict[str, str]) -> list[tuple[str, str]]:
+    """(durum, ad): EKSİK / FARKLI (kayıttaki dosya), KAYITSIZ (kayıtta olmayan dosya)."""
+    satirlar = [("EKSİK", ad) if ad not in simdi else ("FARKLI", ad)
+                for ad, beklenen in kayit.items() if simdi.get(ad) != beklenen]
+    return satirlar + [("KAYITSIZ", ad) for ad in sorted(set(simdi) - set(kayit))]
+
+
+def dogrula(kayit: dict) -> tuple[int, list[str]]:
+    """Hata sayısı (yalnız taze grup) ve rapor satırları."""
+    rapor: list[str] = []
+    taze = kayit.get("taze", {})
+    simdi_taze = {ad: ozet(y) for ad, y in taze_dosyalari().items()}
+    simdi_taze |= {ad: ozet(yol_coz(ad)) for ad in taze if ad not in simdi_taze and yol_coz(ad).is_file()}
+    taze_sat = karsilastir(taze, simdi_taze)
+    hata = sum(d != "KAYITSIZ" for d, _ in taze_sat)
+    rapor.append(f"[taze] {len(taze)} dosya kayıtlı")
+    for d, ad in taze_sat:
+        rapor.append(f"  HATA     {d:<8} {ad}" if d != "KAYITSIZ"
+                     else f"  UYARI    KİLİTSİZ {ad} (python -m eval.dondurma_dogrula --taze-ekle)")
+    rapor.append("  tamam: taze dosyalar kilitli hâlleriyle aynı" if not hata
+                 else f"  {hata} taze dosya değişmiş ya da eksik: ölçüm bu dosyalarla karşılaştırılamaz")
+
+    sistem = kayit.get("sistem", {})
+    dosyalar = sistem.get("dosyalar", {})
+    yollar = sistem_dosyalari() | {ad: yol_coz(ad) for ad in dosyalar}
+    simdi_sistem = {ad: ozet(y) for ad, y in yollar.items() if y.is_file()}
+    sistem_sat = karsilastir(dosyalar, simdi_sistem)
+    rapor.append(f"[sistem] etiket {sistem.get('etiket', '?')}, {len(dosyalar)} dosya (farklar yalnız bilgi)")
+    rapor += [f"  bilgi    {d:<8} {ad}" for d, ad in sistem_sat]
+    if not sistem_sat:
+        rapor.append("  tamam: donan sürümle aynı")
+    return hata, rapor
 
 
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser()
-    p.add_argument("--yaz", action="store_true", help="özetleri yeniden yaz (yalnız dondururken)")
+    p.add_argument("--taze-ekle", action="store_true", help="kayıtsız taze dosyaları ekle (kayıtlılar değişmez)")
+    p.add_argument("--sistem-yaz", metavar="ETIKET", help="sistem grubunu bu etiketle yeniden kilitle")
+    p.add_argument("--adaptor", action="append", default=[], type=Path, help="sistem grubuna eklenecek LoRA adaptörü")
     a = p.parse_args(argv)
-    simdi = {ad: ozet(yol) for ad, yol in dosyalar().items()}
-    if a.yaz:
-        KAYIT.write_text(json.dumps(simdi, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
-        print(f"{len(simdi)} dosya yazıldı: {KAYIT.relative_to(KOK)}")
-        return 0
     kayit = json.loads(KAYIT.read_text(encoding="utf-8"))
-    hata = 0
-    for ad, beklenen in kayit.items():
-        if ad not in simdi:
-            print(f"EKSİK    {ad}")
-            hata += 1
-        elif simdi[ad] != beklenen:
-            print(f"FARKLI   {ad}")
-            hata += 1
-    for ad in sorted(set(simdi) - set(kayit)):
-        print(f"KAYITSIZ {ad} (donan sürümde yoktu)")
-    print("tamam: donan sürümle aynı" if not hata else f"{hata} dosya donan sürümden farklı")
+    if a.taze_ekle or a.sistem_yaz:
+        if a.taze_ekle:
+            for ad, yol in taze_dosyalari().items():
+                if ad not in kayit["taze"]:
+                    kayit["taze"][ad] = ozet(yol)
+                    print(f"taze eklendi: {ad}")
+        if a.sistem_yaz:
+            dosyalar = {ad: ozet(y) for ad, y in sistem_dosyalari().items()}
+            for yol in a.adaptor:
+                dosyalar[kayit_adi(yol)] = ozet(yol.expanduser())
+            kayit["sistem"] = {"etiket": a.sistem_yaz, "dosyalar": dosyalar}
+            print(f"sistem: {len(dosyalar)} dosya, etiket {a.sistem_yaz}")
+        KAYIT.write_text(json.dumps(kayit, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+        return 0
+    hata, rapor = dogrula(kayit)
+    print("\n".join(rapor))
     return 1 if hata else 0
 
 
