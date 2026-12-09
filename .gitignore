@@ -16,3 +16,9 @@ eval/results/
 # İndirilen dış kaynaklar (KeNet vb.) ve modeller: git dışı, yeniden indirilebilir
 harici/
 models/
+
+# Taze tur ve kilitli küme proje dışında durur (C:/Users/<kullanıcı>/taze_testler/, karar 2026-12-09);
+# yanlışlıkla geri kopyalanırsa git'e girmesin
+eval/commands/taze_*.jsonl
+eval/datasets/taze/
+eval/commands/kilitli*

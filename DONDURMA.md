@@ -72,6 +72,39 @@ sabit `random_state`), `eval/datasets/` (13 veri dosyası), `models/*.npz` (git 
   satırlardan hiçbiri yok (0/69, 0/56)**. Son üç oturumda `taze_tur2_yz.jsonl` ve İzmir CSV'leri için fark kaydı
   yok; `sarj_istasyonlari.csv` için de yok. (`dogrula_planlar.py` farkındaki 2 eşleşme `from pathlib import Path`
   gibi genel kod satırları.) Sonuç: taze tur 3'ün hiçbir satırı görülmedi.
+  - Taranan metin, modelin gördüğü her şeydir: kullanıcı mesajları, modelin kendi mesajları ve düşünmesi, araç
+    çağrılarının girdileri ve çıktıları, sistem ekleri.
+  - Ek tarama, `test_komut_dosyasi_gecerli` hata çıktıları (bu testin iddia mesajı komut metnini yazdırır):
+    - Komut metni hiçbir oturumda görünmedi.
+    - 2026-12-08/09 oturumunda taze_tur2_yz için yalnız şu satırlar görüldü: test adı (dosya adıyla) ve
+      "test_ornek_komutlar.py:22: AssertionError". Bu satır anlamamalı-plan iddiasıdır.
+    - Bundan çıkan tek bilgi: taze_tur2_yz'de anlamamalı işaretli bir satırda `beklenen_plan` var. Bu bir
+      etiket biçimi bilgisi; komut içeriği değil.
+- **Git geçmişi (2026-12-09, yalnız commit kimliği + dosya adı tarandı).**
+  - `taze_tur2_yz.jsonl`, `taze_tur3.jsonl`, `sarj_istasyonlari.csv` ve üç `izbb-*.csv` HİÇBİR commit'e girmedi.
+    Hep izlenmeyen dosyaydılar, bu yüzden taşıma git'te silme olarak görünmedi.
+  - Taze tur 1 (`taze_tur.jsonl`, kapalı tur) bilerek commit edildi (a23d604).
+- **Kilitli küme herkese açık kaldı.**
+  - Kilitli dosyalar (`kilitli.txt`, `kilitli_plan.csv` şablonu, `kilitli_sutunlar.txt`) yalnız `6315b43`
+    commit'inde (2026-12-06 11:21). Sonra hiçbir commit onlara dokunmadı; depodaki plan dosyası 12-06 tarihli
+    şablondur.
+  - İlk push: 2026-12-06 12:51:28 +0300 (`ffa6494`, origin/main reflog).
+  - 2026-12-09 öğleden sonra iki girişsiz kontrol yapıldı. İkisi de kullanıcı gizliye çevirdiğini söyledikten
+    sonraydı. API `"private": false, "visibility": "public"` döndürdü; web ve raw adresleri 200 verdi. Yani
+    depo bu kontrolde hâlâ herkese açıktı ve push yapılmadı.
+  - Kilitli komutlar en az 2026-12-06 12:51'den depo gerçekten gizlenene kadar herkese açıktır. Gizlenme
+    zamanı, girişsiz kontrol 404 verdiğinde buraya yazılır.
+  - Dönem sonu raporunda yazılmalı. Komutların yazarı kullanıcıdır; sistemi geliştiren (Claude) dosyaları hiç
+    açmadı.
+- **Kilitli küme proje dışında (karar 2026-12-09):** `C:\Users\Tunahan\taze_testler\kilitli\`
+  (`eval/taze_klasoru.py: KILITLI_KLASORU`). Bu alt klasör taze kilidine girmez.
+- **Türev çıktılar proje dışında (karar 2026-12-09).**
+  - Taze ya da kilitli girdiyle çalışan `run_experiments` (`--cikti`), `sanal_kullanici` (`--ham`) ve
+    `taze_tur` (`--klasor`) proje içine yazmayı reddeder. Önerilen yer: `taze_testler\sonuclar\`.
+  - `.gitignore` taze ve kilitli adlarını dışarıda tutar.
+  - Komut satırı aracının sütun anlamlandırma önbelleği zaten proje dışında (`~/.turkce_veri_asistani/`).
+  - Projedeki `eval/anlamlandirma/` önbelleğinin 16 dosyası yalnız geliştirme tablolarına ait (anahtar
+    karşılaştırmasıyla doğrulandı).
 - **sistem**: yukarıdaki 37 dosya, etiket `dondurma-2026-12-07`. Geliştirme sürdükçe değişir (ör. K3'te
   `sozluk.json`); farkı **yalnız bilgidir**. Eğitim sonrası ölçümden hemen önce `dondurma-2` etiketiyle yeniden
   kilitlenir, LoRA adaptörünün özeti de girer:

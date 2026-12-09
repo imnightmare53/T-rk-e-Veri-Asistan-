@@ -37,6 +37,7 @@ from pathlib import Path
 
 from eval.metrics import Ornek, tam_plan_ayni
 from eval.run_experiments import Calistirici, ornekleri_oku
+from eval.taze_klasoru import cikti_denetle
 from eval.sanal_kullanici import KayitliModel, calistir as sanal_calistir, istem_ozeti, ozet as sanal_ozet
 from nlu.kademeli import KademeAyarlari, KademeliPlanlayici
 from nlu.planner import RED_ESIGI, Ayarlar, Planlayici, PlanSonucu
@@ -387,6 +388,9 @@ def main(argv: list[str] | None = None) -> int:
         return 2
     if any("kilitli" in d.name.lower() for d in a.dosyalar) and not a.kilitli_olcum:
         print("Kilitli küme yalnız --kilitli-olcum ile (dönem sonunda bir kez).", file=sys.stderr)
+        return 2
+    if (hata := cikti_denetle(a.dosyalar, [a.klasor])):
+        print(hata, file=sys.stderr)
         return 2
     a.klasor.mkdir(parents=True, exist_ok=True)
     kayitli_gun = a.klasor / "bugun.txt"               # yeniden hesaplarken kaydın günü kullanılır

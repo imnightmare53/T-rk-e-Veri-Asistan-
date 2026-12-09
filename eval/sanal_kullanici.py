@@ -40,6 +40,7 @@ from pathlib import Path
 
 from eval.metrics import Ornek, tam_plan_ayni
 from eval.run_experiments import Calistirici, ornekleri_oku
+from eval.taze_klasoru import cikti_denetle
 from nlu.planner import Ayarlar, Planlayici, Secenek
 from nlu.schema import AnalizPlani
 
@@ -177,6 +178,9 @@ def main(argv: list[str] | None = None) -> int:
         return 2
     if any("taze" in d.name.lower() for d in a.dosyalar) and not a.taze_tur:
         print("Taze tur dosyası yalnız --taze-tur ile (ROADMAP 'Taze tur dosyası').", file=sys.stderr)
+        return 2
+    if (hata := cikti_denetle(a.dosyalar, [a.ham])):
+        print(hata, file=sys.stderr)
         return 2
 
     model = None

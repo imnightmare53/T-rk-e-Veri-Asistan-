@@ -26,7 +26,7 @@ from data.reshape import duzenle
 from eval.metrics import (
     ALANLAR, ILK_K, KomutSonucu, Ornek, Ozet, alanlari_karsilastir, ozetle, tablolar_ayni, tam_plan_ayni,
 )
-from eval.taze_klasoru import veri_yolu
+from eval.taze_klasoru import cikti_denetle, veri_yolu
 from nlu.planner import Ayarlar, Planlayici
 
 KOK = Path(__file__).resolve().parent.parent
@@ -229,6 +229,9 @@ def main(argv: list[str] | None = None) -> int:
     if kilitli and not a.kilitli_olcum:
         print(f"Kilitli küme ({', '.join(map(str, kilitli))}) yalnız --kilitli-olcum ile ölçülür "
               "(dönem sonunda bir kez).", file=sys.stderr)
+        return 2
+    if (hata := cikti_denetle(a.dosyalar, [a.cikti])):
+        print(hata, file=sys.stderr)
         return 2
 
     ayarlar = Ayarlar(hal_eki_rolleri=not a.no_case_roles, rol_tespiti=not a.no_roles,

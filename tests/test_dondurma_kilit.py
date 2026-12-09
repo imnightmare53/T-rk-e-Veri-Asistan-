@@ -95,3 +95,17 @@ def test_taze_klasoru_ad_ile_bulunur(tmp_path, monkeypatch):
     assert tk.veri_yolu(tmp_path / "yok", "taze/x_taze_veri.csv") == veri
     monkeypatch.setattr(dd, "_klasordeki_taze", tk.taze_dosyalari)
     assert dd.yol_coz("~/taze_testler/x_taze_veri.csv") == veri
+
+
+def test_taze_ciktisi_proje_icine_yazilmaz(tmp_path):
+    """Karar 2026-12-09: taze / kilitli girdinin ayrıntılı çıktısı (komut başına sonuç, model kaydı) proje dışına."""
+    from eval import taze_klasoru as tk
+    from eval.taze_tur import main as taze
+    d = tmp_path / "taze_tur9.jsonl"
+    d.write_text("", encoding="utf-8")
+    assert tk.cikti_denetle([d], [tk.KOK / "eval" / "results" / "x"]) is not None
+    assert tk.cikti_denetle([d], [tmp_path / "sonuc"]) is None
+    assert tk.cikti_denetle([tk.KOK / "eval" / "commands" / "gelistirme_elle.jsonl"],
+                            [tk.KOK / "eval" / "results" / "x"]) is None
+    assert taze([str(d), "--taze-tur", "--klasor", str(tk.KOK / "eval" / "results" / "yasak")]) == 2
+    assert not (tk.KOK / "eval" / "results" / "yasak").exists()
