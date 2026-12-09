@@ -92,3 +92,32 @@ Kilitli liste gelince bazıları çıkabilir.
 
 Her tablo 500–3000 satır. Her tabloda en az bir tarih sütunu ve boş değerler var; bazılarında hiç kaydı
 olmayan dönem ya da grup bulunur.
+
+## Örnek sayısı dağılımı (öneri; onay bekliyor)
+
+Toplam 2000 eğitim örneği (Karar 3a). Kaynaklar:
+
+- Yaklaşık 350 geliştirme komutu (elle + şablon). Doğrulama tabloları ve kullanıcı komutları hariç.
+- Yaklaşık 1650 üretilmiş örnek:
+  - Yeni dört eğitim alanı (otel, online kurs, spor salonu, çağrı merkezi): her biri 200, toplam 800.
+  - Proje tabloları: yaklaşık 850, tablo başına eşit (11 tabloyla yaklaşık 77). Kilitli tablolar çıkınca
+    kalan tablolara bölünür.
+  - Sigorta hasar yalnız sentetik doğrulamada kullanılır (yaklaşık 100 örnek, 2000'in dışında).
+
+İşlem türleri (2000 içinde, yaklaşık):
+
+- toplam %20, ortalama %18, sayim %18
+- liste %10 (filtreli ve sıralı)
+- min/maks %6, dagilim %6, egilim %6, iliski %6
+- medyan %5, std_sapma %5
+
+Kesişen özellikler (işlemlerin üzerine; en az):
+
+- filtre %45. Op'lar karışık: ==, in, not in, karşılaştırma, arasi, yil/ay, son_n, dolu.
+- siralama veya ilk N %25
+- takvim zamanı %12
+- döngüsel zaman %5, yalnız açık işaretle
+- ek_olculer %5, pay %5, icerir/icermez %4, gun_in/saat_arasi %3
+
+Atılan örnekler (yürütücü hatası, filtre sonrası 0 satır, boş sonuç) sayılır ve raporlanır. Dağılım
+atılanlardan sonra korunacak şekilde yeniden doldurulur.
