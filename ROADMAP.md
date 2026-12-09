@@ -425,8 +425,9 @@ Türkçe açıklama → sonuç tablosu; grafik türü seçiliyor ama çizilmiyor
          - Yakalama 10/10, yanlış alarm 0/10, ilk plan doğru 18/20.
          - Yanlış iki plan korumadan bağımsız, eski kusurlar:
            - "bölgelere göre toplam satış adedini ve satış tutarını göster": K1, model işi; uyarı çıkıyor.
-           - "Kadın Hastalıkları ve Doğum kliniğinde …": değer eşleşmiyor, "kadın" Cinsiyet'e bağlanıyor; SESSİZ
-             hata, ayrı düzeltilmeli.
+           - "Kadın Hastalıkları ve Doğum kliniğinde …": değer eşleşmiyordu, "kadın" Cinsiyet'e bağlanıyordu (sessiz
+             hata). DÜZELTİLDİ: uzun eşleşme önceliği, ifadenin içindeki işlev kelimesi ("ve") artık eşleşmeyi
+             kesmiyor. Çoklu küme 19/20; 381, tur 1 ve kapsam'da değişen komut 0.
          - 381, tur 1 ve kapsam'da (yalnız kurallar) değişen komut 0.
        - Tam bölücü sonraya kaldı; bu sınır tespitini (`sinir`, `metni_bol`) kullanacak.
        - Rapor notu: 10/10 ve 0/10 geliştirme kümesinin sonucudur. "olanı / hangisi" kuralı tur 1:15'teki bir

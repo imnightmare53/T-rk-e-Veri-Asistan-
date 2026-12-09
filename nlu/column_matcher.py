@@ -30,7 +30,7 @@ from dataclasses import dataclass, field, replace
 from itertools import product
 from typing import TYPE_CHECKING
 
-from nlu.normalizer import KELIME, Token
+from nlu.normalizer import ISLEV, KELIME, Token
 from nlu.sozluk import (ALAN, DEGER, ESANLAM, ISLEV, SUTUN, Kayit, Sozluk, alan_sozlugu, esanlam_gruplari,
                         sutun_adi_kelimeleri)
 from nlu.stemmer import KESMELER, Ek
@@ -147,11 +147,15 @@ def eslestir(tokenler: list[Token], sozluk: Sozluk, anlam: AnlamModeli | None = 
 def _ifade_kayitlari(parca: list[Token], sozluk: Sozluk) -> frozenset[Kayit]:
     """Ardışık kelimeler sözlükte çok kelimeli bir ifade mi? Son kelime kökünden, öncekiler kökünden
     ya da yazıldığı gibi aranır ("satılan ürün sayısı": "satılan" çözümleyicide sat + ıl + an olur)."""
-    if any(t.tur != KELIME for t in parca):
+    # İçteki işlev kelimesi ifadenin parçası olabilir ("Kadın Hastalıkları ve Doğum"): uzun eşleşme önceliği,
+    # tek kelimelik eşleşme ("kadın" -> Cinsiyet) çok kelimeli değeri bölmez (karar 2026-12-09). Uçlar kelime olmalı.
+    if (parca[0].tur != KELIME or parca[-1].tur != KELIME
+            or any(t.tur not in (KELIME, ISLEV) for t in parca)):
         return frozenset()
     secenekler = [{ascii_katla(t.kok), ascii_katla(_kesmesiz(t.yuzey))} for t in parca[:-1]]
     son = ascii_katla(parca[-1].kok)
-    secenekler.append({son, son[:-2]} if len(son) >= 6 and son[-2:] in ("li", "lu") else {son})   # D10: sigortalı
+    secenekler.append(({son, son[:-2]} if len(son) >= 6 and son[-2:] in ("li", "lu") else {son})   # D10: sigortalı
+                      | ({ascii_katla(_kesmesiz(parca[-1].yuzey))} if len(parca) > 2 else set()))
     kayitlar: set[Kayit] = set()
     for anahtar in product(*secenekler):
         kayitlar |= sozluk.ifadeler.get(anahtar, set())

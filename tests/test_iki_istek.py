@@ -72,3 +72,16 @@ def test_modele_yalniz_ilk_istek_gider(satis):
     s = KademeliPlanlayici(satis, m).planla(komut)
     assert "ikinci_istek" in s.adimlar
     assert m.istemler and all("şehri listele" not in i for i in m.istemler)
+
+
+def test_uzun_deger_tek_kelimeye_yenilmez():
+    """'Kadın Hastalıkları ve Doğum' tek değer; 'kadın' -> Cinsiyet eşleşmesi onu bölmez (karar 2026-12-09)."""
+    import pandas as pd
+    df = pd.DataFrame({"Klinik": ["Kadın Hastalıkları ve Doğum", "Çocuk Sağlığı ve Hastalıkları", "Kardiyoloji"] * 2,
+                       "Cinsiyet": ["Kadın", "Erkek"] * 3, "Süre": [1, 2, 3, 4, 5, 6]})
+    pl = Planlayici(profille(df), Ayarlar(anlam=False))
+    for deger in ("Kadın Hastalıkları ve Doğum", "Çocuk Sağlığı ve Hastalıkları"):
+        p = pl.planla(f"{deger} kliniğinde ortalama süre").plan
+        assert [(f.sutun, f.deger) for f in p.filtreler] == [("Klinik", deger)]
+    assert [(f.sutun, f.deger) for f in pl.planla("kadın hastaların ortalama süresi").plan.filtreler] == \
+        [("Cinsiyet", "Kadın")]
