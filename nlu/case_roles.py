@@ -51,7 +51,7 @@ P_DAKI = 0.95                # İstanbul'daki
 P_DE = 0.9                   # İstanbul'da
 P_DEGER_ILGI = 0.85          # İstanbul'un satışları
 P_DEGER_YALIN = 0.75         # İstanbul satışları: değerin kendisi filtre olduğunu gösterir
-P_TAMLAYAN_OLCU = 0.9        # satışların toplamı
+P_TAMLAYAN_OLCU = 0.9        # satışların toplamı; belirtisiz tamlama da aynı: "yaş ortalaması" (karar 2026-12-09)
 P_TAMLAYAN_BOYUT = 0.8       # bölgelerin satış tutarı
 P_TAMLANAN_OLCU = 0.9        # bölgelerin satış tutarı (tutar)
 P_SAYILAN = 0.7              # müşterilerin sayısı
@@ -261,6 +261,15 @@ def _hal(ekler: tuple[Ek, ...]) -> str | None:
     return None
 
 
+def _islem_tamlanani(tokenler: list[Token], i: int) -> bool:
+    """i'den başlayan iyelik ekli işlem kelimesi: "ortalaması", "toplamı"; "standart sapması" gibi eksiz işlem
+    kelimeleriyle başlayan öbekte son kelime iyelikli olmalı."""
+    while (t := _al(tokenler, i)) is not None and _islem_kelimesi(t) and not t.ekler:
+        i += 1
+    t = _al(tokenler, i)
+    return _islem_kelimesi(t) and IYELIK in t.ek_turleri
+
+
 def _islem_kelimesi(t: Token | None) -> bool:
     return t is not None and any(k.tur == ALAN and k.hedef == "islem" for k in t.kayitlar)
 
@@ -345,6 +354,13 @@ def _eslesme_ipucu(e: Eslesme, onceki: Eslesme | None, sonraki: Eslesme | None, 
             and _niteleyicileri_atla(tokenler, onceki.bit) == e.bas
             and _hal(onceki.ekler) == ILGI and tur == "olcu"):
         return _ipucu(e, OLCU, P_TAMLANAN_OLCU, f"ilgi tamlamasında tamlanan sayısal sütun ({onceki.ifade})")
+
+    # 4b. Belirtisiz isim tamlaması: eksiz sayısal sütun + iyelik ekli işlem kelimesi ("yaş ortalaması", "satış
+    #     tutarı toplamı", "fiyat medyanı", "not standart sapması"). Türkçede ölçüyü söylemenin en yaygın yolu;
+    #     ilgi ekli biçimle ("yaşın ortalaması") aynı güveni alır.
+    if tur == "olcu" and hal is None and _islem_tamlanani(tokenler, e.bit):
+        return _ipucu(e, OLCU, P_TAMLAYAN_OLCU, f"belirtisiz tamlamada tamlayan sayısal sütun "
+                                                f"({_al(tokenler, e.bit).yuzey} ...)")
 
     # 5. İşlem kelimesinden hemen sonra sayısal sütun: "ortalama satış adedi", "toplam tutar"
     onu = _al(tokenler, e.bas - 1)

@@ -162,3 +162,8 @@ def test_standart_sapma_adli_sutun_kazanir():
     pl = Planlayici(profille(df), Ayarlar(anlam=False))
     p = pl.planla("Ürünlere göre ortalama standart sapma").plan
     assert (p.islem, p.olcu) == (Islem.ORTALAMA, "Standart Sapma")
+
+
+def test_sapma_sutununun_standart_sapmasi(butce):
+    p = butce.planla("bütçe sapmasının standart sapması").plan
+    assert (p.islem, p.olcu) == (Islem.STD_SAPMA, "Bütçe Sapması")

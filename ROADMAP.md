@@ -317,6 +317,12 @@ Türkçe açıklama → sonuç tablosu; grafik türü seçiliyor ama çizilmiyor
          kelime listesine çevrildi (`kademeli.ortalama_istendi`). Kategorik sütunda medyan sayıma çevrilir ve
          uyarı kullanıcıya gösterilir (test). `tests/test_k3_medyan_std.py` (33 test). Ölçüm: kapsam K3 9/9
          (önce 0/9), kapsam tam plan 6/47 → 15/47; 381 tam plan 349/365, anlamamalı 14/16, tur 1 dahil bozulan 0.
+       - **Belirtisiz tamlama (2026-12-09, genel dil kuralı):** "yaş ortalaması", "tedavi maliyeti toplamı", "fiyat
+         medyanı", "yatış süresi standart sapması" (eksiz sayısal sütun + iyelikli işlem kelimesi) artık ilgi ekli
+         biçimle ("yaşın ortalaması") aynı rol puanını alır (0,9; önce yalnız tür ipucu 0,4). Plan güveni modeli
+         çağırmaz, soru sordurmaz: kullanıcıya gösterilir ve birden çok sayısal aday varken ölçüyü seçer. "ortalama
+         yaş" 0,7 ile aynı plan. 381 + tur 1 + kapsam: bozulan 0, düzelen 0 (11 geliştirme komutunda devreye girer,
+         planları aynı). `tests/test_belirtisiz_tamlama.py`.
 5. Dönem sonu: **kilitli küme bir kez açılır** (`kilitli_plan.csv` doldurulmuş olmalı), sonuç rapora girer.
    2. dönem için yeni bir kilitli küme yazılır.
 
