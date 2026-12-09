@@ -51,6 +51,11 @@ sha256 özetleri `eval/dondurma.json`'da: `resources/` (14 dosya: birimler.json,
 sozluk.json, ...), `eval/egitim/islem_egitim.jsonl` (işlem sınıflandırıcısı her açılışta bundan eğitilir,
 sabit `random_state`), `eval/datasets/` (13 veri dosyası), `models/*.npz` (git dışı), iki gguf (git dışı).
 
+**Taze tur dosyaları (2026-12-09):** `eval/commands/taze_tur2_yz.jsonl` ve `eval/datasets/taze/` altındaki veri
+(`sarj_istasyonlari.csv`) içeriklerine bakılmadan özetlenip `eval/dondurma.json`'a eklendi. Eğitim öncesi
+(2026-12-08) ve eğitim sonrası ölçümün aynı dosyayla yapıldığı `python -m eval.dondurma_dogrula` ile gösterilir.
+Sonraki taze turların dosyaları (`taze_*.jsonl`) da yazıldığı gün aynı yolla eklenir.
+
 ## Taze tur kuralı (karar 2026-12-07)
 - **Yazılım hatası** (çökme, istisna, dosya okunamaması, ölçüm kodunun yanlış saydığı durum) düzeltilebilir.
   Düzeltme ayrı bir commit'tir, raporda hangi komutları etkilediğiyle birlikte yazılır, etkilenen komutlar

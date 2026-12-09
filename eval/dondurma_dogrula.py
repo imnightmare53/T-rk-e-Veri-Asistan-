@@ -38,6 +38,13 @@ def dosyalar() -> dict[str, Path]:
     for ad in veri.split():
         if ad.endswith((".csv", ".xlsx")):
             sonuc[ad] = KOK / ad
+    # Taze tur dosyaları (karar 2026-12-09): içeriklerine bakılmadan özetlenir; eğitim öncesi ve sonrası
+    # ölçümün aynı dosyayla yapıldığının kanıtı. Kayıttakiler bu ad listesinden bağımsız kalır.
+    for p in sorted((KOK / "eval" / "commands").glob("taze_*.jsonl")):
+        sonuc[f"eval/commands/{p.name}"] = p
+    for p in sorted((KOK / "eval" / "datasets" / "taze").glob("*")):
+        if p.is_file():
+            sonuc[f"eval/datasets/taze/{p.name}"] = p
     for p in sorted((KOK / "models").glob("*.npz")):
         sonuc[f"models/{p.name}"] = p
     for p in sorted((YEREL / "gguf").glob("*.gguf")):
