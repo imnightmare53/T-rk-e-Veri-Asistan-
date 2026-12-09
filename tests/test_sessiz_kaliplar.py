@@ -53,3 +53,18 @@ def test_a_ve_b_iliski_degil_iki_olcu_modele(kafe):
     assert any(u.startswith("Uygulayamadım: 'bahşiş'") for u in s.plan.uyarilar)
     assert kafe.planla("tutar ve bahşiş arasındaki ilişki").plan.islem is Islem.ILISKI
     assert _pl("satis.csv").planla("satış adedinin satış tutarına etkisi").plan.islem is Islem.ILISKI
+
+
+def test_satir_sorusu_ve_sifat_egilim_sessiz_kalmaz():
+    from nlu.kademeli import modele_gider
+    import pandas as pd
+    df = pd.DataFrame({"Kisi No": range(1, 9), "Meslek": ["A", "B"] * 4, "Uyku Suresi": [6, 7, 8, 5, 6, 7, 9, 4],
+                       "Renk": ["Mavi", "Kırmızı"] * 4,
+                       "Tarih": pd.date_range("2024-01-01", periods=8, freq="MS")})
+    pl = Planlayici(profille(df), Ayarlar(anlam=False))
+    s = pl.planla("uyku süresi en yüksek olan kişinin mesleğini göster")
+    assert s.plan.boyut == "Meslek"                    # kurallar gruplar (düzeltilmez): işaretli, modele gider
+    assert modele_gider(s) and any("tek bir kayıt" in u for u in s.plan.uyarilar)
+    s = pl.planla("2024 yılının trend renk nedir")
+    assert s.plan.islem.value == "egilim"
+    assert modele_gider(s) and any("sıfat olarak" in u for u in s.plan.uyarilar)

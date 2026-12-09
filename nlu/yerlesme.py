@@ -92,6 +92,8 @@ def yerlesmeyenler(tokenler: list[Token], adimlar: dict[str, Any], plan: AnalizP
     kapali: set[int] = set()
     for x in adimlar.get("icermeler", ()) or ():
         kapali |= set(range(x.bas, x.bit))
+    sonuc += _satir_sorusu(tokenler, adimlar, plan, kimlik)
+    sonuc += _sifat_islem(tokenler, adimlar, plan)
     for e in adimlar.get("eslesmeler", ()) or ():
         kapali |= set(range(e.bas, e.bit))
         if liste or not {k.tur for k in e.secilen.kanitlar} & GUCLU_KANITLAR:
@@ -130,6 +132,43 @@ def yerlesmeyenler(tokenler: list[Token], adimlar: dict[str, Any], plan: AnalizP
             if islem in ACIK_ISLEMLER and plan.islem is not islem and not _islem_baska_yerde(plan, islem):
                 sonuc.append(Yerlesmeyen(i, i + 1, t.yuzey, f"istenen işlem ({islem.value}) planda yok"))
     return _birlestir(sorted(sonuc, key=lambda x: x.bas), tokenler)
+
+
+def _satir_sorusu(tokenler: list[Token], adimlar: dict[str, Any], plan: AnalizPlani,
+                  kimlik: set[str]) -> list[Yerlesmeyen]:
+    """"en yüksek olan kişinin mesleği", "en uzun olan öğrenciyi": "en … olan" + satırın kendisini anan ad
+    (kimlik sütununa bağlı ya da hiçbir sütuna bağlı olmayan ad). Soru bir satırı istiyor olabilir; plan
+    gruplama yaptıysa sessiz kalmaz, model denenir (karar 2026-12-09: kurallar düzeltmez, yalnız işaretler)."""
+    if plan.islem is Islem.LISTE or plan.boyut is None:
+        return []
+    sutun = {i: e.sutun for e in adimlar.get("eslesmeler", ()) or () for i in range(e.bas, e.bit)}
+    for j, t in enumerate(tokenler):
+        if ascii_katla(t.kok) != "olan" or j + 1 >= len(tokenler):
+            continue
+        en = next((i for i in range(max(0, j - 3), j) if ascii_katla(tokenler[i].kok) == "en"), None)
+        ad = tokenler[j + 1]
+        if en is None or ad.tur != KELIME or "cogul" in ad.ek_turleri:
+            continue
+        if j + 1 not in sutun or sutun[j + 1] in kimlik:
+            return [Yerlesmeyen(en, j + 2, _ifade(tokenler, en, j + 2),
+                                "tek bir kayıt soruluyor olabilir, plan gruplama yaptı")]
+    return []
+
+
+_EGILIM_KOKLERI = {"trend", "egilim", "seyir", "gidisat"}
+
+
+def _sifat_islem(tokenler: list[Token], adimlar: dict[str, Any], plan: AnalizPlani) -> list[Yerlesmeyen]:
+    """Eğilim kelimesi eksiz ve hemen bir sütun adının önünde ("trend renk"): sıfat (moda, popüler) olarak
+    okunabilir, eğilim olarak da. Eğilim planı ölçüsüzse sessiz kalmaz, model denenir (karar 2026-12-09)."""
+    if plan.islem is not Islem.EGILIM or plan.olcu is not None:
+        return []
+    sutunlu = {e.bas for e in adimlar.get("eslesmeler", ()) or ()}
+    for i, t in enumerate(tokenler[:-1]):
+        if ascii_katla(t.kok) in _EGILIM_KOKLERI and not t.ekler and i + 1 in sutunlu:
+            return [Yerlesmeyen(i, i + 2, _ifade(tokenler, i, i + 2),
+                                f"'{t.yuzey}' sıfat olarak da okunabilir, eğilim olarak uygulandı")]
+    return []
 
 
 def _birlestir(parcalar: list[Yerlesmeyen], tokenler: list[Token]) -> list[Yerlesmeyen]:
