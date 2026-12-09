@@ -49,7 +49,7 @@ Kilitli liste gelince bazıları çıkabilir.
 - ibb_dogalgaz_musteri
 - ibb_rayli_sistem_2023
 
-## Yeni sentetik alanlar (sütun listeleri; onay bekliyor)
+## Yeni sentetik alanlar (onaylı 2026-12-09; üreten: eval/datasets/uret_egitim.py)
 
 1. **otel_konaklama** (Türkçe boşluklu adlar)
    - Rezervasyon No (kimlik)
@@ -93,7 +93,7 @@ Kilitli liste gelince bazıları çıkabilir.
 Her tablo 500–3000 satır. Her tabloda en az bir tarih sütunu ve boş değerler var; bazılarında hiç kaydı
 olmayan dönem ya da grup bulunur.
 
-## Örnek sayısı dağılımı (öneri; onay bekliyor)
+## Örnek sayısı dağılımı (ilk öneri; onaylı değişiklikler aşağıda)
 
 Toplam 2000 eğitim örneği (Karar 3a). Kaynaklar:
 
@@ -121,3 +121,23 @@ Kesişen özellikler (işlemlerin üzerine; en az):
 
 Atılan örnekler (yürütücü hatası, filtre sonrası 0 satır, boş sonuç) sayılır ve raporlanır. Dağılım
 atılanlardan sonra korunacak şekilde yeniden doldurulur.
+
+## Onaylı değişiklikler (kullanıcı, 2026-12-09)
+
+- Kilitli kümeden çıkarılacak tablo listesi yine boş ("[ ]") geldi: hiçbiri çıkarılmadı.
+- Modele giden işlerin payı bütün eğitim kümesine göre: ek_olculer %10, pay %8, döngüsel zaman %8, gün/saat filtresi
+  %6. Pay toplam ve ortalamadan alındı.
+- Yaklaşık %5 kapsam dışı ya da cevaplanamaz örnek. Hedefi ret biçimidir: {"ret": neden} (SEMA.md).
+- Komutların yaklaşık %25'i gerçek kullanıcı gibi yazılır: yazım hatası, Türkçe karaktersiz ("orani"), küçük harf,
+  günlük dil ("bi", "hocam", "lütfen").
+- İngilizce sütun adlı alan: spor_salonu_uyelik (eğitim), sigorta_hasar (yalnız doğrulama).
+
+## Uygulama (eval/egitim/uretec.py)
+
+- Tür hedefleri bütün üretim üzerinden hesaplanır ve yalnız o türü destekleyen tablolara dağıtılır. Örneğin gün/saat
+  yalnız saatli tarih sütunu olan tablolara gider. Tablonun kalan yeri toplam, ortalama ve sayımla dolar.
+- Her plan geçerlilik denetiminden geçer; denetim planı değiştirirse örnek atılır. Sonra yürütücüde çalışır:
+  hata, filtre sonrası 0 satır ya da boş sonuç da atılır. Aynı (tablo, komut) ikinci kez alınmaz.
+- Geliştirme komutları (elle + şablon) aynı yoldan eklenir. Doğrulama tabloları, kullanıcı komutları, tur 1, kapsam
+  ve çoklu dosyası girmez.
+- Çıktı proje dışına yazılır: egitim.jsonl, dogrulama_sentetik.jsonl, rapor.txt.

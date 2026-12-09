@@ -1,0 +1,901 @@
+claim_no,incident_date,report_date,policy_type,claim_type,province,status,claimed_amount_tl,paid_amount_tl,adjuster_days
+C30000,2023-02-11,2023-02-20,Health,Theft,Eskişehir,Paid,34100.0,21000.0,21
+C30001,2024-07-07,2024-08-05,Home,Glass Breakage,Gaziantep,Rejected,78000.0,,21
+C30002,2023-08-06,2023-08-27,Home,Glass Breakage,Trabzon,Paid,13400.0,12400.0,23
+C30003,2023-01-06,2023-01-10,Home,Glass Breakage,Ankara,Paid,45700.0,38500.0,34
+C30004,2024-02-16,2024-02-18,Business,Medical,Eskişehir,Paid,20000.0,18400.0,18
+C30005,2023-08-11,2023-08-30,Health,Glass Breakage,Trabzon,Rejected,22200.0,,7
+C30006,2024-05-11,2024-06-04,Home,Water Damage,Bursa,Pending,88800.0,,4
+C30007,2024-08-22,2024-09-04,Home,Theft,İstanbul,Paid,6700.0,5500.0,9
+C30008,2023-08-19,2023-09-12,Home,Glass Breakage,İzmir,Paid,12300.0,8000.0,5
+C30009,2023-10-21,2023-10-22,Business,Fire,İzmir,Paid,40600.0,32600.0,30
+C30010,2023-05-05,2023-05-20,Home,Medical,Eskişehir,Paid,5900.0,5500.0,12
+C30011,2023-02-07,2023-02-17,Home,Medical,İstanbul,Paid,22400.0,22400.0,43
+C30012,2023-03-19,2023-04-03,Home,Medical,Trabzon,Paid,7300.0,6900.0,22
+C30013,2023-06-03,2023-06-21,Home,Glass Breakage,Antalya,Paid,8800.0,5600.0,11
+C30014,2023-06-09,2023-06-17,Home,Water Damage,Bursa,Paid,56000.0,36000.0,18
+C30015,2023-07-26,2023-08-08,Home,Water Damage,İstanbul,Paid,4200.0,3600.0,22
+C30016,2023-02-18,2023-03-09,Home,Fire,Trabzon,Pending,9200.0,,10
+C30017,2024-08-30,2024-09-05,Home,Water Damage,Eskişehir,Pending,16600.0,,11
+C30018,2024-03-15,2024-03-27,Home,Glass Breakage,Antalya,Paid,9900.0,7500.0,44
+C30019,2023-05-26,2023-06-15,Health,Glass Breakage,Antalya,Pending,34900.0,,10
+C30020,2023-07-14,2023-08-03,Business,Glass Breakage,Bursa,Paid,18600.0,12000.0,24
+C30021,2023-10-25,2023-11-22,Health,Fire,İzmir,Paid,14300.0,12500.0,8
+C30022,2023-04-06,2023-04-22,Business,Fire,Antalya,Paid,6900.0,5400.0,20
+C30023,2024-11-20,2024-12-09,Home,Medical,Gaziantep,Paid,6800.0,4800.0,6
+C30024,2023-07-07,2023-07-22,Business,Water Damage,Trabzon,Paid,8600.0,7200.0,22
+C30025,2024-05-05,2024-05-21,Business,Glass Breakage,Ankara,Paid,11300.0,7700.0,24
+C30026,2023-02-10,2023-02-15,Home,Fire,Bursa,Pending,10200.0,,8
+C30027,2023-05-28,2023-06-18,Business,Medical,İzmir,Paid,19800.0,13900.0,43
+C30028,2023-05-18,2023-06-09,Home,Fire,İzmir,Paid,23700.0,15700.0,35
+C30029,2023-10-14,2023-11-03,Home,Water Damage,Bursa,Pending,101600.0,,10
+C30030,2023-11-07,2023-12-02,Home,Fire,Gaziantep,Rejected,39900.0,,29
+C30031,2023-06-12,2023-07-11,Health,Fire,İstanbul,Paid,69100.0,44800.0,19
+C30032,2024-11-14,2024-12-01,Home,Water Damage,Bursa,Paid,35900.0,25300.0,31
+C30033,2024-07-14,2024-07-23,Home,Fire,Trabzon,Rejected,6900.0,,5
+C30034,2023-02-18,2023-03-02,Home,Theft,İstanbul,Pending,40700.0,,36
+C30035,2023-10-23,2023-11-16,Home,Fire,İstanbul,Paid,95400.0,63000.0,23
+C30036,2024-02-02,2024-02-25,Home,Fire,Antalya,Rejected,6200.0,,21
+C30037,2024-04-06,2024-05-04,Home,Theft,Gaziantep,Pending,23300.0,,35
+C30038,2023-02-02,2023-02-14,Home,Glass Breakage,Bursa,Rejected,21300.0,,2
+C30039,2023-06-03,2023-07-02,Home,Theft,Ankara,Paid,4600.0,4600.0,12
+C30040,2023-12-09,2023-12-30,Home,Fire,İzmir,Paid,11600.0,8100.0,15
+C30041,2024-04-07,2024-04-21,Home,Water Damage,Antalya,Rejected,56000.0,,32
+C30042,2024-01-22,2024-01-31,Home,Fire,Eskişehir,Rejected,12100.0,,39
+C30043,2024-06-24,2024-07-15,Home,Medical,İstanbul,Rejected,17000.0,,34
+C30044,2023-04-26,2023-05-07,Business,Theft,Antalya,Pending,10500.0,,8
+C30045,2024-05-29,2024-05-30,Business,Glass Breakage,Gaziantep,Paid,73000.0,54900.0,4
+C30046,2023-03-17,2023-03-26,Business,Medical,Antalya,Paid,14800.0,9000.0,3
+C30047,2023-02-07,2023-03-05,Home,Fire,Antalya,Paid,102800.0,78200.0,29
+C30048,2023-08-10,2023-09-08,Home,Glass Breakage,Eskişehir,Pending,4600.0,,5
+C30049,2024-06-24,2024-07-11,Home,Glass Breakage,Gaziantep,Paid,58800.0,43700.0,35
+C30050,2024-05-03,2024-05-22,Business,Fire,Bursa,Paid,20500.0,17000.0,12
+C30051,2023-05-16,2023-06-05,Home,Theft,Trabzon,Paid,25200.0,20200.0,43
+C30052,2024-07-24,2024-08-08,Home,Water Damage,Antalya,Paid,42000.0,30900.0,11
+C30053,2023-06-11,2023-07-05,Health,Fire,Ankara,Rejected,13900.0,,40
+C30054,2023-03-13,2023-03-30,Home,Theft,Ankara,Rejected,37300.0,,34
+C30055,2024-10-19,2024-11-10,Home,Glass Breakage,Antalya,Pending,12200.0,,23
+C30056,2024-02-16,2024-03-12,Home,Fire,Ankara,Pending,8200.0,,34
+C30057,2024-08-23,2024-09-05,Health,Glass Breakage,Antalya,Pending,2400.0,,28
+C30058,2023-07-04,2023-07-07,Home,Glass Breakage,Antalya,Paid,20700.0,14100.0,18
+C30059,2024-01-31,2024-02-19,Home,Theft,İzmir,Paid,17600.0,17000.0,22
+C30060,2023-01-09,2023-01-12,Business,Fire,Eskişehir,Paid,6600.0,6300.0,16
+C30061,2024-01-14,2024-01-17,Home,Water Damage,İstanbul,Paid,21400.0,15800.0,12
+C30062,2024-05-06,2024-05-24,Home,Medical,İstanbul,Paid,3800.0,3700.0,43
+C30063,2024-08-03,2024-08-05,Home,Fire,Ankara,Paid,18400.0,15600.0,1
+C30064,2024-04-07,2024-04-30,Home,Fire,Ankara,Paid,2300.0,1800.0,17
+C30065,2023-11-17,2023-12-10,Home,Glass Breakage,İstanbul,Paid,13600.0,8300.0,8
+C30066,2024-09-07,2024-09-23,Health,Fire,Trabzon,Paid,26500.0,18000.0,33
+C30067,2024-11-14,2024-11-15,Business,Water Damage,Bursa,Paid,8500.0,5700.0,29
+C30068,2023-07-23,2023-07-31,Home,Glass Breakage,Gaziantep,Paid,11700.0,7200.0,42
+C30069,2023-10-15,2023-10-23,Business,Medical,İzmir,Paid,7900.0,4900.0,9
+C30070,2023-10-15,2023-10-22,Home,Glass Breakage,Trabzon,Paid,48700.0,40600.0,18
+C30071,2023-10-26,2023-11-09,Business,Fire,Eskişehir,Paid,66100.0,39900.0,11
+C30072,2023-07-28,2023-08-25,Home,Water Damage,Ankara,Paid,12500.0,10000.0,38
+C30073,2024-08-28,2024-09-03,Home,Medical,Gaziantep,Paid,74100.0,51300.0,2
+C30074,2024-08-06,2024-08-30,Home,Medical,Eskişehir,Rejected,25200.0,,30
+C30075,2023-12-07,2023-12-09,Business,Fire,İzmir,Paid,36000.0,31300.0,34
+C30076,2024-04-09,2024-04-11,Health,Theft,Eskişehir,Paid,15500.0,12200.0,44
+C30077,2024-05-13,2024-05-21,Business,Fire,İzmir,Paid,55100.0,52500.0,44
+C30078,2024-10-23,2024-11-07,Home,Medical,Trabzon,Paid,7200.0,5000.0,11
+C30079,2023-07-12,2023-07-30,Health,Fire,Bursa,Paid,38900.0,28000.0,37
+C30080,2024-01-18,2024-02-13,Home,Theft,Antalya,Paid,44400.0,34500.0,35
+C30081,2023-03-27,2023-04-15,Health,Glass Breakage,Bursa,Paid,15400.0,10200.0,43
+C30082,2024-07-27,2024-08-02,Home,Glass Breakage,Antalya,Paid,22900.0,14200.0,13
+C30083,2024-09-29,2024-09-30,Business,Glass Breakage,Gaziantep,Rejected,75000.0,,19
+C30084,2024-07-20,2024-08-18,Home,Glass Breakage,Eskişehir,Paid,22800.0,19600.0,27
+C30085,2024-05-23,2024-06-09,Health,Water Damage,Bursa,Paid,22500.0,21800.0,31
+C30086,2023-09-14,2023-10-01,Business,Medical,Antalya,Pending,10000.0,,34
+C30087,2023-04-25,2023-05-17,Health,Theft,Gaziantep,Paid,42000.0,32600.0,27
+C30088,2024-07-03,2024-07-11,Home,Fire,Eskişehir,Paid,16100.0,13000.0,28
+C30089,2023-08-24,2023-09-09,Home,Theft,İzmir,Pending,8600.0,,6
+C30090,2024-01-22,2024-02-05,Home,Fire,Gaziantep,Paid,4700.0,4400.0,28
+C30091,2023-02-18,2023-03-06,Health,Fire,Trabzon,Paid,32800.0,32500.0,36
+C30092,2024-06-28,2024-07-20,Business,Medical,Bursa,Paid,10400.0,8900.0,44
+C30093,2024-11-05,2024-11-24,Business,Water Damage,Trabzon,Pending,40500.0,,31
+C30094,2024-10-27,2024-11-25,Health,Medical,Ankara,Rejected,30100.0,,6
+C30095,2023-12-20,2023-12-30,Home,Fire,Antalya,Pending,40900.0,,26
+C30096,2024-04-21,2024-05-02,Business,Medical,Gaziantep,Rejected,22800.0,,30
+C30097,2023-06-08,2023-07-05,Home,Medical,Ankara,Paid,15000.0,10400.0,38
+C30098,2023-12-01,2023-12-05,Health,Glass Breakage,İzmir,Paid,50300.0,32300.0,20
+C30099,2023-02-21,2023-03-01,Health,Theft,İzmir,Paid,9500.0,9400.0,28
+C30100,2024-01-31,2024-02-23,Health,Medical,Ankara,Paid,50000.0,33100.0,40
+C30101,2024-04-21,2024-04-27,Health,Medical,İzmir,Pending,14700.0,,3
+C30102,2023-10-28,2023-11-12,Home,Glass Breakage,Ankara,Rejected,73400.0,,28
+C30103,2023-11-27,2023-12-01,Home,Water Damage,Gaziantep,Paid,17400.0,13000.0,10
+C30104,2023-08-21,2023-08-24,Health,Theft,İzmir,Paid,70500.0,42800.0,12
+C30105,2023-01-07,2023-01-11,Business,Fire,Ankara,Pending,5500.0,,7
+C30106,2023-05-06,2023-05-16,Business,Fire,Eskişehir,Paid,25100.0,24600.0,42
+C30107,2023-09-21,2023-09-27,Business,Water Damage,İzmir,Rejected,8200.0,,1
+C30108,2024-10-19,2024-11-07,Business,Glass Breakage,Eskişehir,Pending,28500.0,,29
+C30109,2024-03-31,2024-04-18,Business,Fire,Trabzon,Pending,56200.0,,3
+C30110,2024-05-12,2024-05-14,Business,Glass Breakage,İzmir,Paid,10500.0,6300.0,13
+C30111,2024-06-23,2024-07-18,Business,Water Damage,İzmir,Paid,24300.0,17100.0,7
+C30112,2023-06-25,2023-07-24,Business,Medical,Trabzon,Pending,32900.0,,3
+C30113,2023-11-15,2023-12-10,Home,Medical,İzmir,Pending,29900.0,,38
+C30114,2023-08-04,2023-08-06,Health,Fire,İstanbul,Rejected,119500.0,,6
+C30115,2023-03-29,2023-04-17,Home,Fire,Trabzon,Rejected,21200.0,,15
+C30116,2024-11-19,2024-11-24,Health,Fire,Trabzon,Pending,8900.0,,30
+C30117,2024-06-06,2024-06-18,Business,Water Damage,Gaziantep,Rejected,31900.0,,13
+C30118,2023-09-11,2023-10-05,Home,Water Damage,Antalya,Paid,18300.0,14600.0,18
+C30119,2023-05-25,2023-06-18,Home,Glass Breakage,Eskişehir,Paid,8300.0,6000.0,15
+C30120,2024-07-26,2024-08-15,Home,Theft,Eskişehir,Pending,36100.0,,7
+C30121,2024-09-03,2024-09-04,Home,Water Damage,İzmir,Paid,69400.0,49100.0,15
+C30122,2023-03-18,2023-03-20,Health,Glass Breakage,Trabzon,Paid,10700.0,6700.0,24
+C30123,2023-06-28,2023-07-02,Home,Glass Breakage,Antalya,Pending,47800.0,,21
+C30124,2023-09-07,2023-09-26,Business,Theft,Ankara,Paid,19400.0,15200.0,25
+C30125,2023-03-11,2023-03-31,Business,Water Damage,Bursa,Paid,43900.0,37300.0,33
+C30126,2023-04-21,2023-05-07,Home,Water Damage,Bursa,Rejected,18100.0,,26
+C30127,2023-11-07,2023-11-28,Business,Water Damage,Ankara,Paid,31400.0,25300.0,15
+C30128,2023-07-13,2023-08-01,Home,Glass Breakage,Antalya,Paid,7900.0,7800.0,12
+C30129,2023-07-13,2023-08-03,Health,Water Damage,Antalya,Pending,22000.0,,21
+C30130,2024-08-01,2024-08-06,Home,Fire,İzmir,Pending,64100.0,,10
+C30131,2024-07-03,2024-07-28,Home,Water Damage,İstanbul,Paid,27400.0,16800.0,3
+C30132,2024-03-20,2024-04-12,Health,Fire,Ankara,Paid,16800.0,16000.0,32
+C30133,2023-03-13,2023-03-27,Home,Fire,İzmir,Paid,28600.0,21100.0,19
+C30134,2024-09-22,2024-10-12,Home,Medical,Eskişehir,Rejected,30400.0,,28
+C30135,2024-07-12,2024-07-19,Home,Water Damage,Antalya,Rejected,13200.0,,7
+C30136,2023-12-07,2023-12-31,Home,Medical,Antalya,Pending,49900.0,,38
+C30137,2023-10-14,2023-10-25,Home,Fire,Antalya,Pending,19300.0,,8
+C30138,2024-06-16,2024-07-11,Home,Water Damage,Trabzon,Paid,17700.0,16100.0,25
+C30139,2024-11-11,2024-11-14,Home,Water Damage,Antalya,Paid,23900.0,15300.0,43
+C30140,2023-07-10,2023-08-02,Home,Medical,Antalya,Pending,23600.0,,17
+C30141,2024-08-22,2024-08-27,Business,Theft,Eskişehir,Paid,20800.0,16100.0,24
+C30142,2023-07-18,2023-07-21,Home,Glass Breakage,Gaziantep,Paid,11200.0,7300.0,29
+C30143,2023-04-24,2023-05-01,Business,Fire,İstanbul,Paid,30400.0,26700.0,3
+C30144,2024-02-23,2024-02-23,Health,Water Damage,Eskişehir,Paid,74800.0,68700.0,16
+C30145,2023-04-27,2023-05-19,Home,Medical,Gaziantep,Paid,37000.0,36000.0,8
+C30146,2024-01-26,2024-01-26,Business,Glass Breakage,Antalya,Rejected,24400.0,,38
+C30147,2024-01-02,2024-01-21,Business,Medical,Antalya,Pending,35800.0,,7
+C30148,2023-12-11,2024-01-06,Business,Water Damage,Antalya,Paid,37600.0,34800.0,23
+C30149,2024-05-13,2024-06-01,Business,Glass Breakage,İzmir,Paid,48100.0,43500.0,12
+C30150,2024-07-19,2024-07-21,Health,Theft,Ankara,Pending,15500.0,,13
+C30151,2023-08-06,2023-09-01,Health,Water Damage,Trabzon,Paid,18800.0,13600.0,13
+C30152,2023-03-29,2023-04-01,Home,Water Damage,Gaziantep,Pending,13100.0,,12
+C30153,2024-04-01,2024-04-20,Business,Water Damage,Eskişehir,Paid,53500.0,46100.0,14
+C30154,2023-05-24,2023-06-22,Home,Glass Breakage,Eskişehir,Rejected,20700.0,,38
+C30155,2023-07-21,2023-07-22,Home,Water Damage,Antalya,Paid,47200.0,36000.0,25
+C30156,2024-10-03,2024-10-09,Home,Medical,Antalya,Paid,16800.0,10500.0,34
+C30157,2024-08-26,2024-09-06,Business,Fire,Trabzon,Pending,97700.0,,20
+C30158,2024-07-31,2024-08-24,Home,Water Damage,Trabzon,Pending,4100.0,,12
+C30159,2023-01-28,2023-01-28,Home,Medical,Antalya,Paid,10700.0,6800.0,28
+C30160,2023-10-28,2023-11-11,Business,Medical,Antalya,Paid,10000.0,9600.0,12
+C30161,2024-07-18,2024-08-01,Health,Fire,Bursa,Paid,53800.0,50300.0,41
+C30162,2023-10-21,2023-11-06,Health,Water Damage,Eskişehir,Paid,9500.0,8900.0,28
+C30163,2023-04-28,2023-05-21,Business,Fire,İzmir,Rejected,48700.0,,7
+C30164,2023-10-11,2023-10-30,Home,Water Damage,İzmir,Paid,42700.0,40800.0,40
+C30165,2023-03-04,2023-03-20,Home,Fire,Trabzon,Paid,9200.0,8400.0,36
+C30166,2023-12-22,2024-01-06,Business,Fire,Trabzon,Paid,15000.0,11900.0,32
+C30167,2023-10-11,2023-10-22,Business,Fire,Gaziantep,Rejected,38800.0,,17
+C30168,2023-06-30,2023-07-15,Home,Theft,Bursa,Paid,30800.0,24700.0,28
+C30169,2023-01-22,2023-02-09,Health,Glass Breakage,Bursa,Pending,61000.0,,28
+C30170,2023-12-14,2024-01-04,Health,Water Damage,Ankara,Pending,15100.0,,11
+C30171,2023-07-26,2023-08-24,Home,Medical,Bursa,Paid,9400.0,6000.0,43
+C30172,2024-02-29,2024-03-27,Health,Theft,İstanbul,Pending,12000.0,,7
+C30173,2024-09-17,2024-09-23,Home,Fire,Antalya,Pending,14700.0,,18
+C30174,2024-05-24,2024-06-04,Home,Water Damage,Antalya,Paid,19700.0,13500.0,29
+C30175,2024-03-18,2024-03-22,Home,Fire,İzmir,Paid,10400.0,6600.0,18
+C30176,2023-08-04,2023-08-20,Home,Glass Breakage,Antalya,Paid,25600.0,19100.0,21
+C30177,2024-05-16,2024-05-24,Home,Water Damage,İzmir,Paid,16000.0,12900.0,5
+C30178,2024-07-03,2024-07-30,Home,Fire,İzmir,Paid,15500.0,14000.0,18
+C30179,2023-01-26,2023-02-10,Health,Glass Breakage,İstanbul,Paid,11500.0,11200.0,10
+C30180,2024-07-14,2024-08-02,Health,Fire,Ankara,Paid,20100.0,16700.0,19
+C30181,2024-03-29,2024-04-24,Home,Glass Breakage,Ankara,Pending,87300.0,,5
+C30182,2024-06-23,2024-07-03,Home,Fire,Antalya,Rejected,73300.0,,2
+C30183,2023-03-20,2023-03-29,Home,Theft,Trabzon,Paid,74600.0,69500.0,13
+C30184,2024-07-03,2024-07-12,Home,Fire,Gaziantep,Paid,6300.0,4000.0,16
+C30185,2024-03-17,2024-03-23,Home,Glass Breakage,Antalya,Paid,8800.0,8400.0,26
+C30186,2023-04-12,2023-04-30,Home,Water Damage,Ankara,Paid,31300.0,19700.0,27
+C30187,2024-05-07,2024-05-20,Home,Glass Breakage,Bursa,Pending,18200.0,,21
+C30188,2023-05-02,2023-05-21,Business,Fire,İzmir,Pending,5000.0,,23
+C30189,2024-11-12,2024-11-14,Health,Glass Breakage,Bursa,Paid,11300.0,8400.0,23
+C30190,2023-05-25,2023-05-30,Home,Theft,Ankara,Pending,53000.0,,6
+C30191,2023-03-13,2023-03-27,Home,Fire,Antalya,Rejected,20100.0,,32
+C30192,2024-03-18,2024-03-22,Health,Medical,Eskişehir,Paid,12200.0,10000.0,29
+C30193,2024-11-09,2024-11-30,Business,Theft,Gaziantep,Rejected,6300.0,,30
+C30194,2023-08-11,2023-08-31,Home,Medical,Eskişehir,Paid,23400.0,16000.0,29
+C30195,2023-01-17,2023-01-27,Home,Glass Breakage,Antalya,Paid,15600.0,10500.0,5
+C30196,2023-03-28,2023-04-03,Home,Theft,Bursa,Pending,5000.0,,44
+C30197,2023-10-19,2023-11-16,Health,Water Damage,İstanbul,Rejected,40900.0,,34
+C30198,2024-04-27,2024-04-30,Health,Theft,İstanbul,Paid,55100.0,45400.0,42
+C30199,2023-03-15,2023-03-23,Business,Theft,Ankara,Pending,26700.0,,39
+C30200,2023-02-12,2023-02-21,Home,Theft,Bursa,Paid,12200.0,11800.0,34
+C30201,2024-04-30,2024-05-15,Health,Glass Breakage,İstanbul,Paid,64100.0,47900.0,2
+C30202,2024-10-04,2024-10-24,Home,Fire,Trabzon,Paid,34400.0,33600.0,19
+C30203,2023-06-24,2023-06-28,Home,Fire,İzmir,Paid,9000.0,5800.0,1
+C30204,2024-02-01,2024-02-27,Home,Theft,Bursa,Paid,10500.0,8600.0,8
+C30205,2024-08-13,2024-09-11,Home,Water Damage,İzmir,Paid,68300.0,55700.0,9
+C30206,2023-02-07,2023-02-15,Home,Glass Breakage,Ankara,Pending,30200.0,,24
+C30207,2023-08-22,2023-08-26,Home,Medical,Eskişehir,Paid,29000.0,23100.0,3
+C30208,2023-05-25,2023-06-02,Home,Theft,İzmir,Rejected,34000.0,,8
+C30209,2023-02-11,2023-02-14,Business,Water Damage,Ankara,Pending,13300.0,,37
+C30210,2023-09-01,2023-09-14,Health,Glass Breakage,Ankara,Paid,10000.0,8900.0,27
+C30211,2023-06-03,2023-07-01,Home,Theft,Eskişehir,Paid,89900.0,70300.0,38
+C30212,2024-11-19,2024-12-18,Health,Water Damage,Trabzon,Paid,35800.0,31200.0,9
+C30213,2024-02-27,2024-03-20,Health,Medical,İzmir,Pending,21400.0,,20
+C30214,2023-07-13,2023-08-01,Business,Water Damage,İzmir,Paid,8800.0,7300.0,36
+C30215,2023-08-18,2023-08-31,Business,Glass Breakage,Bursa,Paid,19400.0,16100.0,38
+C30216,2023-09-15,2023-09-16,Business,Fire,Gaziantep,Paid,3700.0,3000.0,19
+C30217,2023-03-10,2023-03-26,Home,Fire,Trabzon,Rejected,40900.0,,31
+C30218,2023-11-22,2023-12-20,Health,Medical,Bursa,Paid,5700.0,5300.0,3
+C30219,2023-11-05,2023-11-28,Health,Medical,İstanbul,Paid,4600.0,3800.0,1
+C30220,2023-09-12,2023-09-30,Home,Glass Breakage,Eskişehir,Rejected,39400.0,,9
+C30221,2023-02-12,2023-02-28,Home,Water Damage,Ankara,Paid,16300.0,11300.0,42
+C30222,2023-12-22,2024-01-16,Health,Water Damage,İstanbul,Paid,11400.0,8200.0,37
+C30223,2023-08-09,2023-09-04,Home,Theft,Bursa,Rejected,21500.0,,34
+C30224,2024-06-23,2024-07-10,Home,Medical,Gaziantep,Paid,12200.0,11600.0,6
+C30225,2023-04-23,2023-05-16,Business,Medical,İstanbul,Paid,3600.0,3300.0,32
+C30226,2024-02-27,2024-03-27,Business,Theft,Ankara,Pending,17000.0,,17
+C30227,2024-08-30,2024-09-15,Home,Glass Breakage,İzmir,Rejected,27100.0,,21
+C30228,2023-10-23,2023-11-04,Business,Theft,Gaziantep,Pending,3500.0,,25
+C30229,2024-03-21,2024-03-30,Home,Theft,İstanbul,Pending,23600.0,,19
+C30230,2023-01-28,2023-02-19,Business,Medical,İzmir,Rejected,30500.0,,36
+C30231,2023-05-30,2023-06-27,Health,Fire,Trabzon,Rejected,9700.0,,24
+C30232,2023-03-19,2023-04-04,Health,Medical,Antalya,Pending,33200.0,,19
+C30233,2024-01-01,2024-01-09,Home,Theft,Antalya,Paid,47000.0,44900.0,20
+C30234,2023-02-12,2023-03-11,Business,Glass Breakage,İstanbul,Paid,4300.0,2600.0,12
+C30235,2023-02-23,2023-03-13,Home,Fire,Trabzon,Paid,6300.0,4900.0,23
+C30236,2023-08-07,2023-08-26,Home,Water Damage,Eskişehir,Rejected,34400.0,,42
+C30237,2024-08-06,2024-08-27,Home,Theft,İstanbul,Pending,102500.0,,25
+C30238,2024-04-26,2024-05-01,Business,Medical,Antalya,Rejected,6300.0,,28
+C30239,2024-10-01,2024-10-15,Health,Theft,Gaziantep,Paid,4400.0,3100.0,13
+C30240,2023-04-26,2023-05-18,Business,Glass Breakage,Trabzon,Rejected,126600.0,,11
+C30241,2024-05-09,2024-05-27,Home,Fire,Bursa,Pending,19400.0,,3
+C30242,2024-11-04,2024-11-30,Home,Fire,Ankara,Rejected,13200.0,,19
+C30243,2023-05-19,2023-05-27,Home,Theft,Ankara,Pending,12000.0,,35
+C30244,2024-10-15,2024-11-03,Health,Glass Breakage,İstanbul,Rejected,12500.0,,15
+C30245,2023-05-30,2023-06-23,Business,Glass Breakage,İstanbul,Paid,6700.0,6000.0,38
+C30246,2023-07-11,2023-08-09,Home,Medical,Gaziantep,Pending,72300.0,,33
+C30247,2023-04-19,2023-05-04,Home,Glass Breakage,Eskişehir,Pending,18900.0,,12
+C30248,2023-11-27,2023-11-27,Health,Glass Breakage,İzmir,Pending,14000.0,,18
+C30249,2023-01-16,2023-01-27,Home,Theft,Bursa,Paid,9800.0,7300.0,22
+C30250,2023-08-05,2023-08-29,Business,Theft,İstanbul,Paid,22100.0,21000.0,11
+C30251,2023-01-24,2023-02-11,Health,Medical,Trabzon,Paid,16300.0,10700.0,24
+C30252,2023-05-26,2023-06-22,Home,Glass Breakage,Bursa,Paid,7200.0,5800.0,34
+C30253,2024-11-18,2024-11-27,Business,Glass Breakage,Gaziantep,Paid,6200.0,5200.0,29
+C30254,2023-05-31,2023-05-31,Health,Medical,İzmir,Paid,22500.0,19800.0,3
+C30255,2023-03-23,2023-04-05,Home,Fire,Antalya,Paid,16700.0,15800.0,27
+C30256,2024-04-26,2024-05-17,Health,Theft,Gaziantep,Rejected,36000.0,,19
+C30257,2024-07-03,2024-07-19,Home,Medical,İzmir,Pending,17300.0,,6
+C30258,2024-08-04,2024-08-21,Health,Water Damage,İzmir,Rejected,150600.0,,37
+C30259,2024-10-18,2024-11-02,Business,Fire,Trabzon,Pending,40100.0,,38
+C30260,2024-10-09,2024-10-28,Health,Theft,Bursa,Paid,16900.0,14200.0,8
+C30261,2023-02-19,2023-03-07,Home,Fire,İstanbul,Paid,25700.0,19600.0,6
+C30262,2024-05-09,2024-05-24,Home,Water Damage,Ankara,Pending,14500.0,,28
+C30263,2024-09-23,2024-10-01,Health,Medical,Ankara,Paid,20600.0,14800.0,36
+C30264,2023-04-23,2023-05-07,Home,Water Damage,Trabzon,Paid,44200.0,40400.0,26
+C30265,2023-12-27,2024-01-21,Home,Water Damage,Bursa,Pending,42500.0,,4
+C30266,2024-02-05,2024-03-01,Health,Fire,Antalya,Pending,9600.0,,24
+C30267,2024-04-15,2024-05-11,Home,Glass Breakage,Antalya,Paid,8700.0,5400.0,26
+C30268,2023-06-30,2023-07-18,Business,Fire,İzmir,Rejected,12500.0,,30
+C30269,2023-09-26,2023-10-10,Business,Water Damage,İstanbul,Pending,10600.0,,27
+C30270,2024-11-14,2024-12-01,Home,Glass Breakage,Antalya,Paid,48900.0,40700.0,42
+C30271,2023-06-16,2023-07-11,Health,Medical,Ankara,Paid,18100.0,15200.0,25
+C30272,2024-05-13,2024-05-21,Home,Medical,Eskişehir,Rejected,59800.0,,30
+C30273,2024-09-02,2024-09-16,Home,Glass Breakage,Antalya,Paid,13100.0,10500.0,12
+C30274,2023-02-08,2023-02-09,Business,Glass Breakage,Gaziantep,Paid,25500.0,22300.0,40
+C30275,2024-02-16,2024-02-26,Home,Theft,Antalya,Paid,25000.0,23100.0,28
+C30276,2024-04-11,2024-04-23,Health,Fire,Ankara,Paid,41300.0,26100.0,21
+C30277,2024-02-13,2024-02-21,Home,Medical,Bursa,Rejected,24000.0,,22
+C30278,2023-02-22,2023-03-22,Health,Fire,İstanbul,Paid,53100.0,38100.0,3
+C30279,2023-07-17,2023-07-28,Home,Medical,İstanbul,Paid,26000.0,17300.0,12
+C30280,2023-10-01,2023-10-29,Health,Water Damage,İzmir,Paid,44900.0,33700.0,21
+C30281,2023-07-21,2023-07-29,Business,Fire,İzmir,Paid,10900.0,7900.0,37
+C30282,2023-03-04,2023-03-14,Business,Medical,Antalya,Paid,109500.0,95000.0,13
+C30283,2023-11-05,2023-11-16,Health,Water Damage,İzmir,Rejected,6700.0,,28
+C30284,2023-11-22,2023-12-04,Health,Water Damage,İzmir,Paid,106600.0,100500.0,14
+C30285,2024-10-27,2024-11-24,Home,Glass Breakage,Eskişehir,Paid,40700.0,28900.0,22
+C30286,2023-06-28,2023-06-30,Home,Medical,İstanbul,Pending,29100.0,,37
+C30287,2024-07-04,2024-07-27,Business,Glass Breakage,Antalya,Paid,99300.0,81700.0,21
+C30288,2023-05-05,2023-05-18,Health,Fire,Antalya,Paid,40900.0,32900.0,38
+C30289,2023-05-23,2023-05-29,Home,Glass Breakage,Bursa,Pending,188100.0,,25
+C30290,2024-11-28,2024-11-29,Home,Medical,İstanbul,Paid,12000.0,8200.0,2
+C30291,2023-10-10,2023-10-26,Business,Fire,Eskişehir,Paid,55400.0,51300.0,34
+C30292,2023-01-16,2023-02-07,Home,Glass Breakage,Gaziantep,Paid,110400.0,90700.0,40
+C30293,2023-08-12,2023-08-28,Health,Water Damage,Ankara,Paid,13600.0,12000.0,34
+C30294,2024-06-07,2024-07-01,Health,Water Damage,Eskişehir,Rejected,106700.0,,32
+C30295,2023-01-13,2023-01-18,Home,Water Damage,Ankara,Paid,24300.0,16900.0,28
+C30296,2023-06-18,2023-07-06,Home,Medical,Gaziantep,Paid,8000.0,4900.0,39
+C30297,2024-01-24,2024-02-01,Business,Medical,Trabzon,Paid,110200.0,96800.0,40
+C30298,2024-04-12,2024-04-22,Health,Theft,İzmir,Rejected,20900.0,,27
+C30299,2023-03-18,2023-03-27,Home,Medical,Gaziantep,Pending,17400.0,,6
+C30300,2023-11-03,2023-11-05,Home,Glass Breakage,Antalya,Paid,85700.0,74200.0,40
+C30301,2023-05-19,2023-05-28,Home,Water Damage,Gaziantep,Rejected,87300.0,,40
+C30302,2024-11-03,2024-11-07,Business,Medical,Antalya,Paid,11700.0,9300.0,30
+C30303,2023-07-01,2023-07-07,Home,Water Damage,Antalya,Paid,8900.0,5600.0,19
+C30304,2024-03-04,2024-03-27,Business,Fire,Gaziantep,Pending,145600.0,,36
+C30305,2023-07-23,2023-08-05,Business,Fire,Antalya,Rejected,43400.0,,35
+C30306,2024-11-07,2024-11-08,Business,Medical,İzmir,Pending,15100.0,,5
+C30307,2023-08-05,2023-08-22,Health,Water Damage,Ankara,Paid,14000.0,11700.0,21
+C30308,2023-09-26,2023-10-15,Home,Medical,Ankara,Paid,14200.0,12600.0,15
+C30309,2023-12-22,2024-01-10,Home,Medical,Eskişehir,Paid,26300.0,24700.0,13
+C30310,2024-09-03,2024-09-08,Business,Medical,Bursa,Rejected,10700.0,,11
+C30311,2024-03-29,2024-04-10,Health,Fire,Ankara,Paid,4600.0,3100.0,33
+C30312,2023-06-25,2023-07-14,Business,Medical,Eskişehir,Paid,15600.0,13000.0,26
+C30313,2024-07-04,2024-07-31,Home,Water Damage,Antalya,Paid,30900.0,19400.0,38
+C30314,2024-05-31,2024-06-10,Health,Theft,Gaziantep,Paid,26800.0,21400.0,4
+C30315,2023-01-18,2023-02-06,Health,Glass Breakage,Eskişehir,Paid,11100.0,10800.0,16
+C30316,2023-08-14,2023-09-07,Health,Medical,Ankara,Paid,45100.0,42600.0,18
+C30317,2023-07-04,2023-07-17,Health,Theft,İzmir,Pending,52600.0,,34
+C30318,2024-07-23,2024-08-16,Home,Water Damage,Eskişehir,Paid,7700.0,6200.0,38
+C30319,2024-09-23,2024-10-09,Business,Water Damage,İzmir,Paid,9800.0,6600.0,30
+C30320,2023-04-26,2023-05-02,Health,Theft,Bursa,Paid,17000.0,15200.0,26
+C30321,2024-05-16,2024-05-26,Health,Theft,Eskişehir,Paid,33800.0,23300.0,2
+C30322,2024-08-25,2024-09-05,Home,Fire,Ankara,Pending,38200.0,,34
+C30323,2023-08-29,2023-09-25,Home,Glass Breakage,İstanbul,Pending,52300.0,,21
+C30324,2023-03-11,2023-04-02,Health,Water Damage,Eskişehir,Paid,11400.0,9300.0,22
+C30325,2023-01-24,2023-02-19,Home,Theft,Bursa,Paid,11900.0,10700.0,38
+C30326,2024-05-01,2024-05-21,Home,Water Damage,Ankara,Paid,18600.0,11800.0,12
+C30327,2024-03-04,2024-03-20,Health,Glass Breakage,Gaziantep,Paid,35600.0,32300.0,21
+C30328,2024-01-12,2024-01-28,Business,Glass Breakage,Gaziantep,Paid,10900.0,10400.0,21
+C30329,2023-09-25,2023-10-10,Health,Fire,Ankara,Pending,18500.0,,41
+C30330,2024-05-18,2024-05-29,Health,Water Damage,Trabzon,Rejected,26000.0,,5
+C30331,2024-11-17,2024-12-10,Home,Medical,Ankara,Paid,128300.0,111300.0,35
+C30332,2023-12-12,2024-01-07,Business,Theft,İzmir,Paid,26100.0,24100.0,37
+C30333,2023-07-11,2023-07-29,Home,Medical,İzmir,Pending,21900.0,,16
+C30334,2023-12-05,2023-12-13,Health,Medical,Antalya,Paid,19300.0,13800.0,19
+C30335,2024-05-24,2024-06-17,Home,Medical,Eskişehir,Pending,10700.0,,13
+C30336,2023-07-08,2023-07-22,Health,Glass Breakage,İzmir,Paid,45000.0,37700.0,44
+C30337,2023-01-29,2023-02-13,Home,Theft,İstanbul,Paid,23700.0,15500.0,28
+C30338,2023-06-02,2023-06-21,Health,Fire,Trabzon,Pending,142100.0,,4
+C30339,2024-07-05,2024-07-28,Home,Glass Breakage,Gaziantep,Paid,10900.0,8300.0,19
+C30340,2024-03-10,2024-03-13,Health,Fire,Trabzon,Rejected,11900.0,,41
+C30341,2023-06-23,2023-06-23,Health,Medical,Trabzon,Pending,11500.0,,36
+C30342,2024-06-14,2024-06-17,Health,Water Damage,Antalya,Paid,5500.0,4300.0,14
+C30343,2024-03-09,2024-03-20,Home,Fire,Bursa,Rejected,64600.0,,29
+C30344,2024-10-18,2024-10-18,Business,Fire,İstanbul,Pending,48500.0,,7
+C30345,2024-04-27,2024-05-16,Health,Fire,Eskişehir,Paid,8600.0,5300.0,31
+C30346,2023-01-30,2023-02-24,Home,Medical,Trabzon,Paid,27300.0,24000.0,14
+C30347,2024-08-14,2024-09-09,Home,Medical,Bursa,Pending,35900.0,,15
+C30348,2024-04-25,2024-04-26,Home,Water Damage,Eskişehir,Paid,5900.0,5700.0,28
+C30349,2023-08-04,2023-08-07,Health,Glass Breakage,Trabzon,Paid,12900.0,11200.0,8
+C30350,2024-03-28,2024-04-25,Home,Medical,İstanbul,Rejected,48900.0,,8
+C30351,2023-08-14,2023-09-03,Health,Fire,Ankara,Paid,24200.0,17400.0,14
+C30352,2024-05-23,2024-06-16,Health,Fire,Ankara,Paid,4700.0,4100.0,23
+C30353,2024-11-07,2024-11-17,Home,Glass Breakage,Gaziantep,Rejected,25700.0,,17
+C30354,2023-02-01,2023-02-27,Health,Fire,İstanbul,Pending,9100.0,,11
+C30355,2023-11-22,2023-12-14,Health,Water Damage,Bursa,Pending,20700.0,,18
+C30356,2024-10-02,2024-10-26,Business,Water Damage,Antalya,Paid,8100.0,7300.0,24
+C30357,2023-05-29,2023-06-11,Business,Glass Breakage,Eskişehir,Rejected,10900.0,,25
+C30358,2023-08-27,2023-09-07,Business,Fire,Antalya,Paid,7400.0,5000.0,11
+C30359,2023-06-22,2023-06-28,Home,Theft,Bursa,Paid,40500.0,38000.0,11
+C30360,2023-04-02,2023-04-14,Business,Theft,Antalya,Pending,30800.0,,26
+C30361,2024-02-26,2024-03-04,Health,Theft,Ankara,Paid,10200.0,6600.0,1
+C30362,2023-11-09,2023-11-15,Home,Glass Breakage,Ankara,Rejected,24300.0,,36
+C30363,2023-05-26,2023-06-12,Health,Glass Breakage,Bursa,Rejected,20900.0,,20
+C30364,2023-05-26,2023-05-31,Home,Theft,Antalya,Rejected,15900.0,,2
+C30365,2024-11-24,2024-12-22,Business,Fire,İstanbul,Rejected,16100.0,,33
+C30366,2024-05-17,2024-05-21,Health,Glass Breakage,Eskişehir,Paid,27600.0,27300.0,29
+C30367,2023-01-02,2023-01-20,Business,Fire,Trabzon,Rejected,20300.0,,32
+C30368,2024-02-18,2024-03-16,Business,Glass Breakage,Ankara,Rejected,13500.0,,39
+C30369,2024-03-17,2024-04-04,Health,Glass Breakage,Antalya,Paid,19800.0,14200.0,44
+C30370,2023-10-31,2023-11-17,Home,Fire,Trabzon,Paid,17300.0,12400.0,22
+C30371,2023-03-02,2023-03-26,Health,Theft,Antalya,Pending,7000.0,,19
+C30372,2023-12-19,2024-01-09,Health,Water Damage,Eskişehir,Pending,33600.0,,2
+C30373,2023-09-09,2023-10-01,Home,Water Damage,Eskişehir,Paid,24000.0,22300.0,25
+C30374,2024-07-24,2024-08-05,Home,Glass Breakage,Eskişehir,Pending,19200.0,,16
+C30375,2024-10-02,2024-10-03,Health,Theft,Gaziantep,Paid,14200.0,13200.0,35
+C30376,2023-05-12,2023-06-02,Home,Medical,Bursa,Rejected,35500.0,,28
+C30377,2024-11-27,2024-12-06,Health,Water Damage,İstanbul,Paid,8400.0,5100.0,26
+C30378,2024-04-09,2024-04-29,Home,Theft,Gaziantep,Paid,12300.0,11100.0,19
+C30379,2023-12-29,2024-01-08,Business,Theft,Eskişehir,Paid,9500.0,7500.0,14
+C30380,2023-08-02,2023-08-24,Business,Fire,Eskişehir,Paid,31100.0,28300.0,16
+C30381,2023-03-24,2023-04-12,Home,Theft,İzmir,Rejected,9500.0,,17
+C30382,2023-10-24,2023-11-17,Business,Theft,Trabzon,Paid,12900.0,9600.0,20
+C30383,2024-02-08,2024-02-16,Health,Theft,Ankara,Paid,31500.0,23200.0,28
+C30384,2024-04-09,2024-04-15,Health,Theft,Gaziantep,Rejected,39700.0,,15
+C30385,2024-11-15,2024-11-15,Health,Water Damage,Antalya,Paid,32700.0,23700.0,26
+C30386,2024-06-06,2024-06-12,Business,Theft,Bursa,Paid,93100.0,71800.0,16
+C30387,2023-02-28,2023-03-12,Home,Fire,Trabzon,Pending,27100.0,,17
+C30388,2024-02-17,2024-03-14,Business,Water Damage,Gaziantep,Paid,57900.0,48500.0,6
+C30389,2024-05-02,2024-05-30,Home,Medical,Trabzon,Paid,17600.0,13100.0,27
+C30390,2023-04-20,2023-04-26,Home,Medical,Ankara,Paid,57200.0,43000.0,35
+C30391,2023-07-19,2023-08-17,Home,Medical,İstanbul,Paid,34400.0,20800.0,31
+C30392,2024-05-20,2024-06-13,Home,Medical,Ankara,Paid,20300.0,17700.0,35
+C30393,2023-03-23,2023-04-03,Health,Fire,Gaziantep,Paid,101000.0,62600.0,7
+C30394,2023-01-16,2023-02-09,Health,Glass Breakage,İzmir,Pending,57100.0,,2
+C30395,2023-10-17,2023-10-26,Business,Water Damage,Eskişehir,Pending,47400.0,,28
+C30396,2023-10-10,2023-10-13,Home,Glass Breakage,Gaziantep,Pending,16300.0,,34
+C30397,2023-11-22,2023-11-24,Health,Medical,Gaziantep,Paid,30800.0,28900.0,5
+C30398,2024-07-31,2024-08-17,Business,Medical,Gaziantep,Pending,13600.0,,15
+C30399,2024-10-22,2024-11-06,Home,Medical,Trabzon,Paid,3600.0,3000.0,30
+C30400,2023-04-23,2023-05-21,Health,Medical,Ankara,Paid,20800.0,13100.0,7
+C30401,2024-02-09,2024-03-04,Home,Water Damage,Ankara,Paid,18300.0,13400.0,11
+C30402,2023-03-19,2023-04-09,Health,Fire,Ankara,Paid,13900.0,12900.0,29
+C30403,2023-08-18,2023-09-03,Health,Glass Breakage,Ankara,Rejected,20200.0,,41
+C30404,2023-04-08,2023-04-17,Home,Theft,Antalya,Paid,4900.0,4000.0,22
+C30405,2024-03-20,2024-04-05,Home,Theft,İstanbul,Paid,11400.0,8900.0,34
+C30406,2024-04-29,2024-05-20,Home,Theft,Antalya,Paid,167300.0,158200.0,30
+C30407,2024-07-20,2024-07-27,Home,Water Damage,İzmir,Paid,10300.0,7800.0,38
+C30408,2023-12-10,2023-12-20,Home,Medical,Bursa,Rejected,48400.0,,7
+C30409,2023-07-31,2023-08-15,Business,Fire,Ankara,Paid,54000.0,44200.0,40
+C30410,2024-02-20,2024-02-26,Home,Glass Breakage,İstanbul,Rejected,29700.0,,7
+C30411,2023-12-18,2023-12-31,Home,Fire,Bursa,Paid,5500.0,4900.0,21
+C30412,2024-04-11,2024-04-12,Home,Water Damage,Antalya,Paid,86700.0,69200.0,6
+C30413,2024-02-24,2024-02-24,Health,Glass Breakage,İstanbul,Paid,51900.0,40800.0,10
+C30414,2024-05-17,2024-05-27,Health,Water Damage,İstanbul,Paid,37400.0,34600.0,21
+C30415,2024-02-10,2024-02-13,Home,Glass Breakage,Gaziantep,Pending,33100.0,,38
+C30416,2023-02-16,2023-03-14,Health,Water Damage,Trabzon,Rejected,10600.0,,14
+C30417,2024-01-16,2024-02-12,Business,Water Damage,İstanbul,Rejected,11700.0,,32
+C30418,2024-06-17,2024-07-10,Health,Medical,Gaziantep,Pending,19600.0,,34
+C30419,2023-01-12,2023-02-09,Home,Fire,Bursa,Paid,48800.0,46800.0,20
+C30420,2023-08-13,2023-09-05,Health,Medical,Antalya,Rejected,20200.0,,2
+C30421,2024-02-08,2024-02-20,Home,Theft,Antalya,Paid,33200.0,26800.0,20
+C30422,2023-02-24,2023-02-27,Health,Glass Breakage,Bursa,Paid,15800.0,14700.0,26
+C30423,2024-09-25,2024-09-28,Home,Water Damage,İzmir,Paid,29300.0,22400.0,26
+C30424,2023-03-27,2023-04-14,Home,Water Damage,Bursa,Paid,13000.0,12100.0,1
+C30425,2024-05-09,2024-05-28,Home,Fire,Trabzon,Paid,11900.0,9000.0,14
+C30426,2024-05-21,2024-06-08,Health,Water Damage,Antalya,Paid,23800.0,20200.0,33
+C30427,2023-07-25,2023-08-17,Health,Theft,Ankara,Paid,11100.0,10100.0,28
+C30428,2023-05-21,2023-06-03,Business,Medical,Trabzon,Paid,15000.0,11000.0,11
+C30429,2023-07-03,2023-07-17,Business,Fire,Bursa,Paid,1500.0,1300.0,20
+C30430,2023-06-28,2023-07-01,Home,Glass Breakage,Trabzon,Pending,25800.0,,13
+C30431,2024-02-13,2024-02-20,Home,Water Damage,Eskişehir,Rejected,22400.0,,29
+C30432,2024-03-12,2024-04-04,Home,Theft,Antalya,Paid,4800.0,4800.0,6
+C30433,2023-11-20,2023-12-18,Home,Glass Breakage,Ankara,Rejected,24600.0,,9
+C30434,2024-04-05,2024-04-23,Home,Fire,Antalya,Paid,36400.0,32400.0,1
+C30435,2023-03-06,2023-04-02,Business,Fire,Bursa,Rejected,101500.0,,6
+C30436,2023-05-09,2023-05-25,Health,Water Damage,Ankara,Paid,45300.0,43300.0,40
+C30437,2024-10-23,2024-11-19,Home,Medical,Bursa,Paid,6800.0,4800.0,33
+C30438,2024-09-01,2024-09-03,Home,Medical,İstanbul,Rejected,12700.0,,19
+C30439,2024-11-19,2024-12-01,Health,Fire,İzmir,Pending,20000.0,,11
+C30440,2024-06-30,2024-07-02,Business,Water Damage,İstanbul,Rejected,14100.0,,16
+C30441,2023-12-22,2024-01-09,Health,Fire,İzmir,Paid,16400.0,14200.0,10
+C30442,2024-01-02,2024-01-09,Business,Medical,Bursa,Paid,73100.0,48900.0,21
+C30443,2024-02-25,2024-03-18,Business,Theft,Bursa,Paid,13300.0,8900.0,22
+C30444,2024-02-24,2024-02-25,Home,Fire,Ankara,Rejected,12900.0,,2
+C30445,2023-01-13,2023-01-15,Health,Medical,Gaziantep,Paid,6800.0,5800.0,3
+C30446,2024-11-09,2024-11-10,Health,Theft,Gaziantep,Paid,23400.0,14600.0,19
+C30447,2023-11-14,2023-11-15,Home,Theft,Trabzon,Rejected,33600.0,,38
+C30448,2024-07-25,2024-08-10,Business,Theft,Ankara,Rejected,15300.0,,22
+C30449,2024-09-23,2024-09-26,Home,Medical,İstanbul,Paid,19600.0,16300.0,13
+C30450,2023-09-15,2023-09-27,Home,Fire,İzmir,Paid,31300.0,21000.0,28
+C30451,2023-08-26,2023-08-26,Home,Fire,Antalya,Pending,12900.0,,43
+C30452,2023-09-30,2023-10-01,Home,Water Damage,Ankara,Paid,22400.0,14500.0,15
+C30453,2023-11-07,2023-11-16,Home,Theft,Antalya,Pending,36800.0,,38
+C30454,2024-06-21,2024-07-18,Home,Theft,Eskişehir,Paid,48800.0,29700.0,28
+C30455,2024-07-08,2024-07-10,Health,Glass Breakage,Ankara,Paid,11800.0,11500.0,9
+C30456,2023-07-10,2023-07-25,Business,Water Damage,Trabzon,Paid,36200.0,26800.0,43
+C30457,2023-11-10,2023-11-16,Home,Water Damage,Trabzon,Pending,59000.0,,2
+C30458,2024-02-01,2024-02-17,Home,Water Damage,Bursa,Paid,12000.0,7500.0,3
+C30459,2023-05-22,2023-06-01,Business,Medical,Ankara,Paid,12700.0,10500.0,22
+C30460,2024-11-17,2024-12-07,Home,Medical,Gaziantep,Rejected,9300.0,,42
+C30461,2024-11-05,2024-11-23,Home,Theft,Bursa,Rejected,18900.0,,43
+C30462,2023-03-08,2023-03-17,Health,Medical,İzmir,Paid,22100.0,19200.0,5
+C30463,2024-01-30,2024-02-19,Health,Fire,Ankara,Rejected,17600.0,,38
+C30464,2023-08-10,2023-08-21,Home,Theft,İzmir,Paid,160800.0,146800.0,21
+C30465,2023-05-14,2023-05-23,Home,Glass Breakage,Bursa,Rejected,88100.0,,12
+C30466,2024-01-11,2024-02-03,Home,Glass Breakage,İstanbul,Paid,26000.0,19500.0,15
+C30467,2024-04-07,2024-04-12,Business,Fire,İstanbul,Paid,32200.0,21500.0,27
+C30468,2023-08-19,2023-08-25,Home,Water Damage,Antalya,Pending,59700.0,,41
+C30469,2023-10-08,2023-10-08,Home,Fire,İzmir,Paid,19000.0,13300.0,40
+C30470,2023-05-02,2023-05-22,Home,Fire,Gaziantep,Pending,19600.0,,17
+C30471,2023-10-17,2023-10-26,Home,Fire,Trabzon,Paid,9200.0,9200.0,23
+C30472,2023-08-25,2023-09-08,Home,Glass Breakage,Gaziantep,Pending,72600.0,,25
+C30473,2024-11-21,2024-12-03,Home,Medical,Ankara,Paid,14200.0,11400.0,8
+C30474,2024-02-13,2024-03-07,Home,Fire,Bursa,Paid,157600.0,145300.0,9
+C30475,2024-07-11,2024-08-05,Home,Medical,Bursa,Paid,20300.0,12200.0,21
+C30476,2024-07-23,2024-08-21,Health,Fire,Antalya,Paid,23300.0,15900.0,18
+C30477,2024-03-25,2024-04-14,Business,Medical,Trabzon,Paid,6900.0,5700.0,28
+C30478,2023-10-10,2023-10-11,Home,Water Damage,Antalya,Paid,9800.0,6200.0,44
+C30479,2023-03-24,2023-03-29,Business,Glass Breakage,Bursa,Paid,28900.0,26300.0,19
+C30480,2023-03-07,2023-03-23,Home,Theft,Gaziantep,Pending,37300.0,,39
+C30481,2024-06-01,2024-06-24,Home,Water Damage,Trabzon,Rejected,13200.0,,41
+C30482,2024-08-17,2024-08-29,Home,Water Damage,İstanbul,Paid,44000.0,30000.0,39
+C30483,2024-09-12,2024-10-10,Home,Medical,Eskişehir,Paid,29100.0,21200.0,12
+C30484,2023-06-03,2023-06-22,Home,Medical,İzmir,Rejected,32400.0,,7
+C30485,2023-05-12,2023-06-06,Home,Glass Breakage,Trabzon,Paid,101800.0,98500.0,10
+C30486,2023-01-28,2023-02-10,Home,Fire,Ankara,Paid,25200.0,24200.0,40
+C30487,2023-08-21,2023-08-28,Health,Fire,Trabzon,Paid,55700.0,42300.0,17
+C30488,2023-07-31,2023-08-25,Home,Water Damage,İstanbul,Rejected,12200.0,,25
+C30489,2023-04-05,2023-04-14,Home,Medical,Ankara,Pending,29300.0,,27
+C30490,2023-04-30,2023-05-05,Home,Water Damage,Trabzon,Paid,15500.0,13900.0,26
+C30491,2023-11-08,2023-11-12,Health,Fire,Antalya,Paid,43900.0,27700.0,29
+C30492,2023-01-16,2023-02-10,Home,Medical,Ankara,Paid,38100.0,27000.0,1
+C30493,2023-02-22,2023-03-03,Home,Glass Breakage,İstanbul,Paid,45900.0,31900.0,12
+C30494,2023-11-17,2023-11-17,Health,Fire,İzmir,Paid,23700.0,15600.0,26
+C30495,2024-09-20,2024-10-19,Home,Theft,Trabzon,Pending,92600.0,,27
+C30496,2023-05-03,2023-05-14,Home,Fire,Trabzon,Rejected,53000.0,,39
+C30497,2024-09-02,2024-09-21,Health,Glass Breakage,İzmir,Rejected,14600.0,,40
+C30498,2023-10-30,2023-10-31,Home,Medical,Eskişehir,Rejected,43300.0,,9
+C30499,2024-04-03,2024-04-17,Health,Fire,Gaziantep,Pending,49300.0,,36
+C30500,2024-09-09,2024-09-26,Home,Theft,Gaziantep,Paid,33300.0,23500.0,7
+C30501,2023-12-23,2024-01-20,Business,Medical,Bursa,Pending,52500.0,,15
+C30502,2023-12-10,2023-12-20,Home,Glass Breakage,İzmir,Rejected,27100.0,,7
+C30503,2023-02-03,2023-03-02,Home,Fire,Eskişehir,Paid,37700.0,27200.0,34
+C30504,2024-09-28,2024-10-21,Health,Medical,Ankara,Paid,13300.0,11400.0,44
+C30505,2024-07-19,2024-07-25,Business,Glass Breakage,Trabzon,Paid,25600.0,25200.0,10
+C30506,2024-04-09,2024-04-12,Home,Theft,Ankara,Pending,23200.0,,18
+C30507,2024-07-11,2024-08-05,Home,Glass Breakage,Bursa,Rejected,42000.0,,29
+C30508,2023-09-15,2023-09-30,Health,Theft,Bursa,Paid,23100.0,16200.0,20
+C30509,2023-07-22,2023-08-08,Health,Glass Breakage,Ankara,Rejected,15100.0,,7
+C30510,2023-11-12,2023-12-03,Home,Medical,Gaziantep,Pending,49600.0,,17
+C30511,2024-02-18,2024-03-15,Home,Theft,İzmir,Paid,8600.0,6600.0,2
+C30512,2023-01-31,2023-02-20,Home,Glass Breakage,Ankara,Pending,38200.0,,28
+C30513,2024-01-28,2024-02-22,Home,Theft,Eskişehir,Rejected,61100.0,,5
+C30514,2023-10-07,2023-10-08,Home,Fire,Bursa,Paid,17000.0,14600.0,10
+C30515,2023-12-05,2024-01-01,Home,Water Damage,Eskişehir,Rejected,35700.0,,11
+C30516,2023-07-27,2023-08-09,Business,Fire,Trabzon,Paid,17100.0,10500.0,17
+C30517,2023-08-28,2023-09-15,Home,Glass Breakage,Bursa,Rejected,8600.0,,7
+C30518,2024-06-19,2024-07-08,Business,Water Damage,İstanbul,Rejected,19000.0,,11
+C30519,2023-01-31,2023-02-26,Health,Medical,Gaziantep,Rejected,25500.0,,13
+C30520,2023-09-13,2023-09-27,Business,Water Damage,Bursa,Paid,10400.0,8000.0,28
+C30521,2024-05-24,2024-06-10,Home,Glass Breakage,Antalya,Paid,6100.0,5900.0,44
+C30522,2024-02-05,2024-02-24,Home,Fire,Eskişehir,Paid,28100.0,22000.0,11
+C30523,2024-06-27,2024-07-04,Home,Medical,Eskişehir,Paid,15000.0,10300.0,7
+C30524,2023-09-02,2023-09-16,Business,Water Damage,Gaziantep,Paid,63800.0,62100.0,41
+C30525,2023-03-15,2023-03-25,Health,Water Damage,İstanbul,Paid,61200.0,40100.0,4
+C30526,2023-04-15,2023-05-10,Business,Medical,Eskişehir,Paid,5000.0,4300.0,32
+C30527,2024-08-01,2024-08-04,Health,Glass Breakage,Gaziantep,Paid,11900.0,10900.0,26
+C30528,2023-09-16,2023-10-07,Health,Theft,Antalya,Paid,19600.0,12900.0,21
+C30529,2023-02-16,2023-02-22,Home,Fire,Bursa,Paid,30500.0,21100.0,37
+C30530,2024-03-03,2024-03-13,Home,Medical,Bursa,Rejected,14100.0,,22
+C30531,2023-01-28,2023-02-10,Home,Theft,Gaziantep,Pending,28000.0,,20
+C30532,2023-07-31,2023-08-29,Home,Water Damage,Ankara,Paid,5500.0,3900.0,9
+C30533,2024-02-16,2024-03-13,Health,Theft,Eskişehir,Paid,55800.0,44000.0,3
+C30534,2023-05-08,2023-05-13,Health,Water Damage,Ankara,Paid,13300.0,12100.0,30
+C30535,2024-06-12,2024-07-01,Health,Medical,Gaziantep,Pending,4800.0,,23
+C30536,2023-10-08,2023-11-05,Health,Water Damage,İstanbul,Paid,14800.0,12600.0,42
+C30537,2024-07-12,2024-08-02,Business,Glass Breakage,İzmir,Paid,38700.0,32300.0,13
+C30538,2023-10-15,2023-10-26,Home,Theft,İstanbul,Paid,22900.0,21500.0,14
+C30539,2023-12-24,2024-01-02,Health,Glass Breakage,Ankara,Paid,22900.0,21200.0,40
+C30540,2023-03-30,2023-04-10,Home,Water Damage,İzmir,Paid,17300.0,14100.0,34
+C30541,2023-04-20,2023-05-16,Health,Fire,Bursa,Pending,49200.0,,17
+C30542,2024-10-19,2024-11-14,Health,Medical,Ankara,Paid,26400.0,16000.0,22
+C30543,2024-04-28,2024-05-07,Home,Fire,İstanbul,Paid,31500.0,27400.0,35
+C30544,2023-04-19,2023-04-23,Health,Theft,İzmir,Pending,21100.0,,10
+C30545,2023-10-07,2023-11-04,Health,Fire,Ankara,Paid,12000.0,8600.0,5
+C30546,2024-09-06,2024-09-15,Health,Theft,İstanbul,Paid,5100.0,3500.0,13
+C30547,2023-10-29,2023-11-12,Home,Glass Breakage,Ankara,Pending,15500.0,,18
+C30548,2023-12-24,2024-01-11,Health,Medical,Ankara,Paid,10800.0,8100.0,34
+C30549,2024-10-05,2024-10-31,Business,Theft,Ankara,Paid,19200.0,18300.0,35
+C30550,2023-08-24,2023-09-09,Home,Fire,Bursa,Rejected,30400.0,,31
+C30551,2024-09-13,2024-09-19,Home,Glass Breakage,İzmir,Pending,48800.0,,44
+C30552,2023-01-29,2023-02-05,Home,Theft,Antalya,Pending,21400.0,,2
+C30553,2024-10-18,2024-11-16,Home,Fire,İzmir,Rejected,16000.0,,27
+C30554,2024-05-02,2024-05-23,Home,Water Damage,Eskişehir,Paid,11100.0,9400.0,4
+C30555,2024-03-16,2024-03-18,Home,Water Damage,Antalya,Paid,35000.0,28700.0,8
+C30556,2023-07-25,2023-08-18,Home,Theft,Antalya,Rejected,16200.0,,22
+C30557,2024-02-12,2024-02-25,Home,Theft,Trabzon,Rejected,33600.0,,1
+C30558,2023-10-13,2023-10-31,Health,Glass Breakage,Bursa,Rejected,32000.0,,34
+C30559,2023-06-04,2023-06-16,Health,Medical,İstanbul,Paid,20300.0,17100.0,10
+C30560,2024-07-23,2024-08-07,Home,Water Damage,Ankara,Paid,10500.0,7800.0,42
+C30561,2023-01-23,2023-01-23,Home,Glass Breakage,İzmir,Paid,22800.0,21300.0,23
+C30562,2023-03-06,2023-03-10,Home,Theft,İstanbul,Paid,16300.0,11800.0,40
+C30563,2023-02-13,2023-02-16,Health,Medical,Trabzon,Paid,10400.0,7100.0,38
+C30564,2024-05-11,2024-05-14,Home,Medical,Eskişehir,Paid,7000.0,4500.0,42
+C30565,2023-08-02,2023-08-06,Home,Glass Breakage,Antalya,Pending,25700.0,,38
+C30566,2023-04-11,2023-04-22,Health,Fire,Gaziantep,Rejected,40800.0,,32
+C30567,2024-06-06,2024-06-25,Home,Water Damage,Ankara,Paid,11100.0,10600.0,17
+C30568,2023-04-15,2023-05-02,Health,Water Damage,Trabzon,Paid,10900.0,7100.0,27
+C30569,2023-11-18,2023-12-13,Home,Medical,Bursa,Paid,6900.0,4500.0,20
+C30570,2023-09-28,2023-10-11,Health,Theft,Gaziantep,Paid,31000.0,20500.0,11
+C30571,2024-07-09,2024-07-27,Home,Glass Breakage,İzmir,Paid,71900.0,51700.0,12
+C30572,2024-10-12,2024-11-08,Home,Fire,Antalya,Paid,37600.0,30100.0,14
+C30573,2024-07-28,2024-08-26,Home,Medical,İstanbul,Pending,13100.0,,21
+C30574,2023-08-21,2023-09-13,Home,Theft,Antalya,Rejected,12500.0,,18
+C30575,2023-09-10,2023-09-24,Health,Water Damage,Gaziantep,Paid,8200.0,5000.0,1
+C30576,2023-10-14,2023-11-02,Business,Theft,Ankara,Paid,54600.0,54000.0,20
+C30577,2023-04-11,2023-04-14,Home,Theft,Eskişehir,Pending,18000.0,,18
+C30578,2023-02-14,2023-02-21,Home,Fire,Gaziantep,Pending,12700.0,,25
+C30579,2024-09-13,2024-10-01,Health,Glass Breakage,İzmir,Paid,126500.0,113400.0,18
+C30580,2023-12-16,2023-12-30,Home,Fire,Bursa,Pending,13400.0,,43
+C30581,2023-03-02,2023-03-14,Home,Water Damage,Ankara,Paid,11300.0,6900.0,42
+C30582,2024-07-13,2024-08-01,Home,Water Damage,Bursa,Paid,32100.0,23400.0,17
+C30583,2024-07-16,2024-08-09,Business,Medical,Gaziantep,Paid,27100.0,21400.0,35
+C30584,2024-06-09,2024-07-02,Home,Glass Breakage,Antalya,Pending,17600.0,,33
+C30585,2023-12-10,2023-12-28,Business,Glass Breakage,Gaziantep,Pending,28300.0,,3
+C30586,2023-04-21,2023-05-09,Business,Medical,Trabzon,Paid,19400.0,15400.0,2
+C30587,2024-04-18,2024-04-22,Home,Fire,İstanbul,Rejected,8500.0,,21
+C30588,2023-05-24,2023-06-06,Home,Fire,İstanbul,Pending,28100.0,,35
+C30589,2023-12-01,2023-12-30,Health,Glass Breakage,Eskişehir,Paid,16300.0,12900.0,8
+C30590,2023-09-04,2023-09-26,Health,Water Damage,Gaziantep,Pending,54700.0,,37
+C30591,2023-04-25,2023-05-15,Home,Fire,Bursa,Paid,4300.0,2800.0,29
+C30592,2023-09-06,2023-09-17,Health,Water Damage,Ankara,Paid,19200.0,15900.0,22
+C30593,2024-07-11,2024-08-03,Health,Fire,İstanbul,Paid,22700.0,19400.0,19
+C30594,2023-11-10,2023-11-25,Home,Water Damage,İzmir,Rejected,21000.0,,32
+C30595,2023-07-25,2023-07-26,Business,Glass Breakage,Bursa,Paid,5100.0,4400.0,22
+C30596,2023-10-05,2023-10-29,Health,Fire,Antalya,Paid,15600.0,14800.0,27
+C30597,2024-06-15,2024-06-23,Home,Glass Breakage,Ankara,Pending,19600.0,,23
+C30598,2024-04-14,2024-04-14,Home,Theft,İzmir,Paid,46900.0,46700.0,12
+C30599,2023-08-23,2023-09-04,Home,Theft,Eskişehir,Paid,15200.0,12500.0,10
+C30600,2023-04-30,2023-05-28,Business,Water Damage,Gaziantep,Pending,16300.0,,23
+C30601,2024-02-01,2024-02-09,Home,Glass Breakage,Bursa,Pending,24800.0,,16
+C30602,2023-01-18,2023-02-13,Business,Medical,Ankara,Pending,64100.0,,33
+C30603,2023-11-13,2023-11-17,Home,Medical,Eskişehir,Pending,124400.0,,5
+C30604,2024-04-19,2024-05-02,Home,Water Damage,İzmir,Pending,20500.0,,20
+C30605,2024-04-23,2024-05-20,Health,Fire,Bursa,Paid,60600.0,39000.0,13
+C30606,2024-11-28,2024-12-24,Home,Glass Breakage,Ankara,Paid,16900.0,11300.0,6
+C30607,2024-02-17,2024-02-26,Business,Fire,Ankara,Paid,20200.0,16900.0,38
+C30608,2023-07-20,2023-08-02,Business,Water Damage,Gaziantep,Rejected,20100.0,,2
+C30609,2024-10-28,2024-11-19,Health,Fire,Eskişehir,Rejected,33900.0,,30
+C30610,2023-10-13,2023-11-03,Home,Theft,Trabzon,Paid,43400.0,31400.0,40
+C30611,2023-05-09,2023-05-29,Business,Medical,İzmir,Paid,9700.0,8100.0,33
+C30612,2024-06-22,2024-06-26,Home,Fire,Bursa,Paid,3700.0,3500.0,37
+C30613,2024-06-16,2024-07-02,Business,Medical,Eskişehir,Paid,34200.0,22600.0,19
+C30614,2023-04-10,2023-04-23,Home,Glass Breakage,İstanbul,Pending,58800.0,,11
+C30615,2024-07-22,2024-07-22,Business,Glass Breakage,Gaziantep,Pending,12600.0,,33
+C30616,2024-02-14,2024-02-19,Home,Medical,Gaziantep,Pending,35400.0,,38
+C30617,2023-11-09,2023-12-06,Home,Medical,İzmir,Rejected,6600.0,,29
+C30618,2024-05-25,2024-06-08,Health,Theft,İstanbul,Paid,63300.0,62700.0,25
+C30619,2023-05-13,2023-05-13,Home,Medical,Eskişehir,Pending,26300.0,,38
+C30620,2024-04-01,2024-04-08,Business,Water Damage,Bursa,Paid,68300.0,62400.0,10
+C30621,2024-01-22,2024-02-19,Home,Water Damage,Antalya,Pending,9000.0,,36
+C30622,2023-04-27,2023-05-01,Business,Glass Breakage,İstanbul,Paid,9200.0,6100.0,11
+C30623,2023-06-08,2023-06-26,Home,Glass Breakage,İstanbul,Paid,38300.0,29100.0,5
+C30624,2023-01-25,2023-01-30,Health,Theft,Bursa,Paid,24200.0,21100.0,28
+C30625,2023-09-03,2023-09-25,Health,Water Damage,Trabzon,Paid,30200.0,30000.0,22
+C30626,2023-04-16,2023-04-16,Health,Fire,Gaziantep,Paid,31600.0,19800.0,35
+C30627,2023-07-13,2023-07-19,Health,Water Damage,Bursa,Paid,23200.0,16100.0,13
+C30628,2023-07-24,2023-08-03,Home,Fire,Ankara,Pending,137700.0,,9
+C30629,2023-07-01,2023-07-06,Home,Theft,Eskişehir,Pending,14300.0,,14
+C30630,2023-02-04,2023-03-05,Home,Theft,İzmir,Paid,10900.0,7300.0,25
+C30631,2023-07-28,2023-08-08,Health,Medical,Eskişehir,Paid,2700.0,2500.0,14
+C30632,2023-08-30,2023-09-07,Business,Fire,Trabzon,Pending,19300.0,,18
+C30633,2023-09-10,2023-09-23,Business,Fire,Antalya,Paid,12100.0,9200.0,36
+C30634,2023-09-16,2023-09-17,Health,Water Damage,Eskişehir,Paid,10300.0,6300.0,14
+C30635,2024-08-20,2024-09-07,Health,Theft,Antalya,Paid,11600.0,8400.0,17
+C30636,2024-11-22,2024-12-07,Home,Theft,İstanbul,Paid,32200.0,27200.0,38
+C30637,2024-07-21,2024-08-05,Health,Fire,Trabzon,Paid,30500.0,29800.0,26
+C30638,2023-12-18,2023-12-25,Home,Theft,İzmir,Paid,31900.0,23400.0,31
+C30639,2023-11-08,2023-11-25,Home,Fire,Bursa,Paid,12400.0,12100.0,29
+C30640,2024-03-05,2024-03-14,Health,Theft,Trabzon,Paid,27300.0,25200.0,38
+C30641,2023-10-10,2023-10-10,Home,Glass Breakage,Eskişehir,Paid,21800.0,14000.0,16
+C30642,2023-09-26,2023-10-10,Business,Theft,İzmir,Paid,25500.0,19900.0,24
+C30643,2023-04-12,2023-04-29,Home,Water Damage,İzmir,Paid,3200.0,2100.0,2
+C30644,2023-04-12,2023-04-19,Health,Medical,Eskişehir,Pending,10500.0,,34
+C30645,2024-03-08,2024-03-23,Health,Medical,İstanbul,Paid,19000.0,16500.0,9
+C30646,2023-05-13,2023-06-10,Home,Water Damage,Gaziantep,Paid,17100.0,10600.0,31
+C30647,2023-01-15,2023-02-10,Health,Medical,Gaziantep,Rejected,20300.0,,38
+C30648,2023-08-05,2023-09-02,Health,Medical,İstanbul,Paid,19800.0,16000.0,5
+C30649,2024-04-17,2024-05-16,Home,Medical,Ankara,Paid,9700.0,7700.0,23
+C30650,2024-06-12,2024-07-11,Home,Theft,Eskişehir,Paid,10400.0,8700.0,29
+C30651,2024-02-25,2024-03-20,Business,Glass Breakage,Trabzon,Paid,17800.0,13000.0,3
+C30652,2024-09-12,2024-09-13,Health,Medical,İstanbul,Paid,38000.0,36200.0,34
+C30653,2024-04-03,2024-04-15,Home,Fire,Bursa,Pending,15800.0,,39
+C30654,2024-01-20,2024-02-06,Business,Water Damage,İstanbul,Paid,30900.0,23700.0,23
+C30655,2023-01-17,2023-02-09,Health,Theft,Ankara,Pending,49600.0,,22
+C30656,2023-07-27,2023-08-21,Home,Fire,Eskişehir,Pending,73600.0,,40
+C30657,2023-03-14,2023-03-28,Health,Theft,İzmir,Rejected,20800.0,,20
+C30658,2024-09-03,2024-09-11,Health,Glass Breakage,Trabzon,Paid,9500.0,8900.0,35
+C30659,2023-11-28,2023-11-30,Home,Fire,Eskişehir,Paid,15400.0,13600.0,42
+C30660,2024-06-09,2024-06-21,Health,Glass Breakage,İzmir,Paid,36100.0,31700.0,13
+C30661,2024-05-26,2024-05-26,Home,Medical,Eskişehir,Pending,3200.0,,9
+C30662,2024-07-29,2024-08-25,Home,Theft,Eskişehir,Paid,5700.0,5600.0,37
+C30663,2023-11-21,2023-12-02,Home,Water Damage,Bursa,Paid,38600.0,37500.0,6
+C30664,2024-03-03,2024-03-29,Home,Water Damage,İzmir,Paid,13600.0,12700.0,32
+C30665,2024-08-23,2024-09-13,Business,Glass Breakage,İstanbul,Pending,18600.0,,9
+C30666,2024-08-06,2024-08-25,Health,Glass Breakage,Gaziantep,Paid,27400.0,21500.0,3
+C30667,2023-10-17,2023-10-23,Business,Water Damage,Bursa,Rejected,8500.0,,25
+C30668,2023-10-10,2023-10-27,Health,Glass Breakage,Trabzon,Rejected,19400.0,,21
+C30669,2023-08-04,2023-08-31,Home,Medical,Antalya,Paid,14700.0,14300.0,5
+C30670,2024-07-14,2024-07-30,Home,Fire,Eskişehir,Paid,29400.0,21000.0,17
+C30671,2023-08-09,2023-09-01,Health,Water Damage,Bursa,Paid,4800.0,4500.0,13
+C30672,2023-08-14,2023-09-02,Home,Glass Breakage,İzmir,Paid,15500.0,14200.0,27
+C30673,2024-05-07,2024-05-11,Business,Glass Breakage,Antalya,Paid,17900.0,13400.0,21
+C30674,2023-08-13,2023-09-05,Health,Medical,Antalya,Pending,16400.0,,29
+C30675,2024-05-07,2024-05-19,Health,Theft,Gaziantep,Rejected,69900.0,,38
+C30676,2023-06-28,2023-07-16,Home,Medical,İstanbul,Paid,13600.0,9900.0,38
+C30677,2023-08-05,2023-08-19,Health,Water Damage,Trabzon,Paid,44400.0,34000.0,34
+C30678,2024-11-12,2024-11-28,Home,Medical,İstanbul,Paid,37600.0,33300.0,36
+C30679,2024-08-27,2024-09-04,Home,Fire,Antalya,Pending,9000.0,,23
+C30680,2023-06-27,2023-07-01,Home,Fire,Eskişehir,Paid,43700.0,36200.0,37
+C30681,2024-08-25,2024-08-29,Business,Medical,İzmir,Pending,31400.0,,18
+C30682,2023-06-23,2023-07-10,Home,Glass Breakage,Trabzon,Pending,118700.0,,14
+C30683,2024-04-08,2024-05-05,Home,Fire,Trabzon,Rejected,9400.0,,4
+C30684,2024-09-02,2024-09-22,Home,Medical,Ankara,Paid,63400.0,49300.0,32
+C30685,2024-06-06,2024-06-21,Home,Fire,İstanbul,Pending,18500.0,,27
+C30686,2023-04-04,2023-04-27,Home,Medical,Antalya,Pending,32000.0,,20
+C30687,2023-03-21,2023-04-07,Home,Fire,Ankara,Paid,31400.0,19500.0,33
+C30688,2024-07-27,2024-08-10,Health,Fire,Antalya,Paid,33500.0,32300.0,9
+C30689,2023-10-18,2023-10-23,Business,Medical,Eskişehir,Rejected,87100.0,,12
+C30690,2024-02-05,2024-02-20,Home,Medical,Trabzon,Pending,50500.0,,40
+C30691,2024-09-07,2024-09-15,Health,Water Damage,Ankara,Paid,65500.0,60900.0,6
+C30692,2024-10-13,2024-10-24,Business,Theft,Bursa,Rejected,7600.0,,3
+C30693,2023-05-06,2023-05-21,Home,Glass Breakage,Ankara,Paid,35700.0,34500.0,33
+C30694,2024-07-22,2024-08-13,Home,Glass Breakage,Gaziantep,Paid,12700.0,12100.0,26
+C30695,2023-09-13,2023-09-16,Home,Theft,Trabzon,Pending,35600.0,,12
+C30696,2024-06-18,2024-07-06,Home,Water Damage,Bursa,Paid,13600.0,10400.0,23
+C30697,2024-09-01,2024-09-21,Home,Glass Breakage,Gaziantep,Pending,90300.0,,14
+C30698,2023-07-25,2023-08-19,Home,Medical,Ankara,Paid,19700.0,16000.0,13
+C30699,2023-11-03,2023-11-21,Home,Water Damage,Bursa,Paid,9700.0,8200.0,37
+C30700,2023-09-12,2023-10-10,Health,Fire,Gaziantep,Paid,125900.0,103000.0,31
+C30701,2024-10-31,2024-11-01,Home,Water Damage,Antalya,Paid,33200.0,30200.0,20
+C30702,2023-11-18,2023-11-22,Business,Medical,Eskişehir,Paid,5700.0,5600.0,43
+C30703,2024-05-03,2024-05-17,Home,Fire,İzmir,Paid,24600.0,15800.0,1
+C30704,2024-09-14,2024-10-03,Business,Glass Breakage,Bursa,Rejected,27200.0,,24
+C30705,2023-11-16,2023-12-12,Health,Water Damage,Eskişehir,Paid,59100.0,59000.0,9
+C30706,2023-10-13,2023-10-18,Health,Theft,Ankara,Paid,5400.0,5200.0,6
+C30707,2023-06-16,2023-06-20,Health,Fire,Gaziantep,Pending,31700.0,,31
+C30708,2023-02-25,2023-03-11,Business,Water Damage,İstanbul,Rejected,25400.0,,33
+C30709,2024-05-22,2024-05-27,Home,Fire,Ankara,Paid,23300.0,15900.0,39
+C30710,2023-07-10,2023-07-24,Home,Glass Breakage,İstanbul,Paid,22000.0,18100.0,12
+C30711,2023-04-03,2023-04-05,Health,Fire,Gaziantep,Paid,16000.0,15900.0,10
+C30712,2024-02-04,2024-02-19,Home,Medical,Trabzon,Paid,33800.0,33600.0,29
+C30713,2024-03-07,2024-03-21,Business,Water Damage,Ankara,Paid,8000.0,5900.0,13
+C30714,2024-08-08,2024-08-08,Home,Medical,İstanbul,Paid,16400.0,10000.0,4
+C30715,2024-11-07,2024-12-01,Health,Fire,Gaziantep,Pending,18300.0,,41
+C30716,2024-01-08,2024-01-10,Health,Medical,Antalya,Paid,6000.0,5900.0,15
+C30717,2023-07-26,2023-08-17,Home,Theft,İzmir,Paid,14400.0,14200.0,31
+C30718,2023-12-26,2024-01-23,Home,Medical,Bursa,Paid,22100.0,19900.0,30
+C30719,2023-01-18,2023-02-10,Business,Water Damage,Antalya,Paid,25300.0,22800.0,23
+C30720,2023-12-22,2024-01-08,Business,Fire,Bursa,Pending,107700.0,,29
+C30721,2024-03-10,2024-03-19,Health,Glass Breakage,Gaziantep,Paid,4800.0,3500.0,12
+C30722,2024-03-05,2024-03-25,Home,Water Damage,Gaziantep,Paid,8300.0,7900.0,41
+C30723,2024-02-08,2024-02-12,Home,Medical,İzmir,Pending,97300.0,,16
+C30724,2023-11-15,2023-12-05,Health,Theft,Gaziantep,Pending,27800.0,,42
+C30725,2024-03-16,2024-04-01,Home,Theft,İstanbul,Paid,9100.0,6900.0,42
+C30726,2024-06-11,2024-06-15,Home,Glass Breakage,İstanbul,Paid,88800.0,82200.0,39
+C30727,2023-12-06,2023-12-09,Home,Theft,Antalya,Paid,21900.0,18400.0,28
+C30728,2024-08-07,2024-09-04,Home,Medical,İstanbul,Pending,38900.0,,25
+C30729,2024-01-24,2024-02-07,Business,Fire,Trabzon,Pending,17600.0,,9
+C30730,2024-10-12,2024-11-07,Home,Medical,Bursa,Paid,20400.0,14900.0,40
+C30731,2023-06-04,2023-06-11,Home,Fire,İzmir,Paid,45400.0,38800.0,13
+C30732,2023-09-11,2023-10-09,Health,Medical,Antalya,Pending,28900.0,,29
+C30733,2023-11-16,2023-11-27,Home,Fire,Eskişehir,Rejected,40600.0,,23
+C30734,2024-09-10,2024-09-21,Home,Water Damage,Gaziantep,Paid,42500.0,40600.0,40
+C30735,2024-11-18,2024-12-16,Health,Water Damage,Eskişehir,Pending,49000.0,,41
+C30736,2023-03-22,2023-03-23,Health,Medical,Antalya,Paid,24900.0,23700.0,24
+C30737,2024-05-15,2024-05-31,Health,Theft,Antalya,Paid,33100.0,29200.0,6
+C30738,2024-02-27,2024-03-05,Health,Fire,Trabzon,Paid,3700.0,3200.0,23
+C30739,2023-12-15,2024-01-05,Home,Medical,Trabzon,Paid,13400.0,9500.0,6
+C30740,2024-03-08,2024-04-03,Business,Fire,Trabzon,Paid,24200.0,17300.0,12
+C30741,2024-03-29,2024-04-03,Home,Water Damage,Gaziantep,Rejected,42600.0,,42
+C30742,2024-08-11,2024-08-22,Home,Fire,Bursa,Paid,17500.0,16300.0,15
+C30743,2024-01-25,2024-02-19,Business,Water Damage,Bursa,Paid,36100.0,32400.0,38
+C30744,2023-05-15,2023-05-19,Health,Fire,İstanbul,Paid,67400.0,66700.0,29
+C30745,2024-04-20,2024-04-20,Health,Medical,İstanbul,Rejected,30200.0,,33
+C30746,2023-11-26,2023-12-24,Health,Glass Breakage,Antalya,Pending,31400.0,,15
+C30747,2024-03-27,2024-04-02,Health,Fire,Trabzon,Paid,21100.0,17000.0,32
+C30748,2024-10-30,2024-10-31,Business,Water Damage,İstanbul,Paid,28000.0,25200.0,44
+C30749,2024-07-03,2024-07-22,Home,Water Damage,Ankara,Paid,10500.0,10200.0,8
+C30750,2024-08-18,2024-08-22,Health,Glass Breakage,Ankara,Paid,40400.0,31900.0,21
+C30751,2023-09-10,2023-09-14,Health,Medical,Eskişehir,Rejected,12100.0,,31
+C30752,2023-07-14,2023-08-03,Business,Water Damage,İzmir,Paid,17400.0,13400.0,44
+C30753,2024-04-14,2024-04-20,Business,Medical,Bursa,Paid,17500.0,16200.0,9
+C30754,2023-04-06,2023-04-06,Home,Theft,İstanbul,Paid,18100.0,11300.0,39
+C30755,2023-05-10,2023-05-17,Home,Theft,İstanbul,Paid,10800.0,9100.0,13
+C30756,2024-08-30,2024-09-11,Health,Fire,Gaziantep,Paid,5500.0,5300.0,30
+C30757,2023-03-16,2023-04-12,Home,Fire,Eskişehir,Paid,39500.0,33500.0,35
+C30758,2024-06-20,2024-07-04,Health,Fire,Bursa,Rejected,14300.0,,34
+C30759,2024-01-06,2024-01-21,Health,Water Damage,İstanbul,Paid,8300.0,6500.0,27
+C30760,2023-01-10,2023-01-11,Business,Glass Breakage,Antalya,Pending,166500.0,,43
+C30761,2023-03-21,2023-04-19,Business,Theft,Gaziantep,Rejected,7300.0,,40
+C30762,2023-07-20,2023-07-23,Home,Fire,İstanbul,Pending,22500.0,,30
+C30763,2023-12-08,2023-12-09,Home,Glass Breakage,Trabzon,Rejected,48600.0,,28
+C30764,2023-12-13,2023-12-22,Home,Fire,Trabzon,Pending,86600.0,,31
+C30765,2023-05-25,2023-06-18,Health,Water Damage,Gaziantep,Rejected,64400.0,,16
+C30766,2023-05-20,2023-06-17,Business,Water Damage,Antalya,Paid,36100.0,26100.0,16
+C30767,2024-08-07,2024-08-18,Home,Water Damage,İstanbul,Paid,23200.0,14600.0,6
+C30768,2023-12-11,2023-12-27,Home,Theft,Gaziantep,Paid,13300.0,12800.0,21
+C30769,2023-07-27,2023-08-15,Health,Water Damage,İstanbul,Rejected,5100.0,,42
+C30770,2023-05-09,2023-05-13,Business,Water Damage,Eskişehir,Paid,42800.0,42700.0,28
+C30771,2023-12-07,2023-12-16,Business,Medical,Ankara,Pending,64800.0,,43
+C30772,2024-05-27,2024-06-20,Home,Medical,Bursa,Paid,20500.0,14400.0,2
+C30773,2024-10-01,2024-10-10,Business,Glass Breakage,Antalya,Rejected,13700.0,,4
+C30774,2023-02-02,2023-02-10,Home,Water Damage,Trabzon,Pending,9100.0,,20
+C30775,2024-02-21,2024-03-15,Home,Medical,Trabzon,Paid,12200.0,8800.0,14
+C30776,2024-11-18,2024-11-22,Health,Fire,Bursa,Paid,30300.0,20300.0,9
+C30777,2024-02-02,2024-02-05,Home,Fire,İzmir,Paid,20100.0,13000.0,14
+C30778,2024-02-25,2024-03-14,Health,Water Damage,Trabzon,Paid,24700.0,15300.0,43
+C30779,2023-03-03,2023-03-21,Home,Water Damage,Eskişehir,Paid,31900.0,26100.0,18
+C30780,2023-06-02,2023-06-17,Health,Fire,Trabzon,Pending,26900.0,,39
+C30781,2023-11-01,2023-11-15,Business,Water Damage,Gaziantep,Pending,11600.0,,4
+C30782,2023-05-31,2023-06-15,Health,Glass Breakage,Ankara,Paid,11500.0,10400.0,21
+C30783,2024-10-11,2024-10-17,Business,Fire,İstanbul,Paid,13500.0,8500.0,35
+C30784,2023-05-24,2023-05-30,Health,Water Damage,Antalya,Paid,2700.0,2600.0,25
+C30785,2023-09-16,2023-09-30,Health,Theft,İzmir,Paid,11100.0,8600.0,12
+C30786,2024-03-08,2024-03-28,Home,Water Damage,İzmir,Paid,21800.0,17000.0,5
+C30787,2024-01-13,2024-01-19,Home,Medical,İstanbul,Pending,68500.0,,44
+C30788,2023-01-20,2023-01-28,Home,Water Damage,Trabzon,Paid,23800.0,22700.0,24
+C30789,2024-10-24,2024-11-05,Business,Fire,Gaziantep,Paid,11200.0,7900.0,12
+C30790,2024-11-28,2024-12-11,Home,Theft,Eskişehir,Paid,20300.0,17200.0,7
+C30791,2023-10-03,2023-10-05,Health,Theft,Antalya,Pending,10500.0,,8
+C30792,2023-04-22,2023-05-15,Home,Fire,Bursa,Rejected,6400.0,,7
+C30793,2023-01-23,2023-02-17,Business,Theft,İstanbul,Rejected,37800.0,,30
+C30794,2024-09-16,2024-10-04,Home,Medical,İzmir,Pending,18900.0,,13
+C30795,2023-05-17,2023-05-17,Home,Water Damage,Trabzon,Paid,14000.0,10900.0,27
+C30796,2024-08-15,2024-08-24,Health,Water Damage,Trabzon,Rejected,2700.0,,2
+C30797,2023-05-29,2023-06-02,Home,Water Damage,İstanbul,Paid,25200.0,17200.0,16
+C30798,2023-03-10,2023-04-06,Health,Medical,Bursa,Paid,20900.0,13600.0,29
+C30799,2023-11-06,2023-11-12,Home,Glass Breakage,İstanbul,Paid,95400.0,82900.0,17
+C30800,2024-03-24,2024-04-03,Business,Glass Breakage,Eskişehir,Pending,23300.0,,44
+C30801,2023-06-16,2023-06-21,Health,Glass Breakage,Gaziantep,Paid,31600.0,19300.0,5
+C30802,2023-02-13,2023-03-01,Home,Water Damage,İzmir,Pending,20200.0,,28
+C30803,2023-04-15,2023-04-29,Home,Glass Breakage,Ankara,Paid,34300.0,33800.0,41
+C30804,2023-02-09,2023-03-10,Health,Medical,Trabzon,Paid,47500.0,39400.0,14
+C30805,2023-05-01,2023-05-30,Home,Glass Breakage,Trabzon,Rejected,7500.0,,8
+C30806,2023-07-03,2023-07-09,Home,Fire,Ankara,Rejected,39700.0,,2
+C30807,2024-02-16,2024-03-06,Health,Theft,İstanbul,Paid,37000.0,36800.0,30
+C30808,2024-01-01,2024-01-12,Business,Glass Breakage,Bursa,Paid,52900.0,35400.0,37
+C30809,2023-07-10,2023-07-18,Home,Fire,Eskişehir,Paid,72600.0,69500.0,3
+C30810,2023-05-27,2023-06-21,Home,Fire,İzmir,Paid,125300.0,94700.0,2
+C30811,2023-08-05,2023-08-10,Business,Glass Breakage,Trabzon,Paid,39100.0,30800.0,42
+C30812,2023-01-09,2023-01-10,Health,Medical,İstanbul,Paid,154700.0,126300.0,10
+C30813,2023-04-06,2023-04-28,Health,Fire,Antalya,Paid,56400.0,47200.0,14
+C30814,2024-09-14,2024-09-20,Home,Fire,Gaziantep,Paid,27400.0,20700.0,30
+C30815,2024-06-25,2024-07-22,Health,Theft,İzmir,Paid,25900.0,20300.0,9
+C30816,2024-08-07,2024-08-24,Health,Theft,Gaziantep,Paid,55200.0,41800.0,4
+C30817,2023-12-02,2023-12-21,Business,Glass Breakage,Antalya,Rejected,21500.0,,44
+C30818,2024-01-12,2024-02-09,Home,Medical,İstanbul,Paid,25500.0,18300.0,3
+C30819,2024-06-20,2024-07-12,Health,Theft,Bursa,Paid,24300.0,23100.0,35
+C30820,2024-02-16,2024-03-06,Health,Fire,Bursa,Paid,89300.0,84700.0,14
+C30821,2023-08-26,2023-09-06,Home,Water Damage,Eskişehir,Paid,12000.0,9700.0,9
+C30822,2023-12-06,2023-12-27,Home,Water Damage,Bursa,Paid,9600.0,7100.0,9
+C30823,2023-11-12,2023-12-08,Home,Water Damage,Bursa,Paid,110700.0,70500.0,17
+C30824,2023-01-10,2023-01-13,Health,Medical,Eskişehir,Rejected,51800.0,,40
+C30825,2024-04-28,2024-05-27,Business,Theft,Ankara,Paid,19900.0,12300.0,31
+C30826,2023-05-24,2023-06-01,Business,Glass Breakage,Ankara,Paid,8700.0,8400.0,2
+C30827,2023-09-13,2023-09-27,Home,Theft,Bursa,Pending,58100.0,,34
+C30828,2023-06-07,2023-06-12,Home,Fire,Eskişehir,Pending,4400.0,,13
+C30829,2024-11-05,2024-11-13,Health,Theft,Trabzon,Paid,31000.0,21100.0,23
+C30830,2024-01-21,2024-02-12,Health,Water Damage,İzmir,Rejected,29100.0,,15
+C30831,2024-02-15,2024-03-12,Health,Fire,İstanbul,Paid,46600.0,42500.0,30
+C30832,2024-05-08,2024-05-22,Home,Glass Breakage,Gaziantep,Paid,33300.0,30700.0,6
+C30833,2023-10-03,2023-10-04,Home,Theft,Ankara,Paid,20100.0,16500.0,19
+C30834,2023-01-29,2023-02-01,Home,Medical,Ankara,Paid,11700.0,11600.0,44
+C30835,2023-06-23,2023-07-20,Home,Glass Breakage,Ankara,Paid,12800.0,11500.0,18
+C30836,2023-10-23,2023-10-31,Health,Medical,İzmir,Paid,23400.0,21700.0,34
+C30837,2024-02-02,2024-03-02,Health,Glass Breakage,Bursa,Rejected,43900.0,,38
+C30838,2023-03-29,2023-04-22,Home,Medical,Antalya,Rejected,32100.0,,10
+C30839,2023-04-04,2023-04-09,Business,Glass Breakage,İstanbul,Pending,17200.0,,14
+C30840,2024-07-14,2024-08-06,Home,Medical,Antalya,Paid,57300.0,55000.0,31
+C30841,2024-09-11,2024-10-01,Home,Medical,Ankara,Paid,60000.0,55000.0,31
+C30842,2023-01-16,2023-01-20,Home,Glass Breakage,Ankara,Paid,41800.0,33100.0,32
+C30843,2024-01-04,2024-01-07,Business,Glass Breakage,Eskişehir,Paid,39000.0,34100.0,2
+C30844,2024-05-27,2024-06-04,Home,Theft,İstanbul,Paid,22000.0,20700.0,29
+C30845,2023-07-14,2023-07-18,Health,Medical,İstanbul,Rejected,128100.0,,32
+C30846,2023-09-18,2023-09-22,Home,Glass Breakage,Antalya,Pending,97800.0,,38
+C30847,2023-12-15,2023-12-29,Business,Fire,Eskişehir,Paid,34700.0,30000.0,8
+C30848,2024-04-24,2024-04-25,Health,Theft,Antalya,Rejected,8000.0,,11
+C30849,2023-06-19,2023-07-03,Home,Water Damage,Trabzon,Rejected,20700.0,,44
+C30850,2024-10-25,2024-11-04,Business,Water Damage,Antalya,Paid,4200.0,3200.0,37
+C30851,2024-11-06,2024-11-16,Home,Glass Breakage,İzmir,Paid,97900.0,97300.0,20
+C30852,2024-10-14,2024-11-10,Home,Fire,Ankara,Paid,55800.0,44000.0,15
+C30853,2024-03-12,2024-03-23,Business,Theft,Ankara,Paid,20900.0,14900.0,22
+C30854,2024-04-01,2024-04-05,Home,Medical,İzmir,Paid,7300.0,6400.0,1
+C30855,2024-10-23,2024-11-15,Health,Medical,İzmir,Paid,47400.0,38900.0,9
+C30856,2024-07-25,2024-07-30,Health,Medical,Bursa,Paid,38200.0,36900.0,38
+C30857,2024-02-23,2024-03-04,Home,Fire,İstanbul,Paid,7600.0,6800.0,12
+C30858,2023-12-18,2024-01-09,Home,Water Damage,Gaziantep,Paid,17600.0,10600.0,14
+C30859,2023-04-18,2023-05-10,Health,Theft,Trabzon,Rejected,47900.0,,27
+C30860,2023-01-10,2023-01-19,Home,Fire,İzmir,Pending,9600.0,,3
+C30861,2024-10-11,2024-10-18,Health,Theft,İzmir,Paid,118800.0,81600.0,38
+C30862,2023-01-12,2023-02-01,Home,Fire,Gaziantep,Rejected,5000.0,,5
+C30863,2024-04-25,2024-05-20,Home,Theft,Gaziantep,Rejected,11300.0,,43
+C30864,2023-05-11,2023-05-29,Home,Fire,Ankara,Paid,43500.0,37900.0,7
+C30865,2024-06-14,2024-07-08,Business,Theft,Ankara,Paid,5700.0,5000.0,5
+C30866,2023-10-20,2023-10-26,Business,Medical,Eskişehir,Paid,38300.0,28600.0,10
+C30867,2023-03-31,2023-04-29,Home,Medical,Antalya,Paid,72300.0,56900.0,9
+C30868,2024-08-01,2024-08-10,Home,Fire,Trabzon,Paid,33400.0,29200.0,43
+C30869,2024-10-29,2024-11-13,Health,Medical,Eskişehir,Paid,13200.0,8100.0,43
+C30870,2024-08-22,2024-09-15,Business,Fire,Antalya,Paid,106300.0,91300.0,3
+C30871,2024-08-23,2024-09-13,Home,Medical,İzmir,Rejected,31800.0,,36
+C30872,2024-10-21,2024-10-26,Home,Water Damage,Antalya,Pending,19300.0,,39
+C30873,2024-11-18,2024-12-13,Home,Medical,Antalya,Paid,26500.0,25200.0,44
+C30874,2023-07-24,2023-08-02,Business,Glass Breakage,Ankara,Pending,29300.0,,41
+C30875,2023-01-04,2023-01-27,Health,Glass Breakage,İstanbul,Pending,18100.0,,32
+C30876,2023-04-05,2023-04-15,Health,Theft,Antalya,Rejected,35900.0,,25
+C30877,2024-05-16,2024-06-07,Home,Water Damage,Ankara,Paid,51500.0,31400.0,14
+C30878,2023-02-16,2023-03-08,Home,Theft,Eskişehir,Paid,7400.0,6200.0,34
+C30879,2023-03-17,2023-04-09,Home,Theft,Gaziantep,Paid,10200.0,8300.0,39
+C30880,2024-05-06,2024-06-02,Home,Medical,Gaziantep,Paid,32700.0,27800.0,16
+C30881,2024-08-16,2024-09-06,Business,Fire,Bursa,Paid,11500.0,9800.0,39
+C30882,2024-02-02,2024-02-18,Home,Glass Breakage,Bursa,Paid,12300.0,9500.0,38
+C30883,2023-10-17,2023-11-13,Home,Glass Breakage,Antalya,Rejected,15300.0,,26
+C30884,2024-04-13,2024-05-11,Home,Theft,Trabzon,Pending,18000.0,,42
+C30885,2023-07-01,2023-07-20,Health,Water Damage,Antalya,Pending,38000.0,,22
+C30886,2024-01-03,2024-01-12,Home,Glass Breakage,İzmir,Rejected,14300.0,,12
+C30887,2023-07-27,2023-08-15,Home,Medical,Ankara,Rejected,21200.0,,24
+C30888,2024-06-15,2024-07-07,Home,Glass Breakage,Antalya,Rejected,34900.0,,19
+C30889,2023-05-10,2023-05-28,Home,Medical,Gaziantep,Paid,12400.0,9900.0,22
+C30890,2024-07-10,2024-07-24,Health,Theft,İstanbul,Paid,28600.0,17900.0,39
+C30891,2023-05-17,2023-05-23,Home,Glass Breakage,Ankara,Paid,61900.0,42600.0,21
+C30892,2024-11-19,2024-12-08,Health,Theft,İzmir,Rejected,15100.0,,36
+C30893,2023-04-02,2023-04-19,Health,Medical,Bursa,Paid,28800.0,19400.0,37
+C30894,2024-08-20,2024-08-25,Home,Theft,Gaziantep,Paid,58000.0,46000.0,12
+C30895,2024-10-16,2024-10-16,Business,Water Damage,Antalya,Rejected,51200.0,,24
+C30896,2023-03-07,2023-03-14,Health,Fire,Bursa,Paid,7800.0,5100.0,17
+C30897,2023-04-01,2023-04-03,Health,Fire,İstanbul,Paid,5400.0,5300.0,3
+C30898,2023-06-11,2023-06-27,Home,Theft,İzmir,Paid,22400.0,16100.0,37
+C30899,2024-03-06,2024-03-13,Health,Fire,Antalya,Paid,21400.0,15200.0,20

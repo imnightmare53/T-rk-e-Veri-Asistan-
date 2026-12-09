@@ -1,0 +1,1601 @@
+kayit_id,kayit_tarihi,kurs_adi,kategori,egitmen,seviye,cihaz,sehir,ucret_tl,ilerleme_yuzde,puan,tamamlandi
+K-00001,2024-10-03 22:19:25,Python ile Veri Analizi,Yazılım,Elif Şahin,Başlangıç,Telefon,Gaziantep,1200.0,80,4.5,Hayır
+K-00002,2024-08-02 15:47:06,Web Geliştirme Temelleri,Yazılım,Can Öztürk,Orta,Bilgisayar,Antalya,600.0,70,,Hayır
+K-00003,2025-03-18 08:56:07,Etkili İletişim,Kişisel Gelişim,Can Öztürk,Başlangıç,Bilgisayar,İstanbul,450.0,81,3.6,Hayır
+K-00004,2024-09-10 14:26:49,İş İngilizcesi,Dil,Zeynep Arslan,Başlangıç,Bilgisayar,Bursa,375.0,63,,Hayır
+K-00005,2024-08-24 15:43:23,Web Geliştirme Temelleri,Yazılım,Elif Şahin,Orta,Telefon,Eskişehir,1200.0,55,,Hayır
+K-00006,2024-09-10 21:56:38,Python ile Veri Analizi,Yazılım,Zeynep Arslan,Orta,Bilgisayar,İstanbul,1200.0,75,,Hayır
+K-00007,2024-05-01 09:00:20,Almanca Başlangıç,Dil,Zeynep Arslan,İleri,Bilgisayar,Ankara,750.0,38,3.2,Hayır
+K-00008,2024-10-18 15:21:47,Python ile Otomasyon,Yazılım,Elif Şahin,Başlangıç,Tablet,Antalya,600.0,3,4.5,Hayır
+K-00009,2025-02-28 10:38:08,Etkili İletişim,Kişisel Gelişim,Elif Şahin,Başlangıç,Tablet,Gaziantep,225.0,16,4.3,Hayır
+K-00010,2024-03-19 22:57:12,Python ile Otomasyon,Yazılım,Mehmet Kaya,Orta,Bilgisayar,İstanbul,600.0,86,4.0,Hayır
+K-00011,2025-01-28 21:34:24,Python ile Veri Analizi,Yazılım,Zeynep Arslan,Başlangıç,Bilgisayar,Trabzon,960.0,30,,Hayır
+K-00012,2025-01-06 11:01:38,Web Geliştirme Temelleri,Yazılım,Zeynep Arslan,Orta,Bilgisayar,Ankara,960.0,100,4.7,Evet
+K-00013,2025-03-15 15:57:40,Web Geliştirme Temelleri,Yazılım,Can Öztürk,Başlangıç,Tablet,İstanbul,960.0,53,4.3,Hayır
+K-00014,2024-09-06 19:36:27,Almanca Başlangıç,Dil,Can Öztürk,Başlangıç,Bilgisayar,Antalya,750.0,56,4.0,Hayır
+K-00015,2024-06-18 12:54:49,Web Geliştirme Temelleri,Yazılım,Zeynep Arslan,Başlangıç,Tablet,Ankara,600.0,89,3.8,Hayır
+K-00016,2024-10-05 16:46:30,Etkili İletişim,Kişisel Gelişim,Elif Şahin,Orta,Telefon,Bursa,450.0,89,,Hayır
+K-00017,2025-02-21 19:02:45,Grafik Tasarım Temelleri,Tasarım,Can Öztürk,Orta,Telefon,Antalya,720.0,56,3.2,Hayır
+K-00018,2025-03-13 18:55:45,Proje Yönetimi,Kişisel Gelişim,Can Öztürk,Orta,Telefon,Eskişehir,450.0,37,4.1,Hayır
+K-00019,2024-11-01 18:19:31,Fotoğrafçılık,Tasarım,Ayşe Demir,Başlangıç,Tablet,Bursa,900.0,65,,Hayır
+K-00020,2024-06-23 19:30:24,Python ile Veri Analizi,Yazılım,Zeynep Arslan,Başlangıç,Tablet,Gaziantep,1200.0,82,2.7,Hayır
+K-00021,2025-03-22 11:28:53,Grafik Tasarım Temelleri,Tasarım,Zeynep Arslan,İleri,Bilgisayar,Trabzon,720.0,37,,Hayır
+K-00022,2024-09-04 18:53:05,Etkili İletişim,Kişisel Gelişim,Elif Şahin,Orta,Telefon,İzmir,360.0,1,,Hayır
+K-00023,2024-08-30 12:29:50,Zaman Yönetimi,Kişisel Gelişim,Can Öztürk,Orta,Bilgisayar,Antalya,450.0,14,2.6,Hayır
+K-00024,2024-07-26 11:25:48,Mobil Uygulama Geliştirme,Yazılım,Can Öztürk,Başlangıç,Telefon,Antalya,1200.0,84,3.3,Hayır
+K-00025,2024-05-21 17:09:15,Python ile Otomasyon,Yazılım,Ayşe Demir,Orta,Telefon,Ankara,600.0,25,3.5,Hayır
+K-00026,2024-06-14 13:22:20,İş İngilizcesi,Dil,Ayşe Demir,Başlangıç,Bilgisayar,Antalya,375.0,20,3.8,Hayır
+K-00027,2025-01-20 09:46:59,Almanca Başlangıç,Dil,Ayşe Demir,Orta,Bilgisayar,Trabzon,600.0,65,3.6,Hayır
+K-00028,2024-09-12 19:23:13,Proje Yönetimi,Kişisel Gelişim,Can Öztürk,Başlangıç,Telefon,İzmir,450.0,18,,Hayır
+K-00029,2024-03-17 18:24:09,Arayüz Tasarımı,Tasarım,Ayşe Demir,Başlangıç,Bilgisayar,İstanbul,900.0,92,5.0,Hayır
+K-00030,2024-08-28 11:20:44,Fotoğrafçılık,Tasarım,Mehmet Kaya,Başlangıç,Bilgisayar,Antalya,900.0,13,,Hayır
+K-00031,2024-09-02 21:29:38,İş İngilizcesi,Dil,Elif Şahin,Başlangıç,Bilgisayar,İstanbul,750.0,6,4.1,Hayır
+K-00032,2024-09-17 13:54:34,Web Geliştirme Temelleri,Yazılım,Elif Şahin,Başlangıç,Bilgisayar,İstanbul,1200.0,39,4.1,Hayır
+K-00033,2024-10-24 16:30:03,İş İngilizcesi,Dil,Can Öztürk,Başlangıç,Tablet,Gaziantep,750.0,94,4.3,Hayır
+K-00034,2025-04-03 19:45:12,İngilizce Konuşma,Dil,Can Öztürk,Başlangıç,Telefon,Trabzon,750.0,42,,Hayır
+K-00035,2025-01-12 19:04:33,Arayüz Tasarımı,Tasarım,Zeynep Arslan,Başlangıç,Bilgisayar,İzmir,720.0,17,4.2,Hayır
+K-00036,2024-06-11 21:29:03,Grafik Tasarım Temelleri,Tasarım,Ayşe Demir,Orta,Tablet,İstanbul,900.0,3,4.3,Hayır
+K-00037,2024-06-12 08:10:17,Python ile Otomasyon,Yazılım,Zeynep Arslan,Başlangıç,Bilgisayar,Bursa,1200.0,84,4.2,Hayır
+K-00038,2025-01-09 22:55:05,Python ile Otomasyon,Yazılım,Mehmet Kaya,İleri,Telefon,İstanbul,1200.0,87,4.7,Hayır
+K-00039,2024-06-15 10:29:16,Fotoğrafçılık,Tasarım,Mehmet Kaya,İleri,Bilgisayar,Eskişehir,900.0,80,4.3,Hayır
+K-00040,2024-07-02 11:51:33,Fotoğrafçılık,Tasarım,Mehmet Kaya,Başlangıç,Bilgisayar,Antalya,900.0,16,3.9,Hayır
+K-00041,2024-09-02 22:42:48,Zaman Yönetimi,Kişisel Gelişim,Ayşe Demir,Orta,Telefon,Trabzon,225.0,65,5.0,Hayır
+K-00042,2025-03-12 22:34:22,Etkili İletişim,Kişisel Gelişim,Elif Şahin,Başlangıç,Telefon,İstanbul,450.0,49,3.6,Hayır
+K-00043,2024-06-25 08:08:29,Fotoğrafçılık,Tasarım,Ayşe Demir,Orta,Bilgisayar,Antalya,720.0,80,,Hayır
+K-00044,2024-05-26 22:11:30,İş İngilizcesi,Dil,Zeynep Arslan,İleri,Telefon,Trabzon,750.0,10,4.1,Hayır
+K-00045,2024-10-14 12:28:50,Mobil Uygulama Geliştirme,Yazılım,Ayşe Demir,İleri,Bilgisayar,Ankara,1200.0,24,4.8,Hayır
+K-00046,2024-10-20 22:51:51,Zaman Yönetimi,Kişisel Gelişim,Elif Şahin,İleri,Telefon,İstanbul,450.0,21,,Hayır
+K-00047,2024-12-05 11:11:07,Zaman Yönetimi,Kişisel Gelişim,Ayşe Demir,Orta,Bilgisayar,Bursa,450.0,41,4.7,Hayır
+K-00048,2024-06-01 16:40:45,Python ile Veri Analizi,Yazılım,Can Öztürk,Orta,Bilgisayar,İstanbul,1200.0,65,,Hayır
+K-00049,2024-08-29 08:35:54,İş İngilizcesi,Dil,Mehmet Kaya,Orta,Telefon,Bursa,750.0,59,4.2,Hayır
+K-00050,2024-03-07 09:27:45,Fotoğrafçılık,Tasarım,Mehmet Kaya,Orta,Telefon,Antalya,900.0,5,3.7,Hayır
+K-00051,2024-05-21 21:53:21,Python ile Otomasyon,Yazılım,Ayşe Demir,Orta,Bilgisayar,Bursa,1200.0,32,4.2,Hayır
+K-00052,2024-12-27 09:33:45,Python ile Veri Analizi,Yazılım,Zeynep Arslan,Orta,Telefon,Bursa,1200.0,46,4.1,Hayır
+K-00053,2024-11-20 10:34:15,İngilizce Konuşma,Dil,Can Öztürk,Başlangıç,Bilgisayar,Ankara,600.0,95,3.5,Hayır
+K-00054,2025-01-09 08:48:56,İngilizce Konuşma,Dil,Elif Şahin,Başlangıç,Bilgisayar,Bursa,750.0,64,4.3,Hayır
+K-00055,2024-10-31 08:08:54,Mobil Uygulama Geliştirme,Yazılım,Mehmet Kaya,Başlangıç,Bilgisayar,Trabzon,1200.0,58,3.2,Hayır
+K-00056,2024-12-31 22:27:30,Almanca Başlangıç,Dil,Elif Şahin,Orta,Bilgisayar,Bursa,600.0,90,,Hayır
+K-00057,2024-03-07 13:50:57,Python ile Veri Analizi,Yazılım,Zeynep Arslan,Başlangıç,Bilgisayar,Bursa,600.0,50,5.0,Hayır
+K-00058,2024-10-24 16:10:27,Proje Yönetimi,Kişisel Gelişim,Mehmet Kaya,İleri,Bilgisayar,Trabzon,450.0,53,3.9,Hayır
+K-00059,2024-09-06 08:22:02,İngilizce Konuşma,Dil,Mehmet Kaya,Orta,Bilgisayar,Gaziantep,750.0,28,,Hayır
+K-00060,2024-04-12 16:04:22,Arayüz Tasarımı,Tasarım,Can Öztürk,İleri,Bilgisayar,Ankara,720.0,69,3.8,Hayır
+K-00061,2024-11-17 13:58:11,Fotoğrafçılık,Tasarım,Can Öztürk,Başlangıç,Tablet,Gaziantep,720.0,70,3.7,Hayır
+K-00062,2024-07-30 19:12:54,Grafik Tasarım Temelleri,Tasarım,Can Öztürk,Başlangıç,Tablet,Eskişehir,900.0,92,4.5,Hayır
+K-00063,2024-11-15 11:38:42,Etkili İletişim,Kişisel Gelişim,Elif Şahin,İleri,Bilgisayar,İzmir,450.0,70,4.0,Hayır
+K-00064,2025-02-16 08:21:31,Etkili İletişim,Kişisel Gelişim,Zeynep Arslan,İleri,Telefon,İstanbul,360.0,94,4.4,Hayır
+K-00065,2024-05-06 11:23:11,Almanca Başlangıç,Dil,Zeynep Arslan,Başlangıç,Telefon,İstanbul,750.0,76,3.2,Hayır
+K-00066,2024-07-11 21:48:17,Python ile Otomasyon,Yazılım,Elif Şahin,Başlangıç,Bilgisayar,Ankara,1200.0,84,4.2,Hayır
+K-00067,2024-07-29 15:11:58,İş İngilizcesi,Dil,Zeynep Arslan,Başlangıç,Telefon,Gaziantep,750.0,90,4.5,Hayır
+K-00068,2024-03-10 15:03:20,Arayüz Tasarımı,Tasarım,Ayşe Demir,Başlangıç,Telefon,Antalya,900.0,62,,Hayır
+K-00069,2024-08-16 08:55:46,Almanca Başlangıç,Dil,Zeynep Arslan,Başlangıç,Telefon,Bursa,750.0,9,4.3,Hayır
+K-00070,2024-05-25 19:09:14,Web Geliştirme Temelleri,Yazılım,Elif Şahin,Başlangıç,Telefon,İstanbul,960.0,47,4.5,Hayır
+K-00071,2024-07-25 08:06:11,Python ile Otomasyon,Yazılım,Zeynep Arslan,Başlangıç,Bilgisayar,İzmir,1200.0,100,4.6,Evet
+K-00072,2025-03-25 17:46:14,İş İngilizcesi,Dil,Can Öztürk,İleri,Telefon,Ankara,750.0,30,4.6,Hayır
+K-00073,2024-06-10 19:18:30,Python ile Veri Analizi,Yazılım,Zeynep Arslan,Orta,Bilgisayar,Trabzon,1200.0,1,4.0,Hayır
+K-00074,2024-09-16 19:54:49,Almanca Başlangıç,Dil,Zeynep Arslan,Başlangıç,Bilgisayar,İstanbul,600.0,41,4.4,Hayır
+K-00075,2024-03-01 14:35:39,Etkili İletişim,Kişisel Gelişim,Zeynep Arslan,Başlangıç,Telefon,Ankara,225.0,15,2.8,Hayır
+K-00076,2025-03-21 09:21:33,Web Geliştirme Temelleri,Yazılım,Ayşe Demir,Başlangıç,Telefon,Antalya,1200.0,10,4.6,Hayır
+K-00077,2024-03-02 16:37:38,Web Geliştirme Temelleri,Yazılım,Mehmet Kaya,Orta,Bilgisayar,İstanbul,1200.0,75,3.9,Hayır
+K-00078,2024-06-14 09:25:10,Python ile Veri Analizi,Yazılım,Ayşe Demir,Orta,Telefon,Ankara,1200.0,49,3.8,Hayır
+K-00079,2024-06-16 21:58:45,Mobil Uygulama Geliştirme,Yazılım,Mehmet Kaya,Başlangıç,Telefon,Eskişehir,1200.0,12,5.0,Hayır
+K-00080,2024-03-11 19:44:12,Grafik Tasarım Temelleri,Tasarım,Can Öztürk,Başlangıç,Bilgisayar,İzmir,900.0,58,,Hayır
+K-00081,2024-08-01 08:19:19,Mobil Uygulama Geliştirme,Yazılım,Can Öztürk,Orta,Bilgisayar,Gaziantep,1200.0,5,3.7,Hayır
+K-00082,2024-07-01 22:18:08,Almanca Başlangıç,Dil,Mehmet Kaya,İleri,Telefon,İstanbul,750.0,25,4.0,Hayır
+K-00083,2024-05-26 19:34:38,İş İngilizcesi,Dil,Mehmet Kaya,Başlangıç,Bilgisayar,İstanbul,750.0,80,3.9,Hayır
+K-00084,2024-04-11 15:04:55,Fotoğrafçılık,Tasarım,Mehmet Kaya,Başlangıç,Bilgisayar,Ankara,720.0,9,3.6,Hayır
+K-00085,2024-03-13 20:41:32,Python ile Otomasyon,Yazılım,Can Öztürk,Başlangıç,Bilgisayar,Bursa,600.0,18,3.8,Hayır
+K-00086,2024-05-05 08:43:25,Fotoğrafçılık,Tasarım,Zeynep Arslan,Orta,Telefon,Antalya,720.0,55,4.9,Hayır
+K-00087,2024-05-10 17:27:09,Zaman Yönetimi,Kişisel Gelişim,Zeynep Arslan,Orta,Bilgisayar,Gaziantep,360.0,97,4.2,Hayır
+K-00088,2024-06-11 22:04:12,İngilizce Konuşma,Dil,Ayşe Demir,Başlangıç,Bilgisayar,Antalya,750.0,39,2.3,Hayır
+K-00089,2025-03-31 10:47:44,Python ile Veri Analizi,Yazılım,Ayşe Demir,Başlangıç,Bilgisayar,Bursa,600.0,63,,Hayır
+K-00090,2024-09-12 17:12:50,Python ile Otomasyon,Yazılım,Ayşe Demir,Başlangıç,Telefon,Gaziantep,1200.0,70,3.6,Hayır
+K-00091,2024-08-10 19:42:34,Python ile Veri Analizi,Yazılım,Ayşe Demir,Başlangıç,Telefon,Bursa,1200.0,87,3.9,Hayır
+K-00092,2024-11-24 14:19:08,Almanca Başlangıç,Dil,Ayşe Demir,Orta,Bilgisayar,Eskişehir,750.0,94,4.9,Hayır
+K-00093,2024-08-06 20:54:08,İş İngilizcesi,Dil,Zeynep Arslan,Orta,Telefon,İzmir,600.0,44,4.4,Hayır
+K-00094,2024-07-27 12:27:27,Python ile Veri Analizi,Yazılım,Elif Şahin,Orta,Bilgisayar,Eskişehir,1200.0,97,,Hayır
+K-00095,2024-08-26 14:50:26,İş İngilizcesi,Dil,Ayşe Demir,İleri,Telefon,Eskişehir,750.0,98,4.1,Hayır
+K-00096,2024-06-14 11:16:56,Web Geliştirme Temelleri,Yazılım,Elif Şahin,İleri,Bilgisayar,Ankara,1200.0,42,,Hayır
+K-00097,2024-12-27 12:22:36,İş İngilizcesi,Dil,Zeynep Arslan,Başlangıç,Tablet,Trabzon,750.0,65,4.0,Hayır
+K-00098,2025-03-18 15:51:18,Grafik Tasarım Temelleri,Tasarım,Can Öztürk,Başlangıç,Bilgisayar,Ankara,720.0,65,3.2,Hayır
+K-00099,2024-08-17 17:49:13,Python ile Veri Analizi,Yazılım,Zeynep Arslan,Orta,Bilgisayar,İzmir,1200.0,68,3.5,Hayır
+K-00100,2024-04-20 11:37:54,Mobil Uygulama Geliştirme,Yazılım,Can Öztürk,Orta,Bilgisayar,Eskişehir,960.0,40,3.6,Hayır
+K-00101,2024-11-15 08:23:49,Mobil Uygulama Geliştirme,Yazılım,Elif Şahin,Orta,Tablet,Eskişehir,1200.0,39,5.0,Hayır
+K-00102,2024-10-10 08:41:30,Fotoğrafçılık,Tasarım,Can Öztürk,Başlangıç,Bilgisayar,Ankara,900.0,63,,Hayır
+K-00103,2025-03-15 21:51:48,Almanca Başlangıç,Dil,Mehmet Kaya,Başlangıç,Bilgisayar,İstanbul,750.0,75,5.0,Hayır
+K-00104,2024-05-16 10:11:35,Fotoğrafçılık,Tasarım,Mehmet Kaya,İleri,Bilgisayar,Trabzon,720.0,98,3.7,Hayır
+K-00105,2024-04-27 15:55:09,Arayüz Tasarımı,Tasarım,Ayşe Demir,Başlangıç,Bilgisayar,Ankara,900.0,13,4.0,Hayır
+K-00106,2024-05-29 13:45:38,Python ile Otomasyon,Yazılım,Zeynep Arslan,Orta,Telefon,Ankara,960.0,81,3.8,Hayır
+K-00107,2024-09-02 08:13:12,Web Geliştirme Temelleri,Yazılım,Mehmet Kaya,Başlangıç,Bilgisayar,Bursa,1200.0,10,3.3,Hayır
+K-00108,2024-06-25 09:55:20,Web Geliştirme Temelleri,Yazılım,Can Öztürk,Başlangıç,Bilgisayar,Trabzon,960.0,97,4.4,Hayır
+K-00109,2024-05-07 17:40:13,Python ile Veri Analizi,Yazılım,Ayşe Demir,İleri,Bilgisayar,Eskişehir,960.0,76,4.2,Hayır
+K-00110,2024-12-29 13:02:38,Almanca Başlangıç,Dil,Zeynep Arslan,Orta,Bilgisayar,Trabzon,600.0,38,3.2,Hayır
+K-00111,2024-11-08 08:49:57,İş İngilizcesi,Dil,Zeynep Arslan,İleri,Bilgisayar,Bursa,750.0,89,,Hayır
+K-00112,2024-07-06 19:50:30,Almanca Başlangıç,Dil,Elif Şahin,Başlangıç,Bilgisayar,Eskişehir,600.0,33,4.9,Hayır
+K-00113,2024-07-17 18:44:33,Zaman Yönetimi,Kişisel Gelişim,Mehmet Kaya,Başlangıç,Bilgisayar,İstanbul,450.0,43,,Hayır
+K-00114,2024-09-26 13:49:57,Python ile Veri Analizi,Yazılım,Ayşe Demir,Başlangıç,Bilgisayar,Bursa,960.0,73,4.0,Hayır
+K-00115,2024-03-11 14:36:35,Proje Yönetimi,Kişisel Gelişim,Ayşe Demir,Başlangıç,Bilgisayar,Eskişehir,450.0,62,3.9,Hayır
+K-00116,2025-01-18 19:24:54,Proje Yönetimi,Kişisel Gelişim,Can Öztürk,Başlangıç,Telefon,İzmir,225.0,19,,Hayır
+K-00117,2025-03-30 11:13:34,Almanca Başlangıç,Dil,Zeynep Arslan,İleri,Bilgisayar,Gaziantep,600.0,9,3.1,Hayır
+K-00118,2024-03-18 22:16:12,Grafik Tasarım Temelleri,Tasarım,Mehmet Kaya,Başlangıç,Telefon,Trabzon,900.0,7,4.8,Hayır
+K-00119,2024-04-30 16:02:29,Python ile Veri Analizi,Yazılım,Mehmet Kaya,Orta,Bilgisayar,Gaziantep,600.0,40,3.2,Hayır
+K-00120,2025-02-21 16:52:13,Etkili İletişim,Kişisel Gelişim,Elif Şahin,Başlangıç,Telefon,İstanbul,225.0,10,4.6,Hayır
+K-00121,2024-12-23 22:13:44,Python ile Veri Analizi,Yazılım,Can Öztürk,Orta,Telefon,Gaziantep,960.0,32,,Hayır
+K-00122,2024-05-09 10:41:03,Almanca Başlangıç,Dil,Mehmet Kaya,Başlangıç,Telefon,İzmir,600.0,17,,Hayır
+K-00123,2024-03-23 13:03:09,Python ile Otomasyon,Yazılım,Elif Şahin,Başlangıç,Telefon,Eskişehir,1200.0,58,2.9,Hayır
+K-00124,2024-11-13 13:47:16,İngilizce Konuşma,Dil,Ayşe Demir,Başlangıç,Telefon,Bursa,750.0,30,3.9,Hayır
+K-00125,2025-02-06 14:40:51,Python ile Otomasyon,Yazılım,Zeynep Arslan,Orta,Bilgisayar,Antalya,960.0,67,4.6,Hayır
+K-00126,2025-01-03 15:12:43,Python ile Otomasyon,Yazılım,Can Öztürk,Başlangıç,Bilgisayar,Trabzon,1200.0,65,5.0,Hayır
+K-00127,2024-12-11 10:39:17,Almanca Başlangıç,Dil,Can Öztürk,Başlangıç,Bilgisayar,Trabzon,750.0,56,4.4,Hayır
+K-00128,2024-11-11 17:06:40,Python ile Veri Analizi,Yazılım,Ayşe Demir,Başlangıç,Tablet,Eskişehir,1200.0,72,4.3,Hayır
+K-00129,2024-08-22 21:37:33,İngilizce Konuşma,Dil,Elif Şahin,Başlangıç,Bilgisayar,Gaziantep,375.0,40,,Hayır
+K-00130,2024-11-03 12:03:57,Arayüz Tasarımı,Tasarım,Elif Şahin,Orta,Bilgisayar,Antalya,900.0,1,4.6,Hayır
+K-00131,2024-03-24 19:46:44,Python ile Veri Analizi,Yazılım,Elif Şahin,Başlangıç,Bilgisayar,Ankara,600.0,29,4.1,Hayır
+K-00132,2025-01-12 18:18:49,Arayüz Tasarımı,Tasarım,Can Öztürk,Başlangıç,Telefon,Bursa,900.0,66,4.5,Hayır
+K-00133,2024-10-10 20:31:57,Web Geliştirme Temelleri,Yazılım,Elif Şahin,Başlangıç,Bilgisayar,İzmir,1200.0,30,,Hayır
+K-00134,2024-06-13 22:20:04,Fotoğrafçılık,Tasarım,Can Öztürk,Orta,Telefon,Eskişehir,900.0,74,4.6,Hayır
+K-00135,2024-07-11 16:01:51,Zaman Yönetimi,Kişisel Gelişim,Can Öztürk,Orta,Bilgisayar,Ankara,225.0,55,4.7,Hayır
+K-00136,2024-05-01 11:47:57,Grafik Tasarım Temelleri,Tasarım,Mehmet Kaya,Başlangıç,Tablet,Trabzon,720.0,39,4.0,Hayır
+K-00137,2024-04-22 16:34:50,Web Geliştirme Temelleri,Yazılım,Zeynep Arslan,İleri,Bilgisayar,Antalya,960.0,59,4.4,Hayır
+K-00138,2025-02-13 17:39:12,Almanca Başlangıç,Dil,Ayşe Demir,Orta,Bilgisayar,Eskişehir,600.0,58,4.3,Hayır
+K-00139,2024-04-23 14:38:59,Fotoğrafçılık,Tasarım,Elif Şahin,Orta,Bilgisayar,Trabzon,900.0,31,4.6,Hayır
+K-00140,2024-04-04 08:19:12,Mobil Uygulama Geliştirme,Yazılım,Can Öztürk,Başlangıç,Tablet,Gaziantep,1200.0,69,3.5,Hayır
+K-00141,2025-03-24 09:28:38,Proje Yönetimi,Kişisel Gelişim,Mehmet Kaya,İleri,Tablet,Antalya,225.0,93,3.7,Hayır
+K-00142,2024-05-19 18:37:27,Fotoğrafçılık,Tasarım,Elif Şahin,Orta,Bilgisayar,Trabzon,450.0,90,,Hayır
+K-00143,2025-01-08 22:37:38,Python ile Veri Analizi,Yazılım,Can Öztürk,Orta,Bilgisayar,İstanbul,960.0,74,4.1,Hayır
+K-00144,2024-06-13 22:03:50,Arayüz Tasarımı,Tasarım,Elif Şahin,Başlangıç,Bilgisayar,Eskişehir,450.0,2,4.7,Hayır
+K-00145,2024-08-06 20:18:49,Mobil Uygulama Geliştirme,Yazılım,Can Öztürk,İleri,Tablet,İstanbul,1200.0,25,4.1,Hayır
+K-00146,2024-05-28 17:23:05,Web Geliştirme Temelleri,Yazılım,Elif Şahin,Başlangıç,Bilgisayar,Ankara,600.0,76,,Hayır
+K-00147,2024-12-26 20:25:22,Python ile Otomasyon,Yazılım,Mehmet Kaya,Orta,Telefon,Trabzon,1200.0,49,,Hayır
+K-00148,2024-11-24 10:29:30,Grafik Tasarım Temelleri,Tasarım,Mehmet Kaya,İleri,Telefon,Bursa,900.0,46,3.9,Hayır
+K-00149,2024-11-18 12:25:51,Mobil Uygulama Geliştirme,Yazılım,Elif Şahin,Orta,Bilgisayar,Trabzon,1200.0,97,5.0,Hayır
+K-00150,2024-03-31 15:27:56,Mobil Uygulama Geliştirme,Yazılım,Can Öztürk,Başlangıç,Telefon,İstanbul,960.0,18,4.1,Hayır
+K-00151,2024-03-20 16:14:00,Fotoğrafçılık,Tasarım,Elif Şahin,İleri,Bilgisayar,Trabzon,900.0,11,3.8,Hayır
+K-00152,2024-09-10 20:49:31,Almanca Başlangıç,Dil,Zeynep Arslan,Başlangıç,Bilgisayar,İstanbul,750.0,3,4.7,Hayır
+K-00153,2024-07-29 11:58:56,Python ile Veri Analizi,Yazılım,Can Öztürk,İleri,Bilgisayar,Ankara,1200.0,34,3.8,Hayır
+K-00154,2024-10-13 09:38:20,Zaman Yönetimi,Kişisel Gelişim,Zeynep Arslan,Başlangıç,Bilgisayar,Ankara,225.0,80,4.5,Hayır
+K-00155,2024-12-31 20:43:47,İş İngilizcesi,Dil,Ayşe Demir,İleri,Tablet,Bursa,750.0,71,3.0,Hayır
+K-00156,2024-12-25 20:00:22,İş İngilizcesi,Dil,Zeynep Arslan,Başlangıç,Bilgisayar,Bursa,750.0,62,4.1,Hayır
+K-00157,2024-12-21 14:55:39,Arayüz Tasarımı,Tasarım,Mehmet Kaya,Orta,Bilgisayar,Eskişehir,900.0,66,4.8,Hayır
+K-00158,2024-05-24 19:53:19,Arayüz Tasarımı,Tasarım,Elif Şahin,Başlangıç,Bilgisayar,Ankara,900.0,14,3.5,Hayır
+K-00159,2024-06-14 09:07:56,Mobil Uygulama Geliştirme,Yazılım,Elif Şahin,Orta,Bilgisayar,İstanbul,960.0,69,3.5,Hayır
+K-00160,2024-05-19 14:07:39,Etkili İletişim,Kişisel Gelişim,Mehmet Kaya,Orta,Bilgisayar,Eskişehir,225.0,30,3.8,Hayır
+K-00161,2024-11-27 13:01:40,İngilizce Konuşma,Dil,Mehmet Kaya,İleri,Bilgisayar,Ankara,750.0,73,,Hayır
+K-00162,2024-03-23 15:01:43,İngilizce Konuşma,Dil,Zeynep Arslan,Orta,Telefon,Ankara,600.0,91,4.6,Hayır
+K-00163,2024-08-23 13:39:51,Python ile Veri Analizi,Yazılım,Mehmet Kaya,Başlangıç,Telefon,Eskişehir,1200.0,51,4.0,Hayır
+K-00164,2025-03-08 09:07:49,Zaman Yönetimi,Kişisel Gelişim,Mehmet Kaya,İleri,Bilgisayar,İstanbul,450.0,16,4.0,Hayır
+K-00165,2024-07-24 13:03:20,Web Geliştirme Temelleri,Yazılım,Zeynep Arslan,Başlangıç,Telefon,Antalya,1200.0,88,,Hayır
+K-00166,2025-02-14 13:01:23,Mobil Uygulama Geliştirme,Yazılım,Mehmet Kaya,Orta,Telefon,Antalya,1200.0,73,4.5,Hayır
+K-00167,2024-11-29 09:13:18,İş İngilizcesi,Dil,Mehmet Kaya,Orta,Telefon,İstanbul,750.0,1,5.0,Hayır
+K-00168,2024-08-19 19:20:47,Arayüz Tasarımı,Tasarım,Zeynep Arslan,Orta,Telefon,Bursa,900.0,24,4.1,Hayır
+K-00169,2024-04-24 12:36:59,Almanca Başlangıç,Dil,Elif Şahin,Orta,Bilgisayar,Gaziantep,375.0,24,4.0,Hayır
+K-00170,2024-08-23 20:02:41,Zaman Yönetimi,Kişisel Gelişim,Can Öztürk,Orta,Tablet,Trabzon,450.0,0,,Hayır
+K-00171,2024-10-25 21:12:19,İngilizce Konuşma,Dil,Zeynep Arslan,Orta,Telefon,Eskişehir,750.0,81,,Hayır
+K-00172,2024-03-19 16:21:07,Python ile Otomasyon,Yazılım,Zeynep Arslan,İleri,Telefon,İstanbul,1200.0,21,,Hayır
+K-00173,2025-04-03 15:25:35,İş İngilizcesi,Dil,Mehmet Kaya,İleri,Bilgisayar,Eskişehir,600.0,49,4.4,Hayır
+K-00174,2024-12-10 13:56:06,Fotoğrafçılık,Tasarım,Zeynep Arslan,Başlangıç,Bilgisayar,Ankara,900.0,100,4.1,Evet
+K-00175,2024-09-26 21:46:54,İngilizce Konuşma,Dil,Zeynep Arslan,Orta,Telefon,Eskişehir,750.0,98,4.3,Hayır
+K-00176,2024-10-27 10:47:49,Python ile Otomasyon,Yazılım,Mehmet Kaya,Başlangıç,Bilgisayar,Antalya,960.0,64,4.6,Hayır
+K-00177,2025-02-18 22:52:37,Proje Yönetimi,Kişisel Gelişim,Ayşe Demir,İleri,Bilgisayar,Antalya,450.0,2,4.5,Hayır
+K-00178,2024-07-04 11:37:09,Fotoğrafçılık,Tasarım,Elif Şahin,Başlangıç,Telefon,İzmir,900.0,12,,Hayır
+K-00179,2025-01-06 11:22:24,Python ile Otomasyon,Yazılım,Zeynep Arslan,İleri,Bilgisayar,Eskişehir,1200.0,86,4.8,Hayır
+K-00180,2024-09-01 08:38:12,Zaman Yönetimi,Kişisel Gelişim,Mehmet Kaya,İleri,Bilgisayar,Bursa,450.0,47,4.0,Hayır
+K-00181,2024-10-27 22:03:46,Python ile Veri Analizi,Yazılım,Ayşe Demir,Orta,Tablet,Bursa,1200.0,95,4.3,Hayır
+K-00182,2025-01-27 21:02:26,Zaman Yönetimi,Kişisel Gelişim,Mehmet Kaya,Başlangıç,Tablet,Gaziantep,225.0,100,3.4,Evet
+K-00183,2024-12-18 21:52:12,Mobil Uygulama Geliştirme,Yazılım,Ayşe Demir,Orta,Bilgisayar,Eskişehir,600.0,57,4.1,Hayır
+K-00184,2024-04-14 08:09:54,İngilizce Konuşma,Dil,Zeynep Arslan,Başlangıç,Telefon,İzmir,750.0,71,3.4,Hayır
+K-00185,2024-12-14 10:37:44,Mobil Uygulama Geliştirme,Yazılım,Ayşe Demir,Başlangıç,Bilgisayar,Bursa,960.0,50,3.6,Hayır
+K-00186,2024-10-23 22:43:42,Almanca Başlangıç,Dil,Elif Şahin,Orta,Telefon,Bursa,750.0,97,4.4,Hayır
+K-00187,2025-01-02 21:00:47,Web Geliştirme Temelleri,Yazılım,Can Öztürk,İleri,Tablet,Gaziantep,960.0,56,3.7,Hayır
+K-00188,2024-12-21 20:16:10,Python ile Otomasyon,Yazılım,Elif Şahin,Başlangıç,Bilgisayar,Gaziantep,1200.0,89,2.9,Hayır
+K-00189,2024-06-27 19:52:13,Grafik Tasarım Temelleri,Tasarım,Ayşe Demir,Başlangıç,Bilgisayar,Ankara,900.0,7,,Hayır
+K-00190,2024-07-03 14:22:29,Python ile Otomasyon,Yazılım,Can Öztürk,Başlangıç,Bilgisayar,Antalya,1200.0,54,3.5,Hayır
+K-00191,2024-04-04 18:23:57,Python ile Otomasyon,Yazılım,Can Öztürk,Başlangıç,Tablet,Trabzon,1200.0,79,4.6,Hayır
+K-00192,2025-03-01 18:05:29,Etkili İletişim,Kişisel Gelişim,Mehmet Kaya,Başlangıç,Bilgisayar,Trabzon,450.0,31,4.5,Hayır
+K-00193,2024-03-31 18:41:01,İş İngilizcesi,Dil,Ayşe Demir,Başlangıç,Tablet,Trabzon,750.0,84,,Hayır
+K-00194,2024-04-03 13:20:05,İş İngilizcesi,Dil,Can Öztürk,Başlangıç,Telefon,Antalya,750.0,55,,Hayır
+K-00195,2025-01-13 19:18:06,Proje Yönetimi,Kişisel Gelişim,Mehmet Kaya,Orta,Bilgisayar,Ankara,450.0,38,3.9,Hayır
+K-00196,2025-01-13 22:55:18,İngilizce Konuşma,Dil,Elif Şahin,Başlangıç,Bilgisayar,Gaziantep,750.0,14,5.0,Hayır
+K-00197,2025-02-10 14:24:36,Proje Yönetimi,Kişisel Gelişim,Zeynep Arslan,Orta,Bilgisayar,Trabzon,360.0,90,,Hayır
+K-00198,2025-03-29 21:39:13,Mobil Uygulama Geliştirme,Yazılım,Elif Şahin,Orta,Bilgisayar,İzmir,1200.0,65,,Hayır
+K-00199,2024-03-30 20:16:17,Grafik Tasarım Temelleri,Tasarım,Mehmet Kaya,Başlangıç,Bilgisayar,İzmir,450.0,78,,Hayır
+K-00200,2024-11-09 18:51:24,İş İngilizcesi,Dil,Zeynep Arslan,Başlangıç,Bilgisayar,Eskişehir,750.0,89,3.0,Hayır
+K-00201,2024-08-30 16:16:40,Web Geliştirme Temelleri,Yazılım,Can Öztürk,Başlangıç,Tablet,Bursa,1200.0,83,,Hayır
+K-00202,2024-09-07 16:23:57,Mobil Uygulama Geliştirme,Yazılım,Elif Şahin,Başlangıç,Telefon,Antalya,960.0,6,4.3,Hayır
+K-00203,2024-10-31 13:26:34,Web Geliştirme Temelleri,Yazılım,Mehmet Kaya,Orta,Bilgisayar,İstanbul,1200.0,41,3.8,Hayır
+K-00204,2024-07-10 19:39:21,Python ile Veri Analizi,Yazılım,Zeynep Arslan,Başlangıç,Bilgisayar,Gaziantep,960.0,63,,Hayır
+K-00205,2024-07-25 15:23:45,Web Geliştirme Temelleri,Yazılım,Zeynep Arslan,Başlangıç,Telefon,İzmir,1200.0,80,3.6,Hayır
+K-00206,2025-01-05 18:29:32,İngilizce Konuşma,Dil,Elif Şahin,Başlangıç,Bilgisayar,Antalya,600.0,7,3.9,Hayır
+K-00207,2025-03-25 19:36:56,Web Geliştirme Temelleri,Yazılım,Ayşe Demir,Orta,Telefon,Ankara,960.0,33,3.2,Hayır
+K-00208,2024-08-19 22:11:04,Etkili İletişim,Kişisel Gelişim,Elif Şahin,İleri,Bilgisayar,Bursa,450.0,50,4.1,Hayır
+K-00209,2024-07-06 11:49:50,Python ile Veri Analizi,Yazılım,Can Öztürk,Orta,Telefon,Antalya,1200.0,11,3.5,Hayır
+K-00210,2025-01-22 13:55:45,Mobil Uygulama Geliştirme,Yazılım,Elif Şahin,Orta,Bilgisayar,Trabzon,1200.0,63,,Hayır
+K-00211,2024-09-08 11:50:41,İngilizce Konuşma,Dil,Ayşe Demir,Başlangıç,Bilgisayar,Antalya,750.0,51,,Hayır
+K-00212,2024-08-21 21:14:19,Etkili İletişim,Kişisel Gelişim,Zeynep Arslan,Orta,Telefon,Eskişehir,450.0,0,4.2,Hayır
+K-00213,2025-01-05 16:49:38,İş İngilizcesi,Dil,Ayşe Demir,Orta,Telefon,İzmir,750.0,24,4.9,Hayır
+K-00214,2024-05-03 14:28:56,Etkili İletişim,Kişisel Gelişim,Elif Şahin,Orta,Bilgisayar,Ankara,450.0,60,3.1,Hayır
+K-00215,2024-07-08 15:33:06,İngilizce Konuşma,Dil,Elif Şahin,Başlangıç,Bilgisayar,Bursa,600.0,92,,Hayır
+K-00216,2024-08-06 20:04:07,Etkili İletişim,Kişisel Gelişim,Ayşe Demir,Orta,Telefon,İzmir,225.0,82,3.3,Hayır
+K-00217,2024-04-18 19:40:48,İş İngilizcesi,Dil,Can Öztürk,İleri,Bilgisayar,Eskişehir,750.0,75,,Hayır
+K-00218,2024-04-14 16:23:42,İş İngilizcesi,Dil,Ayşe Demir,Orta,Telefon,Eskişehir,375.0,17,4.2,Hayır
+K-00219,2025-02-23 09:34:08,Arayüz Tasarımı,Tasarım,Can Öztürk,Başlangıç,Bilgisayar,Eskişehir,900.0,61,3.8,Hayır
+K-00220,2024-10-13 12:24:04,İş İngilizcesi,Dil,Zeynep Arslan,İleri,Bilgisayar,İzmir,750.0,47,5.0,Hayır
+K-00221,2025-02-07 11:08:48,İngilizce Konuşma,Dil,Mehmet Kaya,Başlangıç,Telefon,Ankara,750.0,30,,Hayır
+K-00222,2025-04-01 10:15:25,Zaman Yönetimi,Kişisel Gelişim,Zeynep Arslan,Orta,Telefon,İzmir,450.0,11,,Hayır
+K-00223,2025-01-31 08:36:32,Almanca Başlangıç,Dil,Can Öztürk,Başlangıç,Tablet,Ankara,750.0,37,3.2,Hayır
+K-00224,2024-08-10 20:45:24,Almanca Başlangıç,Dil,Zeynep Arslan,Orta,Telefon,Eskişehir,750.0,57,4.5,Hayır
+K-00225,2024-03-29 22:37:41,İş İngilizcesi,Dil,Can Öztürk,Başlangıç,Bilgisayar,Gaziantep,375.0,16,4.4,Hayır
+K-00226,2025-03-28 09:55:30,Python ile Veri Analizi,Yazılım,Elif Şahin,Başlangıç,Bilgisayar,Gaziantep,600.0,78,4.0,Hayır
+K-00227,2024-06-10 10:59:27,Mobil Uygulama Geliştirme,Yazılım,Elif Şahin,Başlangıç,Telefon,Antalya,1200.0,67,4.7,Hayır
+K-00228,2024-12-08 13:15:59,Python ile Otomasyon,Yazılım,Zeynep Arslan,Orta,Telefon,Antalya,1200.0,22,3.6,Hayır
+K-00229,2025-03-12 18:53:00,Fotoğrafçılık,Tasarım,Zeynep Arslan,Başlangıç,Telefon,İzmir,900.0,89,3.9,Hayır
+K-00230,2024-07-17 19:13:32,Arayüz Tasarımı,Tasarım,Can Öztürk,Başlangıç,Bilgisayar,Gaziantep,900.0,96,4.6,Hayır
+K-00231,2024-05-16 22:02:41,Almanca Başlangıç,Dil,Can Öztürk,İleri,Bilgisayar,İzmir,600.0,19,,Hayır
+K-00232,2024-08-31 12:05:41,İş İngilizcesi,Dil,Elif Şahin,Orta,Telefon,Trabzon,600.0,8,4.0,Hayır
+K-00233,2024-04-17 22:03:49,İş İngilizcesi,Dil,Ayşe Demir,Başlangıç,Bilgisayar,Eskişehir,375.0,85,4.1,Hayır
+K-00234,2025-03-15 10:23:54,Python ile Veri Analizi,Yazılım,Ayşe Demir,İleri,Bilgisayar,Gaziantep,960.0,6,4.1,Hayır
+K-00235,2024-09-03 18:10:32,Mobil Uygulama Geliştirme,Yazılım,Zeynep Arslan,Başlangıç,Telefon,Antalya,1200.0,53,4.4,Hayır
+K-00236,2024-12-15 08:02:23,Grafik Tasarım Temelleri,Tasarım,Ayşe Demir,Başlangıç,Bilgisayar,Trabzon,720.0,33,4.2,Hayır
+K-00237,2024-06-26 19:30:50,İş İngilizcesi,Dil,Elif Şahin,İleri,Bilgisayar,Gaziantep,750.0,61,4.2,Hayır
+K-00238,2024-09-12 22:29:45,Fotoğrafçılık,Tasarım,Elif Şahin,Başlangıç,Tablet,Trabzon,900.0,47,,Hayır
+K-00239,2024-08-12 12:53:36,Mobil Uygulama Geliştirme,Yazılım,Mehmet Kaya,Başlangıç,Telefon,Gaziantep,1200.0,68,3.9,Hayır
+K-00240,2024-08-26 18:27:36,Mobil Uygulama Geliştirme,Yazılım,Zeynep Arslan,Orta,Bilgisayar,Bursa,1200.0,14,3.4,Hayır
+K-00241,2024-08-13 17:19:09,Grafik Tasarım Temelleri,Tasarım,Ayşe Demir,İleri,Bilgisayar,İstanbul,720.0,65,,Hayır
+K-00242,2025-01-11 22:19:25,Almanca Başlangıç,Dil,Zeynep Arslan,Başlangıç,Bilgisayar,Eskişehir,750.0,57,4.4,Hayır
+K-00243,2024-05-01 14:39:14,Python ile Veri Analizi,Yazılım,Mehmet Kaya,Orta,Bilgisayar,İstanbul,960.0,0,,Hayır
+K-00244,2024-03-24 12:29:54,Web Geliştirme Temelleri,Yazılım,Zeynep Arslan,Orta,Telefon,Trabzon,960.0,42,4.3,Hayır
+K-00245,2024-06-09 11:21:46,Web Geliştirme Temelleri,Yazılım,Zeynep Arslan,Başlangıç,Bilgisayar,İstanbul,1200.0,6,4.1,Hayır
+K-00246,2024-08-17 09:40:59,Almanca Başlangıç,Dil,Mehmet Kaya,Başlangıç,Bilgisayar,Bursa,750.0,82,3.8,Hayır
+K-00247,2024-09-04 18:28:28,Grafik Tasarım Temelleri,Tasarım,Elif Şahin,Orta,Bilgisayar,İstanbul,900.0,11,,Hayır
+K-00248,2025-02-04 11:52:03,Python ile Otomasyon,Yazılım,Zeynep Arslan,Başlangıç,Bilgisayar,İzmir,600.0,34,,Hayır
+K-00249,2025-03-13 20:59:23,Web Geliştirme Temelleri,Yazılım,Zeynep Arslan,Başlangıç,Bilgisayar,Gaziantep,600.0,21,3.6,Hayır
+K-00250,2024-12-21 19:54:01,Python ile Veri Analizi,Yazılım,Mehmet Kaya,Başlangıç,Tablet,Antalya,1200.0,69,3.9,Hayır
+K-00251,2024-12-18 08:20:19,Python ile Otomasyon,Yazılım,Elif Şahin,Orta,Bilgisayar,Trabzon,1200.0,73,5.0,Hayır
+K-00252,2024-12-24 17:20:48,Mobil Uygulama Geliştirme,Yazılım,Elif Şahin,Başlangıç,Bilgisayar,Antalya,1200.0,44,4.7,Hayır
+K-00253,2025-02-13 19:39:16,Python ile Veri Analizi,Yazılım,Ayşe Demir,Başlangıç,Telefon,Eskişehir,960.0,18,3.7,Hayır
+K-00254,2024-05-19 14:22:49,İş İngilizcesi,Dil,Can Öztürk,Orta,Bilgisayar,Gaziantep,600.0,11,4.6,Hayır
+K-00255,2024-07-01 11:25:56,Python ile Veri Analizi,Yazılım,Zeynep Arslan,Orta,Bilgisayar,Trabzon,1200.0,80,3.8,Hayır
+K-00256,2024-08-30 20:33:06,İş İngilizcesi,Dil,Can Öztürk,İleri,Bilgisayar,Trabzon,375.0,1,4.6,Hayır
+K-00257,2024-03-29 21:01:11,Python ile Veri Analizi,Yazılım,Elif Şahin,İleri,Bilgisayar,Antalya,1200.0,79,4.2,Hayır
+K-00258,2025-02-25 13:27:59,Mobil Uygulama Geliştirme,Yazılım,Can Öztürk,Başlangıç,Tablet,İstanbul,1200.0,72,,Hayır
+K-00259,2024-09-23 20:29:30,Arayüz Tasarımı,Tasarım,Elif Şahin,İleri,Telefon,İstanbul,900.0,90,4.8,Hayır
+K-00260,2024-05-30 22:25:23,Mobil Uygulama Geliştirme,Yazılım,Can Öztürk,Orta,Bilgisayar,Trabzon,960.0,22,3.5,Hayır
+K-00261,2024-03-19 14:22:17,Etkili İletişim,Kişisel Gelişim,Can Öztürk,Başlangıç,Bilgisayar,İzmir,360.0,12,4.2,Hayır
+K-00262,2024-04-25 20:45:37,Almanca Başlangıç,Dil,Ayşe Demir,Başlangıç,Bilgisayar,Eskişehir,750.0,80,,Hayır
+K-00263,2025-03-13 11:16:12,İş İngilizcesi,Dil,Ayşe Demir,Başlangıç,Bilgisayar,İzmir,600.0,6,3.4,Hayır
+K-00264,2025-03-18 08:58:39,Mobil Uygulama Geliştirme,Yazılım,Zeynep Arslan,Başlangıç,Telefon,Ankara,1200.0,78,,Hayır
+K-00265,2024-07-12 20:46:41,Web Geliştirme Temelleri,Yazılım,Ayşe Demir,Başlangıç,Bilgisayar,Antalya,1200.0,53,3.8,Hayır
+K-00266,2025-03-09 16:14:26,Almanca Başlangıç,Dil,Ayşe Demir,Başlangıç,Bilgisayar,Bursa,750.0,89,,Hayır
+K-00267,2024-07-23 17:41:07,Python ile Otomasyon,Yazılım,Ayşe Demir,Orta,Tablet,İstanbul,1200.0,48,,Hayır
+K-00268,2025-02-13 14:59:14,Almanca Başlangıç,Dil,Can Öztürk,İleri,Telefon,Eskişehir,375.0,93,4.5,Hayır
+K-00269,2024-06-01 22:42:55,Arayüz Tasarımı,Tasarım,Zeynep Arslan,Başlangıç,Bilgisayar,Gaziantep,450.0,10,4.0,Hayır
+K-00270,2025-02-20 21:51:07,Grafik Tasarım Temelleri,Tasarım,Mehmet Kaya,Orta,Telefon,Ankara,450.0,55,4.0,Hayır
+K-00271,2024-12-30 14:10:54,Web Geliştirme Temelleri,Yazılım,Zeynep Arslan,Başlangıç,Bilgisayar,Trabzon,1200.0,74,4.3,Hayır
+K-00272,2024-04-30 13:04:45,Mobil Uygulama Geliştirme,Yazılım,Mehmet Kaya,Orta,Bilgisayar,Ankara,600.0,55,5.0,Hayır
+K-00273,2024-08-05 17:17:36,Fotoğrafçılık,Tasarım,Ayşe Demir,Başlangıç,Telefon,Gaziantep,900.0,57,3.1,Hayır
+K-00274,2024-04-13 10:01:30,Grafik Tasarım Temelleri,Tasarım,Zeynep Arslan,Orta,Bilgisayar,Bursa,720.0,1,3.9,Hayır
+K-00275,2024-08-14 22:16:49,Web Geliştirme Temelleri,Yazılım,Mehmet Kaya,Başlangıç,Telefon,Ankara,960.0,100,,Evet
+K-00276,2024-07-22 16:16:41,İş İngilizcesi,Dil,Can Öztürk,Orta,Telefon,Antalya,600.0,38,,Hayır
+K-00277,2024-04-13 14:45:16,Almanca Başlangıç,Dil,Mehmet Kaya,İleri,Bilgisayar,Trabzon,750.0,5,4.1,Hayır
+K-00278,2025-01-16 19:45:18,Mobil Uygulama Geliştirme,Yazılım,Can Öztürk,Orta,Bilgisayar,İstanbul,1200.0,30,4.7,Hayır
+K-00279,2025-01-01 18:20:42,Fotoğrafçılık,Tasarım,Zeynep Arslan,Başlangıç,Telefon,Trabzon,900.0,31,,Hayır
+K-00280,2024-06-14 11:59:40,İş İngilizcesi,Dil,Mehmet Kaya,Orta,Bilgisayar,Trabzon,750.0,37,4.3,Hayır
+K-00281,2025-02-21 18:29:13,Zaman Yönetimi,Kişisel Gelişim,Mehmet Kaya,Başlangıç,Bilgisayar,Trabzon,225.0,60,4.5,Hayır
+K-00282,2025-01-18 18:15:02,Etkili İletişim,Kişisel Gelişim,Ayşe Demir,Başlangıç,Bilgisayar,Eskişehir,360.0,81,,Hayır
+K-00283,2024-06-07 19:11:05,Arayüz Tasarımı,Tasarım,Zeynep Arslan,Orta,Telefon,Gaziantep,900.0,45,3.9,Hayır
+K-00284,2024-09-09 21:01:39,İngilizce Konuşma,Dil,Elif Şahin,Orta,Telefon,Ankara,375.0,48,4.4,Hayır
+K-00285,2024-05-25 12:39:02,Python ile Veri Analizi,Yazılım,Zeynep Arslan,Başlangıç,Bilgisayar,İzmir,1200.0,20,3.6,Hayır
+K-00286,2024-08-19 12:50:52,Etkili İletişim,Kişisel Gelişim,Mehmet Kaya,Başlangıç,Tablet,Antalya,450.0,14,3.1,Hayır
+K-00287,2024-03-23 09:30:26,Python ile Veri Analizi,Yazılım,Ayşe Demir,Orta,Telefon,Ankara,600.0,86,3.9,Hayır
+K-00288,2025-03-18 19:14:30,İş İngilizcesi,Dil,Mehmet Kaya,Başlangıç,Bilgisayar,Trabzon,750.0,86,,Hayır
+K-00289,2024-08-27 10:16:33,İş İngilizcesi,Dil,Ayşe Demir,Başlangıç,Bilgisayar,Ankara,375.0,35,,Hayır
+K-00290,2024-12-09 20:57:48,İngilizce Konuşma,Dil,Elif Şahin,Başlangıç,Bilgisayar,İzmir,750.0,27,3.2,Hayır
+K-00291,2024-03-07 15:38:37,Zaman Yönetimi,Kişisel Gelişim,Ayşe Demir,Orta,Bilgisayar,Trabzon,225.0,22,,Hayır
+K-00292,2024-09-05 16:05:59,Mobil Uygulama Geliştirme,Yazılım,Elif Şahin,Başlangıç,Bilgisayar,Bursa,600.0,85,3.3,Hayır
+K-00293,2024-04-06 09:02:04,Proje Yönetimi,Kişisel Gelişim,Can Öztürk,Orta,Bilgisayar,Gaziantep,450.0,27,3.9,Hayır
+K-00294,2024-09-04 14:22:09,Python ile Veri Analizi,Yazılım,Can Öztürk,Orta,Bilgisayar,İstanbul,1200.0,7,4.1,Hayır
+K-00295,2024-12-13 15:08:56,Almanca Başlangıç,Dil,Zeynep Arslan,Başlangıç,Bilgisayar,Antalya,750.0,38,4.9,Hayır
+K-00296,2025-03-08 14:07:54,Web Geliştirme Temelleri,Yazılım,Can Öztürk,Başlangıç,Bilgisayar,Trabzon,1200.0,65,4.2,Hayır
+K-00297,2024-05-12 14:11:04,Python ile Otomasyon,Yazılım,Elif Şahin,İleri,Bilgisayar,İstanbul,1200.0,23,5.0,Hayır
+K-00298,2024-08-24 10:44:12,İş İngilizcesi,Dil,Zeynep Arslan,Orta,Telefon,İstanbul,375.0,89,5.0,Hayır
+K-00299,2024-09-06 22:41:42,Python ile Veri Analizi,Yazılım,Elif Şahin,Başlangıç,Bilgisayar,İstanbul,1200.0,13,4.6,Hayır
+K-00300,2024-07-04 11:36:07,Almanca Başlangıç,Dil,Can Öztürk,Orta,Bilgisayar,Antalya,750.0,85,3.9,Hayır
+K-00301,2024-06-04 12:44:50,Fotoğrafçılık,Tasarım,Elif Şahin,İleri,Bilgisayar,İstanbul,900.0,43,5.0,Hayır
+K-00302,2024-03-25 10:35:12,Python ile Otomasyon,Yazılım,Ayşe Demir,Başlangıç,Bilgisayar,İzmir,1200.0,84,4.0,Hayır
+K-00303,2025-03-11 14:36:57,Mobil Uygulama Geliştirme,Yazılım,Can Öztürk,Başlangıç,Bilgisayar,İzmir,600.0,29,3.5,Hayır
+K-00304,2024-03-25 20:01:44,Zaman Yönetimi,Kişisel Gelişim,Ayşe Demir,Başlangıç,Telefon,Ankara,450.0,57,,Hayır
+K-00305,2024-11-11 22:29:36,İngilizce Konuşma,Dil,Can Öztürk,Başlangıç,Telefon,İzmir,750.0,20,4.6,Hayır
+K-00306,2024-03-21 16:27:53,İngilizce Konuşma,Dil,Zeynep Arslan,İleri,Telefon,Eskişehir,750.0,31,5.0,Hayır
+K-00307,2025-01-23 15:59:08,Python ile Veri Analizi,Yazılım,Zeynep Arslan,Başlangıç,Tablet,Ankara,1200.0,73,4.1,Hayır
+K-00308,2025-01-15 22:35:34,Etkili İletişim,Kişisel Gelişim,Zeynep Arslan,Orta,Bilgisayar,Eskişehir,450.0,93,,Hayır
+K-00309,2025-03-28 16:15:02,Python ile Otomasyon,Yazılım,Ayşe Demir,Başlangıç,Bilgisayar,İzmir,1200.0,88,4.0,Hayır
+K-00310,2024-11-22 15:31:34,Python ile Veri Analizi,Yazılım,Elif Şahin,Orta,Bilgisayar,Antalya,600.0,82,,Hayır
+K-00311,2025-01-29 18:11:27,Mobil Uygulama Geliştirme,Yazılım,Can Öztürk,Başlangıç,Bilgisayar,Eskişehir,960.0,56,3.5,Hayır
+K-00312,2025-03-10 21:59:30,Web Geliştirme Temelleri,Yazılım,Zeynep Arslan,Başlangıç,Telefon,İstanbul,1200.0,15,4.4,Hayır
+K-00313,2025-01-10 13:05:52,Mobil Uygulama Geliştirme,Yazılım,Zeynep Arslan,Orta,Bilgisayar,Bursa,1200.0,92,4.9,Hayır
+K-00314,2025-02-17 11:54:16,Almanca Başlangıç,Dil,Zeynep Arslan,Başlangıç,Tablet,Bursa,375.0,100,4.2,Evet
+K-00315,2025-02-06 21:32:27,Almanca Başlangıç,Dil,Zeynep Arslan,Orta,Telefon,Antalya,750.0,83,5.0,Hayır
+K-00316,2024-04-24 21:09:30,İş İngilizcesi,Dil,Can Öztürk,Başlangıç,Tablet,Antalya,600.0,47,4.2,Hayır
+K-00317,2024-07-30 15:48:14,İngilizce Konuşma,Dil,Ayşe Demir,İleri,Telefon,Trabzon,600.0,57,4.6,Hayır
+K-00318,2024-05-09 20:16:13,Arayüz Tasarımı,Tasarım,Can Öztürk,Orta,Bilgisayar,Ankara,900.0,6,4.1,Hayır
+K-00319,2024-04-16 14:37:31,Almanca Başlangıç,Dil,Can Öztürk,Başlangıç,Bilgisayar,Bursa,750.0,51,,Hayır
+K-00320,2024-06-18 22:46:56,Mobil Uygulama Geliştirme,Yazılım,Can Öztürk,Orta,Bilgisayar,Gaziantep,1200.0,66,,Hayır
+K-00321,2024-06-01 19:18:03,Python ile Otomasyon,Yazılım,Mehmet Kaya,Orta,Bilgisayar,Eskişehir,960.0,21,4.0,Hayır
+K-00322,2025-01-08 13:27:45,Etkili İletişim,Kişisel Gelişim,Mehmet Kaya,Başlangıç,Telefon,Ankara,450.0,27,4.1,Hayır
+K-00323,2024-04-19 13:46:43,Almanca Başlangıç,Dil,Elif Şahin,Başlangıç,Telefon,İzmir,750.0,71,3.7,Hayır
+K-00324,2025-01-08 12:48:35,Arayüz Tasarımı,Tasarım,Can Öztürk,Orta,Bilgisayar,Ankara,450.0,44,4.7,Hayır
+K-00325,2025-03-19 13:23:29,Zaman Yönetimi,Kişisel Gelişim,Elif Şahin,Orta,Tablet,Trabzon,360.0,3,,Hayır
+K-00326,2024-06-23 10:57:56,Python ile Otomasyon,Yazılım,Ayşe Demir,Orta,Bilgisayar,Ankara,1200.0,23,3.5,Hayır
+K-00327,2025-01-11 10:28:53,İngilizce Konuşma,Dil,Mehmet Kaya,Orta,Tablet,Gaziantep,600.0,45,3.3,Hayır
+K-00328,2024-12-08 17:30:01,Almanca Başlangıç,Dil,Zeynep Arslan,Başlangıç,Bilgisayar,Bursa,750.0,84,3.9,Hayır
+K-00329,2025-03-25 21:19:01,Mobil Uygulama Geliştirme,Yazılım,Elif Şahin,Orta,Telefon,Gaziantep,1200.0,50,3.8,Hayır
+K-00330,2024-09-22 13:06:13,Zaman Yönetimi,Kişisel Gelişim,Mehmet Kaya,Başlangıç,Bilgisayar,Ankara,225.0,30,5.0,Hayır
+K-00331,2024-08-14 14:17:18,Mobil Uygulama Geliştirme,Yazılım,Zeynep Arslan,Başlangıç,Telefon,İstanbul,600.0,45,4.8,Hayır
+K-00332,2025-01-06 12:58:39,İngilizce Konuşma,Dil,Zeynep Arslan,Başlangıç,Bilgisayar,Bursa,750.0,33,5.0,Hayır
+K-00333,2024-08-24 09:35:15,Python ile Otomasyon,Yazılım,Ayşe Demir,Başlangıç,Bilgisayar,Eskişehir,1200.0,66,3.7,Hayır
+K-00334,2025-01-02 15:19:02,Web Geliştirme Temelleri,Yazılım,Elif Şahin,Başlangıç,Telefon,İzmir,1200.0,81,4.8,Hayır
+K-00335,2024-08-13 11:10:09,İş İngilizcesi,Dil,Zeynep Arslan,İleri,Bilgisayar,İstanbul,750.0,9,4.7,Hayır
+K-00336,2024-07-07 17:03:35,Web Geliştirme Temelleri,Yazılım,Can Öztürk,İleri,Bilgisayar,Trabzon,1200.0,10,4.5,Hayır
+K-00337,2024-09-18 12:06:33,Web Geliştirme Temelleri,Yazılım,Ayşe Demir,İleri,Telefon,Ankara,1200.0,50,4.1,Hayır
+K-00338,2024-11-17 12:44:05,Proje Yönetimi,Kişisel Gelişim,Elif Şahin,İleri,Telefon,Gaziantep,450.0,25,3.6,Hayır
+K-00339,2024-06-21 12:53:45,Arayüz Tasarımı,Tasarım,Zeynep Arslan,Orta,Bilgisayar,İstanbul,720.0,91,,Hayır
+K-00340,2024-05-31 09:37:51,Almanca Başlangıç,Dil,Zeynep Arslan,Başlangıç,Telefon,İstanbul,750.0,67,,Hayır
+K-00341,2024-11-06 11:20:36,Web Geliştirme Temelleri,Yazılım,Can Öztürk,Başlangıç,Bilgisayar,Bursa,1200.0,58,4.3,Hayır
+K-00342,2024-11-18 08:59:15,Python ile Otomasyon,Yazılım,Ayşe Demir,İleri,Telefon,Trabzon,1200.0,87,3.3,Hayır
+K-00343,2024-11-22 14:45:01,Grafik Tasarım Temelleri,Tasarım,Can Öztürk,Orta,Telefon,Eskişehir,900.0,32,5.0,Hayır
+K-00344,2024-08-31 13:53:07,Proje Yönetimi,Kişisel Gelişim,Ayşe Demir,Orta,Bilgisayar,İstanbul,360.0,70,,Hayır
+K-00345,2024-10-23 14:20:26,Proje Yönetimi,Kişisel Gelişim,Zeynep Arslan,Başlangıç,Tablet,Bursa,450.0,65,,Hayır
+K-00346,2024-07-24 14:36:44,Python ile Veri Analizi,Yazılım,Mehmet Kaya,Başlangıç,Bilgisayar,Gaziantep,960.0,12,2.9,Hayır
+K-00347,2024-08-16 15:05:27,Python ile Otomasyon,Yazılım,Zeynep Arslan,Orta,Telefon,İzmir,1200.0,34,4.7,Hayır
+K-00348,2024-10-19 17:18:57,Grafik Tasarım Temelleri,Tasarım,Zeynep Arslan,Orta,Bilgisayar,İstanbul,900.0,85,4.3,Hayır
+K-00349,2024-07-31 21:04:18,Arayüz Tasarımı,Tasarım,Elif Şahin,Orta,Telefon,Gaziantep,720.0,4,5.0,Hayır
+K-00350,2024-10-10 21:31:34,Proje Yönetimi,Kişisel Gelişim,Elif Şahin,Başlangıç,Bilgisayar,Antalya,450.0,64,3.3,Hayır
+K-00351,2025-02-14 21:46:37,Mobil Uygulama Geliştirme,Yazılım,Ayşe Demir,Orta,Tablet,Eskişehir,1200.0,48,5.0,Hayır
+K-00352,2024-10-16 09:37:55,İş İngilizcesi,Dil,Ayşe Demir,Başlangıç,Bilgisayar,Bursa,750.0,17,,Hayır
+K-00353,2024-10-03 16:52:54,Arayüz Tasarımı,Tasarım,Zeynep Arslan,Başlangıç,Telefon,Eskişehir,450.0,77,4.0,Hayır
+K-00354,2025-02-20 16:12:35,Python ile Veri Analizi,Yazılım,Elif Şahin,Orta,Bilgisayar,Antalya,1200.0,3,,Hayır
+K-00355,2024-10-03 21:25:39,Etkili İletişim,Kişisel Gelişim,Ayşe Demir,Orta,Tablet,Gaziantep,450.0,2,,Hayır
+K-00356,2024-06-03 11:01:04,Mobil Uygulama Geliştirme,Yazılım,Elif Şahin,Orta,Bilgisayar,İstanbul,960.0,31,,Hayır
+K-00357,2024-03-06 08:37:36,İş İngilizcesi,Dil,Mehmet Kaya,Orta,Bilgisayar,Trabzon,375.0,56,3.4,Hayır
+K-00358,2024-06-06 20:03:15,Mobil Uygulama Geliştirme,Yazılım,Elif Şahin,Başlangıç,Bilgisayar,Trabzon,1200.0,93,3.6,Hayır
+K-00359,2024-12-24 18:11:22,İngilizce Konuşma,Dil,Ayşe Demir,Orta,Bilgisayar,İzmir,375.0,94,,Hayır
+K-00360,2024-03-07 18:39:34,Almanca Başlangıç,Dil,Can Öztürk,Başlangıç,Telefon,Gaziantep,750.0,90,3.5,Hayır
+K-00361,2024-10-17 12:02:22,Grafik Tasarım Temelleri,Tasarım,Mehmet Kaya,Başlangıç,Bilgisayar,Trabzon,900.0,79,3.4,Hayır
+K-00362,2024-12-30 21:01:26,Web Geliştirme Temelleri,Yazılım,Elif Şahin,Başlangıç,Bilgisayar,İzmir,1200.0,76,4.5,Hayır
+K-00363,2024-11-06 10:40:33,İş İngilizcesi,Dil,Zeynep Arslan,Başlangıç,Bilgisayar,Eskişehir,375.0,62,3.8,Hayır
+K-00364,2025-01-20 13:08:37,Mobil Uygulama Geliştirme,Yazılım,Zeynep Arslan,Orta,Bilgisayar,Ankara,600.0,9,3.2,Hayır
+K-00365,2025-02-07 12:18:42,İş İngilizcesi,Dil,Elif Şahin,Orta,Tablet,Ankara,375.0,52,3.4,Hayır
+K-00366,2025-01-12 08:25:04,Grafik Tasarım Temelleri,Tasarım,Mehmet Kaya,Orta,Bilgisayar,Gaziantep,720.0,33,5.0,Hayır
+K-00367,2024-03-09 17:48:09,Etkili İletişim,Kişisel Gelişim,Mehmet Kaya,Başlangıç,Bilgisayar,Ankara,450.0,30,3.4,Hayır
+K-00368,2024-12-26 19:52:03,Python ile Veri Analizi,Yazılım,Zeynep Arslan,Başlangıç,Bilgisayar,Trabzon,600.0,26,4.4,Hayır
+K-00369,2024-05-22 10:20:38,Python ile Otomasyon,Yazılım,Can Öztürk,Orta,Tablet,Eskişehir,1200.0,96,5.0,Hayır
+K-00370,2025-02-14 17:14:29,Mobil Uygulama Geliştirme,Yazılım,Mehmet Kaya,Orta,Tablet,İzmir,960.0,21,4.4,Hayır
+K-00371,2025-02-09 22:46:07,Etkili İletişim,Kişisel Gelişim,Elif Şahin,İleri,Bilgisayar,Antalya,360.0,65,,Hayır
+K-00372,2024-04-07 11:42:54,Python ile Veri Analizi,Yazılım,Can Öztürk,Başlangıç,Bilgisayar,Ankara,600.0,61,4.2,Hayır
+K-00373,2024-12-11 20:46:09,Mobil Uygulama Geliştirme,Yazılım,Mehmet Kaya,Orta,Telefon,Gaziantep,1200.0,67,4.3,Hayır
+K-00374,2024-04-10 09:27:49,İş İngilizcesi,Dil,Zeynep Arslan,Başlangıç,Telefon,Bursa,750.0,8,,Hayır
+K-00375,2025-03-02 10:48:23,İngilizce Konuşma,Dil,Elif Şahin,Başlangıç,Telefon,Trabzon,375.0,21,4.7,Hayır
+K-00376,2025-01-13 15:57:52,Python ile Veri Analizi,Yazılım,Ayşe Demir,Orta,Bilgisayar,İstanbul,1200.0,66,3.7,Hayır
+K-00377,2024-08-08 13:55:47,Fotoğrafçılık,Tasarım,Mehmet Kaya,İleri,Bilgisayar,İzmir,720.0,77,4.7,Hayır
+K-00378,2025-01-08 19:45:33,İngilizce Konuşma,Dil,Can Öztürk,Başlangıç,Telefon,İzmir,600.0,8,,Hayır
+K-00379,2025-01-18 20:56:19,Mobil Uygulama Geliştirme,Yazılım,Can Öztürk,Orta,Bilgisayar,İzmir,1200.0,22,4.5,Hayır
+K-00380,2024-06-05 10:33:32,İş İngilizcesi,Dil,Ayşe Demir,Orta,Telefon,İstanbul,750.0,63,,Hayır
+K-00381,2024-11-23 19:38:35,Mobil Uygulama Geliştirme,Yazılım,Elif Şahin,Orta,Telefon,Trabzon,1200.0,84,,Hayır
+K-00382,2024-12-21 15:25:56,Arayüz Tasarımı,Tasarım,Elif Şahin,Başlangıç,Bilgisayar,Bursa,900.0,28,4.4,Hayır
+K-00383,2024-03-31 14:12:51,Fotoğrafçılık,Tasarım,Can Öztürk,Başlangıç,Bilgisayar,Eskişehir,900.0,54,3.8,Hayır
+K-00384,2025-03-30 20:25:30,Proje Yönetimi,Kişisel Gelişim,Zeynep Arslan,Başlangıç,Bilgisayar,Trabzon,360.0,75,5.0,Hayır
+K-00385,2024-06-20 22:10:32,Etkili İletişim,Kişisel Gelişim,Zeynep Arslan,İleri,Bilgisayar,Ankara,450.0,13,3.9,Hayır
+K-00386,2024-08-17 13:25:00,Arayüz Tasarımı,Tasarım,Can Öztürk,Orta,Tablet,Ankara,900.0,66,3.5,Hayır
+K-00387,2024-10-26 10:30:16,Etkili İletişim,Kişisel Gelişim,Zeynep Arslan,Başlangıç,Bilgisayar,İstanbul,450.0,74,3.7,Hayır
+K-00388,2024-11-25 22:39:24,İş İngilizcesi,Dil,Elif Şahin,Başlangıç,Bilgisayar,Gaziantep,600.0,45,4.1,Hayır
+K-00389,2024-11-09 11:52:36,Grafik Tasarım Temelleri,Tasarım,Ayşe Demir,Başlangıç,Bilgisayar,Bursa,720.0,18,3.4,Hayır
+K-00390,2024-03-22 16:35:08,Proje Yönetimi,Kişisel Gelişim,Elif Şahin,Başlangıç,Bilgisayar,Bursa,450.0,33,,Hayır
+K-00391,2025-02-01 21:59:36,Fotoğrafçılık,Tasarım,Can Öztürk,İleri,Bilgisayar,Eskişehir,450.0,5,4.4,Hayır
+K-00392,2025-01-03 10:16:15,Almanca Başlangıç,Dil,Elif Şahin,Orta,Telefon,İzmir,750.0,62,4.1,Hayır
+K-00393,2024-11-13 19:00:27,Arayüz Tasarımı,Tasarım,Ayşe Demir,Başlangıç,Telefon,İzmir,900.0,14,3.7,Hayır
+K-00394,2024-07-10 17:25:08,Almanca Başlangıç,Dil,Ayşe Demir,Başlangıç,Telefon,Bursa,375.0,48,4.4,Hayır
+K-00395,2024-03-08 11:14:06,Proje Yönetimi,Kişisel Gelişim,Ayşe Demir,Başlangıç,Telefon,Gaziantep,450.0,47,4.5,Hayır
+K-00396,2025-03-31 20:04:24,Etkili İletişim,Kişisel Gelişim,Mehmet Kaya,Başlangıç,Tablet,Gaziantep,450.0,10,4.1,Hayır
+K-00397,2024-05-10 18:13:08,Python ile Veri Analizi,Yazılım,Mehmet Kaya,Orta,Bilgisayar,İstanbul,1200.0,45,3.9,Hayır
+K-00398,2024-09-13 08:04:15,Python ile Veri Analizi,Yazılım,Zeynep Arslan,Başlangıç,Telefon,Antalya,1200.0,65,3.9,Hayır
+K-00399,2025-02-14 11:37:06,Python ile Otomasyon,Yazılım,Zeynep Arslan,Başlangıç,Bilgisayar,Antalya,1200.0,6,4.7,Hayır
+K-00400,2024-09-28 16:01:36,Python ile Veri Analizi,Yazılım,Mehmet Kaya,Başlangıç,Telefon,Eskişehir,1200.0,16,4.9,Hayır
+K-00401,2024-08-25 22:19:01,Fotoğrafçılık,Tasarım,Mehmet Kaya,Orta,Telefon,Trabzon,720.0,41,,Hayır
+K-00402,2024-05-29 08:50:26,İngilizce Konuşma,Dil,Ayşe Demir,Başlangıç,Bilgisayar,Gaziantep,375.0,50,,Hayır
+K-00403,2024-11-27 14:29:06,Almanca Başlangıç,Dil,Zeynep Arslan,Orta,Telefon,Ankara,600.0,36,4.3,Hayır
+K-00404,2024-09-16 20:12:38,Fotoğrafçılık,Tasarım,Zeynep Arslan,İleri,Bilgisayar,Trabzon,720.0,47,,Hayır
+K-00405,2024-06-01 14:30:13,Etkili İletişim,Kişisel Gelişim,Mehmet Kaya,Başlangıç,Tablet,Bursa,450.0,16,,Hayır
+K-00406,2024-07-02 17:47:09,Web Geliştirme Temelleri,Yazılım,Mehmet Kaya,Başlangıç,Bilgisayar,Bursa,960.0,87,4.7,Hayır
+K-00407,2024-10-10 17:16:10,İngilizce Konuşma,Dil,Can Öztürk,İleri,Bilgisayar,İzmir,600.0,46,4.1,Hayır
+K-00408,2024-06-03 11:44:21,Almanca Başlangıç,Dil,Ayşe Demir,İleri,Bilgisayar,Antalya,600.0,79,4.1,Hayır
+K-00409,2024-11-27 15:03:19,İş İngilizcesi,Dil,Can Öztürk,İleri,Bilgisayar,İzmir,750.0,11,4.1,Hayır
+K-00410,2024-08-07 22:40:25,Proje Yönetimi,Kişisel Gelişim,Elif Şahin,Orta,Bilgisayar,İstanbul,450.0,1,,Hayır
+K-00411,2024-12-06 11:08:38,Python ile Veri Analizi,Yazılım,Can Öztürk,İleri,Bilgisayar,Eskişehir,1200.0,8,5.0,Hayır
+K-00412,2024-10-29 11:56:24,Python ile Veri Analizi,Yazılım,Zeynep Arslan,İleri,Tablet,Antalya,1200.0,93,4.5,Hayır
+K-00413,2024-06-28 15:14:39,Proje Yönetimi,Kişisel Gelişim,Ayşe Demir,İleri,Telefon,Eskişehir,450.0,83,4.2,Hayır
+K-00414,2024-05-15 11:06:36,İngilizce Konuşma,Dil,Zeynep Arslan,Başlangıç,Bilgisayar,Antalya,600.0,86,,Hayır
+K-00415,2024-10-25 21:02:27,Web Geliştirme Temelleri,Yazılım,Elif Şahin,Orta,Bilgisayar,Antalya,1200.0,1,5.0,Hayır
+K-00416,2024-05-08 14:47:31,Mobil Uygulama Geliştirme,Yazılım,Elif Şahin,Başlangıç,Bilgisayar,Ankara,1200.0,10,4.7,Hayır
+K-00417,2024-09-29 08:26:16,İngilizce Konuşma,Dil,Ayşe Demir,İleri,Telefon,Gaziantep,750.0,98,4.6,Hayır
+K-00418,2024-10-21 11:14:04,Web Geliştirme Temelleri,Yazılım,Zeynep Arslan,Başlangıç,Bilgisayar,İstanbul,1200.0,60,4.6,Hayır
+K-00419,2024-04-29 14:36:31,Fotoğrafçılık,Tasarım,Elif Şahin,Başlangıç,Telefon,Trabzon,900.0,95,,Hayır
+K-00420,2024-04-09 18:30:00,Python ile Otomasyon,Yazılım,Can Öztürk,Başlangıç,Bilgisayar,İzmir,1200.0,6,3.8,Hayır
+K-00421,2024-07-23 15:55:30,Fotoğrafçılık,Tasarım,Ayşe Demir,Başlangıç,Bilgisayar,Bursa,720.0,77,4.0,Hayır
+K-00422,2024-08-13 08:10:17,Web Geliştirme Temelleri,Yazılım,Elif Şahin,İleri,Bilgisayar,Antalya,600.0,0,4.3,Hayır
+K-00423,2025-03-29 20:35:35,Etkili İletişim,Kişisel Gelişim,Can Öztürk,İleri,Telefon,Trabzon,450.0,87,3.8,Hayır
+K-00424,2024-04-04 15:29:51,Python ile Otomasyon,Yazılım,Zeynep Arslan,Başlangıç,Bilgisayar,Ankara,960.0,39,,Hayır
+K-00425,2024-07-03 22:02:21,Fotoğrafçılık,Tasarım,Elif Şahin,Başlangıç,Tablet,Trabzon,720.0,69,4.0,Hayır
+K-00426,2024-06-07 15:15:06,Mobil Uygulama Geliştirme,Yazılım,Can Öztürk,Başlangıç,Bilgisayar,Ankara,1200.0,45,,Hayır
+K-00427,2024-10-29 09:33:08,Python ile Otomasyon,Yazılım,Ayşe Demir,Orta,Bilgisayar,Gaziantep,1200.0,3,3.9,Hayır
+K-00428,2025-03-13 11:23:35,Almanca Başlangıç,Dil,Mehmet Kaya,Başlangıç,Tablet,Antalya,750.0,86,2.4,Hayır
+K-00429,2024-05-26 11:24:50,İş İngilizcesi,Dil,Ayşe Demir,Başlangıç,Tablet,Bursa,750.0,40,4.3,Hayır
+K-00430,2024-08-26 10:04:35,Web Geliştirme Temelleri,Yazılım,Elif Şahin,Orta,Bilgisayar,Antalya,1200.0,35,3.3,Hayır
+K-00431,2024-12-18 12:19:33,Web Geliştirme Temelleri,Yazılım,Elif Şahin,İleri,Bilgisayar,Eskişehir,1200.0,54,4.6,Hayır
+K-00432,2024-04-26 18:57:15,Web Geliştirme Temelleri,Yazılım,Zeynep Arslan,Başlangıç,Bilgisayar,Ankara,1200.0,29,4.9,Hayır
+K-00433,2025-01-10 09:49:45,İş İngilizcesi,Dil,Elif Şahin,Orta,Tablet,Bursa,600.0,29,4.1,Hayır
+K-00434,2024-06-22 08:07:39,Grafik Tasarım Temelleri,Tasarım,Can Öztürk,İleri,Bilgisayar,İzmir,900.0,8,,Hayır
+K-00435,2024-11-14 19:58:48,Python ile Otomasyon,Yazılım,Can Öztürk,İleri,Bilgisayar,Antalya,1200.0,57,4.6,Hayır
+K-00436,2024-05-15 14:55:10,Web Geliştirme Temelleri,Yazılım,Mehmet Kaya,Orta,Bilgisayar,Gaziantep,1200.0,71,4.5,Hayır
+K-00437,2024-06-22 20:12:21,Proje Yönetimi,Kişisel Gelişim,Zeynep Arslan,Başlangıç,Tablet,Ankara,225.0,67,,Hayır
+K-00438,2024-12-20 13:14:15,Almanca Başlangıç,Dil,Can Öztürk,Başlangıç,Bilgisayar,Ankara,600.0,59,,Hayır
+K-00439,2024-07-01 19:18:18,Web Geliştirme Temelleri,Yazılım,Elif Şahin,Orta,Bilgisayar,İzmir,1200.0,39,3.8,Hayır
+K-00440,2024-12-25 12:41:18,İş İngilizcesi,Dil,Elif Şahin,Başlangıç,Bilgisayar,Antalya,750.0,2,3.4,Hayır
+K-00441,2024-10-03 19:06:53,Web Geliştirme Temelleri,Yazılım,Mehmet Kaya,İleri,Bilgisayar,Bursa,1200.0,18,3.5,Hayır
+K-00442,2025-02-22 17:26:10,Almanca Başlangıç,Dil,Zeynep Arslan,İleri,Bilgisayar,Trabzon,750.0,30,4.0,Hayır
+K-00443,2024-05-11 17:56:09,Python ile Otomasyon,Yazılım,Mehmet Kaya,Orta,Bilgisayar,Antalya,960.0,98,3.9,Hayır
+K-00444,2024-10-11 18:43:44,Mobil Uygulama Geliştirme,Yazılım,Zeynep Arslan,Başlangıç,Telefon,Trabzon,1200.0,64,,Hayır
+K-00445,2024-10-28 22:39:58,Fotoğrafçılık,Tasarım,Elif Şahin,İleri,Bilgisayar,Trabzon,900.0,60,4.4,Hayır
+K-00446,2025-02-08 20:47:52,Zaman Yönetimi,Kişisel Gelişim,Can Öztürk,Başlangıç,Telefon,Ankara,360.0,68,4.8,Hayır
+K-00447,2024-05-29 17:33:17,Python ile Otomasyon,Yazılım,Elif Şahin,Başlangıç,Telefon,İzmir,1200.0,45,4.1,Hayır
+K-00448,2025-01-09 18:50:47,Fotoğrafçılık,Tasarım,Elif Şahin,Başlangıç,Bilgisayar,Gaziantep,450.0,77,3.7,Hayır
+K-00449,2024-03-28 10:17:11,Python ile Otomasyon,Yazılım,Ayşe Demir,Başlangıç,Bilgisayar,İstanbul,1200.0,79,4.0,Hayır
+K-00450,2024-08-25 10:12:41,Web Geliştirme Temelleri,Yazılım,Zeynep Arslan,Orta,Bilgisayar,Antalya,600.0,78,,Hayır
+K-00451,2024-12-06 13:14:15,Arayüz Tasarımı,Tasarım,Zeynep Arslan,Orta,Bilgisayar,Trabzon,450.0,38,4.9,Hayır
+K-00452,2024-08-05 18:48:15,Arayüz Tasarımı,Tasarım,Ayşe Demir,İleri,Bilgisayar,Antalya,450.0,74,4.5,Hayır
+K-00453,2024-12-29 22:39:28,Python ile Veri Analizi,Yazılım,Ayşe Demir,Orta,Bilgisayar,Eskişehir,960.0,2,,Hayır
+K-00454,2024-10-13 08:39:42,Python ile Otomasyon,Yazılım,Mehmet Kaya,Orta,Bilgisayar,Trabzon,1200.0,84,4.0,Hayır
+K-00455,2025-02-27 11:30:38,Grafik Tasarım Temelleri,Tasarım,Ayşe Demir,Orta,Bilgisayar,Eskişehir,720.0,49,4.3,Hayır
+K-00456,2024-12-02 14:05:12,İş İngilizcesi,Dil,Can Öztürk,Başlangıç,Bilgisayar,Eskişehir,750.0,29,,Hayır
+K-00457,2024-09-19 10:32:59,Python ile Veri Analizi,Yazılım,Ayşe Demir,Başlangıç,Telefon,Antalya,960.0,81,4.1,Hayır
+K-00458,2025-01-31 18:59:24,İngilizce Konuşma,Dil,Elif Şahin,Başlangıç,Bilgisayar,Bursa,750.0,28,4.0,Hayır
+K-00459,2024-05-09 20:16:13,Mobil Uygulama Geliştirme,Yazılım,Zeynep Arslan,Başlangıç,Bilgisayar,Bursa,600.0,4,3.5,Hayır
+K-00460,2025-01-29 14:13:07,İş İngilizcesi,Dil,Mehmet Kaya,Başlangıç,Bilgisayar,Eskişehir,750.0,95,,Hayır
+K-00461,2024-08-21 14:42:53,İş İngilizcesi,Dil,Elif Şahin,İleri,Telefon,Eskişehir,600.0,16,,Hayır
+K-00462,2025-03-07 14:40:44,Fotoğrafçılık,Tasarım,Ayşe Demir,Orta,Telefon,Trabzon,720.0,16,3.3,Hayır
+K-00463,2025-01-10 10:57:51,Almanca Başlangıç,Dil,Ayşe Demir,Orta,Bilgisayar,Antalya,750.0,51,3.7,Hayır
+K-00464,2024-05-28 22:10:34,Grafik Tasarım Temelleri,Tasarım,Can Öztürk,Başlangıç,Bilgisayar,İstanbul,900.0,22,4.2,Hayır
+K-00465,2024-08-12 22:31:12,Python ile Otomasyon,Yazılım,Ayşe Demir,Başlangıç,Bilgisayar,Antalya,1200.0,68,4.1,Hayır
+K-00466,2024-04-30 18:04:32,Python ile Otomasyon,Yazılım,Mehmet Kaya,Başlangıç,Bilgisayar,Ankara,1200.0,68,4.0,Hayır
+K-00467,2024-10-01 12:43:34,Fotoğrafçılık,Tasarım,Can Öztürk,Başlangıç,Telefon,Gaziantep,900.0,87,4.1,Hayır
+K-00468,2024-03-24 08:57:01,Almanca Başlangıç,Dil,Can Öztürk,Başlangıç,Telefon,Antalya,600.0,25,5.0,Hayır
+K-00469,2024-11-05 11:29:00,Fotoğrafçılık,Tasarım,Can Öztürk,Başlangıç,Telefon,Bursa,900.0,46,5.0,Hayır
+K-00470,2024-03-12 20:15:33,Almanca Başlangıç,Dil,Elif Şahin,Orta,Bilgisayar,İstanbul,600.0,8,4.6,Hayır
+K-00471,2025-02-18 15:31:05,Mobil Uygulama Geliştirme,Yazılım,Zeynep Arslan,Başlangıç,Bilgisayar,Antalya,1200.0,5,,Hayır
+K-00472,2025-02-23 12:08:34,Proje Yönetimi,Kişisel Gelişim,Elif Şahin,İleri,Bilgisayar,Bursa,450.0,58,3.9,Hayır
+K-00473,2024-10-07 21:01:45,Grafik Tasarım Temelleri,Tasarım,Mehmet Kaya,Orta,Bilgisayar,Eskişehir,450.0,37,4.1,Hayır
+K-00474,2025-01-10 18:37:16,Mobil Uygulama Geliştirme,Yazılım,Zeynep Arslan,Başlangıç,Telefon,Trabzon,1200.0,48,,Hayır
+K-00475,2025-02-16 16:41:13,Grafik Tasarım Temelleri,Tasarım,Mehmet Kaya,İleri,Bilgisayar,Antalya,900.0,67,4.2,Hayır
+K-00476,2024-08-26 16:49:40,Web Geliştirme Temelleri,Yazılım,Mehmet Kaya,Başlangıç,Bilgisayar,Gaziantep,960.0,10,4.8,Hayır
+K-00477,2024-06-01 08:16:32,Web Geliştirme Temelleri,Yazılım,Zeynep Arslan,İleri,Telefon,Ankara,1200.0,92,4.6,Hayır
+K-00478,2024-11-12 11:17:47,İş İngilizcesi,Dil,Can Öztürk,İleri,Tablet,Ankara,375.0,27,5.0,Hayır
+K-00479,2025-01-05 17:32:26,İngilizce Konuşma,Dil,Mehmet Kaya,Orta,Bilgisayar,Bursa,750.0,68,,Hayır
+K-00480,2024-05-19 20:27:18,Almanca Başlangıç,Dil,Elif Şahin,Orta,Telefon,Bursa,750.0,81,3.7,Hayır
+K-00481,2024-07-04 16:16:14,Fotoğrafçılık,Tasarım,Zeynep Arslan,İleri,Telefon,İstanbul,900.0,99,,Hayır
+K-00482,2024-06-08 19:26:55,İngilizce Konuşma,Dil,Can Öztürk,İleri,Bilgisayar,Ankara,600.0,28,4.2,Hayır
+K-00483,2024-12-13 11:40:03,Fotoğrafçılık,Tasarım,Elif Şahin,Başlangıç,Bilgisayar,Trabzon,900.0,86,,Hayır
+K-00484,2024-09-25 18:46:57,Almanca Başlangıç,Dil,Ayşe Demir,İleri,Telefon,Antalya,600.0,93,4.5,Hayır
+K-00485,2025-03-31 20:18:42,Grafik Tasarım Temelleri,Tasarım,Zeynep Arslan,Orta,Telefon,Gaziantep,900.0,20,4.4,Hayır
+K-00486,2024-12-09 12:06:47,Mobil Uygulama Geliştirme,Yazılım,Elif Şahin,Orta,Tablet,Trabzon,1200.0,9,5.0,Hayır
+K-00487,2025-03-04 08:23:06,Zaman Yönetimi,Kişisel Gelişim,Elif Şahin,Orta,Telefon,Ankara,450.0,63,3.6,Hayır
+K-00488,2025-02-09 13:33:53,Mobil Uygulama Geliştirme,Yazılım,Can Öztürk,Başlangıç,Bilgisayar,İstanbul,1200.0,75,5.0,Hayır
+K-00489,2025-03-25 22:15:05,Web Geliştirme Temelleri,Yazılım,Zeynep Arslan,İleri,Telefon,Ankara,600.0,72,4.2,Hayır
+K-00490,2024-11-04 08:47:41,Arayüz Tasarımı,Tasarım,Can Öztürk,Başlangıç,Bilgisayar,Eskişehir,900.0,73,3.6,Hayır
+K-00491,2025-02-14 11:16:01,Python ile Otomasyon,Yazılım,Zeynep Arslan,Başlangıç,Telefon,Antalya,960.0,4,4.8,Hayır
+K-00492,2024-11-24 18:54:28,Arayüz Tasarımı,Tasarım,Can Öztürk,İleri,Telefon,Bursa,900.0,3,5.0,Hayır
+K-00493,2024-04-20 15:56:46,Python ile Otomasyon,Yazılım,Mehmet Kaya,Başlangıç,Bilgisayar,Bursa,1200.0,40,3.9,Hayır
+K-00494,2024-12-26 18:15:11,Proje Yönetimi,Kişisel Gelişim,Can Öztürk,Başlangıç,Tablet,Trabzon,450.0,23,4.4,Hayır
+K-00495,2025-02-19 18:22:58,İş İngilizcesi,Dil,Mehmet Kaya,İleri,Bilgisayar,Ankara,750.0,70,2.9,Hayır
+K-00496,2024-09-26 14:13:04,İş İngilizcesi,Dil,Mehmet Kaya,Orta,Bilgisayar,Gaziantep,750.0,55,,Hayır
+K-00497,2025-02-27 20:17:20,Python ile Veri Analizi,Yazılım,Elif Şahin,Başlangıç,Bilgisayar,Antalya,960.0,45,4.3,Hayır
+K-00498,2024-08-31 16:51:36,Fotoğrafçılık,Tasarım,Zeynep Arslan,Başlangıç,Telefon,Gaziantep,900.0,22,3.4,Hayır
+K-00499,2024-12-31 19:33:00,Etkili İletişim,Kişisel Gelişim,Mehmet Kaya,Başlangıç,Telefon,Trabzon,450.0,80,,Hayır
+K-00500,2025-03-03 16:33:15,Mobil Uygulama Geliştirme,Yazılım,Ayşe Demir,Başlangıç,Tablet,Antalya,600.0,88,3.3,Hayır
+K-00501,2024-08-03 20:15:00,Web Geliştirme Temelleri,Yazılım,Elif Şahin,Başlangıç,Telefon,Gaziantep,1200.0,98,3.2,Hayır
+K-00502,2024-08-25 14:26:09,Python ile Otomasyon,Yazılım,Mehmet Kaya,Başlangıç,Bilgisayar,Eskişehir,1200.0,35,4.3,Hayır
+K-00503,2024-04-06 15:08:32,Zaman Yönetimi,Kişisel Gelişim,Mehmet Kaya,Orta,Telefon,İstanbul,450.0,57,3.2,Hayır
+K-00504,2024-07-23 14:50:05,İngilizce Konuşma,Dil,Zeynep Arslan,Başlangıç,Bilgisayar,Eskişehir,750.0,9,3.4,Hayır
+K-00505,2024-11-04 12:47:42,Python ile Otomasyon,Yazılım,Ayşe Demir,Başlangıç,Bilgisayar,Bursa,1200.0,0,4.3,Hayır
+K-00506,2024-07-27 16:16:06,İngilizce Konuşma,Dil,Ayşe Demir,Orta,Bilgisayar,Eskişehir,750.0,18,,Hayır
+K-00507,2024-03-01 09:09:44,Web Geliştirme Temelleri,Yazılım,Mehmet Kaya,İleri,Bilgisayar,İstanbul,960.0,74,4.4,Hayır
+K-00508,2025-03-26 22:27:02,İngilizce Konuşma,Dil,Mehmet Kaya,Başlangıç,Bilgisayar,Antalya,750.0,30,4.0,Hayır
+K-00509,2025-03-25 14:32:47,Fotoğrafçılık,Tasarım,Elif Şahin,Orta,Bilgisayar,Trabzon,720.0,43,,Hayır
+K-00510,2025-02-28 09:53:05,Etkili İletişim,Kişisel Gelişim,Ayşe Demir,Başlangıç,Telefon,Gaziantep,450.0,5,3.5,Hayır
+K-00511,2024-03-14 17:00:35,Mobil Uygulama Geliştirme,Yazılım,Can Öztürk,Orta,Telefon,Eskişehir,1200.0,95,3.9,Hayır
+K-00512,2025-03-12 11:36:19,Grafik Tasarım Temelleri,Tasarım,Elif Şahin,Başlangıç,Telefon,Trabzon,900.0,92,4.3,Hayır
+K-00513,2024-03-15 19:18:21,Mobil Uygulama Geliştirme,Yazılım,Ayşe Demir,Orta,Bilgisayar,Ankara,1200.0,63,4.0,Hayır
+K-00514,2025-01-22 15:39:03,Python ile Veri Analizi,Yazılım,Ayşe Demir,Başlangıç,Telefon,Trabzon,1200.0,67,,Hayır
+K-00515,2025-02-18 21:46:40,Mobil Uygulama Geliştirme,Yazılım,Can Öztürk,Başlangıç,Bilgisayar,Bursa,960.0,21,4.4,Hayır
+K-00516,2024-06-03 10:19:28,Almanca Başlangıç,Dil,Zeynep Arslan,Başlangıç,Bilgisayar,Eskişehir,600.0,14,4.1,Hayır
+K-00517,2024-05-16 16:48:52,Almanca Başlangıç,Dil,Zeynep Arslan,Orta,Telefon,Trabzon,750.0,63,4.1,Hayır
+K-00518,2024-04-14 08:52:29,İngilizce Konuşma,Dil,Zeynep Arslan,İleri,Bilgisayar,İzmir,600.0,63,4.7,Hayır
+K-00519,2025-04-04 14:42:10,Fotoğrafçılık,Tasarım,Ayşe Demir,Başlangıç,Bilgisayar,Eskişehir,450.0,15,3.9,Hayır
+K-00520,2024-10-25 18:16:31,İş İngilizcesi,Dil,Ayşe Demir,İleri,Bilgisayar,Eskişehir,750.0,12,4.3,Hayır
+K-00521,2025-01-20 10:07:52,Python ile Veri Analizi,Yazılım,Zeynep Arslan,Başlangıç,Bilgisayar,İstanbul,1200.0,16,4.2,Hayır
+K-00522,2024-10-18 10:03:03,Etkili İletişim,Kişisel Gelişim,Can Öztürk,Orta,Telefon,Eskişehir,450.0,14,,Hayır
+K-00523,2024-04-08 12:31:18,Almanca Başlangıç,Dil,Mehmet Kaya,İleri,Bilgisayar,Trabzon,600.0,36,4.0,Hayır
+K-00524,2024-05-20 11:53:08,Python ile Otomasyon,Yazılım,Elif Şahin,Başlangıç,Bilgisayar,Trabzon,1200.0,68,,Hayır
+K-00525,2025-02-11 11:03:31,Arayüz Tasarımı,Tasarım,Zeynep Arslan,Başlangıç,Bilgisayar,Bursa,900.0,32,3.7,Hayır
+K-00526,2025-02-22 13:00:01,Proje Yönetimi,Kişisel Gelişim,Can Öztürk,Orta,Tablet,Trabzon,360.0,64,3.0,Hayır
+K-00527,2024-04-30 17:10:46,İş İngilizcesi,Dil,Ayşe Demir,Orta,Bilgisayar,İstanbul,375.0,44,,Hayır
+K-00528,2024-09-20 20:04:50,İş İngilizcesi,Dil,Ayşe Demir,Başlangıç,Telefon,Trabzon,600.0,13,4.4,Hayır
+K-00529,2024-09-14 21:33:20,Mobil Uygulama Geliştirme,Yazılım,Zeynep Arslan,Başlangıç,Telefon,Gaziantep,960.0,63,4.2,Hayır
+K-00530,2024-06-02 13:26:16,Arayüz Tasarımı,Tasarım,Mehmet Kaya,Başlangıç,Telefon,Eskişehir,900.0,75,3.5,Hayır
+K-00531,2024-03-11 13:28:59,Web Geliştirme Temelleri,Yazılım,Ayşe Demir,Başlangıç,Bilgisayar,İzmir,600.0,80,4.8,Hayır
+K-00532,2024-03-27 21:49:40,Python ile Veri Analizi,Yazılım,Elif Şahin,Başlangıç,Bilgisayar,Bursa,1200.0,65,4.2,Hayır
+K-00533,2025-02-09 10:03:43,Etkili İletişim,Kişisel Gelişim,Elif Şahin,Orta,Telefon,Bursa,450.0,8,3.8,Hayır
+K-00534,2024-11-05 15:54:09,Web Geliştirme Temelleri,Yazılım,Can Öztürk,İleri,Bilgisayar,Ankara,1200.0,69,4.6,Hayır
+K-00535,2024-11-16 22:27:16,Mobil Uygulama Geliştirme,Yazılım,Ayşe Demir,İleri,Bilgisayar,Ankara,1200.0,37,4.1,Hayır
+K-00536,2025-02-07 19:07:56,İş İngilizcesi,Dil,Mehmet Kaya,Başlangıç,Tablet,Trabzon,375.0,28,,Hayır
+K-00537,2024-09-02 12:22:22,Fotoğrafçılık,Tasarım,Zeynep Arslan,Orta,Telefon,Ankara,900.0,48,4.6,Hayır
+K-00538,2024-04-02 19:02:33,Web Geliştirme Temelleri,Yazılım,Mehmet Kaya,Başlangıç,Bilgisayar,Ankara,1200.0,37,4.3,Hayır
+K-00539,2024-06-13 12:30:06,Etkili İletişim,Kişisel Gelişim,Zeynep Arslan,Başlangıç,Telefon,Trabzon,225.0,8,4.3,Hayır
+K-00540,2025-01-21 19:17:58,Python ile Otomasyon,Yazılım,Zeynep Arslan,Başlangıç,Tablet,Gaziantep,1200.0,12,,Hayır
+K-00541,2024-12-13 14:00:14,Python ile Veri Analizi,Yazılım,Ayşe Demir,Orta,Bilgisayar,Gaziantep,1200.0,99,4.2,Hayır
+K-00542,2024-11-06 10:53:40,Python ile Veri Analizi,Yazılım,Mehmet Kaya,Başlangıç,Bilgisayar,İstanbul,1200.0,65,3.1,Hayır
+K-00543,2024-11-26 20:01:27,İngilizce Konuşma,Dil,Mehmet Kaya,İleri,Bilgisayar,İstanbul,750.0,79,2.8,Hayır
+K-00544,2024-07-15 13:53:04,Web Geliştirme Temelleri,Yazılım,Can Öztürk,Başlangıç,Telefon,Bursa,600.0,70,4.4,Hayır
+K-00545,2024-08-28 18:11:19,Python ile Otomasyon,Yazılım,Mehmet Kaya,İleri,Bilgisayar,Antalya,1200.0,3,4.4,Hayır
+K-00546,2024-09-22 22:22:33,Proje Yönetimi,Kişisel Gelişim,Ayşe Demir,Başlangıç,Telefon,İzmir,450.0,91,4.6,Hayır
+K-00547,2024-05-31 12:32:12,Web Geliştirme Temelleri,Yazılım,Zeynep Arslan,Orta,Telefon,İzmir,1200.0,51,3.8,Hayır
+K-00548,2024-11-19 15:34:29,Python ile Otomasyon,Yazılım,Ayşe Demir,Orta,Tablet,İstanbul,1200.0,59,3.4,Hayır
+K-00549,2025-03-29 22:46:14,Fotoğrafçılık,Tasarım,Zeynep Arslan,Başlangıç,Bilgisayar,Antalya,900.0,38,3.3,Hayır
+K-00550,2024-03-26 16:31:18,Mobil Uygulama Geliştirme,Yazılım,Ayşe Demir,Başlangıç,Telefon,Gaziantep,1200.0,76,,Hayır
+K-00551,2024-03-07 17:08:20,Proje Yönetimi,Kişisel Gelişim,Mehmet Kaya,Orta,Bilgisayar,Bursa,450.0,47,,Hayır
+K-00552,2024-10-13 08:13:29,Web Geliştirme Temelleri,Yazılım,Zeynep Arslan,İleri,Bilgisayar,Bursa,1200.0,96,,Hayır
+K-00553,2024-06-11 14:26:20,Python ile Veri Analizi,Yazılım,Can Öztürk,Başlangıç,Telefon,Antalya,1200.0,39,,Hayır
+K-00554,2025-04-01 09:49:33,Arayüz Tasarımı,Tasarım,Zeynep Arslan,Başlangıç,Bilgisayar,Trabzon,900.0,88,4.5,Hayır
+K-00555,2024-04-16 12:57:02,Web Geliştirme Temelleri,Yazılım,Mehmet Kaya,Başlangıç,Bilgisayar,Trabzon,1200.0,90,4.2,Hayır
+K-00556,2024-03-11 15:00:32,Web Geliştirme Temelleri,Yazılım,Mehmet Kaya,Orta,Bilgisayar,İzmir,1200.0,38,3.8,Hayır
+K-00557,2024-09-03 22:10:30,Mobil Uygulama Geliştirme,Yazılım,Zeynep Arslan,Orta,Bilgisayar,Ankara,960.0,45,4.6,Hayır
+K-00558,2025-01-03 09:47:23,Web Geliştirme Temelleri,Yazılım,Mehmet Kaya,Başlangıç,Tablet,Eskişehir,1200.0,84,3.8,Hayır
+K-00559,2025-03-02 15:20:48,Mobil Uygulama Geliştirme,Yazılım,Elif Şahin,Orta,Bilgisayar,İzmir,1200.0,75,,Hayır
+K-00560,2024-03-29 15:03:11,Python ile Otomasyon,Yazılım,Ayşe Demir,Orta,Bilgisayar,Bursa,1200.0,52,4.2,Hayır
+K-00561,2025-03-31 20:16:09,İş İngilizcesi,Dil,Mehmet Kaya,Orta,Bilgisayar,Gaziantep,750.0,6,3.9,Hayır
+K-00562,2025-02-23 19:13:03,Python ile Otomasyon,Yazılım,Ayşe Demir,İleri,Bilgisayar,İzmir,1200.0,56,3.2,Hayır
+K-00563,2024-09-01 08:16:00,Python ile Veri Analizi,Yazılım,Ayşe Demir,Başlangıç,Bilgisayar,Gaziantep,1200.0,43,,Hayır
+K-00564,2025-01-03 09:32:55,Zaman Yönetimi,Kişisel Gelişim,Mehmet Kaya,Başlangıç,Bilgisayar,Bursa,450.0,27,3.5,Hayır
+K-00565,2025-03-29 11:36:21,İş İngilizcesi,Dil,Can Öztürk,Orta,Telefon,Ankara,600.0,2,,Hayır
+K-00566,2025-04-01 10:44:05,Zaman Yönetimi,Kişisel Gelişim,Ayşe Demir,Başlangıç,Bilgisayar,Eskişehir,450.0,21,,Hayır
+K-00567,2024-09-06 10:06:29,Fotoğrafçılık,Tasarım,Ayşe Demir,İleri,Bilgisayar,Trabzon,900.0,62,4.2,Hayır
+K-00568,2024-05-25 22:08:59,Web Geliştirme Temelleri,Yazılım,Zeynep Arslan,Orta,Bilgisayar,Gaziantep,1200.0,34,4.2,Hayır
+K-00569,2025-02-04 18:24:02,Fotoğrafçılık,Tasarım,Ayşe Demir,Orta,Telefon,Ankara,720.0,64,4.2,Hayır
+K-00570,2025-04-02 21:00:28,Web Geliştirme Temelleri,Yazılım,Can Öztürk,Başlangıç,Telefon,Eskişehir,1200.0,54,3.7,Hayır
+K-00571,2024-06-14 15:45:17,Python ile Veri Analizi,Yazılım,Zeynep Arslan,Orta,Telefon,Eskişehir,1200.0,40,5.0,Hayır
+K-00572,2024-12-08 18:03:58,Mobil Uygulama Geliştirme,Yazılım,Elif Şahin,Başlangıç,Bilgisayar,Antalya,600.0,72,4.5,Hayır
+K-00573,2025-02-23 14:24:03,Proje Yönetimi,Kişisel Gelişim,Ayşe Demir,Orta,Telefon,Gaziantep,360.0,82,4.9,Hayır
+K-00574,2024-07-31 14:16:39,Python ile Veri Analizi,Yazılım,Can Öztürk,İleri,Bilgisayar,Antalya,1200.0,20,4.2,Hayır
+K-00575,2024-08-19 19:16:00,Fotoğrafçılık,Tasarım,Ayşe Demir,Başlangıç,Telefon,Eskişehir,720.0,31,5.0,Hayır
+K-00576,2024-05-11 11:35:26,İngilizce Konuşma,Dil,Mehmet Kaya,Başlangıç,Bilgisayar,Antalya,375.0,93,3.5,Hayır
+K-00577,2024-11-17 18:19:35,Python ile Veri Analizi,Yazılım,Elif Şahin,Başlangıç,Telefon,İstanbul,1200.0,17,,Hayır
+K-00578,2024-11-07 21:30:06,Python ile Otomasyon,Yazılım,Elif Şahin,Orta,Tablet,Ankara,1200.0,56,3.7,Hayır
+K-00579,2025-01-13 18:26:36,Almanca Başlangıç,Dil,Can Öztürk,Orta,Bilgisayar,İzmir,750.0,15,,Hayır
+K-00580,2025-01-18 09:19:01,Almanca Başlangıç,Dil,Ayşe Demir,Başlangıç,Bilgisayar,İstanbul,600.0,25,3.7,Hayır
+K-00581,2024-09-29 18:46:14,Web Geliştirme Temelleri,Yazılım,Can Öztürk,Başlangıç,Tablet,Gaziantep,960.0,98,4.4,Hayır
+K-00582,2024-09-30 14:08:20,İş İngilizcesi,Dil,Ayşe Demir,Başlangıç,Bilgisayar,İzmir,750.0,26,,Hayır
+K-00583,2024-11-26 13:48:26,Arayüz Tasarımı,Tasarım,Can Öztürk,İleri,Bilgisayar,Trabzon,900.0,34,4.3,Hayır
+K-00584,2025-01-02 19:35:05,Web Geliştirme Temelleri,Yazılım,Elif Şahin,İleri,Bilgisayar,Gaziantep,1200.0,51,3.9,Hayır
+K-00585,2025-03-31 12:28:10,Arayüz Tasarımı,Tasarım,Can Öztürk,Orta,Telefon,İstanbul,900.0,19,,Hayır
+K-00586,2024-04-08 12:38:31,Proje Yönetimi,Kişisel Gelişim,Can Öztürk,Orta,Bilgisayar,Eskişehir,360.0,44,4.3,Hayır
+K-00587,2025-03-14 12:07:19,Almanca Başlangıç,Dil,Ayşe Demir,Başlangıç,Tablet,Trabzon,750.0,74,,Hayır
+K-00588,2024-03-11 10:05:31,Fotoğrafçılık,Tasarım,Ayşe Demir,Başlangıç,Bilgisayar,İstanbul,720.0,54,,Hayır
+K-00589,2025-01-16 14:58:47,İngilizce Konuşma,Dil,Can Öztürk,Orta,Tablet,İzmir,375.0,56,3.8,Hayır
+K-00590,2024-06-15 09:00:28,Proje Yönetimi,Kişisel Gelişim,Elif Şahin,Orta,Bilgisayar,Gaziantep,450.0,38,4.9,Hayır
+K-00591,2025-02-01 19:11:19,Python ile Otomasyon,Yazılım,Mehmet Kaya,Başlangıç,Telefon,Trabzon,1200.0,36,3.7,Hayır
+K-00592,2024-07-31 13:28:14,Mobil Uygulama Geliştirme,Yazılım,Elif Şahin,Başlangıç,Bilgisayar,İstanbul,1200.0,75,5.0,Hayır
+K-00593,2025-01-25 19:41:28,Proje Yönetimi,Kişisel Gelişim,Zeynep Arslan,Başlangıç,Telefon,Antalya,450.0,59,4.2,Hayır
+K-00594,2024-03-04 12:17:22,Almanca Başlangıç,Dil,Mehmet Kaya,Başlangıç,Telefon,Ankara,750.0,59,3.9,Hayır
+K-00595,2025-01-01 20:44:16,Mobil Uygulama Geliştirme,Yazılım,Can Öztürk,Orta,Tablet,İstanbul,960.0,67,4.3,Hayır
+K-00596,2024-10-17 11:51:10,Grafik Tasarım Temelleri,Tasarım,Ayşe Demir,Başlangıç,Bilgisayar,Antalya,900.0,84,4.2,Hayır
+K-00597,2024-08-18 20:52:52,Web Geliştirme Temelleri,Yazılım,Zeynep Arslan,Orta,Bilgisayar,İstanbul,1200.0,32,,Hayır
+K-00598,2024-05-24 16:20:22,Proje Yönetimi,Kişisel Gelişim,Zeynep Arslan,Başlangıç,Bilgisayar,Gaziantep,225.0,23,,Hayır
+K-00599,2025-04-03 11:47:14,Python ile Veri Analizi,Yazılım,Mehmet Kaya,Orta,Bilgisayar,İstanbul,600.0,15,3.7,Hayır
+K-00600,2025-01-04 08:25:08,Mobil Uygulama Geliştirme,Yazılım,Can Öztürk,Başlangıç,Telefon,Trabzon,1200.0,22,5.0,Hayır
+K-00601,2025-01-12 19:26:47,Python ile Veri Analizi,Yazılım,Ayşe Demir,Başlangıç,Bilgisayar,Eskişehir,960.0,65,,Hayır
+K-00602,2024-08-15 20:13:27,Zaman Yönetimi,Kişisel Gelişim,Mehmet Kaya,İleri,Bilgisayar,İzmir,450.0,47,3.4,Hayır
+K-00603,2025-01-02 21:59:33,Fotoğrafçılık,Tasarım,Mehmet Kaya,Başlangıç,Bilgisayar,Gaziantep,900.0,97,,Hayır
+K-00604,2024-06-25 11:21:52,Python ile Veri Analizi,Yazılım,Zeynep Arslan,Başlangıç,Bilgisayar,İzmir,1200.0,13,3.6,Hayır
+K-00605,2024-03-12 20:37:11,Python ile Otomasyon,Yazılım,Ayşe Demir,İleri,Telefon,Gaziantep,1200.0,2,3.8,Hayır
+K-00606,2025-03-14 10:42:58,Zaman Yönetimi,Kişisel Gelişim,Can Öztürk,Orta,Bilgisayar,Trabzon,450.0,73,,Hayır
+K-00607,2024-09-05 22:54:34,Mobil Uygulama Geliştirme,Yazılım,Elif Şahin,Orta,Bilgisayar,Trabzon,960.0,5,3.5,Hayır
+K-00608,2024-12-18 14:13:52,Proje Yönetimi,Kişisel Gelişim,Mehmet Kaya,Başlangıç,Bilgisayar,İzmir,450.0,64,4.7,Hayır
+K-00609,2024-12-25 14:41:06,Almanca Başlangıç,Dil,Zeynep Arslan,Orta,Telefon,Bursa,750.0,24,5.0,Hayır
+K-00610,2024-11-29 18:38:16,Grafik Tasarım Temelleri,Tasarım,Ayşe Demir,İleri,Bilgisayar,Bursa,900.0,88,4.1,Hayır
+K-00611,2024-06-08 08:50:05,Python ile Veri Analizi,Yazılım,Mehmet Kaya,Başlangıç,Bilgisayar,Antalya,1200.0,23,4.0,Hayır
+K-00612,2024-12-25 21:17:13,Almanca Başlangıç,Dil,Ayşe Demir,Orta,Tablet,Bursa,750.0,10,4.0,Hayır
+K-00613,2024-08-24 09:13:27,Mobil Uygulama Geliştirme,Yazılım,Elif Şahin,Başlangıç,Tablet,Bursa,1200.0,66,4.4,Hayır
+K-00614,2024-04-25 22:32:34,Proje Yönetimi,Kişisel Gelişim,Mehmet Kaya,Başlangıç,Bilgisayar,İstanbul,450.0,52,4.3,Hayır
+K-00615,2024-03-14 08:50:12,Proje Yönetimi,Kişisel Gelişim,Elif Şahin,Orta,Bilgisayar,Antalya,225.0,46,3.8,Hayır
+K-00616,2024-08-19 22:54:18,Python ile Otomasyon,Yazılım,Zeynep Arslan,Başlangıç,Telefon,Gaziantep,1200.0,26,,Hayır
+K-00617,2024-07-05 21:35:27,Python ile Veri Analizi,Yazılım,Can Öztürk,Orta,Bilgisayar,Ankara,960.0,88,3.9,Hayır
+K-00618,2024-12-08 20:50:55,Web Geliştirme Temelleri,Yazılım,Elif Şahin,İleri,Bilgisayar,Trabzon,600.0,74,,Hayır
+K-00619,2024-07-10 10:01:46,İngilizce Konuşma,Dil,Ayşe Demir,Başlangıç,Telefon,İstanbul,750.0,78,3.4,Hayır
+K-00620,2024-05-21 12:00:22,Web Geliştirme Temelleri,Yazılım,Zeynep Arslan,Başlangıç,Telefon,Bursa,1200.0,80,5.0,Hayır
+K-00621,2025-03-01 12:21:50,İş İngilizcesi,Dil,Elif Şahin,Başlangıç,Telefon,Trabzon,750.0,48,3.4,Hayır
+K-00622,2024-09-14 22:03:46,Arayüz Tasarımı,Tasarım,Mehmet Kaya,İleri,Telefon,Eskişehir,900.0,94,3.7,Hayır
+K-00623,2024-12-19 22:36:11,Mobil Uygulama Geliştirme,Yazılım,Zeynep Arslan,Orta,Bilgisayar,İstanbul,600.0,44,3.8,Hayır
+K-00624,2024-10-15 10:18:13,İngilizce Konuşma,Dil,Mehmet Kaya,Başlangıç,Telefon,İzmir,750.0,66,3.2,Hayır
+K-00625,2024-10-28 21:00:14,Python ile Veri Analizi,Yazılım,Ayşe Demir,Orta,Tablet,Ankara,1200.0,79,,Hayır
+K-00626,2025-03-08 11:36:56,Zaman Yönetimi,Kişisel Gelişim,Elif Şahin,Orta,Bilgisayar,Trabzon,450.0,38,3.1,Hayır
+K-00627,2024-05-23 21:15:40,Almanca Başlangıç,Dil,Zeynep Arslan,Orta,Telefon,Eskişehir,600.0,99,4.1,Hayır
+K-00628,2025-01-09 08:52:22,Fotoğrafçılık,Tasarım,Ayşe Demir,Başlangıç,Bilgisayar,Gaziantep,720.0,30,3.7,Hayır
+K-00629,2024-09-01 18:58:37,Python ile Otomasyon,Yazılım,Elif Şahin,Başlangıç,Tablet,Trabzon,1200.0,78,5.0,Hayır
+K-00630,2024-06-20 18:30:35,Arayüz Tasarımı,Tasarım,Zeynep Arslan,İleri,Telefon,Trabzon,450.0,43,4.7,Hayır
+K-00631,2024-04-09 12:18:30,Python ile Otomasyon,Yazılım,Ayşe Demir,Başlangıç,Bilgisayar,Eskişehir,1200.0,71,3.5,Hayır
+K-00632,2024-07-22 14:22:50,İngilizce Konuşma,Dil,Zeynep Arslan,Başlangıç,Bilgisayar,Gaziantep,750.0,77,4.0,Hayır
+K-00633,2024-10-09 10:35:56,Arayüz Tasarımı,Tasarım,Mehmet Kaya,Başlangıç,Bilgisayar,Eskişehir,900.0,11,3.9,Hayır
+K-00634,2024-04-11 18:34:59,Python ile Otomasyon,Yazılım,Ayşe Demir,Orta,Bilgisayar,Eskişehir,1200.0,26,4.8,Hayır
+K-00635,2024-10-05 11:14:26,Almanca Başlangıç,Dil,Can Öztürk,Başlangıç,Bilgisayar,Gaziantep,750.0,44,,Hayır
+K-00636,2025-03-05 20:56:07,Zaman Yönetimi,Kişisel Gelişim,Mehmet Kaya,Orta,Bilgisayar,Bursa,450.0,85,4.6,Hayır
+K-00637,2024-07-14 21:59:46,Web Geliştirme Temelleri,Yazılım,Elif Şahin,Başlangıç,Bilgisayar,İzmir,960.0,51,4.4,Hayır
+K-00638,2024-03-07 19:18:55,Etkili İletişim,Kişisel Gelişim,Can Öztürk,Orta,Bilgisayar,Eskişehir,225.0,37,4.4,Hayır
+K-00639,2024-09-10 16:25:34,Web Geliştirme Temelleri,Yazılım,Zeynep Arslan,Başlangıç,Tablet,İstanbul,1200.0,0,,Hayır
+K-00640,2024-03-30 17:06:36,Web Geliştirme Temelleri,Yazılım,Can Öztürk,Başlangıç,Telefon,Eskişehir,1200.0,84,3.6,Hayır
+K-00641,2024-08-04 14:45:43,İş İngilizcesi,Dil,Elif Şahin,Başlangıç,Tablet,Antalya,750.0,14,3.9,Hayır
+K-00642,2024-11-17 18:13:22,Fotoğrafçılık,Tasarım,Mehmet Kaya,Orta,Bilgisayar,İzmir,900.0,88,,Hayır
+K-00643,2024-04-12 12:27:49,Python ile Otomasyon,Yazılım,Zeynep Arslan,Başlangıç,Bilgisayar,Trabzon,1200.0,73,5.0,Hayır
+K-00644,2024-05-16 19:34:16,Web Geliştirme Temelleri,Yazılım,Mehmet Kaya,Başlangıç,Telefon,Bursa,1200.0,42,4.0,Hayır
+K-00645,2024-10-04 13:33:54,Mobil Uygulama Geliştirme,Yazılım,Elif Şahin,Orta,Bilgisayar,İzmir,600.0,89,,Hayır
+K-00646,2025-02-01 19:26:54,Fotoğrafçılık,Tasarım,Elif Şahin,Başlangıç,Bilgisayar,İstanbul,900.0,48,3.7,Hayır
+K-00647,2024-05-24 11:30:41,Grafik Tasarım Temelleri,Tasarım,Mehmet Kaya,İleri,Bilgisayar,Trabzon,900.0,10,,Hayır
+K-00648,2025-01-11 17:25:40,Mobil Uygulama Geliştirme,Yazılım,Elif Şahin,Başlangıç,Telefon,Bursa,1200.0,15,,Hayır
+K-00649,2024-09-04 17:30:18,Etkili İletişim,Kişisel Gelişim,Can Öztürk,Başlangıç,Tablet,İzmir,450.0,72,,Hayır
+K-00650,2024-06-28 21:39:10,Grafik Tasarım Temelleri,Tasarım,Elif Şahin,Başlangıç,Bilgisayar,Ankara,720.0,87,4.8,Hayır
+K-00651,2024-10-12 15:05:48,İş İngilizcesi,Dil,Ayşe Demir,Başlangıç,Telefon,İstanbul,750.0,9,,Hayır
+K-00652,2024-09-27 13:53:33,Python ile Otomasyon,Yazılım,Can Öztürk,Başlangıç,Bilgisayar,Trabzon,1200.0,97,4.3,Hayır
+K-00653,2025-04-04 14:48:04,Python ile Veri Analizi,Yazılım,Elif Şahin,Orta,Bilgisayar,Bursa,1200.0,30,4.4,Hayır
+K-00654,2024-12-21 17:44:22,Python ile Veri Analizi,Yazılım,Can Öztürk,Başlangıç,Tablet,Eskişehir,1200.0,91,,Hayır
+K-00655,2024-06-18 09:32:37,Grafik Tasarım Temelleri,Tasarım,Zeynep Arslan,İleri,Telefon,İstanbul,900.0,63,4.8,Hayır
+K-00656,2025-01-04 20:52:04,Fotoğrafçılık,Tasarım,Can Öztürk,Orta,Bilgisayar,İstanbul,900.0,33,3.6,Hayır
+K-00657,2024-06-06 12:39:13,İngilizce Konuşma,Dil,Zeynep Arslan,İleri,Telefon,İzmir,375.0,68,4.6,Hayır
+K-00658,2024-03-19 13:58:08,Web Geliştirme Temelleri,Yazılım,Elif Şahin,Orta,Bilgisayar,Bursa,600.0,12,4.4,Hayır
+K-00659,2025-01-20 10:20:03,Web Geliştirme Temelleri,Yazılım,Ayşe Demir,Başlangıç,Telefon,İstanbul,1200.0,86,,Hayır
+K-00660,2025-02-22 16:02:02,Python ile Veri Analizi,Yazılım,Can Öztürk,Orta,Tablet,İzmir,1200.0,45,3.8,Hayır
+K-00661,2025-02-22 21:00:56,Web Geliştirme Temelleri,Yazılım,Elif Şahin,Başlangıç,Telefon,Gaziantep,1200.0,10,4.2,Hayır
+K-00662,2025-03-14 19:13:20,Arayüz Tasarımı,Tasarım,Zeynep Arslan,Orta,Bilgisayar,İstanbul,720.0,3,,Hayır
+K-00663,2024-03-12 22:34:20,Etkili İletişim,Kişisel Gelişim,Elif Şahin,Orta,Bilgisayar,Ankara,360.0,29,,Hayır
+K-00664,2024-12-12 19:55:11,Zaman Yönetimi,Kişisel Gelişim,Mehmet Kaya,Başlangıç,Bilgisayar,Bursa,450.0,62,3.9,Hayır
+K-00665,2024-04-19 15:36:51,Python ile Otomasyon,Yazılım,Elif Şahin,Orta,Tablet,İstanbul,1200.0,68,4.8,Hayır
+K-00666,2024-09-01 09:35:01,Arayüz Tasarımı,Tasarım,Can Öztürk,Başlangıç,Bilgisayar,İzmir,720.0,52,3.6,Hayır
+K-00667,2024-10-15 21:02:10,Python ile Veri Analizi,Yazılım,Can Öztürk,Başlangıç,Telefon,Ankara,600.0,67,3.3,Hayır
+K-00668,2024-06-10 12:14:49,Fotoğrafçılık,Tasarım,Zeynep Arslan,Orta,Telefon,İstanbul,900.0,14,,Hayır
+K-00669,2024-12-30 15:55:55,İş İngilizcesi,Dil,Can Öztürk,Başlangıç,Bilgisayar,İstanbul,750.0,39,3.6,Hayır
+K-00670,2024-08-24 15:37:28,Python ile Veri Analizi,Yazılım,Elif Şahin,Orta,Telefon,Eskişehir,960.0,29,,Hayır
+K-00671,2025-03-31 19:23:57,Web Geliştirme Temelleri,Yazılım,Can Öztürk,Orta,Telefon,Antalya,600.0,37,,Hayır
+K-00672,2024-05-16 17:20:26,İş İngilizcesi,Dil,Mehmet Kaya,Başlangıç,Telefon,Ankara,750.0,17,,Hayır
+K-00673,2024-10-15 11:16:19,Mobil Uygulama Geliştirme,Yazılım,Can Öztürk,Başlangıç,Bilgisayar,Bursa,1200.0,59,,Hayır
+K-00674,2024-12-30 16:51:05,Fotoğrafçılık,Tasarım,Ayşe Demir,Orta,Bilgisayar,Antalya,900.0,39,4.8,Hayır
+K-00675,2024-04-03 15:36:16,Fotoğrafçılık,Tasarım,Elif Şahin,Orta,Bilgisayar,İstanbul,900.0,46,4.2,Hayır
+K-00676,2024-03-07 09:48:23,Web Geliştirme Temelleri,Yazılım,Mehmet Kaya,Başlangıç,Tablet,Gaziantep,1200.0,74,4.7,Hayır
+K-00677,2024-12-06 18:05:11,Mobil Uygulama Geliştirme,Yazılım,Elif Şahin,İleri,Telefon,İstanbul,960.0,62,3.4,Hayır
+K-00678,2024-03-31 13:54:37,Almanca Başlangıç,Dil,Elif Şahin,Başlangıç,Bilgisayar,Trabzon,750.0,53,3.4,Hayır
+K-00679,2024-12-06 09:04:14,Fotoğrafçılık,Tasarım,Zeynep Arslan,İleri,Bilgisayar,Antalya,450.0,69,,Hayır
+K-00680,2024-08-19 19:54:34,Arayüz Tasarımı,Tasarım,Can Öztürk,Başlangıç,Telefon,Ankara,900.0,81,4.2,Hayır
+K-00681,2025-02-08 12:17:08,Fotoğrafçılık,Tasarım,Mehmet Kaya,Başlangıç,Bilgisayar,Eskişehir,900.0,21,,Hayır
+K-00682,2024-03-04 20:31:38,Grafik Tasarım Temelleri,Tasarım,Can Öztürk,Orta,Telefon,Trabzon,720.0,92,3.9,Hayır
+K-00683,2024-10-06 08:24:47,Mobil Uygulama Geliştirme,Yazılım,Elif Şahin,Başlangıç,Tablet,Bursa,960.0,64,4.4,Hayır
+K-00684,2024-10-11 22:51:03,İş İngilizcesi,Dil,Mehmet Kaya,Başlangıç,Telefon,Antalya,750.0,1,5.0,Hayır
+K-00685,2024-03-04 20:27:25,Arayüz Tasarımı,Tasarım,Ayşe Demir,Orta,Telefon,Eskişehir,720.0,38,4.5,Hayır
+K-00686,2024-04-08 22:14:34,Fotoğrafçılık,Tasarım,Mehmet Kaya,Başlangıç,Bilgisayar,Eskişehir,900.0,39,3.7,Hayır
+K-00687,2025-03-01 18:23:30,Almanca Başlangıç,Dil,Ayşe Demir,Orta,Bilgisayar,Eskişehir,750.0,80,3.8,Hayır
+K-00688,2024-12-04 09:55:36,Mobil Uygulama Geliştirme,Yazılım,Zeynep Arslan,Orta,Telefon,İzmir,1200.0,51,3.3,Hayır
+K-00689,2024-04-29 17:12:44,Grafik Tasarım Temelleri,Tasarım,Zeynep Arslan,Orta,Telefon,Ankara,900.0,1,3.6,Hayır
+K-00690,2024-12-05 15:42:51,Arayüz Tasarımı,Tasarım,Ayşe Demir,Orta,Bilgisayar,Ankara,900.0,90,,Hayır
+K-00691,2024-11-24 16:20:52,Arayüz Tasarımı,Tasarım,Zeynep Arslan,Orta,Bilgisayar,Ankara,720.0,10,3.4,Hayır
+K-00692,2024-09-16 21:43:54,Mobil Uygulama Geliştirme,Yazılım,Mehmet Kaya,Başlangıç,Tablet,Antalya,1200.0,96,3.8,Hayır
+K-00693,2024-08-02 22:15:47,Web Geliştirme Temelleri,Yazılım,Zeynep Arslan,Orta,Bilgisayar,Eskişehir,1200.0,83,3.6,Hayır
+K-00694,2024-11-12 08:00:26,Grafik Tasarım Temelleri,Tasarım,Ayşe Demir,Başlangıç,Bilgisayar,Ankara,900.0,26,3.7,Hayır
+K-00695,2024-11-30 13:13:09,Grafik Tasarım Temelleri,Tasarım,Elif Şahin,Başlangıç,Bilgisayar,İzmir,900.0,76,4.3,Hayır
+K-00696,2024-04-11 11:23:49,Mobil Uygulama Geliştirme,Yazılım,Elif Şahin,Orta,Bilgisayar,Eskişehir,1200.0,14,4.2,Hayır
+K-00697,2024-10-27 20:17:31,Python ile Otomasyon,Yazılım,Elif Şahin,Başlangıç,Bilgisayar,İzmir,1200.0,6,3.8,Hayır
+K-00698,2024-06-26 21:45:44,İngilizce Konuşma,Dil,Zeynep Arslan,Orta,Bilgisayar,Eskişehir,600.0,89,,Hayır
+K-00699,2024-04-08 17:44:24,Python ile Veri Analizi,Yazılım,Elif Şahin,Başlangıç,Bilgisayar,Gaziantep,1200.0,8,3.7,Hayır
+K-00700,2024-10-14 13:32:45,İş İngilizcesi,Dil,Zeynep Arslan,Başlangıç,Telefon,Antalya,600.0,98,,Hayır
+K-00701,2024-06-04 20:03:01,Proje Yönetimi,Kişisel Gelişim,Elif Şahin,Orta,Telefon,Antalya,360.0,24,4.2,Hayır
+K-00702,2025-02-10 09:31:24,Python ile Veri Analizi,Yazılım,Can Öztürk,Orta,Bilgisayar,Eskişehir,1200.0,21,,Hayır
+K-00703,2025-03-15 14:25:49,Python ile Veri Analizi,Yazılım,Can Öztürk,Orta,Bilgisayar,Antalya,600.0,4,,Hayır
+K-00704,2024-05-24 11:03:58,İş İngilizcesi,Dil,Zeynep Arslan,İleri,Telefon,Eskişehir,750.0,23,,Hayır
+K-00705,2024-10-20 19:38:24,Almanca Başlangıç,Dil,Can Öztürk,Başlangıç,Telefon,Antalya,375.0,18,3.8,Hayır
+K-00706,2024-05-15 17:55:15,Python ile Otomasyon,Yazılım,Mehmet Kaya,Başlangıç,Bilgisayar,İzmir,1200.0,14,,Hayır
+K-00707,2024-03-18 12:47:54,Almanca Başlangıç,Dil,Zeynep Arslan,Orta,Telefon,İstanbul,750.0,25,4.2,Hayır
+K-00708,2024-06-28 15:17:33,Mobil Uygulama Geliştirme,Yazılım,Mehmet Kaya,Başlangıç,Bilgisayar,Bursa,1200.0,92,4.7,Hayır
+K-00709,2024-08-06 13:04:01,Web Geliştirme Temelleri,Yazılım,Elif Şahin,Orta,Tablet,Trabzon,1200.0,40,3.1,Hayır
+K-00710,2025-03-19 15:25:31,Python ile Veri Analizi,Yazılım,Zeynep Arslan,Başlangıç,Bilgisayar,Ankara,960.0,6,4.0,Hayır
+K-00711,2024-09-04 10:07:29,Mobil Uygulama Geliştirme,Yazılım,Elif Şahin,Orta,Telefon,Eskişehir,1200.0,11,4.5,Hayır
+K-00712,2024-09-03 22:11:08,Almanca Başlangıç,Dil,Mehmet Kaya,Orta,Telefon,İzmir,750.0,50,4.8,Hayır
+K-00713,2025-03-17 16:17:02,Proje Yönetimi,Kişisel Gelişim,Mehmet Kaya,Başlangıç,Bilgisayar,Antalya,450.0,45,,Hayır
+K-00714,2025-03-14 08:08:56,Arayüz Tasarımı,Tasarım,Ayşe Demir,İleri,Bilgisayar,Trabzon,900.0,97,4.4,Hayır
+K-00715,2024-06-13 08:47:35,Mobil Uygulama Geliştirme,Yazılım,Mehmet Kaya,Başlangıç,Bilgisayar,İstanbul,1200.0,21,3.6,Hayır
+K-00716,2025-03-12 14:27:49,Proje Yönetimi,Kişisel Gelişim,Ayşe Demir,Başlangıç,Bilgisayar,Eskişehir,450.0,91,3.4,Hayır
+K-00717,2024-09-27 11:13:03,Etkili İletişim,Kişisel Gelişim,Can Öztürk,Orta,Bilgisayar,Ankara,225.0,94,4.2,Hayır
+K-00718,2025-03-15 14:55:06,İngilizce Konuşma,Dil,Zeynep Arslan,Başlangıç,Telefon,Gaziantep,750.0,19,,Hayır
+K-00719,2025-02-23 11:13:18,Python ile Veri Analizi,Yazılım,Can Öztürk,Orta,Telefon,Eskişehir,1200.0,81,3.4,Hayır
+K-00720,2024-11-25 14:24:59,Fotoğrafçılık,Tasarım,Ayşe Demir,Başlangıç,Bilgisayar,İzmir,450.0,67,,Hayır
+K-00721,2024-08-21 19:18:29,Almanca Başlangıç,Dil,Mehmet Kaya,Başlangıç,Telefon,Bursa,750.0,75,,Hayır
+K-00722,2024-05-01 11:58:47,Mobil Uygulama Geliştirme,Yazılım,Mehmet Kaya,Orta,Tablet,Eskişehir,960.0,4,,Hayır
+K-00723,2024-12-28 18:11:23,Etkili İletişim,Kişisel Gelişim,Ayşe Demir,İleri,Bilgisayar,Bursa,450.0,80,,Hayır
+K-00724,2024-05-07 16:25:41,Proje Yönetimi,Kişisel Gelişim,Can Öztürk,Başlangıç,Bilgisayar,İstanbul,225.0,59,4.2,Hayır
+K-00725,2025-03-11 19:34:15,İş İngilizcesi,Dil,Can Öztürk,Başlangıç,Bilgisayar,Eskişehir,750.0,32,,Hayır
+K-00726,2024-06-13 14:06:14,Web Geliştirme Temelleri,Yazılım,Zeynep Arslan,Başlangıç,Bilgisayar,Eskişehir,1200.0,25,3.4,Hayır
+K-00727,2024-10-28 17:06:24,İş İngilizcesi,Dil,Ayşe Demir,Başlangıç,Bilgisayar,Gaziantep,750.0,15,3.5,Hayır
+K-00728,2025-01-30 19:26:29,İş İngilizcesi,Dil,Elif Şahin,Orta,Bilgisayar,İzmir,750.0,4,3.5,Hayır
+K-00729,2024-10-18 14:45:57,İngilizce Konuşma,Dil,Zeynep Arslan,Başlangıç,Bilgisayar,İstanbul,750.0,91,4.4,Hayır
+K-00730,2024-04-27 15:30:16,Arayüz Tasarımı,Tasarım,Zeynep Arslan,İleri,Bilgisayar,Gaziantep,900.0,77,4.1,Hayır
+K-00731,2024-09-20 19:02:59,İngilizce Konuşma,Dil,Mehmet Kaya,Başlangıç,Bilgisayar,Trabzon,750.0,30,4.8,Hayır
+K-00732,2024-12-19 10:48:34,Fotoğrafçılık,Tasarım,Mehmet Kaya,İleri,Bilgisayar,Gaziantep,900.0,75,5.0,Hayır
+K-00733,2024-11-04 16:33:16,İş İngilizcesi,Dil,Ayşe Demir,İleri,Bilgisayar,İzmir,375.0,44,,Hayır
+K-00734,2025-02-14 12:28:08,Almanca Başlangıç,Dil,Zeynep Arslan,Başlangıç,Telefon,Gaziantep,750.0,0,4.7,Hayır
+K-00735,2025-01-10 09:32:58,Mobil Uygulama Geliştirme,Yazılım,Can Öztürk,Orta,Bilgisayar,Trabzon,1200.0,51,4.0,Hayır
+K-00736,2024-08-26 15:08:45,Python ile Veri Analizi,Yazılım,Can Öztürk,Orta,Bilgisayar,Antalya,1200.0,49,4.7,Hayır
+K-00737,2025-01-15 14:02:26,Mobil Uygulama Geliştirme,Yazılım,Can Öztürk,Orta,Telefon,İstanbul,960.0,35,,Hayır
+K-00738,2025-03-09 08:34:13,Zaman Yönetimi,Kişisel Gelişim,Ayşe Demir,İleri,Telefon,Eskişehir,225.0,67,4.2,Hayır
+K-00739,2025-03-05 21:26:04,Python ile Otomasyon,Yazılım,Elif Şahin,Başlangıç,Bilgisayar,İzmir,1200.0,89,4.1,Hayır
+K-00740,2024-11-20 12:09:57,Etkili İletişim,Kişisel Gelişim,Mehmet Kaya,Başlangıç,Tablet,Gaziantep,450.0,91,3.6,Hayır
+K-00741,2024-04-30 20:31:56,Arayüz Tasarımı,Tasarım,Zeynep Arslan,Başlangıç,Tablet,Gaziantep,900.0,1,4.1,Hayır
+K-00742,2025-04-04 12:43:00,Fotoğrafçılık,Tasarım,Elif Şahin,Başlangıç,Telefon,İstanbul,900.0,78,4.3,Hayır
+K-00743,2025-01-09 11:04:16,Mobil Uygulama Geliştirme,Yazılım,Mehmet Kaya,Orta,Bilgisayar,Antalya,960.0,86,3.3,Hayır
+K-00744,2024-11-19 11:31:11,Zaman Yönetimi,Kişisel Gelişim,Ayşe Demir,Orta,Telefon,Eskişehir,450.0,62,3.9,Hayır
+K-00745,2025-04-03 12:10:03,Python ile Veri Analizi,Yazılım,Ayşe Demir,Başlangıç,Telefon,İstanbul,960.0,3,4.0,Hayır
+K-00746,2024-05-05 19:41:10,Arayüz Tasarımı,Tasarım,Mehmet Kaya,Orta,Telefon,Bursa,900.0,13,,Hayır
+K-00747,2024-10-12 11:29:37,Python ile Otomasyon,Yazılım,Can Öztürk,Orta,Bilgisayar,Gaziantep,1200.0,81,,Hayır
+K-00748,2024-10-08 18:24:40,Python ile Otomasyon,Yazılım,Elif Şahin,Başlangıç,Bilgisayar,Antalya,600.0,39,4.8,Hayır
+K-00749,2024-11-19 18:47:38,Almanca Başlangıç,Dil,Zeynep Arslan,Başlangıç,Tablet,Antalya,600.0,35,5.0,Hayır
+K-00750,2025-04-01 11:52:36,Zaman Yönetimi,Kişisel Gelişim,Mehmet Kaya,Orta,Bilgisayar,Antalya,450.0,64,4.3,Hayır
+K-00751,2024-04-14 19:04:57,Python ile Veri Analizi,Yazılım,Zeynep Arslan,Orta,Bilgisayar,Bursa,960.0,76,,Hayır
+K-00752,2024-09-16 11:57:14,İngilizce Konuşma,Dil,Elif Şahin,Başlangıç,Tablet,İzmir,600.0,66,4.7,Hayır
+K-00753,2024-10-14 13:32:50,Almanca Başlangıç,Dil,Zeynep Arslan,Orta,Telefon,Antalya,600.0,100,3.7,Evet
+K-00754,2024-03-23 21:10:59,Web Geliştirme Temelleri,Yazılım,Ayşe Demir,Başlangıç,Bilgisayar,Trabzon,1200.0,98,4.3,Hayır
+K-00755,2024-06-19 21:31:58,Web Geliştirme Temelleri,Yazılım,Can Öztürk,İleri,Bilgisayar,Bursa,1200.0,35,5.0,Hayır
+K-00756,2025-02-28 15:31:41,Almanca Başlangıç,Dil,Can Öztürk,Orta,Telefon,İzmir,750.0,16,4.6,Hayır
+K-00757,2025-01-16 08:31:41,Fotoğrafçılık,Tasarım,Elif Şahin,Başlangıç,Telefon,Bursa,900.0,0,,Hayır
+K-00758,2024-10-24 11:27:08,Python ile Otomasyon,Yazılım,Mehmet Kaya,Orta,Tablet,İzmir,1200.0,85,3.7,Hayır
+K-00759,2024-05-17 14:10:07,Python ile Otomasyon,Yazılım,Ayşe Demir,Başlangıç,Telefon,Eskişehir,1200.0,18,3.5,Hayır
+K-00760,2024-08-10 12:15:21,Almanca Başlangıç,Dil,Can Öztürk,Başlangıç,Bilgisayar,Bursa,750.0,54,3.4,Hayır
+K-00761,2024-06-13 17:38:49,Arayüz Tasarımı,Tasarım,Ayşe Demir,Başlangıç,Telefon,Antalya,720.0,29,4.2,Hayır
+K-00762,2024-05-09 15:27:42,İngilizce Konuşma,Dil,Zeynep Arslan,Orta,Telefon,Eskişehir,375.0,58,2.8,Hayır
+K-00763,2025-02-07 13:22:40,Etkili İletişim,Kişisel Gelişim,Mehmet Kaya,Başlangıç,Telefon,Gaziantep,450.0,34,4.2,Hayır
+K-00764,2024-05-10 08:47:28,Web Geliştirme Temelleri,Yazılım,Zeynep Arslan,Başlangıç,Bilgisayar,Trabzon,1200.0,28,4.3,Hayır
+K-00765,2024-03-07 08:39:44,Almanca Başlangıç,Dil,Can Öztürk,Başlangıç,Bilgisayar,Eskişehir,750.0,12,3.6,Hayır
+K-00766,2024-08-19 15:47:59,Grafik Tasarım Temelleri,Tasarım,Zeynep Arslan,Başlangıç,Telefon,Trabzon,900.0,6,3.2,Hayır
+K-00767,2024-08-11 08:39:48,İngilizce Konuşma,Dil,Can Öztürk,Başlangıç,Bilgisayar,İzmir,750.0,88,3.6,Hayır
+K-00768,2025-03-28 09:16:41,Mobil Uygulama Geliştirme,Yazılım,Can Öztürk,Başlangıç,Telefon,Trabzon,1200.0,38,5.0,Hayır
+K-00769,2024-05-10 13:22:12,Python ile Otomasyon,Yazılım,Mehmet Kaya,Başlangıç,Tablet,İstanbul,1200.0,59,3.6,Hayır
+K-00770,2024-06-22 17:42:47,Web Geliştirme Temelleri,Yazılım,Mehmet Kaya,Orta,Bilgisayar,Gaziantep,960.0,67,4.9,Hayır
+K-00771,2024-10-14 11:08:09,Web Geliştirme Temelleri,Yazılım,Zeynep Arslan,Orta,Telefon,Eskişehir,1200.0,13,,Hayır
+K-00772,2025-04-02 14:11:05,Web Geliştirme Temelleri,Yazılım,Mehmet Kaya,Başlangıç,Telefon,Trabzon,1200.0,64,4.8,Hayır
+K-00773,2024-12-26 14:19:20,Web Geliştirme Temelleri,Yazılım,Zeynep Arslan,Orta,Bilgisayar,Bursa,1200.0,99,4.1,Hayır
+K-00774,2024-10-05 21:37:59,Almanca Başlangıç,Dil,Mehmet Kaya,Başlangıç,Telefon,Ankara,375.0,71,3.5,Hayır
+K-00775,2024-10-08 12:25:38,Python ile Veri Analizi,Yazılım,Elif Şahin,İleri,Telefon,Trabzon,1200.0,97,4.1,Hayır
+K-00776,2024-07-22 22:37:22,Arayüz Tasarımı,Tasarım,Ayşe Demir,İleri,Bilgisayar,Ankara,900.0,73,,Hayır
+K-00777,2024-09-18 12:52:03,Mobil Uygulama Geliştirme,Yazılım,Elif Şahin,Başlangıç,Bilgisayar,Ankara,1200.0,30,4.7,Hayır
+K-00778,2024-03-01 12:28:38,Etkili İletişim,Kişisel Gelişim,Zeynep Arslan,İleri,Telefon,Bursa,450.0,9,3.6,Hayır
+K-00779,2024-11-13 13:05:53,İngilizce Konuşma,Dil,Ayşe Demir,Başlangıç,Bilgisayar,Eskişehir,600.0,51,4.6,Hayır
+K-00780,2024-04-02 18:28:58,İngilizce Konuşma,Dil,Can Öztürk,Başlangıç,Tablet,İstanbul,750.0,55,4.9,Hayır
+K-00781,2024-05-22 11:30:48,İş İngilizcesi,Dil,Ayşe Demir,Başlangıç,Bilgisayar,Antalya,750.0,39,3.5,Hayır
+K-00782,2024-07-01 18:20:51,Python ile Veri Analizi,Yazılım,Ayşe Demir,Başlangıç,Bilgisayar,Ankara,1200.0,59,4.2,Hayır
+K-00783,2025-02-23 18:06:13,Python ile Veri Analizi,Yazılım,Can Öztürk,Başlangıç,Telefon,Gaziantep,600.0,24,,Hayır
+K-00784,2024-08-01 18:13:42,Arayüz Tasarımı,Tasarım,Mehmet Kaya,Orta,Bilgisayar,Gaziantep,900.0,14,,Hayır
+K-00785,2024-06-16 16:55:44,Mobil Uygulama Geliştirme,Yazılım,Zeynep Arslan,Orta,Bilgisayar,Bursa,1200.0,84,,Hayır
+K-00786,2024-11-04 13:09:20,Web Geliştirme Temelleri,Yazılım,Elif Şahin,Orta,Bilgisayar,Trabzon,1200.0,7,3.7,Hayır
+K-00787,2025-03-22 16:31:49,Zaman Yönetimi,Kişisel Gelişim,Elif Şahin,Orta,Bilgisayar,İstanbul,225.0,16,4.5,Hayır
+K-00788,2024-03-07 22:10:56,İş İngilizcesi,Dil,Mehmet Kaya,Başlangıç,Telefon,Trabzon,750.0,76,,Hayır
+K-00789,2024-09-07 17:55:48,Python ile Otomasyon,Yazılım,Ayşe Demir,Başlangıç,Telefon,Ankara,1200.0,84,4.3,Hayır
+K-00790,2024-07-11 21:11:16,Grafik Tasarım Temelleri,Tasarım,Zeynep Arslan,Orta,Tablet,Antalya,900.0,43,4.0,Hayır
+K-00791,2025-02-12 21:47:24,İş İngilizcesi,Dil,Mehmet Kaya,Orta,Telefon,Eskişehir,750.0,61,4.5,Hayır
+K-00792,2024-04-02 13:37:24,Web Geliştirme Temelleri,Yazılım,Zeynep Arslan,Başlangıç,Bilgisayar,Antalya,1200.0,59,,Hayır
+K-00793,2024-04-19 14:57:11,Zaman Yönetimi,Kişisel Gelişim,Zeynep Arslan,Orta,Bilgisayar,İzmir,450.0,82,,Hayır
+K-00794,2024-11-15 15:16:18,İş İngilizcesi,Dil,Mehmet Kaya,Orta,Telefon,Ankara,375.0,23,4.0,Hayır
+K-00795,2024-09-13 19:46:10,Proje Yönetimi,Kişisel Gelişim,Elif Şahin,Orta,Telefon,Ankara,450.0,93,5.0,Hayır
+K-00796,2024-09-22 09:47:05,Web Geliştirme Temelleri,Yazılım,Ayşe Demir,Başlangıç,Telefon,Trabzon,1200.0,67,4.0,Hayır
+K-00797,2024-08-09 17:21:43,Zaman Yönetimi,Kişisel Gelişim,Ayşe Demir,Başlangıç,Telefon,İzmir,225.0,56,4.8,Hayır
+K-00798,2024-06-05 22:24:37,Zaman Yönetimi,Kişisel Gelişim,Elif Şahin,Başlangıç,Bilgisayar,Antalya,450.0,12,,Hayır
+K-00799,2024-11-30 17:16:44,Arayüz Tasarımı,Tasarım,Elif Şahin,Orta,Telefon,Antalya,900.0,21,4.8,Hayır
+K-00800,2024-06-22 21:12:49,Python ile Veri Analizi,Yazılım,Elif Şahin,Başlangıç,Telefon,İzmir,960.0,22,5.0,Hayır
+K-00801,2024-08-29 12:46:20,Almanca Başlangıç,Dil,Elif Şahin,İleri,Bilgisayar,Gaziantep,750.0,18,3.8,Hayır
+K-00802,2024-09-18 15:41:44,İngilizce Konuşma,Dil,Can Öztürk,Orta,Telefon,Gaziantep,750.0,11,,Hayır
+K-00803,2024-08-29 22:48:23,Python ile Otomasyon,Yazılım,Zeynep Arslan,Başlangıç,Telefon,Antalya,1200.0,43,,Hayır
+K-00804,2024-10-27 11:37:38,Etkili İletişim,Kişisel Gelişim,Zeynep Arslan,Orta,Bilgisayar,Eskişehir,450.0,44,,Hayır
+K-00805,2024-07-08 18:58:00,Mobil Uygulama Geliştirme,Yazılım,Can Öztürk,Başlangıç,Telefon,Trabzon,1200.0,34,3.8,Hayır
+K-00806,2024-11-11 08:32:23,İngilizce Konuşma,Dil,Elif Şahin,Başlangıç,Telefon,İstanbul,750.0,18,,Hayır
+K-00807,2025-02-24 12:36:48,İngilizce Konuşma,Dil,Can Öztürk,Başlangıç,Bilgisayar,Antalya,375.0,75,,Hayır
+K-00808,2024-08-06 12:00:30,Fotoğrafçılık,Tasarım,Ayşe Demir,Başlangıç,Tablet,Antalya,900.0,40,4.2,Hayır
+K-00809,2025-01-01 15:27:20,Python ile Veri Analizi,Yazılım,Zeynep Arslan,İleri,Telefon,Trabzon,960.0,91,4.8,Hayır
+K-00810,2025-03-01 08:27:48,İş İngilizcesi,Dil,Ayşe Demir,Başlangıç,Bilgisayar,Eskişehir,750.0,64,,Hayır
+K-00811,2024-09-29 10:07:30,Web Geliştirme Temelleri,Yazılım,Elif Şahin,Orta,Telefon,Bursa,1200.0,0,4.5,Hayır
+K-00812,2024-09-19 17:28:20,Fotoğrafçılık,Tasarım,Can Öztürk,Başlangıç,Telefon,Antalya,900.0,67,,Hayır
+K-00813,2024-10-24 08:10:42,Fotoğrafçılık,Tasarım,Mehmet Kaya,Başlangıç,Bilgisayar,Antalya,720.0,47,4.0,Hayır
+K-00814,2024-04-03 08:39:31,İş İngilizcesi,Dil,Ayşe Demir,Orta,Bilgisayar,Ankara,750.0,94,4.4,Hayır
+K-00815,2024-03-07 14:44:28,Web Geliştirme Temelleri,Yazılım,Ayşe Demir,Başlangıç,Bilgisayar,İstanbul,600.0,79,4.7,Hayır
+K-00816,2024-06-03 17:21:10,Web Geliştirme Temelleri,Yazılım,Elif Şahin,İleri,Bilgisayar,Ankara,1200.0,75,3.9,Hayır
+K-00817,2024-08-02 11:34:22,Almanca Başlangıç,Dil,Ayşe Demir,Başlangıç,Bilgisayar,Trabzon,750.0,65,,Hayır
+K-00818,2025-01-10 19:50:34,Arayüz Tasarımı,Tasarım,Mehmet Kaya,Orta,Bilgisayar,Bursa,900.0,9,3.1,Hayır
+K-00819,2024-05-02 16:04:06,Proje Yönetimi,Kişisel Gelişim,Can Öztürk,Orta,Bilgisayar,İzmir,450.0,99,4.0,Hayır
+K-00820,2024-03-30 19:02:12,Etkili İletişim,Kişisel Gelişim,Mehmet Kaya,Başlangıç,Bilgisayar,İzmir,450.0,48,3.6,Hayır
+K-00821,2024-05-14 13:01:30,Almanca Başlangıç,Dil,Elif Şahin,İleri,Bilgisayar,Eskişehir,600.0,40,3.7,Hayır
+K-00822,2024-11-23 20:23:17,Grafik Tasarım Temelleri,Tasarım,Can Öztürk,Başlangıç,Bilgisayar,Antalya,900.0,100,,Evet
+K-00823,2024-11-28 15:56:03,Fotoğrafçılık,Tasarım,Can Öztürk,Orta,Bilgisayar,Bursa,720.0,33,4.8,Hayır
+K-00824,2024-11-29 11:08:22,İş İngilizcesi,Dil,Elif Şahin,Başlangıç,Bilgisayar,Eskişehir,750.0,75,4.1,Hayır
+K-00825,2024-08-10 13:27:51,Python ile Veri Analizi,Yazılım,Elif Şahin,Başlangıç,Bilgisayar,Bursa,1200.0,49,3.7,Hayır
+K-00826,2025-03-10 15:06:38,İş İngilizcesi,Dil,Elif Şahin,Başlangıç,Bilgisayar,Gaziantep,750.0,35,3.3,Hayır
+K-00827,2024-05-12 22:22:06,Arayüz Tasarımı,Tasarım,Zeynep Arslan,Orta,Bilgisayar,İzmir,900.0,75,3.3,Hayır
+K-00828,2024-11-04 15:12:43,Etkili İletişim,Kişisel Gelişim,Mehmet Kaya,Orta,Telefon,Bursa,225.0,80,,Hayır
+K-00829,2024-10-24 19:45:43,Grafik Tasarım Temelleri,Tasarım,Can Öztürk,Başlangıç,Bilgisayar,Trabzon,900.0,33,4.1,Hayır
+K-00830,2024-08-20 14:29:50,Arayüz Tasarımı,Tasarım,Elif Şahin,Orta,Bilgisayar,Trabzon,720.0,59,,Hayır
+K-00831,2025-03-24 21:21:18,İş İngilizcesi,Dil,Elif Şahin,Orta,Bilgisayar,Trabzon,750.0,16,5.0,Hayır
+K-00832,2024-03-02 09:25:14,Web Geliştirme Temelleri,Yazılım,Mehmet Kaya,Başlangıç,Tablet,Ankara,1200.0,32,4.1,Hayır
+K-00833,2024-08-25 17:03:17,Proje Yönetimi,Kişisel Gelişim,Can Öztürk,Orta,Bilgisayar,Eskişehir,360.0,12,5.0,Hayır
+K-00834,2024-11-08 15:43:19,Almanca Başlangıç,Dil,Can Öztürk,Başlangıç,Bilgisayar,Bursa,375.0,64,3.9,Hayır
+K-00835,2024-09-18 16:49:43,Python ile Veri Analizi,Yazılım,Ayşe Demir,Başlangıç,Bilgisayar,Bursa,960.0,79,3.8,Hayır
+K-00836,2024-05-27 10:24:50,İngilizce Konuşma,Dil,Zeynep Arslan,İleri,Telefon,İstanbul,750.0,0,,Hayır
+K-00837,2024-11-23 08:09:37,Python ile Otomasyon,Yazılım,Zeynep Arslan,İleri,Bilgisayar,Eskişehir,1200.0,80,4.2,Hayır
+K-00838,2025-03-19 21:22:13,İş İngilizcesi,Dil,Can Öztürk,Başlangıç,Telefon,Ankara,750.0,28,3.2,Hayır
+K-00839,2024-09-02 15:10:48,Web Geliştirme Temelleri,Yazılım,Mehmet Kaya,Başlangıç,Bilgisayar,Bursa,1200.0,41,4.0,Hayır
+K-00840,2025-01-23 08:41:59,Etkili İletişim,Kişisel Gelişim,Mehmet Kaya,İleri,Bilgisayar,Ankara,450.0,51,,Hayır
+K-00841,2024-09-14 17:14:33,Python ile Veri Analizi,Yazılım,Ayşe Demir,Başlangıç,Bilgisayar,Antalya,1200.0,29,3.3,Hayır
+K-00842,2024-12-10 21:53:06,Mobil Uygulama Geliştirme,Yazılım,Ayşe Demir,Başlangıç,Bilgisayar,Antalya,1200.0,31,4.6,Hayır
+K-00843,2025-03-04 15:59:32,Python ile Veri Analizi,Yazılım,Elif Şahin,Başlangıç,Bilgisayar,Trabzon,600.0,72,,Hayır
+K-00844,2024-10-14 08:32:13,Web Geliştirme Temelleri,Yazılım,Elif Şahin,İleri,Tablet,İstanbul,960.0,61,,Hayır
+K-00845,2024-08-09 15:57:24,Zaman Yönetimi,Kişisel Gelişim,Mehmet Kaya,Başlangıç,Bilgisayar,İzmir,360.0,16,5.0,Hayır
+K-00846,2024-08-18 19:16:55,Grafik Tasarım Temelleri,Tasarım,Mehmet Kaya,Başlangıç,Telefon,Bursa,900.0,38,4.2,Hayır
+K-00847,2025-03-17 21:12:28,Grafik Tasarım Temelleri,Tasarım,Can Öztürk,Orta,Bilgisayar,Bursa,900.0,34,4.1,Hayır
+K-00848,2024-06-15 12:14:59,Web Geliştirme Temelleri,Yazılım,Mehmet Kaya,Başlangıç,Bilgisayar,Antalya,960.0,35,3.9,Hayır
+K-00849,2025-03-13 10:06:23,İngilizce Konuşma,Dil,Mehmet Kaya,Başlangıç,Bilgisayar,Ankara,750.0,5,3.6,Hayır
+K-00850,2024-05-16 17:29:10,Python ile Otomasyon,Yazılım,Zeynep Arslan,Orta,Telefon,Gaziantep,1200.0,61,,Hayır
+K-00851,2024-05-31 12:14:19,İş İngilizcesi,Dil,Elif Şahin,Başlangıç,Telefon,Trabzon,750.0,44,4.3,Hayır
+K-00852,2024-05-23 10:07:39,Etkili İletişim,Kişisel Gelişim,Zeynep Arslan,Başlangıç,Telefon,İstanbul,450.0,71,,Hayır
+K-00853,2024-08-31 21:59:10,Almanca Başlangıç,Dil,Can Öztürk,Başlangıç,Telefon,Trabzon,600.0,45,3.7,Hayır
+K-00854,2024-09-02 22:06:56,Etkili İletişim,Kişisel Gelişim,Zeynep Arslan,Orta,Telefon,Antalya,450.0,14,4.0,Hayır
+K-00855,2025-03-23 15:57:59,Mobil Uygulama Geliştirme,Yazılım,Zeynep Arslan,İleri,Telefon,Bursa,1200.0,94,,Hayır
+K-00856,2025-01-04 08:13:52,Almanca Başlangıç,Dil,Elif Şahin,Başlangıç,Bilgisayar,Antalya,750.0,92,3.2,Hayır
+K-00857,2024-04-27 13:06:12,Python ile Veri Analizi,Yazılım,Ayşe Demir,Orta,Bilgisayar,Ankara,1200.0,1,4.0,Hayır
+K-00858,2025-03-01 21:37:00,Etkili İletişim,Kişisel Gelişim,Mehmet Kaya,Orta,Telefon,İstanbul,360.0,47,4.1,Hayır
+K-00859,2024-04-26 20:31:21,Mobil Uygulama Geliştirme,Yazılım,Elif Şahin,İleri,Telefon,Eskişehir,960.0,20,3.5,Hayır
+K-00860,2025-03-23 10:41:05,Web Geliştirme Temelleri,Yazılım,Ayşe Demir,Orta,Tablet,Ankara,1200.0,48,,Hayır
+K-00861,2024-07-27 17:25:50,Python ile Otomasyon,Yazılım,Can Öztürk,Başlangıç,Bilgisayar,Gaziantep,1200.0,0,,Hayır
+K-00862,2025-03-27 10:10:48,Almanca Başlangıç,Dil,Can Öztürk,Başlangıç,Tablet,İzmir,750.0,89,4.2,Hayır
+K-00863,2024-09-06 21:39:54,Web Geliştirme Temelleri,Yazılım,Zeynep Arslan,Orta,Bilgisayar,Ankara,1200.0,27,,Hayır
+K-00864,2024-09-02 12:24:02,Zaman Yönetimi,Kişisel Gelişim,Mehmet Kaya,Orta,Bilgisayar,Antalya,450.0,96,3.6,Hayır
+K-00865,2025-03-07 12:45:39,Python ile Otomasyon,Yazılım,Zeynep Arslan,Başlangıç,Bilgisayar,Trabzon,1200.0,14,4.5,Hayır
+K-00866,2025-02-10 15:26:33,Arayüz Tasarımı,Tasarım,Elif Şahin,İleri,Bilgisayar,İstanbul,900.0,15,,Hayır
+K-00867,2025-02-24 19:41:30,Grafik Tasarım Temelleri,Tasarım,Can Öztürk,Başlangıç,Telefon,Eskişehir,900.0,37,4.9,Hayır
+K-00868,2024-09-17 21:01:55,Grafik Tasarım Temelleri,Tasarım,Can Öztürk,İleri,Bilgisayar,Eskişehir,720.0,98,4.0,Hayır
+K-00869,2024-05-17 16:22:28,Zaman Yönetimi,Kişisel Gelişim,Elif Şahin,Başlangıç,Telefon,İzmir,450.0,4,,Hayır
+K-00870,2024-10-15 18:25:26,Web Geliştirme Temelleri,Yazılım,Zeynep Arslan,Başlangıç,Telefon,Trabzon,1200.0,41,4.5,Hayır
+K-00871,2024-11-15 11:39:25,Almanca Başlangıç,Dil,Zeynep Arslan,Orta,Tablet,Trabzon,750.0,44,3.2,Hayır
+K-00872,2024-04-24 20:10:14,İngilizce Konuşma,Dil,Can Öztürk,Başlangıç,Bilgisayar,Antalya,750.0,36,4.7,Hayır
+K-00873,2025-03-28 19:26:56,İş İngilizcesi,Dil,Elif Şahin,Başlangıç,Telefon,Eskişehir,750.0,1,4.0,Hayır
+K-00874,2024-06-23 18:34:26,Python ile Otomasyon,Yazılım,Ayşe Demir,Orta,Telefon,İzmir,1200.0,18,,Hayır
+K-00875,2024-04-17 16:45:17,Grafik Tasarım Temelleri,Tasarım,Can Öztürk,Başlangıç,Tablet,Eskişehir,720.0,24,,Hayır
+K-00876,2024-11-22 17:23:14,Fotoğrafçılık,Tasarım,Ayşe Demir,Orta,Bilgisayar,Bursa,900.0,23,,Hayır
+K-00877,2024-04-07 18:06:34,Python ile Veri Analizi,Yazılım,Mehmet Kaya,Başlangıç,Bilgisayar,Gaziantep,1200.0,83,4.0,Hayır
+K-00878,2024-03-28 19:48:58,Mobil Uygulama Geliştirme,Yazılım,Mehmet Kaya,Orta,Bilgisayar,Ankara,1200.0,69,3.8,Hayır
+K-00879,2024-04-10 19:24:44,Python ile Veri Analizi,Yazılım,Ayşe Demir,Başlangıç,Bilgisayar,Bursa,1200.0,90,3.8,Hayır
+K-00880,2024-10-29 17:33:40,Almanca Başlangıç,Dil,Mehmet Kaya,Orta,Tablet,Bursa,750.0,53,4.2,Hayır
+K-00881,2025-03-09 10:46:30,İngilizce Konuşma,Dil,Zeynep Arslan,Başlangıç,Bilgisayar,Bursa,375.0,50,3.3,Hayır
+K-00882,2024-10-24 22:49:55,Almanca Başlangıç,Dil,Ayşe Demir,Orta,Bilgisayar,İstanbul,750.0,55,3.8,Hayır
+K-00883,2024-11-20 20:52:55,Mobil Uygulama Geliştirme,Yazılım,Mehmet Kaya,Orta,Telefon,Antalya,960.0,32,4.9,Hayır
+K-00884,2024-03-08 20:06:58,Mobil Uygulama Geliştirme,Yazılım,Ayşe Demir,Orta,Bilgisayar,İstanbul,960.0,23,,Hayır
+K-00885,2025-03-18 18:46:00,Mobil Uygulama Geliştirme,Yazılım,Zeynep Arslan,Orta,Bilgisayar,Antalya,1200.0,1,4.3,Hayır
+K-00886,2024-04-26 21:14:21,İş İngilizcesi,Dil,Zeynep Arslan,Başlangıç,Bilgisayar,Trabzon,750.0,27,,Hayır
+K-00887,2024-08-05 10:31:08,İş İngilizcesi,Dil,Can Öztürk,Orta,Telefon,İzmir,750.0,32,4.2,Hayır
+K-00888,2024-08-29 11:13:00,Arayüz Tasarımı,Tasarım,Elif Şahin,Orta,Telefon,İzmir,720.0,4,2.9,Hayır
+K-00889,2025-02-18 13:18:16,Almanca Başlangıç,Dil,Elif Şahin,Orta,Telefon,Ankara,750.0,17,,Hayır
+K-00890,2025-02-27 10:42:21,Web Geliştirme Temelleri,Yazılım,Can Öztürk,Orta,Telefon,İzmir,1200.0,60,3.5,Hayır
+K-00891,2024-03-11 19:44:49,Arayüz Tasarımı,Tasarım,Can Öztürk,Orta,Bilgisayar,Trabzon,900.0,93,,Hayır
+K-00892,2025-02-19 08:17:31,Grafik Tasarım Temelleri,Tasarım,Can Öztürk,Orta,Telefon,Ankara,900.0,35,,Hayır
+K-00893,2024-10-07 11:34:58,Grafik Tasarım Temelleri,Tasarım,Mehmet Kaya,İleri,Telefon,İzmir,450.0,26,3.7,Hayır
+K-00894,2025-03-22 14:34:32,İngilizce Konuşma,Dil,Elif Şahin,İleri,Tablet,Eskişehir,750.0,26,3.7,Hayır
+K-00895,2024-09-27 22:54:16,Etkili İletişim,Kişisel Gelişim,Elif Şahin,Orta,Bilgisayar,İzmir,450.0,92,5.0,Hayır
+K-00896,2025-03-12 11:26:15,Web Geliştirme Temelleri,Yazılım,Elif Şahin,İleri,Bilgisayar,Gaziantep,1200.0,71,5.0,Hayır
+K-00897,2024-11-14 14:06:26,Proje Yönetimi,Kişisel Gelişim,Can Öztürk,Orta,Bilgisayar,İzmir,360.0,44,4.2,Hayır
+K-00898,2024-07-29 15:01:53,Fotoğrafçılık,Tasarım,Elif Şahin,Başlangıç,Bilgisayar,Antalya,900.0,6,,Hayır
+K-00899,2024-03-01 19:34:15,Zaman Yönetimi,Kişisel Gelişim,Zeynep Arslan,Orta,Bilgisayar,Antalya,360.0,23,5.0,Hayır
+K-00900,2025-01-12 11:39:52,İş İngilizcesi,Dil,Can Öztürk,İleri,Bilgisayar,Bursa,750.0,64,4.2,Hayır
+K-00901,2024-07-21 13:14:09,Grafik Tasarım Temelleri,Tasarım,Zeynep Arslan,Başlangıç,Bilgisayar,Ankara,900.0,48,,Hayır
+K-00902,2024-07-19 11:38:41,Python ile Veri Analizi,Yazılım,Zeynep Arslan,Başlangıç,Telefon,Eskişehir,960.0,94,3.9,Hayır
+K-00903,2024-11-23 19:50:18,Python ile Otomasyon,Yazılım,Elif Şahin,İleri,Bilgisayar,Trabzon,1200.0,77,3.3,Hayır
+K-00904,2025-04-01 21:58:26,Almanca Başlangıç,Dil,Elif Şahin,Başlangıç,Bilgisayar,Trabzon,750.0,2,4.9,Hayır
+K-00905,2024-10-21 10:17:25,Etkili İletişim,Kişisel Gelişim,Can Öztürk,Başlangıç,Bilgisayar,Antalya,360.0,79,4.6,Hayır
+K-00906,2024-08-08 12:19:40,Python ile Veri Analizi,Yazılım,Ayşe Demir,Başlangıç,Telefon,Gaziantep,1200.0,76,3.7,Hayır
+K-00907,2024-04-22 21:58:24,Mobil Uygulama Geliştirme,Yazılım,Elif Şahin,Başlangıç,Tablet,İzmir,600.0,34,3.9,Hayır
+K-00908,2024-07-25 19:49:41,Almanca Başlangıç,Dil,Mehmet Kaya,Başlangıç,Bilgisayar,Eskişehir,750.0,91,4.0,Hayır
+K-00909,2024-08-16 13:15:22,Arayüz Tasarımı,Tasarım,Elif Şahin,Orta,Bilgisayar,Bursa,900.0,13,4.5,Hayır
+K-00910,2024-04-26 20:54:44,Python ile Otomasyon,Yazılım,Mehmet Kaya,Başlangıç,Telefon,Trabzon,600.0,98,,Hayır
+K-00911,2025-03-20 19:52:24,Mobil Uygulama Geliştirme,Yazılım,Zeynep Arslan,Başlangıç,Bilgisayar,İstanbul,1200.0,87,3.9,Hayır
+K-00912,2024-11-18 17:47:37,İngilizce Konuşma,Dil,Zeynep Arslan,Orta,Telefon,Eskişehir,600.0,68,4.4,Hayır
+K-00913,2024-09-21 08:50:26,İngilizce Konuşma,Dil,Zeynep Arslan,Orta,Tablet,Bursa,750.0,7,,Hayır
+K-00914,2024-06-30 22:12:35,Python ile Otomasyon,Yazılım,Zeynep Arslan,Başlangıç,Telefon,Ankara,1200.0,16,4.2,Hayır
+K-00915,2025-03-12 18:57:39,Almanca Başlangıç,Dil,Ayşe Demir,Başlangıç,Telefon,İzmir,750.0,26,,Hayır
+K-00916,2024-09-01 16:39:55,Python ile Otomasyon,Yazılım,Mehmet Kaya,Orta,Bilgisayar,Gaziantep,1200.0,81,3.9,Hayır
+K-00917,2025-02-23 15:56:48,İngilizce Konuşma,Dil,Zeynep Arslan,Orta,Bilgisayar,Antalya,750.0,43,,Hayır
+K-00918,2024-04-11 18:56:27,Zaman Yönetimi,Kişisel Gelişim,Zeynep Arslan,Orta,Bilgisayar,Eskişehir,360.0,33,,Hayır
+K-00919,2024-08-30 20:36:35,İş İngilizcesi,Dil,Ayşe Demir,Orta,Bilgisayar,Eskişehir,750.0,91,4.4,Hayır
+K-00920,2024-10-31 22:27:49,Python ile Veri Analizi,Yazılım,Elif Şahin,Başlangıç,Bilgisayar,Trabzon,600.0,68,3.5,Hayır
+K-00921,2024-06-18 20:31:13,Python ile Veri Analizi,Yazılım,Zeynep Arslan,Başlangıç,Bilgisayar,Eskişehir,1200.0,2,,Hayır
+K-00922,2024-08-06 18:12:14,Python ile Veri Analizi,Yazılım,Ayşe Demir,İleri,Bilgisayar,Trabzon,1200.0,55,,Hayır
+K-00923,2025-03-29 19:00:29,Web Geliştirme Temelleri,Yazılım,Can Öztürk,Orta,Bilgisayar,Eskişehir,1200.0,40,3.4,Hayır
+K-00924,2024-08-07 09:56:58,Mobil Uygulama Geliştirme,Yazılım,Ayşe Demir,Orta,Telefon,İstanbul,1200.0,10,,Hayır
+K-00925,2024-06-12 20:25:47,Web Geliştirme Temelleri,Yazılım,Ayşe Demir,İleri,Telefon,İzmir,1200.0,85,4.3,Hayır
+K-00926,2024-08-31 15:27:48,Python ile Veri Analizi,Yazılım,Can Öztürk,Başlangıç,Bilgisayar,İzmir,1200.0,25,3.9,Hayır
+K-00927,2024-05-13 22:35:07,Python ile Otomasyon,Yazılım,Ayşe Demir,Orta,Telefon,İzmir,1200.0,39,4.1,Hayır
+K-00928,2024-11-10 20:03:06,Zaman Yönetimi,Kişisel Gelişim,Mehmet Kaya,Orta,Bilgisayar,Bursa,225.0,22,3.7,Hayır
+K-00929,2024-08-28 21:44:09,Etkili İletişim,Kişisel Gelişim,Can Öztürk,Başlangıç,Bilgisayar,İstanbul,360.0,77,4.7,Hayır
+K-00930,2024-09-03 16:06:21,Almanca Başlangıç,Dil,Ayşe Demir,Başlangıç,Telefon,Antalya,600.0,32,2.9,Hayır
+K-00931,2024-04-15 19:44:36,Proje Yönetimi,Kişisel Gelişim,Elif Şahin,Başlangıç,Bilgisayar,Antalya,450.0,4,,Hayır
+K-00932,2024-08-12 19:36:14,İş İngilizcesi,Dil,Can Öztürk,Orta,Bilgisayar,Trabzon,750.0,19,5.0,Hayır
+K-00933,2025-01-07 21:59:40,Almanca Başlangıç,Dil,Ayşe Demir,Başlangıç,Bilgisayar,Ankara,750.0,67,4.6,Hayır
+K-00934,2024-04-20 08:57:41,Python ile Veri Analizi,Yazılım,Elif Şahin,Başlangıç,Bilgisayar,Ankara,1200.0,63,3.8,Hayır
+K-00935,2024-08-09 18:52:42,Web Geliştirme Temelleri,Yazılım,Can Öztürk,Orta,Telefon,İzmir,600.0,13,3.8,Hayır
+K-00936,2025-01-05 11:07:13,Python ile Veri Analizi,Yazılım,Can Öztürk,Başlangıç,Bilgisayar,Trabzon,1200.0,52,,Hayır
+K-00937,2025-01-17 13:27:41,Fotoğrafçılık,Tasarım,Mehmet Kaya,Başlangıç,Bilgisayar,Bursa,900.0,98,,Hayır
+K-00938,2024-10-25 10:30:17,Arayüz Tasarımı,Tasarım,Mehmet Kaya,Başlangıç,Bilgisayar,Antalya,720.0,74,5.0,Hayır
+K-00939,2024-09-02 18:02:34,Python ile Veri Analizi,Yazılım,Can Öztürk,Orta,Bilgisayar,İzmir,1200.0,14,3.7,Hayır
+K-00940,2025-04-02 22:43:42,Python ile Otomasyon,Yazılım,Can Öztürk,Başlangıç,Telefon,Eskişehir,960.0,67,,Hayır
+K-00941,2024-09-16 15:07:40,Fotoğrafçılık,Tasarım,Zeynep Arslan,Orta,Tablet,Trabzon,450.0,93,,Hayır
+K-00942,2025-01-09 09:28:46,İngilizce Konuşma,Dil,Can Öztürk,Başlangıç,Bilgisayar,Gaziantep,750.0,87,4.6,Hayır
+K-00943,2025-03-08 21:13:06,Fotoğrafçılık,Tasarım,Can Öztürk,İleri,Bilgisayar,İstanbul,720.0,76,4.8,Hayır
+K-00944,2024-12-14 10:17:54,Python ile Veri Analizi,Yazılım,Can Öztürk,Başlangıç,Bilgisayar,Bursa,960.0,71,3.3,Hayır
+K-00945,2024-04-19 17:16:52,Arayüz Tasarımı,Tasarım,Mehmet Kaya,Orta,Bilgisayar,Ankara,720.0,30,5.0,Hayır
+K-00946,2024-10-20 21:59:26,Python ile Otomasyon,Yazılım,Ayşe Demir,Başlangıç,Telefon,Ankara,1200.0,26,,Hayır
+K-00947,2025-01-20 16:36:25,Etkili İletişim,Kişisel Gelişim,Zeynep Arslan,Başlangıç,Telefon,Gaziantep,225.0,70,,Hayır
+K-00948,2024-11-09 22:11:35,İngilizce Konuşma,Dil,Ayşe Demir,İleri,Telefon,İstanbul,750.0,30,3.3,Hayır
+K-00949,2025-01-25 22:57:10,Almanca Başlangıç,Dil,Ayşe Demir,İleri,Tablet,Bursa,750.0,18,5.0,Hayır
+K-00950,2025-01-11 13:54:14,Proje Yönetimi,Kişisel Gelişim,Mehmet Kaya,Orta,Telefon,Ankara,450.0,82,,Hayır
+K-00951,2024-12-27 13:36:09,Almanca Başlangıç,Dil,Elif Şahin,Başlangıç,Bilgisayar,Trabzon,750.0,67,,Hayır
+K-00952,2024-07-27 09:56:29,Fotoğrafçılık,Tasarım,Can Öztürk,İleri,Bilgisayar,Antalya,900.0,60,4.4,Hayır
+K-00953,2025-04-01 11:32:03,Arayüz Tasarımı,Tasarım,Ayşe Demir,İleri,Telefon,Gaziantep,900.0,58,3.6,Hayır
+K-00954,2024-03-29 08:02:12,Etkili İletişim,Kişisel Gelişim,Zeynep Arslan,Başlangıç,Telefon,Trabzon,450.0,17,4.2,Hayır
+K-00955,2024-04-07 17:14:10,Python ile Veri Analizi,Yazılım,Zeynep Arslan,Başlangıç,Bilgisayar,Ankara,600.0,0,3.1,Hayır
+K-00956,2025-01-26 12:01:57,Python ile Veri Analizi,Yazılım,Zeynep Arslan,İleri,Telefon,İstanbul,1200.0,8,,Hayır
+K-00957,2025-01-28 19:42:32,Etkili İletişim,Kişisel Gelişim,Ayşe Demir,Orta,Bilgisayar,Trabzon,225.0,71,4.6,Hayır
+K-00958,2025-01-25 09:29:22,İngilizce Konuşma,Dil,Ayşe Demir,Başlangıç,Bilgisayar,Ankara,750.0,23,,Hayır
+K-00959,2024-05-17 11:23:48,Mobil Uygulama Geliştirme,Yazılım,Zeynep Arslan,Başlangıç,Telefon,Antalya,1200.0,68,3.9,Hayır
+K-00960,2024-03-23 17:57:26,Fotoğrafçılık,Tasarım,Elif Şahin,Başlangıç,Telefon,Trabzon,900.0,93,,Hayır
+K-00961,2024-07-31 12:54:06,İngilizce Konuşma,Dil,Zeynep Arslan,Başlangıç,Bilgisayar,Antalya,600.0,35,3.5,Hayır
+K-00962,2024-06-04 08:05:40,Arayüz Tasarımı,Tasarım,Mehmet Kaya,Orta,Telefon,İzmir,720.0,0,4.5,Hayır
+K-00963,2024-11-19 09:21:01,Web Geliştirme Temelleri,Yazılım,Elif Şahin,Başlangıç,Bilgisayar,Antalya,1200.0,70,3.8,Hayır
+K-00964,2024-09-25 19:05:30,İş İngilizcesi,Dil,Elif Şahin,İleri,Telefon,Antalya,750.0,29,,Hayır
+K-00965,2024-07-05 16:43:49,Python ile Otomasyon,Yazılım,Mehmet Kaya,Orta,Tablet,İzmir,960.0,69,,Hayır
+K-00966,2024-09-07 09:43:52,Python ile Veri Analizi,Yazılım,Can Öztürk,Başlangıç,Telefon,Eskişehir,1200.0,57,3.1,Hayır
+K-00967,2025-01-18 13:44:32,Web Geliştirme Temelleri,Yazılım,Elif Şahin,Başlangıç,Bilgisayar,İstanbul,1200.0,76,4.7,Hayır
+K-00968,2024-05-29 22:28:39,Python ile Veri Analizi,Yazılım,Mehmet Kaya,Başlangıç,Telefon,Ankara,1200.0,97,4.8,Hayır
+K-00969,2025-02-20 16:26:42,Proje Yönetimi,Kişisel Gelişim,Mehmet Kaya,Başlangıç,Telefon,İstanbul,450.0,58,,Hayır
+K-00970,2024-06-21 22:51:02,Grafik Tasarım Temelleri,Tasarım,Can Öztürk,İleri,Telefon,Eskişehir,720.0,34,4.2,Hayır
+K-00971,2024-06-08 08:17:01,Python ile Otomasyon,Yazılım,Mehmet Kaya,İleri,Bilgisayar,Ankara,1200.0,8,3.4,Hayır
+K-00972,2024-08-19 11:39:37,Proje Yönetimi,Kişisel Gelişim,Zeynep Arslan,Başlangıç,Bilgisayar,Ankara,450.0,79,4.3,Hayır
+K-00973,2024-04-02 12:08:44,İngilizce Konuşma,Dil,Zeynep Arslan,Başlangıç,Bilgisayar,Trabzon,750.0,83,,Hayır
+K-00974,2024-04-24 08:46:37,Python ile Veri Analizi,Yazılım,Mehmet Kaya,Başlangıç,Telefon,Eskişehir,600.0,23,4.2,Hayır
+K-00975,2025-01-03 22:10:24,İş İngilizcesi,Dil,Can Öztürk,Başlangıç,Telefon,Trabzon,600.0,65,2.2,Hayır
+K-00976,2024-10-11 19:43:46,İngilizce Konuşma,Dil,Mehmet Kaya,Başlangıç,Bilgisayar,Gaziantep,750.0,27,,Hayır
+K-00977,2024-06-13 11:50:58,Python ile Otomasyon,Yazılım,Zeynep Arslan,İleri,Bilgisayar,Bursa,1200.0,71,3.4,Hayır
+K-00978,2025-02-21 21:53:31,Python ile Veri Analizi,Yazılım,Mehmet Kaya,Başlangıç,Bilgisayar,Bursa,1200.0,37,,Hayır
+K-00979,2024-05-27 11:51:52,Almanca Başlangıç,Dil,Elif Şahin,Başlangıç,Tablet,Eskişehir,750.0,31,,Hayır
+K-00980,2024-05-15 15:29:44,Web Geliştirme Temelleri,Yazılım,Ayşe Demir,Başlangıç,Bilgisayar,İzmir,600.0,67,4.6,Hayır
+K-00981,2024-06-29 22:49:25,Web Geliştirme Temelleri,Yazılım,Mehmet Kaya,Başlangıç,Bilgisayar,Gaziantep,1200.0,7,3.3,Hayır
+K-00982,2024-03-16 21:32:19,Python ile Veri Analizi,Yazılım,Elif Şahin,Orta,Bilgisayar,Ankara,1200.0,3,4.2,Hayır
+K-00983,2024-06-06 15:31:36,Web Geliştirme Temelleri,Yazılım,Ayşe Demir,Başlangıç,Tablet,Eskişehir,960.0,79,,Hayır
+K-00984,2024-11-04 14:33:07,Python ile Veri Analizi,Yazılım,Mehmet Kaya,Başlangıç,Bilgisayar,İzmir,1200.0,46,3.9,Hayır
+K-00985,2025-02-21 15:11:20,Web Geliştirme Temelleri,Yazılım,Can Öztürk,Başlangıç,Bilgisayar,Trabzon,1200.0,34,4.7,Hayır
+K-00986,2025-03-19 15:18:02,Mobil Uygulama Geliştirme,Yazılım,Elif Şahin,Başlangıç,Bilgisayar,Bursa,960.0,13,3.8,Hayır
+K-00987,2024-08-09 17:52:15,Web Geliştirme Temelleri,Yazılım,Mehmet Kaya,Başlangıç,Tablet,Antalya,1200.0,93,,Hayır
+K-00988,2024-10-02 14:55:03,Etkili İletişim,Kişisel Gelişim,Zeynep Arslan,Orta,Bilgisayar,Trabzon,450.0,73,4.5,Hayır
+K-00989,2024-12-26 16:38:33,Python ile Otomasyon,Yazılım,Can Öztürk,Başlangıç,Telefon,Trabzon,600.0,5,,Hayır
+K-00990,2024-03-15 22:16:56,Grafik Tasarım Temelleri,Tasarım,Can Öztürk,Orta,Tablet,Gaziantep,900.0,18,,Hayır
+K-00991,2024-11-12 21:47:42,İş İngilizcesi,Dil,Mehmet Kaya,Orta,Telefon,İstanbul,600.0,10,3.1,Hayır
+K-00992,2025-01-06 14:46:26,Web Geliştirme Temelleri,Yazılım,Can Öztürk,Orta,Bilgisayar,Ankara,1200.0,55,3.2,Hayır
+K-00993,2024-04-19 11:40:12,Python ile Veri Analizi,Yazılım,Zeynep Arslan,Orta,Tablet,Gaziantep,1200.0,85,3.3,Hayır
+K-00994,2024-05-20 22:39:23,Python ile Otomasyon,Yazılım,Can Öztürk,Orta,Telefon,Bursa,1200.0,8,4.1,Hayır
+K-00995,2024-09-13 14:55:01,Almanca Başlangıç,Dil,Mehmet Kaya,Orta,Bilgisayar,İstanbul,750.0,91,5.0,Hayır
+K-00996,2024-06-13 14:32:36,Mobil Uygulama Geliştirme,Yazılım,Zeynep Arslan,Başlangıç,Bilgisayar,İstanbul,1200.0,45,3.7,Hayır
+K-00997,2024-03-13 15:02:59,İngilizce Konuşma,Dil,Elif Şahin,İleri,Bilgisayar,Trabzon,600.0,86,3.4,Hayır
+K-00998,2025-03-24 15:46:49,Python ile Veri Analizi,Yazılım,Can Öztürk,Orta,Telefon,Antalya,1200.0,29,4.1,Hayır
+K-00999,2024-11-23 14:14:55,Python ile Veri Analizi,Yazılım,Ayşe Demir,Orta,Tablet,Ankara,600.0,58,,Hayır
+K-01000,2024-08-01 11:34:01,İngilizce Konuşma,Dil,Elif Şahin,Orta,Bilgisayar,İzmir,600.0,63,,Hayır
+K-01001,2024-12-16 21:54:39,Almanca Başlangıç,Dil,Ayşe Demir,Orta,Bilgisayar,Trabzon,750.0,9,2.7,Hayır
+K-01002,2024-10-30 15:22:37,Etkili İletişim,Kişisel Gelişim,Mehmet Kaya,Başlangıç,Bilgisayar,Ankara,450.0,90,,Hayır
+K-01003,2024-08-05 09:13:41,İngilizce Konuşma,Dil,Can Öztürk,Orta,Telefon,Eskişehir,600.0,78,4.2,Hayır
+K-01004,2024-10-24 13:41:15,Web Geliştirme Temelleri,Yazılım,Zeynep Arslan,Başlangıç,Tablet,Eskişehir,1200.0,18,,Hayır
+K-01005,2024-03-31 10:58:28,Fotoğrafçılık,Tasarım,Zeynep Arslan,Orta,Bilgisayar,Bursa,900.0,86,3.4,Hayır
+K-01006,2024-06-13 13:07:18,Almanca Başlangıç,Dil,Ayşe Demir,Orta,Bilgisayar,Bursa,750.0,18,5.0,Hayır
+K-01007,2024-07-19 09:07:48,Python ile Veri Analizi,Yazılım,Mehmet Kaya,Orta,Bilgisayar,Bursa,960.0,32,,Hayır
+K-01008,2024-09-13 19:53:06,Grafik Tasarım Temelleri,Tasarım,Ayşe Demir,Başlangıç,Bilgisayar,İzmir,900.0,29,3.7,Hayır
+K-01009,2024-05-20 08:21:26,Mobil Uygulama Geliştirme,Yazılım,Mehmet Kaya,Başlangıç,Telefon,Ankara,1200.0,97,5.0,Hayır
+K-01010,2024-03-24 21:33:57,Fotoğrafçılık,Tasarım,Ayşe Demir,Başlangıç,Bilgisayar,Bursa,720.0,56,4.2,Hayır
+K-01011,2024-09-16 14:24:25,Grafik Tasarım Temelleri,Tasarım,Ayşe Demir,Başlangıç,Bilgisayar,Bursa,450.0,4,4.6,Hayır
+K-01012,2024-08-13 18:53:33,Python ile Veri Analizi,Yazılım,Ayşe Demir,Başlangıç,Bilgisayar,Ankara,960.0,52,4.4,Hayır
+K-01013,2025-01-03 09:06:31,Almanca Başlangıç,Dil,Zeynep Arslan,Başlangıç,Bilgisayar,Bursa,600.0,46,3.3,Hayır
+K-01014,2025-02-05 21:28:47,Web Geliştirme Temelleri,Yazılım,Ayşe Demir,İleri,Telefon,Eskişehir,600.0,89,4.4,Hayır
+K-01015,2024-07-17 17:37:50,Arayüz Tasarımı,Tasarım,Ayşe Demir,Başlangıç,Telefon,Bursa,900.0,37,4.4,Hayır
+K-01016,2025-02-15 17:50:01,Mobil Uygulama Geliştirme,Yazılım,Zeynep Arslan,Başlangıç,Bilgisayar,İstanbul,1200.0,48,3.3,Hayır
+K-01017,2024-12-03 14:40:14,Python ile Otomasyon,Yazılım,Mehmet Kaya,Başlangıç,Telefon,İzmir,1200.0,17,3.8,Hayır
+K-01018,2024-09-24 08:55:49,Grafik Tasarım Temelleri,Tasarım,Elif Şahin,Orta,Telefon,İzmir,900.0,59,4.1,Hayır
+K-01019,2024-04-21 15:38:31,Python ile Veri Analizi,Yazılım,Ayşe Demir,Orta,Bilgisayar,İstanbul,1200.0,68,4.5,Hayır
+K-01020,2024-04-18 09:11:42,Python ile Veri Analizi,Yazılım,Can Öztürk,Orta,Bilgisayar,Ankara,1200.0,38,4.0,Hayır
+K-01021,2024-12-12 12:03:13,Grafik Tasarım Temelleri,Tasarım,Zeynep Arslan,Başlangıç,Telefon,İstanbul,720.0,26,5.0,Hayır
+K-01022,2024-11-11 18:45:41,Zaman Yönetimi,Kişisel Gelişim,Zeynep Arslan,Başlangıç,Telefon,Gaziantep,450.0,51,,Hayır
+K-01023,2024-05-29 16:29:13,Almanca Başlangıç,Dil,Elif Şahin,Orta,Bilgisayar,Bursa,750.0,1,,Hayır
+K-01024,2024-03-26 11:42:41,Etkili İletişim,Kişisel Gelişim,Zeynep Arslan,Başlangıç,Bilgisayar,Bursa,360.0,99,3.2,Hayır
+K-01025,2024-06-04 16:37:00,İş İngilizcesi,Dil,Can Öztürk,Orta,Bilgisayar,Ankara,750.0,10,4.6,Hayır
+K-01026,2024-09-03 08:18:35,İngilizce Konuşma,Dil,Can Öztürk,Orta,Telefon,Gaziantep,600.0,0,3.2,Hayır
+K-01027,2024-06-19 19:40:46,Mobil Uygulama Geliştirme,Yazılım,Can Öztürk,Orta,Telefon,Trabzon,960.0,79,4.6,Hayır
+K-01028,2024-06-01 13:47:25,İş İngilizcesi,Dil,Can Öztürk,İleri,Telefon,İstanbul,750.0,82,,Hayır
+K-01029,2024-03-28 19:11:57,Grafik Tasarım Temelleri,Tasarım,Mehmet Kaya,Başlangıç,Tablet,İzmir,900.0,38,,Hayır
+K-01030,2024-09-11 19:07:32,Python ile Otomasyon,Yazılım,Zeynep Arslan,Orta,Telefon,Bursa,1200.0,16,,Hayır
+K-01031,2025-01-31 16:50:18,Python ile Veri Analizi,Yazılım,Ayşe Demir,Orta,Telefon,Eskişehir,960.0,78,,Hayır
+K-01032,2024-12-22 20:48:07,Mobil Uygulama Geliştirme,Yazılım,Ayşe Demir,Başlangıç,Tablet,İstanbul,960.0,51,4.5,Hayır
+K-01033,2025-01-15 18:46:12,Python ile Otomasyon,Yazılım,Can Öztürk,Orta,Tablet,Gaziantep,1200.0,35,4.4,Hayır
+K-01034,2024-05-15 08:50:48,Web Geliştirme Temelleri,Yazılım,Can Öztürk,Orta,Telefon,Trabzon,1200.0,71,4.7,Hayır
+K-01035,2024-11-21 10:39:03,Grafik Tasarım Temelleri,Tasarım,Ayşe Demir,İleri,Bilgisayar,Bursa,900.0,50,3.3,Hayır
+K-01036,2024-07-24 17:19:49,Mobil Uygulama Geliştirme,Yazılım,Zeynep Arslan,Başlangıç,Bilgisayar,İzmir,1200.0,71,5.0,Hayır
+K-01037,2024-07-20 12:43:10,Fotoğrafçılık,Tasarım,Mehmet Kaya,İleri,Bilgisayar,İzmir,900.0,96,4.2,Hayır
+K-01038,2024-11-06 12:47:46,Arayüz Tasarımı,Tasarım,Can Öztürk,Başlangıç,Telefon,Bursa,900.0,52,5.0,Hayır
+K-01039,2024-06-25 13:46:35,İngilizce Konuşma,Dil,Can Öztürk,Başlangıç,Bilgisayar,Ankara,600.0,22,,Hayır
+K-01040,2024-04-03 17:16:59,Python ile Veri Analizi,Yazılım,Can Öztürk,Başlangıç,Bilgisayar,İstanbul,1200.0,59,2.5,Hayır
+K-01041,2025-01-29 17:37:37,Python ile Veri Analizi,Yazılım,Can Öztürk,Başlangıç,Telefon,İzmir,1200.0,25,,Hayır
+K-01042,2024-10-09 08:06:00,Arayüz Tasarımı,Tasarım,Mehmet Kaya,Başlangıç,Tablet,Bursa,900.0,26,3.7,Hayır
+K-01043,2024-07-23 14:01:02,İngilizce Konuşma,Dil,Elif Şahin,Başlangıç,Telefon,İstanbul,375.0,21,4.4,Hayır
+K-01044,2024-10-06 19:15:46,Almanca Başlangıç,Dil,Can Öztürk,Orta,Bilgisayar,Gaziantep,750.0,50,,Hayır
+K-01045,2024-12-23 11:13:11,Etkili İletişim,Kişisel Gelişim,Ayşe Demir,Orta,Bilgisayar,İstanbul,450.0,64,3.8,Hayır
+K-01046,2024-10-28 22:16:48,Python ile Veri Analizi,Yazılım,Elif Şahin,Orta,Bilgisayar,Trabzon,1200.0,89,,Hayır
+K-01047,2024-03-25 16:23:17,Web Geliştirme Temelleri,Yazılım,Can Öztürk,İleri,Telefon,Gaziantep,1200.0,38,,Hayır
+K-01048,2024-09-23 10:30:39,Proje Yönetimi,Kişisel Gelişim,Mehmet Kaya,Başlangıç,Telefon,Antalya,450.0,66,4.1,Hayır
+K-01049,2024-07-20 09:56:33,Arayüz Tasarımı,Tasarım,Can Öztürk,Orta,Telefon,Gaziantep,900.0,1,4.5,Hayır
+K-01050,2024-08-30 17:53:23,İş İngilizcesi,Dil,Can Öztürk,Başlangıç,Telefon,İzmir,375.0,100,4.3,Evet
+K-01051,2025-03-16 12:18:37,Mobil Uygulama Geliştirme,Yazılım,Zeynep Arslan,Orta,Bilgisayar,Bursa,1200.0,3,3.5,Hayır
+K-01052,2024-09-15 16:31:39,Almanca Başlangıç,Dil,Ayşe Demir,Orta,Telefon,Bursa,750.0,0,3.9,Hayır
+K-01053,2025-03-14 22:46:35,Etkili İletişim,Kişisel Gelişim,Can Öztürk,Başlangıç,Bilgisayar,Ankara,225.0,41,4.6,Hayır
+K-01054,2025-02-13 12:53:48,Etkili İletişim,Kişisel Gelişim,Elif Şahin,Başlangıç,Telefon,İzmir,450.0,21,4.1,Hayır
+K-01055,2024-11-26 17:47:41,Arayüz Tasarımı,Tasarım,Elif Şahin,İleri,Bilgisayar,Ankara,900.0,11,4.7,Hayır
+K-01056,2024-06-04 16:41:12,Python ile Veri Analizi,Yazılım,Zeynep Arslan,İleri,Bilgisayar,Gaziantep,960.0,96,4.0,Hayır
+K-01057,2025-02-28 19:29:47,Python ile Otomasyon,Yazılım,Elif Şahin,İleri,Telefon,İzmir,1200.0,35,,Hayır
+K-01058,2024-04-03 10:58:44,Zaman Yönetimi,Kişisel Gelişim,Mehmet Kaya,Başlangıç,Telefon,İstanbul,450.0,75,5.0,Hayır
+K-01059,2024-05-25 09:29:09,Mobil Uygulama Geliştirme,Yazılım,Zeynep Arslan,Orta,Bilgisayar,Trabzon,960.0,5,4.2,Hayır
+K-01060,2025-01-19 16:05:53,Proje Yönetimi,Kişisel Gelişim,Mehmet Kaya,Başlangıç,Bilgisayar,İstanbul,450.0,41,4.4,Hayır
+K-01061,2024-12-02 16:50:14,Python ile Veri Analizi,Yazılım,Elif Şahin,Orta,Telefon,Gaziantep,960.0,55,3.9,Hayır
+K-01062,2024-09-20 22:25:00,Fotoğrafçılık,Tasarım,Elif Şahin,Başlangıç,Telefon,Eskişehir,900.0,13,4.6,Hayır
+K-01063,2024-09-02 15:33:50,Python ile Veri Analizi,Yazılım,Elif Şahin,Başlangıç,Tablet,Gaziantep,960.0,66,,Hayır
+K-01064,2024-07-18 15:33:58,Python ile Veri Analizi,Yazılım,Can Öztürk,Orta,Bilgisayar,İstanbul,1200.0,48,5.0,Hayır
+K-01065,2025-01-08 10:32:32,İş İngilizcesi,Dil,Mehmet Kaya,İleri,Telefon,Eskişehir,750.0,58,4.3,Hayır
+K-01066,2024-03-22 17:10:52,Mobil Uygulama Geliştirme,Yazılım,Ayşe Demir,İleri,Bilgisayar,Bursa,1200.0,66,,Hayır
+K-01067,2024-10-21 19:04:46,Arayüz Tasarımı,Tasarım,Zeynep Arslan,Başlangıç,Tablet,Bursa,900.0,24,4.8,Hayır
+K-01068,2025-02-08 18:01:47,Arayüz Tasarımı,Tasarım,Zeynep Arslan,Başlangıç,Tablet,Antalya,900.0,22,,Hayır
+K-01069,2024-12-23 18:56:29,Python ile Otomasyon,Yazılım,Mehmet Kaya,Başlangıç,Telefon,İzmir,1200.0,54,3.8,Hayır
+K-01070,2025-03-19 13:50:29,Proje Yönetimi,Kişisel Gelişim,Ayşe Demir,Başlangıç,Bilgisayar,Gaziantep,450.0,4,4.7,Hayır
+K-01071,2024-04-10 20:28:37,Python ile Otomasyon,Yazılım,Elif Şahin,Orta,Telefon,Eskişehir,1200.0,17,,Hayır
+K-01072,2024-10-01 08:42:23,Almanca Başlangıç,Dil,Mehmet Kaya,İleri,Bilgisayar,İzmir,750.0,82,,Hayır
+K-01073,2024-09-27 20:49:38,Web Geliştirme Temelleri,Yazılım,Ayşe Demir,Orta,Tablet,Gaziantep,960.0,40,5.0,Hayır
+K-01074,2024-04-16 08:45:58,Etkili İletişim,Kişisel Gelişim,Mehmet Kaya,Başlangıç,Telefon,Eskişehir,360.0,5,,Hayır
+K-01075,2024-07-26 17:28:54,Grafik Tasarım Temelleri,Tasarım,Can Öztürk,Başlangıç,Telefon,Ankara,900.0,61,5.0,Hayır
+K-01076,2025-03-15 20:56:20,Arayüz Tasarımı,Tasarım,Can Öztürk,İleri,Bilgisayar,Eskişehir,900.0,47,4.5,Hayır
+K-01077,2024-06-21 17:41:27,Proje Yönetimi,Kişisel Gelişim,Elif Şahin,Başlangıç,Bilgisayar,Ankara,450.0,36,,Hayır
+K-01078,2024-05-27 19:29:01,Web Geliştirme Temelleri,Yazılım,Can Öztürk,İleri,Bilgisayar,Ankara,1200.0,15,,Hayır
+K-01079,2024-11-03 13:48:47,Almanca Başlangıç,Dil,Zeynep Arslan,Orta,Bilgisayar,Eskişehir,750.0,98,3.3,Hayır
+K-01080,2024-10-19 08:45:58,Almanca Başlangıç,Dil,Elif Şahin,Orta,Bilgisayar,İzmir,600.0,86,3.9,Hayır
+K-01081,2024-11-17 12:16:43,Fotoğrafçılık,Tasarım,Mehmet Kaya,Başlangıç,Bilgisayar,Ankara,720.0,78,,Hayır
+K-01082,2024-08-25 09:14:37,Web Geliştirme Temelleri,Yazılım,Mehmet Kaya,Başlangıç,Bilgisayar,İzmir,1200.0,31,,Hayır
+K-01083,2024-06-03 10:34:14,Python ile Otomasyon,Yazılım,Zeynep Arslan,Orta,Bilgisayar,Trabzon,1200.0,98,4.8,Hayır
+K-01084,2024-12-10 15:56:07,İngilizce Konuşma,Dil,Zeynep Arslan,Orta,Bilgisayar,İzmir,750.0,68,,Hayır
+K-01085,2024-12-02 14:58:20,Python ile Veri Analizi,Yazılım,Elif Şahin,Başlangıç,Bilgisayar,Bursa,960.0,56,4.0,Hayır
+K-01086,2024-03-28 15:58:04,Fotoğrafçılık,Tasarım,Can Öztürk,Başlangıç,Bilgisayar,Gaziantep,900.0,88,4.2,Hayır
+K-01087,2024-11-29 16:27:05,Almanca Başlangıç,Dil,Can Öztürk,İleri,Bilgisayar,Gaziantep,750.0,11,,Hayır
+K-01088,2024-07-10 08:34:44,Zaman Yönetimi,Kişisel Gelişim,Ayşe Demir,İleri,Tablet,İzmir,360.0,35,4.0,Hayır
+K-01089,2024-10-14 09:01:18,Web Geliştirme Temelleri,Yazılım,Can Öztürk,Orta,Telefon,Eskişehir,600.0,84,3.7,Hayır
+K-01090,2024-09-04 14:11:09,Python ile Veri Analizi,Yazılım,Elif Şahin,Başlangıç,Bilgisayar,Gaziantep,1200.0,100,3.7,Evet
+K-01091,2024-09-28 18:21:42,İş İngilizcesi,Dil,Elif Şahin,Başlangıç,Bilgisayar,İstanbul,750.0,38,3.8,Hayır
+K-01092,2024-10-01 22:17:33,Python ile Otomasyon,Yazılım,Ayşe Demir,Orta,Bilgisayar,Antalya,1200.0,1,,Hayır
+K-01093,2024-07-22 10:20:17,İngilizce Konuşma,Dil,Can Öztürk,Başlangıç,Tablet,İzmir,750.0,4,3.7,Hayır
+K-01094,2024-07-26 17:29:40,Mobil Uygulama Geliştirme,Yazılım,Elif Şahin,Orta,Bilgisayar,Antalya,1200.0,82,2.8,Hayır
+K-01095,2024-12-03 14:37:53,Web Geliştirme Temelleri,Yazılım,Zeynep Arslan,Başlangıç,Bilgisayar,Trabzon,960.0,13,4.3,Hayır
+K-01096,2024-12-05 10:13:56,Mobil Uygulama Geliştirme,Yazılım,Can Öztürk,Orta,Telefon,Trabzon,960.0,3,3.4,Hayır
+K-01097,2025-03-17 18:03:10,Python ile Veri Analizi,Yazılım,Can Öztürk,Başlangıç,Telefon,İzmir,1200.0,53,3.8,Hayır
+K-01098,2024-05-01 11:51:16,Mobil Uygulama Geliştirme,Yazılım,Mehmet Kaya,Orta,Telefon,Eskişehir,1200.0,89,4.3,Hayır
+K-01099,2024-10-19 22:54:41,Grafik Tasarım Temelleri,Tasarım,Can Öztürk,Başlangıç,Bilgisayar,Eskişehir,900.0,23,3.8,Hayır
+K-01100,2024-10-09 22:25:09,İngilizce Konuşma,Dil,Can Öztürk,Orta,Telefon,Gaziantep,750.0,34,4.8,Hayır
+K-01101,2024-08-11 16:39:48,Python ile Otomasyon,Yazılım,Can Öztürk,Başlangıç,Tablet,Gaziantep,1200.0,51,,Hayır
+K-01102,2024-03-21 14:37:30,Mobil Uygulama Geliştirme,Yazılım,Elif Şahin,Başlangıç,Bilgisayar,İstanbul,1200.0,86,,Hayır
+K-01103,2024-05-31 17:25:32,İngilizce Konuşma,Dil,Zeynep Arslan,Başlangıç,Telefon,Eskişehir,750.0,68,4.1,Hayır
+K-01104,2025-01-07 15:53:20,Python ile Otomasyon,Yazılım,Mehmet Kaya,Orta,Tablet,İstanbul,1200.0,34,,Hayır
+K-01105,2024-11-25 21:08:19,Python ile Otomasyon,Yazılım,Ayşe Demir,Orta,Bilgisayar,Ankara,960.0,66,4.1,Hayır
+K-01106,2024-07-08 08:33:44,Web Geliştirme Temelleri,Yazılım,Zeynep Arslan,Orta,Telefon,Bursa,1200.0,5,4.3,Hayır
+K-01107,2025-03-11 21:38:07,İngilizce Konuşma,Dil,Zeynep Arslan,İleri,Bilgisayar,İstanbul,600.0,91,4.5,Hayır
+K-01108,2024-03-12 20:14:42,Proje Yönetimi,Kişisel Gelişim,Can Öztürk,Orta,Bilgisayar,İstanbul,450.0,69,5.0,Hayır
+K-01109,2025-01-07 17:18:09,Arayüz Tasarımı,Tasarım,Mehmet Kaya,Orta,Telefon,Bursa,720.0,29,4.3,Hayır
+K-01110,2024-07-24 09:36:42,Arayüz Tasarımı,Tasarım,Elif Şahin,Başlangıç,Bilgisayar,Ankara,900.0,64,4.3,Hayır
+K-01111,2024-05-30 11:11:07,Proje Yönetimi,Kişisel Gelişim,Elif Şahin,Orta,Bilgisayar,Trabzon,450.0,65,4.2,Hayır
+K-01112,2024-03-09 16:41:13,Python ile Otomasyon,Yazılım,Ayşe Demir,Başlangıç,Telefon,İstanbul,1200.0,14,4.8,Hayır
+K-01113,2024-12-08 22:10:27,Mobil Uygulama Geliştirme,Yazılım,Zeynep Arslan,Başlangıç,Telefon,Ankara,1200.0,49,3.3,Hayır
+K-01114,2025-04-03 18:04:36,Arayüz Tasarımı,Tasarım,Ayşe Demir,Başlangıç,Bilgisayar,İzmir,900.0,40,4.3,Hayır
+K-01115,2024-07-29 19:05:49,İngilizce Konuşma,Dil,Ayşe Demir,Orta,Telefon,Bursa,600.0,57,4.4,Hayır
+K-01116,2024-06-15 22:12:50,Python ile Veri Analizi,Yazılım,Can Öztürk,Başlangıç,Telefon,Antalya,960.0,78,3.1,Hayır
+K-01117,2024-10-14 20:49:57,Python ile Otomasyon,Yazılım,Mehmet Kaya,İleri,Telefon,İzmir,1200.0,40,4.0,Hayır
+K-01118,2024-06-11 13:32:31,Almanca Başlangıç,Dil,Mehmet Kaya,Orta,Telefon,İzmir,750.0,97,3.7,Hayır
+K-01119,2024-04-06 13:08:47,Proje Yönetimi,Kişisel Gelişim,Ayşe Demir,Başlangıç,Bilgisayar,Trabzon,450.0,89,4.1,Hayır
+K-01120,2024-06-16 11:15:13,Mobil Uygulama Geliştirme,Yazılım,Elif Şahin,Orta,Telefon,Gaziantep,1200.0,66,,Hayır
+K-01121,2024-03-30 22:30:00,Fotoğrafçılık,Tasarım,Mehmet Kaya,Orta,Bilgisayar,Eskişehir,900.0,34,4.1,Hayır
+K-01122,2024-03-24 08:21:07,Web Geliştirme Temelleri,Yazılım,Can Öztürk,İleri,Bilgisayar,Bursa,1200.0,4,3.5,Hayır
+K-01123,2024-03-08 08:40:50,Python ile Veri Analizi,Yazılım,Mehmet Kaya,Başlangıç,Bilgisayar,Bursa,1200.0,10,3.7,Hayır
+K-01124,2024-11-03 09:03:44,Mobil Uygulama Geliştirme,Yazılım,Elif Şahin,Orta,Telefon,İstanbul,600.0,74,,Hayır
+K-01125,2024-06-19 17:23:52,Etkili İletişim,Kişisel Gelişim,Can Öztürk,Orta,Bilgisayar,Antalya,450.0,10,5.0,Hayır
+K-01126,2024-12-07 19:34:06,İş İngilizcesi,Dil,Elif Şahin,Orta,Bilgisayar,İstanbul,750.0,72,4.1,Hayır
+K-01127,2025-01-13 15:57:28,Python ile Otomasyon,Yazılım,Elif Şahin,Başlangıç,Telefon,İzmir,1200.0,0,3.9,Hayır
+K-01128,2025-02-13 11:00:38,Python ile Veri Analizi,Yazılım,Ayşe Demir,Başlangıç,Telefon,Gaziantep,600.0,69,4.4,Hayır
+K-01129,2025-03-30 13:05:47,Etkili İletişim,Kişisel Gelişim,Can Öztürk,Başlangıç,Bilgisayar,Bursa,360.0,33,,Hayır
+K-01130,2024-08-04 16:00:23,Web Geliştirme Temelleri,Yazılım,Mehmet Kaya,Başlangıç,Bilgisayar,İzmir,960.0,40,,Hayır
+K-01131,2024-06-03 14:46:52,Fotoğrafçılık,Tasarım,Zeynep Arslan,Orta,Bilgisayar,İstanbul,900.0,0,3.4,Hayır
+K-01132,2024-08-10 22:55:50,Zaman Yönetimi,Kişisel Gelişim,Can Öztürk,Orta,Bilgisayar,Bursa,450.0,1,,Hayır
+K-01133,2024-04-18 13:12:00,Mobil Uygulama Geliştirme,Yazılım,Ayşe Demir,İleri,Bilgisayar,Gaziantep,1200.0,39,3.8,Hayır
+K-01134,2024-04-15 15:23:43,Python ile Otomasyon,Yazılım,Mehmet Kaya,Başlangıç,Bilgisayar,İstanbul,600.0,70,4.0,Hayır
+K-01135,2024-05-19 20:32:39,Fotoğrafçılık,Tasarım,Mehmet Kaya,Başlangıç,Telefon,İstanbul,900.0,22,,Hayır
+K-01136,2024-11-27 13:02:54,Grafik Tasarım Temelleri,Tasarım,Mehmet Kaya,Başlangıç,Bilgisayar,Ankara,900.0,33,4.4,Hayır
+K-01137,2024-04-23 09:51:00,Python ile Otomasyon,Yazılım,Mehmet Kaya,Başlangıç,Bilgisayar,Eskişehir,600.0,77,4.1,Hayır
+K-01138,2025-01-22 13:39:18,İngilizce Konuşma,Dil,Mehmet Kaya,Orta,Tablet,Ankara,750.0,57,4.2,Hayır
+K-01139,2024-07-13 10:17:34,Web Geliştirme Temelleri,Yazılım,Elif Şahin,Orta,Bilgisayar,İstanbul,1200.0,19,4.9,Hayır
+K-01140,2024-07-16 12:15:57,Python ile Veri Analizi,Yazılım,Elif Şahin,Başlangıç,Telefon,İzmir,1200.0,98,3.9,Hayır
+K-01141,2024-06-14 12:09:07,Mobil Uygulama Geliştirme,Yazılım,Elif Şahin,Başlangıç,Bilgisayar,Ankara,960.0,97,4.4,Hayır
+K-01142,2024-07-02 20:01:14,Proje Yönetimi,Kişisel Gelişim,Elif Şahin,Başlangıç,Bilgisayar,Ankara,450.0,12,4.5,Hayır
+K-01143,2025-03-14 21:13:38,Python ile Otomasyon,Yazılım,Mehmet Kaya,Başlangıç,Bilgisayar,Gaziantep,1200.0,2,3.3,Hayır
+K-01144,2024-04-29 22:47:37,Python ile Veri Analizi,Yazılım,Zeynep Arslan,Orta,Bilgisayar,İzmir,600.0,53,,Hayır
+K-01145,2025-01-15 09:11:35,Python ile Veri Analizi,Yazılım,Can Öztürk,Orta,Bilgisayar,Ankara,1200.0,96,2.8,Hayır
+K-01146,2024-05-20 09:44:10,Python ile Veri Analizi,Yazılım,Ayşe Demir,Orta,Tablet,Eskişehir,1200.0,45,,Hayır
+K-01147,2024-03-28 19:33:36,Web Geliştirme Temelleri,Yazılım,Elif Şahin,Orta,Bilgisayar,Ankara,600.0,7,2.8,Hayır
+K-01148,2025-02-06 16:44:33,Web Geliştirme Temelleri,Yazılım,Zeynep Arslan,Başlangıç,Telefon,Antalya,1200.0,46,,Hayır
+K-01149,2025-02-16 16:03:08,Fotoğrafçılık,Tasarım,Elif Şahin,Başlangıç,Telefon,Eskişehir,900.0,68,3.0,Hayır
+K-01150,2024-10-31 18:01:20,Web Geliştirme Temelleri,Yazılım,Mehmet Kaya,Başlangıç,Telefon,Gaziantep,960.0,58,,Hayır
+K-01151,2025-01-03 15:01:24,Python ile Veri Analizi,Yazılım,Ayşe Demir,Orta,Telefon,Bursa,1200.0,63,4.8,Hayır
+K-01152,2024-09-22 13:31:47,İş İngilizcesi,Dil,Zeynep Arslan,Orta,Telefon,Gaziantep,750.0,68,,Hayır
+K-01153,2025-01-05 14:11:29,İngilizce Konuşma,Dil,Elif Şahin,Başlangıç,Bilgisayar,Eskişehir,750.0,2,4.0,Hayır
+K-01154,2025-01-16 10:21:39,Python ile Veri Analizi,Yazılım,Elif Şahin,Başlangıç,Telefon,Trabzon,1200.0,97,3.9,Hayır
+K-01155,2024-08-04 17:00:58,Web Geliştirme Temelleri,Yazılım,Ayşe Demir,Başlangıç,Bilgisayar,Gaziantep,600.0,61,4.0,Hayır
+K-01156,2024-07-24 21:48:47,Almanca Başlangıç,Dil,Ayşe Demir,Orta,Bilgisayar,Antalya,750.0,60,2.5,Hayır
+K-01157,2024-10-11 21:10:50,Python ile Otomasyon,Yazılım,Elif Şahin,Orta,Bilgisayar,Antalya,1200.0,63,3.6,Hayır
+K-01158,2024-06-11 21:02:22,Arayüz Tasarımı,Tasarım,Mehmet Kaya,Orta,Bilgisayar,Gaziantep,900.0,85,3.8,Hayır
+K-01159,2024-11-04 17:19:55,Web Geliştirme Temelleri,Yazılım,Mehmet Kaya,İleri,Telefon,Bursa,1200.0,98,4.3,Hayır
+K-01160,2025-01-04 21:46:23,İngilizce Konuşma,Dil,Elif Şahin,Başlangıç,Bilgisayar,Eskişehir,600.0,83,4.1,Hayır
+K-01161,2025-03-26 11:28:43,Web Geliştirme Temelleri,Yazılım,Elif Şahin,Orta,Telefon,İstanbul,600.0,69,3.8,Hayır
+K-01162,2024-03-29 19:08:30,Proje Yönetimi,Kişisel Gelişim,Ayşe Demir,Orta,Telefon,Ankara,450.0,94,,Hayır
+K-01163,2024-05-27 20:19:54,Arayüz Tasarımı,Tasarım,Mehmet Kaya,Başlangıç,Bilgisayar,Ankara,900.0,100,3.6,Evet
+K-01164,2025-01-07 12:17:39,Fotoğrafçılık,Tasarım,Zeynep Arslan,Orta,Bilgisayar,İstanbul,900.0,64,,Hayır
+K-01165,2024-12-03 19:53:28,Mobil Uygulama Geliştirme,Yazılım,Can Öztürk,Başlangıç,Bilgisayar,Trabzon,1200.0,83,4.8,Hayır
+K-01166,2024-11-27 15:04:06,Python ile Otomasyon,Yazılım,Can Öztürk,Orta,Tablet,İstanbul,1200.0,46,4.2,Hayır
+K-01167,2024-06-01 18:56:51,Proje Yönetimi,Kişisel Gelişim,Elif Şahin,Başlangıç,Telefon,İstanbul,450.0,15,3.8,Hayır
+K-01168,2024-03-07 08:39:01,Web Geliştirme Temelleri,Yazılım,Zeynep Arslan,Başlangıç,Bilgisayar,İstanbul,960.0,82,,Hayır
+K-01169,2025-02-07 08:17:37,Etkili İletişim,Kişisel Gelişim,Zeynep Arslan,Başlangıç,Bilgisayar,Trabzon,450.0,36,4.1,Hayır
+K-01170,2024-12-24 22:44:39,İngilizce Konuşma,Dil,Mehmet Kaya,İleri,Bilgisayar,Bursa,750.0,91,,Hayır
+K-01171,2024-06-27 15:42:13,Arayüz Tasarımı,Tasarım,Elif Şahin,Başlangıç,Bilgisayar,Eskişehir,720.0,17,4.1,Hayır
+K-01172,2024-10-11 10:00:05,Web Geliştirme Temelleri,Yazılım,Elif Şahin,Orta,Tablet,Bursa,1200.0,46,4.8,Hayır
+K-01173,2024-10-18 15:55:37,Zaman Yönetimi,Kişisel Gelişim,Can Öztürk,Başlangıç,Telefon,Bursa,360.0,31,,Hayır
+K-01174,2024-12-28 19:06:23,İş İngilizcesi,Dil,Ayşe Demir,Başlangıç,Telefon,Ankara,750.0,86,3.6,Hayır
+K-01175,2024-06-06 20:13:05,Web Geliştirme Temelleri,Yazılım,Zeynep Arslan,İleri,Bilgisayar,Ankara,960.0,7,4.3,Hayır
+K-01176,2025-03-25 11:49:53,Fotoğrafçılık,Tasarım,Zeynep Arslan,İleri,Telefon,Antalya,900.0,21,,Hayır
+K-01177,2024-07-07 22:13:27,Mobil Uygulama Geliştirme,Yazılım,Zeynep Arslan,Orta,Bilgisayar,Antalya,1200.0,39,4.1,Hayır
+K-01178,2025-02-17 18:27:02,Arayüz Tasarımı,Tasarım,Ayşe Demir,Başlangıç,Telefon,Antalya,720.0,43,4.3,Hayır
+K-01179,2025-03-14 14:48:38,Grafik Tasarım Temelleri,Tasarım,Can Öztürk,Orta,Telefon,Ankara,450.0,89,5.0,Hayır
+K-01180,2024-10-09 18:35:37,İngilizce Konuşma,Dil,Ayşe Demir,Başlangıç,Bilgisayar,Trabzon,600.0,10,4.4,Hayır
+K-01181,2024-04-23 14:13:27,Mobil Uygulama Geliştirme,Yazılım,Can Öztürk,Başlangıç,Bilgisayar,İstanbul,1200.0,52,4.6,Hayır
+K-01182,2024-12-21 21:52:44,Mobil Uygulama Geliştirme,Yazılım,Elif Şahin,Başlangıç,Bilgisayar,Bursa,960.0,22,4.2,Hayır
+K-01183,2024-04-26 08:25:33,Arayüz Tasarımı,Tasarım,Elif Şahin,Orta,Bilgisayar,Ankara,900.0,99,4.0,Hayır
+K-01184,2024-09-29 12:39:13,İngilizce Konuşma,Dil,Can Öztürk,Orta,Telefon,İstanbul,600.0,17,4.9,Hayır
+K-01185,2024-09-10 22:06:03,Proje Yönetimi,Kişisel Gelişim,Ayşe Demir,Orta,Bilgisayar,Ankara,450.0,75,,Hayır
+K-01186,2024-11-18 21:30:43,Etkili İletişim,Kişisel Gelişim,Can Öztürk,Başlangıç,Telefon,Eskişehir,450.0,82,3.5,Hayır
+K-01187,2025-02-24 14:27:28,Web Geliştirme Temelleri,Yazılım,Elif Şahin,Başlangıç,Bilgisayar,Trabzon,1200.0,41,3.6,Hayır
+K-01188,2024-12-14 15:36:51,Python ile Veri Analizi,Yazılım,Zeynep Arslan,Orta,Telefon,İstanbul,960.0,21,3.8,Hayır
+K-01189,2025-01-19 22:48:37,İngilizce Konuşma,Dil,Ayşe Demir,Başlangıç,Telefon,İzmir,750.0,54,3.1,Hayır
+K-01190,2024-10-18 10:19:13,Fotoğrafçılık,Tasarım,Elif Şahin,Başlangıç,Tablet,İstanbul,450.0,14,4.4,Hayır
+K-01191,2024-07-30 13:51:40,Zaman Yönetimi,Kişisel Gelişim,Mehmet Kaya,Başlangıç,Telefon,Gaziantep,225.0,57,4.0,Hayır
+K-01192,2024-10-27 09:53:46,İş İngilizcesi,Dil,Elif Şahin,Orta,Telefon,Trabzon,750.0,81,5.0,Hayır
+K-01193,2024-04-25 12:09:51,Etkili İletişim,Kişisel Gelişim,Can Öztürk,İleri,Bilgisayar,Antalya,225.0,9,,Hayır
+K-01194,2024-07-12 11:49:18,Python ile Veri Analizi,Yazılım,Ayşe Demir,İleri,Bilgisayar,Bursa,960.0,51,4.1,Hayır
+K-01195,2024-04-12 19:42:46,Python ile Otomasyon,Yazılım,Mehmet Kaya,Orta,Bilgisayar,İstanbul,1200.0,65,3.0,Hayır
+K-01196,2024-04-14 11:44:37,Fotoğrafçılık,Tasarım,Zeynep Arslan,Orta,Telefon,Gaziantep,720.0,9,3.5,Hayır
+K-01197,2024-09-02 14:32:34,Python ile Otomasyon,Yazılım,Ayşe Demir,Başlangıç,Tablet,Eskişehir,1200.0,80,4.1,Hayır
+K-01198,2024-10-20 14:42:52,Mobil Uygulama Geliştirme,Yazılım,Mehmet Kaya,Orta,Telefon,İzmir,1200.0,27,5.0,Hayır
+K-01199,2024-09-05 22:45:37,İş İngilizcesi,Dil,Ayşe Demir,Orta,Telefon,Trabzon,750.0,94,5.0,Hayır
+K-01200,2024-03-18 13:06:53,Web Geliştirme Temelleri,Yazılım,Mehmet Kaya,Başlangıç,Tablet,Gaziantep,1200.0,30,3.8,Hayır
+K-01201,2025-03-13 15:41:46,Almanca Başlangıç,Dil,Can Öztürk,Başlangıç,Bilgisayar,Ankara,750.0,5,,Hayır
+K-01202,2024-12-29 21:22:24,Almanca Başlangıç,Dil,Mehmet Kaya,Başlangıç,Telefon,Antalya,750.0,85,3.7,Hayır
+K-01203,2024-05-04 17:39:43,Web Geliştirme Temelleri,Yazılım,Ayşe Demir,Orta,Bilgisayar,Antalya,960.0,57,4.4,Hayır
+K-01204,2024-11-01 19:08:25,Mobil Uygulama Geliştirme,Yazılım,Can Öztürk,Başlangıç,Telefon,Eskişehir,1200.0,82,,Hayır
+K-01205,2025-02-28 10:56:46,Web Geliştirme Temelleri,Yazılım,Elif Şahin,İleri,Tablet,İzmir,1200.0,9,3.6,Hayır
+K-01206,2024-09-29 10:49:48,Web Geliştirme Temelleri,Yazılım,Elif Şahin,İleri,Telefon,İstanbul,1200.0,98,,Hayır
+K-01207,2025-03-18 12:47:52,Python ile Otomasyon,Yazılım,Mehmet Kaya,Başlangıç,Telefon,Ankara,1200.0,34,3.5,Hayır
+K-01208,2025-02-15 08:58:51,Grafik Tasarım Temelleri,Tasarım,Mehmet Kaya,Başlangıç,Bilgisayar,Antalya,900.0,47,2.7,Hayır
+K-01209,2024-09-26 19:27:39,Grafik Tasarım Temelleri,Tasarım,Ayşe Demir,İleri,Telefon,Gaziantep,900.0,42,,Hayır
+K-01210,2024-10-24 21:33:31,Mobil Uygulama Geliştirme,Yazılım,Ayşe Demir,Başlangıç,Tablet,İstanbul,600.0,25,4.3,Hayır
+K-01211,2024-10-27 19:16:42,Python ile Otomasyon,Yazılım,Zeynep Arslan,Orta,Telefon,İstanbul,1200.0,35,4.2,Hayır
+K-01212,2024-11-13 18:27:50,Etkili İletişim,Kişisel Gelişim,Mehmet Kaya,Başlangıç,Telefon,Gaziantep,450.0,67,,Hayır
+K-01213,2024-05-31 10:37:16,Python ile Otomasyon,Yazılım,Mehmet Kaya,Başlangıç,Bilgisayar,Ankara,1200.0,4,,Hayır
+K-01214,2024-12-19 20:42:23,Grafik Tasarım Temelleri,Tasarım,Can Öztürk,Orta,Bilgisayar,Trabzon,900.0,49,3.5,Hayır
+K-01215,2024-07-18 16:30:55,İş İngilizcesi,Dil,Ayşe Demir,İleri,Bilgisayar,Antalya,750.0,31,4.2,Hayır
+K-01216,2024-05-22 19:51:27,Python ile Otomasyon,Yazılım,Elif Şahin,İleri,Bilgisayar,Gaziantep,960.0,58,2.6,Hayır
+K-01217,2024-04-23 22:20:07,Arayüz Tasarımı,Tasarım,Ayşe Demir,Başlangıç,Tablet,Ankara,720.0,78,3.3,Hayır
+K-01218,2025-02-09 21:39:37,Mobil Uygulama Geliştirme,Yazılım,Mehmet Kaya,Başlangıç,Bilgisayar,İstanbul,960.0,66,,Hayır
+K-01219,2024-11-21 09:19:15,Etkili İletişim,Kişisel Gelişim,Mehmet Kaya,Başlangıç,Bilgisayar,Bursa,450.0,11,3.4,Hayır
+K-01220,2024-06-10 14:53:04,Proje Yönetimi,Kişisel Gelişim,Zeynep Arslan,Orta,Bilgisayar,Eskişehir,450.0,20,4.0,Hayır
+K-01221,2025-03-13 16:40:07,Almanca Başlangıç,Dil,Zeynep Arslan,Başlangıç,Telefon,Bursa,750.0,20,,Hayır
+K-01222,2024-05-08 21:01:01,Python ile Otomasyon,Yazılım,Ayşe Demir,İleri,Bilgisayar,İstanbul,1200.0,2,3.6,Hayır
+K-01223,2024-09-18 09:47:01,Python ile Otomasyon,Yazılım,Zeynep Arslan,İleri,Telefon,Eskişehir,1200.0,100,,Evet
+K-01224,2024-07-21 17:03:19,Fotoğrafçılık,Tasarım,Ayşe Demir,İleri,Tablet,İstanbul,900.0,51,4.4,Hayır
+K-01225,2024-08-27 16:53:00,İş İngilizcesi,Dil,Mehmet Kaya,Orta,Telefon,Eskişehir,375.0,65,4.1,Hayır
+K-01226,2024-12-07 08:34:07,Zaman Yönetimi,Kişisel Gelişim,Zeynep Arslan,İleri,Bilgisayar,Eskişehir,450.0,59,,Hayır
+K-01227,2024-12-06 20:44:12,Python ile Veri Analizi,Yazılım,Can Öztürk,İleri,Telefon,Gaziantep,1200.0,69,5.0,Hayır
+K-01228,2024-12-13 20:47:06,Python ile Otomasyon,Yazılım,Zeynep Arslan,Başlangıç,Bilgisayar,Gaziantep,1200.0,48,4.5,Hayır
+K-01229,2024-04-12 22:54:42,Fotoğrafçılık,Tasarım,Elif Şahin,İleri,Bilgisayar,Eskişehir,450.0,18,,Hayır
+K-01230,2024-06-21 18:19:57,İngilizce Konuşma,Dil,Elif Şahin,Orta,Bilgisayar,İstanbul,600.0,7,5.0,Hayır
+K-01231,2024-12-18 14:11:09,Zaman Yönetimi,Kişisel Gelişim,Ayşe Demir,Başlangıç,Telefon,İzmir,450.0,4,3.4,Hayır
+K-01232,2025-01-29 14:41:28,Fotoğrafçılık,Tasarım,Ayşe Demir,İleri,Telefon,İzmir,720.0,20,,Hayır
+K-01233,2024-08-19 11:12:12,Web Geliştirme Temelleri,Yazılım,Can Öztürk,Orta,Bilgisayar,Eskişehir,1200.0,40,3.8,Hayır
+K-01234,2025-01-12 19:19:05,Proje Yönetimi,Kişisel Gelişim,Can Öztürk,Orta,Bilgisayar,Antalya,450.0,95,4.4,Hayır
+K-01235,2024-12-11 15:50:03,Python ile Otomasyon,Yazılım,Mehmet Kaya,İleri,Bilgisayar,İzmir,1200.0,22,,Hayır
+K-01236,2024-10-09 11:40:38,Web Geliştirme Temelleri,Yazılım,Can Öztürk,Orta,Bilgisayar,Ankara,960.0,54,3.9,Hayır
+K-01237,2024-08-29 11:03:22,İş İngilizcesi,Dil,Ayşe Demir,Başlangıç,Bilgisayar,Ankara,600.0,30,3.8,Hayır
+K-01238,2024-08-06 09:44:07,Proje Yönetimi,Kişisel Gelişim,Mehmet Kaya,Başlangıç,Bilgisayar,İzmir,450.0,98,,Hayır
+K-01239,2024-04-30 16:47:16,Python ile Veri Analizi,Yazılım,Mehmet Kaya,Orta,Bilgisayar,İstanbul,1200.0,3,3.5,Hayır
+K-01240,2024-08-21 18:55:54,Almanca Başlangıç,Dil,Elif Şahin,Başlangıç,Bilgisayar,Ankara,750.0,67,,Hayır
+K-01241,2025-01-16 19:03:13,Mobil Uygulama Geliştirme,Yazılım,Ayşe Demir,Başlangıç,Bilgisayar,Antalya,1200.0,58,3.5,Hayır
+K-01242,2025-02-21 08:28:52,Zaman Yönetimi,Kişisel Gelişim,Ayşe Demir,Başlangıç,Telefon,Gaziantep,450.0,78,3.8,Hayır
+K-01243,2024-08-11 08:51:47,Arayüz Tasarımı,Tasarım,Ayşe Demir,Başlangıç,Bilgisayar,Eskişehir,900.0,63,3.5,Hayır
+K-01244,2024-10-27 20:42:09,Almanca Başlangıç,Dil,Mehmet Kaya,Başlangıç,Telefon,Eskişehir,750.0,87,,Hayır
+K-01245,2024-07-12 15:34:32,Web Geliştirme Temelleri,Yazılım,Elif Şahin,Başlangıç,Telefon,İstanbul,600.0,84,,Hayır
+K-01246,2024-08-20 15:55:08,Zaman Yönetimi,Kişisel Gelişim,Ayşe Demir,Orta,Bilgisayar,Ankara,225.0,61,,Hayır
+K-01247,2024-10-03 13:36:04,Python ile Veri Analizi,Yazılım,Can Öztürk,Orta,Bilgisayar,İzmir,1200.0,72,3.9,Hayır
+K-01248,2024-07-12 08:34:45,Zaman Yönetimi,Kişisel Gelişim,Ayşe Demir,Başlangıç,Tablet,İstanbul,450.0,73,4.8,Hayır
+K-01249,2024-05-23 15:22:28,Python ile Otomasyon,Yazılım,Ayşe Demir,Başlangıç,Bilgisayar,Bursa,1200.0,95,,Hayır
+K-01250,2024-04-17 08:25:53,Mobil Uygulama Geliştirme,Yazılım,Can Öztürk,Başlangıç,Bilgisayar,Gaziantep,1200.0,26,5.0,Hayır
+K-01251,2024-11-16 08:19:49,İngilizce Konuşma,Dil,Mehmet Kaya,Orta,Telefon,Bursa,750.0,52,4.4,Hayır
+K-01252,2024-11-26 15:41:07,Web Geliştirme Temelleri,Yazılım,Can Öztürk,Orta,Telefon,Gaziantep,1200.0,81,3.9,Hayır
+K-01253,2025-03-20 08:21:59,Almanca Başlangıç,Dil,Zeynep Arslan,Orta,Bilgisayar,Antalya,750.0,67,4.4,Hayır
+K-01254,2024-05-24 08:57:49,Almanca Başlangıç,Dil,Ayşe Demir,Başlangıç,Telefon,İzmir,750.0,64,,Hayır
+K-01255,2024-05-20 17:23:31,Fotoğrafçılık,Tasarım,Elif Şahin,Orta,Bilgisayar,Ankara,450.0,49,3.2,Hayır
+K-01256,2025-04-04 17:57:37,İş İngilizcesi,Dil,Can Öztürk,Orta,Bilgisayar,Ankara,750.0,37,4.3,Hayır
+K-01257,2024-11-16 18:08:33,Python ile Veri Analizi,Yazılım,Can Öztürk,Başlangıç,Bilgisayar,Trabzon,960.0,56,4.4,Hayır
+K-01258,2024-10-27 11:48:16,İş İngilizcesi,Dil,Elif Şahin,Orta,Bilgisayar,Gaziantep,750.0,13,4.7,Hayır
+K-01259,2024-04-11 19:54:10,Python ile Otomasyon,Yazılım,Elif Şahin,Orta,Bilgisayar,İzmir,1200.0,38,3.3,Hayır
+K-01260,2025-03-12 18:50:58,Proje Yönetimi,Kişisel Gelişim,Can Öztürk,Orta,Bilgisayar,Ankara,450.0,93,,Hayır
+K-01261,2025-02-12 13:31:10,İş İngilizcesi,Dil,Can Öztürk,Başlangıç,Bilgisayar,Gaziantep,750.0,21,4.3,Hayır
+K-01262,2024-06-01 16:48:09,Fotoğrafçılık,Tasarım,Can Öztürk,Başlangıç,Telefon,Bursa,900.0,58,4.0,Hayır
+K-01263,2024-11-25 20:53:57,Python ile Veri Analizi,Yazılım,Can Öztürk,İleri,Tablet,Gaziantep,1200.0,38,4.0,Hayır
+K-01264,2024-11-23 18:54:06,Python ile Otomasyon,Yazılım,Can Öztürk,Başlangıç,Telefon,Bursa,600.0,1,3.4,Hayır
+K-01265,2025-03-30 13:40:15,Web Geliştirme Temelleri,Yazılım,Elif Şahin,Başlangıç,Bilgisayar,İzmir,1200.0,6,4.6,Hayır
+K-01266,2024-09-28 09:29:23,Almanca Başlangıç,Dil,Mehmet Kaya,Başlangıç,Bilgisayar,Eskişehir,600.0,36,5.0,Hayır
+K-01267,2025-03-01 18:08:56,Python ile Veri Analizi,Yazılım,Ayşe Demir,Başlangıç,Bilgisayar,İzmir,600.0,55,,Hayır
+K-01268,2024-05-20 18:55:15,İngilizce Konuşma,Dil,Zeynep Arslan,Başlangıç,Telefon,Gaziantep,375.0,92,,Hayır
+K-01269,2025-03-21 18:42:50,Python ile Veri Analizi,Yazılım,Zeynep Arslan,İleri,Telefon,İstanbul,1200.0,11,3.9,Hayır
+K-01270,2024-08-18 08:08:14,Python ile Veri Analizi,Yazılım,Mehmet Kaya,Başlangıç,Bilgisayar,Ankara,1200.0,85,3.7,Hayır
+K-01271,2024-03-15 12:48:59,Grafik Tasarım Temelleri,Tasarım,Can Öztürk,Orta,Telefon,Gaziantep,900.0,93,4.4,Hayır
+K-01272,2024-10-05 16:01:45,Mobil Uygulama Geliştirme,Yazılım,Can Öztürk,Orta,Telefon,Gaziantep,600.0,92,4.6,Hayır
+K-01273,2024-04-27 20:26:56,Python ile Veri Analizi,Yazılım,Ayşe Demir,Başlangıç,Tablet,Eskişehir,1200.0,5,,Hayır
+K-01274,2024-07-09 10:17:04,Proje Yönetimi,Kişisel Gelişim,Ayşe Demir,Orta,Telefon,Trabzon,450.0,8,,Hayır
+K-01275,2024-03-11 12:17:04,Web Geliştirme Temelleri,Yazılım,Ayşe Demir,Başlangıç,Bilgisayar,Ankara,600.0,99,3.5,Hayır
+K-01276,2024-09-24 20:26:54,İngilizce Konuşma,Dil,Elif Şahin,Orta,Telefon,Antalya,750.0,80,3.8,Hayır
+K-01277,2024-11-04 09:48:27,Grafik Tasarım Temelleri,Tasarım,Zeynep Arslan,Orta,Bilgisayar,Ankara,720.0,24,4.4,Hayır
+K-01278,2024-04-27 17:33:04,Python ile Veri Analizi,Yazılım,Zeynep Arslan,Başlangıç,Bilgisayar,İstanbul,960.0,35,3.5,Hayır
+K-01279,2024-03-01 22:23:11,Web Geliştirme Temelleri,Yazılım,Elif Şahin,Başlangıç,Bilgisayar,Ankara,960.0,61,4.2,Hayır
+K-01280,2024-08-24 19:39:11,Python ile Otomasyon,Yazılım,Mehmet Kaya,Başlangıç,Bilgisayar,Bursa,1200.0,14,4.9,Hayır
+K-01281,2024-12-18 19:20:41,Almanca Başlangıç,Dil,Elif Şahin,İleri,Telefon,Antalya,750.0,34,,Hayır
+K-01282,2025-04-01 18:17:36,Web Geliştirme Temelleri,Yazılım,Ayşe Demir,Orta,Telefon,Gaziantep,1200.0,61,4.3,Hayır
+K-01283,2025-03-28 22:54:30,İngilizce Konuşma,Dil,Ayşe Demir,Başlangıç,Bilgisayar,Antalya,750.0,78,4.2,Hayır
+K-01284,2024-07-16 21:04:46,Arayüz Tasarımı,Tasarım,Can Öztürk,Başlangıç,Bilgisayar,Trabzon,900.0,34,,Hayır
+K-01285,2024-07-15 15:00:03,Python ile Otomasyon,Yazılım,Can Öztürk,Orta,Telefon,İzmir,1200.0,43,2.9,Hayır
+K-01286,2024-03-06 13:22:47,İngilizce Konuşma,Dil,Elif Şahin,Orta,Telefon,Eskişehir,750.0,68,4.3,Hayır
+K-01287,2024-08-19 19:52:36,Proje Yönetimi,Kişisel Gelişim,Ayşe Demir,Orta,Bilgisayar,Ankara,450.0,36,4.8,Hayır
+K-01288,2024-05-09 22:23:56,Almanca Başlangıç,Dil,Ayşe Demir,Başlangıç,Telefon,Trabzon,750.0,24,4.2,Hayır
+K-01289,2024-07-02 17:13:40,Python ile Veri Analizi,Yazılım,Ayşe Demir,Orta,Telefon,Gaziantep,1200.0,100,4.4,Evet
+K-01290,2024-12-01 20:01:27,Zaman Yönetimi,Kişisel Gelişim,Ayşe Demir,Orta,Telefon,Ankara,360.0,17,4.8,Hayır
+K-01291,2024-07-25 08:35:41,Python ile Veri Analizi,Yazılım,Ayşe Demir,İleri,Bilgisayar,Antalya,1200.0,40,4.4,Hayır
+K-01292,2024-11-15 13:18:58,İş İngilizcesi,Dil,Mehmet Kaya,Başlangıç,Bilgisayar,Ankara,750.0,6,3.9,Hayır
+K-01293,2025-02-06 10:10:51,İngilizce Konuşma,Dil,Zeynep Arslan,Başlangıç,Bilgisayar,İstanbul,750.0,10,4.5,Hayır
+K-01294,2024-09-19 18:03:53,Fotoğrafçılık,Tasarım,Ayşe Demir,Başlangıç,Bilgisayar,Antalya,720.0,83,4.5,Hayır
+K-01295,2024-10-21 22:46:26,Zaman Yönetimi,Kişisel Gelişim,Elif Şahin,Başlangıç,Telefon,Eskişehir,450.0,11,,Hayır
+K-01296,2024-12-03 16:22:05,Web Geliştirme Temelleri,Yazılım,Mehmet Kaya,Orta,Bilgisayar,İstanbul,1200.0,30,4.0,Hayır
+K-01297,2024-06-08 09:59:34,Mobil Uygulama Geliştirme,Yazılım,Can Öztürk,Orta,Bilgisayar,Trabzon,1200.0,100,4.1,Evet
+K-01298,2025-03-25 15:50:40,Web Geliştirme Temelleri,Yazılım,Mehmet Kaya,Başlangıç,Telefon,İzmir,1200.0,53,4.7,Hayır
+K-01299,2025-03-10 08:01:02,Almanca Başlangıç,Dil,Elif Şahin,Başlangıç,Telefon,Trabzon,750.0,0,4.4,Hayır
+K-01300,2024-04-29 20:07:41,Arayüz Tasarımı,Tasarım,Mehmet Kaya,Başlangıç,Bilgisayar,Eskişehir,450.0,3,5.0,Hayır
+K-01301,2024-11-01 11:13:56,Zaman Yönetimi,Kişisel Gelişim,Zeynep Arslan,Orta,Telefon,İstanbul,450.0,55,4.3,Hayır
+K-01302,2024-08-26 15:52:01,Grafik Tasarım Temelleri,Tasarım,Elif Şahin,Başlangıç,Telefon,İstanbul,900.0,81,2.9,Hayır
+K-01303,2024-10-23 21:58:08,İş İngilizcesi,Dil,Can Öztürk,Başlangıç,Telefon,Trabzon,750.0,14,4.9,Hayır
+K-01304,2024-08-12 09:13:09,Zaman Yönetimi,Kişisel Gelişim,Elif Şahin,Başlangıç,Bilgisayar,İzmir,360.0,54,4.3,Hayır
+K-01305,2024-10-17 19:13:36,Web Geliştirme Temelleri,Yazılım,Can Öztürk,Başlangıç,Telefon,İzmir,1200.0,59,4.7,Hayır
+K-01306,2024-10-18 22:21:15,Almanca Başlangıç,Dil,Elif Şahin,Başlangıç,Telefon,Antalya,750.0,90,4.8,Hayır
+K-01307,2024-09-08 13:16:43,Python ile Otomasyon,Yazılım,Mehmet Kaya,Orta,Telefon,Trabzon,1200.0,12,4.2,Hayır
+K-01308,2024-12-31 18:53:20,Arayüz Tasarımı,Tasarım,Ayşe Demir,Orta,Bilgisayar,Bursa,900.0,49,3.5,Hayır
+K-01309,2025-02-08 16:35:11,Mobil Uygulama Geliştirme,Yazılım,Elif Şahin,Orta,Bilgisayar,İstanbul,1200.0,70,4.4,Hayır
+K-01310,2024-03-28 13:34:05,Python ile Otomasyon,Yazılım,Can Öztürk,Başlangıç,Telefon,Ankara,960.0,12,3.4,Hayır
+K-01311,2025-04-02 08:32:10,Python ile Veri Analizi,Yazılım,Ayşe Demir,Başlangıç,Bilgisayar,Eskişehir,960.0,27,4.5,Hayır
+K-01312,2024-07-07 09:14:25,İş İngilizcesi,Dil,Elif Şahin,Başlangıç,Bilgisayar,Ankara,750.0,34,3.5,Hayır
+K-01313,2024-10-03 14:43:27,İngilizce Konuşma,Dil,Ayşe Demir,Başlangıç,Tablet,İstanbul,750.0,36,4.1,Hayır
+K-01314,2025-01-05 18:13:37,Grafik Tasarım Temelleri,Tasarım,Mehmet Kaya,İleri,Tablet,İstanbul,900.0,48,3.4,Hayır
+K-01315,2024-12-06 15:39:30,Etkili İletişim,Kişisel Gelişim,Zeynep Arslan,Başlangıç,Telefon,Eskişehir,450.0,79,2.8,Hayır
+K-01316,2024-09-01 09:39:52,Mobil Uygulama Geliştirme,Yazılım,Can Öztürk,Orta,Telefon,Antalya,960.0,80,,Hayır
+K-01317,2024-10-25 15:45:49,İş İngilizcesi,Dil,Zeynep Arslan,Başlangıç,Telefon,Bursa,750.0,8,,Hayır
+K-01318,2024-04-01 14:51:59,Grafik Tasarım Temelleri,Tasarım,Can Öztürk,Başlangıç,Telefon,Bursa,900.0,29,4.6,Hayır
+K-01319,2025-04-04 16:03:36,Almanca Başlangıç,Dil,Elif Şahin,Başlangıç,Tablet,İzmir,750.0,26,,Hayır
+K-01320,2024-07-19 15:20:00,Fotoğrafçılık,Tasarım,Mehmet Kaya,Başlangıç,Tablet,İzmir,720.0,40,4.9,Hayır
+K-01321,2024-05-24 15:35:21,Zaman Yönetimi,Kişisel Gelişim,Mehmet Kaya,Başlangıç,Bilgisayar,Ankara,450.0,37,3.5,Hayır
+K-01322,2025-01-07 11:42:31,Almanca Başlangıç,Dil,Zeynep Arslan,Başlangıç,Bilgisayar,Ankara,750.0,99,4.1,Hayır
+K-01323,2024-05-10 13:19:44,Arayüz Tasarımı,Tasarım,Can Öztürk,Orta,Bilgisayar,Trabzon,900.0,61,3.2,Hayır
+K-01324,2024-09-07 15:52:33,Almanca Başlangıç,Dil,Can Öztürk,Orta,Telefon,İzmir,750.0,46,,Hayır
+K-01325,2025-03-07 21:22:13,Fotoğrafçılık,Tasarım,Ayşe Demir,İleri,Bilgisayar,İstanbul,900.0,96,,Hayır
+K-01326,2025-02-23 15:18:27,Proje Yönetimi,Kişisel Gelişim,Mehmet Kaya,Orta,Bilgisayar,Eskişehir,450.0,79,3.6,Hayır
+K-01327,2024-10-22 12:01:38,Fotoğrafçılık,Tasarım,Can Öztürk,Başlangıç,Bilgisayar,Ankara,900.0,41,,Hayır
+K-01328,2024-03-02 16:53:39,Arayüz Tasarımı,Tasarım,Ayşe Demir,Orta,Tablet,Ankara,720.0,72,3.9,Hayır
+K-01329,2025-03-12 17:20:14,Proje Yönetimi,Kişisel Gelişim,Mehmet Kaya,Başlangıç,Bilgisayar,Eskişehir,360.0,74,4.4,Hayır
+K-01330,2024-12-17 18:56:02,İş İngilizcesi,Dil,Ayşe Demir,Orta,Bilgisayar,Gaziantep,750.0,91,4.0,Hayır
+K-01331,2024-09-14 10:48:47,Python ile Otomasyon,Yazılım,Ayşe Demir,Başlangıç,Bilgisayar,Bursa,1200.0,60,4.4,Hayır
+K-01332,2024-04-17 18:53:47,Python ile Veri Analizi,Yazılım,Zeynep Arslan,Orta,Telefon,Trabzon,1200.0,65,3.9,Hayır
+K-01333,2025-03-20 15:52:10,Arayüz Tasarımı,Tasarım,Elif Şahin,Orta,Bilgisayar,Eskişehir,720.0,64,3.7,Hayır
+K-01334,2024-07-14 11:51:27,İngilizce Konuşma,Dil,Mehmet Kaya,İleri,Bilgisayar,Antalya,750.0,93,4.4,Hayır
+K-01335,2025-03-02 22:07:50,Python ile Veri Analizi,Yazılım,Zeynep Arslan,Başlangıç,Bilgisayar,Bursa,1200.0,69,3.9,Hayır
+K-01336,2024-07-20 15:22:09,Python ile Veri Analizi,Yazılım,Can Öztürk,Başlangıç,Telefon,İstanbul,1200.0,31,,Hayır
+K-01337,2024-06-27 10:05:34,İş İngilizcesi,Dil,Elif Şahin,Başlangıç,Telefon,Ankara,750.0,56,,Hayır
+K-01338,2024-10-31 19:00:53,Python ile Otomasyon,Yazılım,Mehmet Kaya,Başlangıç,Telefon,İstanbul,1200.0,62,5.0,Hayır
+K-01339,2025-02-11 19:02:52,Mobil Uygulama Geliştirme,Yazılım,Mehmet Kaya,Orta,Bilgisayar,İstanbul,1200.0,43,,Hayır
+K-01340,2025-02-25 18:40:09,Almanca Başlangıç,Dil,Zeynep Arslan,Başlangıç,Telefon,Ankara,750.0,19,4.9,Hayır
+K-01341,2024-10-14 14:21:31,Python ile Veri Analizi,Yazılım,Can Öztürk,Başlangıç,Bilgisayar,Eskişehir,960.0,27,4.0,Hayır
+K-01342,2025-03-07 17:49:22,Almanca Başlangıç,Dil,Zeynep Arslan,Başlangıç,Telefon,Bursa,750.0,37,2.9,Hayır
+K-01343,2025-03-27 09:01:09,Proje Yönetimi,Kişisel Gelişim,Zeynep Arslan,Orta,Bilgisayar,Antalya,360.0,57,3.2,Hayır
+K-01344,2024-10-10 21:20:35,Mobil Uygulama Geliştirme,Yazılım,Zeynep Arslan,Başlangıç,Telefon,İzmir,960.0,70,3.9,Hayır
+K-01345,2025-03-29 16:16:55,Proje Yönetimi,Kişisel Gelişim,Elif Şahin,Başlangıç,Bilgisayar,Gaziantep,360.0,35,4.5,Hayır
+K-01346,2024-03-05 08:57:29,Python ile Otomasyon,Yazılım,Can Öztürk,Başlangıç,Telefon,Antalya,1200.0,47,3.5,Hayır
+K-01347,2024-05-27 14:00:59,Fotoğrafçılık,Tasarım,Zeynep Arslan,Başlangıç,Bilgisayar,Eskişehir,720.0,66,3.8,Hayır
+K-01348,2024-10-04 20:27:22,Mobil Uygulama Geliştirme,Yazılım,Elif Şahin,Başlangıç,Telefon,Trabzon,1200.0,71,,Hayır
+K-01349,2024-09-20 10:48:10,Grafik Tasarım Temelleri,Tasarım,Mehmet Kaya,Başlangıç,Telefon,Antalya,720.0,52,4.6,Hayır
+K-01350,2025-02-13 17:45:07,Python ile Otomasyon,Yazılım,Mehmet Kaya,Orta,Telefon,Trabzon,1200.0,92,4.7,Hayır
+K-01351,2024-10-10 17:09:45,Almanca Başlangıç,Dil,Zeynep Arslan,Başlangıç,Telefon,Eskişehir,750.0,46,,Hayır
+K-01352,2024-03-22 18:35:46,Almanca Başlangıç,Dil,Ayşe Demir,Orta,Telefon,Trabzon,375.0,54,4.2,Hayır
+K-01353,2025-02-05 15:50:12,Proje Yönetimi,Kişisel Gelişim,Elif Şahin,Başlangıç,Bilgisayar,Antalya,450.0,19,3.7,Hayır
+K-01354,2024-10-17 21:00:19,Mobil Uygulama Geliştirme,Yazılım,Ayşe Demir,Başlangıç,Bilgisayar,İzmir,1200.0,54,5.0,Hayır
+K-01355,2024-12-15 08:28:28,Proje Yönetimi,Kişisel Gelişim,Elif Şahin,Başlangıç,Bilgisayar,Antalya,450.0,90,4.5,Hayır
+K-01356,2024-03-20 14:40:31,Python ile Veri Analizi,Yazılım,Can Öztürk,Orta,Tablet,Bursa,1200.0,100,5.0,Evet
+K-01357,2024-12-10 08:12:20,Web Geliştirme Temelleri,Yazılım,Mehmet Kaya,Başlangıç,Bilgisayar,Ankara,1200.0,71,4.4,Hayır
+K-01358,2024-12-29 19:04:35,İş İngilizcesi,Dil,Ayşe Demir,İleri,Bilgisayar,Gaziantep,600.0,54,3.5,Hayır
+K-01359,2024-07-11 12:34:29,Python ile Veri Analizi,Yazılım,Can Öztürk,İleri,Telefon,Eskişehir,960.0,69,4.2,Hayır
+K-01360,2025-01-21 14:43:24,Python ile Veri Analizi,Yazılım,Elif Şahin,Başlangıç,Telefon,Antalya,1200.0,5,3.9,Hayır
+K-01361,2024-12-05 21:23:24,Etkili İletişim,Kişisel Gelişim,Mehmet Kaya,Başlangıç,Telefon,Eskişehir,360.0,88,,Hayır
+K-01362,2024-10-11 09:17:00,Python ile Otomasyon,Yazılım,Can Öztürk,Orta,Tablet,Eskişehir,1200.0,25,4.6,Hayır
+K-01363,2025-03-07 18:16:33,Proje Yönetimi,Kişisel Gelişim,Elif Şahin,Başlangıç,Bilgisayar,Gaziantep,360.0,52,,Hayır
+K-01364,2024-06-08 19:37:07,Arayüz Tasarımı,Tasarım,Zeynep Arslan,Orta,Telefon,İstanbul,900.0,37,4.0,Hayır
+K-01365,2025-03-23 16:02:56,Zaman Yönetimi,Kişisel Gelişim,Zeynep Arslan,Başlangıç,Telefon,Bursa,360.0,38,,Hayır
+K-01366,2024-10-12 10:09:48,Grafik Tasarım Temelleri,Tasarım,Mehmet Kaya,Başlangıç,Bilgisayar,Gaziantep,720.0,55,4.4,Hayır
+K-01367,2024-07-16 13:05:20,Mobil Uygulama Geliştirme,Yazılım,Elif Şahin,Başlangıç,Bilgisayar,Bursa,600.0,77,4.5,Hayır
+K-01368,2024-05-28 20:50:46,İş İngilizcesi,Dil,Can Öztürk,İleri,Bilgisayar,İstanbul,600.0,30,4.7,Hayır
+K-01369,2025-03-11 12:18:14,Zaman Yönetimi,Kişisel Gelişim,Zeynep Arslan,Başlangıç,Telefon,Antalya,450.0,38,4.7,Hayır
+K-01370,2025-02-02 08:32:29,İş İngilizcesi,Dil,Mehmet Kaya,Başlangıç,Bilgisayar,Antalya,750.0,64,4.3,Hayır
+K-01371,2024-04-06 12:08:23,Grafik Tasarım Temelleri,Tasarım,Ayşe Demir,Orta,Tablet,Gaziantep,900.0,74,4.1,Hayır
+K-01372,2025-02-25 22:35:29,Mobil Uygulama Geliştirme,Yazılım,Zeynep Arslan,Başlangıç,Bilgisayar,İstanbul,1200.0,62,,Hayır
+K-01373,2025-03-21 08:40:56,Python ile Veri Analizi,Yazılım,Ayşe Demir,Başlangıç,Telefon,Antalya,1200.0,42,,Hayır
+K-01374,2024-11-13 14:01:34,Almanca Başlangıç,Dil,Zeynep Arslan,Başlangıç,Telefon,Eskişehir,750.0,4,3.9,Hayır
+K-01375,2024-08-26 14:22:28,Mobil Uygulama Geliştirme,Yazılım,Zeynep Arslan,Başlangıç,Telefon,Bursa,1200.0,37,,Hayır
+K-01376,2024-11-16 18:03:31,Fotoğrafçılık,Tasarım,Can Öztürk,Orta,Telefon,Trabzon,720.0,98,,Hayır
+K-01377,2025-01-06 15:16:27,İş İngilizcesi,Dil,Elif Şahin,Başlangıç,Bilgisayar,Ankara,750.0,32,3.6,Hayır
+K-01378,2025-02-23 17:51:54,İş İngilizcesi,Dil,Can Öztürk,Orta,Telefon,Bursa,600.0,53,,Hayır
+K-01379,2024-05-10 18:23:09,Python ile Veri Analizi,Yazılım,Mehmet Kaya,Başlangıç,Bilgisayar,İstanbul,1200.0,35,4.3,Hayır
+K-01380,2024-06-23 11:15:09,İş İngilizcesi,Dil,Zeynep Arslan,Başlangıç,Bilgisayar,Trabzon,750.0,57,,Hayır
+K-01381,2024-10-14 16:55:43,Web Geliştirme Temelleri,Yazılım,Zeynep Arslan,Orta,Bilgisayar,Bursa,960.0,50,3.4,Hayır
+K-01382,2024-09-07 09:34:47,Python ile Veri Analizi,Yazılım,Ayşe Demir,Orta,Bilgisayar,İzmir,1200.0,12,5.0,Hayır
+K-01383,2024-10-17 12:04:28,Python ile Veri Analizi,Yazılım,Elif Şahin,Başlangıç,Bilgisayar,Trabzon,600.0,92,4.6,Hayır
+K-01384,2024-12-17 20:26:34,Mobil Uygulama Geliştirme,Yazılım,Mehmet Kaya,Başlangıç,Telefon,Eskişehir,1200.0,1,,Hayır
+K-01385,2024-12-01 19:59:28,Python ile Veri Analizi,Yazılım,Zeynep Arslan,İleri,Telefon,İstanbul,600.0,40,4.3,Hayır
+K-01386,2025-02-14 13:54:00,Almanca Başlangıç,Dil,Elif Şahin,Başlangıç,Bilgisayar,Gaziantep,750.0,3,4.8,Hayır
+K-01387,2024-03-06 21:56:17,Zaman Yönetimi,Kişisel Gelişim,Zeynep Arslan,Orta,Bilgisayar,Ankara,450.0,19,,Hayır
+K-01388,2024-03-12 19:11:49,İngilizce Konuşma,Dil,Mehmet Kaya,Başlangıç,Telefon,Gaziantep,750.0,67,4.3,Hayır
+K-01389,2024-10-26 09:40:41,Web Geliştirme Temelleri,Yazılım,Ayşe Demir,Başlangıç,Telefon,İstanbul,1200.0,90,,Hayır
+K-01390,2025-03-04 10:32:55,Python ile Veri Analizi,Yazılım,Ayşe Demir,Orta,Bilgisayar,Antalya,600.0,83,4.5,Hayır
+K-01391,2024-05-11 15:09:29,Web Geliştirme Temelleri,Yazılım,Zeynep Arslan,Başlangıç,Telefon,İstanbul,600.0,99,,Hayır
+K-01392,2024-09-02 21:37:11,Python ile Veri Analizi,Yazılım,Mehmet Kaya,Başlangıç,Bilgisayar,Trabzon,1200.0,21,,Hayır
+K-01393,2024-11-12 14:18:06,İş İngilizcesi,Dil,Mehmet Kaya,Orta,Telefon,Eskişehir,750.0,2,4.1,Hayır
+K-01394,2024-12-25 08:41:33,Mobil Uygulama Geliştirme,Yazılım,Mehmet Kaya,Orta,Bilgisayar,Ankara,1200.0,72,3.8,Hayır
+K-01395,2024-11-04 19:00:58,Grafik Tasarım Temelleri,Tasarım,Ayşe Demir,Başlangıç,Bilgisayar,Eskişehir,720.0,79,,Hayır
+K-01396,2024-07-07 16:41:48,Zaman Yönetimi,Kişisel Gelişim,Can Öztürk,İleri,Bilgisayar,Gaziantep,450.0,42,,Hayır
+K-01397,2024-09-16 14:10:12,Web Geliştirme Temelleri,Yazılım,Mehmet Kaya,Orta,Bilgisayar,Ankara,600.0,73,4.6,Hayır
+K-01398,2024-03-19 10:56:46,Zaman Yönetimi,Kişisel Gelişim,Elif Şahin,Orta,Bilgisayar,Antalya,225.0,91,4.4,Hayır
+K-01399,2024-06-28 14:37:05,İngilizce Konuşma,Dil,Ayşe Demir,Başlangıç,Telefon,Bursa,750.0,51,4.4,Hayır
+K-01400,2024-04-06 16:40:13,Almanca Başlangıç,Dil,Can Öztürk,Başlangıç,Telefon,Gaziantep,750.0,33,,Hayır
+K-01401,2024-08-02 09:53:28,Zaman Yönetimi,Kişisel Gelişim,Ayşe Demir,Başlangıç,Bilgisayar,Gaziantep,450.0,30,4.1,Hayır
+K-01402,2024-08-20 22:03:51,Python ile Veri Analizi,Yazılım,Can Öztürk,İleri,Telefon,Antalya,960.0,36,3.3,Hayır
+K-01403,2024-05-16 14:58:55,Arayüz Tasarımı,Tasarım,Elif Şahin,Başlangıç,Telefon,Antalya,900.0,31,,Hayır
+K-01404,2024-03-22 17:17:20,Grafik Tasarım Temelleri,Tasarım,Mehmet Kaya,Başlangıç,Tablet,Ankara,900.0,1,3.9,Hayır
+K-01405,2024-03-01 21:49:48,Web Geliştirme Temelleri,Yazılım,Can Öztürk,Orta,Bilgisayar,Antalya,1200.0,34,3.4,Hayır
+K-01406,2025-02-10 08:17:45,Grafik Tasarım Temelleri,Tasarım,Zeynep Arslan,Başlangıç,Bilgisayar,İzmir,720.0,55,3.4,Hayır
+K-01407,2024-03-29 22:37:06,Zaman Yönetimi,Kişisel Gelişim,Elif Şahin,Orta,Telefon,Trabzon,360.0,19,5.0,Hayır
+K-01408,2024-05-10 21:40:10,Python ile Otomasyon,Yazılım,Ayşe Demir,Orta,Bilgisayar,İstanbul,1200.0,75,5.0,Hayır
+K-01409,2024-12-04 17:14:54,İngilizce Konuşma,Dil,Mehmet Kaya,Başlangıç,Telefon,İstanbul,600.0,40,5.0,Hayır
+K-01410,2024-03-26 22:24:26,Web Geliştirme Temelleri,Yazılım,Can Öztürk,Başlangıç,Bilgisayar,Eskişehir,1200.0,99,,Hayır
+K-01411,2025-02-08 17:47:44,Web Geliştirme Temelleri,Yazılım,Zeynep Arslan,Orta,Bilgisayar,Eskişehir,600.0,70,,Hayır
+K-01412,2024-11-08 17:13:14,Almanca Başlangıç,Dil,Zeynep Arslan,Orta,Telefon,Ankara,750.0,36,3.5,Hayır
+K-01413,2024-11-20 18:51:06,Almanca Başlangıç,Dil,Zeynep Arslan,Başlangıç,Bilgisayar,İstanbul,600.0,10,2.9,Hayır
+K-01414,2024-04-12 21:32:58,Web Geliştirme Temelleri,Yazılım,Elif Şahin,İleri,Telefon,Ankara,1200.0,74,,Hayır
+K-01415,2024-10-07 18:55:25,Arayüz Tasarımı,Tasarım,Zeynep Arslan,Başlangıç,Telefon,Trabzon,720.0,9,3.9,Hayır
+K-01416,2024-06-05 11:47:14,Grafik Tasarım Temelleri,Tasarım,Mehmet Kaya,İleri,Tablet,İzmir,900.0,26,4.5,Hayır
+K-01417,2025-03-19 11:27:46,Fotoğrafçılık,Tasarım,Zeynep Arslan,İleri,Bilgisayar,İzmir,450.0,9,,Hayır
+K-01418,2025-02-28 12:05:42,Python ile Veri Analizi,Yazılım,Can Öztürk,Başlangıç,Bilgisayar,Eskişehir,1200.0,74,4.9,Hayır
+K-01419,2024-12-06 16:59:32,Proje Yönetimi,Kişisel Gelişim,Ayşe Demir,Başlangıç,Telefon,Bursa,360.0,99,3.9,Hayır
+K-01420,2024-12-10 17:39:35,Zaman Yönetimi,Kişisel Gelişim,Can Öztürk,Başlangıç,Bilgisayar,Bursa,450.0,18,3.6,Hayır
+K-01421,2024-04-21 11:34:46,Web Geliştirme Temelleri,Yazılım,Elif Şahin,Orta,Telefon,İzmir,1200.0,39,3.6,Hayır
+K-01422,2025-02-08 13:56:15,Python ile Otomasyon,Yazılım,Ayşe Demir,Orta,Bilgisayar,Eskişehir,1200.0,6,,Hayır
+K-01423,2024-11-29 09:05:45,Proje Yönetimi,Kişisel Gelişim,Zeynep Arslan,Orta,Tablet,Bursa,450.0,26,4.2,Hayır
+K-01424,2024-10-31 18:30:53,Fotoğrafçılık,Tasarım,Elif Şahin,İleri,Telefon,İzmir,450.0,94,,Hayır
+K-01425,2024-07-13 21:53:03,Arayüz Tasarımı,Tasarım,Mehmet Kaya,İleri,Bilgisayar,Ankara,900.0,36,5.0,Hayır
+K-01426,2024-12-23 14:19:05,Web Geliştirme Temelleri,Yazılım,Zeynep Arslan,Başlangıç,Bilgisayar,Gaziantep,600.0,18,3.9,Hayır
+K-01427,2024-11-13 21:58:07,İngilizce Konuşma,Dil,Can Öztürk,Başlangıç,Telefon,Bursa,750.0,57,,Hayır
+K-01428,2024-08-01 21:14:09,İngilizce Konuşma,Dil,Zeynep Arslan,İleri,Telefon,Ankara,600.0,4,,Hayır
+K-01429,2024-09-14 10:19:12,Web Geliştirme Temelleri,Yazılım,Can Öztürk,Orta,Bilgisayar,İzmir,1200.0,57,,Hayır
+K-01430,2024-04-17 13:16:46,Grafik Tasarım Temelleri,Tasarım,Can Öztürk,Başlangıç,Telefon,Ankara,720.0,38,,Hayır
+K-01431,2024-12-20 17:21:34,Etkili İletişim,Kişisel Gelişim,Mehmet Kaya,Başlangıç,Bilgisayar,İstanbul,450.0,38,4.8,Hayır
+K-01432,2024-10-15 21:40:48,Grafik Tasarım Temelleri,Tasarım,Zeynep Arslan,Başlangıç,Bilgisayar,Ankara,900.0,85,3.8,Hayır
+K-01433,2025-01-06 12:22:27,Web Geliştirme Temelleri,Yazılım,Elif Şahin,Orta,Bilgisayar,İzmir,1200.0,82,4.8,Hayır
+K-01434,2025-02-01 18:47:12,Almanca Başlangıç,Dil,Can Öztürk,Başlangıç,Bilgisayar,İstanbul,750.0,19,5.0,Hayır
+K-01435,2024-03-08 08:45:18,Arayüz Tasarımı,Tasarım,Mehmet Kaya,İleri,Telefon,Trabzon,900.0,61,4.4,Hayır
+K-01436,2024-04-27 08:56:30,İngilizce Konuşma,Dil,Ayşe Demir,Başlangıç,Bilgisayar,Antalya,750.0,34,,Hayır
+K-01437,2024-03-26 09:38:24,Almanca Başlangıç,Dil,Can Öztürk,Başlangıç,Bilgisayar,Bursa,750.0,80,4.1,Hayır
+K-01438,2025-03-13 15:25:55,Mobil Uygulama Geliştirme,Yazılım,Elif Şahin,Orta,Tablet,Trabzon,1200.0,58,4.0,Hayır
+K-01439,2025-02-11 19:23:26,Web Geliştirme Temelleri,Yazılım,Ayşe Demir,Başlangıç,Bilgisayar,Trabzon,960.0,69,,Hayır
+K-01440,2024-12-27 22:31:16,Fotoğrafçılık,Tasarım,Can Öztürk,Orta,Telefon,Trabzon,900.0,90,2.6,Hayır
+K-01441,2024-08-30 21:41:06,Python ile Veri Analizi,Yazılım,Can Öztürk,Başlangıç,Telefon,Eskişehir,1200.0,35,,Hayır
+K-01442,2024-07-04 19:36:29,Almanca Başlangıç,Dil,Mehmet Kaya,Başlangıç,Bilgisayar,Ankara,600.0,44,4.3,Hayır
+K-01443,2024-05-24 22:56:50,Grafik Tasarım Temelleri,Tasarım,Can Öztürk,Başlangıç,Bilgisayar,Eskişehir,900.0,18,,Hayır
+K-01444,2024-06-27 13:12:38,Web Geliştirme Temelleri,Yazılım,Zeynep Arslan,Orta,Telefon,Eskişehir,1200.0,20,4.8,Hayır
+K-01445,2024-09-02 21:42:37,Almanca Başlangıç,Dil,Mehmet Kaya,Başlangıç,Telefon,Bursa,750.0,83,4.1,Hayır
+K-01446,2025-03-06 11:53:02,Zaman Yönetimi,Kişisel Gelişim,Can Öztürk,Orta,Bilgisayar,Gaziantep,450.0,60,,Hayır
+K-01447,2024-12-09 11:27:34,Mobil Uygulama Geliştirme,Yazılım,Ayşe Demir,Orta,Bilgisayar,Eskişehir,1200.0,13,,Hayır
+K-01448,2024-12-17 14:21:08,İngilizce Konuşma,Dil,Ayşe Demir,Başlangıç,Bilgisayar,Eskişehir,750.0,83,,Hayır
+K-01449,2025-01-07 09:31:27,Web Geliştirme Temelleri,Yazılım,Ayşe Demir,Başlangıç,Bilgisayar,Gaziantep,1200.0,84,3.5,Hayır
+K-01450,2024-05-08 18:07:22,İngilizce Konuşma,Dil,Zeynep Arslan,Orta,Bilgisayar,Gaziantep,600.0,80,4.5,Hayır
+K-01451,2024-11-05 22:58:43,İş İngilizcesi,Dil,Elif Şahin,Başlangıç,Bilgisayar,Ankara,375.0,80,,Hayır
+K-01452,2024-12-26 08:23:44,Web Geliştirme Temelleri,Yazılım,Ayşe Demir,İleri,Tablet,İstanbul,1200.0,87,,Hayır
+K-01453,2024-05-22 21:25:10,Etkili İletişim,Kişisel Gelişim,Elif Şahin,Başlangıç,Telefon,Trabzon,360.0,68,4.2,Hayır
+K-01454,2025-01-18 10:59:20,İş İngilizcesi,Dil,Elif Şahin,Başlangıç,Telefon,Antalya,375.0,92,3.9,Hayır
+K-01455,2024-03-10 09:11:29,Python ile Otomasyon,Yazılım,Ayşe Demir,Orta,Bilgisayar,İzmir,960.0,44,4.3,Hayır
+K-01456,2024-06-08 15:06:54,Web Geliştirme Temelleri,Yazılım,Can Öztürk,Başlangıç,Telefon,İzmir,1200.0,0,3.3,Hayır
+K-01457,2025-02-11 16:58:18,Web Geliştirme Temelleri,Yazılım,Mehmet Kaya,İleri,Bilgisayar,Ankara,1200.0,97,4.3,Hayır
+K-01458,2024-03-23 21:53:50,Mobil Uygulama Geliştirme,Yazılım,Ayşe Demir,Başlangıç,Bilgisayar,Bursa,1200.0,36,4.3,Hayır
+K-01459,2025-02-06 21:27:54,Arayüz Tasarımı,Tasarım,Can Öztürk,Başlangıç,Telefon,Ankara,900.0,90,3.8,Hayır
+K-01460,2025-02-17 15:49:06,Proje Yönetimi,Kişisel Gelişim,Zeynep Arslan,Başlangıç,Bilgisayar,Antalya,450.0,14,4.1,Hayır
+K-01461,2024-06-05 08:02:01,Python ile Veri Analizi,Yazılım,Elif Şahin,Başlangıç,Bilgisayar,İzmir,1200.0,57,4.4,Hayır
+K-01462,2024-03-16 13:38:51,Arayüz Tasarımı,Tasarım,Mehmet Kaya,İleri,Bilgisayar,Antalya,900.0,60,4.3,Hayır
+K-01463,2024-07-12 10:53:19,Grafik Tasarım Temelleri,Tasarım,Can Öztürk,Başlangıç,Telefon,İstanbul,900.0,62,,Hayır
+K-01464,2025-01-23 20:13:11,İngilizce Konuşma,Dil,Can Öztürk,Başlangıç,Telefon,Bursa,600.0,69,5.0,Hayır
+K-01465,2025-01-30 19:49:53,Zaman Yönetimi,Kişisel Gelişim,Ayşe Demir,Orta,Bilgisayar,İzmir,450.0,20,3.3,Hayır
+K-01466,2025-03-10 18:07:03,İngilizce Konuşma,Dil,Elif Şahin,Orta,Telefon,Gaziantep,600.0,98,4.6,Hayır
+K-01467,2025-03-04 11:59:24,Proje Yönetimi,Kişisel Gelişim,Mehmet Kaya,Orta,Telefon,Antalya,450.0,52,4.4,Hayır
+K-01468,2024-12-05 18:19:58,Arayüz Tasarımı,Tasarım,Ayşe Demir,İleri,Bilgisayar,Bursa,900.0,86,4.5,Hayır
+K-01469,2024-11-10 17:11:37,Etkili İletişim,Kişisel Gelişim,Zeynep Arslan,Orta,Bilgisayar,İzmir,450.0,45,3.9,Hayır
+K-01470,2024-09-24 17:14:38,Grafik Tasarım Temelleri,Tasarım,Zeynep Arslan,Orta,Telefon,Gaziantep,720.0,22,4.7,Hayır
+K-01471,2024-06-08 19:06:38,Web Geliştirme Temelleri,Yazılım,Can Öztürk,Başlangıç,Telefon,Antalya,1200.0,6,4.4,Hayır
+K-01472,2025-01-31 22:04:33,Grafik Tasarım Temelleri,Tasarım,Can Öztürk,Başlangıç,Telefon,Trabzon,900.0,13,4.2,Hayır
+K-01473,2024-09-20 09:54:02,Almanca Başlangıç,Dil,Elif Şahin,Başlangıç,Bilgisayar,Trabzon,750.0,54,4.1,Hayır
+K-01474,2024-09-22 21:31:40,Almanca Başlangıç,Dil,Elif Şahin,Başlangıç,Bilgisayar,Ankara,750.0,15,4.1,Hayır
+K-01475,2024-12-12 16:15:24,Python ile Veri Analizi,Yazılım,Elif Şahin,İleri,Telefon,Antalya,1200.0,90,3.3,Hayır
+K-01476,2025-01-16 09:37:19,Almanca Başlangıç,Dil,Ayşe Demir,Orta,Tablet,Antalya,600.0,31,,Hayır
+K-01477,2024-07-24 10:29:56,Python ile Veri Analizi,Yazılım,Mehmet Kaya,Başlangıç,Telefon,İstanbul,960.0,25,3.6,Hayır
+K-01478,2025-01-02 20:52:44,Python ile Veri Analizi,Yazılım,Zeynep Arslan,İleri,Telefon,Antalya,600.0,37,4.5,Hayır
+K-01479,2024-08-01 14:35:52,İş İngilizcesi,Dil,Mehmet Kaya,Başlangıç,Bilgisayar,Ankara,750.0,10,3.8,Hayır
+K-01480,2025-01-13 21:19:01,Etkili İletişim,Kişisel Gelişim,Elif Şahin,Orta,Bilgisayar,İstanbul,225.0,92,4.3,Hayır
+K-01481,2025-03-12 09:04:47,Etkili İletişim,Kişisel Gelişim,Ayşe Demir,İleri,Telefon,Bursa,450.0,20,3.8,Hayır
+K-01482,2024-04-12 20:51:28,İngilizce Konuşma,Dil,Zeynep Arslan,Orta,Bilgisayar,Ankara,750.0,98,4.6,Hayır
+K-01483,2025-03-24 12:44:37,Grafik Tasarım Temelleri,Tasarım,Mehmet Kaya,İleri,Bilgisayar,Gaziantep,900.0,65,4.4,Hayır
+K-01484,2024-09-13 19:28:59,Almanca Başlangıç,Dil,Elif Şahin,İleri,Telefon,Bursa,750.0,43,4.4,Hayır
+K-01485,2024-07-08 21:49:55,Grafik Tasarım Temelleri,Tasarım,Elif Şahin,Başlangıç,Telefon,İstanbul,900.0,43,,Hayır
+K-01486,2024-05-19 19:18:28,Proje Yönetimi,Kişisel Gelişim,Mehmet Kaya,Orta,Bilgisayar,İstanbul,450.0,96,4.9,Hayır
+K-01487,2024-05-15 16:21:55,Python ile Otomasyon,Yazılım,Elif Şahin,İleri,Bilgisayar,Antalya,1200.0,99,4.0,Hayır
+K-01488,2024-12-14 16:56:59,Web Geliştirme Temelleri,Yazılım,Elif Şahin,İleri,Telefon,Ankara,1200.0,95,3.5,Hayır
+K-01489,2025-01-13 14:31:27,Zaman Yönetimi,Kişisel Gelişim,Can Öztürk,Orta,Telefon,İzmir,360.0,86,3.9,Hayır
+K-01490,2024-10-06 17:02:00,Mobil Uygulama Geliştirme,Yazılım,Zeynep Arslan,Başlangıç,Telefon,Gaziantep,1200.0,82,3.8,Hayır
+K-01491,2024-07-20 20:26:44,Etkili İletişim,Kişisel Gelişim,Ayşe Demir,Başlangıç,Tablet,Eskişehir,450.0,45,,Hayır
+K-01492,2024-08-31 22:59:59,Fotoğrafçılık,Tasarım,Can Öztürk,Başlangıç,Telefon,Bursa,720.0,25,3.4,Hayır
+K-01493,2024-07-10 13:59:39,Proje Yönetimi,Kişisel Gelişim,Can Öztürk,İleri,Bilgisayar,İstanbul,450.0,48,4.3,Hayır
+K-01494,2024-11-08 10:13:41,Mobil Uygulama Geliştirme,Yazılım,Ayşe Demir,Başlangıç,Telefon,Antalya,960.0,1,4.9,Hayır
+K-01495,2024-08-20 15:30:37,Web Geliştirme Temelleri,Yazılım,Zeynep Arslan,Orta,Telefon,İstanbul,1200.0,52,4.6,Hayır
+K-01496,2025-03-27 14:43:02,Fotoğrafçılık,Tasarım,Ayşe Demir,Başlangıç,Bilgisayar,Antalya,900.0,47,3.3,Hayır
+K-01497,2024-04-30 17:59:31,İş İngilizcesi,Dil,Zeynep Arslan,Orta,Telefon,Antalya,750.0,46,4.4,Hayır
+K-01498,2025-02-19 19:29:28,Python ile Otomasyon,Yazılım,Mehmet Kaya,Orta,Tablet,Trabzon,1200.0,40,4.5,Hayır
+K-01499,2024-03-13 15:04:38,Zaman Yönetimi,Kişisel Gelişim,Elif Şahin,Orta,Bilgisayar,Ankara,225.0,34,3.0,Hayır
+K-01500,2024-04-24 17:44:48,Zaman Yönetimi,Kişisel Gelişim,Elif Şahin,Orta,Bilgisayar,İzmir,225.0,56,3.5,Hayır
+K-01501,2025-03-30 17:37:22,Almanca Başlangıç,Dil,Mehmet Kaya,Orta,Telefon,Bursa,750.0,69,3.7,Hayır
+K-01502,2025-02-24 14:56:44,Fotoğrafçılık,Tasarım,Can Öztürk,Başlangıç,Telefon,Bursa,720.0,77,,Hayır
+K-01503,2024-06-25 21:19:55,Python ile Veri Analizi,Yazılım,Mehmet Kaya,Orta,Bilgisayar,İstanbul,1200.0,52,3.9,Hayır
+K-01504,2024-06-29 13:08:55,Proje Yönetimi,Kişisel Gelişim,Zeynep Arslan,Başlangıç,Telefon,Antalya,450.0,73,4.3,Hayır
+K-01505,2025-03-12 08:09:21,İş İngilizcesi,Dil,Can Öztürk,Orta,Bilgisayar,Ankara,750.0,17,4.7,Hayır
+K-01506,2024-06-16 18:37:30,Arayüz Tasarımı,Tasarım,Zeynep Arslan,Orta,Telefon,İstanbul,900.0,17,4.1,Hayır
+K-01507,2024-08-28 09:26:51,Python ile Veri Analizi,Yazılım,Can Öztürk,Başlangıç,Tablet,Ankara,1200.0,1,4.0,Hayır
+K-01508,2025-02-12 09:02:08,Mobil Uygulama Geliştirme,Yazılım,Mehmet Kaya,İleri,Bilgisayar,Antalya,1200.0,85,2.9,Hayır
+K-01509,2024-11-28 08:16:33,Mobil Uygulama Geliştirme,Yazılım,Zeynep Arslan,Başlangıç,Bilgisayar,Gaziantep,600.0,46,3.7,Hayır
+K-01510,2024-04-13 20:00:23,İş İngilizcesi,Dil,Can Öztürk,Orta,Telefon,İzmir,600.0,59,3.9,Hayır
+K-01511,2024-09-12 13:18:24,Web Geliştirme Temelleri,Yazılım,Zeynep Arslan,Orta,Bilgisayar,İzmir,1200.0,58,4.6,Hayır
+K-01512,2024-08-17 21:14:23,Python ile Veri Analizi,Yazılım,Mehmet Kaya,İleri,Bilgisayar,İstanbul,1200.0,58,4.1,Hayır
+K-01513,2024-07-10 13:59:43,Python ile Veri Analizi,Yazılım,Ayşe Demir,Başlangıç,Telefon,Gaziantep,1200.0,31,3.4,Hayır
+K-01514,2024-12-13 11:34:45,Mobil Uygulama Geliştirme,Yazılım,Ayşe Demir,Orta,Bilgisayar,Bursa,1200.0,0,3.8,Hayır
+K-01515,2024-05-21 10:23:19,Almanca Başlangıç,Dil,Zeynep Arslan,Başlangıç,Bilgisayar,Trabzon,750.0,13,5.0,Hayır
+K-01516,2024-10-15 09:58:39,Zaman Yönetimi,Kişisel Gelişim,Ayşe Demir,Orta,Telefon,Antalya,450.0,85,4.1,Hayır
+K-01517,2025-02-14 17:27:38,Almanca Başlangıç,Dil,Mehmet Kaya,Orta,Bilgisayar,İstanbul,375.0,24,,Hayır
+K-01518,2024-05-06 12:37:56,Mobil Uygulama Geliştirme,Yazılım,Can Öztürk,Başlangıç,Bilgisayar,Bursa,960.0,16,3.3,Hayır
+K-01519,2025-02-11 12:30:19,Almanca Başlangıç,Dil,Zeynep Arslan,Başlangıç,Bilgisayar,Ankara,600.0,96,,Hayır
+K-01520,2025-01-22 18:16:01,Python ile Veri Analizi,Yazılım,Elif Şahin,İleri,Bilgisayar,Trabzon,1200.0,52,3.7,Hayır
+K-01521,2024-04-13 18:57:38,Proje Yönetimi,Kişisel Gelişim,Mehmet Kaya,Başlangıç,Bilgisayar,Antalya,450.0,47,,Hayır
+K-01522,2024-08-26 13:11:08,İş İngilizcesi,Dil,Mehmet Kaya,Orta,Bilgisayar,Gaziantep,750.0,27,4.1,Hayır
+K-01523,2024-11-29 16:32:16,Etkili İletişim,Kişisel Gelişim,Mehmet Kaya,Orta,Bilgisayar,İstanbul,360.0,20,4.0,Hayır
+K-01524,2024-07-23 22:12:49,Arayüz Tasarımı,Tasarım,Mehmet Kaya,İleri,Telefon,İstanbul,900.0,57,4.9,Hayır
+K-01525,2024-04-12 17:20:42,Web Geliştirme Temelleri,Yazılım,Ayşe Demir,Başlangıç,Bilgisayar,Trabzon,960.0,27,3.9,Hayır
+K-01526,2024-12-08 20:20:22,İş İngilizcesi,Dil,Ayşe Demir,Orta,Bilgisayar,Bursa,750.0,10,4.3,Hayır
+K-01527,2025-02-10 08:48:06,Python ile Otomasyon,Yazılım,Mehmet Kaya,Orta,Bilgisayar,İstanbul,960.0,24,4.2,Hayır
+K-01528,2024-08-17 17:37:41,Etkili İletişim,Kişisel Gelişim,Zeynep Arslan,Başlangıç,Bilgisayar,Antalya,450.0,71,5.0,Hayır
+K-01529,2024-03-01 16:25:25,Python ile Otomasyon,Yazılım,Can Öztürk,Orta,Telefon,Bursa,1200.0,45,,Hayır
+K-01530,2025-01-23 14:16:54,İş İngilizcesi,Dil,Ayşe Demir,Başlangıç,Telefon,İstanbul,750.0,82,3.8,Hayır
+K-01531,2024-11-01 15:24:13,Mobil Uygulama Geliştirme,Yazılım,Elif Şahin,Başlangıç,Bilgisayar,Eskişehir,600.0,81,4.1,Hayır
+K-01532,2024-04-20 20:29:31,Mobil Uygulama Geliştirme,Yazılım,Ayşe Demir,Başlangıç,Bilgisayar,Gaziantep,1200.0,73,4.5,Hayır
+K-01533,2024-09-03 13:58:52,İngilizce Konuşma,Dil,Zeynep Arslan,Başlangıç,Bilgisayar,İzmir,750.0,49,4.9,Hayır
+K-01534,2024-09-19 21:26:26,Fotoğrafçılık,Tasarım,Elif Şahin,Başlangıç,Bilgisayar,Eskişehir,720.0,1,4.1,Hayır
+K-01535,2024-10-10 12:48:15,Mobil Uygulama Geliştirme,Yazılım,Mehmet Kaya,İleri,Bilgisayar,Gaziantep,960.0,53,,Hayır
+K-01536,2024-12-21 16:48:57,Zaman Yönetimi,Kişisel Gelişim,Mehmet Kaya,Başlangıç,Telefon,Bursa,360.0,98,4.2,Hayır
+K-01537,2024-10-04 11:24:42,Grafik Tasarım Temelleri,Tasarım,Can Öztürk,İleri,Tablet,Trabzon,900.0,77,3.7,Hayır
+K-01538,2024-04-18 09:51:22,Proje Yönetimi,Kişisel Gelişim,Mehmet Kaya,İleri,Bilgisayar,Bursa,450.0,68,4.3,Hayır
+K-01539,2024-10-24 18:22:59,Etkili İletişim,Kişisel Gelişim,Can Öztürk,Başlangıç,Bilgisayar,Antalya,360.0,58,,Hayır
+K-01540,2024-06-04 18:31:21,Fotoğrafçılık,Tasarım,Zeynep Arslan,Orta,Telefon,Trabzon,900.0,27,4.5,Hayır
+K-01541,2024-07-02 16:02:20,Python ile Veri Analizi,Yazılım,Mehmet Kaya,Başlangıç,Bilgisayar,Eskişehir,1200.0,25,4.7,Hayır
+K-01542,2024-04-15 14:50:05,İngilizce Konuşma,Dil,Zeynep Arslan,Orta,Telefon,İzmir,600.0,78,,Hayır
+K-01543,2024-04-07 16:00:09,Mobil Uygulama Geliştirme,Yazılım,Can Öztürk,Orta,Bilgisayar,İstanbul,1200.0,99,,Hayır
+K-01544,2024-11-09 14:49:44,İş İngilizcesi,Dil,Elif Şahin,Başlangıç,Telefon,İstanbul,750.0,82,4.4,Hayır
+K-01545,2024-04-25 21:40:25,Python ile Veri Analizi,Yazılım,Mehmet Kaya,Orta,Tablet,Gaziantep,960.0,31,,Hayır
+K-01546,2024-07-30 16:16:08,Python ile Otomasyon,Yazılım,Zeynep Arslan,İleri,Bilgisayar,Trabzon,1200.0,37,3.3,Hayır
+K-01547,2025-02-18 22:36:41,Etkili İletişim,Kişisel Gelişim,Mehmet Kaya,Başlangıç,Bilgisayar,Ankara,450.0,0,3.7,Hayır
+K-01548,2024-09-06 18:10:26,Arayüz Tasarımı,Tasarım,Elif Şahin,Başlangıç,Telefon,İzmir,900.0,18,,Hayır
+K-01549,2024-03-11 11:43:10,Proje Yönetimi,Kişisel Gelişim,Can Öztürk,Orta,Telefon,İstanbul,450.0,37,,Hayır
+K-01550,2025-03-11 19:12:16,Mobil Uygulama Geliştirme,Yazılım,Can Öztürk,İleri,Bilgisayar,Antalya,1200.0,8,3.9,Hayır
+K-01551,2024-06-08 22:57:18,Grafik Tasarım Temelleri,Tasarım,Zeynep Arslan,Orta,Telefon,Trabzon,900.0,80,3.4,Hayır
+K-01552,2024-10-16 21:20:55,Grafik Tasarım Temelleri,Tasarım,Mehmet Kaya,Orta,Bilgisayar,İstanbul,900.0,13,4.6,Hayır
+K-01553,2024-08-03 14:51:01,Python ile Otomasyon,Yazılım,Elif Şahin,Orta,Tablet,Bursa,1200.0,19,,Hayır
+K-01554,2025-01-20 14:38:10,Fotoğrafçılık,Tasarım,Mehmet Kaya,Orta,Bilgisayar,Trabzon,900.0,52,4.7,Hayır
+K-01555,2024-07-30 17:37:59,Zaman Yönetimi,Kişisel Gelişim,Can Öztürk,Başlangıç,Tablet,Gaziantep,450.0,3,4.7,Hayır
+K-01556,2024-10-23 16:20:20,Mobil Uygulama Geliştirme,Yazılım,Mehmet Kaya,Orta,Bilgisayar,Trabzon,1200.0,45,4.9,Hayır
+K-01557,2025-02-02 11:51:47,İş İngilizcesi,Dil,Mehmet Kaya,Başlangıç,Bilgisayar,Antalya,750.0,75,,Hayır
+K-01558,2024-10-16 09:12:02,Proje Yönetimi,Kişisel Gelişim,Can Öztürk,İleri,Telefon,Antalya,450.0,72,,Hayır
+K-01559,2024-12-01 18:03:38,Almanca Başlangıç,Dil,Mehmet Kaya,Orta,Tablet,İzmir,750.0,49,,Hayır
+K-01560,2024-04-12 09:31:09,İş İngilizcesi,Dil,Ayşe Demir,Başlangıç,Bilgisayar,İstanbul,750.0,80,3.5,Hayır
+K-01561,2024-04-15 13:40:18,İngilizce Konuşma,Dil,Zeynep Arslan,Başlangıç,Telefon,Trabzon,750.0,70,3.8,Hayır
+K-01562,2024-03-26 15:14:18,İngilizce Konuşma,Dil,Zeynep Arslan,Başlangıç,Telefon,İstanbul,750.0,74,,Hayır
+K-01563,2024-03-26 11:06:16,Fotoğrafçılık,Tasarım,Ayşe Demir,Başlangıç,Bilgisayar,Bursa,900.0,43,3.2,Hayır
+K-01564,2025-01-04 12:04:43,İş İngilizcesi,Dil,Mehmet Kaya,Orta,Bilgisayar,Antalya,750.0,89,4.5,Hayır
+K-01565,2024-03-19 08:48:24,Fotoğrafçılık,Tasarım,Can Öztürk,Başlangıç,Telefon,Antalya,900.0,88,4.7,Hayır
+K-01566,2024-10-24 12:26:55,Mobil Uygulama Geliştirme,Yazılım,Can Öztürk,Başlangıç,Bilgisayar,Eskişehir,960.0,45,3.3,Hayır
+K-01567,2024-10-10 08:55:57,Arayüz Tasarımı,Tasarım,Mehmet Kaya,Orta,Bilgisayar,İzmir,900.0,32,3.4,Hayır
+K-01568,2025-02-12 15:19:18,İngilizce Konuşma,Dil,Ayşe Demir,Başlangıç,Bilgisayar,Bursa,750.0,19,,Hayır
+K-01569,2024-05-22 14:59:13,Python ile Veri Analizi,Yazılım,Can Öztürk,Başlangıç,Bilgisayar,Antalya,960.0,51,,Hayır
+K-01570,2024-11-27 22:25:41,Grafik Tasarım Temelleri,Tasarım,Mehmet Kaya,Orta,Tablet,Bursa,900.0,69,,Hayır
+K-01571,2024-10-26 13:38:35,Zaman Yönetimi,Kişisel Gelişim,Zeynep Arslan,Başlangıç,Bilgisayar,İstanbul,450.0,24,3.9,Hayır
+K-01572,2024-05-04 20:20:29,Fotoğrafçılık,Tasarım,Can Öztürk,Başlangıç,Bilgisayar,Bursa,900.0,73,4.8,Hayır
+K-01573,2024-10-24 13:09:17,Web Geliştirme Temelleri,Yazılım,Zeynep Arslan,Başlangıç,Bilgisayar,Trabzon,1200.0,26,,Hayır
+K-01574,2024-03-09 20:52:14,İngilizce Konuşma,Dil,Can Öztürk,İleri,Telefon,Ankara,750.0,11,2.8,Hayır
+K-01575,2025-02-21 16:23:39,Arayüz Tasarımı,Tasarım,Mehmet Kaya,Başlangıç,Telefon,İstanbul,900.0,33,4.4,Hayır
+K-01576,2024-07-18 19:27:37,Python ile Veri Analizi,Yazılım,Mehmet Kaya,İleri,Bilgisayar,İzmir,1200.0,93,3.3,Hayır
+K-01577,2025-04-02 15:04:00,Fotoğrafçılık,Tasarım,Ayşe Demir,Başlangıç,Bilgisayar,İstanbul,900.0,78,,Hayır
+K-01578,2025-01-12 09:30:08,Python ile Otomasyon,Yazılım,Zeynep Arslan,Başlangıç,Telefon,Ankara,1200.0,24,4.0,Hayır
+K-01579,2024-10-22 22:42:45,Web Geliştirme Temelleri,Yazılım,Can Öztürk,İleri,Telefon,İstanbul,1200.0,79,,Hayır
+K-01580,2025-02-14 21:03:01,Python ile Otomasyon,Yazılım,Zeynep Arslan,Başlangıç,Telefon,Antalya,1200.0,64,4.4,Hayır
+K-01581,2024-08-04 17:30:14,Mobil Uygulama Geliştirme,Yazılım,Elif Şahin,İleri,Telefon,İstanbul,1200.0,91,3.3,Hayır
+K-01582,2024-03-09 19:42:17,Mobil Uygulama Geliştirme,Yazılım,Can Öztürk,Başlangıç,Bilgisayar,Ankara,1200.0,30,3.6,Hayır
+K-01583,2025-03-27 10:48:48,Web Geliştirme Temelleri,Yazılım,Zeynep Arslan,Başlangıç,Bilgisayar,İstanbul,1200.0,87,4.3,Hayır
+K-01584,2024-09-06 12:34:09,Python ile Veri Analizi,Yazılım,Zeynep Arslan,Başlangıç,Bilgisayar,İzmir,960.0,58,4.2,Hayır
+K-01585,2024-05-07 11:29:02,Web Geliştirme Temelleri,Yazılım,Mehmet Kaya,Başlangıç,Telefon,Antalya,960.0,1,4.4,Hayır
+K-01586,2024-10-12 19:30:47,Fotoğrafçılık,Tasarım,Ayşe Demir,Başlangıç,Bilgisayar,İzmir,900.0,79,3.3,Hayır
+K-01587,2025-01-14 10:37:37,İş İngilizcesi,Dil,Can Öztürk,Orta,Telefon,Antalya,750.0,7,4.2,Hayır
+K-01588,2024-10-19 19:00:18,Fotoğrafçılık,Tasarım,Ayşe Demir,İleri,Bilgisayar,Eskişehir,900.0,84,,Hayır
+K-01589,2024-03-17 15:49:24,Python ile Veri Analizi,Yazılım,Can Öztürk,Orta,Telefon,Ankara,960.0,54,,Hayır
+K-01590,2024-03-17 15:29:19,İş İngilizcesi,Dil,Zeynep Arslan,Başlangıç,Bilgisayar,Bursa,750.0,19,,Hayır
+K-01591,2024-10-31 11:22:23,Python ile Veri Analizi,Yazılım,Elif Şahin,Orta,Bilgisayar,İzmir,960.0,22,,Hayır
+K-01592,2024-12-10 18:19:49,Python ile Otomasyon,Yazılım,Elif Şahin,Başlangıç,Bilgisayar,Trabzon,960.0,74,4.2,Hayır
+K-01593,2025-01-13 19:11:32,Fotoğrafçılık,Tasarım,Mehmet Kaya,İleri,Bilgisayar,Bursa,900.0,47,3.3,Hayır
+K-01594,2024-08-09 19:08:19,Python ile Veri Analizi,Yazılım,Zeynep Arslan,Başlangıç,Bilgisayar,Bursa,1200.0,22,3.3,Hayır
+K-01595,2024-04-17 12:13:26,Almanca Başlangıç,Dil,Elif Şahin,Başlangıç,Telefon,Trabzon,375.0,55,3.3,Hayır
+K-01596,2024-05-02 19:05:33,Arayüz Tasarımı,Tasarım,Zeynep Arslan,İleri,Telefon,İstanbul,900.0,59,4.4,Hayır
+K-01597,2025-03-14 15:50:45,Python ile Veri Analizi,Yazılım,Can Öztürk,Başlangıç,Telefon,Eskişehir,600.0,56,3.9,Hayır
+K-01598,2024-07-28 21:46:57,Proje Yönetimi,Kişisel Gelişim,Elif Şahin,Orta,Bilgisayar,Trabzon,450.0,58,4.3,Hayır
+K-01599,2025-03-27 18:28:08,İngilizce Konuşma,Dil,Can Öztürk,Orta,Telefon,Ankara,750.0,18,3.1,Hayır
+K-01600,2024-06-07 20:23:00,Python ile Otomasyon,Yazılım,Elif Şahin,Orta,Bilgisayar,İstanbul,1200.0,34,,Hayır

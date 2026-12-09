@@ -1,0 +1,1401 @@
+Rezervasyon No,Giriş Tarihi,Çıkış Tarihi,Otel,Şehir,Oda Tipi,Rezervasyon Kanalı,Kişi Sayısı,Gece Sayısı,Gecelik Fiyat (TL),Toplam Tutar (TL),İptal
+R100000,2024-05-04,2024-05-10,Liman Otel,İzmir,Suit,Web Sitesi,3,6,4730.0,28380.0,Hayır
+R100001,2024-12-22,2024-12-30,Kent Suites,İzmir,Standart,Telefon,4,8,2650.0,21200.0,Hayır
+R100002,2024-03-11,2024-03-15,Liman Otel,Trabzon,Standart,Acente,5,4,2800.0,11200.0,Hayır
+R100003,2025-02-17,2025-02-19,Yayla Palas,İzmir,Deluxe,Web Sitesi,4,2,4370.0,8740.0,Hayır
+R100004,2024-08-16,2024-08-18,Kent Suites,Nevşehir,Deluxe,Acente,4,2,3410.0,6820.0,Hayır
+R100005,2024-04-14,2024-04-17,Yayla Palas,Trabzon,Deluxe,Acente,4,3,3480.0,10440.0,Hayır
+R100006,2024-08-14,2024-08-19,Çınar Butik,Antalya,Standart,Web Sitesi,3,5,1600.0,8000.0,Evet
+R100007,2024-10-05,2024-10-14,Liman Otel,Nevşehir,Standart,Web Sitesi,1,9,1310.0,11790.0,Hayır
+R100008,2024-03-31,2024-04-09,Çınar Butik,Nevşehir,Standart,Acente,5,9,2370.0,21330.0,Hayır
+R100009,2025-05-31,2025-06-08,Yayla Palas,İzmir,Standart,Acente,5,8,1730.0,13840.0,Evet
+R100010,2024-10-12,2024-10-21,Yayla Palas,Muğla,Deluxe,Web Sitesi,1,9,2780.0,25020.0,Hayır
+R100011,2024-07-08,2024-07-15,Liman Otel,İzmir,Aile,Acente,5,7,2310.0,16170.0,Hayır
+R100012,2025-02-03,2025-02-04,Kent Suites,Muğla,Suit,Mobil Uygulama,4,1,4630.0,4630.0,Hayır
+R100013,2025-05-22,2025-05-24,Yayla Palas,Muğla,Deluxe,Web Sitesi,3,2,4530.0,9060.0,Hayır
+R100014,2024-03-05,2024-03-08,Çınar Butik,Muğla,Suit,Mobil Uygulama,4,3,,15330.0,Hayır
+R100015,2024-01-18,2024-01-22,Kent Suites,Antalya,Suit,Acente,1,4,4370.0,17480.0,Hayır
+R100016,2025-01-03,2025-01-12,Kent Suites,Antalya,Aile,Telefon,4,9,3750.0,33750.0,Hayır
+R100017,2024-09-03,2024-09-06,Kent Suites,Trabzon,Aile,Telefon,2,3,4670.0,14010.0,Hayır
+R100018,2025-06-04,2025-06-11,Liman Otel,Nevşehir,Standart,Mobil Uygulama,3,7,1660.0,11620.0,Hayır
+R100019,2024-05-18,2024-05-24,Liman Otel,Muğla,Suit,Acente,5,6,5840.0,35040.0,Evet
+R100020,2024-02-15,2024-02-16,Yayla Palas,Antalya,Standart,Mobil Uygulama,4,1,1830.0,1830.0,Hayır
+R100021,2024-10-17,2024-10-23,Çınar Butik,Trabzon,Aile,Mobil Uygulama,5,6,2410.0,14460.0,Hayır
+R100022,2024-10-17,2024-10-24,Liman Otel,Trabzon,Aile,Mobil Uygulama,3,7,3410.0,23870.0,Evet
+R100023,2024-07-08,2024-07-11,Çınar Butik,Antalya,Standart,Acente,1,3,,7350.0,Hayır
+R100024,2025-06-15,2025-06-22,Çınar Butik,İzmir,Deluxe,Web Sitesi,5,7,3500.0,24500.0,Hayır
+R100025,2025-03-26,2025-04-04,Yayla Palas,Antalya,Standart,Acente,2,9,3580.0,32220.0,Hayır
+R100026,2025-02-17,2025-02-23,Yayla Palas,Muğla,Standart,Telefon,2,6,2550.0,15300.0,Evet
+R100027,2024-12-05,2024-12-06,Liman Otel,Trabzon,Deluxe,Acente,4,1,,3760.0,Hayır
+R100028,2025-05-08,2025-05-15,Kent Suites,Nevşehir,Suit,Mobil Uygulama,3,7,7140.0,49980.0,Hayır
+R100029,2025-04-07,2025-04-16,Liman Otel,Antalya,Standart,Telefon,1,9,3030.0,27270.0,Hayır
+R100030,2025-03-20,2025-03-29,Çınar Butik,Antalya,Aile,Acente,2,9,6540.0,58860.0,Evet
+R100031,2024-06-06,2024-06-12,Liman Otel,Muğla,Deluxe,Acente,5,6,2780.0,16680.0,Evet
+R100032,2024-07-27,2024-07-31,Liman Otel,Muğla,Deluxe,Acente,2,4,2310.0,9240.0,Hayır
+R100033,2024-11-04,2024-11-10,Yayla Palas,Nevşehir,Deluxe,Web Sitesi,3,6,3450.0,20700.0,Hayır
+R100034,2025-02-25,2025-03-01,Çınar Butik,Antalya,Standart,Web Sitesi,2,4,1400.0,5600.0,Hayır
+R100035,2024-09-23,2024-10-02,Deniz Yıldızı,Muğla,Deluxe,Acente,4,9,2940.0,26460.0,Hayır
+R100036,2024-05-13,2024-05-16,Deniz Yıldızı,İzmir,Aile,Web Sitesi,4,3,2350.0,7050.0,Hayır
+R100037,2024-06-25,2024-07-02,Kent Suites,Muğla,Aile,Web Sitesi,4,7,1440.0,10080.0,Hayır
+R100038,2025-05-18,2025-05-27,Çınar Butik,Antalya,Standart,Web Sitesi,1,9,3130.0,28170.0,Hayır
+R100039,2024-07-08,2024-07-13,Çınar Butik,Antalya,Aile,Acente,5,5,4600.0,23000.0,Hayır
+R100040,2024-10-24,2024-11-01,Kent Suites,Nevşehir,Standart,Mobil Uygulama,1,8,2180.0,17440.0,Hayır
+R100041,2024-08-19,2024-08-28,Kent Suites,İzmir,Deluxe,Web Sitesi,4,9,2040.0,18360.0,Hayır
+R100042,2024-08-18,2024-08-19,Çınar Butik,Antalya,Standart,Telefon,4,1,3410.0,3410.0,Hayır
+R100043,2025-04-28,2025-05-04,Liman Otel,Nevşehir,Aile,Mobil Uygulama,2,6,5020.0,30120.0,Evet
+R100044,2024-06-12,2024-06-19,Deniz Yıldızı,Nevşehir,Suit,Acente,5,7,7020.0,49140.0,Evet
+R100045,2024-03-30,2024-04-06,Çınar Butik,İzmir,Aile,Acente,1,7,3060.0,21420.0,Hayır
+R100046,2024-09-03,2024-09-08,Deniz Yıldızı,Trabzon,Deluxe,Telefon,4,5,2630.0,13150.0,Hayır
+R100047,2025-03-21,2025-03-27,Deniz Yıldızı,Trabzon,Standart,Telefon,4,6,1730.0,10380.0,Hayır
+R100048,2025-06-01,2025-06-06,Çınar Butik,Antalya,Standart,Mobil Uygulama,4,5,1150.0,5750.0,Hayır
+R100049,2024-02-15,2024-02-17,Kent Suites,İzmir,Deluxe,Web Sitesi,5,2,2650.0,5300.0,Hayır
+R100050,2024-05-21,2024-05-30,Yayla Palas,Antalya,Standart,Web Sitesi,2,9,2110.0,18990.0,Hayır
+R100051,2024-08-06,2024-08-13,Yayla Palas,Muğla,Standart,Telefon,2,7,3510.0,24570.0,Hayır
+R100052,2024-05-26,2024-06-02,Çınar Butik,İzmir,Standart,Acente,5,7,2450.0,17150.0,Hayır
+R100053,2024-08-15,2024-08-24,Yayla Palas,Nevşehir,Aile,Mobil Uygulama,1,9,3380.0,30420.0,Hayır
+R100054,2025-04-12,2025-04-18,Çınar Butik,Nevşehir,Suit,Acente,4,6,7460.0,44760.0,Hayır
+R100055,2024-08-04,2024-08-09,Liman Otel,Antalya,Standart,Telefon,5,5,1960.0,9800.0,Hayır
+R100056,2024-03-24,2024-03-31,Deniz Yıldızı,Trabzon,Standart,Acente,2,7,3870.0,27090.0,Evet
+R100057,2024-03-14,2024-03-20,Çınar Butik,Nevşehir,Aile,Mobil Uygulama,1,6,3870.0,23220.0,Evet
+R100058,2024-08-01,2024-08-02,Yayla Palas,Antalya,Standart,Acente,5,1,1030.0,1030.0,Hayır
+R100059,2024-07-09,2024-07-15,Kent Suites,Muğla,Aile,Telefon,2,6,5010.0,30060.0,Hayır
+R100060,2025-01-16,2025-01-19,Liman Otel,Trabzon,Standart,Web Sitesi,4,3,2400.0,7200.0,Hayır
+R100061,2025-01-29,2025-02-01,Yayla Palas,İzmir,Deluxe,Telefon,2,3,3450.0,10350.0,Hayır
+R100062,2024-08-03,2024-08-12,Yayla Palas,Antalya,Aile,Acente,3,9,3330.0,29970.0,Hayır
+R100063,2024-03-09,2024-03-14,Yayla Palas,Muğla,Standart,Mobil Uygulama,2,5,,12200.0,Hayır
+R100064,2024-11-18,2024-11-24,Liman Otel,İzmir,Aile,Telefon,4,6,4180.0,25080.0,Hayır
+R100065,2024-04-21,2024-04-29,Deniz Yıldızı,Nevşehir,Standart,Web Sitesi,4,8,3120.0,24960.0,Hayır
+R100066,2024-02-26,2024-02-27,Kent Suites,Trabzon,Aile,Telefon,2,1,4200.0,4200.0,Hayır
+R100067,2024-06-26,2024-06-29,Kent Suites,Trabzon,Deluxe,Telefon,2,3,3390.0,10170.0,Hayır
+R100068,2024-04-20,2024-04-27,Liman Otel,Trabzon,Standart,Web Sitesi,1,7,2440.0,17080.0,Hayır
+R100069,2024-07-08,2024-07-09,Kent Suites,İzmir,Aile,Acente,4,1,3270.0,3270.0,Hayır
+R100070,2025-03-18,2025-03-27,Çınar Butik,İzmir,Aile,Telefon,5,9,4310.0,38790.0,Evet
+R100071,2024-10-05,2024-10-10,Çınar Butik,Muğla,Standart,Acente,5,5,2330.0,11650.0,Hayır
+R100072,2024-01-25,2024-02-03,Çınar Butik,İzmir,Deluxe,Mobil Uygulama,2,9,2790.0,25110.0,Hayır
+R100073,2024-11-19,2024-11-25,Kent Suites,Muğla,Aile,Telefon,3,6,4030.0,24180.0,Hayır
+R100074,2024-08-04,2024-08-11,Liman Otel,Trabzon,Deluxe,Acente,3,7,3780.0,26460.0,Evet
+R100075,2024-08-18,2024-08-27,Yayla Palas,Antalya,Aile,Mobil Uygulama,2,9,,44820.0,Hayır
+R100076,2024-10-26,2024-11-01,Çınar Butik,Trabzon,Suit,Acente,4,6,4520.0,27120.0,Hayır
+R100077,2025-06-05,2025-06-14,Yayla Palas,Trabzon,Standart,Acente,3,9,2750.0,24750.0,Hayır
+R100078,2024-03-04,2024-03-11,Yayla Palas,İzmir,Standart,Telefon,2,7,2670.0,18690.0,Evet
+R100079,2024-11-23,2024-11-27,Deniz Yıldızı,Trabzon,Aile,Mobil Uygulama,1,4,3490.0,13960.0,Hayır
+R100080,2024-05-12,2024-05-21,Yayla Palas,Nevşehir,Aile,Web Sitesi,5,9,4160.0,37440.0,Hayır
+R100081,2024-11-27,2024-12-02,Deniz Yıldızı,İzmir,Deluxe,Mobil Uygulama,3,5,3480.0,17400.0,Hayır
+R100082,2024-05-26,2024-05-27,Kent Suites,Nevşehir,Standart,Telefon,2,1,2520.0,2520.0,Evet
+R100083,2024-01-02,2024-01-04,Deniz Yıldızı,Antalya,Deluxe,Mobil Uygulama,1,2,5470.0,10940.0,Hayır
+R100084,2024-10-08,2024-10-10,Çınar Butik,Nevşehir,Standart,Acente,3,2,3370.0,6740.0,Hayır
+R100085,2024-03-24,2024-03-29,Yayla Palas,İzmir,Deluxe,Web Sitesi,2,5,3100.0,15500.0,Hayır
+R100086,2024-10-21,2024-10-22,Liman Otel,Antalya,Standart,Mobil Uygulama,5,1,3230.0,3230.0,Hayır
+R100087,2025-02-24,2025-03-01,Liman Otel,Antalya,Standart,Acente,4,5,2760.0,13800.0,Hayır
+R100088,2024-10-27,2024-11-05,Yayla Palas,Trabzon,Aile,Mobil Uygulama,1,9,5120.0,46080.0,Hayır
+R100089,2024-03-31,2024-04-05,Deniz Yıldızı,Antalya,Deluxe,Web Sitesi,3,5,3010.0,15050.0,Evet
+R100090,2024-01-16,2024-01-25,Yayla Palas,Antalya,Standart,Web Sitesi,1,9,2710.0,24390.0,Hayır
+R100091,2025-02-26,2025-02-28,Kent Suites,Nevşehir,Standart,Acente,1,2,3050.0,6100.0,Hayır
+R100092,2024-12-26,2025-01-04,Çınar Butik,Muğla,Aile,Acente,4,9,4720.0,42480.0,Hayır
+R100093,2024-09-17,2024-09-26,Liman Otel,Nevşehir,Standart,Acente,3,9,2280.0,20520.0,Evet
+R100094,2024-12-28,2024-12-30,Liman Otel,İzmir,Standart,Mobil Uygulama,1,2,1940.0,3880.0,Hayır
+R100095,2024-10-11,2024-10-15,Yayla Palas,İzmir,Deluxe,Mobil Uygulama,4,4,3220.0,12880.0,Hayır
+R100096,2024-04-02,2024-04-11,Çınar Butik,Trabzon,Deluxe,Telefon,3,9,4230.0,38070.0,Hayır
+R100097,2024-05-28,2024-05-31,Deniz Yıldızı,Muğla,Standart,Mobil Uygulama,2,3,2490.0,7470.0,Hayır
+R100098,2025-06-17,2025-06-26,Deniz Yıldızı,İzmir,Deluxe,Web Sitesi,2,9,3750.0,33750.0,Hayır
+R100099,2024-05-23,2024-05-30,Liman Otel,Trabzon,Deluxe,Telefon,4,7,2910.0,20370.0,Hayır
+R100100,2024-03-15,2024-03-20,Deniz Yıldızı,Trabzon,Suit,Mobil Uygulama,1,5,7860.0,39300.0,Hayır
+R100101,2024-12-10,2024-12-17,Yayla Palas,Trabzon,Aile,Mobil Uygulama,5,7,3640.0,25480.0,Evet
+R100102,2024-06-03,2024-06-07,Liman Otel,Antalya,Deluxe,Mobil Uygulama,5,4,3890.0,15560.0,Evet
+R100103,2024-12-08,2024-12-17,Çınar Butik,Antalya,Aile,Mobil Uygulama,1,9,4950.0,44550.0,Hayır
+R100104,2025-01-19,2025-01-23,Çınar Butik,Antalya,Standart,Telefon,2,4,2090.0,8360.0,Evet
+R100105,2024-12-13,2024-12-17,Çınar Butik,Nevşehir,Standart,Mobil Uygulama,4,4,1380.0,5520.0,Evet
+R100106,2025-05-20,2025-05-24,Kent Suites,İzmir,Aile,Acente,4,4,5120.0,20480.0,Hayır
+R100107,2024-11-05,2024-11-14,Kent Suites,İzmir,Aile,Telefon,2,9,4240.0,38160.0,Hayır
+R100108,2024-03-28,2024-03-29,Deniz Yıldızı,Nevşehir,Standart,Mobil Uygulama,2,1,2840.0,2840.0,Hayır
+R100109,2024-06-30,2024-07-08,Deniz Yıldızı,İzmir,Standart,Acente,3,8,2320.0,18560.0,Evet
+R100110,2024-05-27,2024-05-29,Yayla Palas,Trabzon,Suit,Mobil Uygulama,2,2,7600.0,15200.0,Hayır
+R100111,2024-05-05,2024-05-12,Liman Otel,Muğla,Standart,Telefon,5,7,,21000.0,Hayır
+R100112,2024-10-26,2024-10-31,Çınar Butik,Muğla,Deluxe,Acente,1,5,3210.0,16050.0,Hayır
+R100113,2024-08-17,2024-08-21,Çınar Butik,İzmir,Standart,Acente,1,4,1730.0,6920.0,Evet
+R100114,2025-03-16,2025-03-23,Yayla Palas,Nevşehir,Deluxe,Mobil Uygulama,4,7,3160.0,22120.0,Hayır
+R100115,2025-05-28,2025-05-29,Kent Suites,Trabzon,Suit,Telefon,2,1,7190.0,7190.0,Hayır
+R100116,2024-10-02,2024-10-09,Yayla Palas,Nevşehir,Standart,Mobil Uygulama,4,7,1600.0,11200.0,Hayır
+R100117,2024-03-13,2024-03-16,Yayla Palas,Trabzon,Standart,Mobil Uygulama,4,3,2130.0,6390.0,Hayır
+R100118,2024-08-14,2024-08-15,Liman Otel,Muğla,Standart,Mobil Uygulama,4,1,2080.0,2080.0,Hayır
+R100119,2024-06-04,2024-06-06,Deniz Yıldızı,Antalya,Standart,Telefon,3,2,2410.0,4820.0,Hayır
+R100120,2024-01-09,2024-01-18,Çınar Butik,Antalya,Aile,Acente,1,9,4020.0,36180.0,Hayır
+R100121,2025-03-30,2025-04-07,Çınar Butik,Nevşehir,Deluxe,Telefon,1,8,1680.0,13440.0,Evet
+R100122,2024-01-29,2024-02-05,Yayla Palas,İzmir,Standart,Telefon,3,7,2630.0,18410.0,Evet
+R100123,2024-11-29,2024-12-05,Kent Suites,Muğla,Suit,Telefon,4,6,6660.0,39960.0,Hayır
+R100124,2024-01-17,2024-01-22,Deniz Yıldızı,Muğla,Standart,Mobil Uygulama,5,5,2390.0,11950.0,Hayır
+R100125,2024-02-18,2024-02-24,Deniz Yıldızı,İzmir,Deluxe,Mobil Uygulama,5,6,3800.0,22800.0,Evet
+R100126,2024-02-17,2024-02-24,Deniz Yıldızı,İzmir,Deluxe,Web Sitesi,4,7,3470.0,24290.0,Hayır
+R100127,2024-09-18,2024-09-26,Çınar Butik,Nevşehir,Deluxe,Mobil Uygulama,5,8,3900.0,31200.0,Hayır
+R100128,2024-04-20,2024-04-28,Deniz Yıldızı,İzmir,Deluxe,Telefon,2,8,3990.0,31920.0,Hayır
+R100129,2025-06-20,2025-06-22,Deniz Yıldızı,Antalya,Suit,Acente,5,2,4730.0,9460.0,Hayır
+R100130,2024-03-15,2024-03-23,Deniz Yıldızı,İzmir,Standart,Telefon,5,8,2550.0,20400.0,Evet
+R100131,2025-06-09,2025-06-10,Çınar Butik,Antalya,Standart,Web Sitesi,3,1,2400.0,2400.0,Hayır
+R100132,2024-08-29,2024-09-01,Deniz Yıldızı,Muğla,Suit,Mobil Uygulama,3,3,6150.0,18450.0,Hayır
+R100133,2024-01-06,2024-01-07,Kent Suites,Antalya,Aile,Mobil Uygulama,4,1,4230.0,4230.0,Hayır
+R100134,2025-05-25,2025-05-30,Liman Otel,Nevşehir,Deluxe,Telefon,1,5,4960.0,24800.0,Hayır
+R100135,2024-08-16,2024-08-24,Liman Otel,İzmir,Aile,Telefon,3,8,3530.0,28240.0,Hayır
+R100136,2024-11-15,2024-11-21,Çınar Butik,İzmir,Standart,Mobil Uygulama,4,6,2310.0,13860.0,Hayır
+R100137,2025-01-13,2025-01-17,Yayla Palas,Trabzon,Aile,Web Sitesi,1,4,3580.0,14320.0,Hayır
+R100138,2025-02-07,2025-02-11,Çınar Butik,Muğla,Standart,Mobil Uygulama,4,4,3710.0,14840.0,Hayır
+R100139,2024-01-24,2024-01-26,Deniz Yıldızı,Muğla,Deluxe,Web Sitesi,1,2,2450.0,4900.0,Hayır
+R100140,2024-10-09,2024-10-16,Çınar Butik,Antalya,Standart,Telefon,2,7,3380.0,23660.0,Hayır
+R100141,2024-08-04,2024-08-13,Çınar Butik,Trabzon,Standart,Web Sitesi,4,9,2430.0,21870.0,Hayır
+R100142,2024-07-25,2024-07-28,Çınar Butik,Trabzon,Standart,Telefon,5,3,2240.0,6720.0,Evet
+R100143,2024-09-13,2024-09-15,Kent Suites,Nevşehir,Aile,Telefon,4,2,4510.0,9020.0,Hayır
+R100144,2024-05-04,2024-05-08,Deniz Yıldızı,Muğla,Standart,Telefon,3,4,2410.0,9640.0,Hayır
+R100145,2024-10-01,2024-10-06,Kent Suites,Muğla,Deluxe,Mobil Uygulama,3,5,1860.0,9300.0,Hayır
+R100146,2024-06-25,2024-07-01,Liman Otel,Antalya,Standart,Web Sitesi,2,6,3200.0,19200.0,Hayır
+R100147,2024-06-08,2024-06-11,Çınar Butik,Nevşehir,Aile,Web Sitesi,3,3,4290.0,12870.0,Hayır
+R100148,2024-04-13,2024-04-14,Kent Suites,Muğla,Standart,Web Sitesi,5,1,3020.0,3020.0,Hayır
+R100149,2024-09-28,2024-10-05,Kent Suites,İzmir,Deluxe,Telefon,1,7,3700.0,25900.0,Hayır
+R100150,2024-11-12,2024-11-19,Liman Otel,Antalya,Aile,Telefon,4,7,3210.0,22470.0,Hayır
+R100151,2024-11-30,2024-12-01,Yayla Palas,Antalya,Aile,Acente,2,1,4780.0,4780.0,Hayır
+R100152,2024-12-15,2024-12-17,Çınar Butik,Muğla,Standart,Web Sitesi,4,2,3340.0,6680.0,Hayır
+R100153,2024-01-05,2024-01-11,Liman Otel,Trabzon,Standart,Telefon,5,6,2120.0,12720.0,Hayır
+R100154,2024-08-07,2024-08-08,Kent Suites,Trabzon,Standart,Mobil Uygulama,5,1,2740.0,2740.0,Hayır
+R100155,2025-06-13,2025-06-17,Liman Otel,Nevşehir,Standart,Mobil Uygulama,3,4,2420.0,9680.0,Evet
+R100156,2025-02-23,2025-03-02,Çınar Butik,Antalya,Deluxe,Web Sitesi,5,7,2850.0,19950.0,Hayır
+R100157,2025-06-18,2025-06-27,Kent Suites,Trabzon,Standart,Telefon,2,9,2450.0,22050.0,Hayır
+R100158,2024-04-18,2024-04-19,Çınar Butik,Trabzon,Aile,Acente,4,1,5280.0,5280.0,Evet
+R100159,2024-08-29,2024-09-05,Yayla Palas,Trabzon,Standart,Acente,3,7,3720.0,26040.0,Evet
+R100160,2025-05-13,2025-05-16,Deniz Yıldızı,Antalya,Aile,Acente,2,3,4930.0,14790.0,Hayır
+R100161,2024-02-02,2024-02-07,Deniz Yıldızı,Muğla,Aile,Acente,3,5,3000.0,15000.0,Hayır
+R100162,2024-07-11,2024-07-18,Çınar Butik,Trabzon,Standart,Telefon,2,7,2080.0,14560.0,Hayır
+R100163,2025-04-21,2025-04-26,Kent Suites,Nevşehir,Deluxe,Mobil Uygulama,4,5,3550.0,17750.0,Evet
+R100164,2024-10-28,2024-10-29,Liman Otel,Antalya,Aile,Telefon,1,1,3490.0,3490.0,Hayır
+R100165,2024-06-09,2024-06-17,Çınar Butik,Antalya,Aile,Acente,5,8,4140.0,33120.0,Hayır
+R100166,2024-01-06,2024-01-12,Çınar Butik,İzmir,Standart,Mobil Uygulama,2,6,3310.0,19860.0,Hayır
+R100167,2024-08-21,2024-08-24,Liman Otel,İzmir,Aile,Mobil Uygulama,1,3,4160.0,12480.0,Evet
+R100168,2025-03-17,2025-03-18,Kent Suites,Muğla,Standart,Telefon,4,1,2230.0,2230.0,Hayır
+R100169,2025-03-26,2025-03-31,Kent Suites,Muğla,Standart,Mobil Uygulama,4,5,1130.0,5650.0,Hayır
+R100170,2024-04-05,2024-04-12,Çınar Butik,Trabzon,Deluxe,Telefon,4,7,3060.0,21420.0,Hayır
+R100171,2025-01-21,2025-01-25,Kent Suites,Nevşehir,Standart,Mobil Uygulama,3,4,2660.0,10640.0,Hayır
+R100172,2025-06-03,2025-06-08,Yayla Palas,Trabzon,Aile,Mobil Uygulama,3,5,4160.0,20800.0,Hayır
+R100173,2024-09-25,2024-10-01,Çınar Butik,Trabzon,Standart,Web Sitesi,4,6,1410.0,8460.0,Hayır
+R100174,2024-10-28,2024-10-31,Çınar Butik,Trabzon,Suit,Telefon,3,3,5250.0,15750.0,Hayır
+R100175,2024-06-11,2024-06-13,Çınar Butik,Trabzon,Standart,Telefon,1,2,2120.0,4240.0,Hayır
+R100176,2024-06-13,2024-06-18,Deniz Yıldızı,Antalya,Standart,Web Sitesi,2,5,2480.0,12400.0,Hayır
+R100177,2025-01-04,2025-01-05,Yayla Palas,Nevşehir,Standart,Mobil Uygulama,4,1,2740.0,2740.0,Hayır
+R100178,2024-03-18,2024-03-26,Liman Otel,Nevşehir,Aile,Mobil Uygulama,1,8,4050.0,32400.0,Hayır
+R100179,2024-03-02,2024-03-11,Liman Otel,Trabzon,Standart,Acente,4,9,2750.0,24750.0,Hayır
+R100180,2025-04-01,2025-04-05,Çınar Butik,Muğla,Standart,Acente,1,4,2140.0,8560.0,Hayır
+R100181,2024-08-03,2024-08-06,Liman Otel,Nevşehir,Deluxe,Acente,5,3,2770.0,8310.0,Hayır
+R100182,2025-03-15,2025-03-24,Liman Otel,İzmir,Standart,Mobil Uygulama,3,9,1680.0,15120.0,Hayır
+R100183,2024-10-28,2024-11-03,Liman Otel,Trabzon,Deluxe,Telefon,4,6,2240.0,13440.0,Hayır
+R100184,2024-07-17,2024-07-20,Deniz Yıldızı,Antalya,Standart,Acente,4,3,2440.0,7320.0,Evet
+R100185,2024-03-18,2024-03-23,Deniz Yıldızı,Trabzon,Standart,Telefon,3,5,3040.0,15200.0,Hayır
+R100186,2025-01-24,2025-01-28,Çınar Butik,Muğla,Standart,Telefon,4,4,3910.0,15640.0,Hayır
+R100187,2024-02-06,2024-02-14,Deniz Yıldızı,Trabzon,Standart,Mobil Uygulama,1,8,1640.0,13120.0,Hayır
+R100188,2024-10-20,2024-10-28,Liman Otel,Antalya,Aile,Web Sitesi,5,8,3920.0,31360.0,Hayır
+R100189,2024-12-08,2024-12-09,Kent Suites,Nevşehir,Standart,Mobil Uygulama,3,1,2670.0,2670.0,Hayır
+R100190,2024-12-28,2024-12-30,Kent Suites,Nevşehir,Deluxe,Acente,3,2,3860.0,7720.0,Hayır
+R100191,2024-07-17,2024-07-18,Liman Otel,Trabzon,Standart,Mobil Uygulama,5,1,2000.0,2000.0,Hayır
+R100192,2024-06-19,2024-06-24,Çınar Butik,Nevşehir,Aile,Telefon,2,5,2330.0,11650.0,Hayır
+R100193,2024-05-07,2024-05-16,Liman Otel,Muğla,Aile,Telefon,3,9,3140.0,28260.0,Hayır
+R100194,2024-07-02,2024-07-06,Çınar Butik,Nevşehir,Standart,Web Sitesi,2,4,,6880.0,Hayır
+R100195,2024-04-05,2024-04-12,Çınar Butik,Nevşehir,Suit,Mobil Uygulama,4,7,6290.0,44030.0,Hayır
+R100196,2024-01-05,2024-01-13,Yayla Palas,Muğla,Suit,Acente,4,8,,42400.0,Hayır
+R100197,2024-02-07,2024-02-11,Çınar Butik,Antalya,Deluxe,Mobil Uygulama,5,4,2590.0,10360.0,Hayır
+R100198,2024-03-09,2024-03-17,Kent Suites,Muğla,Standart,Web Sitesi,4,8,1650.0,13200.0,Hayır
+R100199,2025-04-15,2025-04-23,Liman Otel,Muğla,Deluxe,Mobil Uygulama,1,8,3070.0,24560.0,Hayır
+R100200,2024-01-17,2024-01-21,Liman Otel,Trabzon,Deluxe,Telefon,1,4,4360.0,17440.0,Hayır
+R100201,2024-06-22,2024-06-24,Kent Suites,Nevşehir,Standart,Telefon,1,2,2140.0,4280.0,Hayır
+R100202,2024-01-13,2024-01-18,Liman Otel,Muğla,Suit,Telefon,5,5,6010.0,30050.0,Hayır
+R100203,2024-07-23,2024-07-28,Liman Otel,Nevşehir,Aile,Mobil Uygulama,3,5,3610.0,18050.0,Hayır
+R100204,2024-07-16,2024-07-17,Çınar Butik,Muğla,Suit,Web Sitesi,4,1,5290.0,5290.0,Hayır
+R100205,2024-08-13,2024-08-16,Çınar Butik,Antalya,Standart,Mobil Uygulama,5,3,2190.0,6570.0,Hayır
+R100206,2024-10-10,2024-10-14,Kent Suites,Nevşehir,Aile,Web Sitesi,1,4,2440.0,9760.0,Hayır
+R100207,2024-12-19,2024-12-24,Liman Otel,Antalya,Suit,Telefon,2,5,7160.0,35800.0,Hayır
+R100208,2025-06-20,2025-06-28,Deniz Yıldızı,İzmir,Standart,Mobil Uygulama,4,8,1360.0,10880.0,Hayır
+R100209,2024-01-07,2024-01-12,Çınar Butik,Muğla,Standart,Telefon,4,5,1690.0,8450.0,Hayır
+R100210,2024-10-12,2024-10-16,Çınar Butik,Antalya,Standart,Telefon,1,4,3360.0,13440.0,Hayır
+R100211,2024-07-29,2024-08-07,Liman Otel,Muğla,Suit,Web Sitesi,4,9,5730.0,51570.0,Hayır
+R100212,2024-11-29,2024-12-08,Liman Otel,Nevşehir,Deluxe,Telefon,5,9,2530.0,22770.0,Hayır
+R100213,2024-06-03,2024-06-05,Kent Suites,Muğla,Standart,Mobil Uygulama,1,2,3810.0,7620.0,Hayır
+R100214,2024-01-13,2024-01-19,Çınar Butik,Antalya,Standart,Telefon,5,6,2040.0,12240.0,Hayır
+R100215,2025-04-17,2025-04-18,Liman Otel,Nevşehir,Deluxe,Web Sitesi,3,1,2180.0,2180.0,Hayır
+R100216,2025-05-21,2025-05-30,Deniz Yıldızı,Nevşehir,Aile,Mobil Uygulama,1,9,3100.0,27900.0,Hayır
+R100217,2024-05-28,2024-06-06,Çınar Butik,İzmir,Deluxe,Mobil Uygulama,2,9,2640.0,23760.0,Hayır
+R100218,2024-03-17,2024-03-25,Çınar Butik,Antalya,Deluxe,Telefon,1,8,4000.0,32000.0,Evet
+R100219,2024-03-12,2024-03-19,Yayla Palas,Trabzon,Standart,Mobil Uygulama,5,7,1620.0,11340.0,Hayır
+R100220,2024-03-13,2024-03-19,Deniz Yıldızı,İzmir,Standart,Web Sitesi,1,6,3060.0,18360.0,Hayır
+R100221,2024-10-16,2024-10-21,Çınar Butik,Nevşehir,Deluxe,Telefon,1,5,2530.0,12650.0,Hayır
+R100222,2025-05-25,2025-05-31,Yayla Palas,Antalya,Standart,Acente,4,6,2660.0,15960.0,Hayır
+R100223,2025-06-09,2025-06-11,Kent Suites,İzmir,Standart,Web Sitesi,2,2,3140.0,6280.0,Hayır
+R100224,2024-07-10,2024-07-16,Çınar Butik,Muğla,Suit,Telefon,1,6,5520.0,33120.0,Evet
+R100225,2024-02-15,2024-02-16,Liman Otel,İzmir,Standart,Telefon,2,1,2070.0,2070.0,Evet
+R100226,2025-01-28,2025-02-01,Çınar Butik,İzmir,Standart,Telefon,5,4,2530.0,10120.0,Hayır
+R100227,2024-07-17,2024-07-26,Kent Suites,İzmir,Suit,Mobil Uygulama,1,9,4580.0,41220.0,Evet
+R100228,2025-02-07,2025-02-11,Liman Otel,Antalya,Standart,Telefon,3,4,2050.0,8200.0,Hayır
+R100229,2024-06-18,2024-06-20,Kent Suites,Muğla,Deluxe,Acente,3,2,2650.0,5300.0,Hayır
+R100230,2025-04-01,2025-04-08,Yayla Palas,Muğla,Standart,Web Sitesi,5,7,1250.0,8750.0,Evet
+R100231,2024-07-17,2024-07-19,Deniz Yıldızı,Muğla,Standart,Mobil Uygulama,5,2,1760.0,3520.0,Hayır
+R100232,2024-06-27,2024-07-01,Liman Otel,Trabzon,Standart,Web Sitesi,2,4,2210.0,8840.0,Hayır
+R100233,2025-05-17,2025-05-25,Liman Otel,İzmir,Deluxe,Telefon,1,8,2710.0,21680.0,Hayır
+R100234,2024-06-19,2024-06-25,Deniz Yıldızı,Nevşehir,Aile,Telefon,4,6,2610.0,15660.0,Hayır
+R100235,2024-11-10,2024-11-14,Çınar Butik,Antalya,Standart,Acente,3,4,2750.0,11000.0,Hayır
+R100236,2025-01-11,2025-01-15,Liman Otel,Muğla,Standart,Web Sitesi,3,4,3030.0,12120.0,Hayır
+R100237,2025-06-14,2025-06-16,Deniz Yıldızı,Muğla,Standart,Mobil Uygulama,5,2,3170.0,6340.0,Hayır
+R100238,2025-02-16,2025-02-18,Deniz Yıldızı,Muğla,Standart,Acente,1,2,2780.0,5560.0,Evet
+R100239,2024-11-18,2024-11-25,Çınar Butik,Antalya,Deluxe,Web Sitesi,2,7,2460.0,17220.0,Hayır
+R100240,2025-06-21,2025-06-24,Liman Otel,Antalya,Standart,Telefon,4,3,2270.0,6810.0,Hayır
+R100241,2024-08-29,2024-09-02,Kent Suites,İzmir,Deluxe,Acente,5,4,2980.0,11920.0,Hayır
+R100242,2024-06-22,2024-06-27,Deniz Yıldızı,Antalya,Aile,Telefon,1,5,3790.0,18950.0,Hayır
+R100243,2024-10-29,2024-10-30,Liman Otel,Muğla,Aile,Acente,2,1,3620.0,3620.0,Hayır
+R100244,2025-04-20,2025-04-28,Deniz Yıldızı,Trabzon,Suit,Web Sitesi,1,8,5880.0,47040.0,Hayır
+R100245,2024-08-15,2024-08-19,Yayla Palas,Nevşehir,Deluxe,Web Sitesi,1,4,2900.0,11600.0,Hayır
+R100246,2024-08-26,2024-09-04,Yayla Palas,Antalya,Standart,Acente,1,9,3170.0,28530.0,Evet
+R100247,2024-03-23,2024-03-30,Yayla Palas,Trabzon,Suit,Acente,3,7,5980.0,41860.0,Hayır
+R100248,2024-09-28,2024-10-03,Kent Suites,Antalya,Standart,Web Sitesi,5,5,2870.0,14350.0,Evet
+R100249,2025-01-26,2025-01-31,Yayla Palas,Trabzon,Deluxe,Mobil Uygulama,4,5,3120.0,15600.0,Evet
+R100250,2025-04-24,2025-05-03,Liman Otel,Nevşehir,Aile,Web Sitesi,4,9,4250.0,38250.0,Hayır
+R100251,2024-01-05,2024-01-12,Çınar Butik,Muğla,Deluxe,Telefon,1,7,3330.0,23310.0,Hayır
+R100252,2024-02-17,2024-02-24,Yayla Palas,Nevşehir,Standart,Telefon,2,7,3020.0,21140.0,Hayır
+R100253,2024-09-24,2024-09-30,Kent Suites,Trabzon,Aile,Acente,4,6,3080.0,18480.0,Hayır
+R100254,2025-02-20,2025-02-25,Çınar Butik,Trabzon,Standart,Mobil Uygulama,1,5,1930.0,9650.0,Hayır
+R100255,2025-05-04,2025-05-10,Yayla Palas,Trabzon,Standart,Web Sitesi,5,6,2760.0,16560.0,Hayır
+R100256,2025-02-03,2025-02-05,Liman Otel,Nevşehir,Standart,Web Sitesi,3,2,1810.0,3620.0,Hayır
+R100257,2024-12-25,2024-12-27,Yayla Palas,Muğla,Standart,Mobil Uygulama,2,2,1900.0,3800.0,Hayır
+R100258,2024-06-03,2024-06-10,Çınar Butik,Antalya,Deluxe,Mobil Uygulama,3,7,,21420.0,Hayır
+R100259,2024-03-19,2024-03-21,Liman Otel,Muğla,Deluxe,Web Sitesi,5,2,2380.0,4760.0,Hayır
+R100260,2024-06-22,2024-06-26,Liman Otel,Antalya,Aile,Mobil Uygulama,2,4,4840.0,19360.0,Hayır
+R100261,2024-03-26,2024-04-04,Kent Suites,Nevşehir,Standart,Web Sitesi,2,9,1470.0,13230.0,Hayır
+R100262,2025-04-11,2025-04-17,Kent Suites,İzmir,Suit,Telefon,1,6,6180.0,37080.0,Hayır
+R100263,2024-04-18,2024-04-26,Yayla Palas,Trabzon,Standart,Mobil Uygulama,5,8,1850.0,14800.0,Hayır
+R100264,2024-05-28,2024-06-05,Yayla Palas,Antalya,Standart,Web Sitesi,5,8,2430.0,19440.0,Hayır
+R100265,2024-02-16,2024-02-20,Kent Suites,İzmir,Aile,Telefon,4,4,3230.0,12920.0,Evet
+R100266,2024-03-07,2024-03-08,Yayla Palas,Trabzon,Aile,Telefon,4,1,3460.0,3460.0,Hayır
+R100267,2025-01-13,2025-01-22,Liman Otel,Antalya,Standart,Web Sitesi,3,9,1170.0,10530.0,Hayır
+R100268,2025-04-23,2025-04-26,Yayla Palas,İzmir,Deluxe,Telefon,5,3,4350.0,13050.0,Hayır
+R100269,2024-07-26,2024-07-28,Yayla Palas,Nevşehir,Aile,Telefon,3,2,3740.0,7480.0,Hayır
+R100270,2024-09-11,2024-09-17,Liman Otel,Antalya,Standart,Acente,2,6,2060.0,12360.0,Hayır
+R100271,2024-11-26,2024-11-27,Deniz Yıldızı,Trabzon,Deluxe,Mobil Uygulama,3,1,3380.0,3380.0,Hayır
+R100272,2025-06-08,2025-06-12,Deniz Yıldızı,Muğla,Standart,Acente,3,4,2580.0,10320.0,Hayır
+R100273,2025-04-28,2025-04-30,Kent Suites,Muğla,Standart,Web Sitesi,2,2,1910.0,3820.0,Evet
+R100274,2025-02-26,2025-03-07,Yayla Palas,Muğla,Suit,Web Sitesi,4,9,7470.0,67230.0,Hayır
+R100275,2025-05-13,2025-05-16,Çınar Butik,İzmir,Deluxe,Telefon,1,3,3310.0,9930.0,Evet
+R100276,2024-12-20,2024-12-27,Çınar Butik,Antalya,Standart,Web Sitesi,5,7,1770.0,12390.0,Hayır
+R100277,2024-10-14,2024-10-18,Deniz Yıldızı,Antalya,Suit,Mobil Uygulama,2,4,7340.0,29360.0,Hayır
+R100278,2025-06-11,2025-06-15,Kent Suites,Muğla,Standart,Web Sitesi,3,4,,12440.0,Hayır
+R100279,2024-02-29,2024-03-09,Deniz Yıldızı,Nevşehir,Standart,Telefon,3,9,1780.0,16020.0,Hayır
+R100280,2024-10-16,2024-10-18,Çınar Butik,İzmir,Standart,Web Sitesi,3,2,2680.0,5360.0,Hayır
+R100281,2024-06-26,2024-06-28,Deniz Yıldızı,Antalya,Deluxe,Acente,1,2,4990.0,9980.0,Hayır
+R100282,2024-11-04,2024-11-07,Deniz Yıldızı,İzmir,Standart,Mobil Uygulama,3,3,2420.0,7260.0,Hayır
+R100283,2025-02-21,2025-03-02,Çınar Butik,İzmir,Standart,Acente,3,9,1740.0,15660.0,Hayır
+R100284,2024-10-09,2024-10-15,Kent Suites,Muğla,Standart,Mobil Uygulama,5,6,2230.0,13380.0,Hayır
+R100285,2024-02-19,2024-02-20,Liman Otel,Trabzon,Standart,Web Sitesi,2,1,1700.0,1700.0,Hayır
+R100286,2025-05-23,2025-05-25,Yayla Palas,Antalya,Standart,Telefon,2,2,2690.0,5380.0,Hayır
+R100287,2024-08-20,2024-08-28,Liman Otel,Trabzon,Standart,Telefon,4,8,,21440.0,Hayır
+R100288,2024-11-08,2024-11-15,Çınar Butik,Trabzon,Deluxe,Acente,5,7,2800.0,19600.0,Hayır
+R100289,2025-06-02,2025-06-03,Çınar Butik,Muğla,Deluxe,Telefon,2,1,2440.0,2440.0,Hayır
+R100290,2025-02-04,2025-02-07,Yayla Palas,Muğla,Standart,Web Sitesi,3,3,3110.0,9330.0,Hayır
+R100291,2024-01-03,2024-01-10,Yayla Palas,Muğla,Standart,Acente,5,7,2240.0,15680.0,Hayır
+R100292,2024-06-16,2024-06-24,Deniz Yıldızı,Antalya,Aile,Mobil Uygulama,2,8,3760.0,30080.0,Hayır
+R100293,2024-11-12,2024-11-21,Yayla Palas,Muğla,Standart,Acente,2,9,2050.0,18450.0,Hayır
+R100294,2024-06-28,2024-06-30,Deniz Yıldızı,Trabzon,Suit,Mobil Uygulama,3,2,5920.0,11840.0,Hayır
+R100295,2024-06-20,2024-06-27,Çınar Butik,Antalya,Aile,Telefon,1,7,3270.0,22890.0,Hayır
+R100296,2025-01-03,2025-01-04,Deniz Yıldızı,Nevşehir,Standart,Mobil Uygulama,4,1,2800.0,2800.0,Hayır
+R100297,2024-10-23,2024-11-01,Çınar Butik,Nevşehir,Standart,Acente,5,9,2700.0,24300.0,Hayır
+R100298,2024-04-02,2024-04-07,Deniz Yıldızı,Muğla,Standart,Telefon,5,5,1840.0,9200.0,Evet
+R100299,2024-07-27,2024-07-28,Deniz Yıldızı,Nevşehir,Deluxe,Web Sitesi,5,1,2780.0,2780.0,Hayır
+R100300,2024-02-19,2024-02-23,Liman Otel,Muğla,Standart,Telefon,5,4,1990.0,7960.0,Hayır
+R100301,2024-05-01,2024-05-02,Yayla Palas,İzmir,Deluxe,Web Sitesi,1,1,3340.0,3340.0,Hayır
+R100302,2025-04-21,2025-04-24,Liman Otel,Nevşehir,Suit,Telefon,4,3,3380.0,10140.0,Hayır
+R100303,2025-03-29,2025-04-01,Deniz Yıldızı,Trabzon,Deluxe,Mobil Uygulama,5,3,5150.0,15450.0,Hayır
+R100304,2024-07-26,2024-07-28,Liman Otel,Muğla,Aile,Web Sitesi,4,2,3030.0,6060.0,Hayır
+R100305,2024-01-07,2024-01-10,Kent Suites,Nevşehir,Standart,Acente,5,3,,9870.0,Hayır
+R100306,2024-03-23,2024-03-28,Liman Otel,Antalya,Deluxe,Acente,3,5,3590.0,17950.0,Hayır
+R100307,2024-07-30,2024-08-08,Çınar Butik,Nevşehir,Deluxe,Telefon,1,9,3010.0,27090.0,Hayır
+R100308,2025-01-18,2025-01-25,Deniz Yıldızı,Nevşehir,Aile,Acente,5,7,3310.0,23170.0,Hayır
+R100309,2024-04-05,2024-04-13,Kent Suites,İzmir,Suit,Mobil Uygulama,1,8,5670.0,45360.0,Hayır
+R100310,2024-04-05,2024-04-10,Yayla Palas,Antalya,Standart,Web Sitesi,1,5,2380.0,11900.0,Hayır
+R100311,2024-10-17,2024-10-26,Yayla Palas,İzmir,Deluxe,Web Sitesi,1,9,3450.0,31050.0,Hayır
+R100312,2024-05-24,2024-05-26,Kent Suites,Muğla,Standart,Mobil Uygulama,5,2,1720.0,3440.0,Hayır
+R100313,2024-02-22,2024-02-26,Deniz Yıldızı,Trabzon,Deluxe,Acente,2,4,2590.0,10360.0,Hayır
+R100314,2025-04-15,2025-04-23,Deniz Yıldızı,Antalya,Aile,Telefon,3,8,4090.0,32720.0,Hayır
+R100315,2024-03-26,2024-03-29,Liman Otel,Trabzon,Standart,Acente,1,3,2830.0,8490.0,Hayır
+R100316,2024-06-30,2024-07-09,Çınar Butik,Trabzon,Deluxe,Telefon,3,9,2290.0,20610.0,Hayır
+R100317,2025-03-30,2025-04-04,Liman Otel,Trabzon,Standart,Telefon,3,5,2300.0,11500.0,Hayır
+R100318,2025-06-14,2025-06-21,Kent Suites,İzmir,Deluxe,Acente,4,7,1690.0,11830.0,Hayır
+R100319,2024-05-25,2024-05-31,Çınar Butik,Antalya,Deluxe,Mobil Uygulama,3,6,3580.0,21480.0,Hayır
+R100320,2024-07-07,2024-07-09,Çınar Butik,Antalya,Aile,Mobil Uygulama,2,2,4200.0,8400.0,Hayır
+R100321,2024-06-18,2024-06-26,Kent Suites,İzmir,Standart,Acente,2,8,2050.0,16400.0,Evet
+R100322,2025-06-22,2025-06-28,Liman Otel,İzmir,Deluxe,Mobil Uygulama,2,6,4760.0,28560.0,Evet
+R100323,2025-05-01,2025-05-06,Yayla Palas,Trabzon,Standart,Mobil Uygulama,1,5,2360.0,11800.0,Hayır
+R100324,2025-03-27,2025-04-01,Deniz Yıldızı,Antalya,Standart,Web Sitesi,1,5,2820.0,14100.0,Hayır
+R100325,2025-05-24,2025-05-31,Liman Otel,Muğla,Aile,Web Sitesi,4,7,3060.0,21420.0,Hayır
+R100326,2025-06-23,2025-06-28,Çınar Butik,İzmir,Deluxe,Web Sitesi,5,5,2520.0,12600.0,Hayır
+R100327,2025-02-17,2025-02-21,Çınar Butik,Trabzon,Deluxe,Mobil Uygulama,5,4,4130.0,16520.0,Hayır
+R100328,2024-12-06,2024-12-15,Yayla Palas,Muğla,Deluxe,Mobil Uygulama,3,9,3740.0,33660.0,Hayır
+R100329,2024-09-18,2024-09-24,Çınar Butik,Muğla,Suit,Mobil Uygulama,3,6,3180.0,19080.0,Hayır
+R100330,2024-03-30,2024-03-31,Kent Suites,İzmir,Standart,Web Sitesi,5,1,2840.0,2840.0,Hayır
+R100331,2025-04-05,2025-04-09,Liman Otel,Trabzon,Aile,Web Sitesi,4,4,4640.0,18560.0,Hayır
+R100332,2024-05-22,2024-05-25,Çınar Butik,Muğla,Deluxe,Acente,3,3,4340.0,13020.0,Hayır
+R100333,2024-11-17,2024-11-18,Deniz Yıldızı,İzmir,Deluxe,Mobil Uygulama,4,1,4450.0,4450.0,Hayır
+R100334,2025-05-12,2025-05-17,Liman Otel,İzmir,Standart,Acente,3,5,3190.0,15950.0,Hayır
+R100335,2024-05-18,2024-05-19,Liman Otel,Trabzon,Deluxe,Telefon,2,1,4120.0,4120.0,Hayır
+R100336,2024-06-26,2024-07-05,Deniz Yıldızı,Muğla,Deluxe,Mobil Uygulama,1,9,2950.0,26550.0,Hayır
+R100337,2025-03-04,2025-03-11,Liman Otel,Antalya,Deluxe,Web Sitesi,4,7,2110.0,14770.0,Hayır
+R100338,2024-05-04,2024-05-12,Deniz Yıldızı,İzmir,Aile,Telefon,1,8,5220.0,41760.0,Hayır
+R100339,2024-10-24,2024-10-27,Kent Suites,Muğla,Aile,Web Sitesi,4,3,5260.0,15780.0,Hayır
+R100340,2025-02-28,2025-03-02,Deniz Yıldızı,Nevşehir,Standart,Acente,2,2,2780.0,5560.0,Hayır
+R100341,2024-02-25,2024-03-02,Yayla Palas,Trabzon,Aile,Mobil Uygulama,5,6,3290.0,19740.0,Hayır
+R100342,2024-06-20,2024-06-27,Kent Suites,Nevşehir,Aile,Mobil Uygulama,1,7,4770.0,33390.0,Hayır
+R100343,2025-02-12,2025-02-13,Çınar Butik,Nevşehir,Deluxe,Mobil Uygulama,4,1,3500.0,3500.0,Hayır
+R100344,2024-08-18,2024-08-27,Liman Otel,İzmir,Standart,Telefon,4,9,3170.0,28530.0,Hayır
+R100345,2024-02-17,2024-02-24,Liman Otel,Muğla,Standart,Web Sitesi,2,7,2280.0,15960.0,Hayır
+R100346,2024-03-14,2024-03-17,Çınar Butik,İzmir,Suit,Acente,3,3,6060.0,18180.0,Hayır
+R100347,2024-08-03,2024-08-04,Deniz Yıldızı,Muğla,Deluxe,Telefon,5,1,3770.0,3770.0,Hayır
+R100348,2025-05-13,2025-05-16,Liman Otel,Trabzon,Deluxe,Web Sitesi,4,3,3590.0,10770.0,Hayır
+R100349,2025-03-21,2025-03-22,Çınar Butik,İzmir,Standart,Mobil Uygulama,4,1,1870.0,1870.0,Hayır
+R100350,2024-05-28,2024-06-04,Kent Suites,Nevşehir,Suit,Web Sitesi,1,7,6560.0,45920.0,Hayır
+R100351,2024-01-06,2024-01-15,Kent Suites,İzmir,Standart,Acente,5,9,1560.0,14040.0,Hayır
+R100352,2024-01-25,2024-01-31,Liman Otel,Muğla,Aile,Web Sitesi,4,6,3690.0,22140.0,Evet
+R100353,2025-03-14,2025-03-15,Deniz Yıldızı,Antalya,Suit,Acente,1,1,4410.0,4410.0,Hayır
+R100354,2025-04-25,2025-05-01,Liman Otel,Trabzon,Deluxe,Telefon,2,6,4490.0,26940.0,Hayır
+R100355,2025-01-22,2025-01-30,Liman Otel,Trabzon,Suit,Telefon,5,8,5380.0,43040.0,Hayır
+R100356,2024-06-23,2024-06-29,Liman Otel,Muğla,Standart,Acente,2,6,2930.0,17580.0,Hayır
+R100357,2024-03-05,2024-03-14,Kent Suites,İzmir,Aile,Web Sitesi,3,9,4560.0,41040.0,Hayır
+R100358,2024-12-27,2024-12-31,Liman Otel,İzmir,Standart,Telefon,5,4,1700.0,6800.0,Hayır
+R100359,2024-03-29,2024-04-03,Çınar Butik,Trabzon,Standart,Acente,5,5,2050.0,10250.0,Hayır
+R100360,2025-01-04,2025-01-13,Çınar Butik,Nevşehir,Aile,Mobil Uygulama,2,9,3030.0,27270.0,Evet
+R100361,2025-02-16,2025-02-20,Yayla Palas,Trabzon,Aile,Telefon,5,4,4540.0,18160.0,Hayır
+R100362,2025-02-14,2025-02-16,Kent Suites,Muğla,Deluxe,Telefon,3,2,3520.0,7040.0,Hayır
+R100363,2025-06-01,2025-06-06,Deniz Yıldızı,İzmir,Standart,Telefon,1,5,1860.0,9300.0,Evet
+R100364,2025-03-09,2025-03-15,Liman Otel,Trabzon,Standart,Mobil Uygulama,4,6,2900.0,17400.0,Hayır
+R100365,2024-11-15,2024-11-20,Kent Suites,Muğla,Standart,Telefon,2,5,2010.0,10050.0,Hayır
+R100366,2024-09-27,2024-09-28,Liman Otel,Antalya,Deluxe,Acente,5,1,2990.0,2990.0,Hayır
+R100367,2024-09-24,2024-09-26,Liman Otel,Trabzon,Deluxe,Telefon,5,2,2670.0,5340.0,Hayır
+R100368,2024-11-12,2024-11-20,Çınar Butik,Antalya,Standart,Web Sitesi,5,8,2150.0,17200.0,Hayır
+R100369,2025-02-02,2025-02-05,Yayla Palas,Trabzon,Deluxe,Acente,2,3,4640.0,13920.0,Hayır
+R100370,2024-10-29,2024-11-02,Yayla Palas,Trabzon,Aile,Mobil Uygulama,2,4,3650.0,14600.0,Hayır
+R100371,2024-10-19,2024-10-26,Çınar Butik,Muğla,Suit,Acente,2,7,7400.0,51800.0,Hayır
+R100372,2024-11-21,2024-11-29,Yayla Palas,Antalya,Standart,Telefon,2,8,1560.0,12480.0,Hayır
+R100373,2025-05-07,2025-05-14,Çınar Butik,Muğla,Standart,Acente,1,7,1590.0,11130.0,Hayır
+R100374,2024-12-27,2024-12-31,Kent Suites,Antalya,Aile,Acente,1,4,,12400.0,Evet
+R100375,2024-12-26,2025-01-01,Liman Otel,İzmir,Aile,Acente,1,6,2620.0,15720.0,Hayır
+R100376,2025-03-10,2025-03-14,Deniz Yıldızı,Antalya,Aile,Mobil Uygulama,2,4,3220.0,12880.0,Hayır
+R100377,2025-05-11,2025-05-13,Liman Otel,Nevşehir,Deluxe,Web Sitesi,2,2,2610.0,5220.0,Hayır
+R100378,2024-12-19,2024-12-28,Yayla Palas,Muğla,Standart,Web Sitesi,4,9,3050.0,27450.0,Hayır
+R100379,2024-03-30,2024-04-06,Deniz Yıldızı,Trabzon,Deluxe,Web Sitesi,5,7,2840.0,19880.0,Hayır
+R100380,2024-01-16,2024-01-20,Yayla Palas,Trabzon,Deluxe,Acente,2,4,2210.0,8840.0,Hayır
+R100381,2025-06-09,2025-06-12,Deniz Yıldızı,Muğla,Standart,Acente,5,3,2710.0,8130.0,Hayır
+R100382,2025-04-24,2025-04-30,Liman Otel,Trabzon,Deluxe,Mobil Uygulama,5,6,2710.0,16260.0,Hayır
+R100383,2024-02-11,2024-02-16,Deniz Yıldızı,Muğla,Aile,Web Sitesi,4,5,4020.0,20100.0,Hayır
+R100384,2024-04-19,2024-04-23,Kent Suites,Trabzon,Deluxe,Telefon,2,4,4280.0,17120.0,Hayır
+R100385,2025-05-10,2025-05-13,Liman Otel,Muğla,Aile,Web Sitesi,3,3,3770.0,11310.0,Hayır
+R100386,2024-03-13,2024-03-14,Deniz Yıldızı,Nevşehir,Standart,Web Sitesi,1,1,900.0,900.0,Hayır
+R100387,2024-05-29,2024-06-05,Çınar Butik,Nevşehir,Aile,Telefon,2,7,5020.0,35140.0,Hayır
+R100388,2024-07-29,2024-08-03,Çınar Butik,Trabzon,Standart,Telefon,4,5,2730.0,13650.0,Hayır
+R100389,2024-01-12,2024-01-13,Kent Suites,Muğla,Deluxe,Telefon,2,1,4320.0,4320.0,Hayır
+R100390,2025-02-18,2025-02-21,Liman Otel,İzmir,Aile,Acente,1,3,3330.0,9990.0,Hayır
+R100391,2024-11-22,2024-12-01,Deniz Yıldızı,İzmir,Deluxe,Telefon,1,9,3220.0,28980.0,Hayır
+R100392,2025-05-26,2025-05-28,Yayla Palas,Nevşehir,Standart,Mobil Uygulama,3,2,3660.0,7320.0,Hayır
+R100393,2024-07-02,2024-07-03,Kent Suites,Trabzon,Suit,Web Sitesi,3,1,4830.0,4830.0,Hayır
+R100394,2024-08-16,2024-08-23,Deniz Yıldızı,Nevşehir,Standart,Mobil Uygulama,3,7,2290.0,16030.0,Hayır
+R100395,2024-05-08,2024-05-10,Yayla Palas,İzmir,Standart,Mobil Uygulama,5,2,2400.0,4800.0,Hayır
+R100396,2025-01-19,2025-01-20,Deniz Yıldızı,İzmir,Deluxe,Acente,2,1,4640.0,4640.0,Evet
+R100397,2025-06-14,2025-06-18,Kent Suites,İzmir,Suit,Telefon,5,4,4990.0,19960.0,Hayır
+R100398,2024-06-24,2024-06-29,Deniz Yıldızı,Trabzon,Standart,Acente,3,5,2010.0,10050.0,Hayır
+R100399,2025-04-03,2025-04-12,Kent Suites,Trabzon,Deluxe,Mobil Uygulama,2,9,2850.0,25650.0,Hayır
+R100400,2024-08-06,2024-08-08,Kent Suites,Antalya,Deluxe,Web Sitesi,3,2,3120.0,6240.0,Hayır
+R100401,2025-03-13,2025-03-18,Deniz Yıldızı,Muğla,Aile,Telefon,5,5,2780.0,13900.0,Hayır
+R100402,2024-04-16,2024-04-17,Çınar Butik,Antalya,Standart,Mobil Uygulama,4,1,2710.0,2710.0,Hayır
+R100403,2025-03-19,2025-03-20,Liman Otel,Nevşehir,Standart,Web Sitesi,3,1,1660.0,1660.0,Hayır
+R100404,2024-08-28,2024-08-30,Kent Suites,Nevşehir,Suit,Mobil Uygulama,3,2,5330.0,10660.0,Hayır
+R100405,2025-04-24,2025-04-25,Liman Otel,Nevşehir,Deluxe,Mobil Uygulama,5,1,4400.0,4400.0,Hayır
+R100406,2024-09-22,2024-10-01,Kent Suites,Antalya,Standart,Mobil Uygulama,5,9,2980.0,26820.0,Hayır
+R100407,2024-12-06,2024-12-11,Deniz Yıldızı,İzmir,Standart,Web Sitesi,1,5,3130.0,15650.0,Evet
+R100408,2025-01-09,2025-01-17,Çınar Butik,İzmir,Standart,Mobil Uygulama,2,8,2250.0,18000.0,Hayır
+R100409,2024-10-16,2024-10-22,Liman Otel,Antalya,Aile,Mobil Uygulama,4,6,4090.0,24540.0,Hayır
+R100410,2025-05-17,2025-05-26,Deniz Yıldızı,Trabzon,Standart,Acente,5,9,2680.0,24120.0,Hayır
+R100411,2024-08-16,2024-08-22,Yayla Palas,Nevşehir,Standart,Telefon,5,6,2900.0,17400.0,Hayır
+R100412,2025-05-22,2025-05-25,Deniz Yıldızı,Antalya,Standart,Telefon,3,3,2870.0,8610.0,Hayır
+R100413,2024-08-24,2024-08-27,Liman Otel,Antalya,Standart,Telefon,4,3,1960.0,5880.0,Hayır
+R100414,2024-05-27,2024-05-28,Yayla Palas,Trabzon,Suit,Acente,4,1,4920.0,4920.0,Hayır
+R100415,2024-02-02,2024-02-06,Kent Suites,İzmir,Deluxe,Web Sitesi,2,4,4200.0,16800.0,Hayır
+R100416,2024-05-21,2024-05-26,Yayla Palas,Trabzon,Aile,Web Sitesi,4,5,3560.0,17800.0,Hayır
+R100417,2025-04-29,2025-05-03,Çınar Butik,Trabzon,Suit,Telefon,2,4,6780.0,27120.0,Hayır
+R100418,2025-06-06,2025-06-12,Kent Suites,İzmir,Deluxe,Telefon,4,6,3220.0,19320.0,Hayır
+R100419,2024-12-14,2024-12-21,Liman Otel,Nevşehir,Standart,Mobil Uygulama,5,7,2950.0,20650.0,Hayır
+R100420,2024-12-29,2025-01-03,Deniz Yıldızı,Nevşehir,Deluxe,Acente,2,5,3840.0,19200.0,Hayır
+R100421,2025-06-12,2025-06-14,Deniz Yıldızı,Nevşehir,Deluxe,Telefon,2,2,2930.0,5860.0,Hayır
+R100422,2024-07-05,2024-07-14,Kent Suites,Trabzon,Deluxe,Mobil Uygulama,4,9,2970.0,26730.0,Evet
+R100423,2024-09-05,2024-09-14,Deniz Yıldızı,Trabzon,Deluxe,Telefon,2,9,2850.0,25650.0,Evet
+R100424,2024-09-09,2024-09-15,Çınar Butik,Muğla,Deluxe,Web Sitesi,1,6,3690.0,22140.0,Evet
+R100425,2025-02-24,2025-03-05,Çınar Butik,Muğla,Deluxe,Web Sitesi,5,9,5480.0,49320.0,Hayır
+R100426,2024-04-15,2024-04-21,Liman Otel,İzmir,Standart,Web Sitesi,5,6,3020.0,18120.0,Hayır
+R100427,2025-04-11,2025-04-17,Deniz Yıldızı,İzmir,Deluxe,Mobil Uygulama,5,6,2890.0,17340.0,Hayır
+R100428,2024-08-17,2024-08-25,Yayla Palas,Trabzon,Standart,Web Sitesi,3,8,1810.0,14480.0,Hayır
+R100429,2024-10-18,2024-10-23,Yayla Palas,Muğla,Standart,Mobil Uygulama,3,5,2290.0,11450.0,Evet
+R100430,2024-04-06,2024-04-13,Çınar Butik,Muğla,Deluxe,Mobil Uygulama,1,7,2660.0,18620.0,Hayır
+R100431,2025-03-14,2025-03-17,Çınar Butik,Muğla,Deluxe,Mobil Uygulama,5,3,3460.0,10380.0,Hayır
+R100432,2024-10-16,2024-10-19,Çınar Butik,Trabzon,Suit,Web Sitesi,4,3,3770.0,11310.0,Hayır
+R100433,2025-01-02,2025-01-08,Deniz Yıldızı,Trabzon,Aile,Telefon,3,6,4630.0,27780.0,Hayır
+R100434,2024-05-08,2024-05-15,Liman Otel,Nevşehir,Standart,Acente,3,7,2080.0,14560.0,Hayır
+R100435,2025-03-07,2025-03-09,Kent Suites,İzmir,Standart,Acente,5,2,2010.0,4020.0,Hayır
+R100436,2025-05-16,2025-05-18,Liman Otel,İzmir,Aile,Acente,5,2,4080.0,8160.0,Hayır
+R100437,2024-10-25,2024-11-01,Çınar Butik,İzmir,Deluxe,Acente,1,7,4400.0,30800.0,Hayır
+R100438,2024-11-30,2024-12-02,Kent Suites,Muğla,Suit,Mobil Uygulama,1,2,4560.0,9120.0,Hayır
+R100439,2025-05-14,2025-05-19,Çınar Butik,Nevşehir,Aile,Mobil Uygulama,4,5,4790.0,23950.0,Hayır
+R100440,2025-03-05,2025-03-07,Çınar Butik,İzmir,Aile,Telefon,3,2,5630.0,11260.0,Hayır
+R100441,2024-09-28,2024-10-07,Deniz Yıldızı,İzmir,Deluxe,Acente,5,9,2940.0,26460.0,Hayır
+R100442,2025-02-06,2025-02-12,Deniz Yıldızı,Muğla,Standart,Telefon,4,6,2020.0,12120.0,Hayır
+R100443,2024-12-22,2024-12-24,Kent Suites,Muğla,Deluxe,Web Sitesi,3,2,3670.0,7340.0,Hayır
+R100444,2025-02-24,2025-03-05,Liman Otel,İzmir,Standart,Telefon,2,9,2390.0,21510.0,Hayır
+R100445,2024-12-11,2024-12-17,Deniz Yıldızı,Muğla,Standart,Mobil Uygulama,1,6,2640.0,15840.0,Hayır
+R100446,2024-11-19,2024-11-21,Liman Otel,İzmir,Standart,Telefon,2,2,3140.0,6280.0,Evet
+R100447,2025-04-12,2025-04-15,Kent Suites,Muğla,Standart,Acente,2,3,1200.0,3600.0,Hayır
+R100448,2024-06-08,2024-06-17,Liman Otel,Trabzon,Standart,Acente,1,9,2670.0,24030.0,Evet
+R100449,2025-06-04,2025-06-11,Deniz Yıldızı,Trabzon,Deluxe,Web Sitesi,4,7,3780.0,26460.0,Hayır
+R100450,2025-05-09,2025-05-14,Kent Suites,İzmir,Aile,Telefon,4,5,3210.0,16050.0,Hayır
+R100451,2025-06-07,2025-06-13,Yayla Palas,Antalya,Standart,Acente,1,6,2300.0,13800.0,Hayır
+R100452,2025-01-27,2025-02-01,Deniz Yıldızı,Muğla,Standart,Mobil Uygulama,4,5,2280.0,11400.0,Hayır
+R100453,2024-07-16,2024-07-22,Yayla Palas,İzmir,Standart,Mobil Uygulama,3,6,1420.0,8520.0,Hayır
+R100454,2025-04-20,2025-04-26,Çınar Butik,Nevşehir,Standart,Acente,4,6,2190.0,13140.0,Hayır
+R100455,2024-10-06,2024-10-08,Liman Otel,Muğla,Deluxe,Web Sitesi,2,2,3050.0,6100.0,Hayır
+R100456,2025-04-08,2025-04-16,Çınar Butik,Trabzon,Standart,Web Sitesi,4,8,2740.0,21920.0,Hayır
+R100457,2024-07-03,2024-07-07,Çınar Butik,Nevşehir,Standart,Mobil Uygulama,5,4,2720.0,10880.0,Hayır
+R100458,2024-09-10,2024-09-15,Çınar Butik,Nevşehir,Aile,Mobil Uygulama,3,5,1800.0,9000.0,Evet
+R100459,2025-05-07,2025-05-16,Yayla Palas,Muğla,Deluxe,Acente,3,9,3440.0,30960.0,Evet
+R100460,2024-07-02,2024-07-07,Çınar Butik,Antalya,Standart,Mobil Uygulama,3,5,2370.0,11850.0,Evet
+R100461,2024-12-06,2024-12-11,Deniz Yıldızı,Nevşehir,Deluxe,Telefon,2,5,,11400.0,Hayır
+R100462,2024-05-10,2024-05-17,Deniz Yıldızı,Nevşehir,Standart,Telefon,5,7,2340.0,16380.0,Evet
+R100463,2024-09-16,2024-09-17,Çınar Butik,Trabzon,Standart,Mobil Uygulama,1,1,1960.0,1960.0,Hayır
+R100464,2024-05-17,2024-05-20,Kent Suites,Trabzon,Deluxe,Acente,5,3,3120.0,9360.0,Hayır
+R100465,2024-08-20,2024-08-29,Kent Suites,İzmir,Standart,Web Sitesi,1,9,2820.0,25380.0,Hayır
+R100466,2024-05-30,2024-06-07,Kent Suites,Muğla,Suit,Web Sitesi,4,8,2070.0,16560.0,Hayır
+R100467,2024-01-28,2024-01-30,Çınar Butik,İzmir,Suit,Web Sitesi,4,2,7600.0,15200.0,Hayır
+R100468,2025-04-03,2025-04-07,Çınar Butik,Muğla,Suit,Mobil Uygulama,4,4,6040.0,24160.0,Hayır
+R100469,2024-12-21,2024-12-29,Deniz Yıldızı,Antalya,Deluxe,Telefon,1,8,3800.0,30400.0,Hayır
+R100470,2025-03-20,2025-03-26,Liman Otel,Nevşehir,Deluxe,Web Sitesi,3,6,2960.0,17760.0,Hayır
+R100471,2025-05-11,2025-05-18,Liman Otel,Antalya,Standart,Telefon,2,7,2900.0,20300.0,Hayır
+R100472,2024-02-13,2024-02-16,Kent Suites,Trabzon,Standart,Mobil Uygulama,2,3,2980.0,8940.0,Hayır
+R100473,2024-12-26,2025-01-01,Çınar Butik,İzmir,Suit,Acente,1,6,2160.0,12960.0,Hayır
+R100474,2024-03-04,2024-03-05,Kent Suites,Trabzon,Standart,Acente,4,1,1930.0,1930.0,Hayır
+R100475,2024-02-20,2024-02-23,Liman Otel,İzmir,Standart,Web Sitesi,5,3,2010.0,6030.0,Hayır
+R100476,2024-02-06,2024-02-08,Kent Suites,Antalya,Standart,Web Sitesi,3,2,3020.0,6040.0,Hayır
+R100477,2024-01-05,2024-01-12,Yayla Palas,Muğla,Deluxe,Acente,2,7,4180.0,29260.0,Hayır
+R100478,2024-07-07,2024-07-11,Kent Suites,Muğla,Standart,Telefon,1,4,2420.0,9680.0,Hayır
+R100479,2024-01-24,2024-01-28,Deniz Yıldızı,Muğla,Suit,Mobil Uygulama,4,4,4700.0,18800.0,Hayır
+R100480,2025-05-09,2025-05-16,Deniz Yıldızı,Trabzon,Standart,Web Sitesi,1,7,3030.0,21210.0,Hayır
+R100481,2024-09-13,2024-09-20,Deniz Yıldızı,Muğla,Standart,Telefon,4,7,2000.0,14000.0,Evet
+R100482,2025-03-22,2025-03-24,Çınar Butik,Antalya,Standart,Telefon,4,2,2390.0,4780.0,Hayır
+R100483,2024-02-25,2024-02-28,Çınar Butik,Antalya,Aile,Web Sitesi,2,3,3700.0,11100.0,Hayır
+R100484,2024-07-15,2024-07-24,Çınar Butik,Trabzon,Standart,Telefon,3,9,2420.0,21780.0,Hayır
+R100485,2024-05-19,2024-05-24,Liman Otel,Muğla,Standart,Web Sitesi,2,5,2070.0,10350.0,Evet
+R100486,2024-11-20,2024-11-28,Deniz Yıldızı,İzmir,Aile,Telefon,4,8,3500.0,28000.0,Hayır
+R100487,2025-04-21,2025-04-27,Kent Suites,Antalya,Standart,Telefon,3,6,2340.0,14040.0,Evet
+R100488,2024-12-29,2025-01-04,Çınar Butik,Nevşehir,Suit,Acente,1,6,6330.0,37980.0,Hayır
+R100489,2025-02-22,2025-02-25,Yayla Palas,Nevşehir,Standart,Telefon,1,3,3350.0,10050.0,Hayır
+R100490,2024-01-08,2024-01-11,Deniz Yıldızı,Antalya,Standart,Acente,4,3,2630.0,7890.0,Hayır
+R100491,2025-04-06,2025-04-09,Liman Otel,Trabzon,Standart,Acente,2,3,2610.0,7830.0,Evet
+R100492,2024-06-16,2024-06-23,Liman Otel,İzmir,Standart,Acente,4,7,2980.0,20860.0,Hayır
+R100493,2025-06-11,2025-06-19,Kent Suites,Trabzon,Aile,Acente,1,8,3440.0,27520.0,Hayır
+R100494,2024-07-07,2024-07-09,Çınar Butik,İzmir,Standart,Telefon,2,2,3500.0,7000.0,Evet
+R100495,2025-02-10,2025-02-17,Yayla Palas,Antalya,Aile,Mobil Uygulama,2,7,3370.0,23590.0,Hayır
+R100496,2024-03-31,2024-04-03,Deniz Yıldızı,Muğla,Standart,Telefon,5,3,2550.0,7650.0,Hayır
+R100497,2024-05-21,2024-05-24,Yayla Palas,Antalya,Standart,Web Sitesi,4,3,2270.0,6810.0,Hayır
+R100498,2024-02-05,2024-02-09,Kent Suites,Nevşehir,Aile,Mobil Uygulama,4,4,2700.0,10800.0,Hayır
+R100499,2024-02-18,2024-02-22,Yayla Palas,Nevşehir,Deluxe,Web Sitesi,3,4,2510.0,10040.0,Hayır
+R100500,2025-06-12,2025-06-16,Deniz Yıldızı,Trabzon,Standart,Telefon,5,4,2060.0,8240.0,Hayır
+R100501,2024-12-02,2024-12-04,Kent Suites,Muğla,Standart,Acente,4,2,1800.0,3600.0,Hayır
+R100502,2025-01-14,2025-01-22,Deniz Yıldızı,Nevşehir,Standart,Acente,5,8,2570.0,20560.0,Hayır
+R100503,2024-10-16,2024-10-18,Liman Otel,Muğla,Suit,Acente,2,2,4580.0,9160.0,Hayır
+R100504,2024-09-12,2024-09-15,Liman Otel,Nevşehir,Deluxe,Acente,1,3,4200.0,12600.0,Hayır
+R100505,2024-11-11,2024-11-19,Yayla Palas,Trabzon,Standart,Mobil Uygulama,5,8,1760.0,14080.0,Hayır
+R100506,2025-03-04,2025-03-11,Yayla Palas,Muğla,Standart,Web Sitesi,2,7,2160.0,15120.0,Hayır
+R100507,2024-03-21,2024-03-29,Çınar Butik,Antalya,Suit,Web Sitesi,2,8,5220.0,41760.0,Hayır
+R100508,2024-03-17,2024-03-26,Yayla Palas,İzmir,Standart,Acente,1,9,2580.0,23220.0,Hayır
+R100509,2024-09-22,2024-09-29,Deniz Yıldızı,İzmir,Standart,Web Sitesi,5,7,3180.0,22260.0,Hayır
+R100510,2025-04-02,2025-04-11,Yayla Palas,Muğla,Standart,Acente,3,9,3200.0,28800.0,Hayır
+R100511,2025-06-05,2025-06-10,Çınar Butik,Nevşehir,Deluxe,Acente,5,5,2370.0,11850.0,Hayır
+R100512,2025-05-01,2025-05-02,Kent Suites,Antalya,Standart,Web Sitesi,4,1,2120.0,2120.0,Hayır
+R100513,2025-04-29,2025-05-02,Çınar Butik,İzmir,Standart,Web Sitesi,3,3,2750.0,8250.0,Hayır
+R100514,2024-07-21,2024-07-27,Yayla Palas,Nevşehir,Aile,Mobil Uygulama,2,6,,17640.0,Hayır
+R100515,2024-09-15,2024-09-24,Çınar Butik,Trabzon,Standart,Mobil Uygulama,3,9,2350.0,21150.0,Hayır
+R100516,2024-12-19,2024-12-24,Deniz Yıldızı,Trabzon,Standart,Web Sitesi,2,5,,12900.0,Hayır
+R100517,2024-09-15,2024-09-17,Yayla Palas,Muğla,Deluxe,Acente,2,2,3120.0,6240.0,Hayır
+R100518,2024-07-07,2024-07-09,Çınar Butik,İzmir,Standart,Web Sitesi,1,2,3000.0,6000.0,Hayır
+R100519,2025-01-01,2025-01-06,Yayla Palas,Muğla,Deluxe,Acente,4,5,3170.0,15850.0,Evet
+R100520,2025-02-21,2025-02-27,Çınar Butik,Muğla,Aile,Acente,2,6,4310.0,25860.0,Hayır
+R100521,2024-06-30,2024-07-08,Çınar Butik,Trabzon,Deluxe,Mobil Uygulama,3,8,4000.0,32000.0,Hayır
+R100522,2024-03-09,2024-03-17,Çınar Butik,Nevşehir,Deluxe,Mobil Uygulama,3,8,4300.0,34400.0,Hayır
+R100523,2024-07-02,2024-07-06,Çınar Butik,Antalya,Deluxe,Telefon,2,4,3560.0,14240.0,Hayır
+R100524,2024-07-30,2024-08-07,Yayla Palas,Nevşehir,Standart,Web Sitesi,2,8,2350.0,18800.0,Hayır
+R100525,2025-02-05,2025-02-07,Çınar Butik,Muğla,Suit,Telefon,3,2,2680.0,5360.0,Hayır
+R100526,2024-09-02,2024-09-07,Liman Otel,İzmir,Standart,Mobil Uygulama,5,5,3040.0,15200.0,Hayır
+R100527,2024-05-20,2024-05-26,Çınar Butik,Muğla,Standart,Telefon,2,6,2150.0,12900.0,Hayır
+R100528,2025-02-18,2025-02-26,Çınar Butik,İzmir,Standart,Web Sitesi,5,8,2560.0,20480.0,Hayır
+R100529,2024-05-26,2024-06-04,Yayla Palas,Nevşehir,Deluxe,Telefon,2,9,2430.0,21870.0,Hayır
+R100530,2024-02-13,2024-02-15,Yayla Palas,İzmir,Deluxe,Web Sitesi,1,2,3310.0,6620.0,Hayır
+R100531,2024-10-05,2024-10-06,Deniz Yıldızı,Antalya,Standart,Mobil Uygulama,3,1,2670.0,2670.0,Hayır
+R100532,2024-03-03,2024-03-09,Kent Suites,Antalya,Suit,Telefon,4,6,5220.0,31320.0,Hayır
+R100533,2024-04-06,2024-04-07,Liman Otel,Trabzon,Standart,Telefon,4,1,1130.0,1130.0,Hayır
+R100534,2024-05-06,2024-05-10,Liman Otel,Nevşehir,Aile,Telefon,2,4,3620.0,14480.0,Hayır
+R100535,2025-04-14,2025-04-16,Deniz Yıldızı,Trabzon,Standart,Acente,4,2,2380.0,4760.0,Hayır
+R100536,2024-03-09,2024-03-15,Yayla Palas,Muğla,Standart,Telefon,1,6,1890.0,11340.0,Hayır
+R100537,2025-03-24,2025-03-29,Liman Otel,Antalya,Standart,Web Sitesi,3,5,3210.0,16050.0,Hayır
+R100538,2024-10-06,2024-10-09,Kent Suites,Muğla,Deluxe,Telefon,1,3,3050.0,9150.0,Hayır
+R100539,2024-10-13,2024-10-22,Deniz Yıldızı,İzmir,Standart,Mobil Uygulama,3,9,2160.0,19440.0,Evet
+R100540,2024-12-30,2025-01-03,Çınar Butik,İzmir,Standart,Telefon,5,4,2400.0,9600.0,Hayır
+R100541,2024-06-24,2024-06-27,Yayla Palas,İzmir,Deluxe,Mobil Uygulama,5,3,1820.0,5460.0,Hayır
+R100542,2024-06-23,2024-06-26,Çınar Butik,İzmir,Deluxe,Telefon,1,3,4170.0,12510.0,Hayır
+R100543,2025-06-10,2025-06-16,Çınar Butik,Trabzon,Standart,Web Sitesi,4,6,1850.0,11100.0,Hayır
+R100544,2024-07-07,2024-07-13,Kent Suites,Antalya,Suit,Telefon,1,6,5380.0,32280.0,Hayır
+R100545,2024-06-03,2024-06-06,Liman Otel,Antalya,Standart,Telefon,2,3,2030.0,6090.0,Hayır
+R100546,2025-01-29,2025-02-02,Yayla Palas,Trabzon,Deluxe,Web Sitesi,1,4,,11920.0,Evet
+R100547,2024-06-28,2024-07-03,Yayla Palas,Antalya,Standart,Telefon,4,5,900.0,4500.0,Hayır
+R100548,2024-10-10,2024-10-15,Kent Suites,Nevşehir,Deluxe,Mobil Uygulama,3,5,2380.0,11900.0,Hayır
+R100549,2024-02-01,2024-02-09,Deniz Yıldızı,Trabzon,Deluxe,Mobil Uygulama,1,8,1940.0,15520.0,Hayır
+R100550,2024-07-28,2024-08-04,Deniz Yıldızı,Antalya,Standart,Mobil Uygulama,3,7,3110.0,21770.0,Hayır
+R100551,2024-04-02,2024-04-11,Çınar Butik,Nevşehir,Aile,Mobil Uygulama,5,9,4980.0,44820.0,Hayır
+R100552,2025-03-19,2025-03-22,Kent Suites,Trabzon,Aile,Mobil Uygulama,5,3,1960.0,5880.0,Hayır
+R100553,2024-07-03,2024-07-11,Liman Otel,İzmir,Standart,Mobil Uygulama,1,8,1840.0,14720.0,Evet
+R100554,2024-07-19,2024-07-26,Yayla Palas,Antalya,Standart,Web Sitesi,2,7,1860.0,13020.0,Hayır
+R100555,2024-07-27,2024-08-03,Liman Otel,Nevşehir,Deluxe,Mobil Uygulama,3,7,3850.0,26950.0,Hayır
+R100556,2025-05-11,2025-05-13,Deniz Yıldızı,İzmir,Standart,Telefon,2,2,2480.0,4960.0,Hayır
+R100557,2024-02-27,2024-02-28,Yayla Palas,Trabzon,Aile,Mobil Uygulama,5,1,4080.0,4080.0,Evet
+R100558,2024-12-18,2024-12-24,Liman Otel,Muğla,Standart,Telefon,4,6,2670.0,16020.0,Hayır
+R100559,2025-06-05,2025-06-11,Çınar Butik,Trabzon,Standart,Telefon,1,6,3210.0,19260.0,Hayır
+R100560,2024-11-07,2024-11-14,Deniz Yıldızı,İzmir,Standart,Acente,3,7,1670.0,11690.0,Hayır
+R100561,2025-03-07,2025-03-08,Kent Suites,Trabzon,Standart,Web Sitesi,1,1,2780.0,2780.0,Hayır
+R100562,2024-05-03,2024-05-08,Deniz Yıldızı,Nevşehir,Aile,Mobil Uygulama,1,5,2730.0,13650.0,Hayır
+R100563,2024-05-28,2024-06-05,Kent Suites,Antalya,Standart,Web Sitesi,4,8,,11200.0,Hayır
+R100564,2024-09-13,2024-09-18,Kent Suites,Muğla,Deluxe,Telefon,5,5,3560.0,17800.0,Hayır
+R100565,2024-05-22,2024-05-30,Deniz Yıldızı,Nevşehir,Standart,Acente,4,8,3280.0,26240.0,Hayır
+R100566,2024-02-02,2024-02-06,Yayla Palas,Muğla,Deluxe,Acente,2,4,3980.0,15920.0,Hayır
+R100567,2024-11-29,2024-12-06,Deniz Yıldızı,Antalya,Standart,Acente,2,7,2900.0,20300.0,Hayır
+R100568,2025-01-09,2025-01-12,Liman Otel,Antalya,Suit,Web Sitesi,2,3,8900.0,26700.0,Evet
+R100569,2025-05-13,2025-05-18,Kent Suites,Nevşehir,Aile,Acente,3,5,3410.0,17050.0,Hayır
+R100570,2024-07-13,2024-07-16,Liman Otel,Antalya,Standart,Mobil Uygulama,5,3,1970.0,5910.0,Hayır
+R100571,2024-02-12,2024-02-17,Yayla Palas,Trabzon,Deluxe,Web Sitesi,1,5,3030.0,15150.0,Hayır
+R100572,2025-03-26,2025-03-28,Deniz Yıldızı,Muğla,Aile,Acente,1,2,3750.0,7500.0,Hayır
+R100573,2024-11-04,2024-11-08,Çınar Butik,Muğla,Standart,Mobil Uygulama,3,4,2190.0,8760.0,Hayır
+R100574,2024-12-20,2024-12-26,Yayla Palas,Muğla,Standart,Mobil Uygulama,4,6,1840.0,11040.0,Hayır
+R100575,2025-01-09,2025-01-14,Çınar Butik,Antalya,Standart,Acente,4,5,1510.0,7550.0,Hayır
+R100576,2024-11-19,2024-11-28,Kent Suites,Antalya,Deluxe,Acente,4,9,3400.0,30600.0,Hayır
+R100577,2024-03-11,2024-03-12,Kent Suites,Trabzon,Standart,Acente,4,1,2770.0,2770.0,Hayır
+R100578,2024-07-03,2024-07-08,Yayla Palas,Muğla,Standart,Acente,2,5,2080.0,10400.0,Hayır
+R100579,2025-05-16,2025-05-19,Çınar Butik,Trabzon,Standart,Telefon,4,3,1950.0,5850.0,Evet
+R100580,2024-05-13,2024-05-15,Liman Otel,Antalya,Standart,Mobil Uygulama,4,2,2290.0,4580.0,Hayır
+R100581,2025-04-14,2025-04-21,Liman Otel,Trabzon,Suit,Telefon,1,7,7630.0,53410.0,Hayır
+R100582,2025-01-01,2025-01-08,Liman Otel,İzmir,Standart,Web Sitesi,3,7,1050.0,7350.0,Hayır
+R100583,2024-07-04,2024-07-10,Yayla Palas,Trabzon,Standart,Telefon,5,6,,17880.0,Hayır
+R100584,2024-09-30,2024-10-09,Çınar Butik,İzmir,Standart,Mobil Uygulama,1,9,2510.0,22590.0,Hayır
+R100585,2025-05-17,2025-05-20,Liman Otel,Antalya,Standart,Telefon,1,3,3030.0,9090.0,Hayır
+R100586,2024-12-07,2024-12-11,Çınar Butik,İzmir,Suit,Mobil Uygulama,1,4,,23320.0,Hayır
+R100587,2025-01-23,2025-01-29,Liman Otel,Antalya,Aile,Mobil Uygulama,1,6,4100.0,24600.0,Hayır
+R100588,2024-03-07,2024-03-12,Deniz Yıldızı,İzmir,Deluxe,Telefon,3,5,2910.0,14550.0,Hayır
+R100589,2024-02-01,2024-02-09,Kent Suites,Muğla,Deluxe,Mobil Uygulama,1,8,,24720.0,Hayır
+R100590,2024-10-12,2024-10-16,Liman Otel,Nevşehir,Deluxe,Web Sitesi,3,4,3640.0,14560.0,Evet
+R100591,2025-02-06,2025-02-11,Çınar Butik,Trabzon,Suit,Acente,4,5,2520.0,12600.0,Hayır
+R100592,2024-05-12,2024-05-14,Liman Otel,Muğla,Deluxe,Mobil Uygulama,3,2,4540.0,9080.0,Hayır
+R100593,2025-05-31,2025-06-07,Çınar Butik,İzmir,Deluxe,Acente,1,7,3560.0,24920.0,Evet
+R100594,2025-01-23,2025-01-29,Yayla Palas,Nevşehir,Aile,Web Sitesi,4,6,3930.0,23580.0,Evet
+R100595,2024-06-23,2024-06-27,Kent Suites,Antalya,Standart,Web Sitesi,5,4,1740.0,6960.0,Hayır
+R100596,2025-04-23,2025-05-01,Çınar Butik,Nevşehir,Standart,Web Sitesi,3,8,2520.0,20160.0,Hayır
+R100597,2025-04-08,2025-04-16,Yayla Palas,İzmir,Standart,Telefon,5,8,1890.0,15120.0,Hayır
+R100598,2024-10-22,2024-10-31,Liman Otel,İzmir,Deluxe,Telefon,4,9,1750.0,15750.0,Hayır
+R100599,2025-03-21,2025-03-30,Çınar Butik,Trabzon,Deluxe,Mobil Uygulama,1,9,3630.0,32670.0,Hayır
+R100600,2025-01-09,2025-01-18,Çınar Butik,Muğla,Standart,Telefon,3,9,3500.0,31500.0,Hayır
+R100601,2024-01-24,2024-01-28,Yayla Palas,Antalya,Standart,Web Sitesi,1,4,2590.0,10360.0,Hayır
+R100602,2024-11-21,2024-11-25,Kent Suites,Antalya,Standart,Mobil Uygulama,3,4,1220.0,4880.0,Hayır
+R100603,2024-03-14,2024-03-21,Deniz Yıldızı,Antalya,Standart,Telefon,3,7,2980.0,20860.0,Evet
+R100604,2024-03-07,2024-03-10,Kent Suites,Muğla,Deluxe,Acente,3,3,3050.0,9150.0,Hayır
+R100605,2024-03-04,2024-03-06,Liman Otel,Nevşehir,Standart,Web Sitesi,1,2,2280.0,4560.0,Hayır
+R100606,2025-02-17,2025-02-24,Deniz Yıldızı,Muğla,Standart,Mobil Uygulama,3,7,3040.0,21280.0,Hayır
+R100607,2024-01-13,2024-01-19,Kent Suites,Muğla,Suit,Web Sitesi,2,6,7050.0,42300.0,Hayır
+R100608,2024-07-31,2024-08-03,Çınar Butik,Nevşehir,Standart,Web Sitesi,2,3,2880.0,8640.0,Hayır
+R100609,2024-03-06,2024-03-10,Deniz Yıldızı,Trabzon,Standart,Telefon,4,4,2780.0,11120.0,Hayır
+R100610,2024-09-13,2024-09-20,Kent Suites,Trabzon,Standart,Web Sitesi,1,7,3690.0,25830.0,Hayır
+R100611,2024-01-03,2024-01-07,Yayla Palas,Muğla,Standart,Acente,4,4,2500.0,10000.0,Hayır
+R100612,2024-09-14,2024-09-18,Yayla Palas,Trabzon,Standart,Mobil Uygulama,3,4,,12520.0,Hayır
+R100613,2025-03-23,2025-03-31,Liman Otel,Antalya,Deluxe,Telefon,4,8,2420.0,19360.0,Hayır
+R100614,2024-07-13,2024-07-15,Deniz Yıldızı,İzmir,Standart,Telefon,5,2,2310.0,4620.0,Hayır
+R100615,2024-05-13,2024-05-19,Liman Otel,Antalya,Standart,Mobil Uygulama,4,6,1180.0,7080.0,Hayır
+R100616,2024-10-23,2024-10-29,Çınar Butik,Nevşehir,Standart,Telefon,5,6,1570.0,9420.0,Hayır
+R100617,2024-01-16,2024-01-17,Çınar Butik,Trabzon,Aile,Web Sitesi,3,1,5150.0,5150.0,Evet
+R100618,2024-12-19,2024-12-26,Yayla Palas,Nevşehir,Standart,Telefon,4,7,2060.0,14420.0,Hayır
+R100619,2025-02-27,2025-03-06,Yayla Palas,İzmir,Standart,Acente,1,7,2610.0,18270.0,Hayır
+R100620,2024-09-23,2024-10-01,Çınar Butik,Nevşehir,Deluxe,Mobil Uygulama,5,8,4720.0,37760.0,Hayır
+R100621,2024-06-30,2024-07-05,Liman Otel,Nevşehir,Aile,Telefon,4,5,2290.0,11450.0,Evet
+R100622,2025-02-09,2025-02-11,Kent Suites,Muğla,Deluxe,Acente,2,2,,5920.0,Hayır
+R100623,2024-11-17,2024-11-21,Kent Suites,Muğla,Aile,Web Sitesi,1,4,3320.0,13280.0,Hayır
+R100624,2024-08-22,2024-08-29,Yayla Palas,Antalya,Standart,Mobil Uygulama,5,7,2160.0,15120.0,Hayır
+R100625,2024-09-18,2024-09-19,Kent Suites,İzmir,Deluxe,Web Sitesi,5,1,2980.0,2980.0,Hayır
+R100626,2024-11-04,2024-11-07,Çınar Butik,Trabzon,Standart,Mobil Uygulama,3,3,2750.0,8250.0,Hayır
+R100627,2024-01-11,2024-01-13,Deniz Yıldızı,İzmir,Standart,Web Sitesi,3,2,3630.0,7260.0,Hayır
+R100628,2025-05-06,2025-05-10,Çınar Butik,Antalya,Standart,Acente,5,4,2830.0,11320.0,Hayır
+R100629,2024-05-20,2024-05-24,Yayla Palas,Muğla,Standart,Web Sitesi,3,4,2010.0,8040.0,Hayır
+R100630,2025-05-20,2025-05-23,Yayla Palas,Antalya,Deluxe,Acente,5,3,3090.0,9270.0,Hayır
+R100631,2024-07-04,2024-07-11,Deniz Yıldızı,Nevşehir,Standart,Telefon,1,7,2800.0,19600.0,Hayır
+R100632,2025-05-26,2025-05-27,Liman Otel,Muğla,Aile,Acente,1,1,3150.0,3150.0,Hayır
+R100633,2024-02-22,2024-03-02,Deniz Yıldızı,İzmir,Standart,Acente,4,9,2350.0,21150.0,Hayır
+R100634,2024-02-09,2024-02-12,Deniz Yıldızı,Muğla,Standart,Web Sitesi,5,3,3650.0,10950.0,Evet
+R100635,2024-01-04,2024-01-10,Yayla Palas,Muğla,Standart,Acente,2,6,1370.0,8220.0,Hayır
+R100636,2024-04-08,2024-04-11,Liman Otel,Trabzon,Aile,Mobil Uygulama,2,3,5550.0,16650.0,Hayır
+R100637,2024-05-12,2024-05-15,Kent Suites,İzmir,Standart,Acente,4,3,1580.0,4740.0,Hayır
+R100638,2024-02-12,2024-02-13,Çınar Butik,Nevşehir,Deluxe,Telefon,5,1,4420.0,4420.0,Hayır
+R100639,2024-06-16,2024-06-25,Kent Suites,Muğla,Standart,Telefon,1,9,2800.0,25200.0,Hayır
+R100640,2025-01-16,2025-01-23,Çınar Butik,Trabzon,Suit,Telefon,2,7,5230.0,36610.0,Hayır
+R100641,2025-06-04,2025-06-05,Liman Otel,Antalya,Standart,Acente,2,1,2980.0,2980.0,Hayır
+R100642,2024-12-06,2024-12-13,Çınar Butik,Nevşehir,Standart,Telefon,2,7,2330.0,16310.0,Hayır
+R100643,2024-01-12,2024-01-18,Yayla Palas,Nevşehir,Deluxe,Web Sitesi,3,6,3750.0,22500.0,Hayır
+R100644,2024-07-09,2024-07-18,Kent Suites,Muğla,Deluxe,Web Sitesi,1,9,3810.0,34290.0,Hayır
+R100645,2024-10-02,2024-10-10,Yayla Palas,Nevşehir,Standart,Mobil Uygulama,5,8,2460.0,19680.0,Hayır
+R100646,2024-01-08,2024-01-14,Yayla Palas,Antalya,Standart,Telefon,5,6,3130.0,18780.0,Hayır
+R100647,2025-01-07,2025-01-09,Deniz Yıldızı,Trabzon,Standart,Web Sitesi,4,2,1000.0,2000.0,Hayır
+R100648,2025-02-21,2025-02-28,Liman Otel,Antalya,Standart,Web Sitesi,3,7,2230.0,15610.0,Hayır
+R100649,2025-05-15,2025-05-21,Çınar Butik,Muğla,Suit,Mobil Uygulama,4,6,8160.0,48960.0,Hayır
+R100650,2025-05-26,2025-05-29,Çınar Butik,Trabzon,Aile,Mobil Uygulama,3,3,2590.0,7770.0,Hayır
+R100651,2024-11-02,2024-11-03,Yayla Palas,Muğla,Standart,Acente,5,1,2500.0,2500.0,Evet
+R100652,2025-04-26,2025-04-29,Çınar Butik,Trabzon,Standart,Web Sitesi,5,3,1910.0,5730.0,Hayır
+R100653,2024-05-23,2024-05-29,Yayla Palas,Muğla,Standart,Mobil Uygulama,4,6,2190.0,13140.0,Evet
+R100654,2024-09-05,2024-09-07,Yayla Palas,Nevşehir,Deluxe,Acente,5,2,3660.0,7320.0,Hayır
+R100655,2024-06-17,2024-06-26,Çınar Butik,İzmir,Aile,Mobil Uygulama,3,9,2850.0,25650.0,Evet
+R100656,2025-01-17,2025-01-25,Liman Otel,Muğla,Aile,Mobil Uygulama,1,8,3100.0,24800.0,Hayır
+R100657,2025-03-22,2025-03-27,Liman Otel,Trabzon,Standart,Web Sitesi,1,5,1550.0,7750.0,Hayır
+R100658,2024-03-31,2024-04-01,Yayla Palas,İzmir,Suit,Mobil Uygulama,5,1,5970.0,5970.0,Hayır
+R100659,2024-03-01,2024-03-10,Çınar Butik,Muğla,Standart,Telefon,1,9,1510.0,13590.0,Hayır
+R100660,2025-06-21,2025-06-24,Deniz Yıldızı,Nevşehir,Suit,Mobil Uygulama,4,3,5020.0,15060.0,Hayır
+R100661,2024-06-07,2024-06-15,Deniz Yıldızı,Antalya,Standart,Telefon,2,8,2680.0,21440.0,Hayır
+R100662,2024-11-13,2024-11-17,Deniz Yıldızı,Muğla,Aile,Telefon,1,4,2690.0,10760.0,Hayır
+R100663,2024-10-26,2024-10-31,Deniz Yıldızı,Trabzon,Standart,Mobil Uygulama,4,5,2030.0,10150.0,Hayır
+R100664,2024-11-25,2024-12-03,Çınar Butik,İzmir,Standart,Web Sitesi,2,8,2490.0,19920.0,Hayır
+R100665,2024-12-13,2024-12-22,Yayla Palas,Trabzon,Suit,Web Sitesi,1,9,5420.0,48780.0,Hayır
+R100666,2024-02-23,2024-02-27,Liman Otel,Nevşehir,Deluxe,Mobil Uygulama,5,4,3580.0,14320.0,Hayır
+R100667,2024-06-10,2024-06-12,Kent Suites,İzmir,Aile,Acente,1,2,4210.0,8420.0,Hayır
+R100668,2024-02-08,2024-02-14,Liman Otel,Trabzon,Standart,Telefon,1,6,1650.0,9900.0,Evet
+R100669,2025-02-19,2025-02-20,Yayla Palas,Muğla,Standart,Web Sitesi,1,1,3150.0,3150.0,Evet
+R100670,2024-04-09,2024-04-17,Çınar Butik,Nevşehir,Suit,Telefon,2,8,,41200.0,Hayır
+R100671,2024-05-19,2024-05-24,Kent Suites,Antalya,Standart,Telefon,1,5,3980.0,19900.0,Hayır
+R100672,2025-05-19,2025-05-22,Liman Otel,Nevşehir,Standart,Telefon,2,3,1640.0,4920.0,Hayır
+R100673,2024-07-15,2024-07-19,Kent Suites,Antalya,Standart,Mobil Uygulama,3,4,2400.0,9600.0,Hayır
+R100674,2024-01-27,2024-02-03,Kent Suites,Muğla,Standart,Web Sitesi,5,7,2530.0,17710.0,Hayır
+R100675,2025-01-25,2025-02-03,Kent Suites,Muğla,Standart,Telefon,2,9,,29340.0,Hayır
+R100676,2024-07-27,2024-07-29,Çınar Butik,İzmir,Deluxe,Telefon,4,2,4020.0,8040.0,Hayır
+R100677,2025-06-02,2025-06-09,Liman Otel,Muğla,Standart,Acente,3,7,1350.0,9450.0,Hayır
+R100678,2025-05-03,2025-05-12,Kent Suites,Muğla,Suit,Mobil Uygulama,4,9,5890.0,53010.0,Hayır
+R100679,2024-05-21,2024-05-30,Yayla Palas,Nevşehir,Aile,Telefon,2,9,3410.0,30690.0,Hayır
+R100680,2024-03-04,2024-03-11,Yayla Palas,İzmir,Aile,Mobil Uygulama,3,7,4600.0,32200.0,Evet
+R100681,2024-04-27,2024-05-02,Çınar Butik,Antalya,Deluxe,Telefon,1,5,2230.0,11150.0,Hayır
+R100682,2025-06-11,2025-06-13,Yayla Palas,Trabzon,Standart,Acente,1,2,2940.0,5880.0,Hayır
+R100683,2025-03-10,2025-03-14,Çınar Butik,Trabzon,Aile,Mobil Uygulama,1,4,2580.0,10320.0,Hayır
+R100684,2025-02-28,2025-03-09,Deniz Yıldızı,Nevşehir,Standart,Mobil Uygulama,3,9,2570.0,23130.0,Evet
+R100685,2024-07-31,2024-08-06,Liman Otel,İzmir,Deluxe,Mobil Uygulama,1,6,4830.0,28980.0,Hayır
+R100686,2024-08-31,2024-09-08,Kent Suites,Nevşehir,Standart,Acente,4,8,2860.0,22880.0,Evet
+R100687,2024-01-14,2024-01-19,Kent Suites,Trabzon,Deluxe,Web Sitesi,2,5,3830.0,19150.0,Hayır
+R100688,2025-04-03,2025-04-04,Deniz Yıldızı,Nevşehir,Standart,Mobil Uygulama,3,1,1950.0,1950.0,Hayır
+R100689,2024-11-17,2024-11-22,Liman Otel,Trabzon,Standart,Mobil Uygulama,5,5,2060.0,10300.0,Hayır
+R100690,2024-03-20,2024-03-23,Yayla Palas,Muğla,Standart,Mobil Uygulama,2,3,3220.0,9660.0,Hayır
+R100691,2024-09-01,2024-09-04,Liman Otel,Antalya,Deluxe,Acente,5,3,2450.0,7350.0,Hayır
+R100692,2024-12-27,2024-12-28,Kent Suites,Muğla,Deluxe,Mobil Uygulama,1,1,4420.0,4420.0,Hayır
+R100693,2024-05-20,2024-05-27,Çınar Butik,Nevşehir,Deluxe,Telefon,3,7,2990.0,20930.0,Hayır
+R100694,2024-04-15,2024-04-18,Kent Suites,Muğla,Deluxe,Telefon,3,3,3050.0,9150.0,Hayır
+R100695,2025-03-17,2025-03-20,Liman Otel,Trabzon,Deluxe,Acente,5,3,3290.0,9870.0,Evet
+R100696,2024-03-03,2024-03-06,Liman Otel,Muğla,Suit,Mobil Uygulama,5,3,4590.0,13770.0,Evet
+R100697,2025-03-07,2025-03-16,Kent Suites,Trabzon,Standart,Telefon,3,9,2740.0,24660.0,Hayır
+R100698,2024-02-15,2024-02-16,Kent Suites,Trabzon,Standart,Telefon,5,1,2680.0,2680.0,Hayır
+R100699,2024-11-06,2024-11-12,Kent Suites,Trabzon,Deluxe,Mobil Uygulama,1,6,3300.0,19800.0,Hayır
+R100700,2024-07-14,2024-07-23,Yayla Palas,Trabzon,Suit,Mobil Uygulama,4,9,4980.0,44820.0,Hayır
+R100701,2024-05-14,2024-05-15,Deniz Yıldızı,İzmir,Standart,Acente,1,1,2320.0,2320.0,Evet
+R100702,2024-10-15,2024-10-21,Çınar Butik,Nevşehir,Standart,Mobil Uygulama,4,6,1530.0,9180.0,Hayır
+R100703,2025-01-05,2025-01-14,Liman Otel,Trabzon,Deluxe,Telefon,3,9,3050.0,27450.0,Hayır
+R100704,2025-03-27,2025-03-30,Liman Otel,Trabzon,Deluxe,Acente,1,3,2720.0,8160.0,Hayır
+R100705,2024-11-13,2024-11-22,Deniz Yıldızı,Muğla,Standart,Web Sitesi,4,9,2080.0,18720.0,Hayır
+R100706,2024-10-31,2024-11-02,Kent Suites,Muğla,Aile,Acente,1,2,4890.0,9780.0,Hayır
+R100707,2024-10-21,2024-10-27,Yayla Palas,Trabzon,Standart,Web Sitesi,1,6,2010.0,12060.0,Hayır
+R100708,2024-04-15,2024-04-18,Liman Otel,Antalya,Standart,Telefon,4,3,2400.0,7200.0,Hayır
+R100709,2024-08-09,2024-08-13,Deniz Yıldızı,Muğla,Standart,Web Sitesi,3,4,2090.0,8360.0,Hayır
+R100710,2024-10-19,2024-10-20,Çınar Butik,Nevşehir,Aile,Mobil Uygulama,2,1,4090.0,4090.0,Evet
+R100711,2024-10-11,2024-10-12,Çınar Butik,Muğla,Suit,Acente,3,1,3050.0,3050.0,Hayır
+R100712,2024-02-28,2024-03-02,Çınar Butik,İzmir,Aile,Mobil Uygulama,3,3,3790.0,11370.0,Hayır
+R100713,2025-04-06,2025-04-09,Kent Suites,Antalya,Standart,Web Sitesi,2,3,1520.0,4560.0,Evet
+R100714,2024-04-17,2024-04-19,Kent Suites,Antalya,Aile,Web Sitesi,5,2,3510.0,7020.0,Hayır
+R100715,2024-04-24,2024-05-02,Çınar Butik,Nevşehir,Standart,Web Sitesi,4,8,1860.0,14880.0,Hayır
+R100716,2024-06-15,2024-06-24,Liman Otel,Trabzon,Standart,Telefon,1,9,1960.0,17640.0,Hayır
+R100717,2025-06-07,2025-06-13,Liman Otel,Nevşehir,Standart,Acente,4,6,2190.0,13140.0,Hayır
+R100718,2024-01-11,2024-01-19,Yayla Palas,İzmir,Deluxe,Mobil Uygulama,1,8,2460.0,19680.0,Hayır
+R100719,2025-04-30,2025-05-02,Kent Suites,Trabzon,Deluxe,Web Sitesi,1,2,3430.0,6860.0,Hayır
+R100720,2024-11-06,2024-11-12,Çınar Butik,Antalya,Standart,Web Sitesi,5,6,2330.0,13980.0,Evet
+R100721,2024-05-12,2024-05-15,Liman Otel,Trabzon,Aile,Web Sitesi,4,3,4360.0,13080.0,Hayır
+R100722,2024-06-22,2024-06-27,Yayla Palas,Nevşehir,Standart,Mobil Uygulama,5,5,2240.0,11200.0,Hayır
+R100723,2024-09-29,2024-09-30,Yayla Palas,İzmir,Standart,Mobil Uygulama,4,1,3240.0,3240.0,Hayır
+R100724,2025-03-30,2025-04-01,Deniz Yıldızı,Nevşehir,Standart,Telefon,5,2,2610.0,5220.0,Hayır
+R100725,2024-07-10,2024-07-14,Deniz Yıldızı,İzmir,Standart,Telefon,5,4,2590.0,10360.0,Hayır
+R100726,2024-04-29,2024-05-06,Deniz Yıldızı,Muğla,Suit,Telefon,1,7,5530.0,38710.0,Hayır
+R100727,2025-01-04,2025-01-05,Liman Otel,Antalya,Aile,Web Sitesi,5,1,,3400.0,Evet
+R100728,2024-02-24,2024-02-27,Yayla Palas,Trabzon,Aile,Telefon,5,3,4450.0,13350.0,Hayır
+R100729,2025-02-05,2025-02-08,Liman Otel,Antalya,Standart,Telefon,2,3,2170.0,6510.0,Hayır
+R100730,2025-04-28,2025-05-01,Deniz Yıldızı,Trabzon,Standart,Acente,2,3,1970.0,5910.0,Hayır
+R100731,2025-03-09,2025-03-12,Deniz Yıldızı,Muğla,Standart,Mobil Uygulama,2,3,2440.0,7320.0,Hayır
+R100732,2024-02-01,2024-02-02,Yayla Palas,Nevşehir,Deluxe,Acente,1,1,3280.0,3280.0,Hayır
+R100733,2024-07-25,2024-07-29,Kent Suites,Antalya,Deluxe,Web Sitesi,2,4,3680.0,14720.0,Hayır
+R100734,2024-01-29,2024-02-06,Yayla Palas,İzmir,Standart,Acente,2,8,1030.0,8240.0,Hayır
+R100735,2024-01-04,2024-01-06,Deniz Yıldızı,Antalya,Suit,Mobil Uygulama,3,2,4730.0,9460.0,Evet
+R100736,2025-01-17,2025-01-22,Çınar Butik,Nevşehir,Standart,Telefon,5,5,1810.0,9050.0,Evet
+R100737,2024-05-13,2024-05-19,Liman Otel,Muğla,Standart,Telefon,1,6,2010.0,12060.0,Hayır
+R100738,2024-06-25,2024-06-30,Deniz Yıldızı,Nevşehir,Standart,Telefon,3,5,2070.0,10350.0,Evet
+R100739,2024-07-19,2024-07-25,Yayla Palas,Trabzon,Deluxe,Web Sitesi,5,6,3520.0,21120.0,Hayır
+R100740,2025-03-19,2025-03-27,Çınar Butik,Trabzon,Standart,Acente,5,8,2090.0,16720.0,Hayır
+R100741,2024-07-07,2024-07-15,Yayla Palas,İzmir,Standart,Web Sitesi,2,8,2390.0,19120.0,Hayır
+R100742,2024-03-11,2024-03-13,Kent Suites,Nevşehir,Standart,Acente,2,2,3200.0,6400.0,Hayır
+R100743,2024-11-11,2024-11-20,Deniz Yıldızı,Nevşehir,Aile,Mobil Uygulama,1,9,3890.0,35010.0,Hayır
+R100744,2024-11-21,2024-11-24,Kent Suites,Muğla,Aile,Mobil Uygulama,5,3,2960.0,8880.0,Hayır
+R100745,2024-03-20,2024-03-23,Deniz Yıldızı,İzmir,Aile,Acente,4,3,5680.0,17040.0,Hayır
+R100746,2024-09-21,2024-09-26,Kent Suites,Nevşehir,Aile,Acente,3,5,5030.0,25150.0,Hayır
+R100747,2025-03-17,2025-03-23,Liman Otel,İzmir,Deluxe,Acente,5,6,5010.0,30060.0,Hayır
+R100748,2024-05-03,2024-05-09,Yayla Palas,Trabzon,Deluxe,Acente,2,6,2760.0,16560.0,Evet
+R100749,2025-03-15,2025-03-18,Çınar Butik,Trabzon,Standart,Web Sitesi,4,3,2100.0,6300.0,Evet
+R100750,2025-03-03,2025-03-11,Yayla Palas,Antalya,Suit,Web Sitesi,3,8,5820.0,46560.0,Hayır
+R100751,2024-09-24,2024-09-30,Çınar Butik,İzmir,Suit,Web Sitesi,4,6,5580.0,33480.0,Hayır
+R100752,2024-11-07,2024-11-11,Deniz Yıldızı,İzmir,Aile,Web Sitesi,3,4,2140.0,8560.0,Hayır
+R100753,2024-02-15,2024-02-16,Kent Suites,İzmir,Standart,Web Sitesi,2,1,1750.0,1750.0,Hayır
+R100754,2024-08-02,2024-08-04,Yayla Palas,Muğla,Standart,Telefon,2,2,1520.0,3040.0,Hayır
+R100755,2024-09-04,2024-09-06,Çınar Butik,Trabzon,Aile,Telefon,3,2,3030.0,6060.0,Hayır
+R100756,2025-02-23,2025-02-27,Liman Otel,Muğla,Standart,Mobil Uygulama,2,4,980.0,3920.0,Hayır
+R100757,2024-08-04,2024-08-05,Deniz Yıldızı,Trabzon,Deluxe,Mobil Uygulama,1,1,2300.0,2300.0,Hayır
+R100758,2025-05-31,2025-06-09,Yayla Palas,Nevşehir,Aile,Telefon,2,9,2640.0,23760.0,Hayır
+R100759,2025-01-30,2025-02-01,Yayla Palas,Trabzon,Aile,Web Sitesi,4,2,3880.0,7760.0,Evet
+R100760,2024-07-04,2024-07-07,Deniz Yıldızı,Nevşehir,Standart,Telefon,2,3,1890.0,5670.0,Hayır
+R100761,2025-05-03,2025-05-09,Yayla Palas,Trabzon,Aile,Mobil Uygulama,3,6,1860.0,11160.0,Hayır
+R100762,2025-01-04,2025-01-06,Kent Suites,Trabzon,Standart,Acente,1,2,2730.0,5460.0,Evet
+R100763,2024-03-29,2024-04-01,Deniz Yıldızı,Antalya,Deluxe,Mobil Uygulama,4,3,4410.0,13230.0,Hayır
+R100764,2024-08-13,2024-08-22,Çınar Butik,Trabzon,Standart,Acente,4,9,2750.0,24750.0,Hayır
+R100765,2025-04-20,2025-04-26,Kent Suites,Nevşehir,Standart,Telefon,5,6,3170.0,19020.0,Hayır
+R100766,2024-11-26,2024-12-02,Çınar Butik,Antalya,Standart,Web Sitesi,4,6,2640.0,15840.0,Hayır
+R100767,2025-03-24,2025-04-01,Kent Suites,İzmir,Aile,Telefon,2,8,3330.0,26640.0,Hayır
+R100768,2025-04-28,2025-05-06,Deniz Yıldızı,Nevşehir,Deluxe,Telefon,2,8,3540.0,28320.0,Hayır
+R100769,2024-12-07,2024-12-16,Liman Otel,Trabzon,Standart,Acente,1,9,1750.0,15750.0,Evet
+R100770,2024-08-30,2024-09-06,Deniz Yıldızı,Antalya,Aile,Telefon,1,7,4240.0,29680.0,Hayır
+R100771,2025-03-20,2025-03-27,Yayla Palas,Trabzon,Aile,Telefon,1,7,3380.0,23660.0,Hayır
+R100772,2024-09-11,2024-09-15,Kent Suites,Antalya,Aile,Web Sitesi,2,4,4520.0,18080.0,Hayır
+R100773,2025-06-20,2025-06-21,Kent Suites,İzmir,Aile,Web Sitesi,2,1,4880.0,4880.0,Hayır
+R100774,2025-03-31,2025-04-09,Liman Otel,Muğla,Deluxe,Acente,4,9,5050.0,45450.0,Hayır
+R100775,2025-01-29,2025-01-30,Deniz Yıldızı,Antalya,Aile,Web Sitesi,5,1,4440.0,4440.0,Hayır
+R100776,2024-12-24,2025-01-02,Yayla Palas,İzmir,Suit,Web Sitesi,1,9,6940.0,62460.0,Hayır
+R100777,2025-02-22,2025-02-24,Deniz Yıldızı,İzmir,Standart,Web Sitesi,3,2,2930.0,5860.0,Hayır
+R100778,2024-02-14,2024-02-18,Yayla Palas,Nevşehir,Standart,Mobil Uygulama,2,4,2230.0,8920.0,Hayır
+R100779,2024-10-17,2024-10-26,Çınar Butik,Antalya,Suit,Telefon,2,9,8440.0,75960.0,Hayır
+R100780,2024-08-07,2024-08-16,Yayla Palas,Muğla,Suit,Acente,1,9,,62190.0,Hayır
+R100781,2024-09-03,2024-09-09,Yayla Palas,Antalya,Aile,Web Sitesi,5,6,2520.0,15120.0,Hayır
+R100782,2025-06-13,2025-06-17,Çınar Butik,Antalya,Aile,Web Sitesi,3,4,3940.0,15760.0,Hayır
+R100783,2024-06-25,2024-07-03,Kent Suites,Nevşehir,Standart,Mobil Uygulama,5,8,1980.0,15840.0,Hayır
+R100784,2024-04-14,2024-04-15,Liman Otel,Nevşehir,Standart,Acente,1,1,2580.0,2580.0,Evet
+R100785,2024-11-27,2024-12-06,Deniz Yıldızı,Muğla,Standart,Mobil Uygulama,5,9,3150.0,28350.0,Evet
+R100786,2025-02-17,2025-02-24,Çınar Butik,İzmir,Standart,Web Sitesi,1,7,1540.0,10780.0,Hayır
+R100787,2024-10-28,2024-11-05,Yayla Palas,Trabzon,Standart,Telefon,3,8,2070.0,16560.0,Hayır
+R100788,2025-06-06,2025-06-09,Yayla Palas,İzmir,Standart,Web Sitesi,5,3,2730.0,8190.0,Hayır
+R100789,2024-01-12,2024-01-20,Kent Suites,Antalya,Standart,Web Sitesi,4,8,2730.0,21840.0,Hayır
+R100790,2024-03-10,2024-03-19,Yayla Palas,Muğla,Standart,Acente,5,9,2730.0,24570.0,Hayır
+R100791,2024-08-29,2024-09-03,Deniz Yıldızı,Nevşehir,Standart,Web Sitesi,4,5,1130.0,5650.0,Hayır
+R100792,2024-12-18,2024-12-26,Liman Otel,Muğla,Standart,Web Sitesi,4,8,1940.0,15520.0,Hayır
+R100793,2025-01-23,2025-01-25,Yayla Palas,Antalya,Aile,Web Sitesi,5,2,4560.0,9120.0,Hayır
+R100794,2025-05-17,2025-05-22,Kent Suites,Nevşehir,Standart,Web Sitesi,5,5,950.0,4750.0,Hayır
+R100795,2025-04-20,2025-04-23,Çınar Butik,Nevşehir,Aile,Telefon,3,3,4420.0,13260.0,Hayır
+R100796,2025-04-23,2025-05-02,Yayla Palas,İzmir,Deluxe,Mobil Uygulama,5,9,3100.0,27900.0,Hayır
+R100797,2024-05-22,2024-05-26,Kent Suites,İzmir,Suit,Acente,4,4,6940.0,27760.0,Evet
+R100798,2024-08-02,2024-08-06,Yayla Palas,Muğla,Aile,Mobil Uygulama,1,4,4550.0,18200.0,Hayır
+R100799,2024-10-19,2024-10-24,Yayla Palas,Trabzon,Standart,Telefon,4,5,2730.0,13650.0,Hayır
+R100800,2024-06-29,2024-07-02,Kent Suites,Nevşehir,Standart,Telefon,4,3,,6780.0,Hayır
+R100801,2025-02-24,2025-02-25,Çınar Butik,İzmir,Aile,Telefon,2,1,3080.0,3080.0,Hayır
+R100802,2024-12-22,2024-12-29,Çınar Butik,Antalya,Deluxe,Telefon,3,7,2860.0,20020.0,Hayır
+R100803,2025-05-30,2025-06-07,Çınar Butik,Muğla,Aile,Mobil Uygulama,2,8,3610.0,28880.0,Hayır
+R100804,2025-04-26,2025-05-05,Liman Otel,Antalya,Aile,Acente,4,9,2860.0,25740.0,Hayır
+R100805,2024-06-29,2024-07-06,Liman Otel,Muğla,Deluxe,Telefon,1,7,4040.0,28280.0,Hayır
+R100806,2024-11-20,2024-11-24,Yayla Palas,Antalya,Deluxe,Web Sitesi,2,4,2220.0,8880.0,Hayır
+R100807,2024-02-27,2024-02-29,Liman Otel,Muğla,Aile,Web Sitesi,5,2,4440.0,8880.0,Hayır
+R100808,2024-01-22,2024-01-27,Liman Otel,Antalya,Standart,Acente,5,5,2710.0,13550.0,Evet
+R100809,2025-04-11,2025-04-18,Deniz Yıldızı,Nevşehir,Standart,Web Sitesi,4,7,2640.0,18480.0,Hayır
+R100810,2024-08-21,2024-08-22,Deniz Yıldızı,Trabzon,Standart,Mobil Uygulama,5,1,2750.0,2750.0,Hayır
+R100811,2025-01-22,2025-01-25,Çınar Butik,Trabzon,Standart,Acente,2,3,2590.0,7770.0,Hayır
+R100812,2025-02-07,2025-02-09,Yayla Palas,Antalya,Standart,Acente,4,2,2070.0,4140.0,Hayır
+R100813,2024-11-24,2024-12-03,Deniz Yıldızı,Nevşehir,Standart,Mobil Uygulama,2,9,3050.0,27450.0,Hayır
+R100814,2024-02-28,2024-03-05,Çınar Butik,Nevşehir,Standart,Web Sitesi,2,6,3080.0,18480.0,Hayır
+R100815,2025-03-26,2025-03-31,Deniz Yıldızı,Antalya,Suit,Telefon,3,5,6280.0,31400.0,Hayır
+R100816,2024-12-12,2024-12-19,Kent Suites,Trabzon,Standart,Acente,5,7,2310.0,16170.0,Hayır
+R100817,2025-04-18,2025-04-23,Yayla Palas,Antalya,Deluxe,Acente,5,5,4800.0,24000.0,Hayır
+R100818,2025-05-26,2025-05-28,Yayla Palas,İzmir,Standart,Telefon,3,2,3640.0,7280.0,Hayır
+R100819,2024-11-25,2024-11-27,Deniz Yıldızı,İzmir,Standart,Mobil Uygulama,5,2,1320.0,2640.0,Hayır
+R100820,2025-06-22,2025-06-28,Deniz Yıldızı,Nevşehir,Standart,Acente,5,6,2530.0,15180.0,Hayır
+R100821,2024-08-20,2024-08-28,Kent Suites,Antalya,Standart,Web Sitesi,5,8,2280.0,18240.0,Evet
+R100822,2024-01-12,2024-01-17,Liman Otel,Muğla,Standart,Acente,4,5,2070.0,10350.0,Hayır
+R100823,2024-08-30,2024-09-08,Yayla Palas,Nevşehir,Deluxe,Telefon,3,9,4240.0,38160.0,Hayır
+R100824,2024-08-21,2024-08-22,Kent Suites,Muğla,Standart,Web Sitesi,5,1,2330.0,2330.0,Hayır
+R100825,2025-06-10,2025-06-16,Liman Otel,Muğla,Standart,Mobil Uygulama,3,6,2120.0,12720.0,Hayır
+R100826,2024-04-29,2024-05-06,Liman Otel,İzmir,Standart,Mobil Uygulama,3,7,1840.0,12880.0,Hayır
+R100827,2025-05-16,2025-05-18,Çınar Butik,Nevşehir,Deluxe,Web Sitesi,1,2,1260.0,2520.0,Hayır
+R100828,2024-06-04,2024-06-11,Kent Suites,Antalya,Standart,Mobil Uygulama,5,7,1810.0,12670.0,Hayır
+R100829,2024-04-28,2024-04-30,Çınar Butik,Nevşehir,Standart,Acente,1,2,2060.0,4120.0,Evet
+R100830,2024-07-23,2024-07-29,Çınar Butik,İzmir,Aile,Telefon,5,6,4250.0,25500.0,Hayır
+R100831,2025-04-05,2025-04-08,Yayla Palas,Trabzon,Standart,Web Sitesi,5,3,2610.0,7830.0,Hayır
+R100832,2024-05-12,2024-05-17,Yayla Palas,Muğla,Aile,Telefon,2,5,2570.0,12850.0,Hayır
+R100833,2025-02-26,2025-03-07,Yayla Palas,Trabzon,Deluxe,Web Sitesi,5,9,3730.0,33570.0,Hayır
+R100834,2024-08-05,2024-08-09,Kent Suites,Nevşehir,Deluxe,Acente,1,4,2940.0,11760.0,Hayır
+R100835,2025-01-21,2025-01-26,Çınar Butik,Trabzon,Aile,Mobil Uygulama,1,5,4140.0,20700.0,Hayır
+R100836,2025-02-17,2025-02-18,Deniz Yıldızı,Muğla,Standart,Mobil Uygulama,3,1,3530.0,3530.0,Hayır
+R100837,2024-08-30,2024-09-02,Deniz Yıldızı,Muğla,Standart,Mobil Uygulama,4,3,2220.0,6660.0,Hayır
+R100838,2024-01-16,2024-01-20,Çınar Butik,Trabzon,Standart,Acente,2,4,1720.0,6880.0,Hayır
+R100839,2025-03-16,2025-03-25,Yayla Palas,Trabzon,Deluxe,Web Sitesi,1,9,2280.0,20520.0,Hayır
+R100840,2024-04-22,2024-04-25,Deniz Yıldızı,Muğla,Standart,Telefon,1,3,3050.0,9150.0,Evet
+R100841,2024-01-31,2024-02-08,Çınar Butik,Trabzon,Standart,Mobil Uygulama,5,8,1740.0,13920.0,Evet
+R100842,2025-04-23,2025-04-28,Yayla Palas,Antalya,Suit,Web Sitesi,3,5,2690.0,13450.0,Hayır
+R100843,2024-06-22,2024-06-28,Kent Suites,Antalya,Aile,Telefon,3,6,3240.0,19440.0,Hayır
+R100844,2025-06-06,2025-06-11,Deniz Yıldızı,Trabzon,Standart,Mobil Uygulama,1,5,2320.0,11600.0,Hayır
+R100845,2024-03-12,2024-03-17,Deniz Yıldızı,Muğla,Aile,Web Sitesi,1,5,3820.0,19100.0,Hayır
+R100846,2025-06-20,2025-06-29,Liman Otel,İzmir,Deluxe,Web Sitesi,4,9,2580.0,23220.0,Hayır
+R100847,2024-03-13,2024-03-15,Yayla Palas,Antalya,Standart,Web Sitesi,4,2,1810.0,3620.0,Hayır
+R100848,2025-05-19,2025-05-22,Çınar Butik,İzmir,Aile,Telefon,3,3,4470.0,13410.0,Hayır
+R100849,2024-07-23,2024-07-26,Kent Suites,Trabzon,Deluxe,Acente,5,3,3360.0,10080.0,Hayır
+R100850,2024-12-12,2024-12-15,Yayla Palas,Nevşehir,Standart,Web Sitesi,4,3,2960.0,8880.0,Hayır
+R100851,2024-07-14,2024-07-20,Liman Otel,Trabzon,Standart,Acente,4,6,3140.0,18840.0,Hayır
+R100852,2024-05-16,2024-05-22,Yayla Palas,Antalya,Aile,Mobil Uygulama,3,6,3980.0,23880.0,Hayır
+R100853,2024-08-23,2024-09-01,Deniz Yıldızı,Nevşehir,Standart,Acente,4,9,2890.0,26010.0,Hayır
+R100854,2025-06-14,2025-06-23,Yayla Palas,Nevşehir,Standart,Telefon,3,9,1360.0,12240.0,Hayır
+R100855,2025-04-22,2025-05-01,Çınar Butik,İzmir,Standart,Acente,3,9,3460.0,31140.0,Hayır
+R100856,2025-01-18,2025-01-21,Deniz Yıldızı,Nevşehir,Standart,Acente,2,3,1890.0,5670.0,Hayır
+R100857,2024-08-03,2024-08-11,Yayla Palas,Nevşehir,Suit,Web Sitesi,3,8,5850.0,46800.0,Hayır
+R100858,2024-10-14,2024-10-23,Liman Otel,İzmir,Suit,Web Sitesi,1,9,5960.0,53640.0,Hayır
+R100859,2024-12-03,2024-12-05,Deniz Yıldızı,Antalya,Deluxe,Acente,1,2,3120.0,6240.0,Evet
+R100860,2024-08-13,2024-08-22,Kent Suites,Trabzon,Deluxe,Web Sitesi,1,9,,25470.0,Hayır
+R100861,2025-06-11,2025-06-20,Deniz Yıldızı,Muğla,Standart,Mobil Uygulama,5,9,2900.0,26100.0,Hayır
+R100862,2024-08-01,2024-08-08,Yayla Palas,Nevşehir,Aile,Telefon,3,7,3640.0,25480.0,Hayır
+R100863,2024-02-26,2024-03-03,Çınar Butik,Muğla,Aile,Mobil Uygulama,1,6,3490.0,20940.0,Hayır
+R100864,2025-05-25,2025-06-03,Liman Otel,İzmir,Deluxe,Acente,1,9,4550.0,40950.0,Hayır
+R100865,2024-05-23,2024-05-25,Yayla Palas,Antalya,Standart,Telefon,4,2,2390.0,4780.0,Hayır
+R100866,2024-10-02,2024-10-09,Yayla Palas,Nevşehir,Standart,Acente,1,7,2700.0,18900.0,Hayır
+R100867,2024-05-21,2024-05-27,Liman Otel,İzmir,Aile,Telefon,3,6,5880.0,35280.0,Hayır
+R100868,2024-11-05,2024-11-08,Yayla Palas,Antalya,Aile,Acente,1,3,3970.0,11910.0,Hayır
+R100869,2025-03-18,2025-03-27,Çınar Butik,Muğla,Deluxe,Mobil Uygulama,3,9,3490.0,31410.0,Hayır
+R100870,2024-06-03,2024-06-11,Deniz Yıldızı,Trabzon,Deluxe,Acente,4,8,3170.0,25360.0,Hayır
+R100871,2025-05-19,2025-05-27,Kent Suites,Antalya,Deluxe,Web Sitesi,4,8,1950.0,15600.0,Hayır
+R100872,2025-04-23,2025-04-26,Kent Suites,Antalya,Standart,Telefon,3,3,2410.0,7230.0,Hayır
+R100873,2024-01-14,2024-01-16,Kent Suites,Trabzon,Standart,Telefon,1,2,3000.0,6000.0,Hayır
+R100874,2025-04-15,2025-04-22,Yayla Palas,İzmir,Standart,Acente,1,7,2910.0,20370.0,Hayır
+R100875,2024-08-26,2024-08-31,Yayla Palas,Muğla,Deluxe,Telefon,3,5,3190.0,15950.0,Hayır
+R100876,2024-09-08,2024-09-10,Yayla Palas,İzmir,Deluxe,Telefon,2,2,4520.0,9040.0,Hayır
+R100877,2024-01-29,2024-02-01,Yayla Palas,Trabzon,Aile,Telefon,4,3,4900.0,14700.0,Hayır
+R100878,2024-02-09,2024-02-12,Deniz Yıldızı,Trabzon,Standart,Telefon,2,3,2980.0,8940.0,Hayır
+R100879,2025-04-14,2025-04-16,Deniz Yıldızı,Muğla,Standart,Telefon,4,2,1800.0,3600.0,Hayır
+R100880,2025-02-12,2025-02-14,Yayla Palas,Trabzon,Aile,Acente,4,2,3690.0,7380.0,Hayır
+R100881,2024-12-08,2024-12-09,Çınar Butik,Muğla,Standart,Mobil Uygulama,5,1,2560.0,2560.0,Hayır
+R100882,2024-02-15,2024-02-21,Deniz Yıldızı,Muğla,Standart,Acente,1,6,2360.0,14160.0,Hayır
+R100883,2024-09-02,2024-09-11,Deniz Yıldızı,Nevşehir,Standart,Acente,5,9,1930.0,17370.0,Hayır
+R100884,2024-03-26,2024-04-01,Liman Otel,Muğla,Deluxe,Telefon,3,6,2550.0,15300.0,Hayır
+R100885,2025-01-26,2025-01-29,Liman Otel,Muğla,Standart,Mobil Uygulama,2,3,1800.0,5400.0,Evet
+R100886,2024-09-28,2024-10-01,Liman Otel,İzmir,Standart,Acente,2,3,1910.0,5730.0,Evet
+R100887,2025-02-08,2025-02-15,Kent Suites,İzmir,Standart,Acente,1,7,3830.0,26810.0,Hayır
+R100888,2025-05-12,2025-05-17,Liman Otel,İzmir,Suit,Mobil Uygulama,1,5,5110.0,25550.0,Evet
+R100889,2024-11-19,2024-11-22,Yayla Palas,Muğla,Deluxe,Acente,4,3,4270.0,12810.0,Hayır
+R100890,2025-05-04,2025-05-05,Kent Suites,İzmir,Suit,Telefon,4,1,4960.0,4960.0,Evet
+R100891,2025-05-21,2025-05-24,Yayla Palas,Antalya,Standart,Telefon,3,3,3220.0,9660.0,Hayır
+R100892,2024-08-29,2024-09-05,Çınar Butik,İzmir,Deluxe,Telefon,1,7,3270.0,22890.0,Evet
+R100893,2025-04-29,2025-05-01,Kent Suites,Nevşehir,Aile,Acente,5,2,3700.0,7400.0,Hayır
+R100894,2025-03-20,2025-03-26,Yayla Palas,Muğla,Standart,Mobil Uygulama,3,6,2400.0,14400.0,Hayır
+R100895,2024-06-30,2024-07-07,Yayla Palas,İzmir,Deluxe,Acente,4,7,3630.0,25410.0,Evet
+R100896,2025-03-09,2025-03-12,Liman Otel,İzmir,Standart,Web Sitesi,3,3,1610.0,4830.0,Hayır
+R100897,2024-11-20,2024-11-22,Liman Otel,Muğla,Aile,Telefon,5,2,4800.0,9600.0,Evet
+R100898,2024-07-16,2024-07-22,Çınar Butik,Trabzon,Standart,Mobil Uygulama,3,6,1820.0,10920.0,Evet
+R100899,2025-05-13,2025-05-16,Deniz Yıldızı,Nevşehir,Suit,Telefon,4,3,4070.0,12210.0,Hayır
+R100900,2024-11-04,2024-11-08,Yayla Palas,Muğla,Standart,Telefon,1,4,,13720.0,Hayır
+R100901,2024-12-20,2024-12-21,Deniz Yıldızı,İzmir,Standart,Web Sitesi,3,1,1970.0,1970.0,Hayır
+R100902,2024-11-17,2024-11-18,Deniz Yıldızı,Antalya,Standart,Web Sitesi,4,1,2760.0,2760.0,Hayır
+R100903,2024-09-30,2024-10-05,Çınar Butik,Nevşehir,Standart,Web Sitesi,3,5,3620.0,18100.0,Evet
+R100904,2025-02-21,2025-02-26,Deniz Yıldızı,Antalya,Suit,Acente,4,5,3900.0,19500.0,Hayır
+R100905,2025-05-26,2025-05-28,Yayla Palas,Muğla,Standart,Web Sitesi,5,2,2650.0,5300.0,Hayır
+R100906,2025-05-18,2025-05-21,Kent Suites,Muğla,Standart,Telefon,4,3,2120.0,6360.0,Hayır
+R100907,2024-05-14,2024-05-19,Liman Otel,İzmir,Deluxe,Telefon,3,5,3010.0,15050.0,Hayır
+R100908,2024-04-13,2024-04-19,Kent Suites,Muğla,Standart,Web Sitesi,5,6,2200.0,13200.0,Hayır
+R100909,2024-10-30,2024-11-05,Liman Otel,Muğla,Suit,Mobil Uygulama,2,6,6610.0,39660.0,Evet
+R100910,2025-04-17,2025-04-23,Kent Suites,İzmir,Standart,Mobil Uygulama,3,6,1510.0,9060.0,Hayır
+R100911,2024-07-02,2024-07-04,Liman Otel,Antalya,Deluxe,Acente,5,2,3620.0,7240.0,Hayır
+R100912,2024-10-13,2024-10-18,Deniz Yıldızı,Muğla,Deluxe,Web Sitesi,5,5,3390.0,16950.0,Hayır
+R100913,2025-03-21,2025-03-28,Yayla Palas,İzmir,Deluxe,Web Sitesi,3,7,3300.0,23100.0,Evet
+R100914,2025-06-20,2025-06-28,Kent Suites,Nevşehir,Standart,Mobil Uygulama,1,8,1890.0,15120.0,Hayır
+R100915,2025-03-29,2025-04-07,Liman Otel,Nevşehir,Standart,Acente,4,9,2940.0,26460.0,Hayır
+R100916,2024-05-15,2024-05-16,Liman Otel,Nevşehir,Suit,Acente,1,1,4380.0,4380.0,Evet
+R100917,2024-09-09,2024-09-16,Yayla Palas,Antalya,Deluxe,Telefon,1,7,2780.0,19460.0,Hayır
+R100918,2025-06-13,2025-06-15,Liman Otel,Muğla,Standart,Acente,1,2,2350.0,4700.0,Hayır
+R100919,2025-05-20,2025-05-29,Liman Otel,Antalya,Deluxe,Web Sitesi,2,9,2150.0,19350.0,Hayır
+R100920,2024-12-19,2024-12-24,Liman Otel,İzmir,Deluxe,Acente,3,5,2790.0,13950.0,Hayır
+R100921,2024-03-09,2024-03-14,Deniz Yıldızı,Antalya,Standart,Acente,3,5,2170.0,10850.0,Hayır
+R100922,2024-11-09,2024-11-13,Yayla Palas,Antalya,Standart,Acente,4,4,1730.0,6920.0,Hayır
+R100923,2025-03-10,2025-03-13,Çınar Butik,Trabzon,Deluxe,Web Sitesi,1,3,3560.0,10680.0,Evet
+R100924,2025-01-28,2025-01-29,Liman Otel,Muğla,Standart,Web Sitesi,2,1,1430.0,1430.0,Evet
+R100925,2024-09-12,2024-09-14,Liman Otel,Muğla,Deluxe,Acente,4,2,4010.0,8020.0,Hayır
+R100926,2024-10-06,2024-10-09,Yayla Palas,Nevşehir,Deluxe,Web Sitesi,1,3,2480.0,7440.0,Hayır
+R100927,2025-05-18,2025-05-22,Kent Suites,Nevşehir,Deluxe,Mobil Uygulama,2,4,3360.0,13440.0,Hayır
+R100928,2024-03-19,2024-03-28,Deniz Yıldızı,Muğla,Aile,Web Sitesi,2,9,4510.0,40590.0,Hayır
+R100929,2025-04-23,2025-04-27,Yayla Palas,Antalya,Aile,Web Sitesi,5,4,3420.0,13680.0,Hayır
+R100930,2024-03-19,2024-03-27,Liman Otel,Trabzon,Standart,Telefon,3,8,1850.0,14800.0,Hayır
+R100931,2024-03-08,2024-03-12,Yayla Palas,Trabzon,Deluxe,Acente,3,4,3240.0,12960.0,Hayır
+R100932,2025-06-13,2025-06-14,Kent Suites,Muğla,Deluxe,Acente,2,1,3160.0,3160.0,Hayır
+R100933,2024-01-05,2024-01-13,Kent Suites,Antalya,Suit,Mobil Uygulama,2,8,4950.0,39600.0,Evet
+R100934,2024-08-29,2024-08-30,Liman Otel,Trabzon,Standart,Telefon,2,1,3650.0,3650.0,Hayır
+R100935,2025-02-02,2025-02-03,Liman Otel,Nevşehir,Standart,Mobil Uygulama,4,1,2140.0,2140.0,Hayır
+R100936,2024-05-10,2024-05-14,Yayla Palas,İzmir,Suit,Mobil Uygulama,1,4,4110.0,16440.0,Hayır
+R100937,2025-04-17,2025-04-24,Deniz Yıldızı,Antalya,Standart,Telefon,3,7,,16660.0,Hayır
+R100938,2024-10-23,2024-10-26,Çınar Butik,Trabzon,Suit,Mobil Uygulama,1,3,4350.0,13050.0,Evet
+R100939,2025-06-08,2025-06-12,Liman Otel,Antalya,Standart,Mobil Uygulama,4,4,2370.0,9480.0,Hayır
+R100940,2025-05-19,2025-05-25,Kent Suites,Nevşehir,Standart,Mobil Uygulama,3,6,1540.0,9240.0,Hayır
+R100941,2025-06-11,2025-06-18,Deniz Yıldızı,Trabzon,Deluxe,Web Sitesi,4,7,3040.0,21280.0,Hayır
+R100942,2024-08-21,2024-08-26,Kent Suites,İzmir,Standart,Web Sitesi,2,5,1730.0,8650.0,Hayır
+R100943,2025-01-18,2025-01-27,Liman Otel,Antalya,Standart,Web Sitesi,3,9,1950.0,17550.0,Hayır
+R100944,2024-06-29,2024-07-06,Deniz Yıldızı,Trabzon,Deluxe,Web Sitesi,1,7,3220.0,22540.0,Hayır
+R100945,2024-12-21,2024-12-25,Çınar Butik,Nevşehir,Deluxe,Web Sitesi,2,4,2840.0,11360.0,Hayır
+R100946,2024-08-08,2024-08-10,Kent Suites,Muğla,Deluxe,Mobil Uygulama,5,2,,6260.0,Hayır
+R100947,2024-05-04,2024-05-08,Yayla Palas,Nevşehir,Standart,Acente,3,4,2680.0,10720.0,Hayır
+R100948,2024-11-25,2024-11-28,Çınar Butik,Muğla,Deluxe,Telefon,2,3,5060.0,15180.0,Hayır
+R100949,2024-03-19,2024-03-28,Yayla Palas,İzmir,Deluxe,Mobil Uygulama,2,9,3540.0,31860.0,Hayır
+R100950,2024-08-28,2024-09-05,Liman Otel,Antalya,Suit,Acente,5,8,5810.0,46480.0,Hayır
+R100951,2024-02-25,2024-02-28,Kent Suites,Trabzon,Deluxe,Web Sitesi,3,3,2820.0,8460.0,Hayır
+R100952,2024-11-04,2024-11-13,Çınar Butik,Trabzon,Standart,Web Sitesi,2,9,1360.0,12240.0,Hayır
+R100953,2025-05-06,2025-05-13,Çınar Butik,İzmir,Suit,Mobil Uygulama,5,7,5000.0,35000.0,Hayır
+R100954,2024-05-25,2024-05-27,Deniz Yıldızı,Muğla,Aile,Web Sitesi,2,2,3110.0,6220.0,Hayır
+R100955,2024-04-13,2024-04-22,Yayla Palas,Muğla,Standart,Telefon,5,9,3800.0,34200.0,Hayır
+R100956,2024-10-22,2024-10-29,Liman Otel,İzmir,Aile,Acente,1,7,4710.0,32970.0,Hayır
+R100957,2024-01-07,2024-01-14,Çınar Butik,Antalya,Deluxe,Telefon,3,7,2580.0,18060.0,Hayır
+R100958,2024-10-11,2024-10-13,Liman Otel,Trabzon,Aile,Acente,5,2,5750.0,11500.0,Hayır
+R100959,2024-11-03,2024-11-10,Deniz Yıldızı,Trabzon,Deluxe,Mobil Uygulama,1,7,2160.0,15120.0,Hayır
+R100960,2024-12-21,2024-12-24,Çınar Butik,İzmir,Deluxe,Web Sitesi,2,3,2340.0,7020.0,Hayır
+R100961,2024-08-13,2024-08-20,Kent Suites,Antalya,Aile,Telefon,3,7,2910.0,20370.0,Evet
+R100962,2024-11-17,2024-11-24,Kent Suites,Nevşehir,Standart,Mobil Uygulama,2,7,3100.0,21700.0,Hayır
+R100963,2024-06-15,2024-06-23,Yayla Palas,İzmir,Deluxe,Web Sitesi,2,8,3260.0,26080.0,Hayır
+R100964,2024-01-21,2024-01-29,Yayla Palas,İzmir,Standart,Mobil Uygulama,3,8,3040.0,24320.0,Hayır
+R100965,2024-08-12,2024-08-18,Deniz Yıldızı,İzmir,Deluxe,Telefon,1,6,3950.0,23700.0,Hayır
+R100966,2024-09-20,2024-09-23,Çınar Butik,Trabzon,Deluxe,Acente,3,3,2320.0,6960.0,Hayır
+R100967,2025-06-13,2025-06-14,Çınar Butik,Trabzon,Standart,Web Sitesi,1,1,,3320.0,Hayır
+R100968,2025-06-23,2025-06-27,Yayla Palas,İzmir,Aile,Acente,2,4,4180.0,16720.0,Hayır
+R100969,2024-05-08,2024-05-16,Çınar Butik,İzmir,Standart,Acente,3,8,,22080.0,Hayır
+R100970,2025-01-21,2025-01-27,Yayla Palas,Trabzon,Standart,Mobil Uygulama,1,6,2580.0,15480.0,Hayır
+R100971,2024-07-03,2024-07-10,Kent Suites,Muğla,Deluxe,Acente,5,7,3740.0,26180.0,Evet
+R100972,2024-11-17,2024-11-21,Kent Suites,İzmir,Aile,Web Sitesi,2,4,3990.0,15960.0,Hayır
+R100973,2024-12-24,2024-12-28,Liman Otel,Muğla,Suit,Mobil Uygulama,3,4,7530.0,30120.0,Hayır
+R100974,2024-10-28,2024-11-06,Yayla Palas,İzmir,Suit,Mobil Uygulama,4,9,7390.0,66510.0,Evet
+R100975,2024-05-16,2024-05-20,Liman Otel,Trabzon,Deluxe,Mobil Uygulama,1,4,3190.0,12760.0,Hayır
+R100976,2025-03-24,2025-04-02,Deniz Yıldızı,Antalya,Standart,Acente,4,9,1640.0,14760.0,Hayır
+R100977,2025-05-21,2025-05-28,Yayla Palas,Nevşehir,Deluxe,Acente,3,7,3600.0,25200.0,Evet
+R100978,2024-09-19,2024-09-25,Liman Otel,Trabzon,Aile,Web Sitesi,2,6,4080.0,24480.0,Hayır
+R100979,2024-05-07,2024-05-08,Liman Otel,Muğla,Standart,Mobil Uygulama,2,1,2640.0,2640.0,Evet
+R100980,2024-07-13,2024-07-18,Liman Otel,Antalya,Standart,Web Sitesi,1,5,2860.0,14300.0,Hayır
+R100981,2025-04-11,2025-04-12,Yayla Palas,İzmir,Standart,Acente,1,1,1930.0,1930.0,Hayır
+R100982,2024-07-04,2024-07-11,Liman Otel,Muğla,Standart,Telefon,4,7,2390.0,16730.0,Hayır
+R100983,2025-03-06,2025-03-11,Çınar Butik,Muğla,Standart,Web Sitesi,1,5,2210.0,11050.0,Hayır
+R100984,2025-01-04,2025-01-09,Deniz Yıldızı,Nevşehir,Standart,Web Sitesi,4,5,3020.0,15100.0,Hayır
+R100985,2025-05-10,2025-05-13,Kent Suites,Antalya,Standart,Mobil Uygulama,5,3,2160.0,6480.0,Hayır
+R100986,2024-03-11,2024-03-13,Liman Otel,Antalya,Standart,Mobil Uygulama,3,2,2610.0,5220.0,Hayır
+R100987,2024-12-30,2025-01-05,Yayla Palas,İzmir,Deluxe,Web Sitesi,1,6,3730.0,22380.0,Hayır
+R100988,2025-01-01,2025-01-03,Çınar Butik,İzmir,Aile,Telefon,4,2,4630.0,9260.0,Hayır
+R100989,2025-05-02,2025-05-09,Deniz Yıldızı,Nevşehir,Standart,Web Sitesi,5,7,1590.0,11130.0,Hayır
+R100990,2024-04-11,2024-04-18,Yayla Palas,Nevşehir,Deluxe,Telefon,2,7,2380.0,16660.0,Hayır
+R100991,2024-03-17,2024-03-23,Liman Otel,Trabzon,Standart,Web Sitesi,3,6,1940.0,11640.0,Evet
+R100992,2024-12-03,2024-12-09,Liman Otel,Trabzon,Aile,Telefon,3,6,3240.0,19440.0,Hayır
+R100993,2025-05-31,2025-06-08,Kent Suites,Antalya,Standart,Web Sitesi,5,8,1640.0,13120.0,Hayır
+R100994,2024-01-27,2024-02-05,Deniz Yıldızı,Antalya,Suit,Acente,3,9,5880.0,52920.0,Hayır
+R100995,2025-01-09,2025-01-14,Kent Suites,Nevşehir,Standart,Web Sitesi,3,5,1080.0,5400.0,Hayır
+R100996,2025-04-21,2025-04-29,Deniz Yıldızı,İzmir,Standart,Mobil Uygulama,5,8,1920.0,15360.0,Hayır
+R100997,2025-02-26,2025-03-07,Deniz Yıldızı,İzmir,Deluxe,Web Sitesi,4,9,2910.0,26190.0,Hayır
+R100998,2025-05-28,2025-06-02,Kent Suites,Antalya,Aile,Acente,4,5,4410.0,22050.0,Hayır
+R100999,2025-05-15,2025-05-19,Liman Otel,İzmir,Standart,Telefon,5,4,1540.0,6160.0,Hayır
+R101000,2025-02-03,2025-02-04,Liman Otel,Nevşehir,Aile,Mobil Uygulama,1,1,4250.0,4250.0,Hayır
+R101001,2024-10-30,2024-10-31,Yayla Palas,Nevşehir,Aile,Telefon,2,1,2290.0,2290.0,Hayır
+R101002,2025-05-16,2025-05-19,Kent Suites,Trabzon,Standart,Mobil Uygulama,3,3,3530.0,10590.0,Hayır
+R101003,2024-09-17,2024-09-22,Çınar Butik,Trabzon,Aile,Mobil Uygulama,3,5,3240.0,16200.0,Hayır
+R101004,2024-10-21,2024-10-23,Yayla Palas,Antalya,Standart,Telefon,1,2,2300.0,4600.0,Hayır
+R101005,2025-02-11,2025-02-17,Yayla Palas,Antalya,Deluxe,Acente,4,6,2830.0,16980.0,Hayır
+R101006,2025-03-30,2025-04-01,Kent Suites,Nevşehir,Standart,Mobil Uygulama,5,2,1300.0,2600.0,Hayır
+R101007,2024-07-06,2024-07-14,Deniz Yıldızı,Trabzon,Standart,Acente,5,8,1920.0,15360.0,Hayır
+R101008,2024-07-17,2024-07-18,Kent Suites,Nevşehir,Standart,Telefon,5,1,2400.0,2400.0,Hayır
+R101009,2025-02-05,2025-02-08,Liman Otel,Nevşehir,Aile,Mobil Uygulama,4,3,4630.0,13890.0,Hayır
+R101010,2024-04-28,2024-04-30,Kent Suites,Muğla,Standart,Telefon,2,2,,1800.0,Hayır
+R101011,2024-02-25,2024-02-26,Yayla Palas,Muğla,Standart,Web Sitesi,4,1,3200.0,3200.0,Hayır
+R101012,2025-06-08,2025-06-11,Çınar Butik,İzmir,Suit,Web Sitesi,5,3,6210.0,18630.0,Evet
+R101013,2025-06-18,2025-06-22,Kent Suites,İzmir,Suit,Mobil Uygulama,2,4,3360.0,13440.0,Hayır
+R101014,2024-01-04,2024-01-11,Yayla Palas,Nevşehir,Aile,Telefon,4,7,1830.0,12810.0,Hayır
+R101015,2024-06-07,2024-06-14,Yayla Palas,İzmir,Aile,Web Sitesi,4,7,3650.0,25550.0,Hayır
+R101016,2024-04-06,2024-04-14,Deniz Yıldızı,Muğla,Suit,Mobil Uygulama,3,8,6010.0,48080.0,Hayır
+R101017,2024-07-12,2024-07-19,Çınar Butik,Trabzon,Deluxe,Acente,3,7,3770.0,26390.0,Hayır
+R101018,2024-02-01,2024-02-03,Yayla Palas,Nevşehir,Aile,Telefon,2,2,2280.0,4560.0,Evet
+R101019,2025-04-17,2025-04-21,Yayla Palas,Muğla,Aile,Telefon,3,4,3170.0,12680.0,Hayır
+R101020,2024-08-10,2024-08-18,Kent Suites,Muğla,Standart,Telefon,1,8,,18640.0,Hayır
+R101021,2024-08-07,2024-08-14,Liman Otel,Antalya,Deluxe,Acente,4,7,3900.0,27300.0,Hayır
+R101022,2025-05-07,2025-05-13,Çınar Butik,Muğla,Aile,Acente,2,6,3410.0,20460.0,Hayır
+R101023,2025-02-23,2025-03-03,Çınar Butik,Antalya,Standart,Mobil Uygulama,5,8,1810.0,14480.0,Hayır
+R101024,2024-05-25,2024-06-03,Deniz Yıldızı,Muğla,Deluxe,Mobil Uygulama,5,9,1260.0,11340.0,Hayır
+R101025,2024-10-15,2024-10-22,Çınar Butik,İzmir,Aile,Mobil Uygulama,2,7,3540.0,24780.0,Hayır
+R101026,2025-04-29,2025-05-02,Çınar Butik,Antalya,Aile,Web Sitesi,1,3,4900.0,14700.0,Hayır
+R101027,2024-01-04,2024-01-05,Çınar Butik,Antalya,Suit,Telefon,1,1,4770.0,4770.0,Hayır
+R101028,2024-10-10,2024-10-16,Liman Otel,İzmir,Standart,Acente,1,6,2470.0,14820.0,Hayır
+R101029,2024-02-08,2024-02-09,Kent Suites,Antalya,Aile,Web Sitesi,4,1,5010.0,5010.0,Hayır
+R101030,2024-11-27,2024-12-02,Kent Suites,Trabzon,Aile,Acente,5,5,3180.0,15900.0,Hayır
+R101031,2024-01-26,2024-02-03,Çınar Butik,Antalya,Standart,Web Sitesi,2,8,2840.0,22720.0,Hayır
+R101032,2024-03-05,2024-03-11,Yayla Palas,Muğla,Standart,Mobil Uygulama,4,6,2270.0,13620.0,Hayır
+R101033,2025-03-12,2025-03-14,Kent Suites,Nevşehir,Standart,Web Sitesi,1,2,1540.0,3080.0,Hayır
+R101034,2024-08-30,2024-09-05,Çınar Butik,Trabzon,Deluxe,Acente,4,6,3040.0,18240.0,Hayır
+R101035,2024-11-29,2024-12-08,Çınar Butik,Nevşehir,Deluxe,Web Sitesi,3,9,3810.0,34290.0,Hayır
+R101036,2024-01-16,2024-01-18,Deniz Yıldızı,Nevşehir,Deluxe,Mobil Uygulama,2,2,2220.0,4440.0,Hayır
+R101037,2025-02-05,2025-02-08,Çınar Butik,Trabzon,Deluxe,Telefon,3,3,3100.0,9300.0,Hayır
+R101038,2024-05-15,2024-05-19,Liman Otel,Muğla,Standart,Mobil Uygulama,4,4,2670.0,10680.0,Hayır
+R101039,2024-09-18,2024-09-23,Liman Otel,İzmir,Aile,Telefon,4,5,3590.0,17950.0,Hayır
+R101040,2024-10-05,2024-10-13,Liman Otel,İzmir,Deluxe,Acente,5,8,4470.0,35760.0,Hayır
+R101041,2024-12-14,2024-12-17,Liman Otel,Nevşehir,Standart,Acente,4,3,2360.0,7080.0,Hayır
+R101042,2024-09-22,2024-09-29,Kent Suites,İzmir,Standart,Web Sitesi,3,7,3500.0,24500.0,Hayır
+R101043,2024-06-21,2024-06-22,Liman Otel,Trabzon,Standart,Acente,1,1,2800.0,2800.0,Evet
+R101044,2025-05-15,2025-05-24,Kent Suites,Trabzon,Aile,Mobil Uygulama,4,9,3980.0,35820.0,Hayır
+R101045,2024-04-17,2024-04-23,Çınar Butik,Muğla,Deluxe,Mobil Uygulama,3,6,4050.0,24300.0,Hayır
+R101046,2025-04-04,2025-04-11,Deniz Yıldızı,İzmir,Standart,Acente,2,7,1720.0,12040.0,Hayır
+R101047,2025-02-17,2025-02-26,Yayla Palas,Muğla,Deluxe,Mobil Uygulama,4,9,3210.0,28890.0,Hayır
+R101048,2024-11-28,2024-12-05,Çınar Butik,Nevşehir,Standart,Telefon,4,7,2930.0,20510.0,Hayır
+R101049,2024-08-08,2024-08-13,Deniz Yıldızı,Nevşehir,Standart,Web Sitesi,1,5,2820.0,14100.0,Hayır
+R101050,2024-09-29,2024-10-07,Liman Otel,Muğla,Standart,Mobil Uygulama,4,8,1650.0,13200.0,Hayır
+R101051,2024-10-07,2024-10-10,Çınar Butik,Antalya,Standart,Mobil Uygulama,5,3,2260.0,6780.0,Hayır
+R101052,2024-08-28,2024-09-03,Kent Suites,Muğla,Deluxe,Mobil Uygulama,2,6,4410.0,26460.0,Hayır
+R101053,2024-02-21,2024-02-22,Liman Otel,İzmir,Suit,Web Sitesi,3,1,2570.0,2570.0,Hayır
+R101054,2024-10-10,2024-10-11,Deniz Yıldızı,İzmir,Deluxe,Web Sitesi,3,1,1840.0,1840.0,Hayır
+R101055,2025-03-20,2025-03-27,Deniz Yıldızı,İzmir,Deluxe,Acente,4,7,3110.0,21770.0,Hayır
+R101056,2024-06-18,2024-06-27,Çınar Butik,Antalya,Standart,Web Sitesi,4,9,1580.0,14220.0,Hayır
+R101057,2024-06-10,2024-06-17,Çınar Butik,Trabzon,Standart,Mobil Uygulama,5,7,2370.0,16590.0,Hayır
+R101058,2024-11-14,2024-11-15,Çınar Butik,Trabzon,Deluxe,Web Sitesi,3,1,3340.0,3340.0,Hayır
+R101059,2024-10-29,2024-11-04,Kent Suites,Antalya,Suit,Acente,1,6,6920.0,41520.0,Hayır
+R101060,2024-09-10,2024-09-12,Liman Otel,Trabzon,Standart,Mobil Uygulama,5,2,1090.0,2180.0,Hayır
+R101061,2024-10-20,2024-10-22,Liman Otel,Antalya,Deluxe,Mobil Uygulama,4,2,3060.0,6120.0,Hayır
+R101062,2025-02-10,2025-02-11,Kent Suites,Muğla,Standart,Acente,3,1,2870.0,2870.0,Evet
+R101063,2024-02-18,2024-02-23,Yayla Palas,Muğla,Aile,Web Sitesi,2,5,4840.0,24200.0,Hayır
+R101064,2025-01-05,2025-01-08,Kent Suites,Muğla,Aile,Mobil Uygulama,1,3,3590.0,10770.0,Hayır
+R101065,2024-04-24,2024-04-27,Çınar Butik,Nevşehir,Deluxe,Acente,4,3,4700.0,14100.0,Hayır
+R101066,2025-02-10,2025-02-14,Çınar Butik,İzmir,Deluxe,Web Sitesi,4,4,5150.0,20600.0,Hayır
+R101067,2025-02-20,2025-02-27,Çınar Butik,Antalya,Standart,Web Sitesi,2,7,2850.0,19950.0,Hayır
+R101068,2024-09-28,2024-10-03,Çınar Butik,İzmir,Suit,Acente,3,5,5010.0,25050.0,Hayır
+R101069,2024-03-29,2024-04-07,Yayla Palas,Antalya,Deluxe,Mobil Uygulama,2,9,4760.0,42840.0,Hayır
+R101070,2025-04-18,2025-04-27,Kent Suites,Nevşehir,Standart,Web Sitesi,1,9,2540.0,22860.0,Hayır
+R101071,2024-08-06,2024-08-08,Deniz Yıldızı,Antalya,Standart,Telefon,1,2,2610.0,5220.0,Evet
+R101072,2024-03-22,2024-03-23,Liman Otel,Antalya,Deluxe,Telefon,3,1,4950.0,4950.0,Hayır
+R101073,2024-04-08,2024-04-15,Çınar Butik,Muğla,Deluxe,Mobil Uygulama,4,7,4030.0,28210.0,Hayır
+R101074,2024-11-28,2024-11-30,Deniz Yıldızı,Muğla,Aile,Acente,2,2,3210.0,6420.0,Hayır
+R101075,2024-08-05,2024-08-12,Deniz Yıldızı,Antalya,Aile,Acente,2,7,4210.0,29470.0,Hayır
+R101076,2025-01-02,2025-01-08,Deniz Yıldızı,Muğla,Standart,Mobil Uygulama,4,6,3330.0,19980.0,Hayır
+R101077,2024-10-15,2024-10-16,Çınar Butik,Antalya,Standart,Telefon,4,1,2190.0,2190.0,Hayır
+R101078,2024-02-28,2024-03-02,Deniz Yıldızı,İzmir,Standart,Acente,1,3,2580.0,7740.0,Evet
+R101079,2024-04-29,2024-05-02,Liman Otel,Muğla,Aile,Telefon,1,3,2940.0,8820.0,Hayır
+R101080,2025-01-04,2025-01-09,Liman Otel,Nevşehir,Aile,Telefon,5,5,4250.0,21250.0,Hayır
+R101081,2025-03-21,2025-03-27,Yayla Palas,İzmir,Suit,Acente,2,6,7420.0,44520.0,Hayır
+R101082,2025-04-15,2025-04-20,Deniz Yıldızı,Nevşehir,Deluxe,Acente,2,5,3180.0,15900.0,Evet
+R101083,2024-07-09,2024-07-13,Kent Suites,Nevşehir,Standart,Acente,2,4,2320.0,9280.0,Hayır
+R101084,2025-05-25,2025-06-03,Çınar Butik,İzmir,Standart,Acente,2,9,2670.0,24030.0,Hayır
+R101085,2024-11-17,2024-11-23,Liman Otel,Trabzon,Aile,Mobil Uygulama,3,6,3360.0,20160.0,Hayır
+R101086,2024-08-05,2024-08-07,Liman Otel,Trabzon,Standart,Acente,1,2,2660.0,5320.0,Hayır
+R101087,2025-02-27,2025-03-07,Deniz Yıldızı,Muğla,Standart,Mobil Uygulama,5,8,2660.0,21280.0,Hayır
+R101088,2025-06-20,2025-06-29,Yayla Palas,Antalya,Aile,Telefon,4,9,5180.0,46620.0,Hayır
+R101089,2024-11-16,2024-11-20,Yayla Palas,Nevşehir,Standart,Telefon,5,4,3510.0,14040.0,Hayır
+R101090,2024-03-29,2024-03-30,Liman Otel,Nevşehir,Aile,Telefon,3,1,3300.0,3300.0,Evet
+R101091,2025-02-23,2025-03-01,Liman Otel,Antalya,Standart,Mobil Uygulama,5,6,2530.0,15180.0,Hayır
+R101092,2025-04-26,2025-05-04,Liman Otel,Muğla,Standart,Telefon,2,8,3010.0,24080.0,Hayır
+R101093,2025-01-21,2025-01-26,Kent Suites,İzmir,Suit,Telefon,1,5,6670.0,33350.0,Hayır
+R101094,2025-04-27,2025-04-30,Kent Suites,Nevşehir,Deluxe,Web Sitesi,3,3,4570.0,13710.0,Hayır
+R101095,2024-03-06,2024-03-11,Yayla Palas,Trabzon,Deluxe,Mobil Uygulama,1,5,3790.0,18950.0,Hayır
+R101096,2024-07-29,2024-07-31,Deniz Yıldızı,Muğla,Aile,Mobil Uygulama,1,2,3820.0,7640.0,Hayır
+R101097,2024-12-09,2024-12-11,Deniz Yıldızı,Nevşehir,Aile,Web Sitesi,2,2,4290.0,8580.0,Hayır
+R101098,2024-11-11,2024-11-14,Kent Suites,İzmir,Standart,Web Sitesi,3,3,3080.0,9240.0,Hayır
+R101099,2025-05-11,2025-05-13,Yayla Palas,Nevşehir,Deluxe,Acente,1,2,,7180.0,Hayır
+R101100,2024-12-15,2024-12-23,Deniz Yıldızı,Antalya,Standart,Mobil Uygulama,4,8,2730.0,21840.0,Hayır
+R101101,2024-04-27,2024-05-06,Liman Otel,Nevşehir,Standart,Mobil Uygulama,2,9,2830.0,25470.0,Evet
+R101102,2024-04-24,2024-05-02,Liman Otel,İzmir,Aile,Web Sitesi,3,8,3420.0,27360.0,Hayır
+R101103,2024-02-27,2024-02-28,Kent Suites,Nevşehir,Deluxe,Telefon,1,1,4130.0,4130.0,Hayır
+R101104,2024-06-04,2024-06-09,Yayla Palas,Antalya,Standart,Mobil Uygulama,3,5,2640.0,13200.0,Hayır
+R101105,2024-10-30,2024-11-04,Yayla Palas,Antalya,Standart,Mobil Uygulama,5,5,3020.0,15100.0,Hayır
+R101106,2024-10-02,2024-10-03,Yayla Palas,Trabzon,Standart,Telefon,1,1,2090.0,2090.0,Hayır
+R101107,2024-12-06,2024-12-07,Çınar Butik,Muğla,Deluxe,Web Sitesi,4,1,4420.0,4420.0,Hayır
+R101108,2024-06-14,2024-06-17,Kent Suites,Muğla,Deluxe,Telefon,1,3,,15390.0,Hayır
+R101109,2025-04-27,2025-04-30,Deniz Yıldızı,İzmir,Standart,Acente,1,3,1820.0,5460.0,Hayır
+R101110,2024-10-01,2024-10-05,Deniz Yıldızı,İzmir,Aile,Mobil Uygulama,2,4,,24600.0,Hayır
+R101111,2025-05-08,2025-05-14,Liman Otel,Trabzon,Standart,Telefon,2,6,1540.0,9240.0,Hayır
+R101112,2025-02-07,2025-02-11,Kent Suites,İzmir,Deluxe,Mobil Uygulama,4,4,4990.0,19960.0,Hayır
+R101113,2025-02-09,2025-02-13,Liman Otel,Nevşehir,Standart,Mobil Uygulama,3,4,1790.0,7160.0,Hayır
+R101114,2024-12-09,2024-12-13,Deniz Yıldızı,Nevşehir,Deluxe,Web Sitesi,2,4,2070.0,8280.0,Hayır
+R101115,2024-11-13,2024-11-22,Kent Suites,Trabzon,Standart,Web Sitesi,5,9,2570.0,23130.0,Hayır
+R101116,2024-11-20,2024-11-29,Deniz Yıldızı,Nevşehir,Standart,Web Sitesi,3,9,2450.0,22050.0,Hayır
+R101117,2024-06-09,2024-06-13,Kent Suites,Antalya,Standart,Acente,3,4,2330.0,9320.0,Hayır
+R101118,2024-04-14,2024-04-21,Çınar Butik,Muğla,Standart,Telefon,4,7,2240.0,15680.0,Hayır
+R101119,2024-09-27,2024-09-28,Çınar Butik,Nevşehir,Deluxe,Mobil Uygulama,2,1,3790.0,3790.0,Evet
+R101120,2025-03-26,2025-04-03,Deniz Yıldızı,Antalya,Deluxe,Mobil Uygulama,4,8,2220.0,17760.0,Evet
+R101121,2024-02-06,2024-02-07,Çınar Butik,İzmir,Standart,Mobil Uygulama,5,1,2360.0,2360.0,Hayır
+R101122,2025-06-08,2025-06-12,Deniz Yıldızı,Trabzon,Standart,Mobil Uygulama,1,4,2980.0,11920.0,Hayır
+R101123,2025-02-05,2025-02-06,Liman Otel,Trabzon,Standart,Mobil Uygulama,5,1,1870.0,1870.0,Evet
+R101124,2024-11-01,2024-11-03,Yayla Palas,Antalya,Aile,Web Sitesi,1,2,4650.0,9300.0,Hayır
+R101125,2024-01-13,2024-01-17,Deniz Yıldızı,Trabzon,Standart,Acente,5,4,2130.0,8520.0,Hayır
+R101126,2025-01-17,2025-01-25,Liman Otel,Muğla,Deluxe,Mobil Uygulama,3,8,2150.0,17200.0,Evet
+R101127,2025-04-02,2025-04-08,Kent Suites,Nevşehir,Suit,Telefon,3,6,6720.0,40320.0,Hayır
+R101128,2024-11-09,2024-11-13,Kent Suites,Muğla,Aile,Acente,1,4,2570.0,10280.0,Hayır
+R101129,2024-03-16,2024-03-21,Deniz Yıldızı,Muğla,Deluxe,Mobil Uygulama,4,5,3400.0,17000.0,Hayır
+R101130,2024-01-22,2024-01-28,Liman Otel,İzmir,Suit,Web Sitesi,2,6,3430.0,20580.0,Hayır
+R101131,2024-12-29,2024-12-31,Kent Suites,İzmir,Standart,Web Sitesi,2,2,1080.0,2160.0,Hayır
+R101132,2024-10-05,2024-10-11,Kent Suites,Nevşehir,Standart,Telefon,1,6,2930.0,17580.0,Evet
+R101133,2024-07-24,2024-07-25,Yayla Palas,Antalya,Standart,Telefon,5,1,2290.0,2290.0,Hayır
+R101134,2024-10-10,2024-10-16,Deniz Yıldızı,Trabzon,Aile,Acente,2,6,4960.0,29760.0,Hayır
+R101135,2025-02-24,2025-03-03,Liman Otel,İzmir,Aile,Telefon,4,7,3700.0,25900.0,Hayır
+R101136,2025-06-06,2025-06-12,Yayla Palas,Antalya,Deluxe,Acente,5,6,3290.0,19740.0,Hayır
+R101137,2024-04-07,2024-04-16,Deniz Yıldızı,Antalya,Standart,Mobil Uygulama,5,9,2160.0,19440.0,Hayır
+R101138,2024-10-23,2024-10-27,Liman Otel,Trabzon,Aile,Telefon,1,4,,15960.0,Hayır
+R101139,2024-08-17,2024-08-25,Kent Suites,İzmir,Deluxe,Acente,4,8,4480.0,35840.0,Hayır
+R101140,2024-10-30,2024-11-03,Liman Otel,Nevşehir,Standart,Web Sitesi,3,4,2090.0,8360.0,Hayır
+R101141,2025-02-11,2025-02-17,Deniz Yıldızı,İzmir,Deluxe,Acente,4,6,5900.0,35400.0,Evet
+R101142,2024-04-05,2024-04-13,Deniz Yıldızı,Muğla,Aile,Acente,2,8,4990.0,39920.0,Evet
+R101143,2024-02-20,2024-02-26,Kent Suites,Nevşehir,Deluxe,Telefon,5,6,4970.0,29820.0,Hayır
+R101144,2024-04-13,2024-04-22,Çınar Butik,İzmir,Deluxe,Telefon,1,9,2690.0,24210.0,Hayır
+R101145,2024-12-13,2024-12-16,Liman Otel,Muğla,Suit,Telefon,5,3,5790.0,17370.0,Hayır
+R101146,2024-01-13,2024-01-22,Çınar Butik,Muğla,Standart,Mobil Uygulama,3,9,1210.0,10890.0,Hayır
+R101147,2025-02-16,2025-02-19,Yayla Palas,Trabzon,Deluxe,Acente,3,3,2420.0,7260.0,Hayır
+R101148,2024-03-28,2024-03-30,Deniz Yıldızı,Trabzon,Deluxe,Mobil Uygulama,5,2,3430.0,6860.0,Hayır
+R101149,2024-07-26,2024-08-03,Yayla Palas,Muğla,Deluxe,Web Sitesi,2,8,,17120.0,Evet
+R101150,2024-03-28,2024-04-01,Deniz Yıldızı,İzmir,Standart,Telefon,3,4,3160.0,12640.0,Hayır
+R101151,2025-04-06,2025-04-08,Çınar Butik,Nevşehir,Standart,Web Sitesi,1,2,1830.0,3660.0,Hayır
+R101152,2025-02-21,2025-02-25,Liman Otel,Antalya,Aile,Mobil Uygulama,2,4,3810.0,15240.0,Hayır
+R101153,2024-09-15,2024-09-24,Yayla Palas,Nevşehir,Standart,Acente,3,9,1840.0,16560.0,Hayır
+R101154,2024-03-22,2024-03-27,Çınar Butik,Nevşehir,Standart,Acente,2,5,2390.0,11950.0,Evet
+R101155,2024-06-24,2024-06-29,Deniz Yıldızı,Nevşehir,Standart,Acente,1,5,1990.0,9950.0,Hayır
+R101156,2024-03-27,2024-04-05,Çınar Butik,Trabzon,Aile,Mobil Uygulama,3,9,4030.0,36270.0,Hayır
+R101157,2025-06-03,2025-06-06,Yayla Palas,Antalya,Standart,Web Sitesi,3,3,2080.0,6240.0,Hayır
+R101158,2025-03-22,2025-03-26,Çınar Butik,Muğla,Aile,Web Sitesi,1,4,2780.0,11120.0,Evet
+R101159,2025-05-16,2025-05-24,Liman Otel,Antalya,Standart,Acente,5,8,1680.0,13440.0,Hayır
+R101160,2025-05-24,2025-05-30,Yayla Palas,Trabzon,Standart,Mobil Uygulama,2,6,3250.0,19500.0,Hayır
+R101161,2024-01-28,2024-02-03,Kent Suites,İzmir,Aile,Acente,1,6,3370.0,20220.0,Hayır
+R101162,2025-02-10,2025-02-11,Yayla Palas,İzmir,Standart,Mobil Uygulama,2,1,1690.0,1690.0,Hayır
+R101163,2025-05-08,2025-05-10,Deniz Yıldızı,Trabzon,Suit,Mobil Uygulama,5,2,2820.0,5640.0,Hayır
+R101164,2024-07-12,2024-07-16,Yayla Palas,Antalya,Deluxe,Web Sitesi,2,4,2230.0,8920.0,Hayır
+R101165,2024-10-28,2024-11-05,Liman Otel,Antalya,Aile,Web Sitesi,4,8,1970.0,15760.0,Hayır
+R101166,2024-12-22,2024-12-24,Yayla Palas,İzmir,Aile,Telefon,1,2,4630.0,9260.0,Hayır
+R101167,2024-09-17,2024-09-22,Deniz Yıldızı,İzmir,Standart,Web Sitesi,3,5,2170.0,10850.0,Hayır
+R101168,2024-08-11,2024-08-17,Yayla Palas,Trabzon,Deluxe,Mobil Uygulama,2,6,2490.0,14940.0,Evet
+R101169,2025-03-25,2025-03-28,Liman Otel,İzmir,Deluxe,Web Sitesi,3,3,2280.0,6840.0,Evet
+R101170,2024-08-28,2024-08-29,Kent Suites,İzmir,Standart,Mobil Uygulama,4,1,3030.0,3030.0,Hayır
+R101171,2025-03-18,2025-03-19,Liman Otel,Nevşehir,Standart,Telefon,2,1,2720.0,2720.0,Hayır
+R101172,2024-05-01,2024-05-05,Kent Suites,Antalya,Standart,Telefon,4,4,3130.0,12520.0,Hayır
+R101173,2024-08-29,2024-08-30,Liman Otel,Trabzon,Aile,Telefon,1,1,4940.0,4940.0,Evet
+R101174,2025-05-23,2025-05-24,Kent Suites,Antalya,Aile,Mobil Uygulama,5,1,3550.0,3550.0,Hayır
+R101175,2024-10-15,2024-10-20,Yayla Palas,Muğla,Suit,Web Sitesi,2,5,5020.0,25100.0,Evet
+R101176,2024-08-30,2024-08-31,Çınar Butik,Muğla,Standart,Telefon,1,1,1770.0,1770.0,Hayır
+R101177,2025-02-27,2025-03-05,Çınar Butik,Antalya,Deluxe,Web Sitesi,4,6,3270.0,19620.0,Hayır
+R101178,2024-08-23,2024-08-28,Kent Suites,Muğla,Standart,Mobil Uygulama,3,5,1700.0,8500.0,Hayır
+R101179,2025-05-18,2025-05-24,Yayla Palas,Nevşehir,Standart,Web Sitesi,2,6,2210.0,13260.0,Hayır
+R101180,2025-06-02,2025-06-03,Kent Suites,Nevşehir,Deluxe,Acente,2,1,3390.0,3390.0,Hayır
+R101181,2024-01-19,2024-01-25,Çınar Butik,Nevşehir,Standart,Telefon,1,6,3040.0,18240.0,Hayır
+R101182,2024-05-03,2024-05-05,Deniz Yıldızı,Trabzon,Aile,Mobil Uygulama,3,2,3680.0,7360.0,Hayır
+R101183,2024-07-14,2024-07-15,Kent Suites,Muğla,Aile,Acente,5,1,3650.0,3650.0,Hayır
+R101184,2024-02-21,2024-02-25,Liman Otel,İzmir,Deluxe,Telefon,3,4,4140.0,16560.0,Hayır
+R101185,2024-07-24,2024-08-02,Liman Otel,İzmir,Standart,Mobil Uygulama,3,9,2230.0,20070.0,Hayır
+R101186,2024-10-25,2024-11-01,Yayla Palas,Muğla,Standart,Acente,3,7,3220.0,22540.0,Hayır
+R101187,2024-08-25,2024-08-28,Yayla Palas,Nevşehir,Suit,Acente,2,3,6210.0,18630.0,Evet
+R101188,2025-02-18,2025-02-24,Çınar Butik,Trabzon,Standart,Acente,2,6,3090.0,18540.0,Hayır
+R101189,2024-12-31,2025-01-09,Deniz Yıldızı,Trabzon,Aile,Acente,4,9,3450.0,31050.0,Hayır
+R101190,2024-01-16,2024-01-18,Deniz Yıldızı,Muğla,Aile,Mobil Uygulama,1,2,2840.0,5680.0,Hayır
+R101191,2024-12-31,2025-01-01,Kent Suites,Muğla,Aile,Telefon,3,1,3160.0,3160.0,Hayır
+R101192,2024-09-25,2024-09-30,Çınar Butik,İzmir,Standart,Web Sitesi,3,5,2320.0,11600.0,Evet
+R101193,2025-02-17,2025-02-26,Kent Suites,İzmir,Standart,Acente,4,9,1720.0,15480.0,Hayır
+R101194,2025-06-02,2025-06-03,Kent Suites,İzmir,Aile,Mobil Uygulama,4,1,3860.0,3860.0,Hayır
+R101195,2024-02-05,2024-02-07,Çınar Butik,Nevşehir,Aile,Mobil Uygulama,4,2,3730.0,7460.0,Hayır
+R101196,2024-08-31,2024-09-08,Yayla Palas,İzmir,Standart,Acente,2,8,2400.0,19200.0,Hayır
+R101197,2024-03-31,2024-04-05,Çınar Butik,Nevşehir,Standart,Mobil Uygulama,1,5,2480.0,12400.0,Evet
+R101198,2024-10-12,2024-10-15,Deniz Yıldızı,İzmir,Deluxe,Acente,5,3,2520.0,7560.0,Evet
+R101199,2025-01-19,2025-01-24,Çınar Butik,Nevşehir,Aile,Acente,1,5,5030.0,25150.0,Hayır
+R101200,2024-03-01,2024-03-03,Liman Otel,Nevşehir,Standart,Acente,2,2,3150.0,6300.0,Hayır
+R101201,2024-05-11,2024-05-20,Deniz Yıldızı,Nevşehir,Suit,Acente,5,9,4390.0,39510.0,Hayır
+R101202,2024-08-05,2024-08-10,Yayla Palas,Nevşehir,Deluxe,Acente,4,5,1490.0,7450.0,Evet
+R101203,2024-07-05,2024-07-14,Deniz Yıldızı,Nevşehir,Standart,Mobil Uygulama,5,9,2380.0,21420.0,Hayır
+R101204,2024-02-12,2024-02-17,Kent Suites,Muğla,Deluxe,Acente,2,5,4850.0,24250.0,Hayır
+R101205,2025-01-09,2025-01-15,Yayla Palas,Muğla,Aile,Web Sitesi,2,6,5740.0,34440.0,Hayır
+R101206,2025-06-19,2025-06-21,Deniz Yıldızı,Nevşehir,Suit,Acente,5,2,3850.0,7700.0,Hayır
+R101207,2024-11-10,2024-11-17,Çınar Butik,Nevşehir,Suit,Mobil Uygulama,2,7,5410.0,37870.0,Evet
+R101208,2024-07-25,2024-07-30,Yayla Palas,Trabzon,Aile,Acente,5,5,2730.0,13650.0,Hayır
+R101209,2025-02-02,2025-02-03,Kent Suites,Trabzon,Aile,Mobil Uygulama,2,1,2920.0,2920.0,Hayır
+R101210,2024-04-28,2024-05-06,Liman Otel,İzmir,Standart,Mobil Uygulama,2,8,1470.0,11760.0,Hayır
+R101211,2024-11-10,2024-11-12,Deniz Yıldızı,Nevşehir,Aile,Web Sitesi,3,2,5300.0,10600.0,Hayır
+R101212,2024-01-08,2024-01-09,Liman Otel,İzmir,Standart,Mobil Uygulama,5,1,2800.0,2800.0,Evet
+R101213,2025-05-13,2025-05-20,Deniz Yıldızı,İzmir,Aile,Mobil Uygulama,4,7,3200.0,22400.0,Hayır
+R101214,2024-01-23,2024-01-31,Çınar Butik,Antalya,Aile,Acente,2,8,3650.0,29200.0,Hayır
+R101215,2024-02-29,2024-03-04,Yayla Palas,Trabzon,Standart,Acente,5,4,2160.0,8640.0,Hayır
+R101216,2024-08-28,2024-09-05,Yayla Palas,Muğla,Aile,Acente,3,8,4800.0,38400.0,Hayır
+R101217,2024-05-02,2024-05-03,Liman Otel,Trabzon,Standart,Web Sitesi,4,1,3710.0,3710.0,Hayır
+R101218,2024-10-20,2024-10-26,Deniz Yıldızı,Muğla,Standart,Acente,4,6,2760.0,16560.0,Hayır
+R101219,2024-10-02,2024-10-03,Liman Otel,Nevşehir,Deluxe,Telefon,5,1,4310.0,4310.0,Hayır
+R101220,2025-03-21,2025-03-30,Liman Otel,Antalya,Suit,Acente,2,9,,55530.0,Hayır
+R101221,2024-03-04,2024-03-09,Kent Suites,Nevşehir,Aile,Mobil Uygulama,1,5,3430.0,17150.0,Hayır
+R101222,2025-06-18,2025-06-22,Yayla Palas,İzmir,Standart,Mobil Uygulama,3,4,2840.0,11360.0,Hayır
+R101223,2025-04-12,2025-04-14,Çınar Butik,Nevşehir,Suit,Acente,1,2,3390.0,6780.0,Hayır
+R101224,2024-06-17,2024-06-19,Deniz Yıldızı,Nevşehir,Suit,Mobil Uygulama,2,2,4040.0,8080.0,Hayır
+R101225,2024-12-09,2024-12-13,Kent Suites,Muğla,Standart,Acente,5,4,2240.0,8960.0,Hayır
+R101226,2024-11-06,2024-11-09,Çınar Butik,Muğla,Standart,Telefon,5,3,2860.0,8580.0,Hayır
+R101227,2024-06-25,2024-07-03,Yayla Palas,İzmir,Standart,Telefon,1,8,1840.0,14720.0,Hayır
+R101228,2025-06-05,2025-06-14,Çınar Butik,Muğla,Standart,Web Sitesi,5,9,2840.0,25560.0,Hayır
+R101229,2025-01-11,2025-01-13,Liman Otel,Antalya,Aile,Telefon,4,2,3460.0,6920.0,Hayır
+R101230,2024-01-17,2024-01-26,Liman Otel,Muğla,Deluxe,Web Sitesi,5,9,3290.0,29610.0,Hayır
+R101231,2024-03-28,2024-04-06,Yayla Palas,Antalya,Aile,Mobil Uygulama,5,9,3460.0,31140.0,Hayır
+R101232,2025-02-24,2025-02-25,Liman Otel,İzmir,Aile,Mobil Uygulama,2,1,4800.0,4800.0,Hayır
+R101233,2024-05-03,2024-05-08,Kent Suites,İzmir,Standart,Acente,3,5,1550.0,7750.0,Hayır
+R101234,2025-02-07,2025-02-12,Çınar Butik,Nevşehir,Aile,Mobil Uygulama,4,5,3180.0,15900.0,Evet
+R101235,2025-01-13,2025-01-21,Kent Suites,İzmir,Standart,Telefon,1,8,2890.0,23120.0,Hayır
+R101236,2025-03-06,2025-03-10,Yayla Palas,Antalya,Suit,Acente,1,4,4780.0,19120.0,Hayır
+R101237,2024-01-19,2024-01-26,Liman Otel,İzmir,Standart,Telefon,1,7,2060.0,14420.0,Hayır
+R101238,2024-09-23,2024-10-02,Liman Otel,Antalya,Aile,Telefon,3,9,3300.0,29700.0,Hayır
+R101239,2024-05-01,2024-05-03,Yayla Palas,Trabzon,Standart,Mobil Uygulama,2,2,2340.0,4680.0,Evet
+R101240,2024-07-12,2024-07-14,Yayla Palas,İzmir,Deluxe,Acente,2,2,2870.0,5740.0,Hayır
+R101241,2024-08-17,2024-08-20,Kent Suites,Antalya,Aile,Telefon,4,3,3580.0,10740.0,Hayır
+R101242,2024-12-04,2024-12-10,Çınar Butik,Nevşehir,Standart,Web Sitesi,2,6,1170.0,7020.0,Hayır
+R101243,2024-10-29,2024-11-06,Çınar Butik,Nevşehir,Deluxe,Web Sitesi,1,8,3920.0,31360.0,Hayır
+R101244,2024-06-20,2024-06-24,Yayla Palas,Antalya,Standart,Web Sitesi,5,4,2460.0,9840.0,Hayır
+R101245,2024-12-03,2024-12-12,Liman Otel,Trabzon,Standart,Web Sitesi,3,9,3290.0,29610.0,Hayır
+R101246,2025-02-12,2025-02-19,Liman Otel,Muğla,Deluxe,Web Sitesi,4,7,2500.0,17500.0,Evet
+R101247,2024-07-11,2024-07-15,Çınar Butik,Muğla,Deluxe,Web Sitesi,5,4,3040.0,12160.0,Hayır
+R101248,2025-01-16,2025-01-18,Deniz Yıldızı,Antalya,Deluxe,Acente,1,2,,8020.0,Hayır
+R101249,2024-05-26,2024-05-29,Yayla Palas,İzmir,Aile,Telefon,4,3,,12810.0,Evet
+R101250,2024-01-11,2024-01-20,Kent Suites,İzmir,Standart,Mobil Uygulama,3,9,1660.0,14940.0,Hayır
+R101251,2024-09-27,2024-10-02,Yayla Palas,Trabzon,Aile,Acente,3,5,3670.0,18350.0,Hayır
+R101252,2025-04-21,2025-04-30,Liman Otel,Muğla,Aile,Acente,3,9,4410.0,39690.0,Hayır
+R101253,2024-01-15,2024-01-22,Yayla Palas,Nevşehir,Aile,Mobil Uygulama,5,7,3980.0,27860.0,Hayır
+R101254,2025-06-02,2025-06-03,Çınar Butik,Antalya,Deluxe,Telefon,2,1,1930.0,1930.0,Hayır
+R101255,2025-04-19,2025-04-28,Kent Suites,Nevşehir,Standart,Mobil Uygulama,2,9,2370.0,21330.0,Hayır
+R101256,2024-01-01,2024-01-06,Liman Otel,Muğla,Deluxe,Acente,5,5,,16250.0,Hayır
+R101257,2024-06-24,2024-06-28,Deniz Yıldızı,Antalya,Aile,Telefon,5,4,4140.0,16560.0,Hayır
+R101258,2024-10-27,2024-10-30,Yayla Palas,Nevşehir,Standart,Mobil Uygulama,5,3,1130.0,3390.0,Hayır
+R101259,2024-05-21,2024-05-26,Liman Otel,İzmir,Standart,Acente,1,5,2470.0,12350.0,Hayır
+R101260,2024-04-08,2024-04-17,Liman Otel,Antalya,Aile,Web Sitesi,5,9,2000.0,18000.0,Hayır
+R101261,2025-01-23,2025-02-01,Deniz Yıldızı,Antalya,Standart,Telefon,5,9,1990.0,17910.0,Evet
+R101262,2025-04-06,2025-04-15,Çınar Butik,Muğla,Standart,Web Sitesi,2,9,2750.0,24750.0,Hayır
+R101263,2024-12-29,2025-01-03,Deniz Yıldızı,Antalya,Standart,Mobil Uygulama,2,5,3530.0,17650.0,Hayır
+R101264,2024-10-15,2024-10-24,Yayla Palas,İzmir,Suit,Web Sitesi,5,9,5100.0,45900.0,Hayır
+R101265,2025-01-19,2025-01-27,Deniz Yıldızı,Trabzon,Deluxe,Telefon,1,8,1260.0,10080.0,Hayır
+R101266,2025-02-17,2025-02-23,Deniz Yıldızı,Muğla,Standart,Mobil Uygulama,1,6,3040.0,18240.0,Hayır
+R101267,2025-01-25,2025-01-30,Çınar Butik,İzmir,Standart,Mobil Uygulama,2,5,1900.0,9500.0,Hayır
+R101268,2025-04-21,2025-04-25,Kent Suites,Antalya,Aile,Mobil Uygulama,1,4,3020.0,12080.0,Hayır
+R101269,2024-07-03,2024-07-06,Kent Suites,İzmir,Standart,Telefon,2,3,2440.0,7320.0,Hayır
+R101270,2024-10-09,2024-10-16,Çınar Butik,Muğla,Aile,Web Sitesi,1,7,3940.0,27580.0,Hayır
+R101271,2024-05-01,2024-05-07,Kent Suites,Antalya,Aile,Acente,3,6,4890.0,29340.0,Hayır
+R101272,2025-03-26,2025-04-02,Kent Suites,Antalya,Aile,Mobil Uygulama,4,7,5050.0,35350.0,Hayır
+R101273,2024-02-05,2024-02-12,Kent Suites,Antalya,Standart,Acente,4,7,2970.0,20790.0,Hayır
+R101274,2024-03-23,2024-03-26,Çınar Butik,İzmir,Standart,Acente,1,3,2370.0,7110.0,Hayır
+R101275,2025-04-13,2025-04-15,Deniz Yıldızı,Nevşehir,Standart,Web Sitesi,1,2,2870.0,5740.0,Hayır
+R101276,2024-12-22,2024-12-27,Yayla Palas,Trabzon,Standart,Web Sitesi,5,5,3220.0,16100.0,Hayır
+R101277,2025-04-17,2025-04-25,Deniz Yıldızı,İzmir,Aile,Mobil Uygulama,5,8,3550.0,28400.0,Hayır
+R101278,2024-06-16,2024-06-22,Liman Otel,İzmir,Standart,Mobil Uygulama,5,6,3360.0,20160.0,Evet
+R101279,2024-08-16,2024-08-24,Yayla Palas,Antalya,Standart,Acente,3,8,2390.0,19120.0,Hayır
+R101280,2024-12-14,2024-12-22,Çınar Butik,Antalya,Deluxe,Acente,1,8,4520.0,36160.0,Hayır
+R101281,2024-06-01,2024-06-06,Kent Suites,Muğla,Standart,Telefon,1,5,2000.0,10000.0,Evet
+R101282,2025-05-09,2025-05-11,Kent Suites,Muğla,Standart,Web Sitesi,5,2,2290.0,4580.0,Hayır
+R101283,2025-04-02,2025-04-03,Liman Otel,Antalya,Aile,Acente,1,1,3310.0,3310.0,Hayır
+R101284,2025-01-26,2025-01-27,Deniz Yıldızı,Muğla,Standart,Telefon,4,1,2930.0,2930.0,Hayır
+R101285,2024-08-16,2024-08-19,Liman Otel,Nevşehir,Aile,Web Sitesi,4,3,2810.0,8430.0,Hayır
+R101286,2025-02-25,2025-03-03,Liman Otel,Trabzon,Standart,Acente,4,6,2560.0,15360.0,Hayır
+R101287,2025-05-31,2025-06-01,Yayla Palas,Nevşehir,Standart,Mobil Uygulama,3,1,2090.0,2090.0,Evet
+R101288,2024-02-01,2024-02-09,Yayla Palas,Nevşehir,Deluxe,Web Sitesi,3,8,1260.0,10080.0,Hayır
+R101289,2024-07-01,2024-07-09,Deniz Yıldızı,İzmir,Aile,Mobil Uygulama,5,8,2520.0,20160.0,Hayır
+R101290,2025-04-06,2025-04-07,Yayla Palas,Trabzon,Deluxe,Telefon,5,1,3920.0,3920.0,Hayır
+R101291,2025-05-24,2025-05-25,Kent Suites,Muğla,Deluxe,Telefon,5,1,2270.0,2270.0,Hayır
+R101292,2025-06-02,2025-06-07,Çınar Butik,Muğla,Deluxe,Mobil Uygulama,1,5,3820.0,19100.0,Hayır
+R101293,2024-03-28,2024-03-30,Liman Otel,Muğla,Aile,Telefon,2,2,3420.0,6840.0,Hayır
+R101294,2024-09-24,2024-09-27,Liman Otel,Antalya,Standart,Web Sitesi,3,3,3040.0,9120.0,Evet
+R101295,2025-01-20,2025-01-28,Çınar Butik,Nevşehir,Deluxe,Acente,1,8,3630.0,29040.0,Evet
+R101296,2025-05-30,2025-06-01,Çınar Butik,Trabzon,Suit,Acente,1,2,6240.0,12480.0,Hayır
+R101297,2025-05-05,2025-05-14,Liman Otel,Trabzon,Standart,Telefon,4,9,2790.0,25110.0,Hayır
+R101298,2025-01-01,2025-01-06,Liman Otel,Nevşehir,Deluxe,Telefon,4,5,,17950.0,Hayır
+R101299,2025-06-21,2025-06-29,Deniz Yıldızı,Trabzon,Deluxe,Telefon,1,8,3080.0,24640.0,Hayır
+R101300,2024-05-07,2024-05-12,Liman Otel,Antalya,Suit,Mobil Uygulama,2,5,6540.0,32700.0,Hayır
+R101301,2024-06-17,2024-06-21,Kent Suites,İzmir,Standart,Web Sitesi,4,4,2690.0,10760.0,Hayır
+R101302,2025-02-21,2025-03-01,Yayla Palas,Muğla,Standart,Telefon,2,8,3010.0,24080.0,Hayır
+R101303,2024-08-06,2024-08-13,Yayla Palas,Antalya,Standart,Web Sitesi,2,7,2500.0,17500.0,Hayır
+R101304,2025-04-08,2025-04-12,Çınar Butik,Trabzon,Standart,Acente,1,4,,4640.0,Hayır
+R101305,2025-03-16,2025-03-23,Kent Suites,Muğla,Aile,Telefon,4,7,4100.0,28700.0,Hayır
+R101306,2024-11-03,2024-11-06,Deniz Yıldızı,Antalya,Standart,Mobil Uygulama,4,3,2480.0,7440.0,Hayır
+R101307,2024-06-09,2024-06-12,Çınar Butik,Nevşehir,Standart,Acente,1,3,3170.0,9510.0,Hayır
+R101308,2024-10-19,2024-10-21,Yayla Palas,Muğla,Deluxe,Mobil Uygulama,1,2,3600.0,7200.0,Hayır
+R101309,2024-10-16,2024-10-24,Liman Otel,Muğla,Aile,Web Sitesi,1,8,,36320.0,Evet
+R101310,2025-02-17,2025-02-19,Liman Otel,Nevşehir,Standart,Acente,5,2,2150.0,4300.0,Evet
+R101311,2024-01-15,2024-01-17,Çınar Butik,Trabzon,Standart,Web Sitesi,4,2,2140.0,4280.0,Hayır
+R101312,2024-04-10,2024-04-18,Çınar Butik,Muğla,Aile,Acente,3,8,4880.0,39040.0,Hayır
+R101313,2024-09-29,2024-09-30,Kent Suites,Muğla,Suit,Acente,2,1,4910.0,4910.0,Hayır
+R101314,2025-01-21,2025-01-28,Liman Otel,Nevşehir,Aile,Web Sitesi,5,7,1470.0,10290.0,Hayır
+R101315,2025-06-09,2025-06-12,Çınar Butik,Muğla,Deluxe,Telefon,3,3,2940.0,8820.0,Evet
+R101316,2024-03-21,2024-03-25,Deniz Yıldızı,Antalya,Deluxe,Acente,3,4,3460.0,13840.0,Hayır
+R101317,2025-04-02,2025-04-04,Deniz Yıldızı,Trabzon,Standart,Mobil Uygulama,3,2,2190.0,4380.0,Hayır
+R101318,2024-09-21,2024-09-27,Çınar Butik,Muğla,Standart,Telefon,4,6,2010.0,12060.0,Hayır
+R101319,2024-04-23,2024-05-02,Çınar Butik,Muğla,Deluxe,Mobil Uygulama,3,9,2580.0,23220.0,Hayır
+R101320,2024-06-13,2024-06-22,Deniz Yıldızı,Antalya,Standart,Acente,5,9,2870.0,25830.0,Hayır
+R101321,2024-10-09,2024-10-13,Yayla Palas,Trabzon,Deluxe,Acente,4,4,4140.0,16560.0,Hayır
+R101322,2024-11-01,2024-11-02,Yayla Palas,Trabzon,Standart,Mobil Uygulama,5,1,1060.0,1060.0,Hayır
+R101323,2025-04-01,2025-04-10,Deniz Yıldızı,Nevşehir,Standart,Telefon,1,9,2090.0,18810.0,Hayır
+R101324,2024-06-14,2024-06-23,Deniz Yıldızı,Antalya,Standart,Mobil Uygulama,1,9,2940.0,26460.0,Hayır
+R101325,2024-12-23,2024-12-24,Yayla Palas,İzmir,Standart,Acente,1,1,1950.0,1950.0,Hayır
+R101326,2024-01-20,2024-01-26,Liman Otel,Nevşehir,Standart,Telefon,2,6,900.0,5400.0,Hayır
+R101327,2024-01-13,2024-01-15,Çınar Butik,İzmir,Aile,Mobil Uygulama,1,2,1470.0,2940.0,Hayır
+R101328,2025-03-11,2025-03-17,Yayla Palas,Nevşehir,Deluxe,Telefon,4,6,2520.0,15120.0,Hayır
+R101329,2024-07-28,2024-07-29,Deniz Yıldızı,İzmir,Aile,Acente,5,1,2050.0,2050.0,Evet
+R101330,2024-11-06,2024-11-08,Liman Otel,Trabzon,Deluxe,Mobil Uygulama,2,2,1800.0,3600.0,Hayır
+R101331,2024-07-18,2024-07-26,Çınar Butik,Muğla,Aile,Telefon,1,8,3840.0,30720.0,Hayır
+R101332,2024-05-18,2024-05-20,Kent Suites,Antalya,Suit,Web Sitesi,1,2,5760.0,11520.0,Hayır
+R101333,2025-04-10,2025-04-11,Liman Otel,Muğla,Standart,Acente,5,1,2500.0,2500.0,Hayır
+R101334,2025-03-23,2025-03-29,Liman Otel,Nevşehir,Standart,Web Sitesi,1,6,2220.0,13320.0,Hayır
+R101335,2024-05-22,2024-05-31,Yayla Palas,İzmir,Standart,Mobil Uygulama,1,9,2770.0,24930.0,Hayır
+R101336,2025-06-02,2025-06-06,Liman Otel,Muğla,Deluxe,Acente,4,4,4350.0,17400.0,Hayır
+R101337,2024-05-18,2024-05-24,Kent Suites,Muğla,Deluxe,Mobil Uygulama,2,6,1590.0,9540.0,Hayır
+R101338,2025-03-01,2025-03-04,Çınar Butik,Trabzon,Aile,Telefon,4,3,2760.0,8280.0,Hayır
+R101339,2025-03-16,2025-03-21,Deniz Yıldızı,Muğla,Standart,Acente,2,5,990.0,4950.0,Hayır
+R101340,2024-12-01,2024-12-09,Çınar Butik,Trabzon,Deluxe,Mobil Uygulama,5,8,4850.0,38800.0,Evet
+R101341,2025-02-17,2025-02-26,Deniz Yıldızı,Trabzon,Aile,Acente,3,9,3360.0,30240.0,Hayır
+R101342,2024-06-23,2024-07-01,Deniz Yıldızı,Antalya,Standart,Acente,4,8,2560.0,20480.0,Evet
+R101343,2025-03-06,2025-03-09,Liman Otel,Nevşehir,Standart,Mobil Uygulama,5,3,2130.0,6390.0,Evet
+R101344,2024-07-22,2024-07-31,Yayla Palas,Nevşehir,Deluxe,Web Sitesi,3,9,3430.0,30870.0,Hayır
+R101345,2024-08-02,2024-08-06,Çınar Butik,İzmir,Standart,Acente,5,4,2620.0,10480.0,Hayır
+R101346,2025-04-05,2025-04-08,Liman Otel,Muğla,Deluxe,Acente,1,3,3120.0,9360.0,Hayır
+R101347,2025-01-21,2025-01-22,Deniz Yıldızı,İzmir,Standart,Web Sitesi,2,1,2600.0,2600.0,Hayır
+R101348,2024-01-09,2024-01-18,Deniz Yıldızı,İzmir,Deluxe,Acente,2,9,2150.0,19350.0,Hayır
+R101349,2024-11-20,2024-11-25,Liman Otel,Trabzon,Deluxe,Telefon,4,5,2130.0,10650.0,Hayır
+R101350,2024-06-25,2024-07-03,Yayla Palas,Nevşehir,Standart,Web Sitesi,3,8,1830.0,14640.0,Hayır
+R101351,2024-06-10,2024-06-11,Kent Suites,Nevşehir,Deluxe,Web Sitesi,4,1,,4650.0,Hayır
+R101352,2024-11-25,2024-11-29,Yayla Palas,Trabzon,Deluxe,Mobil Uygulama,1,4,3840.0,15360.0,Evet
+R101353,2024-12-03,2024-12-09,Çınar Butik,Muğla,Aile,Mobil Uygulama,4,6,3420.0,20520.0,Hayır
+R101354,2024-10-27,2024-10-31,Kent Suites,Muğla,Standart,Telefon,1,4,2550.0,10200.0,Evet
+R101355,2024-04-29,2024-05-04,Çınar Butik,Trabzon,Aile,Web Sitesi,4,5,4870.0,24350.0,Hayır
+R101356,2024-08-21,2024-08-27,Liman Otel,Trabzon,Standart,Mobil Uygulama,3,6,1810.0,10860.0,Hayır
+R101357,2024-10-17,2024-10-19,Liman Otel,İzmir,Deluxe,Acente,4,2,4130.0,8260.0,Evet
+R101358,2024-05-10,2024-05-18,Deniz Yıldızı,Trabzon,Aile,Web Sitesi,1,8,2310.0,18480.0,Hayır
+R101359,2024-11-29,2024-12-04,Liman Otel,Antalya,Aile,Telefon,4,5,3340.0,16700.0,Hayır
+R101360,2025-01-12,2025-01-19,Liman Otel,Antalya,Standart,Acente,5,7,3090.0,21630.0,Hayır
+R101361,2025-04-10,2025-04-15,Kent Suites,Trabzon,Deluxe,Web Sitesi,4,5,4220.0,21100.0,Hayır
+R101362,2024-04-19,2024-04-27,Yayla Palas,Muğla,Standart,Acente,5,8,2450.0,19600.0,Hayır
+R101363,2024-11-25,2024-12-02,Yayla Palas,Antalya,Standart,Mobil Uygulama,1,7,1790.0,12530.0,Hayır
+R101364,2024-02-05,2024-02-13,Liman Otel,Trabzon,Deluxe,Mobil Uygulama,5,8,4130.0,33040.0,Hayır
+R101365,2025-06-13,2025-06-17,Deniz Yıldızı,Nevşehir,Deluxe,Mobil Uygulama,4,4,2130.0,8520.0,Hayır
+R101366,2025-02-03,2025-02-04,Çınar Butik,Muğla,Suit,Acente,5,1,7560.0,7560.0,Evet
+R101367,2024-09-27,2024-09-28,Kent Suites,Trabzon,Standart,Web Sitesi,2,1,1970.0,1970.0,Hayır
+R101368,2024-03-20,2024-03-23,Kent Suites,Nevşehir,Standart,Mobil Uygulama,2,3,3000.0,9000.0,Hayır
+R101369,2024-03-11,2024-03-17,Yayla Palas,Antalya,Aile,Telefon,1,6,4120.0,24720.0,Hayır
+R101370,2025-05-08,2025-05-16,Deniz Yıldızı,Trabzon,Deluxe,Web Sitesi,2,8,2410.0,19280.0,Hayır
+R101371,2024-02-10,2024-02-14,Liman Otel,Trabzon,Deluxe,Web Sitesi,4,4,3120.0,12480.0,Hayır
+R101372,2024-03-16,2024-03-20,Çınar Butik,Nevşehir,Deluxe,Mobil Uygulama,2,4,4030.0,16120.0,Hayır
+R101373,2025-05-17,2025-05-25,Deniz Yıldızı,Muğla,Aile,Mobil Uygulama,4,8,5200.0,41600.0,Hayır
+R101374,2024-01-03,2024-01-12,Çınar Butik,Muğla,Standart,Acente,4,9,3030.0,27270.0,Hayır
+R101375,2025-02-07,2025-02-16,Çınar Butik,Nevşehir,Deluxe,Telefon,2,9,4740.0,42660.0,Hayır
+R101376,2025-04-21,2025-04-25,Kent Suites,Nevşehir,Aile,Telefon,4,4,3020.0,12080.0,Hayır
+R101377,2024-09-15,2024-09-17,Çınar Butik,Nevşehir,Standart,Web Sitesi,2,2,2710.0,5420.0,Hayır
+R101378,2024-06-16,2024-06-17,Yayla Palas,Trabzon,Suit,Telefon,3,1,4850.0,4850.0,Hayır
+R101379,2024-04-16,2024-04-20,Çınar Butik,Nevşehir,Aile,Telefon,1,4,3930.0,15720.0,Hayır
+R101380,2024-08-08,2024-08-13,Deniz Yıldızı,Nevşehir,Standart,Acente,4,5,3760.0,18800.0,Hayır
+R101381,2025-04-09,2025-04-12,Liman Otel,Antalya,Deluxe,Acente,5,3,1260.0,3780.0,Hayır
+R101382,2024-06-28,2024-07-04,Kent Suites,Antalya,Standart,Acente,4,6,1860.0,11160.0,Hayır
+R101383,2024-05-16,2024-05-24,Yayla Palas,Muğla,Standart,Web Sitesi,5,8,3040.0,24320.0,Hayır
+R101384,2024-09-24,2024-09-28,Deniz Yıldızı,Antalya,Deluxe,Mobil Uygulama,5,4,4350.0,17400.0,Hayır
+R101385,2024-03-30,2024-04-02,Kent Suites,İzmir,Deluxe,Telefon,1,3,3990.0,11970.0,Evet
+R101386,2024-07-06,2024-07-14,Yayla Palas,Antalya,Deluxe,Telefon,2,8,2530.0,20240.0,Hayır
+R101387,2024-11-06,2024-11-08,Çınar Butik,Nevşehir,Aile,Acente,4,2,3190.0,6380.0,Hayır
+R101388,2024-09-23,2024-10-01,Çınar Butik,Muğla,Aile,Acente,2,8,3100.0,24800.0,Hayır
+R101389,2025-05-09,2025-05-16,Yayla Palas,Trabzon,Standart,Acente,1,7,2510.0,17570.0,Hayır
+R101390,2025-01-02,2025-01-05,Çınar Butik,Nevşehir,Aile,Mobil Uygulama,5,3,1820.0,5460.0,Hayır
+R101391,2024-08-26,2024-08-28,Deniz Yıldızı,Trabzon,Standart,Mobil Uygulama,2,2,2950.0,5900.0,Hayır
+R101392,2024-11-16,2024-11-22,Deniz Yıldızı,Trabzon,Suit,Telefon,5,6,5320.0,31920.0,Hayır
+R101393,2025-03-13,2025-03-14,Liman Otel,Antalya,Standart,Acente,3,1,2410.0,2410.0,Hayır
+R101394,2024-05-23,2024-05-29,Liman Otel,Muğla,Standart,Telefon,1,6,3340.0,20040.0,Evet
+R101395,2025-04-08,2025-04-14,Çınar Butik,Nevşehir,Standart,Telefon,3,6,2820.0,16920.0,Evet
+R101396,2024-02-27,2024-02-28,Yayla Palas,Muğla,Standart,Mobil Uygulama,4,1,2830.0,2830.0,Hayır
+R101397,2024-10-26,2024-10-27,Deniz Yıldızı,Antalya,Standart,Acente,5,1,1280.0,1280.0,Hayır
+R101398,2024-07-23,2024-07-31,Deniz Yıldızı,Nevşehir,Standart,Acente,3,8,1960.0,15680.0,Hayır
+R101399,2024-03-21,2024-03-29,Yayla Palas,Trabzon,Deluxe,Acente,3,8,3050.0,24400.0,Hayır
