@@ -378,6 +378,14 @@ def niyet_bul(tokenler: list[Token], eslesmeler: list[Eslesme], rol_ipuclari: li
             adaylar = [a for a in adaylar if a[2] is not Islem.LISTE]
             notlar.append(f"{liste_kaniti[0][3]} gruplamayla birlikte: 'göster' anlamında, işlem değil")
 
+    # "kişi sayılarını listele", "hasta sayısını göster": sayı kelimesi sayımı söyler; 'listele' yalnız 'göster'
+    # demektir, satır listesi değil (karar 2026-12-09)
+    if any(a[0] == P_SAYI_KELIMESI and a[2] is Islem.SAYIM for a in adaylar):
+        liste_fiili = [a for a in adaylar if a[2] is Islem.LISTE and _kok(tokenler[a[1]]) in ("listele", "liste")]
+        if liste_fiili:
+            adaylar = [a for a in adaylar if a not in liste_fiili]
+            notlar.append(f"{liste_fiili[0][3]} sayı kelimesiyle birlikte: 'göster' anlamında, işlem değil")
+
     # 4. İstenen grafik
     grafik = _istenen_grafik(tokenler, len(sayisal_sutunlar) >= 2)
     if grafik is not None:

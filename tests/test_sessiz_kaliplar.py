@@ -30,3 +30,10 @@ def test_birim_araya_girince_filtre_dusmez(kafe, kargo):
     assert [(f.sutun, f.op, f.deger) for f in p.filtreler] == [("tutar (₺)", ">", 300)]
     p = kargo.planla("ağırlığı 5 kg'dan az olan gönderilerin sayısı").plan
     assert [(f.sutun, f.op, f.deger) for f in p.filtreler] == [("agirlik_kg", "<", 5)]
+
+
+def test_sayilarini_listele_sayimdir(kafe):
+    from nlu.schema import Islem
+    p = kafe.planla("şubelere göre sipariş sayılarını listele").plan
+    assert p.islem is Islem.SAYIM and p.boyut == "şube"
+    assert kafe.planla("tutarı 300'den fazla olan siparişleri listele").plan.islem is Islem.LISTE
