@@ -54,7 +54,7 @@ ISLEM_KELIMELERI = {
     "dagilim": (Islem.DAGILIM, 0.9),
     "egilim": (Islem.EGILIM, 0.9), "degisim": (Islem.EGILIM, 0.9), "trend": (Islem.EGILIM, 0.9),
     "seyir": (Islem.EGILIM, 0.9), "gidisat": (Islem.EGILIM, 0.9),
-    "iliski": (Islem.ILISKI, 0.95), "korelasyon": (Islem.ILISKI, 0.95),
+    "iliski": (Islem.ILISKI, 0.95), "korelasyon": (Islem.ILISKI, 0.95), "etki": (Islem.ILISKI, 0.9),
     "liste": (Islem.LISTE, 0.9), "listele": (Islem.LISTE, 0.9),
     "pay": (Islem.TOPLAM, 0.6), "oran": (Islem.TOPLAM, 0.6),
 }
@@ -283,10 +283,12 @@ def niyet_bul(tokenler: list[Token], eslesmeler: list[Eslesme], rol_ipuclari: li
         if r.rol == SAYILAN:
             adaylar.append((P_SAYILAN, r.bas, Islem.SAYIM, f"{r.ifade}: {r.kanit}"))
 
-    # İki ölçü "ile/ve" ile bağlıysa ve başka işlem yoksa ilişki: "satış tutarı ile satış adedi"
+    # İki ölçü "ile" bağlıysa ve başka işlem yoksa ilişki: "satış tutarı ile satış adedi". "ve" ilişki değildir
+    # ("toplam tutar ve bahşiş": iki ölçü; kurallar kurmaz, plana yerleşmeyen ölçü modele gider; karar
+    # 2026-12-09); "ve" ile ilişki ancak "ilişki / korelasyon / etki" kelimesiyle (ISLEM_KELIMELERI).
     for a, b in zip(olculer, olculer[1:]):
         arada = [_kok(x) for x in tokenler[a.bit:b.bas]]
-        if arada in (["ile"], ["ve"]) and a.sutun != b.sutun:
+        if arada == ["ile"] and a.sutun != b.sutun:
             adaylar.append((P_IKI_OLCU, a.bas, Islem.ILISKI, f"iki sayısal sütun: {a.ifade} {arada[0]} {b.ifade}"))
     # "dağılım grafiği" + iki sayısal sütun: serpme grafik, yani ilişki
     for i, t in enumerate(tokenler):

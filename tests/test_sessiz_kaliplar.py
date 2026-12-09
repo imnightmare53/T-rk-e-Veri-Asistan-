@@ -43,3 +43,13 @@ def test_iliski_var_mi_iliskidir():
     from nlu.schema import Islem
     p = _pl("gorulmemis_ayakkabi.csv").planla("Fiyat ile ayakkabı numarası arasında ilişki var mı").plan
     assert (p.islem, p.olcu2, p.olcu) == (Islem.ILISKI, "Fiyat", "Ayakkabı Numarası")   # "A ile B": olcu2 = A
+
+
+def test_a_ve_b_iliski_degil_iki_olcu_modele(kafe):
+    from nlu.kademeli import modele_gider
+    from nlu.schema import Islem
+    s = kafe.planla("Şubelere göre toplam tutar ve bahşiş")
+    assert s.plan.islem is Islem.TOPLAM and modele_gider(s)
+    assert any(u.startswith("Uygulayamadım: 'bahşiş'") for u in s.plan.uyarilar)
+    assert kafe.planla("tutar ve bahşiş arasındaki ilişki").plan.islem is Islem.ILISKI
+    assert _pl("satis.csv").planla("satış adedinin satış tutarına etkisi").plan.islem is Islem.ILISKI
