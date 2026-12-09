@@ -276,3 +276,38 @@ def test_ornek_komutlarin_beklenen_planlari_calisir(satis):
         kayit = json.loads(satir)
         for plan in [kayit["beklenen_plan"], *kayit.get("alternatif_planlar", [])]:
             calistir(satis, AnalizPlani.from_dict(plan))
+
+
+def test_arasi_bitis_gunu_tam_dahil_saatli_sutunda():
+    """Bitiş "2023-03-31" iken 2023-03-31 20:00 kaydı sayılır (karar 2026-12-09)."""
+    import pandas as pd
+    from data.executor import calistir
+    from nlu.schema import AnalizPlani
+    df = pd.DataFrame({"Tarih": pd.to_datetime(["2023-02-28 23:00", "2023-03-01 00:00", "2023-03-31 20:00",
+                                                "2023-04-01 00:00"])})
+    plan = AnalizPlani.from_dict({"islem": "sayim", "olcu": None, "olcu2": None, "boyut": None, "zaman": None,
+                                  "filtreler": [{"sutun": "Tarih", "op": "arasi",
+                                                 "deger": ["2023-03-01", "2023-03-31"]}], "siralama": None})
+    assert calistir(df, plan).deger == 2
+    plan.filtreler[0].deger = ["2023-03-01", "2023-03-31 12:00"]          # saat verilmişse o an sınırdır
+    assert calistir(df, plan).deger == 1
+
+
+def test_bos_grup_tek_bicim_ve_uyari():
+    import numpy as np
+    import pandas as pd
+    from data.executor import BOS_GOSTERIM, calistir
+    from nlu.schema import AnalizPlani
+    df = pd.DataFrame({"Grup": ["A", "B", "C"], "Tutar": pd.array([10.0, 20.0, np.nan], dtype="Float64")})
+
+    def plan(**k):
+        d = {"islem": "toplam", "olcu": "Tutar", "olcu2": None, "boyut": None, "zaman": None, "filtreler": [],
+             "siralama": None}
+        d.update(k)
+        return AnalizPlani.from_dict(d)
+    r = calistir(df, plan(boyut="Grup"))
+    assert r.tablo["Toplam Tutar"].dtype == "float64"                  # <NA> değil NaN: gösterimde BOS_GOSTERIM
+    assert BOS_GOSTERIM in r.tablo.to_string(na_rep=BOS_GOSTERIM) and "<NA>" not in r.tablo.to_string(na_rep=BOS_GOSTERIM)
+    assert any("1 grupta hesaplanacak değer yok" in u and ": C." in u for u in r.uyarilar)
+    r = calistir(df, plan(filtreler=[{"sutun": "Grup", "op": "==", "deger": "C"}]))
+    assert pd.isna(r.deger) and any("Hesaplanacak değer yok" in u for u in r.uyarilar)

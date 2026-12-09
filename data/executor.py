@@ -254,6 +254,9 @@ def _filtre_maskesi(seri: pd.Series, f: Filtre, uyarilar: list[str], ek: dict) -
         return _bool(~seri.isin(deger)) & seri.notna()   # boş değerler "dışında" koşulunu da sağlamaz
     if op == "arasi":
         alt, ust = deger
+        if _tarih(seri) and ust == ust.normalize():
+            # Bitiş yalnız gün ise o gün bütünüyle dahil: "2023-03-31" -> 2023-03-31 23:59:59.999… (saatli sütun)
+            return _bool((seri >= alt) & (seri < ust + pd.Timedelta(days=1)))
         return _bool(seri.between(alt, ust))
     karsilastir = {"==": seri.__eq__, "!=": seri.__ne__, ">": seri.__gt__,
                    ">=": seri.__ge__, "<": seri.__lt__, "<=": seri.__le__}
@@ -268,18 +271,30 @@ def _bool(seri: pd.Series) -> pd.Series:
 # ---------------------------------------------------------------------------
 # 3-5. Hesaplama
 # ---------------------------------------------------------------------------
-def _std_bos_notu(tablo: pd.DataFrame, adlar: list[str], anahtarlar: list[str | None],
-                  uyarilar: list[str]) -> None:
-    """Örneklem standart sapması (n-1) tek kayıtlı grupta tanımsızdır (NaN). Değer boş kalır (grafikte boşluk,
-    tabloda BOS_GOSTERIM); hangi gruplarda olduğu uyarıyla söylenir."""
+def _bos_notu(tablo: pd.DataFrame, adlar: list[str], anahtarlar: list[str | None], islem: Islem,
+              uyarilar: list[str]) -> None:
+    """Boş sonuç değeri (NaN) tabloda ve tek sonuçta aynı biçimde (BOS_GOSTERIM) gösterilir, grafikte boşluktur;
+    hangi gruplarda olduğu uyarıyla söylenir (karar 2026-12-09). Standart sapma (n-1) tek kayıtlı grupta da
+    tanımsızdır; diğer işlemlerde grup ya da dönemde ölçünün hiç değeri yoktur."""
     bos = tablo[tablo[adlar].isna().any(axis=1)]
     if bos.empty:
         return
     sutunlar = [a for a in dict.fromkeys(anahtarlar) if a is not None]
     adlar_ = [" / ".join(str(v) for v in satir) for satir in bos[sutunlar].itertuples(index=False)]
     ornek = ", ".join(adlar_[:5]) + (f" ve {len(adlar_) - 5} grup daha" if len(adlar_) > 5 else "")
-    uyarilar.append(f"Standart sapma en az iki kayıt ister; {len(bos)} grupta ikiden az kayıt olduğu için değer "
-                    f"hesaplanamadı ({BOS_GOSTERIM}): {ornek}.")
+    if islem is Islem.STD_SAPMA:
+        uyarilar.append(f"Standart sapma en az iki kayıt ister; {len(bos)} grupta ikiden az kayıt olduğu için değer "
+                        f"hesaplanamadı ({BOS_GOSTERIM}): {ornek}.")
+    else:
+        uyarilar.append(f"{len(bos)} grupta hesaplanacak değer yok, sonuç boş gösterildi ({BOS_GOSTERIM}): {ornek}.")
+
+
+def _bos_tek(tablo: pd.DataFrame, adlar: list[str]) -> pd.DataFrame:
+    """Boş değerin tek biçimi: Float64 / Int64 sütunlardaki <NA> düz NaN olur (gösterimde BOS_GOSTERIM)."""
+    for ad in adlar:
+        if ad in tablo and tablo[ad].isna().any() and isinstance(tablo[ad].dtype, pd.api.extensions.ExtensionDtype):
+            tablo[ad] = tablo[ad].astype("float64")
+    return tablo
 
 
 def _ozetle(veri: pd.DataFrame, plan: AnalizPlani, uyarilar: list[str]) -> Sonuc:
@@ -332,10 +347,13 @@ def _ozetle(veri: pd.DataFrame, plan: AnalizPlani, uyarilar: list[str]) -> Sonuc
     elif sayim:
         tablo[SAYIM_ADI] = tablo[SAYIM_ADI].astype("Int64")
 
+    tablo = _bos_tek(tablo, adlar)
     if not anahtarlar:
         if islem is Islem.STD_SAPMA and tablo[adlar].isna().any(axis=None):
             uyarilar.append(f"Standart sapma en az iki kayıt ister; {len(veri)} kayıt var, değer hesaplanamadı "
                             f"({BOS_GOSTERIM}).")
+        elif tablo[adlar].isna().any(axis=None):
+            uyarilar.append(f"Hesaplanacak değer yok, sonuç boş gösterildi ({BOS_GOSTERIM}).")
         return Sonuc(tablo, "sayi" if len(adlar) == 1 else "tablo", y=adlar[0])
     tablo = tablo.reset_index()
     if zaman and not dongusel:
@@ -351,8 +369,7 @@ def _ozetle(veri: pd.DataFrame, plan: AnalizPlani, uyarilar: list[str]) -> Sonuc
     else:
         tablo = _tr_sirala(tablo, anahtarlar)
 
-    if islem is Islem.STD_SAPMA:
-        _std_bos_notu(tablo, adlar, [zaman_anahtari or plan.boyut, plan.boyut if zaman else None], uyarilar)
+    _bos_notu(tablo, adlar, [zaman_anahtari or plan.boyut, plan.boyut if zaman else None], islem, uyarilar)
     return Sonuc(
         tablo.reset_index(drop=True), tur,
         x=zaman_anahtari or plan.boyut, y=adlar[0],
