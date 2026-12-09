@@ -37,7 +37,7 @@ from pathlib import Path
 
 from eval.metrics import Ornek, tam_plan_ayni
 from eval.run_experiments import Calistirici, ornekleri_oku
-from eval.taze_klasoru import cikti_denetle
+from eval.taze_klasoru import komut_yolu, sonuc_yolu, cikti_denetle
 from eval.sanal_kullanici import KayitliModel, calistir as sanal_calistir, istem_ozeti, ozet as sanal_ozet
 from nlu.kademeli import KademeAyarlari, KademeliPlanlayici
 from nlu.planner import RED_ESIGI, Ayarlar, Planlayici, PlanSonucu
@@ -382,7 +382,11 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--bugun", type=date.fromisoformat, default=None, help="göreli tarihler için gün")
     p.add_argument("--taze-tur", action="store_true")
     p.add_argument("--kilitli-olcum", action="store_true")
+    p.add_argument("--taban", type=Path, default=None,
+                   help="eski ölçüm klasörü (adı verilirse taze_testler/sonuclar/ altında aranır): kademeli (ana) "
+                        "satırında McNemar; yalnız sayılar yazılır, komut metni yazılmaz")
     a = p.parse_args(argv)
+    a.dosyalar = [komut_yolu(d) for d in a.dosyalar]
     if any("taze" in d.name.lower() for d in a.dosyalar) and not a.taze_tur:
         print("Taze tur dosyası yalnız --taze-tur ile.", file=sys.stderr)
         return 2
@@ -409,8 +413,28 @@ def main(argv: list[str] | None = None) -> int:
     with (a.klasor / "komutlar.jsonl").open("w", encoding="utf-8") as f:
         for k in komutlar:
             f.write(json.dumps(k, ensure_ascii=False) + "\n")
+    if a.taban is not None:
+        taban_metni = taban_karsilastir(sonuc_yolu(a.taban) / "komutlar.jsonl", komutlar)
+        with (a.klasor / "ozet.md").open("a", encoding="utf-8") as f:
+            f.write("\n" + taban_metni + "\n")
+        metin += "\n\n" + taban_metni
     print(metin)
     return 0
+
+
+def taban_karsilastir(eski_yolu: Path, yeni: list[dict], satir: str = "**kademeli (ana)**") -> str:
+    """Eski ölçümle McNemar: (veri, satır) eşlenir; yalnız sayılar döner (taze komut metni yazılmaz)."""
+    from scipy.stats import binomtest
+    eski = {(d["veri"], d["satir"]): d for d in map(json.loads, eski_yolu.read_text(encoding="utf-8").splitlines())
+            if d}
+    ortak = [(eski[(k["veri"], k["satir"])], k) for k in yeni if (k["veri"], k["satir"]) in eski]
+    cikti = [f"## Taban ölçümle karşılaştırma ({satir}; ortak {len(ortak)} komut, yalnız cevaplanmalı)"]
+    for olcut in ("ilk", "ilk2"):
+        ya = sum(y[satir][olcut] and not e[satir][olcut] for e, y in ortak if not y["anlamamali"])
+        ye = sum(e[satir][olcut] and not y[satir][olcut] for e, y in ortak if not y["anlamamali"])
+        p = binomtest(ya, ya + ye, 0.5).pvalue if ya + ye else 1.0
+        cikti.append(f"- {olcut}: yalnız yeni doğru {ya}, yalnız eski doğru {ye}, p={p:.3f}")
+    return "\n".join(cikti)
 
 
 if __name__ == "__main__":

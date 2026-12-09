@@ -58,6 +58,21 @@ def veri_yolu(veri_klasoru: Path, veri: str) -> Path:
     return taze_yolu(veri) or yol
 
 
+def komut_yolu(yol: Path) -> Path:
+    """Komut dosyası yolu: projede yoksa adıyla önce kilitli klasöründe, sonra taze klasöründe aranır."""
+    if yol.exists():
+        return yol
+    aday = KILITLI_KLASORU / yol.name
+    if aday.exists():
+        return aday
+    return taze_yolu(yol.name) or yol
+
+
+def sonuc_yolu(ad: Path) -> Path:
+    """Eski ölçüm klasörü (taban): verilen yol yoksa TAZE_KLASORU/sonuclar/<ad>."""
+    return ad if ad.exists() else SONUC_KLASORU / ad.name
+
+
 def gizli_girdi(yol: Path) -> bool:
     """Taze ya da kilitli girdi: adında "taze" / "kilitli" geçer ya da taze klasöründedir."""
     ad = yol.name.lower()

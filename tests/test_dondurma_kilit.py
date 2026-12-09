@@ -109,3 +109,24 @@ def test_taze_ciktisi_proje_icine_yazilmaz(tmp_path):
                             [tk.KOK / "eval" / "results" / "x"]) is None
     assert taze([str(d), "--taze-tur", "--klasor", str(tk.KOK / "eval" / "results" / "yasak")]) == 2
     assert not (tk.KOK / "eval" / "results" / "yasak").exists()
+
+
+def test_kilitli_ve_sonuc_klasoru_proje_disindan(tmp_path, monkeypatch):
+    import json
+    from eval import taze_klasoru as tk
+    from pathlib import Path
+    from eval.taze_tur import taban_karsilastir
+    monkeypatch.setattr(tk, "TAZE_KLASORU", tmp_path)
+    monkeypatch.setattr(tk, "KILITLI_KLASORU", tmp_path / "kilitli")
+    monkeypatch.setattr(tk, "SONUC_KLASORU", tmp_path / "sonuclar")
+    (tmp_path / "kilitli").mkdir()
+    (tmp_path / "kilitli" / "ornek_kume.jsonl").write_text("", encoding="utf-8")
+    assert tk.komut_yolu(Path("eval/commands/ornek_kume.jsonl")) == tmp_path / "kilitli" / "ornek_kume.jsonl"
+    eski = tmp_path / "sonuclar" / "2026-01-01_taban"
+    eski.mkdir(parents=True)
+    satir = lambda i, d: {"veri": "v.csv", "satir": i, "anlamamali": False,
+                          "**kademeli (ana)**": {"ilk": d, "ilk2": d}}
+    (eski / "komutlar.jsonl").write_text("\n".join(json.dumps(satir(i, i < 2)) for i in range(4)), encoding="utf-8")
+    assert tk.sonuc_yolu(Path("2026-01-01_taban")) == eski
+    metin = taban_karsilastir(eski / "komutlar.jsonl", [satir(i, i < 3) for i in range(4)])
+    assert "ortak 4 komut" in metin and "ilk: yalnız yeni doğru 1, yalnız eski doğru 0" in metin

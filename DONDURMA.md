@@ -116,6 +116,18 @@ sabit `random_state`), `eval/datasets/` (13 veri dosyası), `models/*.npz` (git 
   - Komut satırı aracının sütun anlamlandırma önbelleği zaten proje dışında (`~/.turkce_veri_asistani/`).
   - Projedeki `eval/anlamlandirma/` önbelleğinin 16 dosyası yalnız geliştirme tablolarına ait (anahtar
     karşılaştırmasıyla doğrulandı).
+- **Taşıma tamam (2026-12-09, kullanıcı taşıdı).**
+  - `kilitli.txt`, `kilitli_plan.csv` ve `kilitli_sutunlar.txt` artık `taze_testler\kilitli\` içinde. Git'teki
+    silme commit edildi.
+  - `eval\results\2026-12-08_taze_tur2_yz_once` artık `taze_testler\sonuclar\` içinde.
+  - Bu sonuç klasörü hiçbir commit'e girmedi (`git log --all -- <yol>` boş; `eval/results/` baştan beri
+    `.gitignore`'da). Yalnız yol sorgulandı, içeriğe bakılmadı.
+  - `.gitignore`'a ayrıca `eval/results/*taze*/` ve `eval/results/*kilitli*/` eklendi.
+  - Betikler:
+    - `run_experiments` ve `taze_tur` komut dosyasını projede bulamazsa adıyla önce `kilitli\`, sonra taze
+      klasöründe arar (`komut_yolu`).
+    - `taze_tur --taban <ad>` eski ölçümü `taze_testler\sonuclar\<ad>` içinden okur. Kademeli (ana) satırında
+      McNemar yapar ve yalnız sayı yazar, komut metni yazmaz.
 - **sistem**: yukarıdaki 37 dosya, etiket `dondurma-2026-12-07`. Geliştirme sürdükçe değişir (ör. K3'te
   `sozluk.json`); farkı **yalnız bilgidir**. Eğitim sonrası ölçümden hemen önce `dondurma-2` etiketiyle yeniden
   kilitlenir, LoRA adaptörünün özeti de girer:

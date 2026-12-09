@@ -22,3 +22,6 @@ models/
 eval/commands/taze_*.jsonl
 eval/datasets/taze/
 eval/commands/kilitli*
+# Taze ya da kilitli girdili ölçüm sonuçları (karar 2026-12-09): proje dışında, taze_testler/sonuclar/
+eval/results/*taze*/
+eval/results/*kilitli*/

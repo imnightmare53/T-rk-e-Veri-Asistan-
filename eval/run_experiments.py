@@ -26,7 +26,7 @@ from data.reshape import duzenle
 from eval.metrics import (
     ALANLAR, ILK_K, KomutSonucu, Ornek, Ozet, alanlari_karsilastir, ozetle, tablolar_ayni, tam_plan_ayni,
 )
-from eval.taze_klasoru import cikti_denetle, veri_yolu
+from eval.taze_klasoru import komut_yolu, cikti_denetle, veri_yolu
 from nlu.planner import Ayarlar, Planlayici
 
 KOK = Path(__file__).resolve().parent.parent
@@ -225,6 +225,7 @@ def main(argv: list[str] | None = None) -> int:
         print("Taze tur dosyası yalnız --taze-tur ile ve --hatalar olmadan ölçülür (komutlar ekrana yazılmaz; "
               "ROADMAP 'Taze tur dosyası').", file=sys.stderr)
         return 2
+    a.dosyalar = [komut_yolu(d) for d in a.dosyalar]   # kilitli / taze: proje dışı klasörden adıyla
     kilitli = [d for d in a.dosyalar if "kilitli" in d.name.lower()]
     if kilitli and not a.kilitli_olcum:
         print(f"Kilitli küme ({', '.join(map(str, kilitli))}) yalnız --kilitli-olcum ile ölçülür "
