@@ -1,0 +1,95 @@
+# Analiz planı şeması (2026-12-09)
+
+Kaynak: `nlu/schema.py`. Kurallar, uzun istem (`nlu/yerel_model.py`), eğitim verisi üreteci ve ölçüm aynı
+şemayı ve aynı gelenekleri izler. Örnek tablo: `satis.csv` (Tarih, Bölge, Şehir, Ürün Kategorisi, Satış Adedi,
+Satış Tutarı, Müşteri No). Boş alanlar `null`, filtreler boş liste. `ek_olculer` ve `pay` boşken yazılmaz.
+
+## Alanlar
+
+- **islem**: toplam, ortalama, sayim, min, maks, medyan, std_sapma, dagilim, egilim, liste, iliski.
+- **olcu**: hesaplanan sayısal sütun. sayim'da ve sıralamasız listede null.
+- **olcu2**: yalnız iliski'de, ikinci sayısal sütun (grafikte X ekseni).
+- **ek_olculer**: aynı işlemin uygulandığı diğer ölçüler. Sıralama ilk ölçüye (olcu) göre yapılır.
+- **boyut**: gruplanan kategorik sütun.
+- **zaman**: {sutun, periyot}. Tarih sütununa göre gruplama.
+- **filtreler**: [{sutun, op, deger}]. Değerler tablodaki yazılışıyla.
+- **siralama**: {yon: azalan | artan, n: sayı | null}. Sıralama bir işlem değildir.
+- **pay**: {kosul: [...]}. Sonucu yüzde verir; yalnız sayim ve toplam ile kullanılır.
+- **grafik**: sutun, cizgi, pasta, dagilim, histogram, tablo, sayi. Söylenmezse sistem seçer.
+
+## İşlemler, birer örnek
+
+- **toplam**: "bölgelere göre toplam satış tutarı" → {islem: toplam, olcu: Satış Tutarı, boyut: Bölge}
+- **ortalama**: "ortalama satış adedi" → {islem: ortalama, olcu: Satış Adedi}
+- **sayim**: "Ankara'daki satış sayısı" → {islem: sayim, filtreler: [Şehir == Ankara]}
+- **min**: "en düşük satış tutarı nedir" → {islem: min, olcu: Satış Tutarı}
+- **maks**: "en yüksek satış tutarı nedir" → {islem: maks, olcu: Satış Tutarı}
+- **medyan**: "satış tutarının medyanı" → {islem: medyan, olcu: Satış Tutarı}
+- **std_sapma**: "satış adedinin standart sapması" → {islem: std_sapma, olcu: Satış Adedi}. Örneklem formülü (n-1).
+- **dagilim**: "kategorilerin dağılımı" → {islem: dagilim, boyut: Ürün Kategorisi}
+  - Sayısal sütunda: {islem: dagilim, olcu: Satış Tutarı}.
+- **egilim**: "satış tutarı zaman içinde nasıl değişti" → {islem: egilim, olcu: Satış Tutarı, zaman: {Tarih, ay}}
+- **liste**: "en pahalı 5 satış" → {islem: liste, olcu: Satış Tutarı, siralama: {azalan, 5}}
+- **iliski**: "satış adedi ile satış tutarı arasındaki ilişki" → {islem: iliski, olcu2: Satış Adedi, olcu: Satış Tutarı}
+
+## Diğer alanlar, birer örnek
+
+- **ek_olculer**: "bölgelere göre toplam satış adedi ve satış tutarı" → {islem: toplam, olcu: Satış Adedi,
+  ek_olculer: [Satış Tutarı], boyut: Bölge}
+- **siralama**: "en çok satış yapılan 5 şehir" → {islem: toplam, olcu: Satış Tutarı, boyut: Şehir,
+  siralama: {azalan, 5}}
+- **pay, koşulsuz**: "bölgelerin satıştaki payı" → {islem: toplam, olcu: Satış Tutarı, boyut: Bölge,
+  pay: {kosul: []}}. Her grubun toplamdaki payını verir.
+- **pay, koşullu**: "Ankara'daki satışların oranı" → {islem: sayim, pay: {kosul: [Şehir == Ankara]}}. Pay koşulu
+  sağlayan satırlar, payda bütün satırlardır; filtreler ikisine de uygulanır.
+
+## Filtre op'ları, birer örnek
+
+- `==` "Ankara'daki" → Şehir == Ankara
+- `!=` "Ankara dışındaki" → Şehir != Ankara
+- `>` `>=` `<` `<=` "tutarı 500'den fazla" → Satış Tutarı > 500
+  - "ve üzeri", "en az" → `>=`; "altında" → `<`.
+- `in` "Ankara ve İzmir'deki" → Şehir in [Ankara, İzmir]
+- `not in` "Ankara ve İzmir dışındaki" → Şehir not in [Ankara, İzmir]
+- `arasi` "ocak-mart 2024" → Tarih arasi ["2024-01-01", "2024-03-31"]. İki uç dahil.
+- `yil==` "2024'te" → Tarih yil== 2024
+- `ay==` "mart ayında" → Tarih ay== 3
+- `ay_in` "kış aylarında" → Tarih ay_in [12, 1, 2]
+- `yil_in` "2022 ve 2024'te" → Tarih yil_in [2022, 2024]
+- `son_n_gun` / `son_n_ay` "son 3 ay" → Tarih son_n_ay 3. Verideki son tarihe göre sayılır.
+- `dolu` "işten ayrılan çalışanlar" → AyrilisTarihi dolu
+- `gun_in` "hafta sonu" → Tarih gun_in [6, 7] (1 = Pazartesi … 7 = Pazar)
+- `saat_arasi` "akşam 18'den sonra" → Tarih saat_arasi [18, 23]. Yalnız gerçek saat bilgisi olan tarih
+  sütununda.
+- `icerir` / `icermez` "adında 'Pro' geçen" → Ürün icerir "Pro"
+  - Büyük-küçük harf Türkçe kuralına göre yok sayılır; Türkçe karakterler de fark etmez.
+
+## Periyotlar ve gelenekler
+
+- **Takvim serisi** (varsayılan): gun, hafta, ay, ceyrek, yil. Sonuç 2024-01, 2024-02 … gibi bir zaman
+  çizelgesidir.
+  - Örnek: "aylara göre toplam satış" → zaman: {Tarih, ay}.
+  - "aylık", "aylara göre", "günlük", "günlere göre", "haftalık" hep takvim serisidir.
+- **Döngüsel** (yıllar birleşik, sıralı kategori): ay_adi, haftanin_gunu, saat. Yalnız açık işaretle gelir
+  (`nlu/dongusel.py`):
+  - haftanin_gunu: "haftanın günlerine göre", "hangi gün", "gün adlarına göre"
+  - saat: "saatlere göre", "günün saatleri", "hangi saatte", "saat dilimleri", "saatlik"
+  - ay_adi: "hangi ayda", "ay adlarına göre"
+  - Örnek: "haftanın günlerine göre toplam tutar" → zaman: {sipariş zamanı, haftanin_gunu}
+- İşaretler yalnız gerçek tarih sütunu varken geçerlidir. "Ay No" gibi sayısal ay sütununda "hangi ay" o
+  sütunla gruplamadır (boyut).
+- Tarih sütunu yoksa ve sayısal yıl sütunu varsa: "yıllara göre" boyut o sütundur.
+- İşlem söylenmemişse: fiyat, yaş, puan, maaş, süre gibi yoğun ölçülerde ortalama, diğerlerinde toplam.
+- "En … olan Y" ve "hangi Y en …": Y bir grupsa toplam / ortalama + boyut Y + siralama n = 1. Y satırın
+  kendisiyse liste.
+- "satan / satılan" (fiil) adet sütunudur; "satış", "ciro" tutar sütunudur.
+
+## Eşdeğer yazımlar
+
+Ölçüm, aynı anlamı farklı yazan planları eşit sayar (ön kayıt, DONDURMA.md):
+
+- Tek elemanlı `in` ile `==`, tek elemanlı `not in` ile `!=`.
+- Tek aylı `ay_in` ile `ay==`, tek yıllı `yil_in` ile `yil==`.
+- Listelerde sıra ve tekrar fark etmez.
+
+Üreteç ve kurallar kısa biçimi (`==`, `ay==`) yazar.

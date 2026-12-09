@@ -252,7 +252,7 @@ class Planlayici:
         # yerleştiremezse plan "şu kısmı uygulayamadım" uyarısıyla kısmi cevaptır. Hiçbir kelime sessizce atlanmaz.
         adimlar["tokenler"] = t
         adimlar["yerlesmeyen"] = yerlesmeyenler(t, adimlar, sonuc_plan, self._kimlik_sutunlari(),
-                                                self._zaman_sutunlari())
+                                                self._zaman_sutunlari(), bool(self.tarih_sutunlari))
         icinde = {id(t[i]) for i in kapsananlar(adimlar["yerlesmeyen"])}
         bilinmeyen = [k.yuzey for k in aciklanamayan(t, adimlar, sonuc_plan) if id(k) not in icinde]
         adimlar["aciklanamayan"] = bilinmeyen + [y.ifade for y in adimlar["yerlesmeyen"]]

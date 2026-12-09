@@ -146,7 +146,7 @@ Alanlar:
 - islem: toplam | ortalama | sayim (kayıt sayısı; olcu null) | min | maks | dagilim | egilim (zaman içindeki değişim) | liste (satırları göster) | iliski (iki sayısal sütun arasındaki ilişki: olcu ve olcu2)
 - olcu: hesaplanan sayısal sütun. olcu2 yalnız iliski işleminde.
 - boyut: gruplanan sütun ("bölgelere göre", "her şube için", "hangi şube ...").
-- zaman: tarih sütununa göre gruplama ve periyot (gun|hafta|ay|ceyrek|yil). Yoksa null.
+- zaman: tarih sütununa göre gruplama ve periyot. Takvim serisi: gun|hafta|ay|ceyrek|yil. Döngüsel (yıllar birleşik): ay_adi|haftanin_gunu|saat. Yoksa null.
 - filtreler: koşullar, değerler tablodaki yazılışıyla.
 - siralama: {"yon": "azalan"|"artan", "n": sayı}.
 
@@ -161,7 +161,7 @@ Kurallar (bu tablonun etiketleme kuralları; uy):
 8. İşlem söylenmemişse: fiyat, yaş, puan, maaş, süre gibi ölçülerde ortalama, diğerlerinde toplam.
 9. Tarih: "2023'te" tarih sütununda yil== 2023; "mart ayında" ay== 3; birden çok yıl yil_in, birden çok ay ay_in; "ocak-mart 2024" arasi ["2024-01-01","2024-03-31"]; "son 3 ay" son_n_ay 3; "2020'den sonra" >= "2021-01-01".
 10. Tarih sütunu yoksa ve sayısal bir yıl sütunu varsa: "yıllara göre" boyut o sütun; yıl filtresi o sütunda yil==, ay filtresi ay sütununda ==.
-11. "aylık", "yıllara göre" (tarih sütunu varsa): zaman alanı, boyut değil.
+11. "aylık", "yıllara göre" (tarih sütunu varsa): zaman alanı, boyut değil. "aylara göre", "aylık", "günlük", "haftalık" takvim serisidir (ay, gun, hafta). Döngüsel periyot yalnız açık işaretle: "haftanın günlerine göre", "hangi gün" haftanin_gunu; "saatlere göre", "günün saatleri", "hangi saatte" saat; "hangi ayda", "ay adlarına göre" ay_adi.
 12. Eşik: "üzeri / fazla / geçen" >, "ve üzeri / en az" >=, "altında / az" <. İşlem söylenmemiş, gruplama yok ve eşik varsa: islem liste, olcu null.
 13. "X dışındaki / hariç": != (birden çoksa not in). "İstanbul ve Ankara'daki": in.
 14. Sıralamasız listede olcu null.

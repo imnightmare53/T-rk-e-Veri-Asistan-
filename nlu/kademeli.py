@@ -170,7 +170,7 @@ class KademeliPlanlayici:
             return kural
         if kural.adimlar.get("yerlesmeyen") and not yerlesmeyenler(
                 kural.adimlar["tokenler"], kural.adimlar, plan, self.pl._kimlik_sutunlari(),
-                self.pl._zaman_sutunlari()):
+                self.pl._zaman_sutunlari(), bool(self.pl.tarih_sutunlari)):
             # Kurallar tanıdığı bir parçayı plana koyamadı, model koydu (karar 2026-12-09): modelin planı ilk,
             # kuralların eksik planı (uyarısıyla) seçenek
             kural.adimlar["kademe"] = Kademe("model_ilk", "", cevap)

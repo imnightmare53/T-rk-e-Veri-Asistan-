@@ -39,6 +39,7 @@ GUNLER = ("pazartesi", "sali", "carsamba", "persembe", "cuma", "cumartesi", "paz
 GUN_KELIMESI = re.compile(rf"^({'|'.join(GUNLER)})(lari|leri|i|si|u|nun|nin|in|un|ya|ye|e|a|da|de|ta|te)?$")
 SAAT_KELIMESI = re.compile(r"^saat(ler|lere|lerde|lerine|e|te|i|in)?$")
 DONGUSEL_FILTRE = {"gun_in", "saat_arasi"}
+DONGUSEL_ADI = {Periyot.HAFTANIN_GUNU: "haftanın günü", Periyot.SAAT: "günün saati", Periyot.AY_ADI: "ay adı"}
 GUCLU_KANITLAR = {TAM_AD, DEGER_ESLESMESI, ESANLAMLI, DEGER_SUTUN, BAS}
 # Açık işlem kelimeleri: söylenen işlem plandaki işlem değilse kelime yerleşmemiştir. Sayım, "en çok" gibi
 # sıralama sözleri ve grafik sözleri girmez (onlar başka alanlara yerleşir ya da etiket kuralı işlemi değiştirir).
@@ -77,7 +78,8 @@ def _ifade(tokenler: list[Token], bas: int, bit: int) -> str:
 
 
 def yerlesmeyenler(tokenler: list[Token], adimlar: dict[str, Any], plan: AnalizPlani | None,
-                   kimlik_sutunlari: Iterable[str] = (), zaman_sutunlari: Iterable[str] = ()) -> list[Yerlesmeyen]:
+                   kimlik_sutunlari: Iterable[str] = (), zaman_sutunlari: Iterable[str] = (),
+                   tarih_var: bool = False) -> list[Yerlesmeyen]:
     """Kuralların tanıdığı ama plana girmeyen parçalar (komuttaki sırayla). zaman_sutunlari: tarih sütunları ve
     zaman rolündeki sayısal / kategorik sütunlar (Yıl, Ay)."""
     if plan is None:
@@ -107,6 +109,13 @@ def yerlesmeyenler(tokenler: list[Token], adimlar: dict[str, Any], plan: AnalizP
         kapali |= set(range(z.bas, z.bit))
         if not _zaman_var(plan, zaman):
             sonuc.append(Yerlesmeyen(z.bas, z.bit, _ifade(tokenler, z.bas, z.bit), "zaman ifadesi plana girmedi"))
+    if tarih_var:                                    # döngüsel zaman yalnız açık işaretle (nlu/dongusel.py)
+        from nlu.dongusel import isaretler
+        for d in isaretler(tokenler):
+            if plan.zaman is None or plan.zaman.periyot is not d.periyot:
+                sonuc.append(Yerlesmeyen(d.bas, d.bit, _ifade(tokenler, d.bas, d.bit),
+                                         f"döngüsel zaman ({DONGUSEL_ADI[d.periyot]}) plana girmedi"))
+                kapali |= set(range(d.bas, d.bit))
     for i, t in enumerate(tokenler):
         if i in kapali or t.tur not in (KELIME, ISLEV):      # "yüzde" işlev kelimesi olarak etiketlenir
             continue
