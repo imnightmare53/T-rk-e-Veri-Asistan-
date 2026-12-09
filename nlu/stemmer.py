@@ -365,6 +365,13 @@ def _sinirli_cozumle(kelime: str, sinir: int, sozluk: Container[str]) -> list[Co
         for govde, ekler, _ in _ayir(kok + ek_kismi, 8, None, False, (), True, kosulsuz=True)
         if govde == kok
     ]
+    if not sonuc and not any(h in "aeıioöuü" for h in kok):
+        # Ünlüsüz kısaltma ("TL'den", "kg'dan", "km'ye"): ünlü uyumu ekin kendisinden okunur; okunuştaki ünlü
+        # (te-le, ka-ge) yazılmadığı için kök iki ünlüyle denenir ve ekler alınır (karar 2026-12-09)
+        for unlu in "ea":
+            sonuc += [Cozumleme(kok, ekler, kaynak)
+                      for govde, ekler, _ in _ayir(kok + unlu + ek_kismi, 8, None, False, (), True, kosulsuz=True)
+                      if govde == kok + unlu]
     if not sonuc:
         return [Cozumleme(kok, (Ek("bilinmiyor", ek_kismi),), kaynak)]
     return sorted(set(sonuc), key=lambda c: len(c.ekler))

@@ -1,0 +1,32 @@
+"""Kalan sessiz hataların genel dil kalıpları (karar 2026-12-09). Veri setine özel kelime yok."""
+from pathlib import Path
+
+import pytest
+
+from data.loader import yukle
+from data.profiler import profille
+from data.reshape import duzenle
+from nlu.planner import Ayarlar, Planlayici
+
+KOK = Path(__file__).resolve().parent.parent
+
+
+def _pl(ad):
+    return Planlayici(profille(duzenle(yukle(KOK / "eval" / "datasets" / ad).df).df), Ayarlar(anlam=False))
+
+
+@pytest.fixture(scope="module")
+def kafe():
+    return _pl("gorulmemis_kafe.csv")
+
+
+@pytest.fixture(scope="module")
+def kargo():
+    return _pl("gorulmemis_kargo.csv")
+
+
+def test_birim_araya_girince_filtre_dusmez(kafe, kargo):
+    p = kafe.planla("Tutarı 300 TL'den fazla olan siparişleri listele").plan
+    assert [(f.sutun, f.op, f.deger) for f in p.filtreler] == [("tutar (₺)", ">", 300)]
+    p = kargo.planla("ağırlığı 5 kg'dan az olan gönderilerin sayısı").plan
+    assert [(f.sutun, f.op, f.deger) for f in p.filtreler] == [("agirlik_kg", "<", 5)]
