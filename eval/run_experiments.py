@@ -26,6 +26,7 @@ from data.reshape import duzenle
 from eval.metrics import (
     ALANLAR, ILK_K, KomutSonucu, Ornek, Ozet, alanlari_karsilastir, ozetle, tablolar_ayni, tam_plan_ayni,
 )
+from eval.taze_klasoru import veri_yolu
 from nlu.planner import Ayarlar, Planlayici
 
 KOK = Path(__file__).resolve().parent.parent
@@ -53,7 +54,7 @@ class Calistirici:
 
     def planlayici(self, veri: str) -> Planlayici:
         if veri not in self._planlayicilar:
-            df = duzenle(yukle(VERI_KLASORU / veri).df).df
+            df = duzenle(yukle(veri_yolu(VERI_KLASORU, veri)).df).df
             if self.b1:  # B1: anahtar kelime baseline'ı, aynı arayüz (.profil, .planla)
                 from eval.baselines.b1 import B1Planlayici
                 self._planlayicilar[veri] = B1Planlayici(profille(df))

@@ -1,6 +1,7 @@
 """Kilitli dosyaları doğrular (DONDURMA.md, eval/dondurma.json). İki grup ayrı raporlanır (karar 2026-12-09):
 
-    taze    taze tur komut ve veri dosyaları (eval/commands/taze_*.jsonl, eval/datasets/taze/*). İçeriklerine
+    taze    taze tur komut ve veri dosyaları: proje DIŞINDA, ~/taze_testler/ (eval/taze_klasoru.py; karar 2026-12-09,
+            önce eval/commands/taze_*.jsonl ve eval/datasets/taze/ altındaydı, özetler aynı kaldı). İçeriklerine
             bakılmadan, yazıldıkları gün eklenir ve HİÇ değişmez: farklı ya da eksik dosya HATADIR (çıkış kodu 1).
             Eğitim öncesi ve sonrası ölçümün aynı dosyayla yapıldığının kanıtıdır.
     sistem  donan sürümün dosyaları (resources/, işlem eğitim dosyası, geliştirme verisi, models/*.npz, gguf'lar,
@@ -24,6 +25,9 @@ import subprocess
 import sys
 from pathlib import Path
 
+from eval.taze_klasoru import TAZE_KLASORU, TAZE_ONEKI
+from eval.taze_klasoru import taze_dosyalari as _klasordeki_taze
+
 KOK = Path(__file__).resolve().parent.parent
 KAYIT = KOK / "eval" / "dondurma.json"
 YEREL = Path(os.environ.get("TVA_YEREL_MODELLER", Path.home() / "yerel_modeller"))
@@ -40,6 +44,8 @@ def ozet(yol: Path) -> str:
 
 def yol_coz(ad: str) -> Path:
     """Kayıttaki ad -> dosya yolu ("~/yerel_modeller/..." git dışı model dizinidir)."""
+    if ad.startswith(TAZE_ONEKI):
+        return _klasordeki_taze().get(ad, TAZE_KLASORU / ad[len(TAZE_ONEKI):])
     return YEREL / ad[len(YEREL_ONEKI):] if ad.startswith(YEREL_ONEKI) else KOK / ad
 
 
@@ -51,12 +57,17 @@ def kayit_adi(yol: Path) -> str:
         return yol.relative_to(KOK).as_posix()
 
 
-def taze_dosyalari() -> dict[str, Path]:
+def proje_icindeki_taze() -> dict[str, Path]:
+    """Proje içinde kalmış taze dosyalar (eski yer): olmamalı, raporda uyarılır."""
     sonuc = {f"eval/commands/{p.name}": p for p in sorted((KOK / "eval" / "commands").glob("taze_*.jsonl"))}
     for p in sorted((KOK / "eval" / "datasets" / "taze").glob("*")):
         if p.is_file():
             sonuc[f"eval/datasets/taze/{p.name}"] = p
     return sonuc
+
+
+def taze_dosyalari() -> dict[str, Path]:
+    return _klasordeki_taze()
 
 
 def sistem_dosyalari() -> dict[str, Path]:
@@ -95,6 +106,8 @@ def dogrula(kayit: dict) -> tuple[int, list[str]]:
                      else f"  UYARI    KİLİTSİZ {ad} (python -m eval.dondurma_dogrula --taze-ekle)")
     rapor.append("  tamam: taze dosyalar kilitli hâlleriyle aynı" if not hata
                  else f"  {hata} taze dosya değişmiş ya da eksik: ölçüm bu dosyalarla karşılaştırılamaz")
+    rapor += [f"  UYARI    PROJE İÇİNDE {ad} (taze dosyalar {TAZE_KLASORU} altında durmalı)"
+              for ad in proje_icindeki_taze()]
 
     sistem = kayit.get("sistem", {})
     dosyalar = sistem.get("dosyalar", {})

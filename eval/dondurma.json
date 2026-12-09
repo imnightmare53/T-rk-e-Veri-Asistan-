@@ -1,7 +1,11 @@
 {
  "taze": {
-  "eval/commands/taze_tur2_yz.jsonl": "bd7c81694f562653282a1c6d3a96d12ce5f2b55bf50f08d47f3eddd97dd02ea3",
-  "eval/datasets/taze/sarj_istasyonlari.csv": "a7bfb49fc0419d0527542fd54215ab37aaff3465c7fd72fc295bfd18d8889283"
+  "~/taze_testler/taze_tur2_yz.jsonl": "bd7c81694f562653282a1c6d3a96d12ce5f2b55bf50f08d47f3eddd97dd02ea3",
+  "~/taze_testler/sarj_istasyonlari.csv": "a7bfb49fc0419d0527542fd54215ab37aaff3465c7fd72fc295bfd18d8889283",
+  "~/taze_testler/taze_tur3.jsonl": "8d4336285d102397c8a3ff0ed5fd245af0543650fd885de96c8e46814e606dbc",
+  "~/taze_testler/izbb-hava-kalitesi-olcum-degerleri.csv": "42d0fd7ef94fe60b5e578ae564d6ad652d66388e69c279546964ff10fc3e0d1f",
+  "~/taze_testler/izbb-kultursanat-etkinlikleri.csv": "d714438f9c5124bf18950519f8d1368650c06258fd0069136bea32f95bf852de",
+  "~/taze_testler/izbb-sebzemeyve-hal-fiyatlari.csv": "28040bedd31df0c89d3eab9571038a116631a6c7c5a202ce55fd40ef4d8fbf33"
  },
  "sistem": {
   "etiket": "dondurma-2026-12-07",

@@ -63,3 +63,35 @@ def test_adaptor_kayit_adi(tmp_path, monkeypatch):
     adaptor.write_bytes(b"x")
     ad = dd.kayit_adi(adaptor)
     assert ad == "~/yerel_modeller/egitim/tam/adaptor.gguf" and dd.yol_coz(ad) == adaptor
+
+
+def test_taze_klasoru_ad_ile_bulunur(tmp_path, monkeypatch):
+    """Taze dosyalar proje dışındadır (karar 2026-12-09): kayıt adı ~/taze_testler/<ad>, veri adıyla bulunur."""
+    from eval import taze_klasoru as tk
+    (tmp_path / "alt").mkdir()
+    veri = tmp_path / "alt" / "x_taze_veri.csv"
+    veri.write_text("a\n1\n", encoding="utf-8")
+    komut = tmp_path / "taze_tur9.jsonl"
+    komut.write_text("{}\n", encoding="utf-8")
+    monkeypatch.setattr(tk, "TAZE_KLASORU", tmp_path)
+    assert tk.taze_dosyalari() == {"~/taze_testler/taze_tur9.jsonl": komut,
+                                   "~/taze_testler/x_taze_veri.csv": veri}
+    assert tk.veri_yolu(tmp_path / "yok", "taze/x_taze_veri.csv") == veri
+    monkeypatch.setattr(dd, "_klasordeki_taze", tk.taze_dosyalari)
+    assert dd.yol_coz("~/taze_testler/x_taze_veri.csv") == veri
+
+
+def test_taze_klasoru_ad_ile_bulunur(tmp_path, monkeypatch):
+    """Taze dosyalar proje dışındadır (karar 2026-12-09): kayıt adı ~/taze_testler/<ad>, veri adıyla bulunur."""
+    from eval import taze_klasoru as tk
+    (tmp_path / "alt").mkdir()
+    veri = tmp_path / "alt" / "x_taze_veri.csv"
+    veri.write_text("a\n1\n", encoding="utf-8")
+    komut = tmp_path / "taze_tur9.jsonl"
+    komut.write_text("{}\n", encoding="utf-8")
+    monkeypatch.setattr(tk, "TAZE_KLASORU", tmp_path)
+    assert tk.taze_dosyalari() == {"~/taze_testler/taze_tur9.jsonl": komut,
+                                   "~/taze_testler/x_taze_veri.csv": veri}
+    assert tk.veri_yolu(tmp_path / "yok", "taze/x_taze_veri.csv") == veri
+    monkeypatch.setattr(dd, "_klasordeki_taze", tk.taze_dosyalari)
+    assert dd.yol_coz("~/taze_testler/x_taze_veri.csv") == veri

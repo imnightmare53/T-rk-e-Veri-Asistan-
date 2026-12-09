@@ -52,10 +52,26 @@ sozluk.json, ...), `eval/egitim/islem_egitim.jsonl` (işlem sınıflandırıcıs
 sabit `random_state`), `eval/datasets/` (13 veri dosyası), `models/*.npz` (git dışı), iki gguf (git dışı).
 
 **İki grup (karar 2026-12-09).** `eval/dondurma.json` iki gruptur, doğrulayıcı ikisini ayrı raporlar:
-- **taze**: `eval/commands/taze_*.jsonl` ve `eval/datasets/taze/*` (şimdi `taze_tur2_yz.jsonl`,
-  `sarj_istasyonlari.csv`). İçeriklerine bakılmadan, yazıldıkları gün eklenir (`--taze-ekle`; kayıtlılar yeniden
-  yazılmaz) ve **hiç değişmez**: farklı ya da eksik taze dosya **hatadır** (çıkış kodu 1). Eğitim öncesi
-  (2026-12-08) ve sonrası ölçümün aynı dosyayla yapıldığının kanıtı budur.
+- **taze**: proje DIŞINDA, `C:\Users\Tunahan\taze_testler\` (`eval/taze_klasoru.py`, ortam değişkeni
+  `TAZE_KLASORU`; klasör içi düzen serbest, dosyalar adıyla bulunur). Şimdi 6 dosya: `taze_tur2_yz.jsonl`,
+  `sarj_istasyonlari.csv`, `taze_tur3.jsonl`, `izbb-hava-kalitesi-olcum-degerleri.csv`,
+  `izbb-kultursanat-etkinlikleri.csv`, `izbb-sebzemeyve-hal-fiyatlari.csv`. İçeriklerine bakılmadan, yazıldıkları
+  gün eklenir (`--taze-ekle`; kayıtlılar yeniden yazılmaz) ve **hiç değişmez**: farklı ya da eksik taze dosya
+  **hatadır** (çıkış kodu 1). Eğitim öncesi (2026-12-08) ve sonrası ölçümün aynı dosyayla yapıldığının kanıtı budur.
+  Proje içinde (eski yer: `eval/commands/taze_*.jsonl`, `eval/datasets/taze/`) kalan taze dosya uyarılır.
+- **Taşıma (2026-12-09).** Taze dosyalar proje içindeyken kilitlendi (taze_tur3 ve üç İzmir CSV'si bu gün,
+  `--taze-ekle`), sonra kullanıcı onları `taze_testler/` altına taşıdı. Kayıt adları `eval/...` yerine
+  `~/taze_testler/<ad>` oldu; **özetler aynen korundu** (dosya içeriği değişmedi). Ölçüm betikleri
+  (`run_experiments`, `taze_tur`) proje içinde bulamadıkları veri dosyasını bu klasörde adıyla arar.
+- **Dil etiketi** açıkça yazılır (`eval/taze_diller.json`; sezgisel `veri_dili` yalnız etiketsiz dosyada):
+  dört taze veri dosyasının dördü de **Türkçe sütunlu**.
+- **Görülmedi kaydı (2026-12-09).** Kullanıcı `taze_tur3.jsonl`'i düzenlerken ekranında "Updated
+  eval\commands\taze_tur3.jsonl +11 -11" ve dosyanın satırları göründü. Oturum kaydı, içerik açılmadan, betikle
+  tarandı (yalnız sayılar yazdırıldı). Bu fark iki kez kaydedilmiş (dosya oluşturulurken 69, düzenlenirken 56
+  satır), ikisinde de yalnız arayüzün kullanıcıya gösterdiği alana; **modelin bağlamına giren metinde bu
+  satırlardan hiçbiri yok (0/69, 0/56)**. Son üç oturumda `taze_tur2_yz.jsonl` ve İzmir CSV'leri için fark kaydı
+  yok; `sarj_istasyonlari.csv` için de yok. (`dogrula_planlar.py` farkındaki 2 eşleşme `from pathlib import Path`
+  gibi genel kod satırları.) Sonuç: taze tur 3'ün hiçbir satırı görülmedi.
 - **sistem**: yukarıdaki 37 dosya, etiket `dondurma-2026-12-07`. Geliştirme sürdükçe değişir (ör. K3'te
   `sozluk.json`); farkı **yalnız bilgidir**. Eğitim sonrası ölçümden hemen önce `dondurma-2` etiketiyle yeniden
   kilitlenir, LoRA adaptörünün özeti de girer:

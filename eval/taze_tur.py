@@ -42,6 +42,7 @@ from nlu.kademeli import KademeAyarlari, KademeliPlanlayici
 from nlu.planner import RED_ESIGI, Ayarlar, Planlayici, PlanSonucu
 from nlu.schema import AnalizPlani
 
+DILLER = Path(__file__).resolve().parent / "taze_diller.json"   # taze veri dosyalarının açık dil etiketi
 ESIKLER = [None, 0, 1, 2, 3, 4, 5]
 DENETIMLER = {                         # birikimli: kapalı -> hepsi açık
     "denetimler kapalı": KademeAyarlari(tablo_ayni=False, gecerlilik=False, toplanabilirlik=False, hal_eki=False),
@@ -267,10 +268,11 @@ def anlamlandirma_uret(veriler: list[str]) -> None:
     from data.profiler import profille
     from data.reshape import duzenle
     from eval.run_experiments import ANLAMLANDIRMA_KLASORU, VERI_KLASORU
+    from eval.taze_klasoru import veri_yolu
     from nlu.anlamlandirma import anlamlandir
     from nlu.yerel_model import YerelModel
     for i, veri in enumerate(veriler, 1):
-        profil = profille(duzenle(yukle(VERI_KLASORU / veri).df).df)
+        profil = profille(duzenle(yukle(veri_yolu(VERI_KLASORU, veri)).df).df)
         s = anlamlandir(profil, model=YerelModel(zaman_asimi=300), klasor=ANLAMLANDIRMA_KLASORU)
         print(f"0/4 sütun anlamlandırma: veri {i}/{len(veriler)}: {s.durum}, {len(s.hatalar)} denetim notu",
               file=sys.stderr, flush=True)
@@ -331,7 +333,7 @@ def hesapla(ornekler: list[Ornek], kayit: dict, bugun: date,
            "doğru seçeneği seçtiğini varsayar.", "",
            "## Ana satırlar", satir_tablosu({k: metrikler(ornekler, v) for k, v in s.items()}), ""]
     diller = diller or {}
-    dil = {v: diller.get(v) or veri_dili(c.planlayici(v).profil) + " (sezgisel)" for v in {x.veri for x in ornekler}}
+    dil = {v: diller.get(v) or diller.get(Path(v).name) or veri_dili(c.planlayici(v).profil) + " (sezgisel)" for v in {x.veri for x in ornekler}}
     for d in sorted(set(dil.values())):
         idx = [i for i, x in enumerate(ornekler) if dil[x.veri] == d]
         alt = [ornekler[i] for i in idx]
@@ -394,8 +396,10 @@ def main(argv: list[str] | None = None) -> int:
     kayit_yolu = a.klasor / "model_kaydi.jsonl"
     if a.calistir:
         calistir_asamasi(ornekler, kayit_yolu, bugun)
+    diller = json.loads(DILLER.read_text(encoding="utf-8"))   # açık dil etiketleri (dosya adı -> etiket)
     dil_yolu = a.dosyalar[0].with_name(a.dosyalar[0].stem + "_dil.json")   # {"veri": "Türkçe sütunlu" | ...}
-    diller = json.loads(dil_yolu.read_text(encoding="utf-8")) if dil_yolu.exists() else None
+    if dil_yolu.exists():
+        diller |= json.loads(dil_yolu.read_text(encoding="utf-8"))
     metin, komutlar = hesapla(ornekler, kaydi_oku(kayit_yolu), bugun, diller)
     (a.klasor / "ozet.md").write_text(metin + "\n", encoding="utf-8")
     with (a.klasor / "komutlar.jsonl").open("w", encoding="utf-8") as f:
