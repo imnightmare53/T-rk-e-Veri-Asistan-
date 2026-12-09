@@ -25,6 +25,9 @@ from datetime import date
 from typing import TYPE_CHECKING, Any
 
 from nlu.aciklama import aciklanamayan
+from nlu.iki_istek import UYARI as IKI_ISTEK_UYARISI
+from nlu.iki_istek import metni_bol as iki_istek_bol
+from nlu.iki_istek import sinir as iki_istek_siniri
 from nlu.yerlesme import kapsananlar, uyari_metni, yerlesmeyenler
 from nlu.case_roles import (
     BOYUT, DEGER_FILTRESI, KARSILASTIRMA, OLCU, PERIYOT_ROLU, ZAMAN_FILTRESI, RolIpucu,
@@ -101,6 +104,7 @@ class Ayarlar:
                                       # önceden ilan edilmiş ablasyon (DONDURMA.md)
     ingilizce_sozluk: bool = True     # resources/ingilizce.json: İngilizce sütun adlarının Türkçesi (D4)
     sutun_anlamlandirma: bool = True  # Ö1 (nlu/anlamlandirma.py): modelin verdiği Türkçe karşılıklar (verilirse)
+    iki_istek_korumasi: bool = True   # nlu/iki_istek.py: "… göster ve … listele" ikinci istek ilk plana karışmaz
     kapsam_denetimi: bool = True      # nlu/kapsam.py: veri değiştirme ve tahmin istekleri; bilinmeyen özel ad (D6)
     siniflandirici: bool = True       # nlu/siniflandirici.py: kural işlem bulamazsa öğrenilmiş tahmin (melez yol)
     yalniz_siniflandirici: bool = False  # B3: işlemi her zaman sınıflandırıcı belirler
@@ -199,6 +203,10 @@ class Planlayici:
             kalip = icerme_kapsanan(icermeler)
             es = [e for e in es if kalip.isdisjoint(range(e.bas, e.bit))]
             zs = [z for z in zs if kalip.isdisjoint(range(z.bas, z.bit))]
+        # İki ayrı istek (karar 2026-12-09): ilk plan yalnız "ve"den önceki kısımdan, ikincisi uyarıyla bildirilir
+        if self.ayarlar.iki_istek_korumasi and (i := iki_istek_siniri(t, es, set(self.olculer))) is not None:
+            if (parcalar := iki_istek_bol(komut, t, i)) is not None:
+                return self._iki_istek(*parcalar)
         ad_filtreleri: list[Filtre] = []
         ad_uyarilari: list[str] = []
         if self.ayarlar.kapsam_denetimi:                   # D6: veri değiştirme / tahmin yanıtlanmaz
@@ -276,6 +284,17 @@ class Planlayici:
         if uyari:
             sonuc_plan.uyarilar.append(uyari)
         return PlanSonucu(sonuc_plan, acikla(sonuc_plan), alternatifler, adimlar=adimlar, gorunumler=gorunumler)
+
+    def _iki_istek(self, ilk: str, ikinci: str) -> PlanSonucu:
+        """İlk istek normal hattan; ikinci isteğin hiçbir parçası plana girmez, uyarıyla bildirilir."""
+        sonuc = self._planla(ilk)
+        uyari = IKI_ISTEK_UYARISI.format(ikinci)
+        sonuc.adimlar["ilk_istek"], sonuc.adimlar["ikinci_istek"] = ilk, ikinci
+        if sonuc.plan is not None:
+            sonuc.plan.uyarilar.append(uyari)
+        else:
+            sonuc.mesaj = f"{sonuc.mesaj}\n\n{uyari}" if sonuc.mesaj else uyari
+        return sonuc
 
     def son_karar(self, sonuc: PlanSonucu) -> PlanSonucu:
         """Uygulanamayan parça sayısı eşiği geçerse kısmi cevap yerine "kısmen anlaşıldı" (karar 2026-12-09).

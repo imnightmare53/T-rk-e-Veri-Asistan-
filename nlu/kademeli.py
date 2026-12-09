@@ -149,6 +149,7 @@ class KademeliPlanlayici:
         if self._sema is None:
             self._sema = plan_semasi(self.pl)
         girdi = istem_sec(self.model)              # LoRA yüklüyse kısa istem, değilse uzun (zengin)
+        komut = kural.adimlar.get("ilk_istek", komut)   # iki istekte modele de yalnız ilk istek gider
         cevap = self.model.plan_uret(girdi(self.pl, komut, self.tablo_adi), self._sema)
         if cevap.plan is None:              # sunucu yok / hata: yalnız kurallar
             kural.adimlar["kademe"] = Kademe("model_yok", cevap.hata, cevap)

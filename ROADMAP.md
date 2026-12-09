@@ -410,6 +410,25 @@ Türkçe açıklama → sonuç tablosu; grafik türü seçiliyor ama çizilmiyor
        - Önerilen tespit: "ve"den sonra kendi emir fiili olan yeni bir yan cümle gelirse ("göster ve … listele",
          "… göster ve … bul") iki istek işareti sayılır. Bu durumda bölmeden "ikinci isteği uygulayamadım: '…';
          ayrı sorun" uyarısı verilir ve komut modele gider. Bölme yine yalnız açık sınırlarda yapılır.
+     - **YAPILDI (2026-12-09): iki istek koruması, bölme yok** (`nlu/iki_istek.py`).
+       - İşaret 1: "ve"den hemen önce emir kipinde fiil var ve sonraki kısım kendi hedefini getiriyor. Hedef:
+         yeni sütun / değer eşleşmesi, "en …", sayı + ad ya da "… göre".
+       - İşaret 2: "ve"nin iki yanında ayrı "göre" ve iki yanda da ölçü var.
+       - Tek istek sayılanlar:
+         - Değerin ya da sütun adının içindeki "ve".
+         - Yalnız biçim / sıra değiştiren ikinci kısım.
+         - Geri gönderme ("en düşük olanı görüntüle"; tur 1:15'teki yanlış alarmdan, genel kural olarak).
+       - İki istek bulunursa ilk plan yalnız "ve"den önceki metinden kurulur. İkinci isteğin hiçbir parçası plana
+         girmez. Uyarı: "Bu ayrı bir istek, uygulamadım: '…'. Ayrıca sorabilirsin." Kademeli yolda modele de
+         yalnız ilk istek gider.
+       - Ölçüm (`eval/commands/gelistirme_coklu.jsonl`, 20 komut, etiketler kurallardan önce yazıldı):
+         - Yakalama 10/10, yanlış alarm 0/10, ilk plan doğru 18/20.
+         - Yanlış iki plan korumadan bağımsız, eski kusurlar:
+           - "bölgelere göre toplam satış adedini ve satış tutarını göster": K1, model işi; uyarı çıkıyor.
+           - "Kadın Hastalıkları ve Doğum kliniğinde …": değer eşleşmiyor, "kadın" Cinsiyet'e bağlanıyor; SESSİZ
+             hata, ayrı düzeltilmeli.
+         - 381, tur 1 ve kapsam'da (yalnız kurallar) değişen komut 0.
+       - Tam bölücü sonraya kaldı; bu sınır tespitini (`sinir`, `metni_bol`) kullanacak.
 5. Dönem sonu: **kilitli küme bir kez açılır** (`kilitli_plan.csv` doldurulmuş olmalı), sonuç rapora girer.
    2. dönem için yeni bir kilitli küme yazılır.
 
