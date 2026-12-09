@@ -14,6 +14,13 @@ Doğrulama (--dogrulama): her ara kayıtta doğrulama satırlarının planları 
 (eval/egitim/dogrulama.py); en yüksek puanlı ara kayıt <cikti>/en_iyi/'ye kopyalanır. Kümeler ayrı raporlanır.
 Çıktılar: <cikti>/son/ (son adaptör), <cikti>/en_iyi/, <cikti>/rapor.json.
 
+Kaggle (karar 2026-12-09, Colab GPU hakkı bitti): --yer kaggle (hepsi ekran kartında, T4 gibi), <cikti>
+/kaggle/working altında. Kesilen bir versiyonun çıktısı yeni versiyona girdi olarak eklenir ve --onceki ile verilir:
+--devam son ara kaydı <cikti>/ara/ ile --onceki altındaki ara/ klasörlerinin hepsinde arar. --en-cok-saat dolunca
+eğitim ara kaydı yazıp temiz biter (Kaggle'ın oturum sınırından önce; çıktı versiyonda kalır).
+İstem (--istem kisa|uzun): bütün eğitim ve doğrulama örneklerinin sistem iletisi bu istemle aynı olmalı, değilse
+eğitim başlamaz; istem türü her adaptörün yanına istem.json olarak yazılır (ölçümde aynı istem kullanılsın).
+
 Bellek yerleşimi (--yer yerel): dil katmanları 4 bit (NF4) ekran kartında; katman başı gömme tablosu
 (embed_tokens_per_layer) ile ses/görüntü kısımları işlemci RAM'inde. Yalnız LoRA katmanları eğitilir.
 """
@@ -42,6 +49,8 @@ CPU_PARCALARI = ("model.language_model.embed_tokens_per_layer", "model.vision_to
                  "model.embed_vision", "model.embed_audio")
 TUR_SONU = "<turn|>"          # Gemma 4 sohbet şablonunda tur sonu (sunucunun EOS'u)
 CEVAP_JETON = 400             # nlu/yerel_model.py ile aynı
+# nlu/yerel_model.py KISA_SISTEM ile aynı (tests/test_kayitli_istem.py denetler); uzun istemin sistem iletisi başka
+KISA_SISTEM = "Türkçe komutu verilen tablo için analiz planına (JSON) çevir. Yalnız JSON yaz."
 
 
 def cihaz_haritasi(model_klasoru: Path) -> dict[str, str | int]:
@@ -139,9 +148,30 @@ def ara_kaydet(model, opt, klasor: Path, durum: dict) -> None:
         os.sync()                   # Colab'da Drive'a gönderimi hızlandırır (2026-12-09: oturum kapanınca kayıt gitti)
 
 
-def son_ara_kayit(cikti: Path) -> Path | None:
-    adaylar = [k for k in (cikti / "ara").glob("adim_*") if (k / "durum.pt").exists()]
-    return max(adaylar, key=lambda k: int(k.name.split("_")[1]), default=None)
+def son_ara_kayit(cikti: Path, onceki: list[Path] | None = None) -> Path | None:
+    """<cikti>/ara/adim_N ve --onceki klasörlerinin altındaki her ara/adim_N arasında en büyük N."""
+    adaylar = list((cikti / "ara").glob("adim_*"))
+    for o in onceki or []:
+        adaylar += [k.parent for k in o.rglob("durum.pt") if k.parent.parent.name == "ara"]
+    tam = [k for k in adaylar if k.name.split("_")[-1].isdigit() and (k / "durum.pt").exists()
+           and (k / "adapter_model.safetensors").exists()]        # yarım kayıt (2026-12-09 adim_250) sayılmaz
+    return max(tam, key=lambda k: int(k.name.split("_")[-1]), default=None)
+
+
+def istem_turu(yol: Path) -> set[str]:
+    """Örneklerin sistem iletisine göre istem türleri: kisa (KISA_SISTEM), uzun (başka sistem iletisi), yok."""
+    turler = set()
+    for s in yol.read_text(encoding="utf-8").splitlines():
+        if s.strip():
+            m = json.loads(s)["messages"]
+            sistem = m[0]["content"] if m and m[0]["role"] == "system" else None
+            turler.add("yok" if sistem is None else "kisa" if sistem == KISA_SISTEM else "uzun")
+    return turler
+
+
+def istem_yaz(klasor: Path, bilgi: dict) -> None:
+    klasor.mkdir(parents=True, exist_ok=True)
+    (klasor / "istem.json").write_text(json.dumps(bilgi, ensure_ascii=False, indent=1), encoding="utf-8")
 
 
 def main() -> int:
@@ -155,15 +185,21 @@ def main() -> int:
     p.add_argument("--r", type=int, default=16)
     p.add_argument("--en-uzun", type=int, default=1024, help="bunu aşan örnek varsa eğitim başlamaz")
     p.add_argument("--tohum", type=int, default=0)
-    p.add_argument("--yer", choices=["yerel", "colab"], default="yerel",
-                   help="yerel: 6 GB, PLE ve ses/görüntü işlemcide; colab: hepsi ekran kartında (T4 15 GB)")
+    p.add_argument("--yer", choices=["yerel", "colab", "kaggle"], default="yerel",
+                   help="yerel: 6 GB, PLE ve ses/görüntü işlemcide; colab/kaggle: hepsi ekran kartında (T4 15 GB)")
     p.add_argument("--hesap", choices=["bf16", "fp16"], default="bf16",
                    help="4 bit katmanların hesap türü; T4 bf16'yı yavaş taklit eder, sorun olursa fp16")
-    p.add_argument("--kayit-araligi", type=int, default=100, help="kaç adımda bir ara kayıt (Drive)")
+    p.add_argument("--kayit-araligi", type=int, default=100, help="kaç adımda bir ara kayıt (son ikisi kalır)")
     p.add_argument("--dogrulama-araligi", type=int, default=None,
                    help="kaç adımda bir doğrulama (varsayılan: --kayit-araligi); son adımda her zaman yapılır")
     p.add_argument("--sure-olcum", type=int, default=10, help="bu kadar adımdan sonra adım başı süre ve tahmin yazılır")
-    p.add_argument("--devam", action="store_true", help="<cikti>/ara/ içindeki son ara kayıttan sür")
+    p.add_argument("--devam", action="store_true", help="<cikti>/ara/ ve --onceki içindeki son ara kayıttan sür")
+    p.add_argument("--onceki", type=Path, action="append", default=[],
+                   help="önceki (kesilmiş) çalıştırmanın çıktı klasörü; birden çok verilebilir (Kaggle: /kaggle/input/...)")
+    p.add_argument("--istem", choices=["kisa", "uzun"], default=None,
+                   help="örneklerin istemi bu olmalı (değilse başlamaz); adaptörlerin yanına istem.json yazılır")
+    p.add_argument("--en-cok-saat", type=float, default=None,
+                   help="bu kadar saat dolunca ara kaydı yazıp temiz bitir (Kaggle oturum sınırı 12 saat)")
     p.add_argument("--dogrulama", type=Path, help="lora_veri.py --dogrulama satırları")
     p.add_argument("--kod", type=Path, help="proje kodunun klasörü (data/, nlu/, ortak/, eval/): doğrulama için")
     p.add_argument("--veri-klasoru", type=Path, help="doğrulama tablolarının klasörü")
@@ -173,6 +209,17 @@ def main() -> int:
     if a.dogrulama and not (a.kod and a.veri_klasoru):
         p.error("--dogrulama için --kod ve --veri-klasoru gerekli")
     a.cikti.mkdir(parents=True, exist_ok=True)
+    istem_bilgisi = None
+    if a.istem:
+        for yol in [a.veri] + ([a.dogrulama] if a.dogrulama else []):
+            turler = istem_turu(yol)
+            if turler != {a.istem}:
+                print(f"DURDU: {yol.name} istemi {sorted(turler)}, beklenen '{a.istem}'", flush=True)
+                return 1
+        istem_bilgisi = {"istem": a.istem, "sistem": KISA_SISTEM if a.istem == "kisa" else "(uzun istem)",
+                         "not": "ölçümde aynı istem kullanılmalı (nlu/yerel_model.py istem_sec)"}
+        istem_yaz(a.cikti, istem_bilgisi)
+        print(f"istem: {a.istem} (bütün örneklerde aynı)", flush=True)
     random.seed(a.tohum)
     torch.manual_seed(a.tohum)
 
@@ -220,7 +267,7 @@ def main() -> int:
     bas_adim, kayiplar, sira, gecmis, en_iyi = 0, [], [], [], None
     dogrulama_sn = 0.0              # bu çalıştırmadaki doğrulama süresi (eğitim süresinden ayrı)
     if a.devam:
-        k = son_ara_kayit(a.cikti)
+        k = son_ara_kayit(a.cikti, a.onceki)
         if k is None:
             print("--devam: ara kayıt yok, baştan başlıyor", flush=True)
         else:
@@ -231,12 +278,29 @@ def main() -> int:
             torch.set_rng_state(d["torch_rng"])
             torch.cuda.set_rng_state_all(d["cuda_rng"])
             bas_adim, kayiplar, sira, gecmis, en_iyi = d["adim"], d["kayiplar"], d["sira"], d["gecmis"], d["en_iyi"]
-            print(f"--devam: {k.name} kaydından, adım {bas_adim + 1}'den sürüyor", flush=True)
+            print(f"--devam: {k} kaydından, adım {bas_adim + 1}'den sürüyor", flush=True)
+            kok = k.parent.parent                       # önceki çalıştırmanın çıktı klasörü
+            if kok != a.cikti:
+                for alt in ("en_iyi", "dogrulama"):     # önceki doğrulamalar ve en iyi adaptör taşınır
+                    if (kok / alt).exists() and not (a.cikti / alt).exists():
+                        shutil.copytree(kok / alt, a.cikti / alt)
+                ara_kaydet(model, opt, a.cikti / "ara" / k.name, {kk: d[kk] for kk in
+                           ("adim", "kayiplar", "sira", "gecmis", "en_iyi")})   # bu versiyonun çıktısında da dursun
 
     torch.cuda.reset_peak_memory_stats()
     model.train()
     t1 = time.time()
     for adim in range(bas_adim, a.adim):
+        if a.en_cok_saat and time.time() - t0 > a.en_cok_saat * 3600:
+            if adim > bas_adim and adim % a.kayit_araligi != 0:     # son adım zaten kaydedilmediyse
+                ara_kaydet(model, opt, a.cikti / "ara" / f"adim_{adim}",
+                           {"adim": adim, "kayiplar": kayiplar, "sira": sira, "gecmis": gecmis, "en_iyi": en_iyi})
+            (a.cikti / "rapor.json").write_text(json.dumps(
+                {"durum": f"süre doldu ({a.en_cok_saat} saat), {adim}/{a.adim} adım", "kayiplar": kayiplar,
+                 "dogrulama": gecmis, "en_iyi": en_iyi}, ensure_ascii=False, indent=1), encoding="utf-8")
+            print(f"SÜRE DOLDU: {adim}/{a.adim} adımda durdu, ara kayıt yazıldı. Bu versiyonun çıktısını yeni "
+                  f"versiyona girdi olarak ekleyip yeniden çalıştır (--devam).", flush=True)
+            return 3
         top = 0.0
         for _ in range(a.birikim):
             if not sira:
@@ -269,7 +333,7 @@ def main() -> int:
                   f"süresi {a.adim} adım için {a.adim * adim_sn / 3600:.1f} saat; kalan {kalan} adım "
                   f"{kalan * adim_sn / 3600:.1f} saat. Üstüne {n_dog} doğrulama gelir (ilki bitince süresi yazılır). "
                   f"Doğrulamalar hariç tahmini bitiş: "
-                  f"{time.strftime('%H:%M', time.localtime(time.time() + kalan * adim_sn))} (Colab saati, UTC).",
+                  f"{time.strftime('%H:%M', time.localtime(time.time() + kalan * adim_sn))} (sunucu saati, UTC; Türkiye için +3).",
                   flush=True)
         dogrulama_zamani = n % a.dogrulama_araligi == 0 or n == a.adim
         if n % a.kayit_araligi == 0 or dogrulama_zamani:
@@ -288,9 +352,16 @@ def main() -> int:
                     model.save_pretrained(a.cikti / "en_iyi")
             ara_kaydet(model, opt, a.cikti / "ara" / f"adim_{n}",
                        {"adim": n, "kayiplar": kayiplar, "sira": sira, "gecmis": gecmis, "en_iyi": en_iyi})
+            if istem_bilgisi:
+                istem_yaz(a.cikti / "ara" / f"adim_{n}", istem_bilgisi)
+                if (a.cikti / "en_iyi").exists():
+                    istem_yaz(a.cikti / "en_iyi", istem_bilgisi)
+            print(f"ARA KAYIT adım {n}", flush=True)
     egitim = time.time() - t1 - dogrulama_sn
     model.save_pretrained(a.cikti / "son")
-    rapor = {"ornek": len(ornekler), "jeton_ort": round(sum(uzunluklar) / max(1, len(uzunluklar))),
+    if istem_bilgisi:
+        istem_yaz(a.cikti / "son", istem_bilgisi)
+    rapor = {"istem": a.istem, "ornek": len(ornekler), "jeton_ort": round(sum(uzunluklar) / max(1, len(uzunluklar))),
              "jeton_en_cok": en_uzun_ornek, "en_uzun_sinir": a.en_uzun, "asan_ornek": 0,
              "adim": a.adim, "birikim": a.birikim, "r": a.r, "oran": a.oran,
              "yer": a.yer, "hesap": a.hesap, "gpu": torch.cuda.get_device_name(0),
@@ -303,8 +374,7 @@ def main() -> int:
              "ilk_kayip": kayiplar[0] if kayiplar else math.nan, "son_kayip": kayiplar[-1] if kayiplar else math.nan}
     (a.cikti / "rapor.json").write_text(json.dumps(rapor, ensure_ascii=False, indent=1), encoding="utf-8")
     print(json.dumps({k: v for k, v in rapor.items() if k != "kayiplar"}, ensure_ascii=False))
-    print("BİTTİ. Drive'a gönderim için defterdeki 'Drive'a yaz' hücresini çalıştır; ondan önce oturumu kapatma.",
-          flush=True)
+    print("BİTTİ.", flush=True)
     return 0
 
 
