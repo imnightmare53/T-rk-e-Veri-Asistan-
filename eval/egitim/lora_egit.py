@@ -111,6 +111,7 @@ def dogrula(model, tok, satirlar: list[dict], tablolar: dict, toplu: int) -> tup
             r["ham"] = ham
             sonuclar.append(r)
         del g, cikti
+        print(f"  doğrulama: {len(sonuclar)}/{len(satirlar)} örnek ({time.time() - t:.0f} sn)", flush=True)
     model.train()
     torch.cuda.empty_cache()        # üretimin önbelleği eğitime dönmeden bırakılsın
     return ozetle(sonuclar), sonuclar, time.time() - t
@@ -134,6 +135,8 @@ def ara_kaydet(model, opt, klasor: Path, durum: dict) -> None:
                      key=lambda k: int(k.name.split("_")[-1]))
     for k in eskiler[:-2]:          # son iki ara kayıt kalır (Drive alanı; biri bozulursa öbürü)
         shutil.rmtree(k)
+    if hasattr(os, "sync"):
+        os.sync()                   # Colab'da Drive'a gönderimi hızlandırır (2026-12-09: oturum kapanınca kayıt gitti)
 
 
 def son_ara_kayit(cikti: Path) -> Path | None:
@@ -300,6 +303,8 @@ def main() -> int:
              "ilk_kayip": kayiplar[0] if kayiplar else math.nan, "son_kayip": kayiplar[-1] if kayiplar else math.nan}
     (a.cikti / "rapor.json").write_text(json.dumps(rapor, ensure_ascii=False, indent=1), encoding="utf-8")
     print(json.dumps({k: v for k, v in rapor.items() if k != "kayiplar"}, ensure_ascii=False))
+    print("BİTTİ. Drive'a gönderim için defterdeki 'Drive'a yaz' hücresini çalıştır; ondan önce oturumu kapatma.",
+          flush=True)
     return 0
 
 
