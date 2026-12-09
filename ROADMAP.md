@@ -323,6 +323,15 @@ Türkçe açıklama → sonuç tablosu; grafik türü seçiliyor ama çizilmiyor
          çağırmaz, soru sordurmaz: kullanıcıya gösterilir ve birden çok sayısal aday varken ölçüyü seçer. "ortalama
          yaş" 0,7 ile aynı plan. 381 + tur 1 + kapsam: bozulan 0, düzelen 0 (11 geliştirme komutunda devreye girer,
          planları aynı). `tests/test_belirtisiz_tamlama.py`.
+       - **Adım 2 / K5 kuralları (2026-12-09, `nlu/icerme.py`):** "adında / içinde / [sütun]ında / [sütun] türünde X
+         geçen", "X içeren / içermeyen" -> `icerir` / `icermez`, değer komuttaki yazılışıyla. "geçen" yalnız bir
+         çerçeveyle (adında, içinde, iyelik + bulunma ekli ad, X'ten hemen önce sütun adı) ve X sayı değilken
+         kabul edilir ("geçen yıl", "1 milyonu geçen" etkilenmez); "içeren" çerçevesiz de. Sütun: X'ten önceki
+         sütun adı; yoksa fiilden sonraki ad ("hatların": bu ad gruplama olmaz); yoksa değerlerinde X geçen tek
+         metin sütunu; hiçbiri yoksa kalıp uygulanmaz. Kalıbın kelimeleri değer / zaman / özel ad olarak
+         bağlanmaz, açıklanmış sayılır. Açıklama: "Ürün içinde 'kahve' geçenler filtrelendi". Ölçüm: kapsam K5
+         9/9 (önce 1/9), düzelen 8, bozulan 0 (381 + tur 1 + kapsam), toplam tam plan 372/451 -> 380/451.
+         `tests/test_k5_icerme.py` (16 test).
 5. Dönem sonu: **kilitli küme bir kez açılır** (`kilitli_plan.csv` doldurulmuş olmalı), sonuç rapora girer.
    2. dönem için yeni bir kilitli küme yazılır.
 

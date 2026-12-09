@@ -32,6 +32,8 @@ from nlu.case_roles import (
 from nlu.column_matcher import Aday, Eslesme, Kanit, eslestir, komsu_ile_coz
 from nlu.deger_parcalari import EN_UZUN_DIZI, DegerDizini
 from nlu.explain import acikla
+from nlu.icerme import icermeleri_bul
+from nlu.icerme import kapsanan as icerme_kapsanan
 from nlu.intent import Niyet, niyet_bul, sayim_kelimesi_mi
 from nlu.kapsam import kapsam_disi, kismen_desteksiz, ozel_adlar
 from nlu.normalizer import normalize
@@ -158,6 +160,7 @@ class Planlayici:
         self.yon_sutunlari = self._yon_sutunlari()      # Grup 3: {sütun: ("kaynak"|"hedef", eş sütun)}
         self.tarih_tercihi: str | None = None           # kullanıcının bu tabloda seçtiği tarih sütunu (2026-12-07)
         self._deger_dizini: DegerDizini | None = None
+        self._icerme: dict[str, list[str]] | None = None
 
     # ------------------------------------------------------------------
     def secenek_secildi(self, secenek: Secenek) -> None:
@@ -188,6 +191,12 @@ class Planlayici:
         es, zs = self._deger_parcasi_bagla(t, es, zs)                                # Grup 2
         es = self._yon_bagla(t, es)                                                  # Grup 3
         es = sorted(es + self._yer_kurum_bagla(t, es, zs), key=lambda e: e.bas)     # 1. grup, kural D
+        # K5: "adında X geçen", "X içeren": kalıbın kelimeleri değer / sütun / zaman olarak bağlanmaz
+        icermeler = icermeleri_bul(t, es, self._icerme_dizini())
+        if icermeler:
+            kalip = icerme_kapsanan(icermeler)
+            es = [e for e in es if kalip.isdisjoint(range(e.bas, e.bit))]
+            zs = [z for z in zs if kalip.isdisjoint(range(z.bas, z.bit))]
         ad_filtreleri: list[Filtre] = []
         ad_uyarilari: list[str] = []
         if self.ayarlar.kapsam_denetimi:                   # D6: veri değiştirme / tahmin yanıtlanmaz
@@ -195,7 +204,8 @@ class Planlayici:
             if red is not None:
                 return PlanSonucu(None, anlasilmadi=True, mesaj=red.mesaj,
                                   adimlar={"eslesmeler": es, "zamanlar": zs, "kapsam": red})
-            ad_filtreleri, ad_uyarilari = self._ozel_adlar(komut, t, es, zs)
+            ad_filtreleri, ad_uyarilari = self._ozel_adlar(komut, t, es, zs, icerme_kapsanan(icermeler))
+        ad_filtreleri = [c.filtre for c in icermeler] + ad_filtreleri
         kismi = (kismen_desteksiz(t, es, len(self.tarih_sutunlari),
                                   {a for a, r in self.roller.items() if r.ana in (Rol.BOYUT, Rol.KIMLIK)},
                                   bool(self.yon_sutunlari))
@@ -204,7 +214,7 @@ class Planlayici:
                            deger_kumeleri=self.deger_kumeleri)
         n = niyet_bul(t, es, ip, zs, self.olculer, {ad for ad, r in self.roller.items() if r.yogun},
                       sutun_adlari=self.profil.sutunlar)
-        adimlar = {"eslesmeler": es, "zamanlar": zs, "rol_ipuclari": ip, "niyet": n}
+        adimlar = {"eslesmeler": es, "zamanlar": zs, "rol_ipuclari": ip, "niyet": n, "icermeler": icermeler}
         adimlar["aciklanamayan"] = [k.yuzey for k in aciklanamayan(t, adimlar)]
 
         if not ip and not ad_filtreleri and n.kaynak == "varsayilan" and n.siralama is None:
@@ -464,11 +474,21 @@ class Planlayici:
         return sonuc
 
     # --- D6: özel adlar (Karar 6b) --------------------------------------
-    def _ozel_adlar(self, komut, t, es, zs) -> tuple[list[Filtre], list[str]]:
+    def _icerme_dizini(self) -> dict[str, list[str]]:
+        """K5: metin sütunu -> değerleri (Türkçe karaktersiz, küçük harf); kimlik sütunları hariç."""
+        if self._icerme is None:
+            self._icerme = {ad: [ascii_katla(tr_kucuk_harf(d)) for d in self.profil.df[ad].dropna().astype(str).unique()]
+                            for ad, sp in self.profil.sutunlar.items()
+                            if sp.tip == "metin" and self.roller[ad].ana is not Rol.KIMLIK}
+        return self._icerme
+
+    def _ozel_adlar(self, komut, t, es, zs, haric: set[int] = frozenset()) -> tuple[list[Filtre], list[str]]:
         """Eşleşmeyen özel adlar metin hücrelerinde aranır: tam olarak bulunursa filtre olur
         ("Ahmet Yılmaz'ın maaşı" -> AdSoyad == 'Ahmet Yılmaz'); bulunamazsa komut durdurulmaz, uyarı verilir."""
         filtreler, uyarilar = [], []
         for ad in ozel_adlar(komut, t, es, zs):
+            if not haric.isdisjoint(range(ad.bas, ad.bit)):
+                continue                                # K5 kalıbının değeri ("adında Kabataş geçen")
             anahtar = tr_kucuk_harf(ad.ad).strip()
             tam = self._metin_dizini().get(anahtar, [])
             if tam:

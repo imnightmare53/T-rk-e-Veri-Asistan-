@@ -66,7 +66,7 @@ def aciklanamayan(tokenler: list[Token], adimlar: dict[str, Any], plan: Any = No
     """Komutun açıklanamayan kelimeleri (sırasıyla). plan verilirse olumsuz fiil kuralı plana göre uygulanır."""
     from nlu.planner import OLUMSUZ_FIIL       # döngüsel içe aktarma: planlayıcı bu modülü kullanır
     kapsanan: set[int] = set()
-    for anahtar in ("eslesmeler", "zamanlar", "rol_ipuclari"):
+    for anahtar in ("eslesmeler", "zamanlar", "rol_ipuclari", "icermeler"):
         for x in adimlar.get(anahtar, ()) or ():
             kapsanan |= set(range(x.bas, x.bit))
     # olumsuz fiil bir "hariç" filtresine dönüştüyse açıklanmıştır: "teslim edilmemiş" -> durum != Teslim Edildi

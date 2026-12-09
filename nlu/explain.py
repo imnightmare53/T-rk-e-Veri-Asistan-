@@ -89,6 +89,9 @@ def _filtre(f: Filtre) -> str:
         return ", ".join(map(str, yillar)) + " yılları"
     if f.op == "dolu":
         return f"{f.sutun} dolu olanlar"
+    if f.op in ("icerir", "icermez"):
+        parcalar = " / ".join(f"'{x}'" for x in (d if isinstance(d, (list, tuple)) else [d]))
+        return f"{f.sutun} içinde {parcalar} {'geçenler' if f.op == 'icerir' else 'geçmeyenler'}"
     return f"{f.sutun} {_OP[f.op]} {_deger(d)}"
 
 
