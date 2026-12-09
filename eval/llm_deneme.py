@@ -17,7 +17,7 @@ from pathlib import Path
 from eval.metrics import tam_plan_ayni
 from eval.run_experiments import Calistirici, ornekleri_oku
 from nlu.planner import Ayarlar
-from nlu.yerel_model import YerelModel, anilma_sirasi, bicim_duzelt, ham_girdi, plan_semasi, zengin_girdi
+from nlu.yerel_model import YerelModel, anilma_sirasi, bicim_duzelt, ham_girdi, cevap_semasi, zengin_girdi
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -49,7 +49,7 @@ def main(argv: list[str] | None = None) -> int:
     kural_sonuclari = {}                      # komut -> (planlayıcı, kural sonucu): kademeli özet için
     for i, o in enumerate(ornekler, 1):
         pl = c.planlayici(o.veri)
-        sema = plan_semasi(pl)
+        sema = cevap_semasi(pl)
         ks = pl.planla(o.komut)
         kural_sonuclari[o.komut] = (pl, ks)
         kural = ks.plan

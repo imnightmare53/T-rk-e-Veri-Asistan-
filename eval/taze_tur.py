@@ -160,12 +160,12 @@ class Olcum:
         return sonuc
 
     def yalniz_model(self) -> list[Sonuc]:
-        from nlu.yerel_model import plan_semasi, zengin_girdi
+        from nlu.yerel_model import cevap_semasi, zengin_girdi
         c = self.calistirici()
         sonuc = []
         for o in self.ornekler:
             pl = c.planlayici(o.veri)
-            cevap = self.model.plan_uret(zengin_girdi(pl, o.komut, o.veri), plan_semasi(pl))
+            cevap = self.model.plan_uret(zengin_girdi(pl, o.komut, o.veri), cevap_semasi(pl))
             sonuc.append(Sonuc(model_plani(pl, o.komut, cevap), yol="model", ek={"hata": cevap.hata}))
         return sonuc
 

@@ -27,7 +27,7 @@ def test_hedef_sunucunun_bicimiyle_ayni():
     """Sunucu json_schema ile 2 boşluk girintili, her alan ayrı satırda yazar (2026-12-08 gözlemi)."""
     metin = hedef_metni(AnalizPlani.from_dict(BEKLENEN))
     assert metin.startswith('{\n  "islem": "toplam",\n  "olcu": "Satış Tutarı",')
-    assert '  "siralama": {\n    "yon": "azalan",\n    "n": 1\n  }\n}' in metin
+    assert '  "siralama": {\n    "yon": "azalan",\n    "n": 1\n  },\n  "ek_olculer": [],\n  "pay": null\n}' in metin
     d = json.loads(metin)
     assert list(d) == list(PLAN_ALANLARI) and json.dumps(d, ensure_ascii=False, indent=2) == metin
 

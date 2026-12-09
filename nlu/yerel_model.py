@@ -110,10 +110,26 @@ def plan_semasi(pl: Planlayici) -> dict:
                                        "properties": {"yon": {"enum": ["azalan", "artan"]},
                                                       "n": _bos_olabilir({"type": "integer", "minimum": 1})},
                                        "required": ["yon", "n"], "additionalProperties": False}),
+            "ek_olculer": {"type": "array", "items": {"enum": olculer}} if olculer else {"type": "array",
+                                                                                      "maxItems": 0},
+            "pay": _bos_olabilir({"type": "object",
+                                  "properties": {"kosul": {"type": "array", "items": {"anyOf": filtreler}}},
+                                  "required": ["kosul"], "additionalProperties": False}),
         },
-        "required": ["islem", "olcu", "olcu2", "boyut", "zaman", "filtreler", "siralama"],
+        "required": list(PLAN_ALANLARI),
         "additionalProperties": False,
     }
+
+
+# Model ret biçimi (karar 2026-12-09): kapsam dışı / cevaplanamaz komutta plan yerine {"ret": neden}. Sistemin
+# kendi reddiyle aynı anlam: plan çalıştırılmaz, kullanıcıya "anlayamadım / yapamam" denir (SEMA.md).
+RET_NEDENLERI = ("veri_degistirme", "tahmin", "tabloda_yok", "anlamsiz")
+
+
+def cevap_semasi(pl: Planlayici) -> dict:
+    """Sunucuya verilen şema: plan ya da ret."""
+    return {"anyOf": [plan_semasi(pl), {"type": "object", "properties": {"ret": {"enum": list(RET_NEDENLERI)}},
+                                        "required": ["ret"], "additionalProperties": False}]}
 
 
 def sema_ozeti(pl: Planlayici) -> str:
@@ -279,7 +295,7 @@ def istem_sec(model):
     return kisa_girdi if lora is not None and lora() else zengin_girdi
 
 
-PLAN_ALANLARI = ("islem", "olcu", "olcu2", "boyut", "zaman", "filtreler", "siralama")
+PLAN_ALANLARI = ("islem", "olcu", "olcu2", "boyut", "zaman", "filtreler", "siralama", "ek_olculer", "pay")
 
 
 def hedef_metni(plan: AnalizPlani) -> str:
@@ -289,7 +305,14 @@ def hedef_metni(plan: AnalizPlani) -> str:
     (json.dumps(indent=2, ensure_ascii=False)). Karar 2026-12-08 (Karar 1a): pilot adaptör tek satırlık hedefle
     eğitilmişti; şemalı çıktıda biçim eğitimdekinden farklı kalınca istenmeyen sıralama ekliyordu."""
     d = plan.to_dict()
+    d.setdefault("ek_olculer", [])
     return json.dumps({k: d.get(k) for k in PLAN_ALANLARI}, ensure_ascii=False, indent=2)
+
+
+def ret_metni(neden: str) -> str:
+    """Kapsam dışı / cevaplanamaz komutun eğitim hedefi."""
+    assert neden in RET_NEDENLERI
+    return json.dumps({"ret": neden}, ensure_ascii=False, indent=2)
 
 
 # ---------------------------------------------------------------------------
@@ -364,6 +387,7 @@ class ModelCevabi:
     hata: str = ""
     istem_jeton: int = 0          # sunucunun saydığı istem uzunluğu (her istekte kaydedilir)
     uyari: str = ""               # istem bağlam sınırına yaklaştıysa
+    ret: str = ""                 # model plan yerine ret verdiyse nedeni (RET_NEDENLERI)
 
 
 def plan_istek_govdesi(mesajlar: list[dict], sema: dict) -> dict:
@@ -461,7 +485,11 @@ class YerelModel:
                      f"sunucuyu daha büyük -c ile başlatın)")
             log.warning(uyari)
         try:
-            return ModelCevabi(AnalizPlani.from_dict(json.loads(ham)), ham, sure, istem_jeton=jeton, uyari=uyari)
+            d = json.loads(ham)
+            if isinstance(d, dict) and "ret" in d:                     # model reddetti (plan yok)
+                return ModelCevabi(None, ham, sure, f"ret: {d['ret']}", istem_jeton=jeton, uyari=uyari,
+                                   ret=str(d["ret"]))
+            return ModelCevabi(AnalizPlani.from_dict(d), ham, sure, istem_jeton=jeton, uyari=uyari)
         except (ValueError, KeyError, TypeError) as e:
             if cevap["choices"][0].get("finish_reason") == "length":
                 e = f"cevap {CEVAP_JETON} jetonda kesildi ({e})"

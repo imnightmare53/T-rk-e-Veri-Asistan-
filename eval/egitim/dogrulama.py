@@ -47,6 +47,14 @@ def degerlendir(ham: str, satir: dict, df) -> dict:
     nesne, gecerli = json_ayikla(ham)
     sonuc = {"kume": satir.get("kume", ""), "kaynak": satir.get("kaynak", ""), "json": gecerli,
              "tam": False, "yurutme": False, "hata": ""}
+    if satir.get("beklenen_ret"):                     # kapsam dışı örnek: doğru cevap ret (nedeni ayrıca bilgi)
+        ret = nesne.get("ret") if isinstance(nesne, dict) else None
+        sonuc["tam"] = sonuc["yurutme"] = ret is not None
+        sonuc["ret_nedeni_ayni"] = ret == satir["beklenen_ret"]
+        return sonuc
+    if isinstance(nesne, dict) and "ret" in nesne:
+        sonuc["hata"] = f"cevaplanabilir komutta ret: {nesne['ret']}"
+        return sonuc
     try:
         plan = AnalizPlani.from_dict(nesne) if isinstance(nesne, dict) else None
     except (ValueError, KeyError, TypeError) as e:

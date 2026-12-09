@@ -57,14 +57,14 @@ def topla(a) -> int:
     sys.path.insert(0, str(KOK))
     from eval.run_experiments import Calistirici
     from nlu.planner import Ayarlar
-    from nlu.yerel_model import SUNUCU, plan_istek_govdesi, plan_semasi
+    from nlu.yerel_model import SUNUCU, plan_istek_govdesi, cevap_semasi
 
     c = Calistirici(Ayarlar(), bugun=None)
     kayitlar = []
     for satir in a.egitim.read_text(encoding="utf-8").splitlines()[:a.en_cok]:
         d = json.loads(satir)
         mesajlar, hedef = d["messages"][:-1], d["messages"][-1]["content"]
-        cevap = _post(SUNUCU, "/v1/chat/completions", plan_istek_govdesi(mesajlar, plan_semasi(c.planlayici(d["veri"]))))
+        cevap = _post(SUNUCU, "/v1/chat/completions", plan_istek_govdesi(mesajlar, cevap_semasi(c.planlayici(d["veri"]))))
         istem = (cevap.get("__verbose") or {}).get("prompt")
         kaynak = "__verbose"
         if not istem and a.gunluk:

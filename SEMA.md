@@ -97,3 +97,18 @@ Satış Tutarı, Müşteri No). Boş alanlar `null`, filtreler boş liste. `ek_o
 - Listelerde sıra ve tekrar fark etmez.
 
 Üreteç ve kurallar kısa biçimi (`==`, `ay==`) yazar.
+
+## Model çıktısı ve ret biçimi (karar 2026-12-09)
+
+Modelin çıktısı (`nlu/yerel_model.py: cevap_semasi`) iki biçimden biridir.
+
+- **Plan:** bütün alanlar sabit sırayla yazılır: islem, olcu, olcu2, boyut, zaman, filtreler, siralama,
+  ek_olculer, pay. Boş `ek_olculer` için [], boş `pay` için null. Grafik, güven ve uyarıları sistem belirler.
+- **Ret:** {"ret": neden}. Nedenler:
+  - `veri_degistirme`: "fiyatları %10 artır"
+  - `tahmin`: "gelecek ay satış ne olur"
+  - `tabloda_yok`: tabloda karşılığı olmayan bilgi, ör. "müşterilerin telefon numaraları"
+  - `anlamsiz`: veriyle ilgisiz ya da anlamsız, ör. "bugün hava nasıl"
+  - Anlamı sistemin kendi reddiyle aynıdır: plan çalıştırılmaz.
+  - Kademeli yolda model ret verirse kuralların planı uyarılarıyla kalır (`model_ret`). Model yalnız
+    kuralların açıklayamadığı parça varken çağrıldığı için ret, kuralların reddini geçersiz kılmaz.
