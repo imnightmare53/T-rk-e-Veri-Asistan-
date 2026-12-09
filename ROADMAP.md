@@ -222,13 +222,86 @@ Türkçe açıklama → sonuç tablosu; grafik türü seçiliyor ama çizilmiyor
      - Etiketi değiştirmeyen gürültü eklenir: Türkçe karakter düşürme, kısaltma (ort, top), harf hatası.
      - E1: ince ayarlı model kısa istemle (kural çözümlemesi ve karşılıklar kalır, 18 kurallık yönerge çıkar)
        çalışır. Uzun istem silinmez, eğitimsiz model için kodda kalır. Raporda "temel model + uzun istem" ve
-       "LoRA + kısa istem" ayrı satırlardır.
+       "LoRA + kısa istem" ayrı satırlardır. **Kısa istemin gerekçesi eğitim maliyeti ve bağlam payıdır** (eğitim
+       örneği ~5 kat kısa: 4096 bağlamda tablo şemasına ve uzun komutlara yer kalır, Colab'da adım süresi ve bellek
+       düşer). Çalışma hızına katkısı ölçülmedi: pilot 2'de RTX 4050'de istem 519'a karşı 2499 jeton iken süre
+       benzerdi (cevap üretimi baskın; adaptör ~0,5 sn ekliyor), yani hız gerekçe olarak kullanılmaz.
      - E2: reddetme kurallarda kalır; modele reddetme öğretilmez (anlamamalı örnek eğitim verisine girmez).
      - E3: tur 1'in 47 komutu ve kullanıcının 27 komutu eğitime girmez. **Tur 1 yalnız "ara kontrol"dür, kanıt
        sayılmaz:** komutları hata analizinde (2026-12-08) incelendi.
+     - **Pilot 1 (2026-12-08, 50 örnek, 10 adım; T4 fp16):** NaN yok, kayıp 1,64 → 0,13, adım başı 8 sn, tepe
+       bellek 12,6 GB (ayrılan 14,0 / 15), en uzun örnek 926 jeton. Zincir uçtan uca çalıştı (Colab → GGUF →
+       `--lora`). 10 geliştirme komutunda (eğitimde olmayan; 3 şablon, 4 elle, 3 kullanıcı; JSON hepsinde geçerli):
+       temel + uzun istem 7/10, LoRA + kısa istem 2/10, temel + kısa istem 2/10, LoRA + uzun istem 7/10, LoRA + kısa
+       istem şemasız 4/10. Kaybın çoğu kısa istemden (10 adım yönergenin yerini tutmuyor). LoRA + kısa istem 5
+       komutta istenmemiş sıralama (azalan, n=1) ekledi; adaptör tek satırlık hedef biçimini öğrenmişti (şemasız
+       çıktı tek satır) ama sunucu şemayla 2 boşluk girintili yazdırıyordu. Sohbet şablonu (HF / sunucu) `<bos>`
+       dışında aynı. Kanıt değil, dumanlama testi.
+     - **Pilot 2 (2026-12-08, 50 örnek, 10 adım, girintili hedef; doğrulama ve `--devam` denemesi):** `--devam`
+       6. adımın kaydından 7. adımdan sürdü; en uzun örnek 957 jeton (aşan 0). Doğrulama (okul tablosu, eğitimde
+       yok; gerçek 14, sentetik 10) adım 3/6/9/10: yürütme gerçek 0 / 0,64 / 0,71 / 0,71, sentetik 0 / 0,70 / 0,80 /
+       0,80; en iyi adım 9. Şablon karşılaştırması: 3 örnekte sunucunun istemi, jetonları (609/595/493) ve cevap
+       biçimi eğitimle **harfi harfine aynı**. Aynı 10 komut: temel + uzun 7/10, LoRA + kısa **4/10** (pilot 1: 2),
+       LoRA + uzun 7/10; istenmeyen sıralama 5 → 2 komut; kalan hatalar `yil==` (2, her koşulda) ve "kaç" →
+       `toplam` (2). Sorunlar: doğrulamadan sonra eğitimde OOM uyarıları (ayrılan 14,2 / 15,6 GB) ve
+       `adim_basi_sn` doğrulama süresini içeriyordu → **Karar (a):** doğrulamadan sonra `torch.cuda.empty_cache()`,
+       `PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True` (betikte, torch'tan önce), rapor `egitim_sn` /
+       `dogrulama_sn` ayrı. Eğitim süresi ~12 sn/adım → tam eğitim ~1 sa 40 dk + doğrulama.
+     - **Karar 1a (2026-12-08):** eğitim hedefi sunucunun şemalı çıktısıyla harfi harfine aynı biçimde
+       (`json.dumps(indent=2, ensure_ascii=False)`, `hedef_metni`). Pilot 2'de sunucunun modele gerçekten verdiği
+       istem (`-v --log-file`) ve cevap, eğitim örneğiyle jeton jeton karşılaştırılır
+       (`eval/egitim/sablon_karsilastir.py`).
+     - **Karar 2a:** doğrulama her ara kayıtta (100 adım) planı tabloda çalıştırır (yürütme doğruluğu,
+       `eval/egitim/dogrulama.py`); Colab'a proje kodu ve yalnız doğrulama tabloları gider (`colab_paket.py`).
+       Kayıp yalnız cevap jetonlarında. `--en-uzun`'u aşan örnek varsa eğitim başlamaz (kesme/atlama yok). Ara
+       kayıtlar Drive'a; `--devam` son kayıttan sürer.
+     - **Karar 3a:** 2000 örnek, 1 tur (500 adım). Yeni sentetik tablolarda şablonla üretilen örnekler + elle ve
+       şablon geliştirme komutları. **2–3 geliştirme veri seti bütün komutlarıyla eğitimden çıkar** ve doğrulamaya
+       girer (gerçek komutlu doğrulama). **Seçim (2026-12-08): `gorulmemis_ayakkabi.csv` ve
+       `ibb_muze_ziyaretci.xlsx`** (`--haric`; elle komutları doğrulamada: 17 + 10 = 27; şablon ve kullanıcı
+       komutları da eğitime girmez); `sentetik_okul.csv` eğitimde kalır. Sentetik tabloların bir kısmı da yalnız doğrulamadadır (sentetik
+       doğrulama). En iyi ara kayıt iki kümenin yürütme doğruluğunun ortalamasıyla seçilir; iki küme ayrı
+       raporlanır.
+     - **381 üzerindeki eğitim sonrası sonuç "iyileşme" sayılmaz:** geliştirme komutlarının çoğu (elle + şablon)
+       eğitim verisindedir; modelin bunları doğru çözmesi ezber olabilir. Eğitimin etkisinin kanıtı yalnız
+       `taze_tur2_yz` önce/sonra ölçümü ve dönem sonundaki kilitli kümedir; doğrulama kümesi ara kayıt seçiminde
+       kullanıldığı için o da kanıt değil, seçim aracıdır.
      - **Temiz önce/sonra ölçümü `taze_tur2_yz` ile:** eğitimden ÖNCE ve Colab eğitiminden önce, **dondurma
        etiketindeki sürümle** (ayrı bir git worktree'de; değişmiş kodla değil) bir kez ölçülür (yalnız özet tablo),
        eğitimden sonra bir kez daha. Geliştirici dosyayı açmaz.
+       - **Eğitim öncesi sonuç (2026-12-08):** etiket b3302f5, temel model (adaptör ölçeği 0), 47 komut (42
+         cevaplanmalı, 5 anlamamalı), 1 tablo (Türkçe sütunlu, kaynak "yz"). Kademeli (ana) ilk planda 25/42, ilk 2'de
+         33/42; yalnız kural 25/42; yalnız model 30/42; kademeli önce model ilk planda 32/42; anlamamalı red 4/5.
+         Özet: `eval/results/2026-12-08_taze_tur2_yz_once/ozet.md`.
+       - Önce model (32) ile yalnız model (30) farkı (yalnız sayılar): model çağrılmayan 21 komutta kural planı
+         kalır, bunların 3'ünde kural doğru model yanlış, 2'sinde tersi (net +1); modelin planı denetimden elenip
+         kurala dönülen 2 komutun 1'inde kural doğru, model yanlış (+1). Model seçeneği ilk sıraya çıkan 12 komutta
+         ve modelin kuralla aynı plan verdiği 7 komutta fark yok.
+     - **Varsayılan sıra karar kuralı (karar 2026-12-08):** varsayılan şimdilik "önce kural" kalır. Eğitimden sonra
+       **hem** `taze_tur2_yz`'de **hem** bir sonraki temiz sette "kademeli, önce model" ilk planda doğruda "önce
+       kural"dan iyiyse varsayılan "önce model" olur. İkisinden biri sağlanmazsa "önce kural" kalır.
+     - **Plan kapsamı genişletmesi (karar 2026-12-08, K1-K7 hepsi (a)), veri üreticisinden önce; üretici yeni
+       kapsamı içerir.** Gerekçe genellik, ölçülmüş hata değil (381 + tur 1'de yalnız 3 oran komutu, üçü anlamamalı).
+       K1 `ek_olculer` (aynı işlem, sıralama ilk ölçüye) · K2 döngüsel `periyot` `ay_adi` / `haftanin_gunu` / `saat`
+       ("aylara göre" zaman çizelgesi kalır) + `gun_in`, `saat_arasi` (mevsim için `ay_in` zaten vardı); saat yalnız
+       tarih sütununda gerçek saat varsa · K3 `medyan`, `std_sapma` (n-1) · K4 `pay: {kosul}` (yalnız sayım ve
+       toplanabilir ölçünün toplamı) · K5 `icerir` / `icermez` (Türkçe büyük-küçük harf, Grup 2 gibi Türkçe
+       karaktersiz; dolaylı değer parçası Grup 2'de kalır) · K6 hem kurallar hem model · K7 etiketler geriye dönük
+       değişmez; `taze_tur2_yz`'de değişiklik gerekmiyor (kullanıcı denetledi), kilitli kümeyi kullanıcı denetler;
+       eğitim sonrası `taze_tur2_yz` iki adımda (yeni kod adaptör 0 / adaptör 1). "Reddetme" = denetim planı
+       değiştirir: modelin planı elenir, kuralın planı düzeltilip uyarıyla çalışır (Karar 2a): kategorik sütunda
+       medyan/std (sayım), ortalama/medyan/yoğun ölçüyle pay, saatsiz tarihte saat.
+       - **Adım 1 (2026-12-08): şema, yürütücü, denetleyici, karşılaştırma** (`tests/test_kapsam_genisleme.py`, 49
+         test). Kurallar değişmediği için 381 komut aynı (349/364, anlamamalı 15/17; HEAD ile birebir). Yeni alanlar
+         boşken `to_dict()`'e yazılmaz, eski planlar ve etiketler aynı kalır. Tam plan karşılaştırmasında ek ölçüler
+         sırasız, pay `islem` alanının parçası.
+       - **Yeni geliştirme dosyası** `eval/commands/gelistirme_kapsam.jsonl`: 48 komut (K1 10, K2 10, K3 9, K4 10,
+         K5 9; 8'i kontrol: değer listesi, "aylara göre", saatsiz tarih, pay'sız sayım, Grup 2), mevcut geliştirme
+         tablolarında, kurallardan önce etiketlendi. Kurallardan önce: tam plan 6/47, anlamamalı 0/1.
+       - **Etiket değişikliği (K7.1):** elle 45 "SGK'lı hastaların oranı" anlamamalı → `sayim` + pay (SGK == true;
+         belirsiz, seçenek Sigorta Türü == SGK; ikisi aynı satırlar); tur1 37 "ders geçme oranı en yüksek bölüm"
+         anlamamalı → pay. Tur1 28 ("ödevlerin yüzde kaçı", iki sütunun oranı) anlamamalı kalır. 381 komut yeni
+         etiketle: tam plan 349/365, anlamamalı 14/16 (elle 45 eskiden doğru reddediliyordu, şimdi yanlış sayılır).
 5. Dönem sonu: **kilitli küme bir kez açılır** (`kilitli_plan.csv` doldurulmuş olmalı), sonuç rapora girer.
    2. dönem için yeni bir kilitli küme yazılır.
 

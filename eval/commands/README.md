@@ -54,7 +54,21 @@ Her satır bir JSON nesnesi (JSONL):
   - Y satırın kendisiyse (bir ev, bir gönderi; "tek seferde"): `islem: liste`, satırlar sıralanır, ilk 1
   - Y yoksa ve değerin kendisi soruluyorsa ("en yüksek fiyat nedir"): `maks` / `min`
   - İlk 1'de eşitlik varsa sistem eşit olanların hepsini gösterir (etiket değişmez)
-- Şemanın ifade edemediği istekler (farklı değer sayısı, oran, tahmin) ve veride olmayan şeyler → `anlamamali`
+- Şemanın ifade edemediği istekler (farklı değer sayısı, iki sütunun oranı, tahmin) ve veride olmayan şeyler
+  (saat bilgisi olmayan tarihte saate göre analiz dahil) → `anlamamali`
+
+**Kapsam genişletmesi (karar 2026-12-08, K1-K5; `gelistirme_kapsam.jsonl`):**
+- Çoklu ölçü: "ortalama vize ve final notu" → `olcu: vize_notu, ek_olculer: [final_notu]` (anılma sırasıyla);
+  "Kadın ve erkek çalışanların ortalama maaşı" değer listesidir (`in`), çoklu ölçü değil
+- Döngüsel zaman: "hangi ayda / haftanın günlerine / saatlere göre" → `zaman.periyot` `ay_adi` / `haftanin_gunu` /
+  `saat` (yıllar birleşik); "aylara göre" zaman çizelgesi (`ay`) kalır. "hafta sonu" `gun_in [6, 7]`, "hafta içi"
+  `gun_in [1..5]`; "18'den sonra" `saat_arasi [18, 23]`, "12'den önce" `saat_arasi [0, 11]`; mevsim `ay_in`
+- "medyan / ortanca" → `medyan`; "standart sapma" → `std_sapma`
+- Pay: "X'lerin toplam … payı / yüzdesi" → `pay: {kosul: []}` + gruplama; "… olanların oranı" →
+  `islem: sayim, pay: {kosul: [koşul]}` (diğer koşullar `filtreler`de: payda). Yalnız sayım ve toplanabilir ölçünün
+  toplamı; iki sütunun oranı ("ödevlerin yüzde kaçı") `anlamamali` kalır
+- "adında / içinde X geçen", "X içeren / içermeyen" → `icerir` / `icermez`, değer komuttaki yazılışıyla
+  (karşılaştırma Türkçe karaktersiz); değerin kısmının dolaylı anılması ("M2 hattı") eskisi gibi `==` / `in`
 
 **Bölümler:** `gelistirme_sablon.jsonl` (`sablon_uret.py`, kolay), `gelistirme_elle.jsonl` (`elle_yazilan.py`,
 zor; kontrol tablosu `gelistirme_elle_kontrol.md`), forumdan gelenler (`gelistirme_forum.jsonl`, sonra). Olgu

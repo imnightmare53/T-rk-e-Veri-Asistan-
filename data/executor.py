@@ -3,9 +3,10 @@
 Sıra (SQL'deki WHERE -> GROUP BY -> ORDER BY -> LIMIT ile aynı):
     1. Kontrol   : sütunlar var mı, tipler işleme uygun mu (değilse PlanHatasi)
     2. Filtre    : plan.filtreler
-    3. Dönem     : plan.zaman varsa tarihleri periyot başına yuvarla (15.03.2024 -> 01.03.2024)
-    4. Hesaplama : gruplama + toplam/ortalama/sayım/...
-    5. Sıralama  : plan.siralama (değere göre sırala, ilk n)
+    3. Dönem     : plan.zaman varsa tarihleri periyot başına yuvarla (15.03.2024 -> 01.03.2024); döngüsel
+                   periyotta (ay adı, haftanın günü, saat) yıllar birleşir: Ocak..Aralık, Pazartesi..Pazar, 0..23
+    4. Hesaplama : gruplama + toplam/ortalama/sayım/medyan/std...; ek ölçüler ayrı sütunlar; pay -> yüzde
+    5. Sıralama  : plan.siralama (değere göre, ilk ölçüye; ilk n)
 
 Girdi tablosu, profiler'dan geçmiş olmalı (tarih sütunları datetime tipinde): profille(df).df
 
@@ -19,14 +20,21 @@ from typing import Any
 
 import pandas as pd
 
-from ortak.metin import tr_kucuk_harf
-from nlu.schema import AnalizPlani, Filtre, Islem
+from ortak.metin import ascii_katla, tr_kucuk_harf
+from nlu.schema import DONGUSEL, AnalizPlani, Filtre, Islem, Periyot
 
 LISTE_SINIRI = 1000
 
-_HESAP = {Islem.TOPLAM: "sum", Islem.ORTALAMA: "mean", Islem.MIN: "min", Islem.MAKS: "max"}
-_ETIKET = {Islem.TOPLAM: "Toplam", Islem.ORTALAMA: "Ortalama", Islem.MIN: "En Düşük", Islem.MAKS: "En Yüksek"}
+_HESAP = {Islem.TOPLAM: "sum", Islem.ORTALAMA: "mean", Islem.MIN: "min", Islem.MAKS: "max",
+          Islem.MEDYAN: "median", Islem.STD_SAPMA: "std"}
+_ETIKET = {Islem.TOPLAM: "Toplam", Islem.ORTALAMA: "Ortalama", Islem.MIN: "En Düşük", Islem.MAKS: "En Yüksek",
+           Islem.MEDYAN: "Medyan", Islem.STD_SAPMA: "Standart Sapma"}
 SAYIM_ADI = "Kayıt Sayısı"
+PAY_ADI = "Pay (%)"
+
+AYLAR = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"]
+GUNLER = ["Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi", "Pazar"]
+_DONGU_ETIKET = {Periyot.AY_ADI: "Ay", Periyot.HAFTANIN_GUNU: "Haftanın Günü", Periyot.SAAT: "Saat"}
 
 # nlu.schema.Periyot değeri -> pandas dönem kodu
 _DONEM = {"gun": "D", "hafta": "W", "ay": "M", "ceyrek": "Q", "yil": "Y"}
@@ -90,8 +98,8 @@ def calistir(df: pd.DataFrame, plan: AnalizPlani) -> Sonuc:
 # 1. Kontrol
 # ---------------------------------------------------------------------------
 def _kontrol(df: pd.DataFrame, plan: AnalizPlani) -> None:
-    adlar = [plan.olcu, plan.olcu2, plan.boyut, plan.zaman.sutun if plan.zaman else None]
-    adlar += [f.sutun for f in plan.filtreler]
+    adlar = [plan.olcu, plan.olcu2, plan.boyut, plan.zaman.sutun if plan.zaman else None, *plan.ek_olculer]
+    adlar += [f.sutun for f in plan.filtreler] + [f.sutun for f in (plan.pay.kosul if plan.pay else [])]
     for ad in adlar:
         if ad is not None and ad not in df.columns:
             raise PlanHatasi(f"'{ad}' adlı sütun veride yok. Mevcut sütunlar: {', '.join(map(str, df.columns))}")
@@ -101,8 +109,17 @@ def _kontrol(df: pd.DataFrame, plan: AnalizPlani) -> None:
         if not plan.olcu:
             raise PlanHatasi(f"'{islem.value}' işlemi için bir ölçü sütunu gerekli.")
         tarih_olabilir = islem in (Islem.MIN, Islem.MAKS)   # "en son tarih" anlamlı
-        if not (_sayisal(df[plan.olcu]) or (tarih_olabilir and _tarih(df[plan.olcu]))):
-            raise PlanHatasi(f"'{plan.olcu}' sütunu sayısal değil; {islem.value} hesaplanamaz.")
+        for ad in (plan.olcu, *plan.ek_olculer):
+            if not (_sayisal(df[ad]) or (tarih_olabilir and _tarih(df[ad]))):
+                raise PlanHatasi(f"'{ad}' sütunu sayısal değil; {islem.value} hesaplanamaz.")
+    if plan.ek_olculer:
+        if islem not in _HESAP and islem is not Islem.EGILIM:
+            raise PlanHatasi(f"'{islem.value}' işleminde birden çok ölçü kullanılamaz.")
+        for ad in plan.ek_olculer:
+            if not _sayisal(df[ad]):
+                raise PlanHatasi(f"'{ad}' sütunu sayısal değil; ölçü olamaz.")
+    if plan.pay is not None and islem not in (Islem.SAYIM, Islem.TOPLAM):
+        raise PlanHatasi("Pay (yüzde) yalnız kayıt sayısı ve toplam için hesaplanır.")
     if islem is Islem.ILISKI:
         for ad in (plan.olcu, plan.olcu2):
             if not _sayisal(df[ad]):
@@ -118,6 +135,19 @@ def _kontrol(df: pd.DataFrame, plan: AnalizPlani) -> None:
         raise PlanHatasi("Satırları sıralamak için bir ölçü sütunu gerekli.")
     if plan.zaman and not _tarih(df[plan.zaman.sutun]):
         raise PlanHatasi(f"'{plan.zaman.sutun}' sütunu tarih değil; zamana göre özetlenemez.")
+    saatli = [plan.zaman.sutun] if plan.zaman and plan.zaman.periyot is Periyot.SAAT else []
+    saatli += [f.sutun for f in plan.filtreler if f.op == "saat_arasi"]
+    for ad in saatli:
+        if not saat_bilgisi_var(df[ad]):
+            raise PlanHatasi(f"'{ad}' sütununda saat bilgisi yok (bütün değerler 00:00); saate göre hesaplanamaz.")
+
+
+def saat_bilgisi_var(seri: pd.Series) -> bool:
+    """Tarih sütununda en az bir değerin saati/dakikası/saniyesi 00:00:00 değil mi."""
+    if not _tarih(seri):
+        return False
+    s = seri.dropna()
+    return bool(((s.dt.hour != 0) | (s.dt.minute != 0) | (s.dt.second != 0)).any())
 
 
 def _sayisal(seri: pd.Series) -> bool:
@@ -175,6 +205,25 @@ def _filtre_maskesi(seri: pd.Series, f: Filtre, uyarilar: list[str], ek: dict) -
             raise PlanHatasi(f"'{f.sutun}' sütunu tarih değil; {op[:-2]} filtresi uygulanamaz.")
         return _bool(parca == int(deger))
 
+    if op == "gun_in":
+        if not _tarih(seri):
+            raise PlanHatasi(f"'{f.sutun}' sütunu tarih değil; haftanın günü filtresi uygulanamaz.")
+        return _bool((seri.dt.day_of_week + 1).isin([int(g) for g in deger]))
+
+    if op == "saat_arasi":
+        if not _tarih(seri):
+            raise PlanHatasi(f"'{f.sutun}' sütunu tarih değil; saat filtresi uygulanamaz.")
+        alt, ust = (int(x) for x in deger)
+        return _bool(seri.dt.hour.between(alt, ust))
+
+    if op in ("icerir", "icermez"):
+        if not _metin(seri):
+            raise PlanHatasi(f"'{f.sutun}' metin sütunu değil; '{op}' filtresi uygulanamaz.")
+        parcalar = [ascii_katla(str(d)) for d in (deger if isinstance(deger, (list, tuple)) else [deger])]
+        katli = seri.map(lambda h: ascii_katla(str(h)), na_action="ignore")
+        var = katli.map(lambda h: any(p in h for p in parcalar), na_action="ignore")
+        return _bool(var) if op == "icerir" else _bool(var == False) & seri.notna()  # noqa: E712 (NaN korunur)
+
     if op in ("son_n_gun", "son_n_ay"):
         if not _tarih(seri):
             raise PlanHatasi(f"'{f.sutun}' sütunu tarih değil; 'son N' filtresi uygulanamaz.")
@@ -219,56 +268,109 @@ def _bool(seri: pd.Series) -> pd.Series:
 # 3-5. Hesaplama
 # ---------------------------------------------------------------------------
 def _ozetle(veri: pd.DataFrame, plan: AnalizPlani, uyarilar: list[str]) -> Sonuc:
-    """toplam / ortalama / min / maks / sayım / eğilim; kategorik dağılım (= sayım)."""
+    """toplam / ortalama / min / maks / medyan / std / sayım / eğilim; kategorik dağılım (= sayım).
+    Ek ölçüler ayrı değer sütunlarıdır; pay varsa değerler yüzdeye çevrilir."""
     islem = plan.islem
     if islem is Islem.EGILIM:
         islem = Islem.TOPLAM if plan.olcu else Islem.SAYIM
     if islem is Islem.DAGILIM:
         islem = Islem.SAYIM
     sayim = islem is Islem.SAYIM
-    deger_adi = SAYIM_ADI if sayim else f"{_ETIKET[islem]} {plan.olcu}"
+    olculer = [] if sayim else [plan.olcu, *plan.ek_olculer]
+    adlar = [SAYIM_ADI] if sayim else [f"{_ETIKET[islem]} {o}" for o in olculer]
 
     anahtarlar: list[str] = []
     zaman = plan.zaman.sutun if plan.zaman else None
+    dongusel = bool(plan.zaman and plan.zaman.periyot in DONGUSEL)
+    zaman_anahtari = None
     if zaman:
         veri = _bos_at(veri, zaman, uyarilar)
-        veri = veri.assign(**{zaman: veri[zaman].dt.to_period(_DONEM[plan.zaman.periyot.value])})
-        anahtarlar.append(zaman)
+        if dongusel:
+            zaman_anahtari = f"{zaman} ({_DONGU_ETIKET[plan.zaman.periyot]})"
+            veri = veri.assign(**{zaman_anahtari: _dongu_degeri(veri[zaman], plan.zaman.periyot)})
+        else:
+            zaman_anahtari = zaman
+            veri = veri.assign(**{zaman: veri[zaman].dt.to_period(_DONEM[plan.zaman.periyot.value])})
+        anahtarlar.append(zaman_anahtari)
     if plan.boyut:
         veri = _bos_at(veri, plan.boyut, uyarilar)
         anahtarlar.append(plan.boyut)
-    if not sayim:
-        _bos_say(veri, plan.olcu, uyarilar)
+    for o in olculer:
+        _bos_say(veri, o, uyarilar)
+
+    def hesapla(v: pd.DataFrame) -> pd.DataFrame:
+        if not anahtarlar:
+            return pd.DataFrame({ad: [len(v) if sayim else _hesapla(v[o], islem)]
+                                 for ad, o in zip(adlar, olculer or [None])})
+        gruplar = v.groupby(anahtarlar, observed=True, sort=False)
+        if sayim:
+            return gruplar.size().rename(SAYIM_ADI).to_frame()
+        return pd.concat({ad: _hesapla(gruplar[o], islem) for ad, o in zip(adlar, olculer)}, axis=1)
+
+    tablo = hesapla(veri)
+    if anahtarlar and zaman and not dongusel and not veri.empty:
+        tablo = pd.concat({ad: _bos_donemleri_doldur(tablo[ad], veri, zaman, plan.boyut,
+                                                      doldur=islem in (Islem.TOPLAM, Islem.SAYIM))
+                           for ad in adlar}, axis=1)
+    if plan.pay is not None:
+        tablo, adlar = _pay(tablo, adlar, veri, plan, hesapla, anahtarlar, zaman_anahtari, uyarilar)
+    elif sayim:
+        tablo[SAYIM_ADI] = tablo[SAYIM_ADI].astype("Int64")
 
     if not anahtarlar:
-        deger = len(veri) if sayim else _hesapla(veri[plan.olcu], islem)
-        return Sonuc(pd.DataFrame({deger_adi: [deger]}), "sayi", y=deger_adi)
-
-    gruplar = veri.groupby(anahtarlar, observed=True, sort=False)
-    seri = gruplar.size() if sayim else _hesapla(gruplar[plan.olcu], islem)
-    if zaman and not veri.empty:
-        seri = _bos_donemleri_doldur(seri, veri, zaman, plan.boyut, doldur=islem in (Islem.TOPLAM, Islem.SAYIM))
-    tablo = seri.rename(deger_adi).reset_index()
-    if sayim:
-        tablo[deger_adi] = tablo[deger_adi].astype("Int64")
-    if zaman:
+        return Sonuc(tablo, "sayi" if len(adlar) == 1 else "tablo", y=adlar[0])
+    tablo = tablo.reset_index()
+    if zaman and not dongusel:
         tablo[zaman] = tablo[zaman].dt.start_time
 
-    tur = "seri" if zaman else "tablo"
+    tur = "seri" if zaman and not dongusel else "tablo"
     if plan.siralama:
-        tablo = tablo.sort_values(deger_adi, ascending=plan.siralama.yon == "artan", kind="stable",
+        tablo = tablo.sort_values(adlar[0], ascending=plan.siralama.yon == "artan", kind="stable",
                                   na_position="last")
         if plan.siralama.n:
-            tablo = _ilk_n_esitlerle(tablo, deger_adi, plan.siralama.n, uyarilar, zaman or plan.boyut)
+            tablo = _ilk_n_esitlerle(tablo, adlar[0], plan.siralama.n, uyarilar, zaman_anahtari or plan.boyut)
         tur = "tablo"                    # değere göre sıralanmış dönemler artık bir zaman serisi değil
     else:
         tablo = _tr_sirala(tablo, anahtarlar)
 
     return Sonuc(
         tablo.reset_index(drop=True), tur,
-        x=zaman or plan.boyut, y=deger_adi,
+        x=zaman_anahtari or plan.boyut, y=adlar[0],
         renk=plan.boyut if zaman and plan.boyut else None,
     )
+
+
+def _dongu_degeri(seri: pd.Series, periyot: Periyot) -> pd.Series:
+    """Yılları birleştiren dönem: ay adı / gün adı (takvim sırasıyla sıralı kategori) ya da saat (0-23)."""
+    if periyot is Periyot.SAAT:
+        return seri.dt.hour.astype(int)
+    if periyot is Periyot.AY_ADI:
+        adlar, no = AYLAR, seri.dt.month - 1
+    else:
+        adlar, no = GUNLER, seri.dt.day_of_week
+    return pd.Series(pd.Categorical.from_codes(no.astype(int), categories=adlar, ordered=True), index=seri.index)
+
+
+def _pay(tablo: pd.DataFrame, adlar: list[str], veri: pd.DataFrame, plan: AnalizPlani, hesapla,
+         anahtarlar: list[str], zaman_anahtari: str | None, uyarilar: list[str]) -> tuple[pd.DataFrame, list[str]]:
+    """Değerleri yüzdeye çevirir.
+    kosul boş : değer / bütün grupların toplamı (zaman + boyut varsa aynı dönemdeki grupların toplamı)
+    kosul dolu: koşulu sağlayan satırlardaki değer / bütün satırlardaki değer (grup başına)"""
+    yeni_adlar = [PAY_ADI] if len(adlar) == 1 else [f"{PAY_ADI} {ad}" for ad in adlar]
+    payda = tablo.astype(float)
+    if plan.pay.kosul:
+        maske = _filtrele(veri, plan.pay.kosul, uyarilar, {})
+        pay = hesapla(maske).astype(float)
+        pay = pay.reindex(payda.index).fillna(0.0) if anahtarlar else pay
+        oran = pay.to_numpy() / payda.to_numpy()
+        sonuc = pd.DataFrame(oran * 100, index=payda.index, columns=adlar)
+    elif zaman_anahtari and plan.boyut:
+        sonuc = payda / payda.groupby(level=zaman_anahtari, observed=True).transform("sum") * 100
+    else:
+        sonuc = payda / payda.sum() * 100
+    sonuc = sonuc.replace([float("inf"), float("-inf")], float("nan"))
+    sonuc.columns = yeni_adlar
+    return sonuc, yeni_adlar
 
 
 def _hesapla(nesne, islem: Islem):

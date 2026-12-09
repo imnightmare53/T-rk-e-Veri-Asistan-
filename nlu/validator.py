@@ -9,6 +9,16 @@ Karar 2a: mantıksız plan çalıştırılmadan bırakılmaz; otomatik düzeltil
     eğilim istendi ama tarih sütunu yok                        sayısal zaman boyutu (Yıl) varsa ona göre toplam
     liste sıralaması için ölçü yok                             sıralama kaldırılır
     zaman filtresi verinin tarih aralığının dışında            uyarı ("veride 2024'ten sonrası yok")
+
+Kapsam genişletmesi (karar 2026-12-08). "Reddetme": denetim planı değiştirir; modelin planı bu yüzden elenir
+(kademeli.elenme_nedenleri: "gecerlilik"), kuralların planı düzeltilmiş hâliyle uyarıyla çalışır (Karar 2a).
+    medyan/std_sapma kategorik sütunda (K3)                     sayım (kural 1, ortalama ile aynı)
+    ek ölçü sayısal değil / işlem çoklu ölçü almıyor (K1)      ek ölçü kaldırılır
+    pay ortalama/medyan/min/maks/... ile ya da yoğun ölçünün
+      toplamıyla (fiyat) (K4)                                  pay kaldırılır
+    pay koşulsuz ve gruplama yok (hep %100)                    pay kaldırılır
+    saat gruplaması / saat filtresi, sütunda saat bilgisi yok  saat gruplaması / filtresi kaldırılır
+      (bütün değerler 00:00) (K2)
 """
 from __future__ import annotations
 
@@ -19,14 +29,16 @@ from typing import TYPE_CHECKING
 import pandas as pd
 
 from nlu.roles import Rol, SutunRolu
-from nlu.schema import AnalizPlani, Islem
+from nlu.schema import AnalizPlani, Islem, Periyot
 
 if TYPE_CHECKING:
     from data.profiler import VeriProfili
 
-OLCU_GEREKEN = {Islem.TOPLAM, Islem.ORTALAMA, Islem.MIN, Islem.MAKS}
+OLCU_GEREKEN = {Islem.TOPLAM, Islem.ORTALAMA, Islem.MIN, Islem.MAKS, Islem.MEDYAN, Islem.STD_SAPMA}
+COKLU_OLCU = OLCU_GEREKEN | {Islem.EGILIM}
 _ISLEM_ADI = {Islem.TOPLAM: "toplam", Islem.ORTALAMA: "ortalama", Islem.MIN: "en düşük değer",
-              Islem.MAKS: "en yüksek değer", Islem.DAGILIM: "değer dağılımı"}
+              Islem.MAKS: "en yüksek değer", Islem.DAGILIM: "değer dağılımı", Islem.MEDYAN: "medyan",
+              Islem.STD_SAPMA: "standart sapma"}
 
 
 def denetle(plan: AnalizPlani, roller: dict[str, SutunRolu], profil: VeriProfili | None = None) -> AnalizPlani:
@@ -81,6 +93,49 @@ def denetle(plan: AnalizPlani, roller: dict[str, SutunRolu], profil: VeriProfili
     # 6. Sayımda ölçü gereksiz
     if p.islem is Islem.SAYIM:
         p.olcu = None
+
+    # 8. Ek ölçüler (K1): yalnız çoklu ölçü alan işlemde, sayısal ve ana ölçüden farklı
+    if p.ek_olculer:
+        if p.islem not in COKLU_OLCU or not p.olcu:
+            u.append(f"Birden çok ölçü bu analizde kullanılamaz; {', '.join(p.ek_olculer)} hesaba katılmadı.")
+            p.ek_olculer = []
+        else:
+            kalan = []
+            for o in p.ek_olculer:
+                if o == p.olcu or o in kalan:
+                    continue
+                if not olcu_olabilir(o):
+                    u.append(f"{o} sayısal bir sütun değil; hesaba katılmadı.")
+                    continue
+                kalan.append(o)
+            p.ek_olculer = kalan
+
+    # 9. Pay (K4): yalnız sayım ya da toplanabilir ölçünün toplamı; koşulsuz payda gruplama gerekir
+    if p.pay is not None:
+        yogun = [o for o in ([p.olcu] + p.ek_olculer if p.olcu else []) if o in roller and roller[o].yogun]
+        if p.islem not in (Islem.SAYIM, Islem.TOPLAM):
+            u.append(f"Pay (yüzde) yalnız kayıt sayısı ve toplam için hesaplanır; {_ISLEM_ADI.get(p.islem, p.islem.value)}"
+                     " için pay hesaplanmadı.")
+            p.pay = None
+        elif yogun:
+            u.append(f"{', '.join(yogun)} toplanabilir bir ölçü değil; payı hesaplanmadı.")
+            p.pay = None
+        elif not p.pay.kosul and not (p.boyut or p.zaman):
+            u.append("Gruplama ya da koşul olmadan pay her zaman %100; pay hesaplanmadı.")
+            p.pay = None
+
+    # 10. Saat (K2): tarih sütununda gerçek saat bilgisi olmalı
+    if profil is not None:
+        from data.executor import saat_bilgisi_var
+
+        def saatsiz(sutun: str) -> bool:
+            return sutun in profil.df.columns and not saat_bilgisi_var(profil.df[sutun])
+        if p.zaman and p.zaman.periyot is Periyot.SAAT and saatsiz(p.zaman.sutun):
+            u.append(f"{p.zaman.sutun} sütununda saat bilgisi yok; saate göre gruplanmadı.")
+            p.zaman = None
+        for f in [f for f in p.filtreler if f.op == "saat_arasi" and saatsiz(f.sutun)]:
+            u.append(f"{f.sutun} sütununda saat bilgisi yok; saat filtresi uygulanmadı.")
+            p.filtreler.remove(f)
 
     # 7. Zaman filtresi verinin dışında
     if profil is not None:

@@ -8,6 +8,9 @@ Her komut için bulunan plan beklenen planla alan alan karşılaştırılır:
     YÜRÜTME   = plan farklı olsa da iki plan çalıştırılınca sonuç tablosu aynı (Karar 3a)
     ANLAMAMALI = "anlamamali": true komutlarda sistem "anlayamadım" demeli
 
+Kapsam genişletmesi (2026-12-08): ek ölçüler "olcu" alanında sırasız karşılaştırılır; pay "islem" alanının
+parçasıdır (pay koşulu filtreler gibi karşılaştırılır); döngüsel periyot "zaman" alanındadır.
+
 Karşılaştırma kuralları: filtrelerin sırası önemsizdir; sayılar 2024 ile 2024.0 aynıdır; metin değerleri Türkçe
 küçük harfe göre karşılaştırılır; tarihler gün çözünürlüğündedir.
 """
@@ -20,7 +23,7 @@ from typing import Any
 import pandas as pd
 
 from nlu.schema import AnalizPlani
-from ortak.metin import tr_kucuk_harf
+from ortak.metin import ascii_katla, tr_kucuk_harf
 
 ALANLAR = ["islem", "olcu", "boyut", "filtreler", "zaman", "siralama", "grafik"]
 TAM_PLAN_ALANLARI = [a for a in ALANLAR if a != "grafik"]
@@ -86,22 +89,29 @@ def _deger(d: Any) -> Any:
     return d
 
 
-def _filtreler(p: AnalizPlani) -> frozenset:
+def _filtreler(p: AnalizPlani, filtreler=None) -> frozenset:
     sonuc = set()
-    for f in p.filtreler:
+    for f in (p.filtreler if filtreler is None else filtreler):
         deger = _deger(f.deger)
-        if f.op == "in":
+        if f.op in ("icerir", "icermez"):                 # yürütücü gibi Türkçe karaktersiz karşılaştırır
+            deger = tuple(sorted(ascii_katla(str(x)) for x in (f.deger if isinstance(f.deger, list) else [f.deger])))
+        if f.op in ("in", "gun_in"):
             deger = tuple(sorted(deger, key=str))
         sonuc.add((f.sutun, f.op, deger))
     return frozenset(sonuc)
+
+
+def _pay(p: AnalizPlani):
+    return None if p.pay is None else _filtreler(p, p.pay.kosul)
 
 
 def alanlari_karsilastir(beklenen: AnalizPlani, bulunan: AnalizPlani | None) -> dict[str, bool]:
     if bulunan is None:
         return {a: False for a in ALANLAR}
     return {
-        "islem": beklenen.islem == bulunan.islem,
-        "olcu": (beklenen.olcu, beklenen.olcu2) == (bulunan.olcu, bulunan.olcu2),
+        "islem": beklenen.islem == bulunan.islem and _pay(beklenen) == _pay(bulunan),
+        "olcu": ((beklenen.olcu, beklenen.olcu2, frozenset(beklenen.ek_olculer))
+                 == (bulunan.olcu, bulunan.olcu2, frozenset(bulunan.ek_olculer))),
         "boyut": beklenen.boyut == bulunan.boyut,
         "filtreler": _filtreler(beklenen) == _filtreler(bulunan),
         "zaman": beklenen.zaman == bulunan.zaman,
