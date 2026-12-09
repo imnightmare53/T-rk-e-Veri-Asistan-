@@ -386,6 +386,30 @@ Türkçe açıklama → sonuç tablosu; grafik türü seçiliyor ama çizilmiyor
                teşhisten kalmaydı.
            - tur 1:45 (anlamamalı), 47 ve 54: modele gidiyor; yalnız kurallarda son karar "kısmen anlaşıldı".
          - `tests/test_yerlesme.py` (14 test).
+   - **PLANDA (karar 2026-12-09, henüz yapılmadı): tek mesajda birden çok istek.** Örnek: "illere göre toplam
+     satışı göster, bir de en çok satan 5 ürünü listele".
+     - Basit ve güvenli sürüm: mesaj yalnız açık sınırlardan bölünür. Bu sınırlar ayrı cümleler, "bir de",
+       "ayrıca" ve noktalı virgüldür.
+     - "ve"den bölünmez, çünkü "ve" filtre değerlerini ve ölçüleri de bağlar.
+     - Her parça normal hattan geçer, sonuçlar sırayla gösterilir. Bir parça başarısız olursa diğerleri yine
+       gösterilir.
+     - Model ve eğitim verisi değişmez. Bu iş model eğitimi Colab'da sürerken yapılabilir.
+     - Yapılırsa 381'de gerileme kontrolü yapılır. Ayrıca geliştirme tarafında küçük bir çoklu istek kümesiyle
+       ölçülür.
+     - **"ve" ile bağlanmış iki istek, durum (2026-12-09, yalnız kurallar, 4 örnek):**
+       - 2'sinde uyarı çıkıyor ama plan iki isteğin karışımı:
+         - "bölgelere göre toplam satış tutarını göster ve en çok satan 5 şehri listele": ilk isteğe ikincinin
+           "ilk 5" sıralaması eklendi. Uyarı yalnız 'şehri' için çıktı.
+         - "şehirlere göre ortalama satış adedini ve aylara göre toplam satış tutarını göster": ikincinin "aylara
+           göre" kısmı ilk isteğe girdi. Uyarı yalnız 'toplam satış tutarını' için çıktı.
+       - 2'si SESSİZ yutuluyor:
+         - "Ege'deki toplam satışları göster ve Marmara'daki satış sayısını bul" -> Bölge in [Ege, Marmara]
+           toplamı. Sayım düştü.
+         - "kliniklere göre ortalama yatış süresini göster ve en pahalı 3 tedaviyi listele" -> ilk isteğe "ilk 3"
+           eklendi. "tedavi" zayıf eşleşme olduğu için uyarı çıkmadı.
+       - Önerilen tespit: "ve"den sonra kendi emir fiili olan yeni bir yan cümle gelirse ("göster ve … listele",
+         "… göster ve … bul") iki istek işareti sayılır. Bu durumda bölmeden "ikinci isteği uygulayamadım: '…';
+         ayrı sorun" uyarısı verilir ve komut modele gider. Bölme yine yalnız açık sınırlarda yapılır.
 5. Dönem sonu: **kilitli küme bir kez açılır** (`kilitli_plan.csv` doldurulmuş olmalı), sonuç rapora girer.
    2. dönem için yeni bir kilitli küme yazılır.
 
