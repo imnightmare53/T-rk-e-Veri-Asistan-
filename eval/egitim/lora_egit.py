@@ -1,30 +1,47 @@
-"""Gemma-4-E4B'ye QLoRA ince ayarı (karar 2026-12-08: bu bilgisayarda, RTX 4050 6 GB).
+"""Gemma-4-E4B'ye QLoRA ince ayarı (karar 2026-12-08: eğitim Colab'da, T4; yerel 6 GB yalnız deneme için).
 
 Proje ortamında DEĞİL, eğitim ortamında çalışır (torch + transformers + peft + bitsandbytes):
 
-    <egitim>/venv/Scripts/python.exe eval/egitim/lora_egit.py --model <egitim>/gemma-4-E4B-it \
-        --veri <egitim>/deneme/deneme.jsonl --cikti <egitim>/deneme/adaptor --adim 20
+    python lora_egit.py --model google/gemma-4-E4B-it --veri egitim.jsonl --cikti /content/drive/MyDrive/lora/tam \
+        --adim 500 --yer colab --hesap fp16 --dogrulama dogrulama.jsonl --kod kod --veri-klasoru kod/eval/datasets
 
-Bellek yerleşimi: dil katmanları 4 bit (NF4) ekran kartında; katman başı gömme tablosu (embed_tokens_per_layer,
-bf16 5,6 GB, yalnız satır okunur) ile ses/görüntü kısımları işlemci RAM'inde. Yalnız LoRA katmanları eğitilir.
-Kayıp yalnız cevap (plan JSON) jetonlarında hesaplanır. Rapor: <cikti>/rapor.json (süre, tepe bellek, kayıplar).
+Kayıp yalnız cevap (plan JSON) jetonlarında hesaplanır: istem jetonlarının etiketi -100.
+Uzunluk: --en-uzun'u aşan örnek varsa eğitim BAŞLAMAZ (hiçbir örnek kesilmez ya da sessizce atlanmaz; karar
+2026-12-08). En uzun örnek ve sınır rapora yazılır.
+Ara kayıt (--kayit-araligi, varsayılan 100 adım): <cikti>/ara/adim_N/ (adaptör + iyileştirici + sıra + rastgelelik
+durumu). Oturum kesilirse aynı komut --devam ile son ara kayıttan sürer. Colab'da <cikti> Google Drive'dadır.
+Doğrulama (--dogrulama): her ara kayıtta doğrulama satırlarının planları üretilir, tabloda çalıştırılır
+(eval/egitim/dogrulama.py); en yüksek puanlı ara kayıt <cikti>/en_iyi/'ye kopyalanır. Kümeler ayrı raporlanır.
+Çıktılar: <cikti>/son/ (son adaptör), <cikti>/en_iyi/, <cikti>/rapor.json.
+
+Bellek yerleşimi (--yer yerel): dil katmanları 4 bit (NF4) ekran kartında; katman başı gömme tablosu
+(embed_tokens_per_layer) ile ses/görüntü kısımları işlemci RAM'inde. Yalnız LoRA katmanları eğitilir.
 """
 from __future__ import annotations
 
 import argparse
 import json
 import math
+import os
 import random
+import shutil
+import sys
 import time
 from pathlib import Path
 
+# Bellek parçalanmasını azaltır (pilot 2: doğrulamadan sonra eğitimde OOM uyarıları). torch'tan önce ayarlanmalı.
+os.environ.setdefault("PYTORCH_CUDA_ALLOC_CONF", "expandable_segments:True")
+
 import torch
-from peft import LoraConfig, get_peft_model
+from peft import LoraConfig, get_peft_model, set_peft_model_state_dict
+from safetensors.torch import load_file
 from transformers import AutoModelForImageTextToText, AutoTokenizer, BitsAndBytesConfig
 
 HEDEF = r".*language_model.*\.(q_proj|k_proj|v_proj|o_proj|gate_proj|up_proj|down_proj)"
 CPU_PARCALARI = ("model.language_model.embed_tokens_per_layer", "model.vision_tower", "model.audio_tower",
                  "model.embed_vision", "model.embed_audio")
+TUR_SONU = "<turn|>"          # Gemma 4 sohbet şablonunda tur sonu (sunucunun EOS'u)
+CEVAP_JETON = 400             # nlu/yerel_model.py ile aynı
 
 
 def cihaz_haritasi(model_klasoru: Path) -> dict[str, str | int]:
@@ -49,43 +66,128 @@ def cihaz_haritasi(model_klasoru: Path) -> dict[str, str | int]:
     return harita
 
 
-def ornekleri_hazirla(tok, yol: Path, en_uzun: int) -> list[dict]:
-    ornekler = []
+def istem_metni(tok, mesajlar: list[dict]) -> str:
+    return tok.apply_chat_template(mesajlar, tokenize=False, add_generation_prompt=True)
+
+
+def ornekleri_hazirla(tok, yol: Path, en_uzun: int) -> tuple[list[dict], list[tuple[str, int]]]:
+    """(örnekler, sınırı aşanlar [(kaynak, jeton)]). Aşan varsa çağıran durur."""
+    ornekler, asan = [], []
     for satir in yol.read_text(encoding="utf-8").splitlines():
-        m = json.loads(satir)["messages"]
-        istem = tok.apply_chat_template(m[:-1], tokenize=False, add_generation_prompt=True)
-        tam = istem + m[-1]["content"] + "<turn|>"   # Gemma 4 sohbet şablonunda tur sonu
+        d = json.loads(satir)
+        m = d["messages"]
+        istem = istem_metni(tok, m[:-1])
         ids_istem = tok(istem, add_special_tokens=False)["input_ids"]
-        ids = tok(tam, add_special_tokens=False)["input_ids"]
+        ids = tok(istem + m[-1]["content"] + TUR_SONU, add_special_tokens=False)["input_ids"]
+        if ids[:len(ids_istem)] != ids_istem:
+            raise SystemExit(f"{d.get('kaynak')}: istem ile cevabın sınırında jetonlar birleşiyor; maske kayar")
         if len(ids) > en_uzun:
-            continue
+            asan.append((d.get("kaynak", "?"), len(ids)))
         etiket = [-100] * len(ids_istem) + ids[len(ids_istem):]
         ornekler.append({"input_ids": ids, "labels": etiket})
-    return ornekler
+    return ornekler, asan
+
+
+# ---------------------------------------------------------------------------
+# Doğrulama
+# ---------------------------------------------------------------------------
+@torch.no_grad()
+def dogrula(model, tok, satirlar: list[dict], tablolar: dict, toplu: int) -> tuple[dict, list[dict], float]:
+    from eval.egitim.dogrulama import degerlendir, ozetle
+    t = time.time()
+    model.eval()
+    tok.padding_side = "left"
+    sonuclar = []
+    bitis = sorted({tok.convert_tokens_to_ids(TUR_SONU), tok.eos_token_id} - {None})
+    for i in range(0, len(satirlar), toplu):
+        parca = satirlar[i:i + toplu]
+        g = tok([istem_metni(tok, s["messages"]) for s in parca], add_special_tokens=False, return_tensors="pt",
+                padding=True).to("cuda")
+        cikti = model.generate(**g, max_new_tokens=CEVAP_JETON, do_sample=False, use_cache=True,
+                               eos_token_id=bitis, pad_token_id=tok.pad_token_id)
+        for s, c in zip(parca, cikti[:, g["input_ids"].shape[1]:]):
+            ham = tok.decode(c, skip_special_tokens=True)
+            r = degerlendir(ham, s, tablolar[s["veri"]])
+            r["ham"] = ham
+            sonuclar.append(r)
+        del g, cikti
+    model.train()
+    torch.cuda.empty_cache()        # üretimin önbelleği eğitime dönmeden bırakılsın
+    return ozetle(sonuclar), sonuclar, time.time() - t
+
+
+# ---------------------------------------------------------------------------
+# Ara kayıt
+# ---------------------------------------------------------------------------
+def ara_kaydet(model, opt, klasor: Path, durum: dict) -> None:
+    gecici = klasor.with_name(klasor.name + ".yaziliyor")
+    if gecici.exists():
+        shutil.rmtree(gecici)
+    model.save_pretrained(gecici)
+    torch.save({**durum, "opt": opt.state_dict(), "py_rng": random.getstate(),
+                "torch_rng": torch.get_rng_state(), "cuda_rng": torch.cuda.get_rng_state_all()},
+               gecici / "durum.pt")
+    if klasor.exists():
+        shutil.rmtree(klasor)
+    gecici.rename(klasor)           # yarım kalmış yazım "son kayıt" sanılmasın
+
+
+def son_ara_kayit(cikti: Path) -> Path | None:
+    adaylar = [k for k in (cikti / "ara").glob("adim_*") if (k / "durum.pt").exists()]
+    return max(adaylar, key=lambda k: int(k.name.split("_")[1]), default=None)
 
 
 def main() -> int:
     p = argparse.ArgumentParser()
-    p.add_argument("--model", type=Path, required=True)
+    p.add_argument("--model", required=True)
     p.add_argument("--veri", type=Path, required=True)
     p.add_argument("--cikti", type=Path, required=True)
     p.add_argument("--adim", type=int, default=20, help="iyileştirme adımı (her adım --birikim örnek)")
     p.add_argument("--birikim", type=int, default=4)
     p.add_argument("--oran", type=float, default=2e-4)
     p.add_argument("--r", type=int, default=16)
-    p.add_argument("--en-uzun", type=int, default=2048)
+    p.add_argument("--en-uzun", type=int, default=1024, help="bunu aşan örnek varsa eğitim başlamaz")
     p.add_argument("--tohum", type=int, default=0)
     p.add_argument("--yer", choices=["yerel", "colab"], default="yerel",
                    help="yerel: 6 GB, PLE ve ses/görüntü işlemcide; colab: hepsi ekran kartında (T4 15 GB)")
     p.add_argument("--hesap", choices=["bf16", "fp16"], default="bf16",
                    help="4 bit katmanların hesap türü; T4 bf16'yı yavaş taklit eder, sorun olursa fp16")
+    p.add_argument("--kayit-araligi", type=int, default=100, help="kaç adımda bir ara kayıt (+ doğrulama)")
+    p.add_argument("--devam", action="store_true", help="<cikti>/ara/ içindeki son ara kayıttan sür")
+    p.add_argument("--dogrulama", type=Path, help="lora_veri.py --dogrulama satırları")
+    p.add_argument("--kod", type=Path, help="proje kodunun klasörü (data/, nlu/, ortak/, eval/): doğrulama için")
+    p.add_argument("--veri-klasoru", type=Path, help="doğrulama tablolarının klasörü")
+    p.add_argument("--toplu", type=int, default=8, help="doğrulamada aynı anda üretilen örnek")
     a = p.parse_args()
+    if a.dogrulama and not (a.kod and a.veri_klasoru):
+        p.error("--dogrulama için --kod ve --veri-klasoru gerekli")
     a.cikti.mkdir(parents=True, exist_ok=True)
     random.seed(a.tohum)
     torch.manual_seed(a.tohum)
 
     t0 = time.time()
     tok = AutoTokenizer.from_pretrained(a.model)
+    ornekler, asan = ornekleri_hazirla(tok, a.veri, a.en_uzun)
+    uzunluklar = [len(o["input_ids"]) for o in ornekler]
+    en_uzun_ornek = max(uzunluklar, default=0)
+    print(f"{len(ornekler)} örnek; en uzun {en_uzun_ornek} jeton, sınır {a.en_uzun}", flush=True)
+    if asan:
+        (a.cikti / "rapor.json").write_text(json.dumps(
+            {"hata": f"{len(asan)} örnek {a.en_uzun} jetonu aşıyor; eğitim başlamadı", "en_uzun_sinir": a.en_uzun,
+             "jeton_en_cok": en_uzun_ornek, "asanlar": asan[:50]}, ensure_ascii=False, indent=1), encoding="utf-8")
+        print(f"DURDU: {len(asan)} örnek sınırı aşıyor (ilk 10: {asan[:10]}). Veriyi kısalt ya da --en-uzun'u "
+              f"büyüt (bellek!).", flush=True)
+        return 1
+
+    dogrulama, tablolar = [], {}
+    if a.dogrulama:
+        sys.path.insert(0, str(a.kod.resolve()))
+        from eval.egitim.dogrulama import tablo_yukle
+        dogrulama = [json.loads(s) for s in a.dogrulama.read_text(encoding="utf-8").splitlines() if s.strip()]
+        for v in sorted({s["veri"] for s in dogrulama}):
+            tablolar[v] = tablo_yukle(a.veri_klasoru / v)
+        print(f"doğrulama: {len(dogrulama)} satır, {len(tablolar)} tablo", flush=True)
+
     tur = torch.bfloat16 if a.hesap == "bf16" else torch.float16
     q = BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4", bnb_4bit_compute_dtype=tur,
                            bnb_4bit_use_double_quant=True, llm_int8_enable_fp32_cpu_offload=a.yer == "yerel",
@@ -93,7 +195,7 @@ def main() -> int:
                                                   "embed_tokens_per_layer", "lm_head"])
     model = AutoModelForImageTextToText.from_pretrained(
         a.model, quantization_config=q, dtype=tur,
-        device_map=cihaz_haritasi(a.model) if a.yer == "yerel" else {"": 0},
+        device_map=cihaz_haritasi(Path(a.model)) if a.yer == "yerel" else {"": 0},
         low_cpu_mem_usage=True)
     yukleme = time.time() - t0
     model.config.use_cache = False
@@ -102,14 +204,28 @@ def main() -> int:
     model = get_peft_model(model, LoraConfig(r=a.r, lora_alpha=2 * a.r, lora_dropout=0.05, target_modules=HEDEF,
                                              task_type="CAUSAL_LM"))
     egitilen = sum(x.numel() for x in model.parameters() if x.requires_grad)
-
-    ornekler = ornekleri_hazirla(tok, a.veri, a.en_uzun)
-    uzunluklar = [len(o["input_ids"]) for o in ornekler]
     opt = torch.optim.AdamW([x for x in model.parameters() if x.requires_grad], lr=a.oran)
+
+    bas_adim, kayiplar, sira, gecmis, en_iyi = 0, [], [], [], None
+    dogrulama_sn = 0.0              # bu çalıştırmadaki doğrulama süresi (eğitim süresinden ayrı)
+    if a.devam:
+        k = son_ara_kayit(a.cikti)
+        if k is None:
+            print("--devam: ara kayıt yok, baştan başlıyor", flush=True)
+        else:
+            set_peft_model_state_dict(model, load_file(str(k / "adapter_model.safetensors")))
+            d = torch.load(k / "durum.pt", weights_only=False)
+            opt.load_state_dict(d["opt"])
+            random.setstate(d["py_rng"])
+            torch.set_rng_state(d["torch_rng"])
+            torch.cuda.set_rng_state_all(d["cuda_rng"])
+            bas_adim, kayiplar, sira, gecmis, en_iyi = d["adim"], d["kayiplar"], d["sira"], d["gecmis"], d["en_iyi"]
+            print(f"--devam: {k.name} kaydından, adım {bas_adim + 1}'den sürüyor", flush=True)
+
     torch.cuda.reset_peak_memory_stats()
     model.train()
-    kayiplar, sira, t1 = [], [], time.time()
-    for adim in range(a.adim):
+    t1 = time.time()
+    for adim in range(bas_adim, a.adim):
         top = 0.0
         for _ in range(a.birikim):
             if not sira:
@@ -132,15 +248,36 @@ def main() -> int:
             return 1
         print(f"adım {adim + 1}/{a.adim} kayıp {top:.4f} tepe bellek "
               f"{torch.cuda.max_memory_allocated() / 2**30:.2f} GB", flush=True)
-    egitim = time.time() - t1
-    model.save_pretrained(a.cikti)
+
+        n = adim + 1
+        if n % a.kayit_araligi == 0 or n == a.adim:
+            if dogrulama:
+                ozet, ayrinti, sure = dogrula(model, tok, dogrulama, tablolar, a.toplu)
+                dogrulama_sn += sure
+                gecmis.append({"adim": n, **ozet, "sure_sn": round(sure)})
+                print(f"doğrulama adım {n}: {json.dumps(ozet, ensure_ascii=False)} ({sure:.0f} sn)", flush=True)
+                (a.cikti / "dogrulama").mkdir(exist_ok=True)
+                (a.cikti / "dogrulama" / f"adim_{n}.jsonl").write_text(
+                    "\n".join(json.dumps(r, ensure_ascii=False) for r in ayrinti) + "\n", encoding="utf-8")
+                if en_iyi is None or ozet["puan"] > en_iyi["puan"]:
+                    en_iyi = {"adim": n, "puan": ozet["puan"]}
+                    if (a.cikti / "en_iyi").exists():
+                        shutil.rmtree(a.cikti / "en_iyi")
+                    model.save_pretrained(a.cikti / "en_iyi")
+            ara_kaydet(model, opt, a.cikti / "ara" / f"adim_{n}",
+                       {"adim": n, "kayiplar": kayiplar, "sira": sira, "gecmis": gecmis, "en_iyi": en_iyi})
+    egitim = time.time() - t1 - dogrulama_sn
+    model.save_pretrained(a.cikti / "son")
     rapor = {"ornek": len(ornekler), "jeton_ort": round(sum(uzunluklar) / max(1, len(uzunluklar))),
-             "jeton_en_cok": max(uzunluklar, default=0), "adim": a.adim, "birikim": a.birikim, "r": a.r,
+             "jeton_en_cok": en_uzun_ornek, "en_uzun_sinir": a.en_uzun, "asan_ornek": 0,
+             "adim": a.adim, "birikim": a.birikim, "r": a.r, "oran": a.oran,
              "yer": a.yer, "hesap": a.hesap, "gpu": torch.cuda.get_device_name(0),
              "egitilen_parametre": egitilen, "yukleme_sn": round(yukleme), "egitim_sn": round(egitim),
-             "adim_basi_sn": round(egitim / max(1, a.adim), 1),
+             "dogrulama_sn": round(dogrulama_sn),
+             "adim_basi_sn": round(egitim / max(1, a.adim - bas_adim), 1), "devam_edilen_adim": bas_adim,
              "tepe_bellek_gb": round(torch.cuda.max_memory_allocated() / 2**30, 2),
-             "tepe_ayrilan_gb": round(torch.cuda.max_memory_reserved() / 2**30, 2), "kayiplar": kayiplar,
+             "tepe_ayrilan_gb": round(torch.cuda.max_memory_reserved() / 2**30, 2),
+             "dogrulama": gecmis, "en_iyi": en_iyi, "kayiplar": kayiplar,
              "ilk_kayip": kayiplar[0] if kayiplar else math.nan, "son_kayip": kayiplar[-1] if kayiplar else math.nan}
     (a.cikti / "rapor.json").write_text(json.dumps(rapor, ensure_ascii=False, indent=1), encoding="utf-8")
     print(json.dumps({k: v for k, v in rapor.items() if k != "kayiplar"}, ensure_ascii=False))

@@ -283,9 +283,13 @@ PLAN_ALANLARI = ("islem", "olcu", "olcu2", "boyut", "zaman", "filtreler", "siral
 
 
 def hedef_metni(plan: AnalizPlani) -> str:
-    """Eğitim hedefi: modelin üreteceği plan JSON'u (şemadaki alanlar, sabit sırayla)."""
+    """Eğitim hedefi: modelin üreteceği plan JSON'u (şemadaki alanlar, sabit sırayla).
+
+    Biçim, sunucunun json_schema ile ürettiği metnin harfi harfine aynısıdır: 2 boşluk girinti, her alan ayrı satırda
+    (json.dumps(indent=2, ensure_ascii=False)). Karar 2026-12-08 (Karar 1a): pilot adaptör tek satırlık hedefle
+    eğitilmişti; şemalı çıktıda biçim eğitimdekinden farklı kalınca istenmeyen sıralama ekliyordu."""
     d = plan.to_dict()
-    return json.dumps({k: d.get(k) for k in PLAN_ALANLARI}, ensure_ascii=False)
+    return json.dumps({k: d.get(k) for k in PLAN_ALANLARI}, ensure_ascii=False, indent=2)
 
 
 # ---------------------------------------------------------------------------
@@ -362,6 +366,18 @@ class ModelCevabi:
     uyari: str = ""               # istem bağlam sınırına yaklaştıysa
 
 
+def plan_istek_govdesi(mesajlar: list[dict], sema: dict) -> dict:
+    """Plan isteğinin gövdesi (eval/egitim/sablon_karsilastir.py aynı gövdeyi gönderir: karşılaştırma gerçek
+    isteğin aynısı üzerinde yapılsın)."""
+    return {
+        "messages": mesajlar,
+        "temperature": 0,
+        "max_tokens": CEVAP_JETON,
+        "response_format": {"type": "json_schema", "json_schema": {"name": "plan", "schema": sema}},
+        "chat_template_kwargs": {"enable_thinking": False},   # Qwen için; Gemma'da sunucu --reasoning off
+    }
+
+
 class YerelModel:
     def __init__(self, adres: str = SUNUCU, zaman_asimi: float = 120.0) -> None:
         self.adres, self.zaman_asimi = adres.rstrip("/"), zaman_asimi
@@ -426,13 +442,7 @@ class YerelModel:
             return ""
 
     def plan_uret(self, mesajlar: list[dict], sema: dict) -> ModelCevabi:
-        govde = {
-            "messages": mesajlar,
-            "temperature": 0,
-            "max_tokens": CEVAP_JETON,
-            "response_format": {"type": "json_schema", "json_schema": {"name": "plan", "schema": sema}},
-            "chat_template_kwargs": {"enable_thinking": False},   # Qwen için; Gemma'da sunucu --reasoning off
-        }
+        govde = plan_istek_govdesi(mesajlar, sema)
         istek = urllib.request.Request(f"{self.adres}/v1/chat/completions", json.dumps(govde).encode("utf-8"),
                                        {"Content-Type": "application/json"})
         bas = time.perf_counter()
