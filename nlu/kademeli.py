@@ -27,6 +27,7 @@ from nlu.explain import acikla
 from nlu.planner import PlanSonucu, Secenek
 from nlu.schema import AnalizPlani, Islem
 from nlu.validator import denetle
+from nlu.yerlesme import yerlesmeyenler
 from ortak.metin import ascii_katla, tr_kucuk_harf
 
 if TYPE_CHECKING:
@@ -41,6 +42,7 @@ ORTALAMA_KELIMELERI = frozenset({
 ESIK_OPLARI = {">", ">=", "<", "<=", "arasi", "son_n_gun", "son_n_ay"}
 ESITLIK_OPLARI = {"==", "yil==", "ay==", "yil_in", "ay_in", "in"}
 MODEL_ETIKETI = "dil modelinin önerisi"
+KURAL_ETIKETI = "kuralların planı (bir kısmı uygulanmadan)"
 
 
 @dataclass
@@ -55,7 +57,8 @@ class KademeAyarlari:
 @dataclass
 class Kademe:
     """Kademeli kararın kaydı (PlanSonucu.adimlar["kademe"])."""
-    yol: str                               # yalniz_kural | model_ayni | model_secenek | model_elendi | model_yok
+    yol: str                               # yalniz_kural | model_ayni | model_secenek | model_ilk | model_elendi |
+                                           # model_yok
     neden: str = ""
     model: ModelCevabi | None = None
     elenme: list[str] = field(default_factory=list)
@@ -153,6 +156,14 @@ class KademeliPlanlayici:
             kural.adimlar["kademe"] = Kademe("model_ayni" if elenme == ["ayni_plan"] else "model_elendi",
                                              ", ".join(elenme), cevap, elenme)
             return kural
+        if kural.adimlar.get("yerlesmeyen") and not yerlesmeyenler(
+                kural.adimlar["tokenler"], kural.adimlar, plan, self.pl._kimlik_sutunlari(),
+                self.pl._zaman_sutunlari()):
+            # Kurallar tanıdığı bir parçayı plana koyamadı, model koydu (karar 2026-12-09): modelin planı ilk,
+            # kuralların eksik planı (uyarısıyla) seçenek
+            kural.adimlar["kademe"] = Kademe("model_ilk", "", cevap)
+            eksik = Secenek(KURAL_ETIKETI, kural.plan, acikla(kural.plan))
+            return replace(kural, plan=plan, aciklama=acikla(plan), alternatifler=[eksik] + kural.alternatifler)
         secenek = Secenek(MODEL_ETIKETI, plan, acikla(plan))
         kural.adimlar["kademe"] = Kademe("model_secenek", "", cevap)
         return replace(kural, alternatifler=[secenek] + kural.alternatifler)

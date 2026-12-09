@@ -332,6 +332,32 @@ Türkçe açıklama → sonuç tablosu; grafik türü seçiliyor ama çizilmiyor
          bağlanmaz, açıklanmış sayılır. Açıklama: "Ürün içinde 'kahve' geçenler filtrelendi". Ölçüm: kapsam K5
          9/9 (önce 1/9), düzelen 8, bozulan 0 (381 + tur 1 + kapsam), toplam tam plan 372/451 -> 380/451.
          `tests/test_k5_icerme.py` (16 test).
+       - **Karar (a), 2026-12-09: K2, K1, K4 için kural yazılmaz, model öğrenir.** Kurallar bu yapıları yalnız
+         TANIR ve modele yönlendirir. Genel kural (`nlu/yerlesme.py`): kuralların tanıyıp plana koyamadığı her parça
+         açıklanamamış sayılır. Bu parçalar: güçlü sütun / değer eşleşmesi, zaman ifadesi, oran / pay / yüzde
+         kelimesi, gün adı, "saat" ve açık işlem kelimesi. Böyle bir parça varsa komut modele gider. Model
+         parçaları yerleştirirse planı ilk sıraya geçer (`model_ilk`), kuralların eksik planı seçenek olur. Model de
+         yerleştiremezse kural planı "Şu kısmı uygulayamadım: '…' (neden). Sonuç bu kısım olmadan hesaplandı."
+         uyarısıyla kısmi cevaptır. Bilinmeyen kelimeler (≤ eşik) de bu uyarıya girer; hiçbir kelime sessizce
+         atlanmaz.
+         - Yerleşmiş sayılan durumlar:
+           - "kaç satış", "satış sayısı": sayımda satırın kendisi.
+           - "toplam kaç": sayım.
+           - Kimlik sütunu.
+           - Liste planındaki sütunlar.
+           - Planda zaman öğesi varken zaman sütunu eşleşmesi.
+           - Niteleyici, bulanık ve anlam eşleşmeleri sayılmaz.
+         - Oran / yüzde artık kapsam dışı reddi DEĞİL (şemada `pay` var). "Kaç farklı" reddi duruyor.
+         - **Ölçüm (yalnız kurallar, HEAD worktree'ye karşı):**
+           - Tam plan değişmedi (380/451). Bozulan 0. Düzelen 1: tur 1:45 anlamamalı, artık reddediliyor.
+           - 381'de anlamamalı 14/16 değişmedi.
+           - Modele giden komut: 381'de 60 -> 63, tur 1'de 30 -> 33 (+6, -3), kapsam'da 15 -> 28.
+           - Teşhis: doğru kural planlarında yanlış alarm 0/380, yeni yakalanan 15 komutun hepsinde kural planı
+             yanlış.
+           - Maliyet: tur 1:47 ve 54 (cevaplanmalı) ile tur 1:45 (anlamamalı), eklenen parçalarla eşiği (>3)
+             aşıp "kısmen anlaşıldı" oldu ve artık modele gitmiyor.
+           - Kademeli doğruluk (ilk / ilk 2) sunucu gerektirir, ölçülmedi.
+         - `tests/test_yerlesme.py` (14 test).
 5. Dönem sonu: **kilitli küme bir kez açılır** (`kilitli_plan.csv` doldurulmuş olmalı), sonuç rapora girer.
    2. dönem için yeni bir kilitli küme yazılır.
 

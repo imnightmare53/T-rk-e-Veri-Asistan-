@@ -502,9 +502,17 @@ def test_mevsim_ay_listesi(satis):
     assert _f(satis.planla("yaz aylarında toplam satış tutarı").plan) == [("Tarih", "ay_in", [6, 7, 8])]
 
 
-@pytest.mark.parametrize("komut", ["Ankara'daki satışların yüzdesi", "kaç farklı şehir var"])
-def test_desteklenmeyen_hesap_anlasilmadi(satis, komut):
-    assert satis.planla(komut).plan is None
+def test_desteklenmeyen_hesap_anlasilmadi(satis):
+    assert satis.planla("kaç farklı şehir var").plan is None
+
+
+def test_yuzde_reddedilmez_modele_gider(satis):
+    """Oran / yüzde şemada var (pay, karar 2026-12-09): reddedilmez; kurallar pay kurmaz, kelime plana yerleşmez,
+    komut modele gider ve kural planı uyarıyla gelir."""
+    from nlu.kademeli import modele_gider
+    s = satis.planla("Ankara'daki satışların yüzdesi")
+    assert s.plan is not None and modele_gider(s)
+    assert any("Şu kısmı uygulayamadım: 'yüzdesi'" in u for u in s.plan.uyarilar)
 
 
 def test_toplam_kac_sayimdir(satis):

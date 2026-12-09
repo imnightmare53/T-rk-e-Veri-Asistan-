@@ -25,6 +25,7 @@ from datetime import date
 from typing import TYPE_CHECKING, Any
 
 from nlu.aciklama import aciklanamayan
+from nlu.yerlesme import kapsananlar, uyari_metni, yerlesmeyenler
 from nlu.case_roles import (
     BOYUT, DEGER_FILTRESI, KARSILASTIRMA, OLCU, PERIYOT_ROLU, ZAMAN_FILTRESI, RolIpucu,
     olcu_sutunlari, rolleri_cikar,
@@ -237,6 +238,14 @@ class Planlayici:
         plan, secenekler = kurulum.kur()
         sonuc_plan = self._bitir(plan, n.istenen_grafik)
         adimlar["aciklanamayan"] = [k.yuzey for k in aciklanamayan(t, adimlar, sonuc_plan)]
+        # Tanınıp plana yerleşmeyen parça açıklanamamış sayılır (karar 2026-12-09): komut modele gider, model de
+        # yerleştiremezse plan "şu kısmı uygulayamadım" uyarısıyla kısmi cevaptır. Hiçbir kelime sessizce atlanmaz.
+        adimlar["tokenler"] = t
+        adimlar["yerlesmeyen"] = yerlesmeyenler(t, adimlar, sonuc_plan, self._kimlik_sutunlari(),
+                                                self._zaman_sutunlari())
+        icinde = {id(t[i]) for i in kapsananlar(adimlar["yerlesmeyen"])}
+        bilinmeyen = [k.yuzey for k in aciklanamayan(t, adimlar, sonuc_plan) if id(k) not in icinde]
+        adimlar["aciklanamayan"] = bilinmeyen + [y.ifade for y in adimlar["yerlesmeyen"]]
         alternatifler = []
         gorulen = {sonuc_plan.to_json()}
         for etiket, p in secenekler:
@@ -258,6 +267,9 @@ class Planlayici:
             kelimeler = ", ".join(f"'{k}'" for k in adimlar["aciklanamayan"])
             return self._kismen(sonuc_plan, " ".join(adimlar["aciklanamayan"]),
                                 f"{kelimeler} kelimelerini tabloya bağlayamadım", adimlar)
+        uyari = uyari_metni(adimlar["yerlesmeyen"], bilinmeyen)
+        if uyari:
+            sonuc_plan.uyarilar.append(uyari)
         return PlanSonucu(sonuc_plan, acikla(sonuc_plan), alternatifler, adimlar=adimlar, gorunumler=gorunumler)
 
     def _kismen(self, plan: AnalizPlani, kisim: str, neden: str, adimlar: dict) -> PlanSonucu:
@@ -282,6 +294,13 @@ class Planlayici:
         if uyari:
             plan.uyarilar.append(uyari)
         return plan
+
+    def _kimlik_sutunlari(self) -> set[str]:
+        return {a for a, r in self.roller.items() if r.ana is Rol.KIMLIK}
+
+    def _zaman_sutunlari(self) -> set[str]:
+        return set(self.tarih_sutunlari) | {a for a, r in self.roller.items()
+                                            if r.ana is Rol.ZAMAN or Rol.ZAMAN in r.yanlar}
 
     # --- 1. grup, kural D: yer / kurum adı -> tablonun yer sütunu ---------
     def _yer_sutunlari(self) -> list[str]:

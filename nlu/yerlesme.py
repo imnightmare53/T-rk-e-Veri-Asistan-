@@ -1,0 +1,162 @@
+"""Tanınıp plana yerleşmeyen parçalar (karar 2026-12-09: hiçbir kelime sessizce yok sayılmaz).
+
+Kurallar bir parçayı tanıyıp plana koyamıyorsa ("pazartesi günleri" -> plan tarih kullanmıyor; "fiyat ve adet
+ortalaması" -> ikinci ölçü düştü; "toplam içindeki payı" -> pay yok) o parça açıklanamamış sayılır: komut modele
+gider; model de yerleştiremezse kural planı "şu kısmı uygulayamadım" uyarısıyla kısmi cevap olarak gösterilir.
+
+Bir parça plana şu durumda yerleşmiş sayılır:
+    sütun / değer eşleşmesi   sütunu (ya da bir alternatifi) planın herhangi bir yerinde geçer: ölçü, ölçü2, ek
+                              ölçüler, boyut, zaman, filtreler, pay koşulu. Yalnız güçlü eşleşmeler sayılır (tam
+                              ad, değer, eş anlamlı, tamlamanın başı); niteleyici ("kaç satış" -> Satış Tutarı,
+                              "sipariş sayısı" -> sipariş zamanı: satırın kendisi), bulanık ve anlam eşleşmesi
+                              sayılmaz. Kimlik sütunu (satırın kendisi) ve liste planında her sütun (liste bütün
+                              sütunları gösterir) yerleşmiş sayılır; sayımda sayılan şey de ("kaç satış", "satış
+                              sayısı"). Zaman sütunu eşleşmesi planda herhangi bir
+                              zaman öğesi varsa yerleşmiştir.
+    zaman ifadesi             planda zaman ya da bir zaman sütununa (tarih, yıl, ay) filtre / gruplama var.
+    oran / pay kelimesi       planda pay var ("oranı", "yüzde kaçı", "payı").
+    gün adı, "saat"           planda haftanın günü / saat periyodu ya da gun_in / saat_arasi filtresi var.
+    açık işlem kelimesi       planın işlemi o kelimenin işlemi ("ortalaması" ama plan toplam -> yerleşmedi);
+                              "toplam" sayımda da yerleşmiştir ("toplam kaç hasta var").
+Bir sütun eşleşmesinin aralığındaki kelime ("İndirim Oranı") kelime kuralına girmez.
+"""
+from __future__ import annotations
+
+import re
+from dataclasses import dataclass
+from typing import TYPE_CHECKING, Any, Iterable
+
+from nlu.column_matcher import BAS, DEGER_ESLESMESI, DEGER_SUTUN, ESANLAMLI, TAM_AD
+from nlu.normalizer import ISLEV, KELIME, Token
+from nlu.schema import Islem, Periyot
+from ortak.metin import ascii_katla
+
+if TYPE_CHECKING:
+    from nlu.schema import AnalizPlani
+
+PAY_KELIMESI = re.compile(r"^(oran|yuzde|pay(i|in|lar|da|ini|inin)?$)")
+GUNLER = ("pazartesi", "sali", "carsamba", "persembe", "cuma", "cumartesi", "pazar")
+GUN_KELIMESI = re.compile(rf"^({'|'.join(GUNLER)})(lari|leri|i|si|u|nun|nin|in|un|ya|ye|e|a|da|de|ta|te)?$")
+SAAT_KELIMESI = re.compile(r"^saat(ler|lere|lerde|lerine|e|te|i|in)?$")
+DONGUSEL_FILTRE = {"gun_in", "saat_arasi"}
+GUCLU_KANITLAR = {TAM_AD, DEGER_ESLESMESI, ESANLAMLI, DEGER_SUTUN, BAS}
+# Açık işlem kelimeleri: söylenen işlem plandaki işlem değilse kelime yerleşmemiştir. Sayım, "en çok" gibi
+# sıralama sözleri ve grafik sözleri girmez (onlar başka alanlara yerleşir ya da etiket kuralı işlemi değiştirir).
+ACIK_ISLEMLER = {Islem.ORTALAMA, Islem.TOPLAM, Islem.MEDYAN, Islem.STD_SAPMA}
+
+
+@dataclass
+class Yerlesmeyen:
+    bas: int
+    bit: int
+    ifade: str
+    neden: str
+
+
+def plan_sutunlari(plan: AnalizPlani) -> set[str]:
+    s = {plan.olcu, plan.olcu2, plan.boyut, *plan.ek_olculer, *(f.sutun for f in plan.filtreler)}
+    if plan.zaman is not None:
+        s.add(plan.zaman.sutun)
+    if plan.pay is not None:
+        s |= {f.sutun for f in plan.pay.kosul}
+    return {x for x in s if x}
+
+
+def _zaman_var(plan: AnalizPlani, zaman_sutunlari: set[str]) -> bool:
+    return (plan.zaman is not None or plan.boyut in zaman_sutunlari
+            or any(f.sutun in zaman_sutunlari for f in plan.filtreler))
+
+
+def _dongusel_var(plan: AnalizPlani) -> bool:
+    return ((plan.zaman is not None and plan.zaman.periyot in (Periyot.HAFTANIN_GUNU, Periyot.SAAT))
+            or any(f.op in DONGUSEL_FILTRE for f in plan.filtreler))
+
+
+def _ifade(tokenler: list[Token], bas: int, bit: int) -> str:
+    return " ".join(t.yuzey for t in tokenler[bas:bit])
+
+
+def yerlesmeyenler(tokenler: list[Token], adimlar: dict[str, Any], plan: AnalizPlani | None,
+                   kimlik_sutunlari: Iterable[str] = (), zaman_sutunlari: Iterable[str] = ()) -> list[Yerlesmeyen]:
+    """Kuralların tanıdığı ama plana girmeyen parçalar (komuttaki sırayla). zaman_sutunlari: tarih sütunları ve
+    zaman rolündeki sayısal / kategorik sütunlar (Yıl, Ay)."""
+    if plan is None:
+        return []
+    from nlu.intent import ISLEM_KELIMELERI      # döngüsel içe aktarma yok, ama intent ağır: geç yükle
+    sutunlar = plan_sutunlari(plan)
+    kimlik, zaman = set(kimlik_sutunlari), set(zaman_sutunlari)
+    liste = plan.islem is Islem.LISTE
+    sonuc: list[Yerlesmeyen] = []
+    kapali: set[int] = set()
+    for x in adimlar.get("icermeler", ()) or ():
+        kapali |= set(range(x.bas, x.bit))
+    for e in adimlar.get("eslesmeler", ()) or ():
+        kapali |= set(range(e.bas, e.bit))
+        if liste or not {k.tur for k in e.secilen.kanitlar} & GUCLU_KANITLAR:
+            continue
+        if plan.islem is Islem.SAYIM and _sayilan(tokenler, e.bas, e.bit):
+            continue
+        adaylar = {e.sutun} | {a.sutun for a in e.alternatifler}
+        if adaylar & (sutunlar | kimlik):
+            continue
+        if adaylar & zaman and _zaman_var(plan, zaman):
+            continue
+        ne = f"'{e.secilen.deger}' değeri" if e.secilen.deger else f"{e.sutun} sütunu"
+        sonuc.append(Yerlesmeyen(e.bas, e.bit, _ifade(tokenler, e.bas, e.bit), f"{ne} plana girmedi"))
+    for z in adimlar.get("zamanlar", ()) or ():
+        kapali |= set(range(z.bas, z.bit))
+        if not _zaman_var(plan, zaman):
+            sonuc.append(Yerlesmeyen(z.bas, z.bit, _ifade(tokenler, z.bas, z.bit), "zaman ifadesi plana girmedi"))
+    for i, t in enumerate(tokenler):
+        if i in kapali or t.tur not in (KELIME, ISLEV):      # "yüzde" işlev kelimesi olarak etiketlenir
+            continue
+        y = ascii_katla(t.yuzey).lower()
+        if PAY_KELIMESI.match(y) and plan.pay is None:
+            sonuc.append(Yerlesmeyen(i, i + 1, t.yuzey, "oran / pay hesaplanmadı"))
+        elif (GUN_KELIMESI.match(y) or SAAT_KELIMESI.match(y)) and not _dongusel_var(plan):
+            sonuc.append(Yerlesmeyen(i, i + 1, t.yuzey, "gün / saat koşulu plana girmedi"))
+        else:
+            islem = ISLEM_KELIMELERI.get(ascii_katla(t.kok)) or ISLEM_KELIMELERI.get(y)
+            islem = islem[0] if isinstance(islem, tuple) else islem
+            if islem in ACIK_ISLEMLER and plan.islem is not islem and not _islem_baska_yerde(plan, islem):
+                sonuc.append(Yerlesmeyen(i, i + 1, t.yuzey, f"istenen işlem ({islem.value}) planda yok"))
+    return _birlestir(sorted(sonuc, key=lambda x: x.bas), tokenler)
+
+
+def _birlestir(parcalar: list[Yerlesmeyen], tokenler: list[Token]) -> list[Yerlesmeyen]:
+    """Bitişik parçalar tek parçadır: "pazartesi" + "günleri" -> "pazartesi günleri" (nedenler birlikte)."""
+    sonuc: list[Yerlesmeyen] = []
+    for y in parcalar:
+        if sonuc and y.bas <= sonuc[-1].bit:
+            o = sonuc[-1]
+            bit = max(o.bit, y.bit)
+            neden = o.neden if y.neden in o.neden else f"{o.neden}; {y.neden}"
+            sonuc[-1] = Yerlesmeyen(o.bas, bit, _ifade(tokenler, o.bas, bit), neden)
+        else:
+            sonuc.append(y)
+    return sonuc
+
+
+def kapsananlar(parcalar: list[Yerlesmeyen]) -> set[int]:
+    return {i for y in parcalar for i in range(y.bas, y.bit)}
+
+
+def _sayilan(tokenler: list[Token], bas: int, bit: int) -> bool:
+    """Sayımda sayılan şey satırın kendisidir: "kaç satış", "satış sayısı"."""
+    onceki = ascii_katla(tokenler[bas - 1].kok) if bas > 0 else ""
+    sonraki = ascii_katla(tokenler[bit].kok) if bit < len(tokenler) else ""
+    return onceki == "kac" or sonraki in ("sayi", "adet")
+
+
+def _islem_baska_yerde(plan: AnalizPlani, islem: Islem) -> bool:
+    """"toplam içindeki payı": pay hesabı toplamı kendisi kullanır; "toplam kaç hasta": toplam sayı."""
+    return islem is Islem.TOPLAM and (plan.pay is not None or plan.islem is Islem.SAYIM)
+
+
+def uyari_metni(yerlesmeyen: list[Yerlesmeyen], aciklanamayan: list[str]) -> str | None:
+    """Kısmi cevap uyarısı: "Şu kısmı uygulayamadım: ..." (boşsa None)."""
+    parcalar = [f"'{y.ifade}' ({y.neden})" for y in yerlesmeyen]
+    parcalar += [f"'{k}' (tabloya bağlanamadı)" for k in aciklanamayan]
+    if not parcalar:
+        return None
+    return "Şu kısmı uygulayamadım: " + "; ".join(parcalar) + ". Sonuç bu kısım olmadan hesaplandı."

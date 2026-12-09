@@ -50,7 +50,7 @@ DENETIMLER = {                         # birikimli: kapalı -> hepsi açık
     "+ toplanabilirlik": KademeAyarlari(hal_eki=False),
     "+ hâl eki (= ana)": KademeAyarlari(),
 }
-MODEL_CAGRILDI = ("model_ayni", "model_secenek", "model_elendi")
+MODEL_CAGRILDI = ("model_ayni", "model_secenek", "model_ilk", "model_elendi")
 
 
 # --- komut başına sonuç ---------------------------------------------------------

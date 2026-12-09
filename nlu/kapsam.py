@@ -103,19 +103,18 @@ def kapsam_disi(tokenler: list[Token], eslesmeler: list[Eslesme]) -> KapsamSonuc
 
 
 def _desteksiz(tokenler: list[Token], eslesmeler: list[Eslesme]) -> KapsamSonucu | None:
-    """Şemada karşılığı olmayan hesaplar (README: desteklenmeyen istek anlamamalıdır): oran/yüzde ("SGK'lı
-    hastaların oranı") ve farklı değer sayımı ("kaç farklı müşteri"). Kelime bir sütunun adıysa ("İndirim Oranı")
-    durdurulmaz."""
+    """Şemada karşılığı olmayan hesap (README: desteklenmeyen istek anlamamalıdır): farklı değer sayımı ("kaç
+    farklı müşteri"). Kelime bir sütunun adıysa durdurulmaz. Oran / yüzde artık şemada var (pay, karar 2026-12-09):
+    reddedilmez; kurallar pay kurmadığı için kelime plana yerleşmez ve komut modele gider (nlu/yerlesme.py)."""
     kapali = _kapali(eslesmeler)
     for i, t in enumerate(tokenler):
         if i in kapali or t.tur != KELIME:
             continue
         y, onceki = _y(t), _y(tokenler[i - 1] if i > 0 else None)
-        if y.startswith(("oran", "yuzde")) or (y.startswith(("farkli", "benzersiz")) and onceki == "kac"):
-            ne = "oran / yüzde" if y.startswith(("oran", "yuzde")) else "farklı değer sayımı"
+        if y.startswith(("farkli", "benzersiz")) and onceki == "kac":
             return KapsamSonucu(DESTEKSIZ, t.yuzey,
-                                f"'{t.yuzey}': {ne} hesabı henüz desteklenmiyor. Sayıları ayrı ayrı sorabilirsiniz "
-                                "(ör. \"sigorta türlerine göre hasta sayısı\").")
+                                f"'{t.yuzey}': farklı değer sayımı hesabı henüz desteklenmiyor. Sayıları ayrı ayrı "
+                                "sorabilirsiniz (ör. \"sigorta türlerine göre hasta sayısı\").")
     return None
 
 
