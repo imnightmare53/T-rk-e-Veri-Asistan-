@@ -185,6 +185,28 @@ sabit `random_state`), `eval/datasets/` (13 veri dosyası), `models/*.npz` (git 
   aynı çift ilk 2'de doğruda (denetimler doğru cevabı kaybettirmemeli).
 - Ekrana ve `ozet.md`'ye yalnız özet; komut başına sonuç `komutlar.jsonl`'de (taze turda tur kapanana kadar
   açılmaz, ROADMAP "Taze tur dosyası").
+- **Ön kayıt: kısmi cevap ve üç sınıf (karar 2026-12-09; taze içeriği görülmeden yazıldı).**
+  - Birincil ölçüt değişmez. Cevaplanabilir komutta ilk plan beklenen planla aynı değilse yanlıştır; kısmi cevap
+    da buna dahildir. Anlamamalı komutta yalnız ret doğrudur.
+  - Ek ölçüt (`eval/taze_tur.py: sinif`): her komut üç sınıftan birine girer.
+    - Doğru: birincil ölçütle aynı.
+    - Uyarılı: yanlış ama kullanıcı bir eksiklik işareti görüyor. İşaretler: kısmi cevap uyarısı ("Uygulayamadım",
+      "Tanımadığım kelime", "Bu ayrı bir istek"), "kısmen anlaşıldı", cevaplanabilir komutta "anlayamadım",
+      seçenekli soru.
+    - Sessiz yanlış: işaretsiz yanlış plan ya da anlamamalı komuta düz cevap.
+  - Sessiz yanlış oranı, tüm komutlar (cevaplanabilir + anlamamalı) paydada olmak üzere her satırda ayrıca
+    raporlanır.
+- **Ön kayıt: eşdeğer planlar (karar 2026-12-09).**
+  - Doğruluk plan eşitliğiyle belirlenir (`eval/metrics.py: tam_plan_ayni`). Sonuç tablosu eşitliği
+    (`tablolar_ayni`, "yürütme doğruluğu") yalnız ikincil ölçüttür; kademeli yolda bir de modelin planını
+    elemek için kullanılır (`tablo_ayni`).
+  - Yalnız yazım farkı olan filtreler eşit sayılır (`esdeger_filtre`):
+    - tek elemanlı `in` ile `==`, tek elemanlı `not in` ile `!=`;
+    - tek aylı `ay_in` ile `ay==`, tek yıllı `yil_in` ile `yil==`;
+    - listelerde sıra ve tekrar fark etmez.
+  - Sonucu değiştirebilecek hiçbir fark eşit sayılmaz.
+  - Geliştirme kümelerinde (381, tur 1, kapsam, çoklu; yalnız kural ve kayıtlı modelle kademeli) değişen komut
+    0. Etiketler ve kurallar zaten aynı yazımı kullanıyor; kural, modelin farklı yazımına karşı önlemdir.
 - Belirlenimlilik: hesaplama iki ayrı süreçte farklı `PYTHONHASHSEED` ile birebir aynı sonucu verdi.
 
 ### Geliştirme kümesinde prova (381 komut, `eval/results/2026-12-07_taze_tur_provasi/`)

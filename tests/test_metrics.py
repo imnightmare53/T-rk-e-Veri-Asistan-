@@ -115,3 +115,21 @@ def test_kilitli_kume_bayraksiz_calismaz(tmp_path, capsys):
     kilitli = yol.rename(tmp_path / "kilitli_deneme.jsonl")
     assert main([str(kilitli)]) == 2
     assert "--kilitli-olcum" in capsys.readouterr().err
+
+
+def test_esdeger_filtreler_ayni_sayilir():
+    """Ön kayıt (karar 2026-12-09): tek elemanlı in ile ==, tek aylı ay_in ile ay== aynı plandır."""
+    from nlu.schema import AnalizPlani
+    from eval.metrics import tam_plan_ayni
+
+    def p(*filtreler):
+        return AnalizPlani.from_dict({"islem": "toplam", "olcu": "Tutar", "olcu2": None, "boyut": None, "zaman": None,
+                                      "filtreler": [dict(zip(("sutun", "op", "deger"), f)) for f in filtreler],
+                                      "siralama": None})
+    assert tam_plan_ayni(p(("Şehir", "in", ["Ankara"])), p(("Şehir", "==", "Ankara")))
+    assert tam_plan_ayni(p(("Şehir", "not in", ["Ankara"])), p(("Şehir", "!=", "Ankara")))
+    assert tam_plan_ayni(p(("Tarih", "ay_in", [3])), p(("Tarih", "ay==", 3)))
+    assert tam_plan_ayni(p(("Tarih", "yil_in", [2024])), p(("Tarih", "yil==", 2024)))
+    assert tam_plan_ayni(p(("Şehir", "in", ["İzmir", "Ankara", "Ankara"])), p(("Şehir", "in", ["Ankara", "İzmir"])))
+    assert not tam_plan_ayni(p(("Şehir", "in", ["Ankara", "İzmir"])), p(("Şehir", "==", "Ankara")))
+    assert not tam_plan_ayni(p(("Tarih", "ay_in", [3, 4])), p(("Tarih", "ay==", 3)))

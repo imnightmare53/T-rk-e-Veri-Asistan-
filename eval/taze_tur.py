@@ -62,12 +62,40 @@ class Sonuc:
     soru: bool = False
     yol: str = ""
     ek: dict = field(default_factory=dict)
+    uyarili: bool = False                  # kısmi cevap uyarısı ya da "kısmen anlaşıldı" (sessiz değil)
 
 
 def _sonuc(s: PlanSonucu) -> Sonuc:
     sec = s.alternatifler + s.gorunumler
     k = s.adimlar.get("kademe")
-    return Sonuc(s.plan, sec[0].plan if sec else None, bool(s.alternatifler), k.yol if k else "")
+    return Sonuc(s.plan, sec[0].plan if sec else None, bool(s.alternatifler), k.yol if k else "",
+                 uyarili=kismi_cevap(s))
+
+
+def kismi_cevap(s: PlanSonucu) -> bool:
+    """Kullanıcıya eksik olduğu söylenen cevap: kısmi cevap uyarısı (uygulanamayan parça, tanınmayan kelime, ayrı
+    istek) ya da "kısmen anlaşıldı"."""
+    from nlu.iki_istek import UYARI as IKI_ISTEK
+    from nlu.yerlesme import kismi_uyari_mi
+    if s.plan is None:
+        return bool(s.anlasilmayan_kisim)
+    ayri = IKI_ISTEK.split("'")[0]
+    return any(kismi_uyari_mi(u) or u.startswith(ayri) for u in s.plan.uyarilar)
+
+
+def sinif(o: Ornek, s: Sonuc) -> str:
+    """Ön kayıt (karar 2026-12-09), birincil ölçütün yanında: doğru | uyarılı | sessiz_yanlis.
+    Cevaplanabilir: ilk plan doğruysa doğru (birincil ölçütle aynı); değilse kullanıcı bir eksiklik işareti
+    görüyorsa (kısmi cevap uyarısı, "kısmen anlaşıldı", "anlayamadım", seçenekli soru) uyarılı; hiçbiri yoksa sessiz
+    yanlış. Anlamamalı: ret doğru (birincil ölçütle aynı); cevap verilmiş ama uyarılı ya da soruluysa uyarılı;
+    düz cevapsa sessiz yanlış."""
+    if o.anlamamali:
+        if s.plan is None and not s.soru:
+            return "dogru"
+        return "uyarili" if (s.uyarili or s.soru) else "sessiz_yanlis"
+    if _dogru(o, s.plan):
+        return "dogru"
+    return "uyarili" if (s.plan is None or s.uyarili or s.soru) else "sessiz_yanlis"
 
 
 def _dogru(o: Ornek, p: AnalizPlani | None) -> bool:
@@ -169,8 +197,9 @@ def gereksiz_soru(o: Ornek, s: Sonuc) -> bool:
 
 def metrikler(ornekler: list[Ornek], sonuclar: list[Sonuc]) -> dict:
     m = {"n": 0, "ilk": 0, "ilk2": 0, "soru": 0, "gereksiz": 0, "cevap": 0, "cevap_dogru": 0, "an": 0,
-         "an_red": 0, "yanlis": 0, "red": 0, "an_cevap": 0}
+         "an_red": 0, "yanlis": 0, "red": 0, "an_cevap": 0, "dogru": 0, "uyarili": 0, "sessiz_yanlis": 0}
     for o, s in zip(ornekler, sonuclar):
+        m[sinif(o, s)] += 1
         m["soru"] += s.soru
         if o.anlamamali:
             m["an"] += 1
@@ -199,11 +228,13 @@ def _yuzde(a: int, b: int) -> str:
 
 def satir_tablosu(satirlar: dict[str, dict]) -> str:
     t = ["| satır | ilk planda doğru | ilk 2'de doğru | soru | gereksiz soru | kapsama | cevaplananda doğruluk |"
-         " anlamamalı red | maliyet |", "|---|---|---|---|---|---|---|---|---|"]
+         " anlamamalı red | maliyet | sessiz yanlış (tüm komutlar) | uyarılı |",
+         "|---|---|---|---|---|---|---|---|---|---|---|"]
     for ad, m in satirlar.items():
         t.append(f"| {ad} | {_yuzde(m['ilk'], m['n'])} | {_yuzde(m['ilk2'], m['n'])} | {m['soru']} | {m['gereksiz']} | "
                  f"{_yuzde(m['cevap'], m['n'])} | {_yuzde(m['cevap_dogru'], m['cevap'])} | "
-                 f"{_yuzde(m['an_red'], m['an'])} | {m['maliyet']} |")
+                 f"{_yuzde(m['an_red'], m['an'])} | {m['maliyet']} | "
+                 f"{_yuzde(m['sessiz_yanlis'], m['n'] + m['an'])} | {m['uyarili']} |")
     return "\n".join(t)
 
 
@@ -367,7 +398,7 @@ def hesapla(ornekler: list[Ornek], kayit: dict, bugun: date,
         komutlar.append({"veri": x.veri, "satir": x.satir, "komut": x.komut, "anlamamali": x.anlamamali,
                          **{ad: {"ilk": _dogru(x, v[i].plan), "ilk2": _dogru(x, v[i].plan) or _dogru(x, v[i].ikinci),
                                  "plan": v[i].plan is not None, "soru": v[i].soru,
-                                 "gereksiz": gereksiz_soru(x, v[i]), "yol": v[i].yol}
+                                 "gereksiz": gereksiz_soru(x, v[i]), "yol": v[i].yol, "sinif": sinif(x, v[i])}
                             for ad, v in hepsi.items()},
                          "sanal": {ad: v[i].sonuc for ad, v in sanal.items()}})
     return "\n".join(bas), komutlar

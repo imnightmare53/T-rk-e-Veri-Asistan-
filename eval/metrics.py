@@ -89,13 +89,33 @@ def _deger(d: Any) -> Any:
     return d
 
 
+# Aynı anlamı farklı yazan filtreler (ön kayıt, karar 2026-12-09): tek elemanlı liste op'u, eşitlik op'una eşittir.
+# Yalnız yazım farkı; sonucu değiştirebilecek hiçbir şey eşit sayılmaz.
+TEK_ELEMAN_ESDEGERI = {"in": "==", "not in": "!=", "ay_in": "ay==", "yil_in": "yil=="}
+
+
+def esdeger_filtre(op: str, deger: Any) -> tuple[str, Any]:
+    """Filtrenin tek biçimi: tek elemanlı in / not in / ay_in / yil_in -> == / != / ay== / yil==;
+    listelerde tekrar eden değerler bir kez sayılır."""
+    if op in TEK_ELEMAN_ESDEGERI and isinstance(deger, (list, tuple)):
+        tekil = list(dict.fromkeys(deger))
+        if len(tekil) == 1:
+            return TEK_ELEMAN_ESDEGERI[op], tekil[0]
+        return op, tekil
+    if op == "gun_in" and isinstance(deger, (list, tuple)):
+        return op, list(dict.fromkeys(deger))
+    return op, deger
+
+
 def _filtreler(p: AnalizPlani, filtreler=None) -> frozenset:
     sonuc = set()
     for f in (p.filtreler if filtreler is None else filtreler):
+        op, ham = esdeger_filtre(f.op, f.deger)
+        f = type(f)(f.sutun, op, ham)
         deger = _deger(f.deger)
         if f.op in ("icerir", "icermez"):                 # yürütücü gibi Türkçe karaktersiz karşılaştırır
             deger = tuple(sorted(ascii_katla(str(x)) for x in (f.deger if isinstance(f.deger, list) else [f.deger])))
-        if f.op in ("in", "gun_in"):
+        if f.op in ("in", "not in", "gun_in", "ay_in", "yil_in"):
             deger = tuple(sorted(deger, key=str))
         sonuc.add((f.sutun, f.op, deger))
     return frozenset(sonuc)
