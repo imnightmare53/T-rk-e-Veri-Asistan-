@@ -96,6 +96,17 @@ sabit `random_state`), `eval/datasets/` (13 veri dosyası), `models/*.npz` (git 
     zamanı, girişsiz kontrol 404 verdiğinde buraya yazılır.
   - Dönem sonu raporunda yazılmalı. Komutların yazarı kullanıcıdır; sistemi geliştiren (Claude) dosyaları hiç
     açmadı.
+- **Testler taze klasörünü okumaz (karar 2026-12-09).**
+  - `tests/conftest.py`, test modülleri içe aktarılmadan önce `TAZE_KLASORU`'yu var olmayan bir yere çevirir.
+  - Taze komut dosyalarının geçerliliği ayrı betikle denetlenir: `python -m eval.taze_gecerlilik`
+    (`eval/komut_denetimi.py`). Betik yalnız dosya adı, satır numarası ve hata türü yazdırır.
+  - İlk denetim (2026-12-09): iki dosyada da 0 hata. Uyarılar:
+    - taze_tur2_yz satır 43–47: `anlamamali_plani_bos_alan`.
+    - taze_tur3 satır 21, 22, 45, 46, 68, 69: `anlamamali_plani_bos_alan`.
+  - Bu uyarı, anlamamalı satırda boş bir `beklenen_plan` alanı olduğu anlamına gelir. Ölçüme etkisi yok, çünkü
+    anlamamalı komutun planı okunmaz.
+  - Eski testin "satır 22: AssertionError"ı bu biçim farkıydı. 22, test dosyasının satırıydı; komut dosyasının
+    değil.
 - **Kilitli küme proje dışında (karar 2026-12-09):** `C:\Users\Tunahan\taze_testler\kilitli\`
   (`eval/taze_klasoru.py: KILITLI_KLASORU`). Bu alt klasör taze kilidine girmez.
 - **Türev çıktılar proje dışında (karar 2026-12-09).**
