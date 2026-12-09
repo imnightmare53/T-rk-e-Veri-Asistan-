@@ -137,7 +137,11 @@ class KademeliPlanlayici:
         return getattr(self.pl, ad)
 
     def planla(self, komut: str) -> PlanSonucu:
-        kural = self.pl.planla(komut)
+        """Kurallar, gerekirse model; en sonda uygulanamayan parça eşiği (Planlayici.son_karar)."""
+        return self.pl.son_karar(self._planla(komut))
+
+    def _planla(self, komut: str) -> PlanSonucu:
+        kural = self.pl.planla(komut, son_karar=False)
         if not (self.ayar.model and self.model is not None and modele_gider(kural)):
             kural.adimlar["kademe"] = Kademe("yalniz_kural")
             return kural

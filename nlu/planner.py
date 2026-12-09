@@ -175,11 +175,12 @@ class Planlayici:
             raise ValueError(f"{sutun} bu tablonun bir tarih sütunu değil")
         self.tarih_tercihi = sutun
 
-    def planla(self, komut: str) -> PlanSonucu:
+    def planla(self, komut: str, son_karar: bool = True) -> PlanSonucu:
         """Hiçbir komutta çökmez (D11): beklenmeyen bir hata 'anlaşılamadı' olarak döner, adimlar['hata']'da
-        saklanır (hata analizi için)."""
+        saklanır (hata analizi için). son_karar=False: kademeli yol, eşik kararı modelden sonra verilir."""
         try:
-            return self._planla(komut)
+            sonuc = self._planla(komut)
+            return self.son_karar(sonuc) if son_karar else sonuc
         except Exception as hata:                           # noqa: BLE001 - kullanıcıya çökme gösterilmez
             return PlanSonucu(None, anlasilmadi=True, mesaj=self._anlasilmadi_mesaji(),
                               adimlar={"hata": f"{type(hata).__name__}: {hata}"})
@@ -262,15 +263,36 @@ class Planlayici:
         if kismi is not None:
             adimlar["kapsam"] = kismi
             return self._kismen(sonuc_plan, kismi.kanit, kismi.mesaj, adimlar)
+        # Eşik (karar 2026-12-09): "kısmen anlaşıldı"ya yalnız BİLİNMEYEN kelimeler sayılır ("komutun çoğunu
+        # anlamıyorum"). Tanınıp yerleşmeyen parçalar yalnız modeli tetikler; model denendikten sonra hâlâ eşikten
+        # fazla parça uygulanamıyorsa son_karar "kısmen anlaşıldı" der.
+        adimlar["bilinmeyen"] = bilinmeyen
         esik = self.ayarlar.red_esigi
-        if esik is not None and len(adimlar["aciklanamayan"]) > esik:
-            kelimeler = ", ".join(f"'{k}'" for k in adimlar["aciklanamayan"])
-            return self._kismen(sonuc_plan, " ".join(adimlar["aciklanamayan"]),
+        if esik is not None and len(bilinmeyen) > esik:
+            kelimeler = ", ".join(f"'{k}'" for k in bilinmeyen)
+            return self._kismen(sonuc_plan, " ".join(bilinmeyen),
                                 f"{kelimeler} kelimelerini tabloya bağlayamadım", adimlar)
         uyari = uyari_metni(adimlar["yerlesmeyen"], bilinmeyen)
         if uyari:
             sonuc_plan.uyarilar.append(uyari)
         return PlanSonucu(sonuc_plan, acikla(sonuc_plan), alternatifler, adimlar=adimlar, gorunumler=gorunumler)
+
+    def son_karar(self, sonuc: PlanSonucu) -> PlanSonucu:
+        """Uygulanamayan parça sayısı eşiği geçerse kısmi cevap yerine "kısmen anlaşıldı" (karar 2026-12-09).
+        Kademeli yolda modelden SONRA çağrılır: model parçaları yerleştirdiyse (model_ilk) kalan parça yoktur."""
+        esik = self.ayarlar.red_esigi
+        a = sonuc.adimlar
+        if sonuc.plan is None or esik is None or "yerlesmeyen" not in a:
+            return sonuc
+        kademe = a.get("kademe")
+        kalan = [] if kademe is not None and kademe.yol == "model_ilk" else [y.ifade for y in a["yerlesmeyen"]]
+        parcalar = kalan + a.get("bilinmeyen", [])
+        if len(parcalar) <= esik:
+            return sonuc
+        kural_plani = sonuc.plan
+        kural_plani.uyarilar = [u for u in kural_plani.uyarilar if not u.startswith("Şu kısmı uygulayamadım")]
+        return self._kismen(kural_plani, " ".join(parcalar),
+                            ", ".join(f"'{k}'" for k in parcalar) + " kısımlarını uygulayamadım", a)
 
     def _kismen(self, plan: AnalizPlani, kisim: str, neden: str, adimlar: dict) -> PlanSonucu:
         """Kısmen anlaşıldı (Grup 5, karar 1a): anlaşılan kısmın planı çalıştırılmaz, yalnız istenirse gösterilir.

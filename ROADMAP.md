@@ -354,9 +354,37 @@ Türkçe açıklama → sonuç tablosu; grafik türü seçiliyor ama çizilmiyor
            - Modele giden komut: 381'de 60 -> 63, tur 1'de 30 -> 33 (+6, -3), kapsam'da 15 -> 28.
            - Teşhis: doğru kural planlarında yanlış alarm 0/380, yeni yakalanan 15 komutun hepsinde kural planı
              yanlış.
-           - Maliyet: tur 1:47 ve 54 (cevaplanmalı) ile tur 1:45 (anlamamalı), eklenen parçalarla eşiği (>3)
-             aşıp "kısmen anlaşıldı" oldu ve artık modele gitmiyor.
+           - (681e5f9'da) Maliyet: tur 1:47 ve 54 (cevaplanmalı) ile tur 1:45 (anlamamalı), eklenen parçalarla
+             eşiği (>3) aşıp "kısmen anlaşıldı" oldu ve artık modele gitmiyordu. Aşağıdaki eşik ayrımı bunu giderdi.
            - Kademeli doğruluk (ilk / ilk 2) sunucu gerektirir, ölçülmedi.
+       - **Eşik ayrımı (karar 2026-12-09).**
+         - "Kısmen anlaşıldı" eşiğine (>3) yalnız BİLİNMEYEN kelimeler sayılır. Eşik "komutun çoğunu anlamıyorum"
+           durumu içindir.
+         - Tanınıp yerleşmeyen parçalar yalnız modeli tetikler. Bunlar eğitilmiş modelin çözmesi gereken
+           komutlardır; modele ulaşmazlarsa eğitim onlara dokunamaz.
+         - Model denendikten SONRA uygulanamayan parça (yerleşmeyen + bilinmeyen) hâlâ 3'ten fazlaysa kısmi cevap
+           yerine "kısmen anlaşıldı" denir (`Planlayici.son_karar`). Kademeli yol bunu modelden sonra çağırır:
+           `planla(komut, son_karar=False)`. Yalnız kurallar yolunda aynı karar hemen verilir.
+         - Ölçüm, yalnız kurallar; üç sürüm: 5d150cd (kuraldan önce) / 681e5f9 / eşik ayrımı.
+
+           | | tam plan | modele giden | anlamamalı reddi | yanlış plan | sessiz yanlış |
+           |---|---|---|---|---|---|
+           | 381 | 349/365 (aynı) | 60 / 63 / 63 | 14/16 (aynı) | 16 / 17 / 17 | 6 / 4 / 4 |
+           | tur 1 | 8/39 (aynı) | 30 / 33 / 36 | 1/8 / 2/8 / 2/8 | 34 | 7 / 4 / 4 |
+           | kapsam | 23/47 (aynı) | 15 / 28 / 28 | 0/1 | 19 / 25 / 25 | 11 / 4 / 4 |
+
+           - Sessiz yanlış: kural planı yanlış (ya da anlamamalı komuta plan verilmiş); ne "uygulayamadım"
+             uyarısı var ne model çağrısı. 381'deki 4'ünden 1'inde seçenek sorusu var.
+           - Kalanlar: elle 87 (Gazhane, bilinen), 137, 153; kullanıcı 4; tur 1: 6, 7, 18, 43; kapsam 6
+             ("toplam tutar ve bahşiş"), 8, 14 ("haftanın günlerine göre"), 18 ("hangi gün").
+           - Döküm (5d150cd'ye göre modele yeni giden; çıkan yok):
+             - 381: +3. Bunların 2'si eksik kural planı (elle 135, kullanıcı 1), 1'i önceden kapsam reddi olan
+               oran komutu (elle 45).
+             - tur 1: +6. 3'ü eksik plan (12, 16, 19), 3'ü oran reddi (35, 37, 41).
+             - kapsam: +13. 7'si eksik plan, 6'sı oran reddi.
+             - Toplam 22: 12 eksik plan + 10 oran. Önceki "15" sayısı, reddedilmiş komutları saymayan erken
+               teşhisten kalmaydı.
+           - tur 1:45 (anlamamalı), 47 ve 54: modele gidiyor; yalnız kurallarda son karar "kısmen anlaşıldı".
          - `tests/test_yerlesme.py` (14 test).
 5. Dönem sonu: **kilitli küme bir kez açılır** (`kilitli_plan.csv` doldurulmuş olmalı), sonuç rapora girer.
    2. dönem için yeni bir kilitli küme yazılır.

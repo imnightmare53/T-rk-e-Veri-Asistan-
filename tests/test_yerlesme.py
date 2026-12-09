@@ -93,3 +93,34 @@ def test_model_de_yerlestiremezse_kismi_cevap_uyariyla():
     s = KademeliPlanlayici(pl, m).planla("pazartesi günleri toplam satış")
     assert s.adimlar["kademe"].yol != "model_ilk"
     assert s.plan.boyut is None and any("uygulayamadım" in u for u in s.plan.uyarilar)
+
+
+# --- eşik ayrımı (karar 2026-12-09): eşiğe yalnız bilinmeyen kelimeler sayılır ----------------------------------
+KOMUT_47 = "GPA i 3 üzeri olan kullanıcıların ortalama sosyal medya kullanım süresini hesapla."   # 3 bilinmeyen +
+                                                                                               # 1 yerleşmeyen
+
+
+@pytest.fixture(scope="module")
+def sosyal():
+    from eval.run_experiments import Calistirici          # ölçümdeki gibi: sütun anlamlandırma önbelleğiyle (Ö1)
+    return Calistirici(Ayarlar(anlam=False)).planlayici("tur1/Social_media_impact_on_life.csv")
+
+
+def test_yerlesmeyen_parca_esige_sayilmaz_modeli_tetikler(sosyal):
+    ham = sosyal.planla(KOMUT_47, son_karar=False)
+    assert len(ham.adimlar["bilinmeyen"]) == 3 and ham.plan is not None and modele_gider(ham)
+
+
+def test_model_de_yapamazsa_esik_asilinca_kismen_anlasildi(sosyal):
+    m = _Model({"islem": "ortalama", "olcu": "Academic_Performance_GPA"})   # kullanım süresi yine yok
+    s = KademeliPlanlayici(sosyal, m).planla(KOMUT_47)
+    assert m.cagri == 1 and s.plan is None and s.anlasilmadi and s.kismi_plan is not None
+    assert "kullanım süresini" in s.anlasilmayan_kisim
+    assert sosyal.planla(KOMUT_47).plan is None                         # yalnız kurallar: aynı son karar
+
+
+def test_model_yerlestirirse_esik_asilmaz(sosyal):
+    olcu = next(a for a in sosyal.profil.sutunlar if "Usage" in a)
+    m = _Model({"islem": "ortalama", "olcu": olcu, "filtreler": [{"sutun": "Academic_Performance_GPA", "op": ">", "deger": 3}]})
+    s = KademeliPlanlayici(sosyal, m).planla(KOMUT_47)
+    assert s.adimlar["kademe"].yol == "model_ilk" and s.plan is not None and s.plan.olcu == olcu
