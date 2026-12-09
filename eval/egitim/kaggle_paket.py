@@ -14,6 +14,8 @@ Denetimler (biri tutmazsa klasör boşaltılır, çıkış 1):
   4. Taze komut dosyalarındaki ve kilitli komut dosyasındaki hiçbir komut (küçük harf, boşluk sadeleştirilmiş)
      eğitim/doğrulama istemlerinde geçmiyor: tam komut eşleşmesi ve 12+ karakterlik satırların metin içinde aranması.
      Taze ve kilitli dosyalar yalnız bu karşılaştırma için okunur; ekrana ve rapora YALNIZ SAYI yazılır.
+Kaggle yüklenen zip'i açar (2026-12-09): rapordaki kod_icerik (zip içi yol -> sha256) defterin açılmış klasörü
+dosya dosya denetlemesi içindir.
   5. İstem: bütün örneklerin sistem iletisi kısa istem (nlu/yerel_model.KISA_SISTEM).
 """
 from __future__ import annotations
@@ -100,6 +102,7 @@ def denetle(egitim: list[dict], dogrulama: list[dict], zip_yolu: Path, kisa_sist
     dog_tablolari = {d["veri"] for d in dogrulama}
     zip_tablolari = {a.split("eval/datasets/", 1)[1] for a in adlar if a.startswith("eval/datasets/")}
     sayi["zip_dosya"] = len(adlar)
+    sayi["kod_icerik"] = {ad: o for ad, o in icerik.items() if not ad.endswith("/")}   # Kaggle zip'i açar
     sayi["zip_tablolari"] = sorted(zip_tablolari)
     if yasak:
         hatalar.append(f"kod.zip'te yasak adlı {len(yasak)} dosya")
@@ -174,7 +177,8 @@ def main(argv: list[str] | None = None) -> int:
     if n_gizli == 0:
         hatalar.append(f"taze/kilitli komut dosyası bulunamadı ({TAZE_KLASORU}): denetim yapılamadı")
     for k, v in sayi.items():
-        print(f"{k:22} {v}")
+        if k != "kod_icerik":
+            print(f"{k:22} {v}")
     if hatalar:
         shutil.rmtree(a.cikti)
         print("\nYÜKLEME YOK, klasör silindi:\n- " + "\n- ".join(hatalar))
