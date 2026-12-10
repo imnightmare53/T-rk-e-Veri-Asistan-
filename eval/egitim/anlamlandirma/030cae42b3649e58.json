@@ -1,0 +1,110 @@
+{
+ "anahtar": "030cae42b3649e58",
+ "sutun_adlari": [
+  "Task No",
+  "Time Spent (h)",
+  "Priority",
+  "Team",
+  "Defects Found",
+  "Comments",
+  "State",
+  "Created Date",
+  "Planned Hours",
+  "Complexity"
+ ],
+ "model": "gemma-4-E4B-it-Q4_K_M.gguf",
+ "tarih": "2026-12-10",
+ "sutunlar": {
+  "Task No": [
+   "görev numarası",
+   "iş no",
+   "görev kodu"
+  ],
+  "Time Spent (h)": [
+   "harcanan süre"
+  ],
+  "Priority": [
+   "öncelik",
+   "önem",
+   "öncelik seviyesi"
+  ],
+  "Team": [
+   "takım",
+   "ekip",
+   "grup"
+  ],
+  "Defects Found": [
+   "bulunan hata",
+   "hata sayısı",
+   "kusur"
+  ],
+  "Comments": [
+   "yorum",
+   "açıklama",
+   "not"
+  ],
+  "State": [
+   "durum",
+   "hal",
+   "statü"
+  ],
+  "Created Date": [
+   "oluşturulma tarihi",
+   "başlangıç tarihi",
+   "oluşturulma zamanı"
+  ],
+  "Planned Hours": [
+   "planlanan saat",
+   "planlanan süre"
+  ],
+  "Complexity": [
+   "karmaşıklık",
+   "zorluk",
+   "kompleksite"
+  ]
+ },
+ "degerler": {
+  "Priority": {
+   "Critical": [
+    "kritik",
+    "hayati"
+   ],
+   "High": [
+    "önemli"
+   ],
+   "Low": [],
+   "Medium": [
+    "orta",
+    "vasat"
+   ]
+  },
+  "Team": {
+   "Infrastructure": [
+    "altyapı",
+    "infras"
+   ],
+   "Mobile": [
+    "mobil",
+    "cep"
+   ],
+   "Web": [
+    "internet"
+   ]
+  },
+  "State": {
+   "Closed": [
+    "kapalı",
+    "tamamlandı"
+   ],
+   "In Progress": [
+    "devam ediyor",
+    "işleniyor"
+   ],
+   "Open": [
+    "açık",
+    "beklemede"
+   ]
+  }
+ },
+ "duzeltildi": false
+}

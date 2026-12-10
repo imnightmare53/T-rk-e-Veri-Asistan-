@@ -1,0 +1,78 @@
+{
+ "anahtar": "95f9cbf82dae28e6",
+ "sutun_adlari": [
+  "Enerji Tüketimi (kWh)",
+  "Ortam Sıcaklığı",
+  "Hatalı Adet",
+  "Üretim Tarihi",
+  "Üretilen Adet",
+  "Kalite Puanı",
+  "Ürün Tipi",
+  "Üretim Süresi (dk)",
+  "Üretim Hattı",
+  "Vardiya"
+ ],
+ "model": "gemma-4-E4B-it-Q4_K_M.gguf",
+ "tarih": "2026-12-10",
+ "sutunlar": {
+  "Enerji Tüketimi (kWh)": [
+   "enerji tüketimi",
+   "tüketilen enerji",
+   "kwh"
+  ],
+  "Ortam Sıcaklığı": [
+   "sıcaklık",
+   "hava sıcaklığı"
+  ],
+  "Hatalı Adet": [
+   "hata sayısı",
+   "kusurlu miktar"
+  ],
+  "Üretim Tarihi": [
+   "üretim zamanı"
+  ],
+  "Üretilen Adet": [
+   "üretim miktarı",
+   "adet"
+  ],
+  "Kalite Puanı": [
+   "puan",
+   "kalite"
+  ],
+  "Ürün Tipi": [
+   "ürün",
+   "tip"
+  ],
+  "Üretim Süresi (dk)": [
+   "üretim süresi",
+   "dakika"
+  ],
+  "Üretim Hattı": [
+   "hat",
+   "üretim yeri"
+  ],
+  "Vardiya": [
+   "çalışma zamanı",
+   "nöbet"
+  ]
+ },
+ "degerler": {
+  "Ürün Tipi": {
+   "Cıvata": [],
+   "Pul": [],
+   "Somun": [],
+   "Vida": []
+  },
+  "Üretim Hattı": {
+   "Hat A": [],
+   "Hat B": [],
+   "Hat C": []
+  },
+  "Vardiya": {
+   "Akşam": [],
+   "Gece": [],
+   "Sabah": []
+  }
+ },
+ "duzeltildi": false
+}

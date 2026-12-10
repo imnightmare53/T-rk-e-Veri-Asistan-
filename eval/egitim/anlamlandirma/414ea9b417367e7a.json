@@ -1,0 +1,90 @@
+{
+ "anahtar": "414ea9b417367e7a",
+ "sutun_adlari": [
+  "Stok Kodu",
+  "Tedarikçi",
+  "Raf Seviyesi",
+  "Aylık Satış Adedi",
+  "Ağırlık (kg)",
+  "Raf Ömrü (Gün)",
+  "Sayım Tarihi",
+  "Kategori",
+  "Birim Fiyat"
+ ],
+ "model": "gemma-4-E4B-it-Q4_K_M.gguf",
+ "tarih": "2026-12-10",
+ "sutunlar": {
+  "Stok Kodu": [
+   "ürün kodu",
+   "kod"
+  ],
+  "Tedarikçi": [
+   "sağlayıcı",
+   "tedarikçi adı"
+  ],
+  "Raf Seviyesi": [
+   "raf numarası",
+   "seviye"
+  ],
+  "Aylık Satış Adedi": [
+   "satılan miktar",
+   "adet"
+  ],
+  "Ağırlık (kg)": [
+   "ağırlık",
+   "kilogram",
+   "kg"
+  ],
+  "Raf Ömrü (Gün)": [
+   "raf ömrü",
+   "gün sayısı",
+   "ömür"
+  ],
+  "Sayım Tarihi": [
+   "sayım günü"
+  ],
+  "Kategori": [
+   "ürün grubu",
+   "tip"
+  ],
+  "Birim Fiyat": [
+   "adet fiyatı",
+   "fiyat"
+  ]
+ },
+ "degerler": {
+  "Tedarikçi": {
+   "Ege Distribution": [
+    "ege",
+    "ege dağıtım"
+   ],
+   "Marmara Logistics": [
+    "marmara",
+    "marmara lojistik"
+   ],
+   "Yildiz Supply": [
+    "yıldız",
+    "yıldız tedarik"
+   ]
+  },
+  "Kategori": {
+   "Cleaning": [
+    "temizlik",
+    "temizlik malzemesi"
+   ],
+   "Electronics": [
+    "elektronik",
+    "elektronik ürün"
+   ],
+   "Hardware": [
+    "donanım",
+    "parça"
+   ],
+   "Stationery": [
+    "kırtasiye",
+    "ofis malzemesi"
+   ]
+  }
+ },
+ "duzeltildi": false
+}

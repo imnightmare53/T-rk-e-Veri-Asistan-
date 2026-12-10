@@ -1,0 +1,66 @@
+{
+ "anahtar": "a4a60aa7a5798502",
+ "sutun_adlari": [
+  "Ordered On",
+  "Check Amount",
+  "Customer Rating",
+  "Cook Time (min)",
+  "Discount Amount",
+  "Sales Channel",
+  "Meal"
+ ],
+ "model": "gemma-4-E4B-it-Q4_K_M.gguf",
+ "tarih": "2026-12-10",
+ "sutunlar": {
+  "Ordered On": [
+   "sipariş tarihi",
+   "sipariş zamanı",
+   "sipariş edildiği tarih"
+  ],
+  "Check Amount": [
+   "hesap tutarı",
+   "toplam tutar",
+   "fatura tutarı"
+  ],
+  "Customer Rating": [
+   "müşteri puanı",
+   "değerlendirme",
+   "puan"
+  ],
+  "Cook Time (min)": [
+   "pişirme süresi",
+   "pişirme zamanı",
+   "pişirme süresi dakika"
+  ],
+  "Discount Amount": [
+   "indirim tutarı",
+   "iskonto miktarı",
+   "indirim"
+  ],
+  "Sales Channel": [
+   "satış kanalı",
+   "satış yolu",
+   "satış mecrası"
+  ],
+  "Meal": [
+   "yemek",
+   "yemek türü",
+   "öğün"
+  ]
+ },
+ "degerler": {
+  "Sales Channel": {
+   "Gel-Al": [
+    "gel al"
+   ],
+   "Masa": [],
+   "Paket": []
+  },
+  "Meal": {
+   "Akşam": [],
+   "Kahvaltı": [],
+   "Öğle": []
+  }
+ },
+ "duzeltildi": false
+}

@@ -1,0 +1,70 @@
+{
+ "anahtar": "3d037276b9264b05",
+ "sutun_adlari": [
+  "Days Late",
+  "Pages",
+  "Loan Count",
+  "Category",
+  "List Price",
+  "Book Code",
+  "Date Added"
+ ],
+ "model": "gemma-4-E4B-it-Q4_K_M.gguf",
+ "tarih": "2026-12-10",
+ "sutunlar": {
+  "Days Late": [
+   "gecikme gün sayısı",
+   "gecikme",
+   "geç kalma"
+  ],
+  "Pages": [
+   "sayfa sayısı",
+   "sayfa"
+  ],
+  "Loan Count": [
+   "ödünç verme sayısı",
+   "ödünç",
+   "kiralama sayısı"
+  ],
+  "Category": [
+   "kategori",
+   "tür",
+   "dal"
+  ],
+  "List Price": [
+   "liste fiyatı",
+   "fiyat",
+   "satış fiyatı"
+  ],
+  "Book Code": [
+   "kitap kodu",
+   "kod",
+   "kitap numarası"
+  ],
+  "Date Added": [
+   "eklenme tarihi",
+   "eklenme zamanı"
+  ]
+ },
+ "degerler": {
+  "Category": {
+   "Children": [
+    "çocuk",
+    "çocuk kitabı"
+   ],
+   "Novel": [
+    "roman",
+    "kurgu"
+   ],
+   "Poetry": [
+    "şiir",
+    "şiir kitabı"
+   ],
+   "Science": [
+    "bilim",
+    "bilim kurgu"
+   ]
+  }
+ },
+ "duzeltildi": false
+}

@@ -1,0 +1,68 @@
+{
+ "anahtar": "84533ab96f0f1042",
+ "sutun_adlari": [
+  "İndirim Tutarı",
+  "Sipariş Kanalı",
+  "Sipariş Tarihi",
+  "Sipariş No",
+  "Şube",
+  "Sipariş Tutarı",
+  "Değerlendirme Puanı",
+  "Öğün"
+ ],
+ "model": "gemma-4-E4B-it-Q4_K_M.gguf",
+ "tarih": "2026-12-10",
+ "sutunlar": {
+  "İndirim Tutarı": [
+   "indirim",
+   "indirim miktarı"
+  ],
+  "Sipariş Kanalı": [
+   "sipariş yolu",
+   "sipariş tipi"
+  ],
+  "Sipariş Tarihi": [
+   "sipariş zamanı"
+  ],
+  "Sipariş No": [
+   "sipariş numarası",
+   "sipariş kodu"
+  ],
+  "Şube": [
+   "şube adı",
+   "lokasyon"
+  ],
+  "Sipariş Tutarı": [
+   "toplam tutar",
+   "ciro"
+  ],
+  "Değerlendirme Puanı": [
+   "puan",
+   "yorum puanı"
+  ],
+  "Öğün": [
+   "yemek zamanı",
+   "öğün tipi"
+  ]
+ },
+ "degerler": {
+  "Sipariş Kanalı": {
+   "Gel-Al": [
+    "gel al"
+   ],
+   "Masa": [],
+   "Paket": []
+  },
+  "Şube": {
+   "Ataşehir": [],
+   "Bostancı": [],
+   "Moda": []
+  },
+  "Öğün": {
+   "Akşam": [],
+   "Kahvaltı": [],
+   "Öğle": []
+  }
+ },
+ "duzeltildi": false
+}

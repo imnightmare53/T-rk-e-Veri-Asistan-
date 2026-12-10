@@ -1,0 +1,100 @@
+{
+ "anahtar": "b6918aa276f0cfde",
+ "sutun_adlari": [
+  "Sail Date",
+  "Sea State",
+  "Species",
+  "Home Port",
+  "Fuel (L)",
+  "Hours at Sea",
+  "Price/kg",
+  "Fishing Gear",
+  "Catch Weight",
+  "Trip ID",
+  "Crew Size"
+ ],
+ "model": "gemma-4-E4B-it-Q4_K_M.gguf",
+ "tarih": "2026-12-10",
+ "sutunlar": {
+  "Sail Date": [
+   "seyir tarihi",
+   "yola çıkış tarihi"
+  ],
+  "Sea State": [
+   "deniz durumu",
+   "deniz hali",
+   "dalga durumu"
+  ],
+  "Species": [
+   "tür",
+   "balık türü",
+   "canlı türü"
+  ],
+  "Home Port": [
+   "ana liman",
+   "ev limanı",
+   "kalkış limanı"
+  ],
+  "Fuel (L)": [
+   "yakıt miktarı",
+   "yakıt litre",
+   "yakıt"
+  ],
+  "Hours at Sea": [
+   "denizde saat",
+   "denizdeki süre",
+   "seyir süresi"
+  ],
+  "Price/kg": [
+   "kilogram fiyatı",
+   "birim fiyat",
+   "fiyat"
+  ],
+  "Fishing Gear": [
+   "balıkçılık ağı",
+   "avlanma yöntemi",
+   "ağ tipi"
+  ],
+  "Catch Weight": [
+   "yakalama ağırlığı",
+   "ağırlık",
+   "yakalanan miktar"
+  ],
+  "Trip ID": [
+   "gezi kimliği",
+   "seyahat no",
+   "gezi kodu"
+  ],
+  "Crew Size": [
+   "ekip büyüklüğü",
+   "adam sayısı",
+   "mürettebat sayısı"
+  ]
+ },
+ "degerler": {
+  "Species": {
+   "Anchovy": [
+    "hamsi"
+   ],
+   "Bonito": [],
+   "Horse Mackerel": [
+    "atı kafası"
+   ]
+  },
+  "Home Port": {
+   "Canakkale": [],
+   "Sinop": [],
+   "Trabzon": []
+  },
+  "Fishing Gear": {
+   "Gillnet": [
+    "file"
+   ],
+   "Purse Seine": [
+    "kese ağ"
+   ],
+   "Trawl": []
+  }
+ },
+ "duzeltildi": false
+}

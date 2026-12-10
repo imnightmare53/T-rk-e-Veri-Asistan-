@@ -1,0 +1,69 @@
+{
+ "anahtar": "833dc15f958108b7",
+ "sutun_adlari": [
+  "Toprak Kalitesi",
+  "Üretim (Ton)",
+  "Ürün",
+  "İl",
+  "Sulama Türü",
+  "Hasat Tarihi",
+  "Gübre Kullanımı (kg)",
+  "Su Tüketimi (m3)"
+ ],
+ "model": "gemma-4-E4B-it-Q4_K_M.gguf",
+ "tarih": "2026-12-10",
+ "sutunlar": {
+  "Toprak Kalitesi": [
+   "toprak",
+   "kalite"
+  ],
+  "Üretim (Ton)": [
+   "üretim miktarı",
+   "tonaj",
+   "üretim"
+  ],
+  "Ürün": [
+   "ürün adı",
+   "bitki"
+  ],
+  "İl": [
+   "il adı",
+   "şehir"
+  ],
+  "Sulama Türü": [
+   "sulama yöntemi",
+   "sulama"
+  ],
+  "Hasat Tarihi": [
+   "hasat"
+  ],
+  "Gübre Kullanımı (kg)": [
+   "gübre miktarı",
+   "gübre",
+   "kg"
+  ],
+  "Su Tüketimi (m3)": [
+   "su tüketimi"
+  ]
+ },
+ "degerler": {
+  "Ürün": {
+   "Ayçiçeği": [],
+   "Buğday": [],
+   "Mısır": [],
+   "Pamuk": []
+  },
+  "İl": {
+   "Adana": [],
+   "Edirne": [],
+   "Konya": [],
+   "Şanlıurfa": []
+  },
+  "Sulama Türü": {
+   "Damla": [],
+   "Salma": [],
+   "Yok": []
+  }
+ },
+ "duzeltildi": false
+}

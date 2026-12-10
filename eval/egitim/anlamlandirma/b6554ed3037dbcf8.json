@@ -1,0 +1,85 @@
+{
+ "anahtar": "b6554ed3037dbcf8",
+ "sutun_adlari": [
+  "Actual Cost (M TRY)",
+  "Project ID",
+  "Schedule Slip",
+  "Workers",
+  "City",
+  "Incidents",
+  "Project Type",
+  "Budget",
+  "Project Start"
+ ],
+ "model": "gemma-4-E4B-it-Q4_K_M.gguf",
+ "tarih": "2026-12-10",
+ "sutunlar": {
+  "Actual Cost (M TRY)": [
+   "gerçek maliyet",
+   "maliyet",
+   "harcama"
+  ],
+  "Project ID": [
+   "proje kimliği",
+   "proje kodu",
+   "proje no"
+  ],
+  "Schedule Slip": [
+   "program sapması",
+   "zaman gecikmesi",
+   "takvim kayması"
+  ],
+  "Workers": [
+   "işçi sayısı",
+   "personel",
+   "çalışan"
+  ],
+  "City": [
+   "şehir",
+   "il",
+   "konum"
+  ],
+  "Incidents": [
+   "olay sayısı",
+   "hadise",
+   "kaza"
+  ],
+  "Project Type": [
+   "proje tipi",
+   "proje türü",
+   "alan"
+  ],
+  "Budget": [
+   "bütçe",
+   "tahmini tutar",
+   "bütçeleme"
+  ],
+  "Project Start": [
+   "proje başlangıç",
+   "başlangıç tarihi",
+   "proje tarihi"
+  ]
+ },
+ "degerler": {
+  "City": {
+   "Antalya": [],
+   "Istanbul": [],
+   "Kocaeli": []
+  },
+  "Project Type": {
+   "Hospital": [
+    "hastane"
+   ],
+   "Mall": [
+    "alışveriş merkezi"
+   ],
+   "Office": [
+    "ofis"
+   ],
+   "Residential": [
+    "konut"
+   ]
+  }
+ },
+ "duzeltildi": false
+}

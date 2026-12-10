@@ -1,0 +1,64 @@
+{
+ "anahtar": "eb0422abf1a1e6d1",
+ "sutun_adlari": [
+  "Tür",
+  "Sayfa Sayısı",
+  "Fiyat",
+  "Kayıt Tarihi",
+  "Gecikme (Gün)",
+  "Şube"
+ ],
+ "model": "gemma-4-E4B-it-Q4_K_M.gguf",
+ "tarih": "2026-12-10",
+ "sutunlar": {
+  "Tür": [
+   "kategori",
+   "alan"
+  ],
+  "Sayfa Sayısı": [
+   "sayfa",
+   "sayfa adedi"
+  ],
+  "Fiyat": [
+   "bedel",
+   "satış fiyatı"
+  ],
+  "Kayıt Tarihi": [
+   "kayıt zamanı"
+  ],
+  "Gecikme (Gün)": [
+   "gecikme",
+   "gecikme süresi"
+  ],
+  "Şube": [
+   "dal",
+   "şube adı"
+  ]
+ },
+ "degerler": {
+  "Tür": {
+   "Children": [
+    "çocuk",
+    "çocuk kitabı"
+   ],
+   "Novel": [
+    "roman",
+    "kurgu"
+   ],
+   "Poetry": [
+    "şiir",
+    "şiir kitabı"
+   ],
+   "Science": [
+    "bilim",
+    "bilimsel"
+   ]
+  },
+  "Şube": {
+   "Cankaya": [],
+   "Central": [],
+   "Kadikoy": []
+  }
+ },
+ "duzeltildi": false
+}

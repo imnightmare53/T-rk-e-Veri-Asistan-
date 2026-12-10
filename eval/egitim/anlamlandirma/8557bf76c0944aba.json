@@ -1,0 +1,69 @@
+{
+ "anahtar": "8557bf76c0944aba",
+ "sutun_adlari": [
+  "Bug Count",
+  "Difficulty Score",
+  "Team",
+  "Status",
+  "Actual Hours",
+  "Estimate (h)",
+  "Ticket ID",
+  "Comments",
+  "Created Date"
+ ],
+ "model": "gemma-4-E4B-it-Q4_K_M.gguf",
+ "tarih": "2026-12-10",
+ "sutunlar": {
+  "Bug Count": [
+   "hata sayısı",
+   "bug sayısı",
+   "hata"
+  ],
+  "Difficulty Score": [
+   "zorluk puanı",
+   "zorluk",
+   "puan"
+  ],
+  "Team": [
+   "takım",
+   "ekip"
+  ],
+  "Status": [
+   "durum",
+   "statü"
+  ],
+  "Actual Hours": [
+   "gerçekleşen saat",
+   "harcanan saat"
+  ],
+  "Estimate (h)": [
+   "tahmini saat",
+   "tahmin"
+  ],
+  "Ticket ID": [
+   "bilet kimliği"
+  ],
+  "Comments": [
+   "yorum sayısı",
+   "yorum",
+   "açıklama"
+  ],
+  "Created Date": [
+   "oluşturulma tarihi",
+   "oluşturulma"
+  ]
+ },
+ "degerler": {
+  "Team": {
+   "Altyapı": [],
+   "Mobil": [],
+   "Web": []
+  },
+  "Status": {
+   "Açık": [],
+   "Devam Ediyor": [],
+   "Kapandı": []
+  }
+ },
+ "duzeltildi": false
+}

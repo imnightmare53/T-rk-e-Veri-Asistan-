@@ -1,0 +1,97 @@
+{
+ "anahtar": "04920512fa9aa06e",
+ "sutun_adlari": [
+  "Headcount",
+  "Kickoff Date",
+  "Built Area",
+  "Structure Type",
+  "Location",
+  "Delay (days)",
+  "Builder",
+  "Planned Cost (M)",
+  "Job No",
+  "Accident Count"
+ ],
+ "model": "gemma-4-E4B-it-Q4_K_M.gguf",
+ "tarih": "2026-12-10",
+ "sutunlar": {
+  "Headcount": [
+   "personel sayısı",
+   "kişi sayısı"
+  ],
+  "Kickoff Date": [
+   "başlangıç tarihi",
+   "başlangıç"
+  ],
+  "Built Area": [
+   "yapı alanı",
+   "alan",
+   "inşaat alanı"
+  ],
+  "Structure Type": [
+   "yapı tipi",
+   "yapı türü",
+   "bina tipi"
+  ],
+  "Location": [
+   "konum",
+   "yer",
+   "lokasyon"
+  ],
+  "Delay (days)": [
+   "gecikme gün",
+   "gecikme",
+   "gün sayısı"
+  ],
+  "Builder": [
+   "yüklenici",
+   "inşaatçı",
+   "yapımcı"
+  ],
+  "Planned Cost (M)": [
+   "planlanan maliyet",
+   "planlanan tutar",
+   "maliyet"
+  ],
+  "Job No": [
+   "iş numarası",
+   "iş kodu",
+   "iş no"
+  ],
+  "Accident Count": [
+   "kaza sayısı",
+   "kaza adedi"
+  ]
+ },
+ "degerler": {
+  "Structure Type": {
+   "Hospital": [
+    "hastane",
+    "hastaneler"
+   ],
+   "Mall": [
+    "alışveriş merkezi",
+    "avm"
+   ],
+   "Office": [
+    "ofis",
+    "ofisler"
+   ],
+   "Residential": [
+    "konut",
+    "yerleşim"
+   ]
+  },
+  "Location": {
+   "Antalya": [],
+   "Istanbul": [],
+   "Kocaeli": []
+  },
+  "Builder": {
+   "Atlas Construction": [],
+   "Delta Build": [],
+   "North Build": []
+  }
+ },
+ "duzeltildi": false
+}

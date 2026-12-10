@@ -1,0 +1,92 @@
+{
+ "anahtar": "203288d3b2eec04c",
+ "sutun_adlari": [
+  "Colony Strength",
+  "Check Date",
+  "Hive No",
+  "Hive Temperature",
+  "Frames",
+  "Area",
+  "Bee Breed",
+  "Honey Yield (kg)",
+  "Hive Model",
+  "Medication (ml)"
+ ],
+ "model": "gemma-4-E4B-it-Q4_K_M.gguf",
+ "tarih": "2026-12-10",
+ "sutunlar": {
+  "Colony Strength": [
+   "koloni gücü",
+   "koloni kuvveti",
+   "güç"
+  ],
+  "Check Date": [
+   "kontrol tarihi",
+   "kontrol zamanı"
+  ],
+  "Hive No": [
+   "arı kovanı numarası",
+   "kovan no",
+   "kovan numarası"
+  ],
+  "Hive Temperature": [
+   "kovan sıcaklığı",
+   "sıcaklık",
+   "kovan ısı"
+  ],
+  "Frames": [
+   "çerçeve sayısı",
+   "çerçeve",
+   "kadraj"
+  ],
+  "Area": [
+   "bölge",
+   "alan",
+   "il"
+  ],
+  "Bee Breed": [
+   "arı ırkı",
+   "arı türü",
+   "ırk"
+  ],
+  "Honey Yield (kg)": [
+   "bal verimi",
+   "bal miktarı",
+   "kg bal"
+  ],
+  "Hive Model": [
+   "arı kovanı tipi",
+   "kovan modeli",
+   "kovan türü"
+  ],
+  "Medication (ml)": [
+   "ilaç miktarı",
+   "ilaç hacmi",
+   "ml"
+  ]
+ },
+ "degerler": {
+  "Area": {
+   "Erzurum": [],
+   "Mugla": [],
+   "Ordu": []
+  },
+  "Bee Breed": {
+   "Anatolian": [
+    "anatolia"
+   ],
+   "Carniolan": [],
+   "Caucasian": [
+    "kafkas"
+   ]
+  },
+  "Hive Model": {
+   "Dadant": [],
+   "Langstroth": [],
+   "Traditional": [
+    "geleneksel"
+   ]
+  }
+ },
+ "duzeltildi": false
+}

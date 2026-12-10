@@ -1,0 +1,102 @@
+{
+ "anahtar": "9ce7aa4b8b1c209c",
+ "sutun_adlari": [
+  "Isıtma",
+  "Brüt m2",
+  "Konut Tipi",
+  "Görüntülenme",
+  "İlan No",
+  "Fiyat (TL)",
+  "Şehir",
+  "İlan Tarihi",
+  "Aidat (TL)",
+  "Oda Sayısı",
+  "Bina Yaşı"
+ ],
+ "model": "gemma-4-E4B-it-Q4_K_M.gguf",
+ "tarih": "2026-12-10",
+ "sutunlar": {
+  "Isıtma": [
+   "ısıtma tipi",
+   "ısıtma sistemi"
+  ],
+  "Brüt m2": [
+   "brüt metrekare",
+   "alan"
+  ],
+  "Konut Tipi": [
+   "ev türü"
+  ],
+  "Görüntülenme": [
+   "görüntülenme sayısı",
+   "izlenme"
+  ],
+  "İlan No": [
+   "ilan numarası",
+   "ilan kodu"
+  ],
+  "Fiyat (TL)": [
+   "fiyat",
+   "satış fiyatı"
+  ],
+  "Şehir": [
+   "il"
+  ],
+  "İlan Tarihi": [
+   "yayın tarihi"
+  ],
+  "Aidat (TL)": [
+   "aidat",
+   "aylık ücret",
+   "kira"
+  ],
+  "Oda Sayısı": [
+   "oda",
+   "oda adedi"
+  ],
+  "Bina Yaşı": [
+   "yapı yaşı",
+   "yaş"
+  ]
+ },
+ "degerler": {
+  "Isıtma": {
+   "Central": [
+    "merkezi",
+    "merkezi ısıtma"
+   ],
+   "Combi Boiler": [
+    "kombili kazan",
+    "kombi"
+   ],
+   "Underfloor": [
+    "yerden ısıtma",
+    "altı ısıtma"
+   ]
+  },
+  "Konut Tipi": {
+   "Apartment": [
+    "daire",
+    "apartman"
+   ],
+   "Detached": [
+    "müstakil",
+    "bağımsız"
+   ],
+   "Residence": [
+    "konut",
+    "yerleşim"
+   ],
+   "Villa": [
+    "lüks ev"
+   ]
+  },
+  "Şehir": {
+   "Ankara": [],
+   "Bursa": [],
+   "Istanbul": [],
+   "Izmir": []
+  }
+ },
+ "duzeltildi": false
+}

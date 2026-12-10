@@ -1,0 +1,82 @@
+{
+ "anahtar": "a34cf846cd1627c6",
+ "sutun_adlari": [
+  "YUKLENICI",
+  "IS_KAZASI_SAYISI",
+  "INSAAT_ALANI_M2",
+  "BUTCE_MILYON",
+  "PROJE_KODU",
+  "BASLANGIC_TARIHI",
+  "GECIKME_GUN",
+  "YAPI_TIPI",
+  "IL",
+  "ISCI_SAYISI",
+  "GERCEKLESEN_MALIYET"
+ ],
+ "model": "gemma-4-E4B-it-Q4_K_M.gguf",
+ "tarih": "2026-12-10",
+ "sutunlar": {
+  "YUKLENICI": [
+   "yüklenici firma",
+   "yüklenici şirket"
+  ],
+  "IS_KAZASI_SAYISI": [
+   "kaza sayısı",
+   "iş kazası"
+  ],
+  "INSAAT_ALANI_M2": [
+   "inşaat alanı",
+   "alan metrekare",
+   "inşaat büyüklüğü"
+  ],
+  "BUTCE_MILYON": [
+   "bütçe",
+   "milyon bütçe"
+  ],
+  "PROJE_KODU": [
+   "proje kimliği",
+   "kod"
+  ],
+  "BASLANGIC_TARIHI": [
+   "proje başlangıcı",
+   "başlangıç"
+  ],
+  "GECIKME_GUN": [
+   "gecikme günü",
+   "gecikme süresi",
+   "gecikme"
+  ],
+  "YAPI_TIPI": [
+   "bina türü",
+   "yapı"
+  ],
+  "IL": [
+   "şehir"
+  ],
+  "ISCI_SAYISI": [
+   "personel sayısı"
+  ],
+  "GERCEKLESEN_MALIYET": [
+   "maliyet"
+  ]
+ },
+ "degerler": {
+  "YUKLENICI": {
+   "Atlas Yapı": [],
+   "Delta Yapı": [],
+   "Kuzey İnşaat": []
+  },
+  "YAPI_TIPI": {
+   "AVM": [],
+   "Hastane": [],
+   "Konut": [],
+   "Ofis": []
+  },
+  "IL": {
+   "Antalya": [],
+   "Kocaeli": [],
+   "İstanbul": []
+  }
+ },
+ "duzeltildi": false
+}

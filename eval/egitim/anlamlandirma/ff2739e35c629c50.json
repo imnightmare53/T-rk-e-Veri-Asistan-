@@ -1,0 +1,103 @@
+{
+ "anahtar": "ff2739e35c629c50",
+ "sutun_adlari": [
+  "Order Date",
+  "Item Qty",
+  "Prep Time (min)",
+  "Store",
+  "Promo Discount",
+  "Guests",
+  "Meal",
+  "Customer Rating",
+  "Order Channel",
+  "Order Amount"
+ ],
+ "model": "gemma-4-E4B-it-Q4_K_M.gguf",
+ "tarih": "2026-12-10",
+ "sutunlar": {
+  "Order Date": [
+   "sipariş tarihi",
+   "sipariş zamanı"
+  ],
+  "Item Qty": [
+   "ürün adedi",
+   "miktar",
+   "adet"
+  ],
+  "Prep Time (min)": [
+   "hazırlık süresi",
+   "hazırlık zamanı",
+   "dakika"
+  ],
+  "Store": [
+   "mağaza",
+   "şube",
+   "dükkan"
+  ],
+  "Promo Discount": [
+   "promosyon indirimi",
+   "indirim",
+   "kampanya"
+  ],
+  "Guests": [
+   "misafir sayısı",
+   "kişi sayısı",
+   "misafir"
+  ],
+  "Meal": [
+   "yemek",
+   "öğün",
+   "yemek türü"
+  ],
+  "Customer Rating": [
+   "müşteri puanı",
+   "değerlendirme",
+   "puan"
+  ],
+  "Order Channel": [
+   "sipariş kanalı",
+   "sipariş yolu",
+   "sipariş türü"
+  ],
+  "Order Amount": [
+   "sipariş tutarı",
+   "sipariş miktarı",
+   "toplam tutar"
+  ]
+ },
+ "degerler": {
+  "Store": {
+   "Atasehir": [],
+   "Bostanci": [
+    "boğancı"
+   ],
+   "Moda": []
+  },
+  "Meal": {
+   "Breakfast": [
+    "kahvaltı"
+   ],
+   "Dinner": [
+    "akşam yemeği"
+   ],
+   "Lunch": [
+    "öğle yemeği"
+   ]
+  },
+  "Order Channel": {
+   "Delivery": [
+    "teslimat",
+    "kapıda"
+   ],
+   "Dine-in": [
+    "restoranda",
+    "yerinde"
+   ],
+   "Takeaway": [
+    "paket servis",
+    "al götür"
+   ]
+  }
+ },
+ "duzeltildi": false
+}

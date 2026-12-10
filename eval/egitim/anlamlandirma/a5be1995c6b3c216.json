@@ -1,0 +1,93 @@
+{
+ "anahtar": "a5be1995c6b3c216",
+ "sutun_adlari": [
+  "Gönderi No",
+  "Teslim Süresi (Gün)",
+  "Ağırlık (kg)",
+  "Kargo Ücreti",
+  "Mesafe (km)",
+  "Paket Tipi",
+  "Teslimat Tipi",
+  "Bölge",
+  "Gönderim Tarihi"
+ ],
+ "model": "gemma-4-E4B-it-Q4_K_M.gguf",
+ "tarih": "2026-12-10",
+ "sutunlar": {
+  "Gönderi No": [
+   "gönderi numarası",
+   "no",
+   "sipariş no"
+  ],
+  "Teslim Süresi (Gün)": [
+   "teslim süresi",
+   "teslimat süresi"
+  ],
+  "Ağırlık (kg)": [
+   "ağırlık",
+   "kilogram",
+   "kilo"
+  ],
+  "Kargo Ücreti": [
+   "ücret",
+   "fiyat"
+  ],
+  "Mesafe (km)": [
+   "mesafe",
+   "kilometre",
+   "uzaklık"
+  ],
+  "Paket Tipi": [
+   "paket",
+   "kutu tipi"
+  ],
+  "Teslimat Tipi": [
+   "teslimat",
+   "hız"
+  ],
+  "Bölge": [
+   "alan",
+   "konum"
+  ],
+  "Gönderim Tarihi": [
+   "gönderim"
+  ]
+ },
+ "degerler": {
+  "Paket Tipi": {
+   "Box": [
+    "kutu"
+   ],
+   "Envelope": [
+    "zarf"
+   ],
+   "Pallet": [
+    "palet"
+   ]
+  },
+  "Teslimat Tipi": {
+   "Express": [
+    "hızlı"
+   ],
+   "Same Day": [
+    "aynı gün"
+   ],
+   "Standard": []
+  },
+  "Bölge": {
+   "East": [
+    "doğu"
+   ],
+   "North": [
+    "kuzey"
+   ],
+   "South": [
+    "güney"
+   ],
+   "West": [
+    "batı"
+   ]
+  }
+ },
+ "duzeltildi": false
+}

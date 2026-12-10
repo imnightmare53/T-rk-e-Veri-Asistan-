@@ -1,0 +1,80 @@
+{
+ "anahtar": "e00cbd998f5fe9f3",
+ "sutun_adlari": [
+  "Budget (M TRY)",
+  "Actual Cost",
+  "Built Area",
+  "Province",
+  "Schedule Slip",
+  "Accidents",
+  "Start Date",
+  "Building Type",
+  "Main Contractor"
+ ],
+ "model": "gemma-4-E4B-it-Q4_K_M.gguf",
+ "tarih": "2026-12-10",
+ "sutunlar": {
+  "Budget (M TRY)": [
+   "bütçe",
+   "milyon bütçe",
+   "bütçe tutarı"
+  ],
+  "Actual Cost": [
+   "gerçek maliyet",
+   "harcama",
+   "fiili maliyet"
+  ],
+  "Built Area": [
+   "inşaat alanı",
+   "yapı alanı",
+   "alan"
+  ],
+  "Province": [
+   "il",
+   "şehir"
+  ],
+  "Schedule Slip": [
+   "program sapması",
+   "zaman kayması",
+   "plan sapması"
+  ],
+  "Accidents": [
+   "kaza",
+   "kaza sayısı",
+   "olay"
+  ],
+  "Start Date": [
+   "başlangıç tarihi",
+   "başlangıç"
+  ],
+  "Building Type": [
+   "yapı tipi",
+   "bina türü",
+   "tip"
+  ],
+  "Main Contractor": [
+   "ana yüklenici",
+   "yüklenici firma",
+   "ana müteahhit"
+  ]
+ },
+ "degerler": {
+  "Province": {
+   "Antalya": [],
+   "Kocaeli": [],
+   "İstanbul": []
+  },
+  "Building Type": {
+   "AVM": [],
+   "Hastane": [],
+   "Konut": [],
+   "Ofis": []
+  },
+  "Main Contractor": {
+   "Atlas Yapı": [],
+   "Delta Yapı": [],
+   "Kuzey İnşaat": []
+  }
+ },
+ "duzeltildi": false
+}

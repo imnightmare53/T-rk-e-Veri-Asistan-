@@ -1,0 +1,69 @@
+{
+ "anahtar": "ab7cd86ced34484d",
+ "sutun_adlari": [
+  "Demirbaş No",
+  "Sayfa Sayısı",
+  "Şube",
+  "Dil",
+  "Gecikme (Gün)",
+  "Okur Puanı",
+  "Ödünç Sayısı",
+  "Kayıt Tarihi",
+  "Fiyat"
+ ],
+ "model": "gemma-4-E4B-it-Q4_K_M.gguf",
+ "tarih": "2026-12-10",
+ "sutunlar": {
+  "Demirbaş No": [
+   "demirbaş numarası",
+   "numara",
+   "demirbaş"
+  ],
+  "Sayfa Sayısı": [
+   "sayfa"
+  ],
+  "Şube": [
+   "şube adı"
+  ],
+  "Dil": [
+   "dil adı"
+  ],
+  "Gecikme (Gün)": [
+   "gecikme",
+   "gün sayısı"
+  ],
+  "Okur Puanı": [
+   "puan",
+   "okuma puanı"
+  ],
+  "Ödünç Sayısı": [
+   "ödünç"
+  ],
+  "Kayıt Tarihi": [
+   "kayıt zamanı"
+  ],
+  "Fiyat": [
+   "bedel",
+   "maliyet"
+  ]
+ },
+ "degerler": {
+  "Şube": {
+   "Cankaya": [],
+   "Central": [],
+   "Kadikoy": []
+  },
+  "Dil": {
+   "English": [
+    "ingilizce"
+   ],
+   "German": [
+    "almanca"
+   ],
+   "Turkish": [
+    "türkçe"
+   ]
+  }
+ },
+ "duzeltildi": false
+}

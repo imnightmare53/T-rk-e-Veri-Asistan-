@@ -1,0 +1,79 @@
+{
+ "anahtar": "11d7cbc2a1038cf6",
+ "sutun_adlari": [
+  "ppk",
+  "sea_st",
+  "prt",
+  "spc",
+  "trp_h",
+  "trp_no",
+  "crew",
+  "ctch_kg",
+  "fuel_use",
+  "trp_dt"
+ ],
+ "model": "gemma-4-E4B-it-Q4_K_M.gguf",
+ "tarih": "2026-12-10",
+ "sutunlar": {
+  "ppk": [
+   "birim fiyat",
+   "fiyat"
+  ],
+  "sea_st": [
+   "deniz durumu",
+   "deniz",
+   "durum"
+  ],
+  "prt": [
+   "port",
+   "liman",
+   "şehir"
+  ],
+  "spc": [
+   "tür",
+   "balık türü",
+   "spesies"
+  ],
+  "trp_h": [
+   "toplam ağırlık",
+   "ağırlık"
+  ],
+  "trp_no": [
+   "kayıt numarası",
+   "numara",
+   "id"
+  ],
+  "crew": [
+   "mürettebat",
+   "ekip",
+   "kişi sayısı"
+  ],
+  "ctch_kg": [
+   "yakalanan ağırlık",
+   "yakalama",
+   "kilogram"
+  ],
+  "fuel_use": [
+   "yakıt tüketimi",
+   "yakıt kullanımı",
+   "tüketim"
+  ],
+  "trp_dt": [
+   "kayıt tarihi",
+   "işlem tarihi"
+  ]
+ },
+ "degerler": {
+  "prt": {
+   "Sinop": [],
+   "Trabzon": [],
+   "Çanakkale": []
+  },
+  "spc": {
+   "Hamsi": [],
+   "Palamut": [],
+   "İstavrit": []
+  }
+ },
+ "duzeltildi": false
+}

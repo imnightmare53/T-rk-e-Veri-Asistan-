@@ -1,0 +1,85 @@
+{
+ "anahtar": "a2489e5d5b9eecae",
+ "sutun_adlari": [
+  "pkg_type",
+  "cst_scr",
+  "dlv_days",
+  "ship_date",
+  "dst",
+  "dlv_fee",
+  "zn",
+  "wgt_kg"
+ ],
+ "model": "gemma-4-E4B-it-Q4_K_M.gguf",
+ "tarih": "2026-12-10",
+ "sutunlar": {
+  "pkg_type": [
+   "paket tipi",
+   "kutu türü",
+   "ambalaj"
+  ],
+  "cst_scr": [
+   "müşteri puanı",
+   "müşteri derecesi",
+   "müşteri seviyesi"
+  ],
+  "dlv_days": [
+   "teslimat günü",
+   "teslim süresi",
+   "gönderi süresi"
+  ],
+  "ship_date": [
+   "gönderi tarihi",
+   "sevkiyat tarihi",
+   "yola çıkış tarihi"
+  ],
+  "dst": [
+   "hedef ülke kodu",
+   "varış kodu",
+   "hedef bölge"
+  ],
+  "dlv_fee": [
+   "teslimat ücreti",
+   "nakliye ücreti",
+   "sevkiyat bedeli"
+  ],
+  "zn": [
+   "bölge",
+   "yön",
+   "alan"
+  ],
+  "wgt_kg": [
+   "ağırlık",
+   "kilo",
+   "brüt ağırlık"
+  ]
+ },
+ "degerler": {
+  "pkg_type": {
+   "Box": [
+    "kutu"
+   ],
+   "Envelope": [
+    "zarf"
+   ],
+   "Pallet": [
+    "palet"
+   ]
+  },
+  "zn": {
+   "East": [
+    "doğu"
+   ],
+   "North": [
+    "kuzey"
+   ],
+   "South": [
+    "güney"
+   ],
+   "West": [
+    "batı"
+   ]
+  }
+ },
+ "duzeltildi": false
+}

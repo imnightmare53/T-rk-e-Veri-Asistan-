@@ -1,0 +1,89 @@
+{
+ "anahtar": "b6b6eb3822e58eef",
+ "sutun_adlari": [
+  "Gübre Kullanımı (kg)",
+  "Sulama Türü",
+  "Su Tüketimi (m3)",
+  "Ekili Alan (Dönüm)",
+  "İl",
+  "Toprak Kalitesi",
+  "Ürün",
+  "Hasat Tarihi",
+  "Üretim (Ton)"
+ ],
+ "model": "gemma-4-E4B-it-Q4_K_M.gguf",
+ "tarih": "2026-12-10",
+ "sutunlar": {
+  "Gübre Kullanımı (kg)": [
+   "gübre kullanımı",
+   "gübre miktarı",
+   "kg gübre"
+  ],
+  "Sulama Türü": [
+   "sulama yöntemi"
+  ],
+  "Su Tüketimi (m3)": [
+   "su tüketimi",
+   "su miktarı"
+  ],
+  "Ekili Alan (Dönüm)": [
+   "ekili alan",
+   "alan büyüklüğü",
+   "dönüm"
+  ],
+  "İl": [
+   "şehir",
+   "il adı"
+  ],
+  "Toprak Kalitesi": [
+   "toprak durumu",
+   "kalite puanı"
+  ],
+  "Ürün": [
+   "bitki",
+   "ekin"
+  ],
+  "Hasat Tarihi": [
+   "toplama tarihi"
+  ],
+  "Üretim (Ton)": [
+   "üretim miktarı",
+   "tonaj",
+   "üretim"
+  ]
+ },
+ "degerler": {
+  "Sulama Türü": {
+   "Drip": [
+    "damla sulama"
+   ],
+   "Flood": [
+    "sel sulama"
+   ],
+   "No Irrigation": [
+    "sulama yok"
+   ]
+  },
+  "İl": {
+   "Adana": [],
+   "Edirne": [],
+   "Konya": [],
+   "Sanliurfa": []
+  },
+  "Ürün": {
+   "Corn": [
+    "mısır"
+   ],
+   "Cotton": [
+    "pamuk"
+   ],
+   "Sunflower": [
+    "ayçiçek"
+   ],
+   "Wheat": [
+    "buğday"
+   ]
+  }
+ },
+ "duzeltildi": false
+}

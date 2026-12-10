@@ -1,0 +1,98 @@
+{
+ "anahtar": "d0aa3aee5ac7983d",
+ "sutun_adlari": [
+  "Submission Date",
+  "Source",
+  "Interest Rate (%)",
+  "Credit Type",
+  "Amount Requested",
+  "Income",
+  "Risk Grade",
+  "Ref Code",
+  "Decision"
+ ],
+ "model": "gemma-4-E4B-it-Q4_K_M.gguf",
+ "tarih": "2026-12-10",
+ "sutunlar": {
+  "Submission Date": [
+   "başvuru tarihi",
+   "giriş tarihi"
+  ],
+  "Source": [
+   "kaynak",
+   "gelen yer",
+   "kaynak türü"
+  ],
+  "Interest Rate (%)": [
+   "faiz oranı",
+   "faiz yüzdesi",
+   "faiz"
+  ],
+  "Credit Type": [
+   "kredi türü",
+   "kredi tipi",
+   "kredi"
+  ],
+  "Amount Requested": [
+   "talep edilen tutar",
+   "istenen miktar",
+   "miktar"
+  ],
+  "Income": [
+   "gelir",
+   "kazanç",
+   "gelir miktarı"
+  ],
+  "Risk Grade": [
+   "risk derecesi",
+   "risk sınıfı",
+   "risk"
+  ],
+  "Ref Code": [
+   "referans kodu",
+   "kod",
+   "referans"
+  ],
+  "Decision": [
+   "karar",
+   "onay",
+   "durum"
+  ]
+ },
+ "degerler": {
+  "Source": {
+   "Branch": [
+    "şube"
+   ],
+   "Mobile": [
+    "mobil"
+   ],
+   "Web": []
+  },
+  "Credit Type": {
+   "Auto": [
+    "otomobil"
+   ],
+   "Mortgage": [
+    "ipotek"
+   ],
+   "Personal": [
+    "kişisel"
+   ]
+  },
+  "Decision": {
+   "Approved": [
+    "onaylandı",
+    "kabul edildi"
+   ],
+   "Pending": [
+    "beklemede",
+    "süreci devam ediyor"
+   ],
+   "Rejected": [
+    "reddedildi"
+   ]
+  }
+ },
+ "duzeltildi": false
+}

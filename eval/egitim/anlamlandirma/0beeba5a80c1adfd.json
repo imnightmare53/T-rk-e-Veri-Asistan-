@@ -1,0 +1,83 @@
+{
+ "anahtar": "0beeba5a80c1adfd",
+ "sutun_adlari": [
+  "Yakıt (L)",
+  "Liman",
+  "Deniz Durumu",
+  "Sefer Süresi (saat)",
+  "Tayfa Sayısı",
+  "Sefer Tarihi",
+  "Ağ Tipi",
+  "Kilo Fiyatı (TL)",
+  "Balık Türü",
+  "Sefer No",
+  "Av Miktarı (kg)"
+ ],
+ "model": "gemma-4-E4B-it-Q4_K_M.gguf",
+ "tarih": "2026-12-10",
+ "sutunlar": {
+  "Yakıt (L)": [
+   "yakıt",
+   "yakıt miktarı",
+   "yakıt litre"
+  ],
+  "Liman": [
+   "liman adı"
+  ],
+  "Deniz Durumu": [
+   "deniz koşulu"
+  ],
+  "Sefer Süresi (saat)": [
+   "sefer süresi",
+   "saat"
+  ],
+  "Tayfa Sayısı": [
+   "adam sayısı",
+   "personel"
+  ],
+  "Sefer Tarihi": [],
+  "Ağ Tipi": [
+   "ağ türü"
+  ],
+  "Kilo Fiyatı (TL)": [
+   "kilo fiyatı",
+   "birim fiyat",
+   "fiyat"
+  ],
+  "Balık Türü": [
+   "tür",
+   "balık"
+  ],
+  "Sefer No": [
+   "sefer numarası",
+   "sefer"
+  ],
+  "Av Miktarı (kg)": [
+   "av miktarı",
+   "miktar",
+   "kg"
+  ]
+ },
+ "degerler": {
+  "Liman": {
+   "Canakkale": [],
+   "Sinop": [],
+   "Trabzon": []
+  },
+  "Ağ Tipi": {
+   "Gillnet": [],
+   "Purse Seine": [],
+   "Trawl": []
+  },
+  "Balık Türü": {
+   "Anchovy": [
+    "hamsi"
+   ],
+   "Bonito": [],
+   "Horse Mackerel": [
+    "kırlangıç"
+   ]
+  }
+ },
+ "duzeltildi": false
+}

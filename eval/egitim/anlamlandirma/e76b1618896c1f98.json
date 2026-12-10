@@ -1,0 +1,87 @@
+{
+ "anahtar": "e76b1618896c1f98",
+ "sutun_adlari": [
+  "gst_rt",
+  "htl_nm",
+  "det_ml",
+  "lst_svc_dt",
+  "gst",
+  "rm_type",
+  "flr_lvl",
+  "dur",
+  "mb_spend",
+  "twl_cnt",
+  "sup_cost",
+  "rm_code"
+ ],
+ "model": "gemma-4-E4B-it-Q4_K_M.gguf",
+ "tarih": "2026-12-10",
+ "sutunlar": {
+  "gst_rt": [
+   "gst oranı",
+   "vergi oranı"
+  ],
+  "htl_nm": [
+   "otel adı",
+   "otel ismi",
+   "otel"
+  ],
+  "det_ml": [
+   "detaylı ml",
+   "ml miktarı",
+   "ml"
+  ],
+  "lst_svc_dt": [
+   "son hizmet tarihi",
+   "hizmet tarihi"
+  ],
+  "gst": [
+   "vergi"
+  ],
+  "rm_type": [
+   "oda tipi",
+   "oda türü",
+   "oda"
+  ],
+  "flr_lvl": [
+   "kat seviyesi",
+   "kat numarası",
+   "kat"
+  ],
+  "dur": [
+   "süreç"
+  ],
+  "mb_spend": [
+   "mobil harcama",
+   "mobil gider",
+   "harcama"
+  ],
+  "twl_cnt": [
+   "adet"
+  ],
+  "sup_cost": [
+   "destek maliyeti",
+   "destek gideri",
+   "maliyet"
+  ],
+  "rm_code": [
+   "kayıt kodu",
+   "kod",
+   "kayıt numarası"
+  ]
+ },
+ "degerler": {
+  "htl_nm": {
+   "Merkez": [],
+   "Sahil": [],
+   "Termal": []
+  },
+  "rm_type": {
+   "Aile": [],
+   "Deluxe": [],
+   "Standart": [],
+   "Suit": []
+  }
+ },
+ "duzeltildi": false
+}

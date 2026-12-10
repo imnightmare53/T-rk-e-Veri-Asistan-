@@ -1,0 +1,125 @@
+{
+ "anahtar": "563d4ac5b4c01575",
+ "sutun_adlari": [
+  "Room Type",
+  "Occupants",
+  "Hotel",
+  "Cleaning Time (min)",
+  "Minibar Spend",
+  "Last Service Date",
+  "Cleaning Type",
+  "Towel Count",
+  "Storey",
+  "Supply Cost",
+  "Room Code",
+  "Detergent (ml)",
+  "Guest Rating"
+ ],
+ "model": "gemma-4-E4B-it-Q4_K_M.gguf",
+ "tarih": "2026-12-10",
+ "sutunlar": {
+  "Room Type": [
+   "oda tipi",
+   "oda türü"
+  ],
+  "Occupants": [
+   "oda doluluk",
+   "oturucu sayısı"
+  ],
+  "Hotel": [
+   "otel konumu",
+   "otel bölgesi"
+  ],
+  "Cleaning Time (min)": [
+   "temizlik süresi",
+   "temizlik dakika"
+  ],
+  "Minibar Spend": [
+   "minibar harcaması",
+   "minibar tutarı"
+  ],
+  "Last Service Date": [
+   "son hizmet tarihi",
+   "son işlem tarihi"
+  ],
+  "Cleaning Type": [
+   "temizlik türü",
+   "temizlik tipi"
+  ],
+  "Towel Count": [
+   "havlu sayısı",
+   "havlu adedi"
+  ],
+  "Storey": [
+   "kat",
+   "kat sayısı",
+   "kat numarası"
+  ],
+  "Supply Cost": [
+   "tedarik maliyeti",
+   "malzeme maliyeti",
+   "tedarik ücreti"
+  ],
+  "Room Code": [
+   "oda kodu",
+   "oda numarası"
+  ],
+  "Detergent (ml)": [
+   "deterjan miktarı",
+   "deterjan ml",
+   "deterjan"
+  ],
+  "Guest Rating": [
+   "misafir puanı",
+   "misafir değerlendirmesi",
+   "puan"
+  ]
+ },
+ "degerler": {
+  "Room Type": {
+   "Deluxe": [
+    "delüks",
+    "lüks"
+   ],
+   "Family": [
+    "aile",
+    "aile odası"
+   ],
+   "Standard": [
+    "normal"
+   ],
+   "Suite": [
+    "süit",
+    "suit"
+   ]
+  },
+  "Hotel": {
+   "Downtown": [
+    "şehir merkezi",
+    "merkez"
+   ],
+   "Seaside": [
+    "sahil",
+    "deniz kenarı"
+   ],
+   "Thermal": [
+    "termal",
+    "kaplıca"
+   ]
+  },
+  "Cleaning Type": {
+   "Checkout": [
+    "çıkış",
+    "check out"
+   ],
+   "Daily": [
+    "günlük"
+   ],
+   "Deep": [
+    "derin",
+    "detaylı"
+   ]
+  }
+ },
+ "duzeltildi": false
+}

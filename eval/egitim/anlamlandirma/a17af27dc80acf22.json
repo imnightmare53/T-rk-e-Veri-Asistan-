@@ -1,0 +1,113 @@
+{
+ "anahtar": "a17af27dc80acf22",
+ "sutun_adlari": [
+  "rm_id",
+  "htl",
+  "twl_cnt",
+  "det_ml",
+  "lst_svc_dt",
+  "cons_cost",
+  "sat_scr",
+  "gst_cnt",
+  "cln_type",
+  "rm_cat",
+  "min_spent"
+ ],
+ "model": "gemma-4-E4B-it-Q4_K_M.gguf",
+ "tarih": "2026-12-10",
+ "sutunlar": {
+  "rm_id": [
+   "oda kimliği",
+   "oda kodu",
+   "oda numarası"
+  ],
+  "htl": [
+   "otel bölgesi",
+   "konum",
+   "otel tipi"
+  ],
+  "twl_cnt": [
+   "havlu sayısı",
+   "havlu adedi"
+  ],
+  "det_ml": [
+   "detay miktarı",
+   "detay hacmi",
+   "detay ml"
+  ],
+  "lst_svc_dt": [
+   "son hizmet tarihi",
+   "hizmet tarihi"
+  ],
+  "cons_cost": [
+   "tüketim maliyeti",
+   "tüketim ücreti",
+   "maliyet"
+  ],
+  "sat_scr": [
+   "satış puanı",
+   "satış derecesi",
+   "satış skoru"
+  ],
+  "gst_cnt": [
+   "misafir sayısı",
+   "misafir adedi"
+  ],
+  "cln_type": [
+   "klinik tipi",
+   "tip",
+   "işlem türü"
+  ],
+  "rm_cat": [
+   "oda kategorisi",
+   "oda tipi",
+   "oda sınıfı"
+  ],
+  "min_spent": [
+   "minimum harcama",
+   "en az harcama",
+   "minimum tutar"
+  ]
+ },
+ "degerler": {
+  "htl": {
+   "Downtown": [
+    "şehir merkezi",
+    "merkez"
+   ],
+   "Seaside": [
+    "sahil",
+    "deniz kenarı"
+   ],
+   "Thermal": [
+    "termal",
+    "kaplıca"
+   ]
+  },
+  "cln_type": {
+   "Checkout": [
+    "ödeme",
+    "çıkış"
+   ],
+   "Daily": [
+    "günlük"
+   ],
+   "Deep": [
+    "derin"
+   ]
+  },
+  "rm_cat": {
+   "Deluxe": [
+    "lüks"
+   ],
+   "Family": [
+    "aile"
+   ],
+   "Standard": [],
+   "Suite": [
+    "süit"
+   ]
+  }
+ },
+ "duzeltildi": false
+}

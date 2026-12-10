@@ -1,0 +1,78 @@
+{
+ "anahtar": "0019213e86ba7a8b",
+ "sutun_adlari": [
+  "chk_in",
+  "deck",
+  "wt_tm",
+  "lot",
+  "prk_min",
+  "veh_type",
+  "ent_id",
+  "prk_fee"
+ ],
+ "model": "gemma-4-E4B-it-Q4_K_M.gguf",
+ "tarih": "2026-12-10",
+ "sutunlar": {
+  "chk_in": [
+   "giriş tarihi",
+   "kayıt tarihi"
+  ],
+  "deck": [
+   "kat",
+   "seviye"
+  ],
+  "wt_tm": [
+   "ağırlık",
+   "tartım",
+   "kilo"
+  ],
+  "lot": [
+   "lokasyon",
+   "alan",
+   "yer"
+  ],
+  "prk_min": [
+   "minimum park ücreti",
+   "park minimumu",
+   "minimum ücret"
+  ],
+  "veh_type": [
+   "araç tipi",
+   "taşıt türü",
+   "araç"
+  ],
+  "ent_id": [
+   "kurum kimliği",
+   "kurum id",
+   "kurum numarası"
+  ],
+  "prk_fee": [
+   "park ücreti",
+   "park bedeli",
+   "ücret"
+  ]
+ },
+ "degerler": {
+  "lot": {
+   "Airport": [
+    "havaalanı"
+   ],
+   "Hospital": [
+    "hastane"
+   ],
+   "Mall": [
+    "alışveriş merkezi"
+   ]
+  },
+  "veh_type": {
+   "Car": [
+    "otomobil"
+   ],
+   "Minibus": [],
+   "Motorcycle": [
+    "motosiklet"
+   ]
+  }
+ },
+ "duzeltildi": false
+}

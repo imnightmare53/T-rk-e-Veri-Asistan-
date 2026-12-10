@@ -1,0 +1,64 @@
+{
+ "anahtar": "2b3e2681dd190f5d",
+ "sutun_adlari": [
+  "Honey (kg)",
+  "Check Date",
+  "Treatment (ml)",
+  "Hive No",
+  "Internal Temp",
+  "Apiary Region",
+  "Est. Bees",
+  "Strength"
+ ],
+ "model": "gemma-4-E4B-it-Q4_K_M.gguf",
+ "tarih": "2026-12-10",
+ "sutunlar": {
+  "Honey (kg)": [
+   "bal miktarı",
+   "bal",
+   "kg"
+  ],
+  "Check Date": [
+   "kontrol tarihi",
+   "kontrol"
+  ],
+  "Treatment (ml)": [
+   "tedavi miktarı",
+   "tedavi",
+   "ml"
+  ],
+  "Hive No": [
+   "arı kovanı no",
+   "kovan numarası",
+   "kovan no"
+  ],
+  "Internal Temp": [
+   "iç sıcaklık",
+   "sıcaklık",
+   "iç sıcak"
+  ],
+  "Apiary Region": [
+   "arı çiftliği bölgesi",
+   "bölge",
+   "yer"
+  ],
+  "Est. Bees": [
+   "tahmini arı sayısı",
+   "arı sayısı",
+   "tahmini arı"
+  ],
+  "Strength": [
+   "güç",
+   "yoğunluk",
+   "şiddet"
+  ]
+ },
+ "degerler": {
+  "Apiary Region": {
+   "Erzurum": [],
+   "Muğla": [],
+   "Ordu": []
+  }
+ },
+ "duzeltildi": false
+}

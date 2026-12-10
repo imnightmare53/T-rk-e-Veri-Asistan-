@@ -1,0 +1,81 @@
+{
+ "anahtar": "8785f76ab2e69702",
+ "sutun_adlari": [
+  "Category",
+  "Supplier",
+  "On Hand",
+  "Shelf Tier",
+  "Shelf Life (days)",
+  "Warehouse",
+  "Units Sold per Month",
+  "Count Date",
+  "Price per Unit"
+ ],
+ "model": "gemma-4-E4B-it-Q4_K_M.gguf",
+ "tarih": "2026-12-10",
+ "sutunlar": {
+  "Category": [
+   "kategori",
+   "ürün grubu",
+   "ürün tipi"
+  ],
+  "Supplier": [
+   "tedarikçi",
+   "satıcı",
+   "tedarikçi adı"
+  ],
+  "On Hand": [
+   "stok miktarı",
+   "elde var",
+   "mevcut adet"
+  ],
+  "Shelf Tier": [
+   "raf seviyesi",
+   "raf katı",
+   "raf basamağı"
+  ],
+  "Shelf Life (days)": [
+   "raf ömrü",
+   "son kullanma süresi",
+   "gün sayısı"
+  ],
+  "Warehouse": [
+   "depo",
+   "depo adı",
+   "sevkiyat yeri"
+  ],
+  "Units Sold per Month": [
+   "aylık satış",
+   "aylık satılan",
+   "aylık birim"
+  ],
+  "Count Date": [
+   "sayım tarihi",
+   "kayıt tarihi"
+  ],
+  "Price per Unit": [
+   "birim fiyat",
+   "adet fiyatı",
+   "birim başına fiyat"
+  ]
+ },
+ "degerler": {
+  "Category": {
+   "Elektronik": [],
+   "Hırdavat": [],
+   "Kırtasiye": [],
+   "Temizlik": []
+  },
+  "Supplier": {
+   "Ege Dağıtım": [],
+   "Marmara Lojistik": [],
+   "Yıldız Tedarik": []
+  },
+  "Warehouse": {
+   "Esenyurt": [],
+   "Gebze": [],
+   "Kemalpaşa": []
+  }
+ },
+ "duzeltildi": false
+}

@@ -1,0 +1,78 @@
+{
+ "anahtar": "3d9cdeb437178598",
+ "sutun_adlari": [
+  "siparis_tarihi",
+  "ogun",
+  "siparis_no",
+  "urun_adedi",
+  "degerlendirme_puani",
+  "hazirlama_suresi_dk",
+  "indirim_tutari",
+  "siparis_tutari",
+  "sube",
+  "siparis_kanali"
+ ],
+ "model": "gemma-4-E4B-it-Q4_K_M.gguf",
+ "tarih": "2026-12-10",
+ "sutunlar": {
+  "siparis_tarihi": [
+   "sipariş zamanı"
+  ],
+  "ogun": [
+   "yemek zamanı",
+   "yemek"
+  ],
+  "siparis_no": [
+   "sipariş numarası",
+   "sipariş kodu"
+  ],
+  "urun_adedi": [
+   "adet",
+   "miktar"
+  ],
+  "degerlendirme_puani": [
+   "puan",
+   "derece"
+  ],
+  "hazirlama_suresi_dk": [
+   "hazırlama süresi",
+   "dakika"
+  ],
+  "indirim_tutari": [
+   "indirim",
+   "iskonto"
+  ],
+  "siparis_tutari": [
+   "toplam tutar",
+   "ciro"
+  ],
+  "sube": [
+   "dal",
+   "lokasyon"
+  ],
+  "siparis_kanali": [
+   "sipariş yolu",
+   "sipariş türü"
+  ]
+ },
+ "degerler": {
+  "ogun": {
+   "Akşam": [],
+   "Kahvaltı": [],
+   "Öğle": []
+  },
+  "sube": {
+   "Ataşehir": [],
+   "Bostancı": [],
+   "Moda": []
+  },
+  "siparis_kanali": {
+   "Gel-Al": [
+    "gel al"
+   ],
+   "Masa": [],
+   "Paket": []
+  }
+ },
+ "duzeltildi": false
+}

@@ -1,0 +1,101 @@
+{
+ "anahtar": "c9b5a944ed7fba41",
+ "sutun_adlari": [
+  "Priority Level",
+  "Ticket ID",
+  "Logged Hours",
+  "Estimate (h)",
+  "Dev Team",
+  "Created",
+  "Bugs Found",
+  "Complexity",
+  "State",
+  "Replies"
+ ],
+ "model": "gemma-4-E4B-it-Q4_K_M.gguf",
+ "tarih": "2026-12-10",
+ "sutunlar": {
+  "Priority Level": [
+   "öncelik seviyesi",
+   "öncelik",
+   "öncelik düzeyi"
+  ],
+  "Ticket ID": [
+   "bilet kimliği",
+   "bilet no"
+  ],
+  "Logged Hours": [
+   "kaydedilen saat",
+   "çalışılan saat"
+  ],
+  "Estimate (h)": [
+   "tahmini saat",
+   "tahmin"
+  ],
+  "Dev Team": [
+   "geliştirici ekibi",
+   "ekip",
+   "dev ekip"
+  ],
+  "Created": [
+   "oluşturulma tarihi",
+   "oluşturulma"
+  ],
+  "Bugs Found": [
+   "bulunan hata",
+   "hata sayısı",
+   "bug"
+  ],
+  "Complexity": [
+   "karmaşıklık",
+   "zorluk",
+   "kompleksite"
+  ],
+  "State": [
+   "durum",
+   "hal",
+   "statü"
+  ],
+  "Replies": [
+   "yanıt sayısı",
+   "cevap",
+   "geri dönüş"
+  ]
+ },
+ "degerler": {
+  "Priority Level": {
+   "Critical": [
+    "kritik"
+   ],
+   "High": [],
+   "Low": [],
+   "Medium": [
+    "orta"
+   ]
+  },
+  "Dev Team": {
+   "Infrastructure": [
+    "altyapı"
+   ],
+   "Mobile": [
+    "mobil"
+   ],
+   "Web": []
+  },
+  "State": {
+   "Closed": [
+    "kapalı",
+    "bitmiş"
+   ],
+   "In Progress": [
+    "devam ediyor",
+    "işleniyor"
+   ],
+   "Open": [
+    "açık",
+    "beklemede"
+   ]
+  }
+ },
+ "duzeltildi": false
+}

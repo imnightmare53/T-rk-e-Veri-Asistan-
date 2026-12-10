@@ -1,0 +1,113 @@
+{
+ "anahtar": "92558baba2d71b49",
+ "sutun_adlari": [
+  "Created Date",
+  "Severity",
+  "Comments",
+  "State",
+  "Difficulty Score",
+  "Time Spent (h)",
+  "Estimate (h)",
+  "Issue ID",
+  "Defects Found",
+  "Dev Team"
+ ],
+ "model": "gemma-4-E4B-it-Q4_K_M.gguf",
+ "tarih": "2026-12-10",
+ "sutunlar": {
+  "Created Date": [
+   "oluşturulma tarihi",
+   "başlangıç tarihi"
+  ],
+  "Severity": [
+   "ciddiyet",
+   "önem",
+   "şiddet"
+  ],
+  "Comments": [
+   "yorum sayısı",
+   "açıklama sayısı",
+   "yorum"
+  ],
+  "State": [
+   "durum",
+   "hal",
+   "işlem durumu"
+  ],
+  "Difficulty Score": [
+   "zorluk puanı",
+   "zorluk derecesi",
+   "zorluk"
+  ],
+  "Time Spent (h)": [
+   "harcanan süre",
+   "harcanan saat"
+  ],
+  "Estimate (h)": [
+   "tahmini süre",
+   "beklenen zaman",
+   "tahmin"
+  ],
+  "Issue ID": [
+   "sorun kimliği",
+   "hata kodu",
+   "id"
+  ],
+  "Defects Found": [
+   "bulunan hata sayısı",
+   "hata sayısı",
+   "kusur sayısı"
+  ],
+  "Dev Team": [
+   "geliştirici ekibi",
+   "geliştirme ekibi",
+   "ekip"
+  ]
+ },
+ "degerler": {
+  "Severity": {
+   "Critical": [
+    "kritik",
+    "çok önemli"
+   ],
+   "High": [
+    "önemli"
+   ],
+   "Low": [
+    "az önemli"
+   ],
+   "Medium": [
+    "orta",
+    "vasat"
+   ]
+  },
+  "State": {
+   "Closed": [
+    "kapalı",
+    "tamamlandı"
+   ],
+   "In Progress": [
+    "devam ediyor",
+    "işleniyor"
+   ],
+   "Open": [
+    "açık",
+    "beklemede"
+   ]
+  },
+  "Dev Team": {
+   "Infrastructure": [
+    "altyapı",
+    "infrastrüktür"
+   ],
+   "Mobile": [
+    "mobil",
+    "cep telefonu"
+   ],
+   "Web": [
+    "internet"
+   ]
+  }
+ },
+ "duzeltildi": false
+}

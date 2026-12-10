@@ -1,0 +1,75 @@
+{
+ "anahtar": "2b93132c8a859fdc",
+ "sutun_adlari": [
+  "Tayfa Sayısı",
+  "Deniz Durumu",
+  "Av Miktarı (kg)",
+  "Balık Türü",
+  "Sefer No",
+  "Liman",
+  "Ağ Tipi",
+  "Yakıt (L)",
+  "Sefer Süresi (saat)",
+  "Sefer Tarihi"
+ ],
+ "model": "gemma-4-E4B-it-Q4_K_M.gguf",
+ "tarih": "2026-12-10",
+ "sutunlar": {
+  "Tayfa Sayısı": [
+   "ekip sayısı",
+   "kişi sayısı",
+   "tayfa"
+  ],
+  "Deniz Durumu": [
+   "dalga sayısı",
+   "deniz"
+  ],
+  "Av Miktarı (kg)": [
+   "av miktarı",
+   "toplam ağırlık",
+   "kilogram"
+  ],
+  "Balık Türü": [
+   "balık adı"
+  ],
+  "Sefer No": [
+   "sefer numarası"
+  ],
+  "Liman": [
+   "iskele"
+  ],
+  "Ağ Tipi": [
+   "ağ türü"
+  ],
+  "Yakıt (L)": [
+   "yakıt miktarı",
+   "yakıt litre",
+   "litre"
+  ],
+  "Sefer Süresi (saat)": [
+   "seyahat süresi",
+   "saat"
+  ],
+  "Sefer Tarihi": [
+   "seyahat tarihi"
+  ]
+ },
+ "degerler": {
+  "Balık Türü": {
+   "Hamsi": [],
+   "Palamut": [],
+   "İstavrit": []
+  },
+  "Liman": {
+   "Sinop": [],
+   "Trabzon": [],
+   "Çanakkale": []
+  },
+  "Ağ Tipi": {
+   "Gırgır": [],
+   "Trol": [],
+   "Uzatma": []
+  }
+ },
+ "duzeltildi": false
+}

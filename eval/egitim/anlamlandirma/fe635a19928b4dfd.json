@@ -1,0 +1,122 @@
+{
+ "anahtar": "fe635a19928b4dfd",
+ "sutun_adlari": [
+  "last_cln",
+  "svc_tp",
+  "sup_cost",
+  "det_ml",
+  "occ",
+  "dur",
+  "flr_lvl",
+  "twl",
+  "htl_nm",
+  "mb_chg",
+  "sat_scr",
+  "rm_cls"
+ ],
+ "model": "gemma-4-E4B-it-Q4_K_M.gguf",
+ "tarih": "2026-12-10",
+ "sutunlar": {
+  "last_cln": [
+   "son ziyaret"
+  ],
+  "svc_tp": [
+   "hizmet tipi",
+   "servis türü",
+   "işlem"
+  ],
+  "sup_cost": [
+   "süper maliyet",
+   "üst maliyet",
+   "maliyet"
+  ],
+  "det_ml": [
+   "detay ml",
+   "detay miktarı",
+   "ml"
+  ],
+  "occ": [
+   "doluluk",
+   "kapasite"
+  ],
+  "dur": [
+   "süreç",
+   "devam süresi"
+  ],
+  "flr_lvl": [
+   "kat seviyesi",
+   "kat",
+   "kat numarası"
+  ],
+  "twl": [
+   "havlu sayısı",
+   "havlu"
+  ],
+  "htl_nm": [
+   "otel adı",
+   "otel",
+   "konaklama yeri"
+  ],
+  "mb_chg": [
+   "metrekare",
+   "alan",
+   "büyüklük"
+  ],
+  "sat_scr": [
+   "satış sayısı",
+   "satılan miktar"
+  ],
+  "rm_cls": [
+   "oda sınıfı",
+   "oda tipi",
+   "oda kategorisi"
+  ]
+ },
+ "degerler": {
+  "svc_tp": {
+   "Checkout": [
+    "ödeme",
+    "çıkış"
+   ],
+   "Daily": [
+    "günlük"
+   ],
+   "Deep": [
+    "derin",
+    "detaylı"
+   ]
+  },
+  "htl_nm": {
+   "Downtown": [
+    "şehir merkezi",
+    "merkez"
+   ],
+   "Seaside": [
+    "sahil",
+    "deniz kenarı"
+   ],
+   "Thermal": [
+    "termal",
+    "kaplıca"
+   ]
+  },
+  "rm_cls": {
+   "Deluxe": [
+    "lüks",
+    "delüks"
+   ],
+   "Family": [
+    "aile",
+    "aile odası"
+   ],
+   "Standard": [
+    "normal"
+   ],
+   "Suite": [
+    "süit",
+    "suit"
+   ]
+  }
+ },
+ "duzeltildi": false
+}

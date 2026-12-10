@@ -1,0 +1,111 @@
+{
+ "anahtar": "f81f1eebfcb3e785",
+ "sutun_adlari": [
+  "Energy (kWh)",
+  "Production Time",
+  "Crew Shift",
+  "Scrap Units",
+  "Lot No",
+  "Production Date",
+  "Ambient Temp",
+  "Line",
+  "Quality Rating",
+  "Product",
+  "Output Units"
+ ],
+ "model": "gemma-4-E4B-it-Q4_K_M.gguf",
+ "tarih": "2026-12-10",
+ "sutunlar": {
+  "Energy (kWh)": [
+   "enerji",
+   "elektrik tüketimi",
+   "kwh"
+  ],
+  "Production Time": [
+   "üretim süresi",
+   "üretim zamanı"
+  ],
+  "Crew Shift": [
+   "vardiya",
+   "çalışma zamanı"
+  ],
+  "Scrap Units": [
+   "hurda birimi",
+   "fire miktarı",
+   "hurda"
+  ],
+  "Lot No": [
+   "lot numarası",
+   "parti kodu"
+  ],
+  "Production Date": [
+   "üretim tarihi"
+  ],
+  "Ambient Temp": [
+   "ortam sıcaklığı",
+   "hava sıcaklığı"
+  ],
+  "Line": [
+   "hat",
+   "üretim hattı"
+  ],
+  "Quality Rating": [
+   "kalite puanı",
+   "puan",
+   "kalite"
+  ],
+  "Product": [
+   "ürün",
+   "malzeme",
+   "parça"
+  ],
+  "Output Units": [
+   "çıktı birimi",
+   "adet",
+   "miktar"
+  ]
+ },
+ "degerler": {
+  "Crew Shift": {
+   "Evening": [
+    "akşam",
+    "akşam vardiyası"
+   ],
+   "Morning": [
+    "sabah",
+    "sabah vardiyası"
+   ],
+   "Night": [
+    "gece",
+    "gece vardiyası"
+   ]
+  },
+  "Line": {
+   "Line A": [
+    "hat a"
+   ],
+   "Line B": [
+    "hat b"
+   ],
+   "Line C": [
+    "hat c"
+   ]
+  },
+  "Product": {
+   "Bolt": [
+    "cıvata",
+    "somun"
+   ],
+   "Nut": [
+    "somun"
+   ],
+   "Screw": [
+    "vida"
+   ],
+   "Washer": [
+    "pul"
+   ]
+  }
+ },
+ "duzeltildi": false
+}

@@ -1,0 +1,87 @@
+{
+ "anahtar": "73035dd842c4d3fd",
+ "sutun_adlari": [
+  "Fish Species",
+  "Fuel Consumption",
+  "Port",
+  "Price/kg",
+  "Sea Condition",
+  "Trip Date",
+  "Landings (kg)",
+  "Gear",
+  "Crew Size"
+ ],
+ "model": "gemma-4-E4B-it-Q4_K_M.gguf",
+ "tarih": "2026-12-10",
+ "sutunlar": {
+  "Fish Species": [
+   "balık türü",
+   "tür",
+   "balık"
+  ],
+  "Fuel Consumption": [
+   "yakıt tüketimi",
+   "yakıt",
+   "tüketim"
+  ],
+  "Port": [
+   "liman",
+   "iskele"
+  ],
+  "Price/kg": [
+   "kilogram fiyatı",
+   "birim fiyat",
+   "fiyat"
+  ],
+  "Sea Condition": [
+   "deniz durumu",
+   "hava koşulu",
+   "deniz"
+  ],
+  "Trip Date": [
+   "seyir tarihi",
+   "gidiş tarihi"
+  ],
+  "Landings (kg)": [
+   "toplam av",
+   "yakalanan miktar",
+   "av miktarı"
+  ],
+  "Gear": [
+   "ağ türü",
+   "kullanılan ekipman",
+   "alet"
+  ],
+  "Crew Size": [
+   "ekip büyüklüğü",
+   "kişi sayısı",
+   "ekipçi sayısı"
+  ]
+ },
+ "degerler": {
+  "Fish Species": {
+   "Anchovy": [
+    "hamsi"
+   ],
+   "Bonito": [],
+   "Horse Mackerel": [
+    "kırlangıç"
+   ]
+  },
+  "Port": {
+   "Canakkale": [],
+   "Sinop": [],
+   "Trabzon": []
+  },
+  "Gear": {
+   "Gillnet": [
+    "file"
+   ],
+   "Purse Seine": [
+    "kese ağ"
+   ],
+   "Trawl": []
+  }
+ },
+ "duzeltildi": false
+}

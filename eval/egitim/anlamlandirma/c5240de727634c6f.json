@@ -1,0 +1,105 @@
+{
+ "anahtar": "c5240de727634c6f",
+ "sutun_adlari": [
+  "Parcel Type",
+  "Gross Weight (kg)",
+  "Delivery Option",
+  "Route Length (km)",
+  "Region",
+  "Shipping Fee",
+  "Delivery Days",
+  "Dispatch Date",
+  "Customer Score",
+  "Parcel ID"
+ ],
+ "model": "gemma-4-E4B-it-Q4_K_M.gguf",
+ "tarih": "2026-12-10",
+ "sutunlar": {
+  "Parcel Type": [
+   "paket tipi",
+   "koli türü"
+  ],
+  "Gross Weight (kg)": [
+   "brüt ağırlık",
+   "ağırlık",
+   "kg"
+  ],
+  "Delivery Option": [
+   "teslimat seçeneği",
+   "teslimat şekli"
+  ],
+  "Route Length (km)": [
+   "rota uzunluğu",
+   "mesafe",
+   "km"
+  ],
+  "Region": [
+   "bölge",
+   "alan",
+   "bölgeler"
+  ],
+  "Shipping Fee": [
+   "nakliye ücreti",
+   "kargo ücreti",
+   "gönderim bedeli"
+  ],
+  "Delivery Days": [
+   "teslimat günü",
+   "gönderim süresi",
+   "gün sayısı"
+  ],
+  "Dispatch Date": [
+   "gönderim tarihi",
+   "yola çıkış tarihi"
+  ],
+  "Customer Score": [
+   "müşteri puanı",
+   "müşteri skoru",
+   "puan"
+  ],
+  "Parcel ID": [
+   "paket kimliği",
+   "koli no",
+   "paket kodu"
+  ]
+ },
+ "degerler": {
+  "Parcel Type": {
+   "Box": [
+    "kutu",
+    "paket"
+   ],
+   "Envelope": [
+    "zarf"
+   ],
+   "Pallet": [
+    "palet"
+   ]
+  },
+  "Delivery Option": {
+   "Express": [
+    "hızlı",
+    "acil"
+   ],
+   "Same Day": [
+    "aynı gün"
+   ],
+   "Standard": []
+  },
+  "Region": {
+   "East": [
+    "doğu"
+   ],
+   "North": [
+    "kuzey"
+   ],
+   "South": [
+    "güney"
+   ],
+   "West": [
+    "batı"
+   ]
+  }
+ },
+ "duzeltildi": false
+}

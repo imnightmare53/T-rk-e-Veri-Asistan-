@@ -1,0 +1,56 @@
+{
+ "anahtar": "1cda956b87f7f3d8",
+ "sutun_adlari": [
+  "mesafe_km",
+  "gonderim_tarihi",
+  "musteri_puani",
+  "teslimat_tipi",
+  "paket_tipi",
+  "bolge"
+ ],
+ "model": "gemma-4-E4B-it-Q4_K_M.gguf",
+ "tarih": "2026-12-10",
+ "sutunlar": {
+  "mesafe_km": [
+   "mesafe",
+   "kilometre",
+   "uzaklık"
+  ],
+  "gonderim_tarihi": [
+   "gönderim"
+  ],
+  "musteri_puani": [
+   "puan",
+   "müşteri"
+  ],
+  "teslimat_tipi": [
+   "teslimat"
+  ],
+  "paket_tipi": [
+   "paket"
+  ],
+  "bolge": [
+   "alan",
+   "yer"
+  ]
+ },
+ "degerler": {
+  "teslimat_tipi": {
+   "Aynı Gün": [],
+   "Ekspres": [],
+   "Standart": []
+  },
+  "paket_tipi": {
+   "Koli": [],
+   "Palet": [],
+   "Zarf": []
+  },
+  "bolge": {
+   "Batı": [],
+   "Doğu": [],
+   "Güney": [],
+   "Kuzey": []
+  }
+ },
+ "duzeltildi": false
+}

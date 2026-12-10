@@ -1,0 +1,98 @@
+{
+ "anahtar": "5c394084de3956c1",
+ "sutun_adlari": [
+  "prp_type",
+  "sz_m2",
+  "vw_cnt",
+  "bdrms",
+  "ad_no",
+  "sl_prc",
+  "heat_tp",
+  "bld_age",
+  "mnt_fee",
+  "ad_dt",
+  "city_nm"
+ ],
+ "model": "gemma-4-E4B-it-Q4_K_M.gguf",
+ "tarih": "2026-12-10",
+ "sutunlar": {
+  "prp_type": [
+   "konut tipi",
+   "mülk türü"
+  ],
+  "sz_m2": [
+   "metrekare",
+   "alan"
+  ],
+  "vw_cnt": [
+   "görünüm sayısı",
+   "ziyaretçi sayısı"
+  ],
+  "bdrms": [
+   "oda sayısı",
+   "yatak odası"
+  ],
+  "ad_no": [
+   "ilan numarası",
+   "reklam no"
+  ],
+  "sl_prc": [
+   "satış fiyatı",
+   "fiyat"
+  ],
+  "heat_tp": [
+   "ısıtma tipi",
+   "ısıtma sistemi"
+  ],
+  "bld_age": [
+   "bina yaşı",
+   "yapı yaşı"
+  ],
+  "mnt_fee": [
+   "aylık ücret",
+   "aidat",
+   "ücret"
+  ],
+  "ad_dt": [
+   "kayıt tarihi",
+   "başlangıç tarihi"
+  ],
+  "city_nm": [
+   "şehir adı",
+   "şehir",
+   "il"
+  ]
+ },
+ "degerler": {
+  "prp_type": {
+   "Apartment": [
+    "daire"
+   ],
+   "Detached": [
+    "müstakil ev"
+   ],
+   "Residence": [
+    "konut"
+   ],
+   "Villa": []
+  },
+  "heat_tp": {
+   "Central": [
+    "merkezi"
+   ],
+   "Combi Boiler": [
+    "kombili"
+   ],
+   "Underfloor": [
+    "yerden ısıtma"
+   ]
+  },
+  "city_nm": {
+   "Ankara": [],
+   "Bursa": [],
+   "Istanbul": [],
+   "Izmir": []
+  }
+ },
+ "duzeltildi": false
+}

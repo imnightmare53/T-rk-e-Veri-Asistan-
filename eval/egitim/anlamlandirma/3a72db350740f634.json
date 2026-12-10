@@ -1,0 +1,121 @@
+{
+ "anahtar": "3a72db350740f634",
+ "sutun_adlari": [
+  "Chemical Use (ml)",
+  "Room No",
+  "Cleaning Type",
+  "Minutes Spent",
+  "Guests",
+  "Storey",
+  "Towel Count",
+  "Room Category",
+  "Last Cleaned",
+  "Consumables Cost",
+  "Minibar Charges",
+  "Hotel Name"
+ ],
+ "model": "gemma-4-E4B-it-Q4_K_M.gguf",
+ "tarih": "2026-12-10",
+ "sutunlar": {
+  "Chemical Use (ml)": [
+   "kimyasal kullanımı",
+   "kimyasal miktarı",
+   "kimyasal"
+  ],
+  "Room No": [
+   "oda numarası",
+   "oda no",
+   "oda"
+  ],
+  "Cleaning Type": [
+   "temizlik türü",
+   "temizlik",
+   "temizlik tipi"
+  ],
+  "Minutes Spent": [
+   "harcanan süre",
+   "dakika"
+  ],
+  "Guests": [
+   "misafir sayısı",
+   "misafir",
+   "misafirler"
+  ],
+  "Storey": [
+   "kat",
+   "kat numarası",
+   "kat sayısı"
+  ],
+  "Towel Count": [
+   "havlu sayısı",
+   "havlu",
+   "havlu adedi"
+  ],
+  "Room Category": [
+   "oda kategorisi",
+   "oda tipi",
+   "oda sınıfı"
+  ],
+  "Last Cleaned": [
+   "son temizlenme tarihi",
+   "temizlik tarihi",
+   "güncelleme tarihi"
+  ],
+  "Consumables Cost": [
+   "tüketim malzemesi maliyeti",
+   "sarf malzeme ücreti",
+   "malzeme maliyeti"
+  ],
+  "Minibar Charges": [
+   "minibar ücreti",
+   "mini bar harcı",
+   "minibar tutarı"
+  ],
+  "Hotel Name": [
+   "otel adı",
+   "otel ismi",
+   "otel"
+  ]
+ },
+ "degerler": {
+  "Cleaning Type": {
+   "Checkout": [
+    "çıkış"
+   ],
+   "Daily": [
+    "günlük",
+    "günlük temizlik"
+   ],
+   "Deep": [
+    "derin",
+    "derin temizlik"
+   ]
+  },
+  "Room Category": {
+   "Deluxe": [
+    "lüks"
+   ],
+   "Family": [
+    "aile",
+    "aile odası"
+   ],
+   "Standard": [
+    "normal"
+   ],
+   "Suite": [
+    "süit",
+    "suit"
+   ]
+  },
+  "Hotel Name": {
+   "Downtown": [],
+   "Seaside": [
+    "sahil"
+   ],
+   "Thermal": [
+    "termal"
+   ]
+  }
+ },
+ "duzeltildi": false
+}

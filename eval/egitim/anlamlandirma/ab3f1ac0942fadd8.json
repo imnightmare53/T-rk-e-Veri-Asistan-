@@ -1,0 +1,86 @@
+{
+ "anahtar": "ab3f1ac0942fadd8",
+ "sutun_adlari": [
+  "fert_kg",
+  "fld_id",
+  "prov",
+  "irr_mth",
+  "sl_grd",
+  "cult_area",
+  "h2o_m3",
+  "crop_tp",
+  "hrv_day"
+ ],
+ "model": "gemma-4-E4B-it-Q4_K_M.gguf",
+ "tarih": "2026-12-10",
+ "sutunlar": {
+  "fert_kg": [
+   "gübre miktarı",
+   "gübre"
+  ],
+  "fld_id": [
+   "alan kimliği",
+   "saha kodu"
+  ],
+  "prov": [
+   "il",
+   "provans"
+  ],
+  "irr_mth": [
+   "sulama yöntemi",
+   "sulama"
+  ],
+  "sl_grd": [
+   "toprak sınıfı",
+   "sınıf"
+  ],
+  "cult_area": [
+   "ekim alanı",
+   "alan"
+  ],
+  "h2o_m3": [
+   "su miktarı"
+  ],
+  "crop_tp": [
+   "ürün tipi",
+   "bitki türü"
+  ],
+  "hrv_day": [
+   "gün tarihi"
+  ]
+ },
+ "degerler": {
+  "prov": {
+   "Adana": [],
+   "Edirne": [],
+   "Konya": [],
+   "Sanliurfa": []
+  },
+  "irr_mth": {
+   "Drip": [
+    "damla"
+   ],
+   "Flood": [
+    "sel"
+   ],
+   "No Irrigation": [
+    "sulama yok"
+   ]
+  },
+  "crop_tp": {
+   "Corn": [
+    "mısır"
+   ],
+   "Cotton": [
+    "pamuk"
+   ],
+   "Sunflower": [
+    "ayçiçek"
+   ],
+   "Wheat": [
+    "buğday"
+   ]
+  }
+ },
+ "duzeltildi": false
+}

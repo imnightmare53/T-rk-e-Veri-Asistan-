@@ -1,0 +1,70 @@
+{
+ "anahtar": "24b94dd9f4f8276a",
+ "sutun_adlari": [
+  "basvuru_kanali",
+  "kredi_turu",
+  "sonuc",
+  "aylik_gelir",
+  "risk_seviyesi",
+  "faiz_orani",
+  "basvuran_yasi",
+  "basvuru_no",
+  "basvuru_tarihi"
+ ],
+ "model": "gemma-4-E4B-it-Q4_K_M.gguf",
+ "tarih": "2026-12-10",
+ "sutunlar": {
+  "basvuru_kanali": [
+   "başvuru yolu",
+   "başvuru türü"
+  ],
+  "kredi_turu": [
+   "kredi tipi",
+   "kredi çeşidi"
+  ],
+  "sonuc": [
+   "başvuru sonucu",
+   "durum"
+  ],
+  "aylik_gelir": [
+   "gelir",
+   "maaş"
+  ],
+  "risk_seviyesi": [
+   "risk düzeyi",
+   "risk"
+  ],
+  "faiz_orani": [
+   "faiz"
+  ],
+  "basvuran_yasi": [
+   "yaş",
+   "yaş aralığı"
+  ],
+  "basvuru_no": [
+   "başvuru numarası",
+   "numara"
+  ],
+  "basvuru_tarihi": [
+   "başvuru zamanı"
+  ]
+ },
+ "degerler": {
+  "basvuru_kanali": {
+   "Mobil": [],
+   "İnternet": [],
+   "Şube": []
+  },
+  "kredi_turu": {
+   "Konut": [],
+   "Taşıt": [],
+   "İhtiyaç": []
+  },
+  "sonuc": {
+   "Beklemede": [],
+   "Onaylandı": [],
+   "Reddedildi": []
+  }
+ },
+ "duzeltildi": false
+}

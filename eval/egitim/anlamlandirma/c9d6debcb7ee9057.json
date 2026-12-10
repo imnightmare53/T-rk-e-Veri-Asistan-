@@ -1,0 +1,99 @@
+{
+ "anahtar": "c9d6debcb7ee9057",
+ "sutun_adlari": [
+  "Product Type",
+  "Quantity Produced",
+  "Energy (kWh)",
+  "Crew Shift",
+  "Defective Units",
+  "Mfg Date",
+  "QC Score",
+  "Line",
+  "Ambient Temp",
+  "Production Time"
+ ],
+ "model": "gemma-4-E4B-it-Q4_K_M.gguf",
+ "tarih": "2026-12-10",
+ "sutunlar": {
+  "Product Type": [
+   "ürün tipi",
+   "ürün türü"
+  ],
+  "Quantity Produced": [
+   "üretilen miktar",
+   "miktar"
+  ],
+  "Energy (kWh)": [
+   "enerji tüketimi",
+   "kwh"
+  ],
+  "Crew Shift": [
+   "vardiya",
+   "çalışma zamanı"
+  ],
+  "Defective Units": [
+   "kusurlu adet",
+   "hatalı birim"
+  ],
+  "Mfg Date": [
+   "üretim tarihi",
+   "imalat tarihi"
+  ],
+  "QC Score": [
+   "kalite puanı",
+   "kontrol puanı"
+  ],
+  "Line": [
+   "hat",
+   "üretim hattı"
+  ],
+  "Ambient Temp": [
+   "ortam sıcaklığı",
+   "hava sıcaklığı",
+   "sıcaklık"
+  ],
+  "Production Time": [
+   "üretim süresi",
+   "üretim zamanı"
+  ]
+ },
+ "degerler": {
+  "Product Type": {
+   "Bolt": [
+    "cıvata"
+   ],
+   "Nut": [
+    "somun"
+   ],
+   "Screw": [
+    "vida"
+   ],
+   "Washer": [
+    "pul"
+   ]
+  },
+  "Crew Shift": {
+   "Evening": [
+    "akşam"
+   ],
+   "Morning": [
+    "sabah"
+   ],
+   "Night": [
+    "gece"
+   ]
+  },
+  "Line": {
+   "Line A": [
+    "hat a"
+   ],
+   "Line B": [
+    "hat b"
+   ],
+   "Line C": [
+    "hat c"
+   ]
+  }
+ },
+ "duzeltildi": false
+}

@@ -1,0 +1,112 @@
+{
+ "anahtar": "6350b1527e3a01a8",
+ "sutun_adlari": [
+  "cmplx",
+  "log_h",
+  "crt_dt",
+  "bugs",
+  "sev",
+  "state",
+  "tsk_no",
+  "dev_tm",
+  "cmnts",
+  "est_hrs"
+ ],
+ "model": "gemma-4-E4B-it-Q4_K_M.gguf",
+ "tarih": "2026-12-10",
+ "sutunlar": {
+  "cmplx": [
+   "karmaşıklık",
+   "karmaşık",
+   "kompleks"
+  ],
+  "log_h": [
+   "log",
+   "kayıt",
+   "günlük"
+  ],
+  "crt_dt": [
+   "oluşturma tarihi",
+   "oluşturulma"
+  ],
+  "bugs": [
+   "hata",
+   "bug",
+   "kusur"
+  ],
+  "sev": [
+   "şiddet",
+   "önem",
+   "ciddiyet"
+  ],
+  "state": [
+   "durum",
+   "hal",
+   "statü"
+  ],
+  "tsk_no": [
+   "görev numarası",
+   "iş numarası",
+   "task no"
+  ],
+  "dev_tm": [
+   "geliştirme türü",
+   "geliştirme alanı",
+   "dev türü"
+  ],
+  "cmnts": [
+   "yorum sayısı",
+   "yorum",
+   "yorumlar"
+  ],
+  "est_hrs": [
+   "tahmini saat",
+   "tahmin edilen süre",
+   "saat"
+  ]
+ },
+ "degerler": {
+  "sev": {
+   "Critical": [
+    "kritik",
+    "çok önemli"
+   ],
+   "High": [
+    "önemli"
+   ],
+   "Low": [],
+   "Medium": [
+    "orta",
+    "vasat"
+   ]
+  },
+  "state": {
+   "Closed": [
+    "kapalı",
+    "tamamlandı"
+   ],
+   "In Progress": [
+    "devam ediyor",
+    "işleniyor"
+   ],
+   "Open": [
+    "açık",
+    "beklemede"
+   ]
+  },
+  "dev_tm": {
+   "Infrastructure": [
+    "altyapı",
+    "infras yapı"
+   ],
+   "Mobile": [
+    "mobil",
+    "cep telefonu"
+   ],
+   "Web": [
+    "internet"
+   ]
+  }
+ },
+ "duzeltildi": false
+}

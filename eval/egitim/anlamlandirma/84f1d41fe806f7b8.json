@@ -1,0 +1,104 @@
+{
+ "anahtar": "84f1d41fe806f7b8",
+ "sutun_adlari": [
+  "Consumables Cost",
+  "Guests",
+  "Property",
+  "Detergent (ml)",
+  "Minutes Spent",
+  "Towel Count",
+  "Room Type",
+  "Last Service Date",
+  "Storey",
+  "Satisfaction",
+  "Minibar Charges",
+  "Clean Type"
+ ],
+ "model": "gemma-4-E4B-it-Q4_K_M.gguf",
+ "tarih": "2026-12-10",
+ "sutunlar": {
+  "Consumables Cost": [
+   "sarf malzeme maliyeti",
+   "tüketim maliyeti",
+   "malzeme gideri"
+  ],
+  "Guests": [
+   "misafir sayısı",
+   "misafir",
+   "konuk"
+  ],
+  "Property": [
+   "tesis tipi",
+   "konum",
+   "mülk"
+  ],
+  "Detergent (ml)": [
+   "deterjan miktarı",
+   "deterjan",
+   "ml"
+  ],
+  "Minutes Spent": [
+   "harcanan süre",
+   "geçen dakika"
+  ],
+  "Towel Count": [
+   "havlu sayısı",
+   "havlu",
+   "adet"
+  ],
+  "Room Type": [
+   "oda tipi",
+   "oda türü",
+   "oda"
+  ],
+  "Last Service Date": [
+   "son hizmet tarihi",
+   "son işlem tarihi"
+  ],
+  "Storey": [
+   "kat",
+   "kat sayısı",
+   "kat numarası"
+  ],
+  "Satisfaction": [
+   "memnuniyet",
+   "tatmin",
+   "memnuniyet puanı"
+  ],
+  "Minibar Charges": [
+   "minibar ücreti",
+   "minibar harcaması",
+   "minibar tutarı"
+  ],
+  "Clean Type": [
+   "temizlik türü",
+   "temizlik tipi",
+   "temizlik"
+  ]
+ },
+ "degerler": {
+  "Property": {
+   "Merkez": [],
+   "Sahil": [],
+   "Termal": []
+  },
+  "Room Type": {
+   "Aile": [],
+   "Deluxe": [],
+   "Standart": [],
+   "Suit": []
+  },
+  "Clean Type": {
+   "Derin": [
+    "derin temizlik"
+   ],
+   "Günlük": [
+    "günlük temizlik"
+   ],
+   "Çıkış": [
+    "çıkış temizliği"
+   ]
+  }
+ },
+ "duzeltildi": false
+}

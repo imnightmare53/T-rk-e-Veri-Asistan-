@@ -1,0 +1,80 @@
+{
+ "anahtar": "a18bdb621f4d8344",
+ "sutun_adlari": [
+  "deck",
+  "stay",
+  "occ_rt",
+  "veh_cls",
+  "prk_fee",
+  "prk",
+  "ent_dt"
+ ],
+ "model": "gemma-4-E4B-it-Q4_K_M.gguf",
+ "tarih": "2026-12-10",
+ "sutunlar": {
+  "deck": [
+   "kat",
+   "kat sayısı",
+   "kat numarası"
+  ],
+  "stay": [
+   "konaklama süresi",
+   "kalış süresi",
+   "konaklama"
+  ],
+  "occ_rt": [
+   "doluluk oranı",
+   "işgal oranı",
+   "doluluk"
+  ],
+  "veh_cls": [
+   "araç sınıfı",
+   "taşıt türü",
+   "araç"
+  ],
+  "prk_fee": [
+   "park ücreti",
+   "park ücret",
+   "park ücreti tutarı"
+  ],
+  "prk": [
+   "park yeri",
+   "mekan türü",
+   "park"
+  ],
+  "ent_dt": [
+   "giriş tarihi",
+   "entri tarihi"
+  ]
+ },
+ "degerler": {
+  "veh_cls": {
+   "Car": [
+    "araba",
+    "otomobil"
+   ],
+   "Minibus": [
+    "küçük otobüs"
+   ],
+   "Motorcycle": [
+    "motosiklet",
+    "motor"
+   ]
+  },
+  "prk": {
+   "Airport": [
+    "havaalanı",
+    "havalimanı"
+   ],
+   "Hospital": [
+    "hastane",
+    "sağlık ocağı"
+   ],
+   "Mall": [
+    "alışveriş merkezi",
+    "avm"
+   ]
+  }
+ },
+ "duzeltildi": false
+}

@@ -1,0 +1,68 @@
+{
+ "anahtar": "e0ffd64d1de3c9df",
+ "sutun_adlari": [
+  "Language",
+  "User Rating",
+  "Late Days",
+  "Genre",
+  "Book Code",
+  "Acquisition Date",
+  "Library Branch",
+  "Pages"
+ ],
+ "model": "gemma-4-E4B-it-Q4_K_M.gguf",
+ "tarih": "2026-12-10",
+ "sutunlar": {
+  "Language": [
+   "dil",
+   "dil adı"
+  ],
+  "User Rating": [
+   "kullanıcı puanı",
+   "değerlendirme"
+  ],
+  "Late Days": [
+   "gecikme gün sayısı",
+   "geç kalma"
+  ],
+  "Genre": [
+   "tür",
+   "kategori"
+  ],
+  "Book Code": [
+   "kitap kodu",
+   "kod"
+  ],
+  "Acquisition Date": [
+   "edinme tarihi",
+   "alınış tarihi"
+  ],
+  "Library Branch": [
+   "kütüphane şubesi",
+   "şube"
+  ],
+  "Pages": [
+   "sayfa sayısı",
+   "sayfa"
+  ]
+ },
+ "degerler": {
+  "Language": {
+   "Almanca": [],
+   "Türkçe": [],
+   "İngilizce": []
+  },
+  "Genre": {
+   "Bilim": [],
+   "Roman": [],
+   "Çocuk": [],
+   "Şiir": []
+  },
+  "Library Branch": {
+   "Kadıköy": [],
+   "Merkez": [],
+   "Çankaya": []
+  }
+ },
+ "duzeltildi": false
+}

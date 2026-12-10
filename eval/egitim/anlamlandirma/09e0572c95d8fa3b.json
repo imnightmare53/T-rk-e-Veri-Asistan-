@@ -1,0 +1,57 @@
+{
+ "anahtar": "09e0572c95d8fa3b",
+ "sutun_adlari": [
+  "Yorum Sayısı",
+  "Bulunan Hata",
+  "Öncelik",
+  "Tahmini Süre (saat)",
+  "Durum",
+  "Zorluk Puanı",
+  "Açılış Tarihi"
+ ],
+ "model": "gemma-4-E4B-it-Q4_K_M.gguf",
+ "tarih": "2026-12-10",
+ "sutunlar": {
+  "Yorum Sayısı": [
+   "yorum",
+   "yorum adet"
+  ],
+  "Bulunan Hata": [
+   "hata sayısı",
+   "hata"
+  ],
+  "Öncelik": [
+   "önem",
+   "öncelik seviyesi"
+  ],
+  "Tahmini Süre (saat)": [
+   "tahmini süre",
+   "tahmini saat"
+  ],
+  "Durum": [
+   "işlem durumu",
+   "statü"
+  ],
+  "Zorluk Puanı": [
+   "zorluk",
+   "puan"
+  ],
+  "Açılış Tarihi": [
+   "başlangıç tarihi"
+  ]
+ },
+ "degerler": {
+  "Öncelik": {
+   "Düşük": [],
+   "Kritik": [],
+   "Orta": [],
+   "Yüksek": []
+  },
+  "Durum": {
+   "Açık": [],
+   "Devam Ediyor": [],
+   "Kapandı": []
+  }
+ },
+ "duzeltildi": false
+}

@@ -1,0 +1,65 @@
+{
+ "anahtar": "8e056c07a916e968",
+ "sutun_adlari": [
+  "İş Kazası Sayısı",
+  "Başlangıç Tarihi",
+  "İnşaat Alanı (m2)",
+  "Gerçekleşen Maliyet (Milyon TL)",
+  "Gecikme (Gün)",
+  "Proje Kodu",
+  "Bütçe (Milyon TL)",
+  "Yapı Tipi",
+  "İşçi Sayısı"
+ ],
+ "model": "gemma-4-E4B-it-Q4_K_M.gguf",
+ "tarih": "2026-12-10",
+ "sutunlar": {
+  "İş Kazası Sayısı": [
+   "kaza sayısı",
+   "kazalar"
+  ],
+  "Başlangıç Tarihi": [
+   "başlangıç"
+  ],
+  "İnşaat Alanı (m2)": [
+   "inşaat alanı",
+   "alan",
+   "metrekare"
+  ],
+  "Gerçekleşen Maliyet (Milyon TL)": [
+   "gerçekleşen maliyet",
+   "maliyet",
+   "harcama"
+  ],
+  "Gecikme (Gün)": [
+   "gecikme",
+   "gecikme süresi"
+  ],
+  "Proje Kodu": [
+   "kod",
+   "proje"
+  ],
+  "Bütçe (Milyon TL)": [
+   "bütçe",
+   "toplam bütçe",
+   "bütçelenen tutar"
+  ],
+  "Yapı Tipi": [
+   "yapı türü",
+   "tip"
+  ],
+  "İşçi Sayısı": [
+   "personel sayısı",
+   "çalışan sayısı"
+  ]
+ },
+ "degerler": {
+  "Yapı Tipi": {
+   "AVM": [],
+   "Hastane": [],
+   "Konut": [],
+   "Ofis": []
+  }
+ },
+ "duzeltildi": false
+}

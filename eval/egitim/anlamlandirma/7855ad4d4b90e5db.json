@@ -1,0 +1,62 @@
+{
+ "anahtar": "7855ad4d4b90e5db",
+ "sutun_adlari": [
+  "otel",
+  "kat",
+  "minibar_harcamasi",
+  "malzeme_maliyeti",
+  "deterjan_ml",
+  "temizlik_turu",
+  "son_temizlik_tarihi",
+  "konuk_sayisi"
+ ],
+ "model": "gemma-4-E4B-it-Q4_K_M.gguf",
+ "tarih": "2026-12-10",
+ "sutunlar": {
+  "otel": [
+   "otel bölgesi",
+   "konum",
+   "otel tipi"
+  ],
+  "kat": [
+   "kat sayısı",
+   "kat numarası"
+  ],
+  "minibar_harcamasi": [
+   "minibar tutarı",
+   "minibar gideri"
+  ],
+  "malzeme_maliyeti": [
+   "malzeme gideri",
+   "malzeme tutarı"
+  ],
+  "deterjan_ml": [
+   "deterjan miktarı",
+   "deterjan hacmi"
+  ],
+  "temizlik_turu": [
+   "temizlik tipi",
+   "temizlik şekli"
+  ],
+  "son_temizlik_tarihi": [
+   "temizlik tarihi"
+  ],
+  "konuk_sayisi": [
+   "misafir sayısı",
+   "konuk adedi"
+  ]
+ },
+ "degerler": {
+  "otel": {
+   "Merkez": [],
+   "Sahil": [],
+   "Termal": []
+  },
+  "temizlik_turu": {
+   "Derin": [],
+   "Günlük": [],
+   "Çıkış": []
+  }
+ },
+ "duzeltildi": false
+}

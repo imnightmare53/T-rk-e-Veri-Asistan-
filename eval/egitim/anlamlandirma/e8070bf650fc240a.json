@@ -1,0 +1,80 @@
+{
+ "anahtar": "e8070bf650fc240a",
+ "sutun_adlari": [
+  "log_h",
+  "bugs",
+  "crt_dt",
+  "est_hrs",
+  "sev",
+  "sts",
+  "diff"
+ ],
+ "model": "gemma-4-E4B-it-Q4_K_M.gguf",
+ "tarih": "2026-12-10",
+ "sutunlar": {
+  "log_h": [
+   "log",
+   "kayıt",
+   "günlük"
+  ],
+  "bugs": [
+   "hata",
+   "bug",
+   "kusur"
+  ],
+  "crt_dt": [
+   "oluşturma tarihi",
+   "kayıt tarihi"
+  ],
+  "est_hrs": [
+   "tahmini saat",
+   "tahmin edilen süre",
+   "saat"
+  ],
+  "sev": [
+   "şiddet",
+   "önem",
+   "ciddiyet"
+  ],
+  "sts": [
+   "durum",
+   "statü",
+   "işlem"
+  ],
+  "diff": [
+   "fark",
+   "ayrım"
+  ]
+ },
+ "degerler": {
+  "sev": {
+   "Critical": [
+    "kritik",
+    "çok önemli"
+   ],
+   "High": [
+    "önemli"
+   ],
+   "Low": [],
+   "Medium": [
+    "orta",
+    "vasat"
+   ]
+  },
+  "sts": {
+   "Closed": [
+    "kapalı",
+    "tamamlandı"
+   ],
+   "In Progress": [
+    "devam ediyor",
+    "işleniyor"
+   ],
+   "Open": [
+    "açık",
+    "beklemede"
+   ]
+  }
+ },
+ "duzeltildi": false
+}

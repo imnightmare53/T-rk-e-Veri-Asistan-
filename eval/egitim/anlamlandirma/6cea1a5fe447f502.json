@@ -1,0 +1,82 @@
+{
+ "anahtar": "6cea1a5fe447f502",
+ "sutun_adlari": [
+  "Parcel Type",
+  "Customer Score",
+  "Delivery Fee",
+  "Region",
+  "Delivery Type",
+  "Ship Date"
+ ],
+ "model": "gemma-4-E4B-it-Q4_K_M.gguf",
+ "tarih": "2026-12-10",
+ "sutunlar": {
+  "Parcel Type": [
+   "paket tipi",
+   "koli türü",
+   "paket"
+  ],
+  "Customer Score": [
+   "müşteri puanı",
+   "müşteri skoru",
+   "puan"
+  ],
+  "Delivery Fee": [
+   "teslimat ücreti",
+   "nakliye ücreti",
+   "ücret"
+  ],
+  "Region": [
+   "bölge",
+   "alan"
+  ],
+  "Delivery Type": [
+   "teslimat tipi",
+   "sevkiyat türü",
+   "teslimat"
+  ],
+  "Ship Date": [
+   "gönderim tarihi",
+   "sevkiyat tarihi"
+  ]
+ },
+ "degerler": {
+  "Parcel Type": {
+   "Box": [
+    "kutu",
+    "koli"
+   ],
+   "Envelope": [
+    "zarf"
+   ],
+   "Pallet": [
+    "palet"
+   ]
+  },
+  "Region": {
+   "East": [
+    "doğu"
+   ],
+   "North": [
+    "kuzey"
+   ],
+   "South": [
+    "güney"
+   ],
+   "West": [
+    "batı"
+   ]
+  },
+  "Delivery Type": {
+   "Express": [
+    "hızlı",
+    "acil"
+   ],
+   "Same Day": [
+    "aynı gün"
+   ],
+   "Standard": []
+  }
+ },
+ "duzeltildi": false
+}

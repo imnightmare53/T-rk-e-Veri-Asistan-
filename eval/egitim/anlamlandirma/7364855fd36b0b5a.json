@@ -1,0 +1,77 @@
+{
+ "anahtar": "7364855fd36b0b5a",
+ "sutun_adlari": [
+  "RISK_SEVIYESI",
+  "BASVURAN_YASI",
+  "FAIZ_ORANI",
+  "VADE_AY",
+  "KREDI_TURU",
+  "SONUC",
+  "BASVURU_NO",
+  "AYLIK_GELIR",
+  "BASVURU_TARIHI"
+ ],
+ "model": "gemma-4-E4B-it-Q4_K_M.gguf",
+ "tarih": "2026-12-10",
+ "sutunlar": {
+  "RISK_SEVIYESI": [
+   "risk",
+   "risk düzeyi"
+  ],
+  "BASVURAN_YASI": [
+   "yaş",
+   "yaş aralığı"
+  ],
+  "FAIZ_ORANI": [
+   "faiz"
+  ],
+  "VADE_AY": [
+   "vade",
+   "ay sayısı"
+  ],
+  "KREDI_TURU": [
+   "kredi tipi",
+   "kredi"
+  ],
+  "SONUC": [
+   "başarı durumu",
+   "durum"
+  ],
+  "BASVURU_NO": [
+   "başvuru numarası",
+   "no"
+  ],
+  "AYLIK_GELIR": [
+   "gelir",
+   "maaş"
+  ],
+  "BASVURU_TARIHI": [
+   "başvuru zamanı"
+  ]
+ },
+ "degerler": {
+  "KREDI_TURU": {
+   "Konut": [
+    "ev"
+   ],
+   "Taşıt": [
+    "araç"
+   ],
+   "İhtiyaç": [
+    "ihtiyaç kredisi"
+   ]
+  },
+  "SONUC": {
+   "Beklemede": [
+    "bekliyor"
+   ],
+   "Onaylandı": [
+    "başarılı"
+   ],
+   "Reddedildi": [
+    "başarısız"
+   ]
+  }
+ },
+ "duzeltildi": false
+}

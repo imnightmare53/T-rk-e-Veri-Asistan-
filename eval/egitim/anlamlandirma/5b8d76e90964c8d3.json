@@ -1,0 +1,85 @@
+{
+ "anahtar": "5b8d76e90964c8d3",
+ "sutun_adlari": [
+  "Gecikme (Gün)",
+  "İş Kazası Sayısı",
+  "İl",
+  "Gerçekleşen Maliyet (Milyon TL)",
+  "Yapı Tipi",
+  "Yüklenici",
+  "İnşaat Alanı (m2)",
+  "Başlangıç Tarihi",
+  "Proje Kodu",
+  "İşçi Sayısı",
+  "Bütçe (Milyon TL)"
+ ],
+ "model": "gemma-4-E4B-it-Q4_K_M.gguf",
+ "tarih": "2026-12-10",
+ "sutunlar": {
+  "Gecikme (Gün)": [
+   "gecikme",
+   "gecikme süresi"
+  ],
+  "İş Kazası Sayısı": [
+   "kaza sayısı",
+   "iş kazası"
+  ],
+  "İl": [
+   "şehir",
+   "il adı"
+  ],
+  "Gerçekleşen Maliyet (Milyon TL)": [
+   "gerçekleşen maliyet",
+   "maliyet",
+   "milyon tutar"
+  ],
+  "Yapı Tipi": [
+   "yapı türü",
+   "tip"
+  ],
+  "Yüklenici": [
+   "yüklenici firma",
+   "yüklenici adı"
+  ],
+  "İnşaat Alanı (m2)": [
+   "inşaat alanı",
+   "alan",
+   "metrekare"
+  ],
+  "Başlangıç Tarihi": [
+   "başlangıç"
+  ],
+  "Proje Kodu": [
+   "kod",
+   "proje"
+  ],
+  "İşçi Sayısı": [
+   "personel",
+   "çalışan"
+  ],
+  "Bütçe (Milyon TL)": [
+   "bütçe",
+   "milyon tl",
+   "bütçe tutarı"
+  ]
+ },
+ "degerler": {
+  "İl": {
+   "Antalya": [],
+   "Kocaeli": [],
+   "İstanbul": []
+  },
+  "Yapı Tipi": {
+   "AVM": [],
+   "Hastane": [],
+   "Konut": [],
+   "Ofis": []
+  },
+  "Yüklenici": {
+   "Atlas Yapı": [],
+   "Delta Yapı": [],
+   "Kuzey İnşaat": []
+  }
+ },
+ "duzeltildi": false
+}

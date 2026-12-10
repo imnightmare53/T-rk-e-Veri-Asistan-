@@ -1,0 +1,80 @@
+{
+ "anahtar": "4b0ecff40f725fb8",
+ "sutun_adlari": [
+  "hasat_tarihi",
+  "sulama_turu",
+  "uretim_ton",
+  "ekili_alan_donum",
+  "gubre_kg",
+  "il",
+  "urun",
+  "su_tuketimi_m3",
+  "toprak_kalitesi"
+ ],
+ "model": "gemma-4-E4B-it-Q4_K_M.gguf",
+ "tarih": "2026-12-10",
+ "sutunlar": {
+  "hasat_tarihi": [
+   "hasat",
+   "toplama tarihi"
+  ],
+  "sulama_turu": [
+   "sulama",
+   "sulama yöntemi"
+  ],
+  "uretim_ton": [
+   "tonaj",
+   "üretim miktarı"
+  ],
+  "ekili_alan_donum": [
+   "alan",
+   "dönüm"
+  ],
+  "gubre_kg": [
+   "gübre miktarı",
+   "gübre"
+  ],
+  "il": [
+   "şehir",
+   "il adı"
+  ],
+  "urun": [
+   "bitki",
+   "mahsul"
+  ],
+  "su_tuketimi_m3": [
+   "su miktarı",
+   "su kullanımı"
+  ],
+  "toprak_kalitesi": [
+   "kalite",
+   "toprak"
+  ]
+ },
+ "degerler": {
+  "sulama_turu": {
+   "Damla": [
+    "damlama"
+   ],
+   "Salma": [
+    "yüzey"
+   ],
+   "Yok": [
+    "sulama yok"
+   ]
+  },
+  "il": {
+   "Adana": [],
+   "Edirne": [],
+   "Konya": [],
+   "Şanlıurfa": []
+  },
+  "urun": {
+   "Ayçiçeği": [],
+   "Buğday": [],
+   "Mısır": [],
+   "Pamuk": []
+  }
+ },
+ "duzeltildi": false
+}

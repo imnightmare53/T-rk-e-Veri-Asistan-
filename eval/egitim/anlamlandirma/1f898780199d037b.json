@@ -1,0 +1,80 @@
+{
+ "anahtar": "1f898780199d037b",
+ "sutun_adlari": [
+  "sefer_no",
+  "yakit_litre",
+  "av_miktari_kg",
+  "ag_tipi",
+  "deniz_durumu",
+  "sefer_tarihi",
+  "sefer_suresi_saat",
+  "liman",
+  "tayfa_sayisi",
+  "balik_turu",
+  "kg_fiyati"
+ ],
+ "model": "gemma-4-E4B-it-Q4_K_M.gguf",
+ "tarih": "2026-12-10",
+ "sutunlar": {
+  "sefer_no": [
+   "sefer numarası",
+   "seyir numarası"
+  ],
+  "yakit_litre": [
+   "yakıt miktarı",
+   "yakıt"
+  ],
+  "av_miktari_kg": [
+   "av miktarı",
+   "av ağırlığı",
+   "av kg"
+  ],
+  "ag_tipi": [
+   "ağ türü"
+  ],
+  "deniz_durumu": [
+   "deniz hali",
+   "deniz"
+  ],
+  "sefer_tarihi": [
+   "seyir tarihi"
+  ],
+  "sefer_suresi_saat": [
+   "sefer süresi",
+   "seyir süresi"
+  ],
+  "liman": [
+   "liman adı",
+   "port"
+  ],
+  "tayfa_sayisi": [
+   "adet"
+  ],
+  "balik_turu": [
+   "tür",
+   "balık"
+  ],
+  "kg_fiyati": [
+   "kilogram fiyatı",
+   "fiyat"
+  ]
+ },
+ "degerler": {
+  "ag_tipi": {
+   "Gırgır": [],
+   "Trol": [],
+   "Uzatma": []
+  },
+  "liman": {
+   "Sinop": [],
+   "Trabzon": [],
+   "Çanakkale": []
+  },
+  "balik_turu": {
+   "Hamsi": [],
+   "Palamut": [],
+   "İstavrit": []
+  }
+ },
+ "duzeltildi": false
+}

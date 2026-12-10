@@ -1,0 +1,101 @@
+{
+ "anahtar": "198dca97516ea02b",
+ "sutun_adlari": [
+  "Application Channel",
+  "Risk Grade",
+  "Submission Date",
+  "Status",
+  "Application ID",
+  "Customer Age",
+  "Loan Type",
+  "Rate",
+  "Net Income",
+  "Term (Months)"
+ ],
+ "model": "gemma-4-E4B-it-Q4_K_M.gguf",
+ "tarih": "2026-12-10",
+ "sutunlar": {
+  "Application Channel": [
+   "başvuru kanalı",
+   "kanal",
+   "uygulama yolu"
+  ],
+  "Risk Grade": [
+   "risk derecesi",
+   "risk puanı",
+   "risk seviyesi"
+  ],
+  "Submission Date": [
+   "başvuru tarihi",
+   "gönderim tarihi"
+  ],
+  "Status": [
+   "durum",
+   "başvuru durumu",
+   "sonuç"
+  ],
+  "Application ID": [
+   "başvuru kimliği",
+   "başvuru numarası",
+   "id"
+  ],
+  "Customer Age": [
+   "müşteri yaşı",
+   "yaş",
+   "müşteri yaş"
+  ],
+  "Loan Type": [
+   "kredi türü",
+   "kredi tipi",
+   "borç türü"
+  ],
+  "Rate": [
+   "faiz oranı",
+   "oran değeri"
+  ],
+  "Net Income": [
+   "net gelir",
+   "gelir",
+   "kazanç"
+  ],
+  "Term (Months)": [
+   "ay sayısı",
+   "vade"
+  ]
+ },
+ "degerler": {
+  "Application Channel": {
+   "Branch": [
+    "şube"
+   ],
+   "Mobile": [
+    "mobil"
+   ],
+   "Web": []
+  },
+  "Status": {
+   "Approved": [
+    "onaylandı",
+    "geçti"
+   ],
+   "Pending": [
+    "beklemede"
+   ],
+   "Rejected": [
+    "reddedildi"
+   ]
+  },
+  "Loan Type": {
+   "Auto": [
+    "otomobil"
+   ],
+   "Mortgage": [
+    "ipotek"
+   ],
+   "Personal": [
+    "kişisel"
+   ]
+  }
+ },
+ "duzeltildi": false
+}

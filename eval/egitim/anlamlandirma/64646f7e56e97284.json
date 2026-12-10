@@ -1,0 +1,72 @@
+{
+ "anahtar": "64646f7e56e97284",
+ "sutun_adlari": [
+  "Risk Score",
+  "Application Status",
+  "Monthly Income",
+  "Applicant Age",
+  "Loan Term",
+  "Loan Amount",
+  "Submission Date",
+  "Rate"
+ ],
+ "model": "gemma-4-E4B-it-Q4_K_M.gguf",
+ "tarih": "2026-12-10",
+ "sutunlar": {
+  "Risk Score": [
+   "risk puanı",
+   "risk skoru",
+   "risk"
+  ],
+  "Application Status": [
+   "başvuru durumu",
+   "talep durumu",
+   "durum"
+  ],
+  "Monthly Income": [
+   "aylık gelir",
+   "gelir",
+   "aylık kazanç"
+  ],
+  "Applicant Age": [
+   "başvuru sahibi yaşı",
+   "yaş",
+   "aday yaşı"
+  ],
+  "Loan Term": [
+   "kredi vade",
+   "vade süresi",
+   "ödeme dönemi"
+  ],
+  "Loan Amount": [
+   "kredi tutarı",
+   "miktar",
+   "borç miktarı"
+  ],
+  "Submission Date": [
+   "başvuru tarihi",
+   "gönderim tarihi"
+  ],
+  "Rate": [
+   "faiz oranı",
+   "oran değeri"
+  ]
+ },
+ "degerler": {
+  "Application Status": {
+   "Approved": [
+    "onaylandı",
+    "geçti"
+   ],
+   "Pending": [
+    "beklemede",
+    "süreci devam ediyor"
+   ],
+   "Rejected": [
+    "reddedildi",
+    "başarısız"
+   ]
+  }
+ },
+ "duzeltildi": false
+}

@@ -1,0 +1,113 @@
+{
+ "anahtar": "2246e31b69523872",
+ "sutun_adlari": [
+  "Quantity Produced",
+  "Room Temperature",
+  "Lot No",
+  "Power Consumption",
+  "Assembly Line",
+  "Run Time (min)",
+  "Defects",
+  "Shift",
+  "QC Score",
+  "Run Date",
+  "Product"
+ ],
+ "model": "gemma-4-E4B-it-Q4_K_M.gguf",
+ "tarih": "2026-12-10",
+ "sutunlar": {
+  "Quantity Produced": [
+   "üretilen miktar",
+   "miktar",
+   "üretim adedi"
+  ],
+  "Room Temperature": [
+   "oda sıcaklığı",
+   "sıcaklık",
+   "ortam sıcaklığı"
+  ],
+  "Lot No": [
+   "lot numarası",
+   "parti no",
+   "lot"
+  ],
+  "Power Consumption": [
+   "güç tüketimi",
+   "enerji tüketimi",
+   "tüketim"
+  ],
+  "Assembly Line": [
+   "montaj hattı",
+   "hat",
+   "üretim hattı"
+  ],
+  "Run Time (min)": [
+   "çalışma süresi",
+   "çalışma zamanı"
+  ],
+  "Defects": [
+   "kusur",
+   "hata sayısı",
+   "ayıp"
+  ],
+  "Shift": [
+   "vardiya",
+   "nöbet",
+   "çalışma dönemi"
+  ],
+  "QC Score": [
+   "kalite puanı",
+   "qc puanı",
+   "puan"
+  ],
+  "Run Date": [
+   "çalışma tarihi",
+   "işlem tarihi"
+  ],
+  "Product": [
+   "ürün",
+   "malzeme",
+   "parça"
+  ]
+ },
+ "degerler": {
+  "Assembly Line": {
+   "Line A": [
+    "hat a"
+   ],
+   "Line B": [
+    "hat b"
+   ],
+   "Line C": [
+    "hat c"
+   ]
+  },
+  "Shift": {
+   "Evening": [
+    "akşam"
+   ],
+   "Morning": [
+    "sabah"
+   ],
+   "Night": [
+    "gece"
+   ]
+  },
+  "Product": {
+   "Bolt": [
+    "cıvata",
+    "somun"
+   ],
+   "Nut": [
+    "somun"
+   ],
+   "Screw": [
+    "vida"
+   ],
+   "Washer": [
+    "pul"
+   ]
+  }
+ },
+ "duzeltildi": false
+}

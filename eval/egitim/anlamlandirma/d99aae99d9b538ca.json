@@ -1,0 +1,99 @@
+{
+ "anahtar": "d99aae99d9b538ca",
+ "sutun_adlari": [
+  "Kalite Puanı",
+  "Üretim Tarihi",
+  "Vardiya",
+  "Enerji Tüketimi (kWh)",
+  "Üretim Hattı",
+  "Ortam Sıcaklığı",
+  "Üretim Süresi (dk)",
+  "Ürün Tipi",
+  "Hatalı Adet",
+  "Parti No"
+ ],
+ "model": "gemma-4-E4B-it-Q4_K_M.gguf",
+ "tarih": "2026-12-10",
+ "sutunlar": {
+  "Kalite Puanı": [
+   "puan",
+   "kalite"
+  ],
+  "Üretim Tarihi": [
+   "üretim zamanı"
+  ],
+  "Vardiya": [
+   "çalışma zamanı",
+   "vardiya tipi"
+  ],
+  "Enerji Tüketimi (kWh)": [
+   "enerji tüketimi",
+   "tüketim",
+   "kwh"
+  ],
+  "Üretim Hattı": [
+   "hat",
+   "üretim çizgisi"
+  ],
+  "Ortam Sıcaklığı": [
+   "sıcaklık",
+   "hava sıcaklığı"
+  ],
+  "Üretim Süresi (dk)": [
+   "üretim süresi",
+   "dakika"
+  ],
+  "Ürün Tipi": [
+   "ürün",
+   "parça"
+  ],
+  "Hatalı Adet": [
+   "hata sayısı",
+   "yanlış miktar"
+  ],
+  "Parti No": [
+   "parti numarası",
+   "parti kodu"
+  ]
+ },
+ "degerler": {
+  "Vardiya": {
+   "Evening": [
+    "akşam",
+    "öğleden sonra"
+   ],
+   "Morning": [
+    "sabah"
+   ],
+   "Night": [
+    "gece"
+   ]
+  },
+  "Üretim Hattı": {
+   "Line A": [
+    "hat a"
+   ],
+   "Line B": [
+    "hat b"
+   ],
+   "Line C": [
+    "hat c"
+   ]
+  },
+  "Ürün Tipi": {
+   "Bolt": [
+    "cıvata"
+   ],
+   "Nut": [
+    "somun"
+   ],
+   "Screw": [
+    "vida"
+   ],
+   "Washer": [
+    "pul"
+   ]
+  }
+ },
+ "duzeltildi": false
+}

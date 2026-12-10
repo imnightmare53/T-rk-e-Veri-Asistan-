@@ -1,0 +1,99 @@
+{
+ "anahtar": "70ba88b407a12f88",
+ "sutun_adlari": [
+  "Ordered On",
+  "Meal",
+  "Order Amount",
+  "Review Score",
+  "Discount",
+  "Channel",
+  "Branch",
+  "Item Qty",
+  "Order ID",
+  "Cook Time (min)"
+ ],
+ "model": "gemma-4-E4B-it-Q4_K_M.gguf",
+ "tarih": "2026-12-10",
+ "sutunlar": {
+  "Ordered On": [
+   "sipariş tarihi",
+   "sipariş zamanı",
+   "sipariş günü"
+  ],
+  "Meal": [
+   "yemek",
+   "öğün",
+   "yemek türü"
+  ],
+  "Order Amount": [
+   "sipariş tutarı",
+   "toplam tutar",
+   "ödeme miktarı"
+  ],
+  "Review Score": [
+   "değerlendirme puanı",
+   "yorum puanı",
+   "puan"
+  ],
+  "Discount": [
+   "indirim",
+   "iskonto tutarı",
+   "indirim miktarı"
+  ],
+  "Channel": [
+   "kanal",
+   "sipariş yolu",
+   "teslimat şekli"
+  ],
+  "Branch": [
+   "şube",
+   "dal",
+   "şube adı"
+  ],
+  "Item Qty": [
+   "ürün adedi",
+   "miktar",
+   "adet"
+  ],
+  "Order ID": [
+   "sipariş kimliği",
+   "sipariş no",
+   "sipariş kodu"
+  ],
+  "Cook Time (min)": [
+   "pişirme süresi",
+   "pişirme zamanı",
+   "pişirme dakika"
+  ]
+ },
+ "degerler": {
+  "Meal": {
+   "Breakfast": [
+    "kahvaltı"
+   ],
+   "Dinner": [
+    "akşam yemeği"
+   ],
+   "Lunch": [
+    "öğle yemeği"
+   ]
+  },
+  "Channel": {
+   "Delivery": [
+    "teslimat"
+   ],
+   "Dine-in": [
+    "yerinde"
+   ],
+   "Takeaway": [
+    "al götür"
+   ]
+  },
+  "Branch": {
+   "Atasehir": [],
+   "Bostanci": [],
+   "Moda": []
+  }
+ },
+ "duzeltildi": false
+}

@@ -1,0 +1,78 @@
+{
+ "anahtar": "12294762758ac10a",
+ "sutun_adlari": [
+  "URUN_TIPI",
+  "PARTI_NO",
+  "URETIM_SURESI_DK",
+  "URETIM_HATTI",
+  "VARDIYA",
+  "URETILEN_ADET",
+  "ENERJI_KWH",
+  "ORTAM_SICAKLIGI",
+  "URETIM_TARIHI",
+  "KALITE_PUANI"
+ ],
+ "model": "gemma-4-E4B-it-Q4_K_M.gguf",
+ "tarih": "2026-12-10",
+ "sutunlar": {
+  "URUN_TIPI": [
+   "ürün",
+   "parça"
+  ],
+  "PARTI_NO": [
+   "parti numarası",
+   "parça kodu"
+  ],
+  "URETIM_SURESI_DK": [
+   "üretim süresi",
+   "dakika"
+  ],
+  "URETIM_HATTI": [
+   "hat",
+   "üretim yeri"
+  ],
+  "VARDIYA": [
+   "çalışma zamanı",
+   "vardiya tipi"
+  ],
+  "URETILEN_ADET": [
+   "adet",
+   "miktar"
+  ],
+  "ENERJI_KWH": [
+   "enerji tüketimi",
+   "kwh",
+   "elektrik"
+  ],
+  "ORTAM_SICAKLIGI": [
+   "sıcaklık",
+   "hava sıcaklığı"
+  ],
+  "URETIM_TARIHI": [
+   "üretim zamanı"
+  ],
+  "KALITE_PUANI": [
+   "puan",
+   "kalite"
+  ]
+ },
+ "degerler": {
+  "URUN_TIPI": {
+   "Cıvata": [],
+   "Pul": [],
+   "Somun": [],
+   "Vida": []
+  },
+  "URETIM_HATTI": {
+   "Hat A": [],
+   "Hat B": [],
+   "Hat C": []
+  },
+  "VARDIYA": {
+   "Akşam": [],
+   "Gece": [],
+   "Sabah": []
+  }
+ },
+ "duzeltildi": false
+}

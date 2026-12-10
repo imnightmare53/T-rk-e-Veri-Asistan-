@@ -1,0 +1,92 @@
+{
+ "anahtar": "c0684fb6447af391",
+ "sutun_adlari": [
+  "Son Temizlik Tarihi",
+  "Temizlik Türü",
+  "Kat",
+  "Temizlik Süresi (dk)",
+  "Minibar Harcaması",
+  "Deterjan (ml)",
+  "Havlu Sayısı",
+  "Konuk Sayısı",
+  "Otel",
+  "Memnuniyet Puanı",
+  "Malzeme Maliyeti (TL)"
+ ],
+ "model": "gemma-4-E4B-it-Q4_K_M.gguf",
+ "tarih": "2026-12-10",
+ "sutunlar": {
+  "Son Temizlik Tarihi": [
+   "temizlik tarihi"
+  ],
+  "Temizlik Türü": [
+   "temizlik tipi",
+   "temizlik"
+  ],
+  "Kat": [
+   "kat numarası"
+  ],
+  "Temizlik Süresi (dk)": [
+   "temizlik süresi",
+   "dakika"
+  ],
+  "Minibar Harcaması": [
+   "minibar tutarı",
+   "harcama"
+  ],
+  "Deterjan (ml)": [
+   "deterjan miktarı",
+   "deterjan",
+   "ml"
+  ],
+  "Havlu Sayısı": [
+   "havlu adedi"
+  ],
+  "Konuk Sayısı": [
+   "misafir adedi"
+  ],
+  "Otel": [
+   "konaklama yeri",
+   "yer"
+  ],
+  "Memnuniyet Puanı": [
+   "puan",
+   "değerlendirme"
+  ],
+  "Malzeme Maliyeti (TL)": [
+   "malzeme maliyeti",
+   "maliyet",
+   "tutar"
+  ]
+ },
+ "degerler": {
+  "Temizlik Türü": {
+   "Checkout": [
+    "çıkış temizliği"
+   ],
+   "Daily": [
+    "günlük temizlik",
+    "günlük"
+   ],
+   "Deep": [
+    "derin temizlik",
+    "detaylı"
+   ]
+  },
+  "Otel": {
+   "Downtown": [
+    "şehir merkezi",
+    "merkez"
+   ],
+   "Seaside": [
+    "sahil",
+    "deniz kenarı"
+   ],
+   "Thermal": [
+    "termal",
+    "kaplıca"
+   ]
+  }
+ },
+ "duzeltildi": false
+}

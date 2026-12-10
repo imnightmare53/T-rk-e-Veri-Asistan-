@@ -1,0 +1,77 @@
+{
+ "anahtar": "ce5279d96ab34e2d",
+ "sutun_adlari": [
+  "Sea State",
+  "Departure Date",
+  "Trip Hours",
+  "Catch (kg)",
+  "Fishing Gear",
+  "Species",
+  "Crew Count"
+ ],
+ "model": "gemma-4-E4B-it-Q4_K_M.gguf",
+ "tarih": "2026-12-10",
+ "sutunlar": {
+  "Sea State": [
+   "deniz durumu",
+   "deniz hali",
+   "deniz"
+  ],
+  "Departure Date": [
+   "ayrılış tarihi",
+   "kalkış tarihi"
+  ],
+  "Trip Hours": [
+   "seyir saatleri",
+   "gezi süresi",
+   "saat"
+  ],
+  "Catch (kg)": [
+   "yakalanan ağırlık",
+   "av miktarı",
+   "kg"
+  ],
+  "Fishing Gear": [
+   "balıkçılık ağı",
+   "avlanma yöntemi",
+   "ekipman"
+  ],
+  "Species": [
+   "tür",
+   "balık türü",
+   "canlı"
+  ],
+  "Crew Count": [
+   "mürettebat sayısı",
+   "ekipçi sayısı",
+   "personel"
+  ]
+ },
+ "degerler": {
+  "Fishing Gear": {
+   "Gillnet": [
+    "ağ",
+    "file"
+   ],
+   "Purse Seine": [
+    "kese ağ",
+    "kese"
+   ],
+   "Trawl": [
+    "ağ"
+   ]
+  },
+  "Species": {
+   "Anchovy": [
+    "sardalya"
+   ],
+   "Bonito": [
+    "balık"
+   ],
+   "Horse Mackerel": [
+    "atı balığı"
+   ]
+  }
+ },
+ "duzeltildi": false
+}

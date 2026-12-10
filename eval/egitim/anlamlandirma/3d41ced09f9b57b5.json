@@ -1,0 +1,93 @@
+{
+ "anahtar": "3d41ced09f9b57b5",
+ "sutun_adlari": [
+  "Bee Race",
+  "Internal Temp",
+  "Hive Type",
+  "Region",
+  "Bee Count",
+  "Colony Score",
+  "Treatment (ml)",
+  "Inspection Date",
+  "Frames",
+  "Honey Harvest",
+  "Hive No"
+ ],
+ "model": "gemma-4-E4B-it-Q4_K_M.gguf",
+ "tarih": "2026-12-10",
+ "sutunlar": {
+  "Bee Race": [
+   "arı ırkı",
+   "arı türü"
+  ],
+  "Internal Temp": [
+   "iç sıcaklık",
+   "sıcaklık"
+  ],
+  "Hive Type": [
+   "kovan tipi",
+   "kovan türü"
+  ],
+  "Region": [
+   "bölge",
+   "yer"
+  ],
+  "Bee Count": [
+   "arı sayısı",
+   "arı adedi"
+  ],
+  "Colony Score": [
+   "koloni puanı",
+   "puan"
+  ],
+  "Treatment (ml)": [
+   "tedavi miktarı",
+   "ilaç miktarı"
+  ],
+  "Inspection Date": [
+   "muayene tarihi",
+   "kontrol tarihi"
+  ],
+  "Frames": [
+   "çerçeve sayısı",
+   "çerçeve",
+   "adet"
+  ],
+  "Honey Harvest": [
+   "bal hasadı",
+   "bal miktarı",
+   "hasat"
+  ],
+  "Hive No": [
+   "arı kovanı numarası",
+   "kovan no",
+   "kovan"
+  ]
+ },
+ "degerler": {
+  "Bee Race": {
+   "Anatolian": [
+    "anatolyalı"
+   ],
+   "Carniolan": [
+    "karniyolan"
+   ],
+   "Caucasian": [
+    "kafkas"
+   ]
+  },
+  "Hive Type": {
+   "Dadant": [],
+   "Langstroth": [],
+   "Traditional": [
+    "geleneksel"
+   ]
+  },
+  "Region": {
+   "Erzurum": [],
+   "Mugla": [],
+   "Ordu": []
+  }
+ },
+ "duzeltildi": false
+}

@@ -1,0 +1,85 @@
+{
+ "anahtar": "2ecb7d09617874cf",
+ "sutun_adlari": [
+  "Delivery Days",
+  "Packaging",
+  "Customer Score",
+  "Gross Weight (kg)",
+  "Shipment ID",
+  "Dispatch Date",
+  "Region",
+  "Shipping Cost"
+ ],
+ "model": "gemma-4-E4B-it-Q4_K_M.gguf",
+ "tarih": "2026-12-10",
+ "sutunlar": {
+  "Delivery Days": [
+   "teslimat günü",
+   "gönderim süresi",
+   "gün sayısı"
+  ],
+  "Packaging": [
+   "paketleme",
+   "ambalaj",
+   "kutu tipi"
+  ],
+  "Customer Score": [
+   "müşteri puanı",
+   "müşteri skoru",
+   "memnuniyet puanı"
+  ],
+  "Gross Weight (kg)": [
+   "brüt ağırlık",
+   "toplam ağırlık",
+   "kilogram"
+  ],
+  "Shipment ID": [
+   "sevkiyat kimliği",
+   "gönderi no",
+   "sevkiyat kodu"
+  ],
+  "Dispatch Date": [
+   "gönderim tarihi",
+   "çıkış tarihi",
+   "sevkiyat tarihi"
+  ],
+  "Region": [
+   "bölge",
+   "alan",
+   "coğrafi bölge"
+  ],
+  "Shipping Cost": [
+   "nakliye ücreti",
+   "gönderim maliyeti",
+   "taşıma bedeli"
+  ]
+ },
+ "degerler": {
+  "Packaging": {
+   "Box": [
+    "kutu"
+   ],
+   "Envelope": [
+    "zarf"
+   ],
+   "Pallet": [
+    "palet"
+   ]
+  },
+  "Region": {
+   "East": [
+    "doğu"
+   ],
+   "North": [
+    "kuzey"
+   ],
+   "South": [
+    "güney"
+   ],
+   "West": [
+    "batı"
+   ]
+  }
+ },
+ "duzeltildi": false
+}

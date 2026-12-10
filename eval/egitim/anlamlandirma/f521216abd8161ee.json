@@ -1,0 +1,69 @@
+{
+ "anahtar": "f521216abd8161ee",
+ "sutun_adlari": [
+  "Stok Miktarı",
+  "Birim Fiyat",
+  "Sayım Tarihi",
+  "Depo",
+  "Ağırlık (kg)",
+  "Aylık Satış Adedi",
+  "Stok Kodu",
+  "Kategori"
+ ],
+ "model": "gemma-4-E4B-it-Q4_K_M.gguf",
+ "tarih": "2026-12-10",
+ "sutunlar": {
+  "Stok Miktarı": [
+   "stok adedi",
+   "adet"
+  ],
+  "Birim Fiyat": [
+   "fiyat",
+   "adet fiyatı"
+  ],
+  "Sayım Tarihi": [
+   "kayıt tarihi"
+  ],
+  "Depo": [
+   "depo adı"
+  ],
+  "Ağırlık (kg)": [
+   "ağırlık",
+   "kilogram",
+   "kg"
+  ],
+  "Aylık Satış Adedi": [
+   "aylık satış",
+   "satış adedi",
+   "aylık satış miktarı"
+  ],
+  "Stok Kodu": [
+   "ürün kodu"
+  ],
+  "Kategori": [
+   "ürün grubu"
+  ]
+ },
+ "degerler": {
+  "Depo": {
+   "Esenyurt": [],
+   "Gebze": [],
+   "Kemalpasa": []
+  },
+  "Kategori": {
+   "Cleaning": [
+    "temizlik"
+   ],
+   "Electronics": [
+    "elektronik"
+   ],
+   "Hardware": [
+    "donanım"
+   ],
+   "Stationery": [
+    "kırtasiye"
+   ]
+  }
+ },
+ "duzeltildi": false
+}

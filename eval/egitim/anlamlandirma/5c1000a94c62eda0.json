@@ -1,0 +1,70 @@
+{
+ "anahtar": "5c1000a94c62eda0",
+ "sutun_adlari": [
+  "Watering Type",
+  "Harvest Date",
+  "Yield (t)",
+  "Region",
+  "Fertilizer Applied",
+  "Planted Area",
+  "Soil Quality"
+ ],
+ "model": "gemma-4-E4B-it-Q4_K_M.gguf",
+ "tarih": "2026-12-10",
+ "sutunlar": {
+  "Watering Type": [
+   "sulama tipi",
+   "sulama şekli",
+   "sulama yöntemi"
+  ],
+  "Harvest Date": [
+   "hasat tarihi",
+   "toplama tarihi"
+  ],
+  "Yield (t)": [
+   "verim",
+   "ürün miktarı",
+   "hasat miktarı"
+  ],
+  "Region": [
+   "bölge",
+   "yer",
+   "alan"
+  ],
+  "Fertilizer Applied": [
+   "gübre miktarı",
+   "uygulanan gübre",
+   "gübre dozu"
+  ],
+  "Planted Area": [
+   "ekim alanı",
+   "dikim alanı",
+   "alan büyüklüğü"
+  ],
+  "Soil Quality": [
+   "toprak kalitesi",
+   "toprak durumu",
+   "toprak niteliği"
+  ]
+ },
+ "degerler": {
+  "Watering Type": {
+   "Drip": [
+    "damla sulama"
+   ],
+   "Flood": [
+    "sel sulama"
+   ],
+   "No Irrigation": [
+    "sulama yok"
+   ]
+  },
+  "Region": {
+   "Adana": [],
+   "Edirne": [],
+   "Konya": [],
+   "Sanliurfa": []
+  }
+ },
+ "duzeltildi": false
+}

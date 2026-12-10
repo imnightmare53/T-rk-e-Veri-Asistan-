@@ -1,0 +1,84 @@
+{
+ "anahtar": "f967e72c6cf5b9d5",
+ "sutun_adlari": [
+  "TESLIM_SURESI_GUN",
+  "BOLGE",
+  "PAKET_TIPI",
+  "GONDERIM_TARIHI",
+  "GONDERI_NO",
+  "TESLIMAT_TIPI",
+  "AGIRLIK_KG"
+ ],
+ "model": "gemma-4-E4B-it-Q4_K_M.gguf",
+ "tarih": "2026-12-10",
+ "sutunlar": {
+  "TESLIM_SURESI_GUN": [
+   "teslim süresi",
+   "teslimat günü",
+   "gönderim süresi"
+  ],
+  "BOLGE": [
+   "alan",
+   "coğrafya"
+  ],
+  "PAKET_TIPI": [
+   "koli türü",
+   "ambalaj"
+  ],
+  "GONDERIM_TARIHI": [
+   "yola çıkış tarihi"
+  ],
+  "GONDERI_NO": [
+   "gönderi numarası",
+   "takip no",
+   "sipariş no"
+  ],
+  "TESLIMAT_TIPI": [
+   "sevkiyat şekli",
+   "teslimat türü"
+  ],
+  "AGIRLIK_KG": [
+   "ağırlık",
+   "kilo",
+   "kg"
+  ]
+ },
+ "degerler": {
+  "BOLGE": {
+   "East": [
+    "doğu"
+   ],
+   "North": [
+    "kuzey"
+   ],
+   "South": [
+    "güney"
+   ],
+   "West": [
+    "batı"
+   ]
+  },
+  "PAKET_TIPI": {
+   "Box": [
+    "kutu"
+   ],
+   "Envelope": [
+    "zarf"
+   ],
+   "Pallet": [
+    "palet"
+   ]
+  },
+  "TESLIMAT_TIPI": {
+   "Express": [
+    "hızlı",
+    "acil"
+   ],
+   "Same Day": [
+    "aynı gün"
+   ],
+   "Standard": []
+  }
+ },
+ "duzeltildi": false
+}

@@ -1,0 +1,85 @@
+{
+ "anahtar": "d97d57a9b0f4e1cb",
+ "sutun_adlari": [
+  "Otopark",
+  "Araç Tipi",
+  "Giriş Bekleme (dk)",
+  "Doluluk (%)",
+  "Giriş Tarihi",
+  "Park Süresi (dk)",
+  "Ücret (TL)",
+  "Kayıt No",
+  "Ödeme Yöntemi",
+  "Park Katı"
+ ],
+ "model": "gemma-4-E4B-it-Q4_K_M.gguf",
+ "tarih": "2026-12-10",
+ "sutunlar": {
+  "Otopark": [
+   "otopark türü",
+   "yer",
+   "mekan"
+  ],
+  "Araç Tipi": [
+   "araç",
+   "taşıt"
+  ],
+  "Giriş Bekleme (dk)": [
+   "giriş bekleme süresi",
+   "bekleme süresi",
+   "bekleme"
+  ],
+  "Doluluk (%)": [
+   "doluluk oranı"
+  ],
+  "Giriş Tarihi": [
+   "kayıt tarihi"
+  ],
+  "Park Süresi (dk)": [
+   "park süresi",
+   "park"
+  ],
+  "Ücret (TL)": [
+   "ücret",
+   "fiyat",
+   "tutar"
+  ],
+  "Kayıt No": [
+   "kayıt numarası",
+   "numara"
+  ],
+  "Ödeme Yöntemi": [
+   "ödeme şekli",
+   "nasıl ödedi",
+   "ödeme türü"
+  ],
+  "Park Katı": [
+   "kat sayısı",
+   "kat"
+  ]
+ },
+ "degerler": {
+  "Otopark": {
+   "AVM": [],
+   "Hastane": [],
+   "Havalimanı": []
+  },
+  "Araç Tipi": {
+   "Minibüs": [],
+   "Motosiklet": [],
+   "Otomobil": []
+  },
+  "Ödeme Yöntemi": {
+   "Abonelik": [
+    "aylık ödeme"
+   ],
+   "Kart": [
+    "kredi kartı"
+   ],
+   "Nakit": [
+    "peşin"
+   ]
+  }
+ },
+ "duzeltildi": false
+}

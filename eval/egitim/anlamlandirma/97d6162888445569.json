@@ -1,0 +1,78 @@
+{
+ "anahtar": "97d6162888445569",
+ "sutun_adlari": [
+  "Başvuran Yaşı",
+  "Aylık Gelir",
+  "Vade (Ay)",
+  "Faiz Oranı (%)",
+  "Sonuç",
+  "Kredi Türü",
+  "Risk Seviyesi",
+  "Başvuru Tarihi",
+  "Talep Edilen Tutar"
+ ],
+ "model": "gemma-4-E4B-it-Q4_K_M.gguf",
+ "tarih": "2026-12-10",
+ "sutunlar": {
+  "Başvuran Yaşı": [
+   "yaş",
+   "yaş aralığı"
+  ],
+  "Aylık Gelir": [
+   "gelir",
+   "maaş"
+  ],
+  "Vade (Ay)": [
+   "vade",
+   "ay sayısı",
+   "geri ödeme süresi"
+  ],
+  "Faiz Oranı (%)": [
+   "faiz"
+  ],
+  "Sonuç": [
+   "başarı durumu",
+   "karar"
+  ],
+  "Kredi Türü": [
+   "kredi tipi",
+   "kredi"
+  ],
+  "Risk Seviyesi": [
+   "risk",
+   "risk düzeyi"
+  ],
+  "Başvuru Tarihi": [
+   "başvuru zamanı"
+  ],
+  "Talep Edilen Tutar": [
+   "istenen miktar",
+   "talep"
+  ]
+ },
+ "degerler": {
+  "Sonuç": {
+   "Beklemede": [
+    "bekliyor"
+   ],
+   "Onaylandı": [
+    "başarılı"
+   ],
+   "Reddedildi": [
+    "red"
+   ]
+  },
+  "Kredi Türü": {
+   "Konut": [
+    "ev kredisi"
+   ],
+   "Taşıt": [
+    "araç kredisi"
+   ],
+   "İhtiyaç": [
+    "tüketici kredisi"
+   ]
+  }
+ },
+ "duzeltildi": false
+}

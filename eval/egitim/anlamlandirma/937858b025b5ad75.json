@@ -1,0 +1,80 @@
+{
+ "anahtar": "937858b025b5ad75",
+ "sutun_adlari": [
+  "Öğün",
+  "İndirim Tutarı",
+  "Sipariş Tarihi",
+  "Sipariş Tutarı",
+  "Değerlendirme Puanı",
+  "Ürün Adedi",
+  "Sipariş Kanalı",
+  "Kişi Sayısı",
+  "Hazırlama Süresi (dk)",
+  "Şube"
+ ],
+ "model": "gemma-4-E4B-it-Q4_K_M.gguf",
+ "tarih": "2026-12-10",
+ "sutunlar": {
+  "Öğün": [
+   "yemek zamanı",
+   "yemek"
+  ],
+  "İndirim Tutarı": [
+   "indirim miktarı",
+   "indirim"
+  ],
+  "Sipariş Tarihi": [
+   "sipariş zamanı"
+  ],
+  "Sipariş Tutarı": [
+   "toplam tutar",
+   "ciro"
+  ],
+  "Değerlendirme Puanı": [
+   "puan",
+   "değerlendirme",
+   "puanlama"
+  ],
+  "Ürün Adedi": [
+   "ürün sayısı",
+   "adet",
+   "miktar"
+  ],
+  "Sipariş Kanalı": [
+   "sipariş yolu",
+   "sipariş tipi"
+  ],
+  "Kişi Sayısı": [
+   "misafir sayısı",
+   "kişi"
+  ],
+  "Hazırlama Süresi (dk)": [
+   "hazırlama süresi",
+   "dakika"
+  ],
+  "Şube": [
+   "dal",
+   "lokasyon"
+  ]
+ },
+ "degerler": {
+  "Öğün": {
+   "Akşam": [],
+   "Kahvaltı": [],
+   "Öğle": []
+  },
+  "Sipariş Kanalı": {
+   "Gel-Al": [
+    "gel al"
+   ],
+   "Masa": [],
+   "Paket": []
+  },
+  "Şube": {
+   "Ataşehir": [],
+   "Bostancı": [],
+   "Moda": []
+  }
+ },
+ "duzeltildi": false
+}

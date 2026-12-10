@@ -1,0 +1,79 @@
+{
+ "anahtar": "0f099aeaadd83201",
+ "sutun_adlari": [
+  "Price per kg",
+  "Catch Species",
+  "Crew",
+  "Trip Duration (h)",
+  "Catch (kg)",
+  "Sail Date",
+  "Fuel Used (L)",
+  "Home Port",
+  "Sea Condition"
+ ],
+ "model": "gemma-4-E4B-it-Q4_K_M.gguf",
+ "tarih": "2026-12-10",
+ "sutunlar": {
+  "Price per kg": [
+   "kilogram fiyatı",
+   "birim fiyat",
+   "kg başına fiyat"
+  ],
+  "Catch Species": [
+   "yakalanan tür",
+   "balık türü",
+   "tür"
+  ],
+  "Crew": [
+   "mürettebat sayısı",
+   "ekip sayısı",
+   "adam sayısı"
+  ],
+  "Trip Duration (h)": [
+   "seyir süresi",
+   "gezi süresi",
+   "seyir süresi saat"
+  ],
+  "Catch (kg)": [
+   "yakalanan miktar",
+   "toplam yakalama",
+   "yakalama kg"
+  ],
+  "Sail Date": [
+   "seyir tarihi",
+   "yola çıkış tarihi"
+  ],
+  "Fuel Used (L)": [
+   "yakıt tüketimi",
+   "kullanılan yakıt",
+   "yakıt litre"
+  ],
+  "Home Port": [
+   "ana liman",
+   "ev limanı",
+   "başlangıç limanı"
+  ],
+  "Sea Condition": [
+   "deniz durumu",
+   "deniz hali",
+   "deniz koşulu"
+  ]
+ },
+ "degerler": {
+  "Catch Species": {
+   "Anchovy": [
+    "hamsi"
+   ],
+   "Bonito": [],
+   "Horse Mackerel": [
+    "kırlangıç"
+   ]
+  },
+  "Home Port": {
+   "Canakkale": [],
+   "Sinop": [],
+   "Trabzon": []
+  }
+ },
+ "duzeltildi": false
+}

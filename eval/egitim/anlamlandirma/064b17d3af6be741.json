@@ -1,0 +1,99 @@
+{
+ "anahtar": "064b17d3af6be741",
+ "sutun_adlari": [
+  "bugs",
+  "dev_tm",
+  "sev",
+  "est_hrs",
+  "diff_scr",
+  "opn_dt",
+  "sts",
+  "rpl",
+  "tsk_no",
+  "act_h"
+ ],
+ "model": "gemma-4-E4B-it-Q4_K_M.gguf",
+ "tarih": "2026-12-10",
+ "sutunlar": {
+  "bugs": [
+   "hata sayısı",
+   "bug",
+   "hata"
+  ],
+  "dev_tm": [
+   "geliştirme alanı",
+   "geliştirme türü",
+   "teknoloji"
+  ],
+  "sev": [
+   "önem seviyesi",
+   "ciddiyet",
+   "sevkiyat"
+  ],
+  "est_hrs": [
+   "tahmini saat",
+   "tahmin edilen süre"
+  ],
+  "diff_scr": [
+   "fark skor",
+   "fark",
+   "skor farkı"
+  ],
+  "opn_dt": [
+   "açılış tarihi",
+   "oluşturulma tarihi"
+  ],
+  "sts": [
+   "durum",
+   "statü",
+   "işlem durumu"
+  ],
+  "rpl": [
+   "yanıt sayısı",
+   "cevap sayısı",
+   "replik"
+  ],
+  "tsk_no": [
+   "işlem numarası",
+   "iş no",
+   "takip no"
+  ],
+  "act_h": [
+   "aktivite saati",
+   "aktivite"
+  ]
+ },
+ "degerler": {
+  "dev_tm": {
+   "Infrastructure": [
+    "altyapı"
+   ],
+   "Mobile": [
+    "mobil"
+   ],
+   "Web": []
+  },
+  "sev": {
+   "Critical": [
+    "kritik"
+   ],
+   "High": [],
+   "Low": [],
+   "Medium": [
+    "orta"
+   ]
+  },
+  "sts": {
+   "Closed": [
+    "kapalı"
+   ],
+   "In Progress": [
+    "devam ediyor"
+   ],
+   "Open": [
+    "açık"
+   ]
+  }
+ },
+ "duzeltildi": false
+}

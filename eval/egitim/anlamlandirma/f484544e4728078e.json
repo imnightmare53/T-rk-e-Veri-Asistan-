@@ -1,0 +1,64 @@
+{
+ "anahtar": "f484544e4728078e",
+ "sutun_adlari": [
+  "is_kazasi_sayisi",
+  "gecikme_gun",
+  "baslangic_tarihi",
+  "proje_kodu",
+  "isci_sayisi",
+  "il",
+  "gerceklesen_maliyet",
+  "yuklenici"
+ ],
+ "model": "gemma-4-E4B-it-Q4_K_M.gguf",
+ "tarih": "2026-12-10",
+ "sutunlar": {
+  "is_kazasi_sayisi": [
+   "kaza sayısı",
+   "kazalar",
+   "kaza adedi"
+  ],
+  "gecikme_gun": [
+   "gecikme günü",
+   "gecikme süresi",
+   "gecikme"
+  ],
+  "baslangic_tarihi": [
+   "başlangıç",
+   "başlangıç zamanı"
+  ],
+  "proje_kodu": [
+   "kod",
+   "proje numarası"
+  ],
+  "isci_sayisi": [
+   "işçi adedi",
+   "personel sayısı"
+  ],
+  "il": [
+   "şehir",
+   "il adı"
+  ],
+  "gerceklesen_maliyet": [
+   "maliyet",
+   "harcama"
+  ],
+  "yuklenici": [
+   "yüklenici firma",
+   "yüklenici adı"
+  ]
+ },
+ "degerler": {
+  "il": {
+   "Antalya": [],
+   "Istanbul": [],
+   "Kocaeli": []
+  },
+  "yuklenici": {
+   "Atlas Construction": [],
+   "Delta Build": [],
+   "North Build": []
+  }
+ },
+ "duzeltildi": false
+}

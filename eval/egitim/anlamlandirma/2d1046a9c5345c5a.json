@@ -1,0 +1,98 @@
+{
+ "anahtar": "2d1046a9c5345c5a",
+ "sutun_adlari": [
+  "inc",
+  "bldr",
+  "hc",
+  "cty",
+  "ctd",
+  "strt_dt",
+  "dly_d",
+  "prj_tp",
+  "bdgt",
+  "prj_cd"
+ ],
+ "model": "gemma-4-E4B-it-Q4_K_M.gguf",
+ "tarih": "2026-12-10",
+ "sutunlar": {
+  "inc": [
+   "indeks",
+   "adet"
+  ],
+  "bldr": [
+   "yapımcı",
+   "inşaat firması",
+   "bina yapımcısı"
+  ],
+  "hc": [
+   "hacim",
+   "alan",
+   "metrekare"
+  ],
+  "cty": [
+   "şehir",
+   "il",
+   "konum"
+  ],
+  "ctd": [
+   "toplam değer",
+   "ciro"
+  ],
+  "strt_dt": [
+   "başlangıç tarihi",
+   "başlangıç"
+  ],
+  "dly_d": [
+   "teslim süresi",
+   "tamamlanma süresi",
+   "gün sayısı"
+  ],
+  "prj_tp": [
+   "proje tipi",
+   "proje türü",
+   "yapı türü"
+  ],
+  "bdgt": [
+   "bütçe",
+   "bütçesi"
+  ],
+  "prj_cd": [
+   "proje kodu",
+   "proje",
+   "kod"
+  ]
+ },
+ "degerler": {
+  "bldr": {
+   "Atlas Construction": [
+    "atlas inşaat"
+   ],
+   "Delta Build": [
+    "delta inşaat"
+   ],
+   "North Build": [
+    "north inşaat"
+   ]
+  },
+  "cty": {
+   "Antalya": [],
+   "Istanbul": [],
+   "Kocaeli": []
+  },
+  "prj_tp": {
+   "Hospital": [
+    "hastane"
+   ],
+   "Mall": [
+    "alışveriş merkezi"
+   ],
+   "Office": [
+    "ofis"
+   ],
+   "Residential": [
+    "konut"
+   ]
+  }
+ },
+ "duzeltildi": false
+}

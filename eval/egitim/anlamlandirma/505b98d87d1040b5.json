@@ -1,0 +1,75 @@
+{
+ "anahtar": "505b98d87d1040b5",
+ "sutun_adlari": [
+  "Gecikme (Gün)",
+  "Yapı Tipi",
+  "Bütçe (Milyon TL)",
+  "İnşaat Alanı (m2)",
+  "Proje Kodu",
+  "İş Kazası Sayısı",
+  "İl",
+  "Başlangıç Tarihi",
+  "Gerçekleşen Maliyet (Milyon TL)",
+  "Yüklenici"
+ ],
+ "model": "gemma-4-E4B-it-Q4_K_M.gguf",
+ "tarih": "2026-12-10",
+ "sutunlar": {
+  "Gecikme (Gün)": [
+   "gecikme",
+   "gecikme süresi"
+  ],
+  "Yapı Tipi": [
+   "bina türü"
+  ],
+  "Bütçe (Milyon TL)": [
+   "bütçe",
+   "toplam bütçe"
+  ],
+  "İnşaat Alanı (m2)": [
+   "inşaat alanı",
+   "alan",
+   "metrekare"
+  ],
+  "Proje Kodu": [
+   "kod"
+  ],
+  "İş Kazası Sayısı": [
+   "kaza sayısı"
+  ],
+  "İl": [
+   "şehir"
+  ],
+  "Başlangıç Tarihi": [
+   "başlangıç"
+  ],
+  "Gerçekleşen Maliyet (Milyon TL)": [
+   "gerçekleşen maliyet",
+   "maliyet",
+   "harcama"
+  ],
+  "Yüklenici": [
+   "firma",
+   "şirket"
+  ]
+ },
+ "degerler": {
+  "Yapı Tipi": {
+   "AVM": [],
+   "Hastane": [],
+   "Konut": [],
+   "Ofis": []
+  },
+  "İl": {
+   "Antalya": [],
+   "Kocaeli": [],
+   "İstanbul": []
+  },
+  "Yüklenici": {
+   "Atlas Yapı": [],
+   "Delta Yapı": [],
+   "Kuzey İnşaat": []
+  }
+ },
+ "duzeltildi": false
+}

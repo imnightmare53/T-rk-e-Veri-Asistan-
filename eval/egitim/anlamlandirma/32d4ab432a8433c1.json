@@ -1,0 +1,99 @@
+{
+ "anahtar": "32d4ab432a8433c1",
+ "sutun_adlari": [
+  "Garage",
+  "Payment",
+  "Fee (TRY)",
+  "Deck",
+  "Occupancy Rate",
+  "Arrival Date",
+  "Parking Time (min)",
+  "Vehicle",
+  "Entry ID",
+  "Queue Time"
+ ],
+ "model": "gemma-4-E4B-it-Q4_K_M.gguf",
+ "tarih": "2026-12-10",
+ "sutunlar": {
+  "Garage": [
+   "garaj",
+   "mekan",
+   "tesis"
+  ],
+  "Payment": [
+   "ödeme",
+   "ödeme şekli",
+   "tahsilat"
+  ],
+  "Fee (TRY)": [
+   "ücret",
+   "fiyat",
+   "tutar"
+  ],
+  "Deck": [
+   "kat",
+   "platform",
+   "seviye"
+  ],
+  "Occupancy Rate": [
+   "doluluk oranı",
+   "kullanım oranı",
+   "işgal oranı"
+  ],
+  "Arrival Date": [
+   "varış tarihi",
+   "geliş tarihi"
+  ],
+  "Parking Time (min)": [
+   "park süresi",
+   "park süresi dakika"
+  ],
+  "Vehicle": [
+   "araç",
+   "taşıt",
+   "araç tipi"
+  ],
+  "Entry ID": [
+   "kayıt kimliği",
+   "giriş no",
+   "id"
+  ],
+  "Queue Time": [
+   "sıra bekleme süresi",
+   "bekleme süresi",
+   "sıra süresi"
+  ]
+ },
+ "degerler": {
+  "Garage": {
+   "Airport": [
+    "havaalanı"
+   ],
+   "Hospital": [
+    "hastane"
+   ],
+   "Mall": [
+    "alışveriş merkezi"
+   ]
+  },
+  "Payment": {
+   "Card": [],
+   "Cash": [
+    "nakit"
+   ],
+   "Subscription": [
+    "abonelik"
+   ]
+  },
+  "Vehicle": {
+   "Car": [
+    "araba"
+   ],
+   "Minibus": [],
+   "Motorcycle": [
+    "motosiklet"
+   ]
+  }
+ },
+ "duzeltildi": false
+}

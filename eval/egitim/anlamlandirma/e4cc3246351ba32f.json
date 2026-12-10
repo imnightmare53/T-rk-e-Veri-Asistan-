@@ -1,0 +1,94 @@
+{
+ "anahtar": "e4cc3246351ba32f",
+ "sutun_adlari": [
+  "inc",
+  "dcsn",
+  "apr",
+  "src",
+  "amt_req",
+  "ln_prd",
+  "rsk_scr",
+  "sub_dt",
+  "ln_trm"
+ ],
+ "model": "gemma-4-E4B-it-Q4_K_M.gguf",
+ "tarih": "2026-12-10",
+ "sutunlar": {
+  "inc": [
+   "indeks"
+  ],
+  "dcsn": [
+   "onay durumu",
+   "karar",
+   "durum"
+  ],
+  "apr": [
+   "yıllık yüzde",
+   "faiz oranı"
+  ],
+  "src": [
+   "kaynak",
+   "kanal",
+   "kaynak türü"
+  ],
+  "amt_req": [
+   "talep tutarı",
+   "istek miktarı",
+   "miktar"
+  ],
+  "ln_prd": [
+   "ürün türü",
+   "ürün",
+   "kredi türü"
+  ],
+  "rsk_scr": [
+   "risk skoru",
+   "risk puanı",
+   "risk"
+  ],
+  "sub_dt": [
+   "başvuru tarihi"
+  ],
+  "ln_trm": [
+   "logaritmik terim",
+   "terim",
+   "ln terimi"
+  ]
+ },
+ "degerler": {
+  "dcsn": {
+   "Approved": [
+    "onaylandı",
+    "geçti"
+   ],
+   "Pending": [
+    "beklemede",
+    "bekliyor"
+   ],
+   "Rejected": [
+    "reddedildi"
+   ]
+  },
+  "src": {
+   "Branch": [
+    "şube"
+   ],
+   "Mobile": [
+    "mobil"
+   ],
+   "Web": []
+  },
+  "ln_prd": {
+   "Auto": [
+    "otomobil"
+   ],
+   "Mortgage": [
+    "ipotek"
+   ],
+   "Personal": [
+    "kişisel"
+   ]
+  }
+ },
+ "duzeltildi": false
+}

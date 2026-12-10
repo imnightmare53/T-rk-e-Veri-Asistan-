@@ -1,0 +1,99 @@
+{
+ "anahtar": "90e43a8de19ceead",
+ "sutun_adlari": [
+  "Gross Area (m2)",
+  "Room Count",
+  "Sale Price",
+  "Posted Date",
+  "Monthly Dues",
+  "City",
+  "Bldg Age",
+  "Listing ID",
+  "Heating System",
+  "Home Type"
+ ],
+ "model": "gemma-4-E4B-it-Q4_K_M.gguf",
+ "tarih": "2026-12-10",
+ "sutunlar": {
+  "Gross Area (m2)": [
+   "brüt alan",
+   "alan",
+   "metrekare"
+  ],
+  "Room Count": [
+   "oda sayısı",
+   "oda",
+   "oda adedi"
+  ],
+  "Sale Price": [
+   "satış fiyatı",
+   "fiyat",
+   "satış bedeli"
+  ],
+  "Posted Date": [
+   "ilan tarihi",
+   "yayın tarihi"
+  ],
+  "Monthly Dues": [
+   "aylık aidat",
+   "aidat",
+   "aylık ücret"
+  ],
+  "City": [
+   "şehir",
+   "il"
+  ],
+  "Bldg Age": [
+   "bina yaşı",
+   "yaş",
+   "bina eskiliği"
+  ],
+  "Listing ID": [
+   "ilan kimliği",
+   "ilan kodu",
+   "kimlik no"
+  ],
+  "Heating System": [
+   "ısıtma sistemi",
+   "ısıtma",
+   "ısıtma tipi"
+  ],
+  "Home Type": [
+   "ev tipi",
+   "konut tipi",
+   "ev türü"
+  ]
+ },
+ "degerler": {
+  "City": {
+   "Ankara": [],
+   "Bursa": [],
+   "Istanbul": [],
+   "Izmir": []
+  },
+  "Heating System": {
+   "Central": [
+    "merkezi"
+   ],
+   "Combi Boiler": [
+    "kombili kazan"
+   ],
+   "Underfloor": [
+    "yerden ısıtma"
+   ]
+  },
+  "Home Type": {
+   "Apartment": [
+    "daire"
+   ],
+   "Detached": [
+    "müstakil ev"
+   ],
+   "Residence": [
+    "konut"
+   ],
+   "Villa": []
+  }
+ },
+ "duzeltildi": false
+}

@@ -1,0 +1,87 @@
+{
+ "anahtar": "b8b241530feb91fe",
+ "sutun_adlari": [
+  "Book Language",
+  "Overdue Days",
+  "Total Pages",
+  "Library Branch",
+  "Reader Score",
+  "Cover Price",
+  "Added Date",
+  "Loan Count",
+  "Item ID",
+  "Category"
+ ],
+ "model": "gemma-4-E4B-it-Q4_K_M.gguf",
+ "tarih": "2026-12-10",
+ "sutunlar": {
+  "Book Language": [
+   "kitap dili",
+   "dil"
+  ],
+  "Overdue Days": [
+   "gecikme günü",
+   "gecikme süresi"
+  ],
+  "Total Pages": [
+   "toplam sayfa",
+   "sayfa sayısı"
+  ],
+  "Library Branch": [
+   "kütüphane şubesi",
+   "şube"
+  ],
+  "Reader Score": [
+   "okuyucu puanı",
+   "puan"
+  ],
+  "Cover Price": [
+   "kapak fiyatı",
+   "fiyat"
+  ],
+  "Added Date": [
+   "eklenme tarihi"
+  ],
+  "Loan Count": [
+   "ödünç alma sayısı",
+   "kiralama sayısı"
+  ],
+  "Item ID": [
+   "ürün kimliği",
+   "öğe kodu",
+   "ürün numarası"
+  ],
+  "Category": [
+   "kategori",
+   "tür",
+   "alan"
+  ]
+ },
+ "degerler": {
+  "Book Language": {
+   "Almanca": [],
+   "Türkçe": [],
+   "İngilizce": []
+  },
+  "Library Branch": {
+   "Kadıköy": [],
+   "Merkez": [],
+   "Çankaya": []
+  },
+  "Category": {
+   "Bilim": [
+    "fen"
+   ],
+   "Roman": [
+    "edebiyat"
+   ],
+   "Çocuk": [
+    "çocuk kitabı"
+   ],
+   "Şiir": [
+    "poema"
+   ]
+  }
+ },
+ "duzeltildi": false
+}

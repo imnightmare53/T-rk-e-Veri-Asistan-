@@ -1,0 +1,66 @@
+{
+ "anahtar": "7fdca78da8f6396f",
+ "sutun_adlari": [
+  "Raf Seviyesi",
+  "Raf Ömrü (Gün)",
+  "Birim Fiyat",
+  "Stok Miktarı",
+  "Ağırlık (kg)",
+  "Tedarikçi",
+  "Sayım Tarihi",
+  "Depo",
+  "Aylık Satış Adedi"
+ ],
+ "model": "gemma-4-E4B-it-Q4_K_M.gguf",
+ "tarih": "2026-12-10",
+ "sutunlar": {
+  "Raf Seviyesi": [
+   "seviye",
+   "raf"
+  ],
+  "Raf Ömrü (Gün)": [
+   "raf ömrü",
+   "ömür"
+  ],
+  "Birim Fiyat": [
+   "fiyat",
+   "adet fiyatı"
+  ],
+  "Stok Miktarı": [
+   "miktar",
+   "stok"
+  ],
+  "Ağırlık (kg)": [
+   "ağırlık",
+   "kg",
+   "kilo"
+  ],
+  "Tedarikçi": [
+   "sağlayıcı",
+   "tedarik"
+  ],
+  "Sayım Tarihi": [],
+  "Depo": [
+   "depo adı",
+   "lokasyon"
+  ],
+  "Aylık Satış Adedi": [
+   "aylık satış sayısı",
+   "satılan adet",
+   "aylık miktar"
+  ]
+ },
+ "degerler": {
+  "Tedarikçi": {
+   "Ege Dağıtım": [],
+   "Marmara Lojistik": [],
+   "Yıldız Tedarik": []
+  },
+  "Depo": {
+   "Esenyurt": [],
+   "Gebze": [],
+   "Kemalpaşa": []
+  }
+ },
+ "duzeltildi": false
+}

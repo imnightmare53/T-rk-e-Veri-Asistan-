@@ -1,0 +1,108 @@
+{
+ "anahtar": "bf1da77646d1f05a",
+ "sutun_adlari": [
+  "Contractor",
+  "Start Date",
+  "Location",
+  "Workforce",
+  "Budget (M TRY)",
+  "Accident Count",
+  "Project Type",
+  "Cost to Date",
+  "Delay (days)",
+  "Project ID",
+  "Built Area"
+ ],
+ "model": "gemma-4-E4B-it-Q4_K_M.gguf",
+ "tarih": "2026-12-10",
+ "sutunlar": {
+  "Contractor": [
+   "yüklenici",
+   "firma",
+   "taşeron"
+  ],
+  "Start Date": [
+   "başlangıç tarihi",
+   "başlangıç",
+   "başlangıç günü"
+  ],
+  "Location": [
+   "konum",
+   "yer",
+   "lokasyon"
+  ],
+  "Workforce": [
+   "iş gücü",
+   "personel sayısı",
+   "çalışan sayısı"
+  ],
+  "Budget (M TRY)": [
+   "bütçe",
+   "toplam bütçe",
+   "bütçe tutarı"
+  ],
+  "Accident Count": [
+   "kaza sayısı",
+   "kaza adedi",
+   "kaza"
+  ],
+  "Project Type": [
+   "proje tipi",
+   "proje türü",
+   "proje"
+  ],
+  "Cost to Date": [
+   "bugüne kadarki maliyet",
+   "harcanan tutar",
+   "maliyet"
+  ],
+  "Delay (days)": [
+   "gecikme süresi",
+   "gecikme",
+   "gün sayısı"
+  ],
+  "Project ID": [
+   "proje kimliği",
+   "proje kodu",
+   "proje adı"
+  ],
+  "Built Area": [
+   "inşaat alanı",
+   "yapı alanı",
+   "alan"
+  ]
+ },
+ "degerler": {
+  "Contractor": {
+   "Atlas Construction": [
+    "atlas inşaat"
+   ],
+   "Delta Build": [
+    "delta inşaat"
+   ],
+   "North Build": [
+    "north inşaat"
+   ]
+  },
+  "Location": {
+   "Antalya": [],
+   "Istanbul": [],
+   "Kocaeli": []
+  },
+  "Project Type": {
+   "Hospital": [
+    "hastane"
+   ],
+   "Mall": [
+    "alışveriş merkezi"
+   ],
+   "Office": [
+    "ofis"
+   ],
+   "Residential": [
+    "konut"
+   ]
+  }
+ },
+ "duzeltildi": false
+}

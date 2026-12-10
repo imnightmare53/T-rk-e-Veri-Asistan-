@@ -1,0 +1,59 @@
+{
+ "anahtar": "2b63ec7564f0019b",
+ "sutun_adlari": [
+  "Kovan Tipi",
+  "Bal Üretimi (kg)",
+  "Kovan Sıcaklığı",
+  "Kontrol Tarihi",
+  "Koloni Gücü",
+  "Çerçeve Sayısı",
+  "İlaç Kullanımı (ml)",
+  "Kovan No",
+  "Arı Irkı"
+ ],
+ "model": "gemma-4-E4B-it-Q4_K_M.gguf",
+ "tarih": "2026-12-10",
+ "sutunlar": {
+  "Kovan Tipi": [
+   "kovan türü"
+  ],
+  "Bal Üretimi (kg)": [
+   "bal üretimi",
+   "üretilen bal miktarı"
+  ],
+  "Kovan Sıcaklığı": [
+   "sıcaklık"
+  ],
+  "Kontrol Tarihi": [],
+  "Koloni Gücü": [
+   "güç"
+  ],
+  "Çerçeve Sayısı": [
+   "çerçeve adedi"
+  ],
+  "İlaç Kullanımı (ml)": [
+   "ilaç kullanımı",
+   "ilaç miktarı"
+  ],
+  "Kovan No": [
+   "kovan numarası"
+  ],
+  "Arı Irkı": [
+   "ırk",
+   "arı türü"
+  ]
+ },
+ "degerler": {
+  "Kovan Tipi": {
+   "Dadant": [],
+   "Langstroth": [],
+   "Yerli": []
+  },
+  "Arı Irkı": {
+   "Anadolu": [],
+   "Kafkas": [],
+   "Karniyol": []
+  }
+ },
+ "duzeltildi": false
+}

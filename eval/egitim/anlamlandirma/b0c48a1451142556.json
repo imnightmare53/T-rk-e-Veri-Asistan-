@@ -1,0 +1,106 @@
+{
+ "anahtar": "b0c48a1451142556",
+ "sutun_adlari": [
+  "run_dt",
+  "ln",
+  "units",
+  "wrk_sh",
+  "scrap",
+  "q_scr",
+  "pwr",
+  "part",
+  "amb_tmp",
+  "cyc_min"
+ ],
+ "model": "gemma-4-E4B-it-Q4_K_M.gguf",
+ "tarih": "2026-12-10",
+ "sutunlar": {
+  "run_dt": [
+   "çalışma tarihi",
+   "işlem tarihi"
+  ],
+  "ln": [
+   "satır adı",
+   "satır",
+   "satır kodu"
+  ],
+  "units": [
+   "birim sayısı",
+   "adet",
+   "miktar"
+  ],
+  "wrk_sh": [
+   "çalışma zamanı",
+   "vardiya",
+   "iş saati"
+  ],
+  "scrap": [
+   "hurda miktarı",
+   "fire",
+   "atık"
+  ],
+  "q_scr": [
+   "kalite kontrol",
+   "kontrol sayısı",
+   "denetim"
+  ],
+  "pwr": [
+   "güç",
+   "watt",
+   "enerji"
+  ],
+  "part": [
+   "parça adı",
+   "bileşen",
+   "parça tipi"
+  ],
+  "amb_tmp": [
+   "ortam sıcaklığı",
+   "hava sıcaklığı",
+   "sıcaklık"
+  ],
+  "cyc_min": [
+   "döngü minimum",
+   "minimum değer"
+  ]
+ },
+ "degerler": {
+  "ln": {
+   "Line A": [
+    "satır a"
+   ],
+   "Line B": [
+    "satır b"
+   ],
+   "Line C": [
+    "satır c"
+   ]
+  },
+  "wrk_sh": {
+   "Evening": [
+    "akşam"
+   ],
+   "Morning": [
+    "sabah"
+   ],
+   "Night": [
+    "gece"
+   ]
+  },
+  "part": {
+   "Bolt": [
+    "cıvata"
+   ],
+   "Nut": [
+    "somun"
+   ],
+   "Screw": [
+    "vida"
+   ],
+   "Washer": [
+    "pul"
+   ]
+  }
+ },
+ "duzeltildi": false
+}

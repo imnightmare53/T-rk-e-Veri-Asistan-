@@ -1,0 +1,95 @@
+{
+ "anahtar": "93613ccacbe93d62",
+ "sutun_adlari": [
+  "Requested Amount",
+  "Application Status",
+  "Interest Rate (%)",
+  "Application ID",
+  "Application Channel",
+  "Risk Score",
+  "Term (Months)",
+  "Income",
+  "Customer Age",
+  "Application Date"
+ ],
+ "model": "gemma-4-E4B-it-Q4_K_M.gguf",
+ "tarih": "2026-12-10",
+ "sutunlar": {
+  "Requested Amount": [
+   "talep edilen tutar",
+   "istenen miktar",
+   "talep"
+  ],
+  "Application Status": [
+   "başvuru durumu",
+   "talep durumu",
+   "durum"
+  ],
+  "Interest Rate (%)": [
+   "faiz oranı",
+   "faiz yüzdesi"
+  ],
+  "Application ID": [
+   "başvuru kimliği",
+   "talep numarası",
+   "id"
+  ],
+  "Application Channel": [
+   "başvuru kanalı",
+   "talep yolu",
+   "kanal"
+  ],
+  "Risk Score": [
+   "risk puanı",
+   "risk skoru",
+   "risk"
+  ],
+  "Term (Months)": [
+   "vade"
+  ],
+  "Income": [
+   "gelir",
+   "kazanç",
+   "maaş"
+  ],
+  "Customer Age": [
+   "müşteri yaşı",
+   "yaş",
+   "müşteri"
+  ],
+  "Application Date": [
+   "başvuru tarihi",
+   "başvuru"
+  ]
+ },
+ "degerler": {
+  "Application Status": {
+   "Approved": [
+    "onaylandı",
+    "onay"
+   ],
+   "Pending": [
+    "beklemede",
+    "bekliyor"
+   ],
+   "Rejected": [
+    "reddedildi",
+    "red"
+   ]
+  },
+  "Application Channel": {
+   "Branch": [
+    "şube",
+    "dal"
+   ],
+   "Mobile": [
+    "mobil",
+    "telefon"
+   ],
+   "Web": [
+    "internet"
+   ]
+  }
+ },
+ "duzeltildi": false
+}

@@ -1,0 +1,92 @@
+{
+ "anahtar": "3f0185ef23221138",
+ "sutun_adlari": [
+  "ord_date",
+  "chnl",
+  "chk_amt",
+  "ml_tp",
+  "itm_qty",
+  "tkt_no",
+  "store",
+  "rvw_scr",
+  "pty_sz"
+ ],
+ "model": "gemma-4-E4B-it-Q4_K_M.gguf",
+ "tarih": "2026-12-10",
+ "sutunlar": {
+  "ord_date": [
+   "sipariş tarihi",
+   "sipariş zamanı"
+  ],
+  "chnl": [
+   "kanal",
+   "sipariş yolu",
+   "teslimat şekli"
+  ],
+  "chk_amt": [
+   "hesap tutarı",
+   "toplam tutar",
+   "ödeme miktarı"
+  ],
+  "ml_tp": [
+   "yemek türü",
+   "yemek zamanı",
+   "öğün"
+  ],
+  "itm_qty": [
+   "ürün miktarı",
+   "adet",
+   "miktar"
+  ],
+  "tkt_no": [
+   "fiş numarası",
+   "sipariş no",
+   "tutanak numarası"
+  ],
+  "store": [
+   "mağaza",
+   "şube",
+   "dükkan"
+  ],
+  "rvw_scr": [
+   "değerlendirme puanı",
+   "yorum puanı",
+   "puan"
+  ],
+  "pty_sz": [
+   "hasta boyutu",
+   "boy",
+   "boyut"
+  ]
+ },
+ "degerler": {
+  "chnl": {
+   "Delivery": [
+    "teslimat"
+   ],
+   "Dine-in": [
+    "restoranda"
+   ],
+   "Takeaway": [
+    "paket servis"
+   ]
+  },
+  "ml_tp": {
+   "Breakfast": [
+    "kahvaltı"
+   ],
+   "Dinner": [
+    "akşam yemeği"
+   ],
+   "Lunch": [
+    "öğle yemeği"
+   ]
+  },
+  "store": {
+   "Atasehir": [],
+   "Bostanci": [],
+   "Moda": []
+  }
+ },
+ "duzeltildi": false
+}

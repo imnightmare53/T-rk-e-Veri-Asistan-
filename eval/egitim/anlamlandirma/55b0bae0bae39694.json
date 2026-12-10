@@ -1,0 +1,64 @@
+{
+ "anahtar": "55b0bae0bae39694",
+ "sutun_adlari": [
+  "arac_tipi",
+  "ucret_tl",
+  "park_kati",
+  "doluluk_orani",
+  "otopark",
+  "odeme_yontemi",
+  "giris_tarihi",
+  "kayit_no",
+  "park_suresi_dk"
+ ],
+ "model": "gemma-4-E4B-it-Q4_K_M.gguf",
+ "tarih": "2026-12-10",
+ "sutunlar": {
+  "arac_tipi": [
+   "araç türü"
+  ],
+  "ucret_tl": [
+   "ücret",
+   "fiyat"
+  ],
+  "park_kati": [
+   "kat"
+  ],
+  "doluluk_orani": [
+   "doluluk"
+  ],
+  "otopark": [
+   "otopark yeri",
+   "yer tipi"
+  ],
+  "odeme_yontemi": [
+   "ödeme şekli"
+  ],
+  "giris_tarihi": [],
+  "kayit_no": [
+   "kayıt numarası"
+  ],
+  "park_suresi_dk": [
+   "park süresi",
+   "park süresi dakika"
+  ]
+ },
+ "degerler": {
+  "arac_tipi": {
+   "Minibüs": [],
+   "Motosiklet": [],
+   "Otomobil": []
+  },
+  "otopark": {
+   "AVM": [],
+   "Hastane": [],
+   "Havalimanı": []
+  },
+  "odeme_yontemi": {
+   "Abonelik": [],
+   "Kart": [],
+   "Nakit": []
+  }
+ },
+ "duzeltildi": false
+}

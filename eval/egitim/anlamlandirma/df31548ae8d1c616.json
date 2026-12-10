@@ -1,0 +1,110 @@
+{
+ "anahtar": "df31548ae8d1c616",
+ "sutun_adlari": [
+  "Temizlik Türü",
+  "Malzeme Maliyeti (TL)",
+  "Otel",
+  "Minibar Harcaması",
+  "Oda Tipi",
+  "Son Temizlik Tarihi",
+  "Kat",
+  "Temizlik Süresi (dk)",
+  "Konuk Sayısı",
+  "Deterjan (ml)",
+  "Oda No",
+  "Havlu Sayısı",
+  "Memnuniyet Puanı"
+ ],
+ "model": "gemma-4-E4B-it-Q4_K_M.gguf",
+ "tarih": "2026-12-10",
+ "sutunlar": {
+  "Temizlik Türü": [
+   "temizlik tipi",
+   "temizlik"
+  ],
+  "Malzeme Maliyeti (TL)": [
+   "malzeme maliyeti",
+   "malzeme tutarı",
+   "maliyet"
+  ],
+  "Otel": [
+   "otel konumu",
+   "otel bölgesi"
+  ],
+  "Minibar Harcaması": [
+   "minibar tutarı",
+   "harcama"
+  ],
+  "Oda Tipi": [
+   "oda sınıfı"
+  ],
+  "Son Temizlik Tarihi": [
+   "temizlik tarihi"
+  ],
+  "Kat": [
+   "kat numarası",
+   "kat sayısı"
+  ],
+  "Temizlik Süresi (dk)": [
+   "temizlik süresi",
+   "dakika"
+  ],
+  "Konuk Sayısı": [
+   "misafir sayısı",
+   "kişi sayısı"
+  ],
+  "Deterjan (ml)": [
+   "deterjan miktarı",
+   "deterjan",
+   "ml"
+  ],
+  "Oda No": [
+   "oda numarası"
+  ],
+  "Havlu Sayısı": [
+   "havlu",
+   "adet"
+  ],
+  "Memnuniyet Puanı": [
+   "puan",
+   "memnuniyet"
+  ]
+ },
+ "degerler": {
+  "Temizlik Türü": {
+   "Derin": [
+    "derin temizlik"
+   ],
+   "Günlük": [
+    "günlük temizlik"
+   ],
+   "Çıkış": [
+    "çıkış temizliği"
+   ]
+  },
+  "Otel": {
+   "Merkez": [
+    "merkez bölge"
+   ],
+   "Sahil": [
+    "sahil bölge"
+   ],
+   "Termal": [
+    "termal bölge"
+   ]
+  },
+  "Oda Tipi": {
+   "Aile": [
+    "aile odası"
+   ],
+   "Deluxe": [
+    "lüks"
+   ],
+   "Standart": [
+    "standart oda"
+   ],
+   "Suit": []
+  }
+ },
+ "duzeltildi": false
+}

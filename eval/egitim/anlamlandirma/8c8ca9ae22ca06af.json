@@ -1,0 +1,70 @@
+{
+ "anahtar": "8c8ca9ae22ca06af",
+ "sutun_adlari": [
+  "Sefer Süresi (saat)",
+  "Yakıt (L)",
+  "Deniz Durumu",
+  "Av Miktarı (kg)",
+  "Liman",
+  "Ağ Tipi",
+  "Tayfa Sayısı",
+  "Kilo Fiyatı (TL)",
+  "Sefer Tarihi"
+ ],
+ "model": "gemma-4-E4B-it-Q4_K_M.gguf",
+ "tarih": "2026-12-10",
+ "sutunlar": {
+  "Sefer Süresi (saat)": [
+   "seyir süresi",
+   "saat"
+  ],
+  "Yakıt (L)": [
+   "yakıt miktarı",
+   "yakıt",
+   "litre"
+  ],
+  "Deniz Durumu": [
+   "deniz",
+   "durum"
+  ],
+  "Av Miktarı (kg)": [
+   "av miktarı",
+   "av",
+   "kilogram"
+  ],
+  "Liman": [
+   "iskele",
+   "bağlı olduğu yer"
+  ],
+  "Ağ Tipi": [
+   "ağ",
+   "tip"
+  ],
+  "Tayfa Sayısı": [
+   "kişi sayısı",
+   "adam sayısı"
+  ],
+  "Kilo Fiyatı (TL)": [
+   "kilogram fiyatı",
+   "birim fiyat",
+   "fiyat"
+  ],
+  "Sefer Tarihi": [
+   "seyahat tarihi",
+   "gitme tarihi"
+  ]
+ },
+ "degerler": {
+  "Liman": {
+   "Sinop": [],
+   "Trabzon": [],
+   "Çanakkale": []
+  },
+  "Ağ Tipi": {
+   "Gırgır": [],
+   "Trol": [],
+   "Uzatma": []
+  }
+ },
+ "duzeltildi": false
+}

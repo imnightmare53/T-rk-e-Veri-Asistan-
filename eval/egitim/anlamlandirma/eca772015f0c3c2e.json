@@ -1,0 +1,79 @@
+{
+ "anahtar": "eca772015f0c3c2e",
+ "sutun_adlari": [
+  "ln",
+  "shft",
+  "btch_id",
+  "out_qty",
+  "rm_tmp",
+  "prd_tm",
+  "enrg_kwh",
+  "part",
+  "prd_dt",
+  "qc_scr"
+ ],
+ "model": "gemma-4-E4B-it-Q4_K_M.gguf",
+ "tarih": "2026-12-10",
+ "sutunlar": {
+  "ln": [
+   "hat",
+   "hat adı"
+  ],
+  "shft": [
+   "vardiya",
+   "çalışma zamanı"
+  ],
+  "btch_id": [
+   "parti kimliği",
+   "lot numarası"
+  ],
+  "out_qty": [
+   "çıktı miktarı",
+   "üretim adedi"
+  ],
+  "rm_tmp": [
+   "oda sıcaklığı",
+   "sıcaklık"
+  ],
+  "prd_tm": [
+   "ürün zamanı",
+   "üretim süresi"
+  ],
+  "enrg_kwh": [
+   "enerji tüketimi",
+   "kwh"
+  ],
+  "part": [
+   "parça",
+   "ürün adı"
+  ],
+  "prd_dt": [
+   "ürün tarihi",
+   "üretim tarihi"
+  ],
+  "qc_scr": [
+   "kalite kontrol skoru",
+   "skor",
+   "kontrol puanı"
+  ]
+ },
+ "degerler": {
+  "ln": {
+   "Hat A": [],
+   "Hat B": [],
+   "Hat C": []
+  },
+  "shft": {
+   "Akşam": [],
+   "Gece": [],
+   "Sabah": []
+  },
+  "part": {
+   "Cıvata": [],
+   "Pul": [],
+   "Somun": [],
+   "Vida": []
+  }
+ },
+ "duzeltildi": false
+}

@@ -1,0 +1,86 @@
+{
+ "anahtar": "6e2643637553a2bc",
+ "sutun_adlari": [
+  "Wait Time (min)",
+  "Pay Type",
+  "Fill Rate (%)",
+  "Vehicle Type",
+  "Garage",
+  "Stay (min)",
+  "Arrival Date"
+ ],
+ "model": "gemma-4-E4B-it-Q4_K_M.gguf",
+ "tarih": "2026-12-10",
+ "sutunlar": {
+  "Wait Time (min)": [
+   "bekleme süresi",
+   "bekleme"
+  ],
+  "Pay Type": [
+   "ödeme türü",
+   "tür"
+  ],
+  "Fill Rate (%)": [
+   "doldurma oranı"
+  ],
+  "Vehicle Type": [
+   "araç tipi",
+   "araç",
+   "tip"
+  ],
+  "Garage": [
+   "garaj",
+   "yer",
+   "mekan"
+  ],
+  "Stay (min)": [
+   "kalış süresi",
+   "kalış"
+  ],
+  "Arrival Date": [
+   "varış tarihi",
+   "geliş tarihi"
+  ]
+ },
+ "degerler": {
+  "Pay Type": {
+   "Card": [
+    "kredi kartı"
+   ],
+   "Cash": [
+    "nakit",
+    "para"
+   ],
+   "Subscription": [
+    "abonelik",
+    "ödeme"
+   ]
+  },
+  "Vehicle Type": {
+   "Car": [
+    "araba",
+    "otomobil"
+   ],
+   "Minibus": [
+    "küçük otobüs"
+   ],
+   "Motorcycle": [
+    "motosiklet",
+    "motor"
+   ]
+  },
+  "Garage": {
+   "Airport": [
+    "havaalanı"
+   ],
+   "Hospital": [
+    "hastane",
+    "hospitaller"
+   ],
+   "Mall": [
+    "alışveriş merkezi"
+   ]
+  }
+ },
+ "duzeltildi": false
+}

@@ -1,0 +1,102 @@
+{
+ "anahtar": "4fe3d16fcd0a57ff",
+ "sutun_adlari": [
+  "ad_dt",
+  "mnt_fee",
+  "ad_no",
+  "sl_prc",
+  "bldg_age",
+  "rm_cnt",
+  "city_nm",
+  "htg",
+  "hm_tp",
+  "pg_vws",
+  "grs_m2"
+ ],
+ "model": "gemma-4-E4B-it-Q4_K_M.gguf",
+ "tarih": "2026-12-10",
+ "sutunlar": {
+  "ad_dt": [
+   "kayıt tarihi"
+  ],
+  "mnt_fee": [
+   "aylık ücret",
+   "bakım ücreti",
+   "aidat"
+  ],
+  "ad_no": [
+   "ilan numarası",
+   "reklam kodu",
+   "ilan no"
+  ],
+  "sl_prc": [
+   "satış fiyatı",
+   "ilan fiyatı"
+  ],
+  "bldg_age": [
+   "bina yaşı",
+   "yapı yaşı",
+   "yaş"
+  ],
+  "rm_cnt": [
+   "oda sayısı",
+   "oda adedi",
+   "oda"
+  ],
+  "city_nm": [
+   "şehir adı",
+   "şehir",
+   "il"
+  ],
+  "htg": [
+   "ısıtma tipi",
+   "ısıtma sistemi",
+   "ısıtma"
+  ],
+  "hm_tp": [
+   "konut tipi",
+   "tip",
+   "ev türü"
+  ],
+  "pg_vws": [
+   "piyasa değeri",
+   "değer"
+  ],
+  "grs_m2": [
+   "brüt metrekare",
+   "alan"
+  ]
+ },
+ "degerler": {
+  "city_nm": {
+   "Ankara": [],
+   "Bursa": [],
+   "Istanbul": [],
+   "Izmir": []
+  },
+  "htg": {
+   "Central": [
+    "merkezi"
+   ],
+   "Combi Boiler": [
+    "kombili"
+   ],
+   "Underfloor": [
+    "yerden"
+   ]
+  },
+  "hm_tp": {
+   "Apartment": [
+    "daire"
+   ],
+   "Detached": [
+    "müstakil ev"
+   ],
+   "Residence": [
+    "konut"
+   ],
+   "Villa": []
+  }
+ },
+ "duzeltildi": false
+}

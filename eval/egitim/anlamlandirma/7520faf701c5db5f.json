@@ -1,0 +1,68 @@
+{
+ "anahtar": "7520faf701c5db5f",
+ "sutun_adlari": [
+  "Isıtma",
+  "Görüntülenme",
+  "İlan Tarihi",
+  "Şehir",
+  "Oda Sayısı",
+  "Fiyat (TL)",
+  "Konut Tipi",
+  "Aidat (TL)"
+ ],
+ "model": "gemma-4-E4B-it-Q4_K_M.gguf",
+ "tarih": "2026-12-10",
+ "sutunlar": {
+  "Isıtma": [
+   "ısıtma tipi",
+   "ısıtma sistemi"
+  ],
+  "Görüntülenme": [
+   "görüntülenme sayısı"
+  ],
+  "İlan Tarihi": [
+   "ilan zamanı"
+  ],
+  "Şehir": [
+   "konum"
+  ],
+  "Oda Sayısı": [
+   "oda"
+  ],
+  "Fiyat (TL)": [
+   "fiyat",
+   "satış fiyatı"
+  ],
+  "Konut Tipi": [
+   "konut türü"
+  ],
+  "Aidat (TL)": [
+   "aidat",
+   "aylık ücret"
+  ]
+ },
+ "degerler": {
+  "Isıtma": {
+   "Kombi": [],
+   "Merkezi": [
+    "merkezi ısıtma"
+   ],
+   "Yerden": [
+    "yerden ısıtma"
+   ]
+  },
+  "Şehir": {
+   "Ankara": [],
+   "Bursa": [],
+   "İstanbul": [],
+   "İzmir": []
+  },
+  "Konut Tipi": {
+   "Daire": [],
+   "Müstakil": [],
+   "Rezidans": [],
+   "Villa": []
+  }
+ },
+ "duzeltildi": false
+}

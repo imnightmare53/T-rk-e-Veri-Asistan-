@@ -1,0 +1,98 @@
+{
+ "anahtar": "28d14cc9c0fd5f66",
+ "sutun_adlari": [
+  "act_h",
+  "cmt_cnt",
+  "est_hrs",
+  "team",
+  "diff",
+  "state",
+  "sev",
+  "crt_dt"
+ ],
+ "model": "gemma-4-E4B-it-Q4_K_M.gguf",
+ "tarih": "2026-12-10",
+ "sutunlar": {
+  "act_h": [
+   "aktivite saat",
+   "yapılan işlem"
+  ],
+  "cmt_cnt": [
+   "yorum sayısı",
+   "yorum adedi",
+   "yorum"
+  ],
+  "est_hrs": [
+   "tahmini saat",
+   "tahmin edilen süre"
+  ],
+  "team": [
+   "takım",
+   "ekip",
+   "grup"
+  ],
+  "diff": [
+   "fark",
+   "ayrım"
+  ],
+  "state": [
+   "durum",
+   "hal",
+   "statü"
+  ],
+  "sev": [
+   "önem",
+   "ciddiyet",
+   "şiddet"
+  ],
+  "crt_dt": [
+   "oluşturma tarihi",
+   "kayıt tarihi",
+   "oluşturulma zamanı"
+  ]
+ },
+ "degerler": {
+  "team": {
+   "Infrastructure": [
+    "altyapı",
+    "infrastrüktür"
+   ],
+   "Mobile": [
+    "mobil",
+    "cep telefonu"
+   ],
+   "Web": [
+    "internet"
+   ]
+  },
+  "state": {
+   "Closed": [
+    "kapalı",
+    "sonlanmış"
+   ],
+   "In Progress": [
+    "devam ediyor",
+    "işleniyor"
+   ],
+   "Open": [
+    "açık",
+    "beklemede"
+   ]
+  },
+  "sev": {
+   "Critical": [
+    "kritik",
+    "çok önemli"
+   ],
+   "High": [
+    "önemli"
+   ],
+   "Low": [],
+   "Medium": [
+    "orta",
+    "vasat"
+   ]
+  }
+ },
+ "duzeltildi": false
+}

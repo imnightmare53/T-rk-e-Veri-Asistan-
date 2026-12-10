@@ -786,6 +786,35 @@ def anlamlandirma_hazirla(veri: str, sunucu: bool) -> str:
     return anlamlandir(profil, klasor=ANLAMLANDIRMA, model_cagir=sunucu).durum
 
 
+def tablo_plani(rng: random.Random, sozluk: dict, n_tablo: int) -> tuple[list[str], list[str], list[bool]]:
+    """Tablo başına alan sırası, sütun adı stili, değer dili tersliği (uret ile önbellek kipi aynı sırayı kullanır)."""
+    alanlar = list(sozluk)
+    rng.shuffle(alanlar)
+    stiller = paylar(rng, n_tablo, STILLER, STIL_AGIRLIK)
+    ters = paylar(rng, n_tablo, [True, False], [0.2, 0.8])          # değer dili sütun adı dilinin tersi
+    stiller = [("ascii_buyuk" if s == "ascii" and rng.random() < ASCII_BUYUK else s) for s in stiller]
+    return alanlar, stiller, ters
+
+
+def tablolari_kur(n_tablo: int, klasor: str, tohum: int):
+    """uret'in kurduğu tabloların aynısı, sırayla (komut üretmeden)."""
+    sozluk = sozluk_oku()
+    alanlar, stiller, ters = tablo_plani(random.Random(tohum), sozluk, n_tablo)
+    for tid in range(n_tablo):
+        yield tablo_uret(random.Random(tohum * 1000 + tid), sozluk, alanlar[tid % len(alanlar)], klasor, tid,
+                         stiller[tid], ters[tid])
+
+
+def onbellek_tamamla(n_tablo: int, klasor: str, tohum: int) -> Counter:
+    """Yalnız tablolar ve sütun karşılıkları (sunucu açık); eğitim dosyaları sonra sunucusuz yazılabilsin."""
+    durum = Counter()
+    for t in tablolari_kur(n_tablo, klasor, tohum):
+        d = anlamlandirma_hazirla(t.veri, True)
+        durum[d] += 1
+        print(f"{t.veri}: {d}", flush=True)
+    return durum
+
+
 def uret(n_tablo: int, n_komut: int, klasor: str, tohum: int, dogrulama_orani: float = 0.1, sunucu: bool = False):
     import eval.run_experiments as deney
     from eval.egitim.uretec import bozuk_yaz
@@ -796,12 +825,8 @@ def uret(n_tablo: int, n_komut: int, klasor: str, tohum: int, dogrulama_orani: f
     sozluk = sozluk_oku()
     eski_klasor, deney.ANLAMLANDIRMA_KLASORU = deney.ANLAMLANDIRMA_KLASORU, ANLAMLANDIRMA   # planlayıcı buradan okur
     c_ = Calistirici(Ayarlar(), bugun=BUGUN)
-    alanlar = list(sozluk)
-    rng.shuffle(alanlar)
     n_dog = max(1, round(n_tablo * dogrulama_orani))
-    stiller = paylar(rng, n_tablo, STILLER, STIL_AGIRLIK)
-    ters = paylar(rng, n_tablo, [True, False], [0.2, 0.8])          # değer dili sütun adı dilinin tersi
-    stiller = [("ascii_buyuk" if s == "ascii" and rng.random() < ASCII_BUYUK else s) for s in stiller]
+    alanlar, stiller, ters = tablo_plani(rng, sozluk, n_tablo)
     ornekler, atilan, rol_farki, tablolar, anl, kalip_kaydi = [], Counter(), {}, [], Counter(), {}
     for tid in range(n_tablo):
         t = tablo_uret(random.Random(tohum * 1000 + tid), sozluk, alanlar[tid % len(alanlar)], klasor, tid,
@@ -978,10 +1003,15 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--sunucu", action="store_true",
                    help="sütun karşılıklarını yerel modelden üret (önbellekte yoksa); kapalıysa yalnız önbellek")
     p.add_argument("--ornek", type=int, default=50, help="raporda rastgele komut sayısı")
+    p.add_argument("--yalniz-onbellek", action="store_true",
+                   help="yalnız tabloları ve sütun karşılıklarını üret (sunucu açık); eğitim dosyası yazılmaz")
     a = p.parse_args(argv)
     if a.kontrol_listesi:
         a.kontrol_listesi.write_text(kontrol_listesi(sozluk_oku()), encoding="utf-8")
         print(f"yazıldı: {a.kontrol_listesi}")
+        return 0
+    if a.yalniz_onbellek:
+        print(dict(onbellek_tamamla(a.tablo, a.klasor, a.tohum)))
         return 0
     if a.cikti is None:
         p.error("--cikti gerekli")

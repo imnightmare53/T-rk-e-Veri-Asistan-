@@ -1,0 +1,91 @@
+{
+ "anahtar": "a592bffa9f3fb4d0",
+ "sutun_adlari": [
+  "Genre",
+  "List Price",
+  "Late Days",
+  "Page Count",
+  "Added Date",
+  "Inventory No",
+  "Checkouts",
+  "Lang",
+  "Location",
+  "User Rating"
+ ],
+ "model": "gemma-4-E4B-it-Q4_K_M.gguf",
+ "tarih": "2026-12-10",
+ "sutunlar": {
+  "Genre": [
+   "tür",
+   "kategori",
+   "janr"
+  ],
+  "List Price": [
+   "liste fiyatı",
+   "fiyat",
+   "satış fiyatı"
+  ],
+  "Late Days": [
+   "gecikme gün sayısı",
+   "geç kalma",
+   "gecikme"
+  ],
+  "Page Count": [
+   "sayfa sayısı",
+   "sayfa"
+  ],
+  "Added Date": [
+   "eklenme tarihi",
+   "eklenme"
+  ],
+  "Inventory No": [
+   "stok numarası",
+   "envanter no",
+   "ürün kodu"
+  ],
+  "Checkouts": [
+   "ödünç alma sayısı",
+   "alma sayısı",
+   "çekiş"
+  ],
+  "Lang": [
+   "dil",
+   "dil adı"
+  ],
+  "Location": [
+   "konum",
+   "yer",
+   "ilçe"
+  ],
+  "User Rating": [
+   "kullanıcı puanı",
+   "değerlendirme",
+   "puan"
+  ]
+ },
+ "degerler": {
+  "Genre": {
+   "Bilim": [
+    "bilim kurgu"
+   ],
+   "Roman": [
+    "kurgu"
+   ],
+   "Çocuk": [
+    "çocuk kitabı"
+   ],
+   "Şiir": []
+  },
+  "Lang": {
+   "Almanca": [],
+   "Türkçe": [],
+   "İngilizce": []
+  },
+  "Location": {
+   "Kadıköy": [],
+   "Merkez": [],
+   "Çankaya": []
+  }
+ },
+ "duzeltildi": false
+}

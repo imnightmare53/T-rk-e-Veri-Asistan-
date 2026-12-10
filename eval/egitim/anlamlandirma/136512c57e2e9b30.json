@@ -1,0 +1,103 @@
+{
+ "anahtar": "136512c57e2e9b30",
+ "sutun_adlari": [
+  "Planted Area",
+  "Soil Quality",
+  "City",
+  "Harvested On",
+  "Field ID",
+  "Product",
+  "Fertilizer (kg)",
+  "Water Consumption",
+  "Yield (t)",
+  "Irrigation"
+ ],
+ "model": "gemma-4-E4B-it-Q4_K_M.gguf",
+ "tarih": "2026-12-10",
+ "sutunlar": {
+  "Planted Area": [
+   "ekim alanı",
+   "alan",
+   "dikim alanı"
+  ],
+  "Soil Quality": [
+   "toprak kalitesi",
+   "toprak",
+   "toprak niteliği"
+  ],
+  "City": [
+   "şehir",
+   "il",
+   "kent"
+  ],
+  "Harvested On": [
+   "hasat tarihi",
+   "toplama tarihi",
+   "hasat günü"
+  ],
+  "Field ID": [
+   "tarla kimliği",
+   "alan kodu",
+   "tarla no"
+  ],
+  "Product": [
+   "ürün",
+   "bitki",
+   "mahsul"
+  ],
+  "Fertilizer (kg)": [
+   "gübre miktarı",
+   "gübre",
+   "kg gübre"
+  ],
+  "Water Consumption": [
+   "su tüketimi",
+   "su kullanımı",
+   "su miktarı"
+  ],
+  "Yield (t)": [
+   "verim",
+   "tarladan alınan miktar",
+   "ürün miktarı"
+  ],
+  "Irrigation": [
+   "sulama yöntemi",
+   "sulama",
+   "su verme"
+  ]
+ },
+ "degerler": {
+  "City": {
+   "Adana": [],
+   "Edirne": [],
+   "Konya": [],
+   "Sanliurfa": []
+  },
+  "Product": {
+   "Corn": [
+    "mısır"
+   ],
+   "Cotton": [
+    "pamuk"
+   ],
+   "Sunflower": [
+    "ayçiçek"
+   ],
+   "Wheat": [
+    "buğday"
+   ]
+  },
+  "Irrigation": {
+   "Drip": [
+    "damla sulama"
+   ],
+   "Flood": [
+    "sel sulama"
+   ],
+   "No Irrigation": [
+    "sulama yok"
+   ]
+  }
+ },
+ "duzeltildi": false
+}

@@ -1,0 +1,87 @@
+{
+ "anahtar": "27fb1262a99cda56",
+ "sutun_adlari": [
+  "Replies",
+  "Created",
+  "Priority Level",
+  "State",
+  "Squad",
+  "Actual Hours",
+  "Bug Count",
+  "Estimated Hours"
+ ],
+ "model": "gemma-4-E4B-it-Q4_K_M.gguf",
+ "tarih": "2026-12-10",
+ "sutunlar": {
+  "Replies": [
+   "yanıt sayısı",
+   "cevap sayısı",
+   "yanıtlar"
+  ],
+  "Created": [
+   "oluşturulma tarihi",
+   "oluşturulma"
+  ],
+  "Priority Level": [
+   "öncelik seviyesi",
+   "öncelik",
+   "öncelik düzeyi"
+  ],
+  "State": [
+   "durum",
+   "hal",
+   "durum bilgisi"
+  ],
+  "Squad": [
+   "takım",
+   "ekip",
+   "grup"
+  ],
+  "Actual Hours": [
+   "gerçekleşen saat",
+   "harcanan saat",
+   "gerçek saat"
+  ],
+  "Bug Count": [
+   "hata sayısı",
+   "bug sayısı",
+   "hata adedi"
+  ],
+  "Estimated Hours": [
+   "tahmini saat",
+   "tahmin edilen saat",
+   "tahmini süre"
+  ]
+ },
+ "degerler": {
+  "Priority Level": {
+   "Critical": [
+    "kritik"
+   ],
+   "High": [],
+   "Low": [],
+   "Medium": [
+    "orta"
+   ]
+  },
+  "State": {
+   "Closed": [
+    "kapalı"
+   ],
+   "In Progress": [
+    "devam ediyor"
+   ],
+   "Open": [
+    "açık"
+   ]
+  },
+  "Squad": {
+   "Infrastructure": [],
+   "Mobile": [
+    "mobil"
+   ],
+   "Web": []
+  }
+ },
+ "duzeltildi": false
+}

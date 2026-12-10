@@ -1,0 +1,57 @@
+{
+ "anahtar": "ac8478452753d29b",
+ "sutun_adlari": [
+  "Kayıt No",
+  "Giriş Bekleme (dk)",
+  "Doluluk (%)",
+  "Giriş Tarihi",
+  "Ödeme Yöntemi",
+  "Park Katı",
+  "Araç Tipi"
+ ],
+ "model": "gemma-4-E4B-it-Q4_K_M.gguf",
+ "tarih": "2026-12-10",
+ "sutunlar": {
+  "Kayıt No": [
+   "kayıt numarası",
+   "numara",
+   "kayıt"
+  ],
+  "Giriş Bekleme (dk)": [
+   "giriş bekleme süresi",
+   "bekleme süresi",
+   "dakika"
+  ],
+  "Doluluk (%)": [
+   "doluluk oranı"
+  ],
+  "Giriş Tarihi": [
+   "kayıt tarihi"
+  ],
+  "Ödeme Yöntemi": [
+   "ödeme şekli",
+   "ödeme"
+  ],
+  "Park Katı": [
+   "kat",
+   "kat sayısı"
+  ],
+  "Araç Tipi": [
+   "araç türü",
+   "tip"
+  ]
+ },
+ "degerler": {
+  "Ödeme Yöntemi": {
+   "Abonelik": [],
+   "Kart": [],
+   "Nakit": []
+  },
+  "Araç Tipi": {
+   "Minibüs": [],
+   "Motosiklet": [],
+   "Otomobil": []
+  }
+ },
+ "duzeltildi": false
+}

@@ -1,0 +1,87 @@
+{
+ "anahtar": "85a24ff3d0ab66ad",
+ "sutun_adlari": [
+  "crd_tp",
+  "app_no",
+  "apr",
+  "chnl",
+  "ln_trm",
+  "inc",
+  "age",
+  "app_sts",
+  "rsk_lvl",
+  "app_dt",
+  "req_amt"
+ ],
+ "model": "gemma-4-E4B-it-Q4_K_M.gguf",
+ "tarih": "2026-12-10",
+ "sutunlar": {
+  "crd_tp": [
+   "kredi türü"
+  ],
+  "app_no": [
+   "başvuru numarası",
+   "numara",
+   "başvuru"
+  ],
+  "apr": [
+   "yıllık yüzde oranı",
+   "faiz oranı"
+  ],
+  "chnl": [
+   "kanal",
+   "iletişim yolu"
+  ],
+  "ln_trm": [
+   "vade",
+   "ay sayısı",
+   "taksit sayısı"
+  ],
+  "inc": [
+   "gelir",
+   "gelir miktarı",
+   "kazanç"
+  ],
+  "age": [
+   "yaş",
+   "yaş aralığı"
+  ],
+  "app_sts": [
+   "başvuru durumu",
+   "onay durumu",
+   "durum"
+  ],
+  "rsk_lvl": [
+   "risk seviyesi",
+   "risk düzeyi",
+   "risk"
+  ],
+  "app_dt": [
+   "başvuru tarihi",
+   "başvuru günü"
+  ],
+  "req_amt": [
+   "talep tutarı",
+   "istek miktarı",
+   "talep"
+  ]
+ },
+ "degerler": {
+  "crd_tp": {
+   "Konut": [],
+   "Taşıt": [],
+   "İhtiyaç": []
+  },
+  "chnl": {
+   "Mobil": [],
+   "İnternet": [],
+   "Şube": []
+  },
+  "app_sts": {
+   "Beklemede": [],
+   "Onaylandı": [],
+   "Reddedildi": []
+  }
+ },
+ "duzeltildi": false
+}

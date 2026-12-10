@@ -1,0 +1,76 @@
+{
+ "anahtar": "0a73500bf69b1e2c",
+ "sutun_adlari": [
+  "Fiyat",
+  "Okur Puanı",
+  "Dil",
+  "Demirbaş No",
+  "Ödünç Sayısı",
+  "Gecikme (Gün)",
+  "Kayıt Tarihi",
+  "Şube",
+  "Tür",
+  "Sayfa Sayısı"
+ ],
+ "model": "gemma-4-E4B-it-Q4_K_M.gguf",
+ "tarih": "2026-12-10",
+ "sutunlar": {
+  "Fiyat": [
+   "bedel",
+   "maliyet"
+  ],
+  "Okur Puanı": [
+   "puan",
+   "değerlendirme"
+  ],
+  "Dil": [
+   "yazı dili"
+  ],
+  "Demirbaş No": [
+   "demirbaş numarası",
+   "numara",
+   "seri no"
+  ],
+  "Ödünç Sayısı": [
+   "adet"
+  ],
+  "Gecikme (Gün)": [
+   "gecikme",
+   "gün sayısı"
+  ],
+  "Kayıt Tarihi": [
+   "kayıt zamanı"
+  ],
+  "Şube": [
+   "dal",
+   "lokasyon"
+  ],
+  "Tür": [
+   "kategori",
+   "çalışma türü"
+  ],
+  "Sayfa Sayısı": [
+   "sayfa",
+   "uzunluk"
+  ]
+ },
+ "degerler": {
+  "Dil": {
+   "Almanca": [],
+   "Türkçe": [],
+   "İngilizce": []
+  },
+  "Şube": {
+   "Kadıköy": [],
+   "Merkez": [],
+   "Çankaya": []
+  },
+  "Tür": {
+   "Bilim": [],
+   "Roman": [],
+   "Çocuk": [],
+   "Şiir": []
+  }
+ },
+ "duzeltildi": false
+}

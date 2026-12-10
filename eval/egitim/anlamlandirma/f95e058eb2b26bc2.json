@@ -1,0 +1,87 @@
+{
+ "anahtar": "f95e058eb2b26bc2",
+ "sutun_adlari": [
+  "Rating",
+  "Order Amount",
+  "Order Date",
+  "Ticket No",
+  "Item Count",
+  "Discount",
+  "Store",
+  "Cook Time (min)",
+  "Order Channel",
+  "Covers"
+ ],
+ "model": "gemma-4-E4B-it-Q4_K_M.gguf",
+ "tarih": "2026-12-10",
+ "sutunlar": {
+  "Rating": [
+   "puan",
+   "değerlendirme",
+   "derece"
+  ],
+  "Order Amount": [
+   "sipariş tutarı",
+   "toplam tutar",
+   "ciro"
+  ],
+  "Order Date": [
+   "sipariş tarihi",
+   "sipariş zamanı"
+  ],
+  "Ticket No": [
+   "sipariş numarası",
+   "fatura no",
+   "bilet no"
+  ],
+  "Item Count": [
+   "ürün sayısı",
+   "ürün miktarı"
+  ],
+  "Discount": [
+   "indirim",
+   "iskonto",
+   "indirim tutarı"
+  ],
+  "Store": [
+   "mağaza",
+   "dükkan",
+   "şube"
+  ],
+  "Cook Time (min)": [
+   "pişirme süresi",
+   "pişirme zamanı"
+  ],
+  "Order Channel": [
+   "sipariş kanalı",
+   "sipariş yolu",
+   "sipariş türü"
+  ],
+  "Covers": [
+   "kişi sayısı",
+   "misafir sayısı"
+  ]
+ },
+ "degerler": {
+  "Store": {
+   "Atasehir": [],
+   "Bostanci": [],
+   "Moda": []
+  },
+  "Order Channel": {
+   "Delivery": [
+    "teslimat",
+    "paket servis"
+   ],
+   "Dine-in": [
+    "restoranda",
+    "yerinde"
+   ],
+   "Takeaway": [
+    "al götür",
+    "paket"
+   ]
+  }
+ },
+ "duzeltildi": false
+}

@@ -1,0 +1,106 @@
+{
+ "anahtar": "0b0b9b0e6a3fce5f",
+ "sutun_adlari": [
+  "Location",
+  "View Count",
+  "Monthly Dues",
+  "Listing ID",
+  "Building Age",
+  "Listing Date",
+  "Price (TRY)",
+  "Size (m2)",
+  "Heating Type",
+  "Property Type"
+ ],
+ "model": "gemma-4-E4B-it-Q4_K_M.gguf",
+ "tarih": "2026-12-10",
+ "sutunlar": {
+  "Location": [
+   "konum",
+   "yer",
+   "il"
+  ],
+  "View Count": [
+   "görüntülenme sayısı",
+   "görünüm",
+   "izlenme"
+  ],
+  "Monthly Dues": [
+   "aylık aidat",
+   "aylık ödeme",
+   "aidat tutarı"
+  ],
+  "Listing ID": [
+   "ilan kimliği",
+   "ilan numarası",
+   "kayıt kodu"
+  ],
+  "Building Age": [
+   "bina yaşı",
+   "yapı yaşı",
+   "yaş"
+  ],
+  "Listing Date": [
+   "ilan tarihi",
+   "yayın tarihi"
+  ],
+  "Price (TRY)": [
+   "fiyat",
+   "satış fiyatı",
+   "tutar"
+  ],
+  "Size (m2)": [
+   "alan",
+   "metrekare",
+   "büyüklük"
+  ],
+  "Heating Type": [
+   "ısıtma tipi",
+   "ısıtma sistemi",
+   "ısıtma türü"
+  ],
+  "Property Type": [
+   "mülk tipi",
+   "konut türü",
+   "taşınmaz tipi"
+  ]
+ },
+ "degerler": {
+  "Location": {
+   "Ankara": [],
+   "Bursa": [],
+   "Istanbul": [],
+   "Izmir": []
+  },
+  "Heating Type": {
+   "Central": [
+    "merkezi",
+    "merkezi ısıtma"
+   ],
+   "Combi Boiler": [
+    "kombili kazan",
+    "kombi"
+   ],
+   "Underfloor": [
+    "yerden ısıtma",
+    "alt zemin ısıtma"
+   ]
+  },
+  "Property Type": {
+   "Apartment": [
+    "daire",
+    "apartman"
+   ],
+   "Detached": [
+    "müstakil",
+    "bağımsız"
+   ],
+   "Residence": [
+    "konut",
+    "ikametgah"
+   ],
+   "Villa": []
+  }
+ },
+ "duzeltildi": false
+}

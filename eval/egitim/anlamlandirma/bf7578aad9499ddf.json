@@ -1,0 +1,69 @@
+{
+ "anahtar": "bf7578aad9499ddf",
+ "sutun_adlari": [
+  "Yüklenici",
+  "Başlangıç Tarihi",
+  "Bütçe (Milyon TL)",
+  "İl",
+  "İş Kazası Sayısı",
+  "İşçi Sayısı",
+  "Gecikme (Gün)",
+  "Proje Kodu",
+  "Gerçekleşen Maliyet (Milyon TL)"
+ ],
+ "model": "gemma-4-E4B-it-Q4_K_M.gguf",
+ "tarih": "2026-12-10",
+ "sutunlar": {
+  "Yüklenici": [
+   "firma",
+   "yapımcı"
+  ],
+  "Başlangıç Tarihi": [
+   "proje başlangıcı",
+   "başlangıç"
+  ],
+  "Bütçe (Milyon TL)": [
+   "bütçe",
+   "toplam bütçe",
+   "milyon tutar"
+  ],
+  "İl": [
+   "şehir",
+   "konum"
+  ],
+  "İş Kazası Sayısı": [
+   "kaza sayısı",
+   "kazalar"
+  ],
+  "İşçi Sayısı": [
+   "personel sayısı",
+   "işgücü"
+  ],
+  "Gecikme (Gün)": [
+   "gecikme",
+   "gecikme süresi"
+  ],
+  "Proje Kodu": [
+   "kod",
+   "proje numarası"
+  ],
+  "Gerçekleşen Maliyet (Milyon TL)": [
+   "gerçekleşen maliyet",
+   "maliyet",
+   "harcama"
+  ]
+ },
+ "degerler": {
+  "Yüklenici": {
+   "Atlas Yapı": [],
+   "Delta Yapı": [],
+   "Kuzey İnşaat": []
+  },
+  "İl": {
+   "Antalya": [],
+   "Kocaeli": [],
+   "İstanbul": []
+  }
+ },
+ "duzeltildi": false
+}

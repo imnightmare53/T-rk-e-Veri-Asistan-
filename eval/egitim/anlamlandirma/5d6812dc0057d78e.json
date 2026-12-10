@@ -1,0 +1,68 @@
+{
+ "anahtar": "5d6812dc0057d78e",
+ "sutun_adlari": [
+  "Enerji Tüketimi (kWh)",
+  "Üretim Süresi (dk)",
+  "Ürün Tipi",
+  "Parti No",
+  "Üretim Tarihi",
+  "Hatalı Adet",
+  "Kalite Puanı",
+  "Vardiya",
+  "Ortam Sıcaklığı"
+ ],
+ "model": "gemma-4-E4B-it-Q4_K_M.gguf",
+ "tarih": "2026-12-10",
+ "sutunlar": {
+  "Enerji Tüketimi (kWh)": [
+   "enerji tüketimi",
+   "tüketim",
+   "kwh"
+  ],
+  "Üretim Süresi (dk)": [
+   "üretim süresi",
+   "dakika"
+  ],
+  "Ürün Tipi": [
+   "ürün",
+   "tip"
+  ],
+  "Parti No": [
+   "parti numarası",
+   "numara"
+  ],
+  "Üretim Tarihi": [
+   "üretim"
+  ],
+  "Hatalı Adet": [
+   "hata sayısı",
+   "adet"
+  ],
+  "Kalite Puanı": [
+   "puan",
+   "kalite"
+  ],
+  "Vardiya": [
+   "vardiya tipi",
+   "vardiya adı"
+  ],
+  "Ortam Sıcaklığı": [
+   "sıcaklık",
+   "hava sıcaklığı"
+  ]
+ },
+ "degerler": {
+  "Ürün Tipi": {
+   "Cıvata": [],
+   "Pul": [],
+   "Somun": [],
+   "Vida": []
+  },
+  "Vardiya": {
+   "Akşam": [],
+   "Gece": [],
+   "Sabah": []
+  }
+ },
+ "duzeltildi": false
+}

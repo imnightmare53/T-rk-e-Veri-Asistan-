@@ -1,0 +1,83 @@
+{
+ "anahtar": "5039899433f1d8da",
+ "sutun_adlari": [
+  "Entry Date",
+  "Occupancy Rate",
+  "Queue Time",
+  "Pay Type",
+  "Level",
+  "Parking Time (min)",
+  "Fee (TRY)",
+  "Parking Lot"
+ ],
+ "model": "gemma-4-E4B-it-Q4_K_M.gguf",
+ "tarih": "2026-12-10",
+ "sutunlar": {
+  "Entry Date": [
+   "giriş tarihi",
+   "kayıt tarihi"
+  ],
+  "Occupancy Rate": [
+   "doluluk oranı",
+   "kullanım oranı",
+   "doluluk"
+  ],
+  "Queue Time": [
+   "sıra süresi",
+   "bekleme süresi",
+   "kuyruk süresi"
+  ],
+  "Pay Type": [
+   "ödeme türü",
+   "ödeme şekli",
+   "ödeme"
+  ],
+  "Level": [
+   "seviye",
+   "kat",
+   "derece"
+  ],
+  "Parking Time (min)": [
+   "park süresi",
+   "park süresi dakika",
+   "park"
+  ],
+  "Fee (TRY)": [
+   "ücret",
+   "fiyat",
+   "tutar"
+  ],
+  "Parking Lot": [
+   "park yeri",
+   "otopark",
+   "lokasyon"
+  ]
+ },
+ "degerler": {
+  "Pay Type": {
+   "Card": [
+    "kredi kartı"
+   ],
+   "Cash": [
+    "nakit",
+    "para"
+   ],
+   "Subscription": [
+    "abonelik",
+    "üyelik"
+   ]
+  },
+  "Parking Lot": {
+   "Airport": [
+    "havaalanı"
+   ],
+   "Hospital": [
+    "hastane"
+   ],
+   "Mall": [
+    "alışveriş merkezi"
+   ]
+  }
+ },
+ "duzeltildi": false
+}

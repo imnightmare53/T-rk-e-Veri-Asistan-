@@ -1,0 +1,101 @@
+{
+ "anahtar": "73395d61e1d0583d",
+ "sutun_adlari": [
+  "Vade (Ay)",
+  "Risk Seviyesi",
+  "Kredi Türü",
+  "Aylık Gelir",
+  "Faiz Oranı (%)",
+  "Talep Edilen Tutar",
+  "Başvuru Tarihi",
+  "Başvuru No",
+  "Başvuran Yaşı",
+  "Başvuru Kanalı",
+  "Sonuç"
+ ],
+ "model": "gemma-4-E4B-it-Q4_K_M.gguf",
+ "tarih": "2026-12-10",
+ "sutunlar": {
+  "Vade (Ay)": [
+   "vade",
+   "vade süresi"
+  ],
+  "Risk Seviyesi": [
+   "risk"
+  ],
+  "Kredi Türü": [
+   "kredi tipi"
+  ],
+  "Aylık Gelir": [
+   "gelir"
+  ],
+  "Faiz Oranı (%)": [
+   "faiz"
+  ],
+  "Talep Edilen Tutar": [
+   "miktar",
+   "tutar"
+  ],
+  "Başvuru Tarihi": [],
+  "Başvuru No": [
+   "başvuru numarası"
+  ],
+  "Başvuran Yaşı": [
+   "yaş",
+   "yaş aralığı"
+  ],
+  "Başvuru Kanalı": [
+   "kanal",
+   "başvuru yolu"
+  ],
+  "Sonuç": [
+   "onay durumu",
+   "başarı durumu"
+  ]
+ },
+ "degerler": {
+  "Kredi Türü": {
+   "Auto": [
+    "otomobil kredisi",
+    "araç kredisi"
+   ],
+   "Mortgage": [
+    "ipotek",
+    "konut kredisi"
+   ],
+   "Personal": [
+    "kişisel kredi",
+    "şahsi kredi"
+   ]
+  },
+  "Başvuru Kanalı": {
+   "Branch": [
+    "şube",
+    "dal"
+   ],
+   "Mobile": [
+    "mobil",
+    "telefon"
+   ],
+   "Web": [
+    "internet"
+   ]
+  },
+  "Sonuç": {
+   "Approved": [
+    "onaylandı",
+    "geçti",
+    "başarılı"
+   ],
+   "Pending": [
+    "beklemede",
+    "süreci devam ediyor"
+   ],
+   "Rejected": [
+    "reddedildi",
+    "başarısız"
+   ]
+  }
+ },
+ "duzeltildi": false
+}

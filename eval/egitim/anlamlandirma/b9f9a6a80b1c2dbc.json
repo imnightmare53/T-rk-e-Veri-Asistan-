@@ -1,0 +1,54 @@
+{
+ "anahtar": "b9f9a6a80b1c2dbc",
+ "sutun_adlari": [
+  "Değerlendirme Puanı",
+  "Kişi Sayısı",
+  "Ürün Adedi",
+  "Sipariş Tutarı",
+  "Şube",
+  "Sipariş Tarihi",
+  "Sipariş No",
+  "İndirim Tutarı"
+ ],
+ "model": "gemma-4-E4B-it-Q4_K_M.gguf",
+ "tarih": "2026-12-10",
+ "sutunlar": {
+  "Değerlendirme Puanı": [
+   "puan",
+   "derece"
+  ],
+  "Kişi Sayısı": [
+   "kişi",
+   "adet"
+  ],
+  "Ürün Adedi": [
+   "ürün",
+   "miktar"
+  ],
+  "Sipariş Tutarı": [
+   "tutar",
+   "ciro"
+  ],
+  "Şube": [
+   "mağaza",
+   "lokasyon"
+  ],
+  "Sipariş Tarihi": [],
+  "Sipariş No": [
+   "sipariş numarası",
+   "no"
+  ],
+  "İndirim Tutarı": [
+   "indirim",
+   "iskonto"
+  ]
+ },
+ "degerler": {
+  "Şube": {
+   "Atasehir": [],
+   "Bostanci": [],
+   "Moda": []
+  }
+ },
+ "duzeltildi": false
+}

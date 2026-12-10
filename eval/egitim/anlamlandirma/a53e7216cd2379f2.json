@@ -1,0 +1,76 @@
+{
+ "anahtar": "a53e7216cd2379f2",
+ "sutun_adlari": [
+  "Field ID",
+  "Watering Type",
+  "Harvest Day",
+  "Fertilizer Use",
+  "Planted Area",
+  "Production (tons)",
+  "Region",
+  "Crop Type"
+ ],
+ "model": "gemma-4-E4B-it-Q4_K_M.gguf",
+ "tarih": "2026-12-10",
+ "sutunlar": {
+  "Field ID": [
+   "alan kimliği",
+   "saha kodu",
+   "alan no"
+  ],
+  "Watering Type": [
+   "sulama tipi",
+   "sulama şekli"
+  ],
+  "Harvest Day": [
+   "hasat tarihi",
+   "toplama günü"
+  ],
+  "Fertilizer Use": [
+   "gübre kullanımı",
+   "gübre miktarı"
+  ],
+  "Planted Area": [
+   "ekim alanı",
+   "alan büyüklüğü"
+  ],
+  "Production (tons)": [
+   "üretim",
+   "tonaj"
+  ],
+  "Region": [
+   "bölge",
+   "yer bölgesi"
+  ],
+  "Crop Type": [
+   "ürün tipi",
+   "bitki türü"
+  ]
+ },
+ "degerler": {
+  "Watering Type": {
+   "Drip": [
+    "damla sulama"
+   ],
+   "Flood": [
+    "yüzey sulama"
+   ],
+   "No Irrigation": [
+    "sulama yok"
+   ]
+  },
+  "Region": {
+   "Adana": [],
+   "Edirne": [],
+   "Konya": [],
+   "Sanliurfa": []
+  },
+  "Crop Type": {
+   "Corn": [],
+   "Cotton": [],
+   "Sunflower": [],
+   "Wheat": []
+  }
+ },
+ "duzeltildi": false
+}

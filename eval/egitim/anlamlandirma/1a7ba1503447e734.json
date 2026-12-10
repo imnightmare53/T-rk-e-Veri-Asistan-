@@ -1,0 +1,62 @@
+{
+ "anahtar": "1a7ba1503447e734",
+ "sutun_adlari": [
+  "DOLULUK_ORANI",
+  "GIRIS_BEKLEME_DK",
+  "KAYIT_NO",
+  "ODEME_YONTEMI",
+  "GIRIS_TARIHI",
+  "PARK_KATI",
+  "OTOPARK",
+  "PARK_SURESI_DK"
+ ],
+ "model": "gemma-4-E4B-it-Q4_K_M.gguf",
+ "tarih": "2026-12-10",
+ "sutunlar": {
+  "DOLULUK_ORANI": [
+   "doluluk",
+   "kullanım oranı"
+  ],
+  "GIRIS_BEKLEME_DK": [
+   "giriş bekleme süresi",
+   "bekleme süresi",
+   "bekleme"
+  ],
+  "KAYIT_NO": [
+   "kayıt numarası",
+   "numara"
+  ],
+  "ODEME_YONTEMI": [
+   "ödeme",
+   "ödeme şekli"
+  ],
+  "GIRIS_TARIHI": [
+   "giriş"
+  ],
+  "PARK_KATI": [
+   "kat",
+   "kat numarası"
+  ],
+  "OTOPARK": [
+   "otopark türü",
+   "yer"
+  ],
+  "PARK_SURESI_DK": [
+   "park süresi",
+   "park süresi dakika"
+  ]
+ },
+ "degerler": {
+  "ODEME_YONTEMI": {
+   "Abonelik": [],
+   "Kart": [],
+   "Nakit": []
+  },
+  "OTOPARK": {
+   "AVM": [],
+   "Hastane": [],
+   "Havalimanı": []
+  }
+ },
+ "duzeltildi": false
+}

@@ -1,0 +1,94 @@
+{
+ "anahtar": "f731fbd58c24925a",
+ "sutun_adlari": [
+  "Parking Lot",
+  "Vehicle Class",
+  "Parking Fee",
+  "Payment Method",
+  "Ticket No",
+  "Arrival Date",
+  "Occupancy (%)",
+  "Deck",
+  "Entry Wait (min)"
+ ],
+ "model": "gemma-4-E4B-it-Q4_K_M.gguf",
+ "tarih": "2026-12-10",
+ "sutunlar": {
+  "Parking Lot": [
+   "park yeri",
+   "mekan",
+   "alan"
+  ],
+  "Vehicle Class": [
+   "araç sınıfı",
+   "araç tipi",
+   "taşıt sınıfı"
+  ],
+  "Parking Fee": [
+   "park ücreti",
+   "ücret",
+   "fiyat"
+  ],
+  "Payment Method": [
+   "ödeme yöntemi",
+   "ödeme şekli",
+   "ödeme türü"
+  ],
+  "Ticket No": [
+   "bilet numarası",
+   "bilet no",
+   "numara"
+  ],
+  "Arrival Date": [
+   "varış tarihi",
+   "geliş tarihi"
+  ],
+  "Occupancy (%)": [
+   "doluluk oranı",
+   "kullanım oranı",
+   "doluluk"
+  ],
+  "Deck": [
+   "kat",
+   "platform",
+   "seviye"
+  ],
+  "Entry Wait (min)": [
+   "giriş bekleme süresi",
+   "bekleme süresi",
+   "giriş bekleme"
+  ]
+ },
+ "degerler": {
+  "Parking Lot": {
+   "Airport": [
+    "havaalanı"
+   ],
+   "Hospital": [
+    "hastane"
+   ],
+   "Mall": [
+    "alışveriş merkezi"
+   ]
+  },
+  "Vehicle Class": {
+   "Car": [
+    "araba"
+   ],
+   "Minibus": [],
+   "Motorcycle": [
+    "motosiklet"
+   ]
+  },
+  "Payment Method": {
+   "Card": [],
+   "Cash": [
+    "nakit"
+   ],
+   "Subscription": [
+    "abonelik"
+   ]
+  }
+ },
+ "duzeltildi": false
+}

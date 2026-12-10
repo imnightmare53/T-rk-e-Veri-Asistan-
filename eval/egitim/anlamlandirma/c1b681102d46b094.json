@@ -1,0 +1,113 @@
+{
+ "anahtar": "c1b681102d46b094",
+ "sutun_adlari": [
+  "cst_scr",
+  "shp_id",
+  "dlv_fee",
+  "svc_type",
+  "wt",
+  "shp_dt",
+  "prcl_type",
+  "reg",
+  "trn_d",
+  "dst"
+ ],
+ "model": "gemma-4-E4B-it-Q4_K_M.gguf",
+ "tarih": "2026-12-10",
+ "sutunlar": {
+  "cst_scr": [
+   "müşteri puanı",
+   "puan",
+   "müşteri değerlendirmesi"
+  ],
+  "shp_id": [
+   "gönderi kimliği",
+   "gönderi no",
+   "kargo id"
+  ],
+  "dlv_fee": [
+   "teslimat ücreti",
+   "teslimat bedeli",
+   "nakliye ücreti"
+  ],
+  "svc_type": [
+   "hizmet türü",
+   "servis tipi",
+   "hizmet"
+  ],
+  "wt": [
+   "ağırlık",
+   "kilo",
+   "tartı"
+  ],
+  "shp_dt": [
+   "gönderi tarihi",
+   "sevkiyat tarihi"
+  ],
+  "prcl_type": [
+   "paket tipi",
+   "ambalaj türü",
+   "paket"
+  ],
+  "reg": [
+   "bölge",
+   "alan",
+   "regiyon"
+  ],
+  "trn_d": [
+   "trn değeri",
+   "trn",
+   "trn sayısı"
+  ],
+  "dst": [
+   "dst değeri",
+   "dst sayısı"
+  ]
+ },
+ "degerler": {
+  "svc_type": {
+   "Express": [
+    "hızlı"
+   ],
+   "Same Day": [
+    "aynı gün",
+    "günlük"
+   ],
+   "Standard": [
+    "normal"
+   ]
+  },
+  "prcl_type": {
+   "Box": [
+    "kutu",
+    "kutu tipi"
+   ],
+   "Envelope": [
+    "zarf"
+   ],
+   "Pallet": [
+    "palet",
+    "palet tipi"
+   ]
+  },
+  "reg": {
+   "East": [
+    "doğu",
+    "doğu bölgesi"
+   ],
+   "North": [
+    "kuzey",
+    "kuzey bölgesi"
+   ],
+   "South": [
+    "güney",
+    "güney bölgesi"
+   ],
+   "West": [
+    "batı",
+    "batı bölgesi"
+   ]
+  }
+ },
+ "duzeltildi": false
+}

@@ -1,0 +1,63 @@
+{
+ "anahtar": "4d8271a3fdb32410",
+ "sutun_adlari": [
+  "Bölge",
+  "Kovan Sıcaklığı",
+  "İlaç Kullanımı (ml)",
+  "Koloni Gücü",
+  "Kovan Tipi",
+  "Bal Üretimi (kg)",
+  "Çerçeve Sayısı",
+  "Kontrol Tarihi"
+ ],
+ "model": "gemma-4-E4B-it-Q4_K_M.gguf",
+ "tarih": "2026-12-10",
+ "sutunlar": {
+  "Bölge": [
+   "yer",
+   "il"
+  ],
+  "Kovan Sıcaklığı": [
+   "sıcaklık",
+   "iç sıcaklık"
+  ],
+  "İlaç Kullanımı (ml)": [
+   "ilaç kullanımı",
+   "ilaç miktarı",
+   "ml"
+  ],
+  "Koloni Gücü": [
+   "güç",
+   "koloni sayısı"
+  ],
+  "Kovan Tipi": [
+   "tip",
+   "kovan modeli"
+  ],
+  "Bal Üretimi (kg)": [
+   "bal üretimi",
+   "üretim",
+   "kg"
+  ],
+  "Çerçeve Sayısı": [
+   "çerçeve",
+   "adet"
+  ],
+  "Kontrol Tarihi": [
+   "kayıt tarihi"
+  ]
+ },
+ "degerler": {
+  "Bölge": {
+   "Erzurum": [],
+   "Muğla": [],
+   "Ordu": []
+  },
+  "Kovan Tipi": {
+   "Dadant": [],
+   "Langstroth": [],
+   "Yerli": []
+  }
+ },
+ "duzeltildi": false
+}

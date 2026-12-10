@@ -1,0 +1,107 @@
+{
+ "anahtar": "99a925329d2fa8e6",
+ "sutun_adlari": [
+  "URETIM_HATTI",
+  "URETIM_TARIHI",
+  "URUN_TIPI",
+  "HATALI_ADET",
+  "KALITE_PUANI",
+  "PARTI_NO",
+  "URETIM_SURESI_DK",
+  "ORTAM_SICAKLIGI",
+  "URETILEN_ADET",
+  "ENERJI_KWH",
+  "VARDIYA"
+ ],
+ "model": "gemma-4-E4B-it-Q4_K_M.gguf",
+ "tarih": "2026-12-10",
+ "sutunlar": {
+  "URETIM_HATTI": [
+   "hat",
+   "üretim çizgisi"
+  ],
+  "URETIM_TARIHI": [
+   "üretim zamanı"
+  ],
+  "URUN_TIPI": [
+   "ürün",
+   "parça türü"
+  ],
+  "HATALI_ADET": [
+   "hata sayısı",
+   "kusurlu miktar"
+  ],
+  "KALITE_PUANI": [
+   "puan",
+   "kalite değeri"
+  ],
+  "PARTI_NO": [
+   "parti numarası",
+   "parti kodu",
+   "seri no"
+  ],
+  "URETIM_SURESI_DK": [
+   "üretim süresi",
+   "dakika"
+  ],
+  "ORTAM_SICAKLIGI": [
+   "sıcaklık",
+   "hava sıcaklığı"
+  ],
+  "URETILEN_ADET": [
+   "adet",
+   "üretim miktarı"
+  ],
+  "ENERJI_KWH": [
+   "enerji tüketimi",
+   "kwh",
+   "enerji miktarı"
+  ],
+  "VARDIYA": [
+   "çalışma zamanı",
+   "vardiya tipi"
+  ]
+ },
+ "degerler": {
+  "URETIM_HATTI": {
+   "Line A": [
+    "hat a"
+   ],
+   "Line B": [
+    "hat b"
+   ],
+   "Line C": [
+    "hat c"
+   ]
+  },
+  "URUN_TIPI": {
+   "Bolt": [
+    "cıvata"
+   ],
+   "Nut": [
+    "somun"
+   ],
+   "Screw": [
+    "vida"
+   ],
+   "Washer": [
+    "pul"
+   ]
+  },
+  "VARDIYA": {
+   "Evening": [
+    "akşam",
+    "akşam vardiyası"
+   ],
+   "Morning": [
+    "sabah",
+    "sabah vardiyası"
+   ],
+   "Night": [
+    "gece",
+    "gece vardiyası"
+   ]
+  }
+ },
+ "duzeltildi": false
+}

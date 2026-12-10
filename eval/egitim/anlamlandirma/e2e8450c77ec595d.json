@@ -1,0 +1,74 @@
+{
+ "anahtar": "e2e8450c77ec595d",
+ "sutun_adlari": [
+  "strength",
+  "chk_dt",
+  "frm_cov",
+  "brd",
+  "bee_cnt",
+  "int_tmp",
+  "hny_hrv",
+  "area"
+ ],
+ "model": "gemma-4-E4B-it-Q4_K_M.gguf",
+ "tarih": "2026-12-10",
+ "sutunlar": {
+  "strength": [
+   "güç",
+   "kuvvet",
+   "dayanıklılık"
+  ],
+  "chk_dt": [
+   "kontrol tarihi",
+   "kayıt tarihi"
+  ],
+  "frm_cov": [
+   "form kaplama",
+   "kaplama oranı",
+   "form yüzdesi"
+  ],
+  "brd": [
+   "ırk",
+   "bölge",
+   "etnik köken"
+  ],
+  "bee_cnt": [
+   "arı sayısı",
+   "arı adedi"
+  ],
+  "int_tmp": [
+   "iç sıcaklık",
+   "sıcaklık",
+   "iç ısı"
+  ],
+  "hny_hrv": [
+   "kalp hızı değişkenliği",
+   "hrv",
+   "kalp sağlığı"
+  ],
+  "area": [
+   "alan",
+   "il",
+   "bölge adı"
+  ]
+ },
+ "degerler": {
+  "brd": {
+   "Anatolian": [
+    "anatolyalı"
+   ],
+   "Carniolan": [
+    "karniyalı"
+   ],
+   "Caucasian": [
+    "kafkas"
+   ]
+  },
+  "area": {
+   "Erzurum": [],
+   "Mugla": [],
+   "Ordu": []
+  }
+ },
+ "duzeltildi": false
+}

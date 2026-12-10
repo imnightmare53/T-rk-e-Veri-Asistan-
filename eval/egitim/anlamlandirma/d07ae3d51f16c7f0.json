@@ -1,0 +1,71 @@
+{
+ "anahtar": "d07ae3d51f16c7f0",
+ "sutun_adlari": [
+  "Durum",
+  "Görev Kodu",
+  "Harcanan Süre (saat)",
+  "Ekip",
+  "Bulunan Hata",
+  "Öncelik",
+  "Açılış Tarihi",
+  "Tahmini Süre (saat)",
+  "Yorum Sayısı"
+ ],
+ "model": "gemma-4-E4B-it-Q4_K_M.gguf",
+ "tarih": "2026-12-10",
+ "sutunlar": {
+  "Durum": [
+   "hal",
+   "statü"
+  ],
+  "Görev Kodu": [
+   "kod",
+   "iş kodu"
+  ],
+  "Harcanan Süre (saat)": [
+   "harcanan süre"
+  ],
+  "Ekip": [
+   "grup",
+   "bölüm"
+  ],
+  "Bulunan Hata": [
+   "hata sayısı",
+   "hata"
+  ],
+  "Öncelik": [
+   "önem",
+   "priorite"
+  ],
+  "Açılış Tarihi": [
+   "başlangıç tarihi"
+  ],
+  "Tahmini Süre (saat)": [
+   "tahmini süre",
+   "beklenen süre"
+  ],
+  "Yorum Sayısı": [
+   "yorum",
+   "yorumlar"
+  ]
+ },
+ "degerler": {
+  "Durum": {
+   "Açık": [],
+   "Devam Ediyor": [],
+   "Kapandı": []
+  },
+  "Ekip": {
+   "Altyapı": [],
+   "Mobil": [],
+   "Web": []
+  },
+  "Öncelik": {
+   "Düşük": [],
+   "Kritik": [],
+   "Orta": [],
+   "Yüksek": []
+  }
+ },
+ "duzeltildi": false
+}

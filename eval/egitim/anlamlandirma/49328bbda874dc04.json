@@ -1,0 +1,79 @@
+{
+ "anahtar": "49328bbda874dc04",
+ "sutun_adlari": [
+  "Arrival Date",
+  "Wait Time (min)",
+  "Deck",
+  "Vehicle Type",
+  "Payment",
+  "Ticket No",
+  "Occupancy Rate",
+  "Fee (TRY)"
+ ],
+ "model": "gemma-4-E4B-it-Q4_K_M.gguf",
+ "tarih": "2026-12-10",
+ "sutunlar": {
+  "Arrival Date": [
+   "varış tarihi",
+   "geliş tarihi"
+  ],
+  "Wait Time (min)": [
+   "bekleme süresi",
+   "bekleme zamanı",
+   "bekleme"
+  ],
+  "Deck": [
+   "kat",
+   "güverte",
+   "kat numarası"
+  ],
+  "Vehicle Type": [
+   "araç tipi",
+   "taşıt türü",
+   "araç"
+  ],
+  "Payment": [
+   "ödeme şekli",
+   "ödeme türü",
+   "ödeme"
+  ],
+  "Ticket No": [
+   "bilet numarası",
+   "bilet no",
+   "numara"
+  ],
+  "Occupancy Rate": [
+   "doluluk oranı",
+   "kullanım oranı"
+  ],
+  "Fee (TRY)": [
+   "ücret",
+   "fiyat",
+   "tutar"
+  ]
+ },
+ "degerler": {
+  "Vehicle Type": {
+   "Car": [
+    "araba",
+    "otomobil"
+   ],
+   "Minibus": [],
+   "Motorcycle": [
+    "motosiklet"
+   ]
+  },
+  "Payment": {
+   "Card": [
+    "kredi kartı"
+   ],
+   "Cash": [
+    "nakit"
+   ],
+   "Subscription": [
+    "abonelik"
+   ]
+  }
+ },
+ "duzeltildi": false
+}

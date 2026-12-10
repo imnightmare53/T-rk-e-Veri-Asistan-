@@ -1,0 +1,91 @@
+{
+ "anahtar": "12c7f89a4d8c91b5",
+ "sutun_adlari": [
+  "Building Age",
+  "Sale Price",
+  "Ad Date",
+  "Bedrooms",
+  "Heating Type",
+  "Listing Code",
+  "Town",
+  "Views",
+  "HOA Fee",
+  "Floor Area"
+ ],
+ "model": "gemma-4-E4B-it-Q4_K_M.gguf",
+ "tarih": "2026-12-10",
+ "sutunlar": {
+  "Building Age": [
+   "bina yaşı",
+   "yapı yaşı",
+   "yaş"
+  ],
+  "Sale Price": [
+   "satış fiyatı",
+   "fiyat",
+   "satış bedeli"
+  ],
+  "Ad Date": [
+   "ilan tarihi",
+   "ilanlanma tarihi"
+  ],
+  "Bedrooms": [
+   "yatak odası",
+   "oda sayısı",
+   "oda"
+  ],
+  "Heating Type": [
+   "ısıtma tipi",
+   "ısıtma türü",
+   "ısıtma"
+  ],
+  "Listing Code": [
+   "ilan kodu",
+   "kod",
+   "listeleme kodu"
+  ],
+  "Town": [
+   "şehir",
+   "il",
+   "kasaba"
+  ],
+  "Views": [
+   "görüntülenme",
+   "görünüm sayısı",
+   "izlenme"
+  ],
+  "HOA Fee": [
+   "site aidatı",
+   "aidat",
+   "yönetim ücreti"
+  ],
+  "Floor Area": [
+   "kat alanı",
+   "alan",
+   "brüt alan"
+  ]
+ },
+ "degerler": {
+  "Heating Type": {
+   "Central": [
+    "merkezi",
+    "merkezi ısıtma"
+   ],
+   "Combi Boiler": [
+    "kombili kazan",
+    "kombi"
+   ],
+   "Underfloor": [
+    "yerden ısıtma",
+    "alt ısıtma"
+   ]
+  },
+  "Town": {
+   "Ankara": [],
+   "Bursa": [],
+   "Istanbul": [],
+   "Izmir": []
+  }
+ },
+ "duzeltildi": false
+}

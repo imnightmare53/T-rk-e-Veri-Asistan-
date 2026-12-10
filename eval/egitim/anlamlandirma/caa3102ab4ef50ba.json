@@ -1,0 +1,85 @@
+{
+ "anahtar": "caa3102ab4ef50ba",
+ "sutun_adlari": [
+  "spc",
+  "trp_h",
+  "crw",
+  "hbr",
+  "kg_prc",
+  "lnd_kg",
+  "gear",
+  "sea_st",
+  "trp_dt"
+ ],
+ "model": "gemma-4-E4B-it-Q4_K_M.gguf",
+ "tarih": "2026-12-10",
+ "sutunlar": {
+  "spc": [
+   "balık türü",
+   "tür",
+   "balık"
+  ],
+  "trp_h": [
+   "toplam ağırlık",
+   "tutar"
+  ],
+  "crw": [
+   "adet",
+   "miktar"
+  ],
+  "hbr": [
+   "il",
+   "şehir",
+   "yer"
+  ],
+  "kg_prc": [
+   "kilogram fiyatı",
+   "birim fiyat",
+   "fiyat"
+  ],
+  "lnd_kg": [
+   "toplam kilogram",
+   "kg miktarı"
+  ],
+  "gear": [
+   "ağ türü",
+   "kullanılan ekipman",
+   "balıkçılık yöntemi"
+  ],
+  "sea_st": [
+   "deniz durumu",
+   "deniz hali",
+   "deniz seviyesi"
+  ],
+  "trp_dt": [
+   "kayıt tarihi",
+   "işlem tarihi"
+  ]
+ },
+ "degerler": {
+  "spc": {
+   "Anchovy": [
+    "hamsi"
+   ],
+   "Bonito": [],
+   "Horse Mackerel": [
+    "kırlangıç"
+   ]
+  },
+  "hbr": {
+   "Canakkale": [],
+   "Sinop": [],
+   "Trabzon": []
+  },
+  "gear": {
+   "Gillnet": [
+    "file"
+   ],
+   "Purse Seine": [
+    "kese ağ"
+   ],
+   "Trawl": []
+  }
+ },
+ "duzeltildi": false
+}

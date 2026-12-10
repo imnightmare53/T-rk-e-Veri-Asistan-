@@ -1,0 +1,67 @@
+{
+ "anahtar": "31482f07609a1d4c",
+ "sutun_adlari": [
+  "paket_tipi",
+  "teslim_suresi_gun",
+  "kargo_ucreti",
+  "gonderi_no",
+  "bolge",
+  "gonderim_tarihi",
+  "agirlik_kg",
+  "mesafe_km"
+ ],
+ "model": "gemma-4-E4B-it-Q4_K_M.gguf",
+ "tarih": "2026-12-10",
+ "sutunlar": {
+  "paket_tipi": [
+   "koli tipi",
+   "paket"
+  ],
+  "teslim_suresi_gun": [
+   "teslim süresi",
+   "gün sayısı",
+   "teslimat süresi"
+  ],
+  "kargo_ucreti": [
+   "nakliye maliyeti",
+   "ücret"
+  ],
+  "gonderi_no": [
+   "gönderi numarası",
+   "takip no",
+   "sevkiyat no"
+  ],
+  "bolge": [
+   "alan",
+   "coğrafi bölge"
+  ],
+  "gonderim_tarihi": [
+   "sevkiyat tarihi",
+   "yollanma tarihi"
+  ],
+  "agirlik_kg": [
+   "ağırlık",
+   "kilo",
+   "kg"
+  ],
+  "mesafe_km": [
+   "mesafe",
+   "kilometre",
+   "uzaklık"
+  ]
+ },
+ "degerler": {
+  "paket_tipi": {
+   "Koli": [],
+   "Palet": [],
+   "Zarf": []
+  },
+  "bolge": {
+   "Batı": [],
+   "Doğu": [],
+   "Güney": [],
+   "Kuzey": []
+  }
+ },
+ "duzeltildi": false
+}

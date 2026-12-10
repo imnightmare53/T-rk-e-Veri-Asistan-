@@ -1,0 +1,100 @@
+{
+ "anahtar": "c4166b36e26c3c96",
+ "sutun_adlari": [
+  "crop_tp",
+  "hrv_dt",
+  "fld_id",
+  "irr_mth",
+  "wtr_m3",
+  "fert_use",
+  "soil_q",
+  "hrv_t",
+  "prv",
+  "pl_area"
+ ],
+ "model": "gemma-4-E4B-it-Q4_K_M.gguf",
+ "tarih": "2026-12-10",
+ "sutunlar": {
+  "crop_tp": [
+   "ürün türü",
+   "bitki",
+   "ekin"
+  ],
+  "hrv_dt": [
+   "kayıt tarihi"
+  ],
+  "fld_id": [
+   "alan kimliği",
+   "tarla kodu",
+   "alan no"
+  ],
+  "irr_mth": [
+   "sulama yöntemi",
+   "sulama tipi",
+   "sulama"
+  ],
+  "wtr_m3": [
+   "su miktarı",
+   "su hacmi"
+  ],
+  "fert_use": [
+   "gübre kullanımı",
+   "gübre miktarı",
+   "gübre"
+  ],
+  "soil_q": [
+   "toprak kalitesi",
+   "toprak durumu",
+   "toprak"
+  ],
+  "hrv_t": [
+   "hrv değeri",
+   "hrv",
+   "değer"
+  ],
+  "prv": [
+   "il",
+   "şehir",
+   "yer"
+  ],
+  "pl_area": [
+   "alan",
+   "yüzölçümü",
+   "metrekare alanı"
+  ]
+ },
+ "degerler": {
+  "crop_tp": {
+   "Corn": [
+    "mısır"
+   ],
+   "Cotton": [
+    "pamuk"
+   ],
+   "Sunflower": [
+    "ayçiçeği"
+   ],
+   "Wheat": [
+    "buğday"
+   ]
+  },
+  "irr_mth": {
+   "Drip": [
+    "damla"
+   ],
+   "Flood": [
+    "sel"
+   ],
+   "No Irrigation": [
+    "sulama yok"
+   ]
+  },
+  "prv": {
+   "Adana": [],
+   "Edirne": [],
+   "Konya": [],
+   "Sanliurfa": []
+  }
+ },
+ "duzeltildi": false
+}

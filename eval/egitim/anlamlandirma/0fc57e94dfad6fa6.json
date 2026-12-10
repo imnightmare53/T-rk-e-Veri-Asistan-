@@ -1,0 +1,77 @@
+{
+ "anahtar": "0fc57e94dfad6fa6",
+ "sutun_adlari": [
+  "prc",
+  "dues",
+  "area",
+  "bdrms",
+  "lst_dt",
+  "pg_vws",
+  "dwl_tp",
+  "city_nm",
+  "bld_age"
+ ],
+ "model": "gemma-4-E4B-it-Q4_K_M.gguf",
+ "tarih": "2026-12-10",
+ "sutunlar": {
+  "prc": [
+   "fiyat",
+   "fiyatı",
+   "fiyatlandırma"
+  ],
+  "dues": [
+   "aidat",
+   "ödenek",
+   "aylık ücret"
+  ],
+  "area": [
+   "alan",
+   "metrekare",
+   "brüt alan"
+  ],
+  "bdrms": [
+   "oda sayısı",
+   "oda",
+   "yatak odası"
+  ],
+  "lst_dt": [
+   "listeleme tarihi",
+   "ilan tarihi"
+  ],
+  "pg_vws": [
+   "sayfa görüntüleme",
+   "görüntülenme sayısı",
+   "görünüm"
+  ],
+  "dwl_tp": [
+   "tip",
+   "konut tipi",
+   "yapı türü"
+  ],
+  "city_nm": [
+   "şehir adı",
+   "şehir",
+   "il"
+  ],
+  "bld_age": [
+   "yaş",
+   "büyüme yaşı",
+   "yaş bilgisi"
+  ]
+ },
+ "degerler": {
+  "dwl_tp": {
+   "Daire": [],
+   "Müstakil": [],
+   "Rezidans": [],
+   "Villa": []
+  },
+  "city_nm": {
+   "Ankara": [],
+   "Bursa": [],
+   "İstanbul": [],
+   "İzmir": []
+  }
+ },
+ "duzeltildi": false
+}

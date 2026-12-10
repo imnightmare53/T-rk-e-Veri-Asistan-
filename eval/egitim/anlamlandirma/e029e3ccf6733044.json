@@ -1,0 +1,97 @@
+{
+ "anahtar": "e029e3ccf6733044",
+ "sutun_adlari": [
+  "Applicant Age",
+  "Tenor (months)",
+  "Risk Score",
+  "Monthly Income",
+  "Credit Type",
+  "Channel",
+  "Application Date",
+  "Status",
+  "Amount Requested"
+ ],
+ "model": "gemma-4-E4B-it-Q4_K_M.gguf",
+ "tarih": "2026-12-10",
+ "sutunlar": {
+  "Applicant Age": [
+   "başvuru sahibi yaşı",
+   "yaş"
+  ],
+  "Tenor (months)": [
+   "vade süresi",
+   "ay sayısı"
+  ],
+  "Risk Score": [
+   "risk puanı",
+   "risk skoru"
+  ],
+  "Monthly Income": [
+   "aylık gelir",
+   "gelir"
+  ],
+  "Credit Type": [
+   "kredi türü",
+   "kredi tipi"
+  ],
+  "Channel": [
+   "kanal",
+   "iletişim yolu"
+  ],
+  "Application Date": [
+   "başvuru tarihi"
+  ],
+  "Status": [
+   "durum",
+   "başvuru durumu"
+  ],
+  "Amount Requested": [
+   "talep edilen miktar",
+   "istenen tutar",
+   "miktar"
+  ]
+ },
+ "degerler": {
+  "Credit Type": {
+   "Auto": [
+    "otomobil",
+    "araç"
+   ],
+   "Mortgage": [
+    "ipotek",
+    "konut kredisi"
+   ],
+   "Personal": [
+    "kişisel",
+    "şahsi"
+   ]
+  },
+  "Channel": {
+   "Branch": [
+    "şube",
+    "dal"
+   ],
+   "Mobile": [
+    "mobil",
+    "telefon"
+   ],
+   "Web": [
+    "internet"
+   ]
+  },
+  "Status": {
+   "Approved": [
+    "onaylandı",
+    "kabul edildi"
+   ],
+   "Pending": [
+    "beklemede",
+    "süreci devam ediyor"
+   ],
+   "Rejected": [
+    "reddedildi"
+   ]
+  }
+ },
+ "duzeltildi": false
+}

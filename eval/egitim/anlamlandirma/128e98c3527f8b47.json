@@ -1,0 +1,66 @@
+{
+ "anahtar": "128e98c3527f8b47",
+ "sutun_adlari": [
+  "sayfa_sayisi",
+  "dil",
+  "odunc_sayisi",
+  "kayit_tarihi",
+  "okur_puani",
+  "tur",
+  "fiyat",
+  "sube"
+ ],
+ "model": "gemma-4-E4B-it-Q4_K_M.gguf",
+ "tarih": "2026-12-10",
+ "sutunlar": {
+  "sayfa_sayisi": [
+   "sayfa",
+   "sayfa adedi"
+  ],
+  "dil": [
+   "dil adı"
+  ],
+  "odunc_sayisi": [
+   "ödünç adedi",
+   "ödünç"
+  ],
+  "kayit_tarihi": [
+   "kayıt zamanı"
+  ],
+  "okur_puani": [
+   "puan",
+   "okuma puanı"
+  ],
+  "tur": [
+   "kategori",
+   "kitap türü"
+  ],
+  "fiyat": [
+   "satış fiyatı",
+   "bedel"
+  ],
+  "sube": [
+   "dal",
+   "şube adı"
+  ]
+ },
+ "degerler": {
+  "dil": {
+   "Almanca": [],
+   "Türkçe": [],
+   "İngilizce": []
+  },
+  "tur": {
+   "Bilim": [],
+   "Roman": [],
+   "Çocuk": [],
+   "Şiir": []
+  },
+  "sube": {
+   "Kadıköy": [],
+   "Merkez": [],
+   "Çankaya": []
+  }
+ },
+ "duzeltildi": false
+}

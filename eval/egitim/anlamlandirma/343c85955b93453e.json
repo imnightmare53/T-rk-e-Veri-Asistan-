@@ -1,0 +1,107 @@
+{
+ "anahtar": "343c85955b93453e",
+ "sutun_adlari": [
+  "Ad Date",
+  "Home Type",
+  "Floor Area",
+  "Location",
+  "Building Age",
+  "Listing ID",
+  "Page Views",
+  "Heating Type",
+  "Sale Price",
+  "Maintenance Fee"
+ ],
+ "model": "gemma-4-E4B-it-Q4_K_M.gguf",
+ "tarih": "2026-12-10",
+ "sutunlar": {
+  "Ad Date": [
+   "kayıt tarihi",
+   "işlem tarihi"
+  ],
+  "Home Type": [
+   "konut tipi",
+   "ev türü"
+  ],
+  "Floor Area": [
+   "kat alanı",
+   "brüt metrekare",
+   "alan"
+  ],
+  "Location": [
+   "konum",
+   "il",
+   "yer"
+  ],
+  "Building Age": [
+   "bina yaşı",
+   "yapı yaşı",
+   "yaş"
+  ],
+  "Listing ID": [
+   "ilan kimliği",
+   "ilan kodu",
+   "kayıt numarası"
+  ],
+  "Page Views": [
+   "sayfa görüntüleme",
+   "görünüm sayısı",
+   "tıklama"
+  ],
+  "Heating Type": [
+   "ısıtma tipi",
+   "ısıtma sistemi",
+   "ısıtma"
+  ],
+  "Sale Price": [
+   "satış fiyatı",
+   "fiyat",
+   "satış bedeli"
+  ],
+  "Maintenance Fee": [
+   "bakım ücreti",
+   "idame ücreti",
+   "bakım bedeli"
+  ]
+ },
+ "degerler": {
+  "Home Type": {
+   "Apartment": [
+    "daire",
+    "apartman"
+   ],
+   "Detached": [
+    "müstakil",
+    "bağımsız"
+   ],
+   "Residence": [
+    "konut",
+    "ikametgah"
+   ],
+   "Villa": [
+    "lüks ev"
+   ]
+  },
+  "Location": {
+   "Ankara": [],
+   "Bursa": [],
+   "Istanbul": [],
+   "Izmir": []
+  },
+  "Heating Type": {
+   "Central": [
+    "merkezi",
+    "merkezi ısıtma"
+   ],
+   "Combi Boiler": [
+    "kombili",
+    "kombi"
+   ],
+   "Underfloor": [
+    "yerden",
+    "yer altı"
+   ]
+  }
+ },
+ "duzeltildi": false
+}
