@@ -401,8 +401,32 @@ def calistir_asamasi(ornekler: list[Ornek], kayit_yolu: Path, bugun: date, lora:
     print(f"model: {m.yeni} yeni cevap, kayıtta toplam {len(m.kayit)}", file=sys.stderr)
 
 
+def kapsam_bolumu(ornekler: list[Ornek], s: dict[str, list[Sonuc]], c, setler: list[str] | None) -> list[str]:
+    """Sözlük kapsamına göre (karar 2026-12-10, eval/egitim/kapsam.py): hedef sütunların kavramı kavram üretecinin
+    sözlüğünde var mı. Her komut dosyası (set) ayrı verilir; yalnız sayılar yazılır."""
+    from eval.egitim.kapsam import kapsam
+    def karsilik(v):
+        a = c.planlayici(v).anlamlandirma
+        return a.sutunlar if a else None
+    k = [kapsam(x.beklenen.to_dict() if x.beklenen else None, karsilik(x.veri)) for x in ornekler]
+    setler = setler or ["tümü"] * len(ornekler)
+    satirlar = ["yalnız model (zengin girdi)", "**kademeli (ana)**"]
+    cikti = ["## Sözlük kapsamına göre (eval/egitim/kapsam.py; hedef sütunların kavramı eğitim sözlüğünde var mı)", "",
+             "Eşleşme yüzey biçimiyle: aynı kelime farklı konuda da eşleşir (ör. okul tablosundaki \"branch\").", ""]
+    for ad in dict.fromkeys(setler):
+        for sinif_ in ("var", "kısmen", "yok", "hedef sütun yok"):
+            idx = [i for i in range(len(ornekler)) if setler[i] == ad and k[i] == sinif_]
+            if not idx:
+                continue
+            alt = [ornekler[i] for i in idx]
+            cikti += [f"### {ad} · {sinif_} ({len(idx)} komut)",
+                      satir_tablosu({r: metrikler(alt, [s[r][i] for i in idx]) for r in satirlar}), ""]
+    return cikti
+
+
 def hesapla(ornekler: list[Ornek], kayit: dict, bugun: date,
-            diller: dict[str, str] | None = None, lora: bool = False) -> tuple[str, list[dict]]:
+            diller: dict[str, str] | None = None, lora: bool = False,
+            setler: list[str] | None = None) -> tuple[str, list[dict]]:
     m = SayanModel(kayit, lora)
     o = Olcum(ornekler, m, bugun)
     DEGERLENDIRICI.tablo_al = lambda v: o.calistirici().planlayici(v).profil.df
@@ -443,6 +467,7 @@ def hesapla(ornekler: list[Ornek], kayit: dict, bugun: date,
         alt = [ornekler[i] for i in idx]
         bas += [f"## Veri diline göre: {d} ({len({x.veri for x in alt})} veri, {len(alt)} komut)",
                 satir_tablosu({k: metrikler(alt, [v[i] for i in idx]) for k, v in s.items()}), ""]
+    bas += kapsam_bolumu(ornekler, s, c, setler)
     bas += [
            "## Kademeli: denetimler (birikimli)", satir_tablosu({k: metrikler(ornekler, v) for k, v in denetim.items()}),
            "", "## Anlam modeli açık (önceden ilan edilmiş ablasyon)",
@@ -507,6 +532,7 @@ def main(argv: list[str] | None = None) -> int:
     bugun = a.bugun or (date.fromisoformat(kayitli_gun.read_text().strip()) if kayitli_gun.exists() else date.today())
     kayitli_gun.write_text(bugun.isoformat(), encoding="utf-8")
     ornekler = [o for d in a.dosyalar for o in ornekleri_oku(d)]
+    setler = [d.stem for d in a.dosyalar for _ in ornekleri_oku(d)]
     kayit_yolu = a.klasor / "model_kaydi.jsonl"
     istem_dosyasi = a.klasor / "istem.txt"             # kısa (LoRA) | uzun; yoksa uzun (eski kayıtlar)
     kayitli_istem = istem_dosyasi.read_text().strip() if istem_dosyasi.exists() else None
@@ -524,7 +550,7 @@ def main(argv: list[str] | None = None) -> int:
     dil_yolu = a.dosyalar[0].with_name(a.dosyalar[0].stem + "_dil.json")   # {"veri": "Türkçe sütunlu" | ...}
     if dil_yolu.exists():
         diller |= json.loads(dil_yolu.read_text(encoding="utf-8"))
-    metin, komutlar = hesapla(ornekler, kaydi_oku(kayit_yolu), bugun, diller, kayitli_istem == "kisa")
+    metin, komutlar = hesapla(ornekler, kaydi_oku(kayit_yolu), bugun, diller, kayitli_istem == "kisa", setler)
     (a.klasor / "ozet.md").write_text(metin + "\n", encoding="utf-8")
     with (a.klasor / "komutlar.jsonl").open("w", encoding="utf-8") as f:
         for k in komutlar:
