@@ -79,3 +79,46 @@ def test_b_ipucusuz_grup_adli_olcek_grup_kalir():
 def test_b_karsilastirmada_olcek_olcu_olur():
     p = _pl(_saglik()).planla("stres seviyesi 6'dan büyük olanların ortalama uyku süresi").plan
     assert p is not None and any(f.sutun == "Stres Seviyesi" and f.op == ">" for f in p.filtreler)
+
+
+# --- C: kalıplar ----------------------------------------------------------------
+def test_c_tek_satir_en_yuksek_olan_kisi():
+    p = _pl(_saglik()).planla("uyku süresi en yüksek olan kişinin mesleğini göster").plan
+    assert p is not None and p.islem is Islem.LISTE and p.olcu == "Uyku Süresi" and p.boyut is None
+    assert p.siralama is not None and p.siralama.yon == "azalan" and p.siralama.n == 1
+
+
+def test_c_tek_satirda_esit_satirlarin_hepsi_gosterilir():
+    from data.executor import calistir
+    df = _saglik()
+    p = _pl(df).planla("stres seviyesi en yüksek olan kişiyi listele").plan
+    assert p is not None and p.islem is Islem.LISTE and p.olcu == "Stres Seviyesi"
+    tablo = calistir(df, p).tablo
+    assert len(tablo) == int((df["Stres Seviyesi"] == df["Stres Seviyesi"].max()).sum()) > 1
+
+
+def test_c_nesne_kategori_sutunuysa_tek_satir_tetiklenmez():
+    pl = _pl(_ogrenciler())
+    p = pl.planla("ortalama notu en yüksek olan bölüm").plan
+    assert p is not None and p.islem is not Islem.LISTE and p.boyut == "Bölüm"
+    p = pl.planla("hangi bölüm en yüksek ortalama nota sahip").plan
+    assert p is not None and p.islem is not Islem.LISTE and p.boyut == "Bölüm"
+
+
+def test_c_acik_gruplamada_tek_satir_tetiklenmez():
+    p = _pl(_saglik()).planla("her mesleğin ortalama uyku süresini hesapla ve en düşük olanı göster").plan
+    assert p is not None and p.boyut == "Meslek"
+
+
+def test_c_grup_karsilastirma():
+    pl = _pl(_saglik())
+    for komut in ("doktorlar ile mühendislerin ortalama uyku süresini karşılaştır",
+                  "doktorları ve hemşireleri uyku süresi bakımından kıyasla"):
+        p = pl.planla(komut).plan
+        assert p is not None and p.boyut == "Meslek" and p.olcu == "Uyku Süresi", komut
+        assert any(f.sutun == "Meslek" and f.op == "in" and len(f.deger) == 2 for f in p.filtreler)
+
+
+def test_c_kategorik_sayisal_iliski_gruplu_ortalama():
+    p = _pl(_ogrenciler()).planla("devam ile bölüm arasındaki korelasyon").plan
+    assert p is not None and p.islem is Islem.ORTALAMA and p.olcu == "Devam" and p.boyut == "Bölüm"

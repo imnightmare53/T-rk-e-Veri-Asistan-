@@ -642,6 +642,7 @@ class _Kurulum:
         self.uyarilar: list[str] = list(ad_uyarilari or [])
         self.olay: tuple[str, str] | None = None                    # D9: (olay, tarih sütunu)
         self.boyut_secenegi: str | None = None                      # D11: iki kategorik sütunda diğeri
+        self.iliski_grubu: str | None = None                        # D11: kategorik + sayısal ilişkide grup
         self.secenekler: list[tuple[str, AnalizPlani]] = []
         self.gorunumler: list[tuple[str, AnalizPlani]] = []    # soru değil: sonucun altında başka görünüm
         self.varsayilan_islem = False                          # işlem söylenmedi, Karar 1b ile seçildi
@@ -671,9 +672,18 @@ class _Kurulum:
             self.n = replace(self.n, islem=islem, belirsiz=False, alternatifler=[])
             self.varsayilan_islem = True
         boyut, zaman_boyutu = self._boyut(islem, {olcu, olcu2})
+        if boyut is None and self.iliski_grubu and not zaman_boyutu:
+            boyut = self.iliski_grubu                     # "katılım ile geçme arasında korelasyon" (karar 2026-12-10, C)
         satir_hedefi = self._satir_hedefi()
+        tek_satir = None if satir_hedefi else self._tek_satir()
+        if tek_satir is not None:
+            # C (karar 2026-12-10): "en yüksek olan kişinin mesleği", "en uzun olan öğrenci": tek satır (eşitler
+            # dahil, yürütücü _ilk_n_esitlerle); ölçü "en"in solundaki sayısal sütun
+            satir_hedefi, olcu, olcu2 = tek_satir[0], tek_satir[1] or olcu, None
+            islem, boyut = Islem.LISTE, None
+            self.n = replace(self.n, islem=islem, belirsiz=False, alternatifler=[])
         ilk_islem = islem
-        if satir_hedefi and olcu:
+        if satir_hedefi and olcu and tek_satir is None:
             # 1. grup kural B: "tek seferde en çok satılan çay ve hangi şubede": hedef satırın kendisi
             islem, boyut = Islem.LISTE, None
             self.n = replace(self.n, islem=islem, belirsiz=False, alternatifler=[])
@@ -695,6 +705,12 @@ class _Kurulum:
         filtreler = (self._zaman_filtreleri(tarih) + self._deger_filtreleri() + self._karsilastirmalar()
                      + self.ad_filtreleri)
         filtreler += self._olay_filtresi(filtreler, zaman)
+        if boyut is None and zaman is None and tek_satir is None and self._karsilastirma_istendi():
+            # C (karar 2026-12-10): "A ile B'yi karşılaştır / kıyasla": birden çok değerli filtrenin sütunu grup
+            boyut = next((f.sutun for f in filtreler if f.op == "in" and isinstance(f.deger, list)
+                          and len(f.deger) >= 2 and self.pl.roller[f.sutun].ana is not Rol.KIMLIK), None)
+            if boyut and islem is Islem.LISTE:
+                islem = Islem.ORTALAMA if olcu else Islem.SAYIM
         siralama = self.n.siralama
         if satir_hedefi and olcu and (siralama is None or siralama.n is None):
             yon = siralama.yon if siralama else ("artan" if ilk_islem is Islem.MIN else "azalan")
@@ -856,6 +872,33 @@ class _Kurulum:
             return None, en_iyi.sutun
         return en_iyi.sutun, None
 
+    def _karsilastirma_istendi(self) -> bool:
+        return any(ascii_katla(t.kok).startswith(("karsilastir", "kiyas")) for t in self.t)
+
+    def _tek_satir(self) -> tuple[str, str | None] | None:
+        """"en yüksek / en uzun olan [ad]": ad tekil, hiçbir sütuna ya da kimlik sütununa bağlı (satırın kendisi).
+        Ad kategori sütunuysa ("en yüksek olan bölüm") tetiklenmez: o gruplamadır. (ifade, ölçü sütunu)."""
+        sutun = {i: e.sutun for e in self.es for i in range(e.bas, e.bit) if e.deger is None}
+        degerli = {i for e in self.es if e.deger is not None for i in range(e.bas, e.bit)}
+        kimlik = self.pl._kimlik_sutunlari()
+        if any(ascii_katla(x.kok) in ("her", "gore", "bazinda") for x in self.t):
+            return None                                   # açık gruplama: "her meslek grubunun ... en düşük olanı"
+        for j, t in enumerate(self.t):
+            if ascii_katla(t.yuzey).lower() != "olan" or j + 1 >= len(self.t):
+                continue                                  # eksiz "olan" + ad ("olanı görüntüle" değil)
+            en = next((i for i in range(max(0, j - 3), j) if ascii_katla(self.t[i].kok) == "en"), None)
+            ad = self.t[j + 1]
+            if en is None or ad.tur != "kelime" or "cogul" in ad.ek_turleri or j + 1 in degerli:
+                continue
+            if j + 1 in sutun and sutun[j + 1] not in kimlik:
+                return None
+            olcu = next((sutun[i] for i in range(en - 1, max(-1, en - 5), -1) if i in sutun
+                         and sutun[i] not in kimlik and self.pl.roller[sutun[i]].olabilir(Rol.OLCU)), None)
+            if olcu is None:
+                return None
+            return " ".join(x.yuzey for x in self.t[en:j + 2]), olcu
+        return None
+
     def _satir_hedefi(self) -> str | None:
         """'tek seferde', 'tek siparişte', 'tek bir': soru tek tek kayıtlarla ilgili (kural B)."""
         for x, y in zip(self.t, self.t[1:]):
@@ -884,7 +927,12 @@ class _Kurulum:
         birine göre sayım (diğeri seçenek); tek sayısal: dağılım; hiçbiri: sayım."""
         kategorikler = list(dict.fromkeys(r.sutun for r in sorted(self.roller(BOYUT), key=lambda r: r.bas)
                                           if r.sutun not in self.pl.olculer))
+        # C (karar 2026-12-10): rol ipucu almamış ama sütuna bağlanmış kategorik sütun da ("dersi geçme")
+        kategorikler += [e.sutun for e in sorted(self.es, key=lambda e: e.bas)
+                         if e.deger is None and e.sutun not in self.pl.olculer and e.sutun not in kategorikler
+                         and self.pl.roller[e.sutun].ana is not Rol.KIMLIK and self.pl.roller[e.sutun].olabilir(Rol.BOYUT)]
         if olcu and kategorikler:
+            self.iliski_grubu = kategorikler[0]
             self.uyarilar.append(f"İlişki için iki sayısal sütun gerekli; {kategorikler[0]} kategorik bir sütun. "
                                  f"{olcu} ortalamasının {kategorikler[0]} gruplarına göre karşılaştırması gösterildi.")
             return Islem.ORTALAMA, olcu, None

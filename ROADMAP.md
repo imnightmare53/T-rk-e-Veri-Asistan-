@@ -473,6 +473,11 @@ Türkçe açıklama → sonuç tablosu; grafik türü seçiliyor ama çizilmiyor
          İstemde "(sayı, ölçek)" denendi ve geri alındı: temel model okul tablosunda sayım planlarına ek ölçü
          yazdı (145 yeni istemde 35 bozuk cevap); yalnız model 381'de 309 → 293, tur 1'de 26 → 13; kademeli 381
          ilk 353 → 351 (`eval/results/2026-12-10_tur_B_olcek_etiketi_adaptorsuz`). Ölçek yalnız kural tarafında.
+       - C: kural kalıpları. Tek satır ("en yüksek olan kişinin mesleği": liste + n = 1, eşitler dahil; nesne
+         kategori sütunuysa, "olan" ekliyse ya da açık gruplama varsa tetiklenmez), grup karşılaştırma
+         ("karşılaştır / kıyasla" + bir sütunda birden çok değer: o sütun grup), kategorik-sayısal ilişki (rol
+         ipucu almamış kategorik sütun da grup). 381 bozulan 0. Üreteç şablonları ERTELENDİ (yalnız yeni eğitimde
+         gerekir; bu turda eğitim yok).
 5. Dönem sonu: **kilitli küme bir kez açılır** (`kilitli_plan.csv` doldurulmuş olmalı), sonuç rapora girer.
    2. dönem için yeni bir kilitli küme yazılır.
 
