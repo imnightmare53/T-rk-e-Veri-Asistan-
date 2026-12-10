@@ -66,3 +66,25 @@ def test_tek_dolgu_ust_uste_binmez():
     # varsayılan: eski üretecin çıktısı değişmez
     assert bozuk_yaz("Şehirlere göre ortalama gecelik fiyat", random.Random(5)) == \
         bozuk_yaz("Şehirlere göre ortalama gecelik fiyat", random.Random(5), tek_dolgu=False)
+
+
+def test_ayrik_kaliplar_egitimde_yok():
+    """Karar 2026-12-10: kalıpların ~%15'i yalnız doğrulama tablolarında."""
+    s = sozluk_oku()
+    t = Tablo("", "kargo", "", "", {}, [])
+    kayit = {}
+    egitim = Baglam(random.Random(1), s, t, False, kayit)
+    secenekler = [f"kalıp {i}" for i in range(40)]
+    secilen = {egitim.kalip(secenekler) for _ in range(2000)}
+    ayrik = {f"kalıp {k.rsplit(':', 1)[1]}" for k, a in kayit.items() if a}
+    assert 2 <= len(ayrik) <= 12 and not (secilen & ayrik) and not egitim.yeni_kalip
+    dog = Baglam(random.Random(1), s, t, True, kayit)
+    assert {dog.kalip(secenekler) for _ in range(2000)} & ayrik and dog.yeni_kalip
+    assert egitim.kalip(["tek"]) == "tek"                      # her listede en az bir ayrık olmayan
+
+
+def test_ad_secenekleri():
+    for a in sozluk_oku().values():
+        for kv in a["kavramlar"].values():
+            assert isinstance(kv["ad"]["en"], list) and len(kv["ad"]["en"]) == 3
+            assert isinstance(kv["ad"]["kisa"], list) and len(kv["ad"]["kisa"]) == 3
