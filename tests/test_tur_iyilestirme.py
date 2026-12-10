@@ -122,3 +122,52 @@ def test_c_grup_karsilastirma():
 def test_c_kategorik_sayisal_iliski_gruplu_ortalama():
     p = _pl(_ogrenciler()).planla("devam ile bölüm arasındaki korelasyon").plan
     assert p is not None and p.islem is Islem.ORTALAMA and p.olcu == "Devam" and p.boyut == "Bölüm"
+
+
+# --- D: bilinmeyen kelime eşiği aşılınca model atlanmaz (kademeli) --------------
+class _Model:
+    def __init__(self, plan):
+        self.plan, self.cagri = plan, 0
+
+    def plan_uret(self, mesajlar, sema):
+        from nlu.schema import AnalizPlani
+        from nlu.yerel_model import ModelCevabi
+        self.cagri += 1
+        temel = {"islem": "sayim", "olcu": None, "olcu2": None, "boyut": None, "zaman": None, "filtreler": [],
+                 "siralama": None}
+        return ModelCevabi(AnalizPlani.from_dict({**temel, **self.plan}) if self.plan else None, "", 1.0,
+                           "" if self.plan else "ret: anlamsiz")
+
+
+KOMUT_D = "zorlu kurgulu fiyakalı şatafatlı mesleklerin ortalama uyku süresi"     # 4 bilinmeyen kelime
+
+
+def test_d_esik_asilinca_model_sorulur_ve_gecerli_plani_ilk_olur():
+    from nlu.kademeli import KademeliPlanlayici
+    pl = _pl(_saglik())
+    assert pl.planla(KOMUT_D).plan is None                                    # yalnız kurallar: kısmen anlaşıldı
+    m = _Model({"islem": "medyan", "olcu": "Uyku Süresi", "boyut": "Meslek"})        # kuralınkinden farklı
+    s = KademeliPlanlayici(pl, m).planla(KOMUT_D)
+    assert m.cagri == 1 and s.plan is not None and s.plan.islem is Islem.MEDYAN and s.plan.boyut == "Meslek"
+    assert s.adimlar["kademe"].yol == "model_ilk"
+    assert any("Tanımadığım" in u for u in s.plan.uyarilar)                     # uyarı kalır
+
+
+def test_d_esik_asilinca_model_ayni_plani_bulursa_kuralin_plani_gosterilir():
+    from nlu.kademeli import KademeliPlanlayici
+    m = _Model({"islem": "ortalama", "olcu": "Uyku Süresi", "boyut": "Meslek"})
+    s = KademeliPlanlayici(_pl(_saglik()), m).planla(KOMUT_D)
+    assert s.plan is not None and s.plan.islem is Islem.ORTALAMA and s.adimlar["kademe"].yol == "model_ayni"
+
+
+def test_d_model_reddederse_kismen_anlasildi():
+    from nlu.kademeli import KademeliPlanlayici
+    s = KademeliPlanlayici(_pl(_saglik()), _Model(None)).planla(KOMUT_D)
+    assert s.plan is None and s.anlasilmadi
+
+
+def test_d_tabloya_bag_yoksa_model_sorulmaz():
+    from nlu.kademeli import KademeliPlanlayici
+    m = _Model({"islem": "sayim"})
+    s = KademeliPlanlayici(_pl(_saglik()), m).planla("zorlu kurgulu fiyakalı şatafatlı gösterişli")
+    assert m.cagri == 0 and s.plan is None

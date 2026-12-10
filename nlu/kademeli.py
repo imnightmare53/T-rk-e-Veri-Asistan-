@@ -166,6 +166,12 @@ class KademeliPlanlayici:
             kural.notlar.append(bilinmeyen)
         elif bilinmeyen and bilinmeyen not in plan.uyarilar:
             plan.uyarilar.append(bilinmeyen)          # model planı ilk ya da seçenek olursa uyarıyı o da taşır
+        if kural.adimlar.get("esik_asildi") and not elenme:
+            # D (karar 2026-12-10): kuralların çoğunu bağlayamadığı komutta denetimlerden geçen model planı ilk
+            # (bilinmeyen kelime uyarısıyla), kuralların planı seçenek
+            kural.adimlar["kademe"] = Kademe("model_ilk", "esik", cevap)
+            eksik = Secenek(KURAL_ETIKETI, kural.plan, acikla(kural.plan))
+            return replace(kural, plan=plan, aciklama=acikla(plan), alternatifler=[eksik] + kural.alternatifler)
         if elenme:
             kural.adimlar["kademe"] = Kademe("model_ayni" if elenme == ["ayni_plan"] else "model_elendi",
                                              ", ".join(elenme), cevap, elenme)

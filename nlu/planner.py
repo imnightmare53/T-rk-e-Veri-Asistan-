@@ -186,13 +186,16 @@ class Planlayici:
         """Hiçbir komutta çökmez (D11): beklenmeyen bir hata 'anlaşılamadı' olarak döner, adimlar['hata']'da
         saklanır (hata analizi için). son_karar=False: kademeli yol, eşik kararı modelden sonra verilir."""
         try:
-            sonuc = self._planla(komut)
+            sonuc = self._planla(komut, esik_ertele=not son_karar)
             return self.son_karar(sonuc) if son_karar else sonuc
         except Exception as hata:                           # noqa: BLE001 - kullanıcıya çökme gösterilmez
             return PlanSonucu(None, anlasilmadi=True, mesaj=self._anlasilmadi_mesaji(),
                               adimlar={"hata": f"{type(hata).__name__}: {hata}"})
 
-    def _planla(self, komut: str) -> PlanSonucu:
+    def _planla(self, komut: str, esik_ertele: bool = False) -> PlanSonucu:
+        """esik_ertele (kademeli yol, karar 2026-12-10 D): bilinmeyen kelime eşiği aşılsa da komutta tabloya
+        bağlanan bir şey varsa plan döner (adimlar["esik_asildi"]); model sorulur, karar son_karar'da."""
+        self._esik_ertele = esik_ertele
         t = normalize(komut, self.sozluk).tokenler
         es = komsu_ile_coz(eslestir(t, self.sozluk, self.anlam))
         es = [e for e in es if not sayim_kelimesi_mi(e, t, es)]       # "kayıt sayısı": sütun değil (1e, 3a)
@@ -279,7 +282,9 @@ class Planlayici:
         # fazla parça uygulanamıyorsa son_karar "kısmen anlaşıldı" der.
         adimlar["bilinmeyen"] = bilinmeyen
         esik = self.ayarlar.red_esigi
-        if esik is not None and len(bilinmeyen) > esik:
+        if esik is not None and len(bilinmeyen) > esik and self._esik_ertele and es:
+            adimlar["esik_asildi"] = True                  # D: model denensin ("asdfgh" gibi bağsız komut değil)
+        elif esik is not None and len(bilinmeyen) > esik:
             kelimeler = ", ".join(f"'{k}'" for k in bilinmeyen)
             return self._kismen(sonuc_plan, " ".join(bilinmeyen),
                                 f"{kelimeler} kelimelerini tabloya bağlayamadım", adimlar)
@@ -290,7 +295,7 @@ class Planlayici:
 
     def _iki_istek(self, ilk: str, ikinci: str) -> PlanSonucu:
         """İlk istek normal hattan; ikinci isteğin hiçbir parçası plana girmez, uyarıyla bildirilir."""
-        sonuc = self._planla(ilk)
+        sonuc = self._planla(ilk, self._esik_ertele)
         uyari = IKI_ISTEK_UYARISI.format(ikinci)
         sonuc.adimlar["ilk_istek"], sonuc.adimlar["ikinci_istek"] = ilk, ikinci
         if sonuc.plan is not None:
@@ -308,7 +313,12 @@ class Planlayici:
             return sonuc
         kademe = a.get("kademe")
         kalan = [] if kademe is not None and kademe.yol == "model_ilk" else [y.ifade for y in a["yerlesmeyen"]]
-        parcalar = kalan + a.get("bilinmeyen", [])
+        # D (karar 2026-12-10): eşik aşılmışken model planı ilk koyduysa ya da kuralınkini doğruladıysa (aynı plan
+        # / aynı sonuç tablosu) bilinmeyen kelimeler kısmen kararına sayılmaz (uyarı planda kalır)
+        onay = kademe is not None and (kademe.yol in ("model_ilk", "model_ayni")
+                                       or (kademe.yol == "model_elendi" and "tablo_ayni" in kademe.elenme))
+        bilinmeyen = [] if a.get("esik_asildi") and onay else a.get("bilinmeyen", [])
+        parcalar = kalan + bilinmeyen
         if len(parcalar) <= esik:
             return sonuc
         kural_plani = sonuc.plan

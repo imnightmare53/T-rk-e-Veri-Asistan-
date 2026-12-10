@@ -478,6 +478,10 @@ Türkçe açıklama → sonuç tablosu; grafik türü seçiliyor ama çizilmiyor
          ("karşılaştır / kıyasla" + bir sütunda birden çok değer: o sütun grup), kategorik-sayısal ilişki (rol
          ipucu almamış kategorik sütun da grup). 381 bozulan 0. Üreteç şablonları ERTELENDİ (yalnız yeni eğitimde
          gerekir; bu turda eğitim yok).
+       - D: kademeli yolda bilinmeyen kelime eşiği (> 3) aşılınca, komutta tabloya bağlanan bir şey varsa model
+         sorulur; denetimlerden geçen model planı ilk (uyarılı), aynı plan / aynı tablo kuralınkini doğrular,
+         ret ya da elenme "kısmen anlaşıldı". Bağsız komut ("asdfgh") modele gitmez. 381 değişmedi; tur 1'de bir
+         anlamamalı komut ("… her parametre türü açısından kıyasla") ret yerine uyarılı plan alıyor.
 5. Dönem sonu: **kilitli küme bir kez açılır** (`kilitli_plan.csv` doldurulmuş olmalı), sonuç rapora girer.
    2. dönem için yeni bir kilitli küme yazılır.
 
