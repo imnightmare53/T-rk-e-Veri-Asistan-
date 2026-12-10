@@ -251,6 +251,55 @@ def satir_tablosu(satirlar: dict[str, dict]) -> str:
     return "\n".join(t)
 
 
+def wilson(a: int, n: int, z: float = 1.959964) -> tuple[float, float]:
+    """%95 Wilson güven aralığı (oran, 0-1)."""
+    if n == 0:
+        return (0.0, 1.0)
+    p = a / n
+    m = z * z / n
+    orta = (p + m / 2) / (1 + m)
+    yari = z * ((p * (1 - p) + m / 4) / n) ** 0.5 / (1 + m)
+    return max(0.0, orta - yari), min(1.0, orta + yari)
+
+
+def yalniz_tablo_esitligi(ornekler: list[Ornek], sonuclar: list[Sonuc]) -> int:
+    """Cevaplanmalı komutta ilk plan yalnız sonuç tablosu eşitliğiyle doğru (plan eşleşmesi yok, ilişki simetrisi
+    de yok): tesadüfi eşdeğerliğin (H2 türü: yalnız bu veride aynı sonuç) üst sınırı."""
+    from eval.metrics import iliski_simetrik_ayni
+    return sum(1 for o, s in zip(ornekler, sonuclar) if not o.anlamamali and s.plan is not None
+               and o.beklenen is not None and _dogru(o, s.plan) and not iliski_simetrik_ayni(o.beklenen, s.plan))
+
+
+HEDEFLER = (("ilk planda doğru (sonuç eşdeğerliğiyle)", "ilk", "n", ">=", 0.65),
+            ("ilk 2'de doğru", "ilk2", "n", ">=", 0.80),
+            ("uyarısız yanlış (tüm komutlar)", "sessiz_yanlis", "hepsi", "<=", 0.05),
+            ("soru oranı (tüm komutlar)", "soru", "hepsi", "<=", 0.40))
+
+
+def hedef_tablosu(ornekler: list[Ornek], sonuclar: list[Sonuc]) -> str:
+    """Ön kayıtlı hedefler (karar 2026-12-10, DONDURMA.md; taze sonuçtan önce yazıldı), kademeli (ana) satırı."""
+    m, mk = metrikler(ornekler, sonuclar), metrikler(ornekler, sonuclar, _dogru_kati)
+    hepsi = m["n"] + m["an"]
+
+    def oran(a, n):
+        lo, hi = wilson(a, n)
+        return f"{a}/{n} (%{100 * a / n:.1f}; %95 GA %{100 * lo:.1f}–%{100 * hi:.1f})" if n else "-"
+    t = ["| ölçüt | sonuç | hedef | tuttu mu |", "|---|---|---|---|"]
+    for ad, k, payda, yon, h in HEDEFLER:
+        n = m["n"] if payda == "n" else hepsi
+        deger = m[k] / n if n else 0.0
+        tuttu = (deger >= h) if yon == ">=" else (deger <= h)
+        t.append(f"| {ad} | {oran(m[k], n)} | {yon.replace('>=', '≥').replace('<=', '≤')} %{100 * h:.0f} | "
+                 f"{'evet' if tuttu else 'hayır'} |")
+    t += [f"| ilk planda doğru, katı plan eşleşmesi | {oran(mk['ilk'], m['n'])} | yan ölçüt | - |",
+          f"| ilk 2'de doğru, katı | {oran(mk['ilk2'], m['n'])} | yan ölçüt | - |",
+          f"| anlamamalı komutlarda ret | {oran(m['an_red'], m['an'])} | yan ölçüt | - |",
+          f"| gereksiz soru (cevaplanmalı komutlar) | {oran(m['gereksiz'], m['n'])} | yan ölçüt | - |",
+          f"| yalnız sonuç tablosu eşitliğiyle doğru (tesadüfi eşdeğerlik üst sınırı) | "
+          f"{yalniz_tablo_esitligi(ornekler, sonuclar)} | yan ölçüt | - |"]
+    return "\n".join(t)
+
+
 def mcnemar(ornekler, a: list[Sonuc], b: list[Sonuc], olcut: str) -> tuple[int, int, float]:
     """olcut: "ilk" | "ilk2" | "gereksiz_soru_yok" (komut başına ikili; uyuşmayan çiftlerde tam binom testi)."""
     from scipy.stats import binomtest
@@ -380,6 +429,8 @@ def hesapla(ornekler: list[Ornek], kayit: dict, bugun: date,
            + ".",
            "Ana satır: kademeli, önce kural, denetimler açık, eşik ≤3, anlam kapalı. \"İlk 2'de doğru\" kullanıcının "
            "doğru seçeneği seçtiğini varsayar.", "",
+           "## Ön kayıtlı hedefler: kademeli (ana) (karar 2026-12-10, DONDURMA.md)",
+           hedef_tablosu(ornekler, s["**kademeli (ana)**"]), "",
            "## Ana satırlar", satir_tablosu({k: metrikler(ornekler, v) for k, v in s.items()}), "",
            "Ölçüt (karar 2026-12-10): beklenen planla aynı plan; ilişkide sütun sırası önemsiz; ya da plan farklı "
            "ama aynı (boş olmayan) sonuç tablosu. Eski ölçüt (tam plan aynılığı) aşağıda.", "",

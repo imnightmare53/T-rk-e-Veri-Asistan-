@@ -204,3 +204,11 @@ def test_e_kimlik_grubu_tur_ihlalidir():
     p = AnalizPlani.from_dict({"islem": "ortalama", "olcu": "Not", "olcu2": None, "boyut": "OgrenciNo",
                                "zaman": None, "filtreler": [], "siralama": None})
     assert tur_ihlali(pl, p) == 1
+
+
+# --- taze ön kaydı: güven aralığı ---------------------------------------------
+def test_wilson_araligi():
+    from eval.taze_tur import wilson
+    lo, hi = wilson(26, 39)
+    assert abs(lo - 0.5094) < 0.002 and abs(hi - 0.7929) < 0.002
+    assert wilson(0, 0) == (0.0, 1.0) and wilson(0, 10)[0] == 0.0

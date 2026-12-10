@@ -285,3 +285,44 @@ kategorik-sayısal ilişki kalıpları, D eşikte model, E kural-model ortak sı
 tasarlandı. **Bu turdan sonra tur 1 "görülmemiş tablo" göstergesi değildir**; yalnız ara kontrol olarak raporlanır.
 Görülmemiş veri kanıtı taze kümeler (tur bitince bir kez) ve kilitli kümedir (dönem sonu, dokunulmaz).
 Her adımda 381 (+ kapsam, çoklu) bozulan / düzelen komut listesi raporlanır.
+
+## Dondurma-2 ve taze tur 3 ön kaydı (karar 2026-12-10; taze sonuçtan ÖNCE yazıldı)
+- **Sürüm:** git etiketi `dondurma-2` (bu bölümü ve `eval/dondurma.json` sistem grubunu içeren commit; sistem grubu
+  `--sistem-yaz dondurma-2 --adaptor ~/yerel_modeller/egitim/tam/adaptor_500_en_iyi.gguf` ile yazıldı).
+  - **Ana sistem: adaptörsüz** (Gemma-4-E4B Q4_K_M, uzun istem). **İkincil: LoRA 250** (`adaptor_500_en_iyi.gguf`,
+    500 adımlık eğitimin 250. adımı, kısa istem).
+  - Kademeli ana satır: önce kural, denetimler açık, eşik ≤3, anlam kapalı; iyileştirme turu A–E dahil.
+- **Taze set:** `taze_tur3.jsonl` (`~/taze_testler/`, veri dosyaları aynı klasörde adıyla). `taze_tur2_yz` eğitim
+  öncesi bir kez ölçüldüğü için bu ölçümün seti değildir.
+- **Görülmedi teyidi (bu tur, 2026-12-10):**
+  - `dondurma_dogrula`: taze grubundaki 6 dosya kilitli hâlleriyle aynı (sha256), yani 2026-12-09'dan beri
+    değişmedi.
+  - `git log --all -- '*taze_tur3*'`: 0 commit.
+  - İyileştirme turunda (A–E) taze klasöründe yalnız dosya adları listelendi (`ls`) ve özet doğrulaması
+    çalıştırıldı; dosya içeriği açılmadı, okunmadı, aranmadı. Tur, tur 1 ve 381'e bakılarak yapıldı.
+  - Oturum kayıtlarının içerik taramasını (2026-12-09'daki gibi) bu kez yapmadım: betiğin taze dosyayı okuması
+    gerekiyordu, otomatik izin denetimi engelledi. 2026-12-09 taraması: 0/69.
+- **Ana ölçüt:** kademeli (ana) satırında ilk planda doğru, sonuç eşdeğerliğiyle (`eval/metrics.py:
+  Degerlendirici`: beklenen planla aynı plan, ilişkide sütun sırası önemsiz, ya da aynı boş olmayan sonuç tablosu).
+- **Yan ölçütler:** katı plan eşleşmesi (`tam_plan_ayni`, ilk ve ilk 2), ilk 2'de doğru, uyarısız yanlış (sessiz
+  yanlış; payda tüm komutlar), anlamamalı komutlarda ret, soru oranı (soru sorulan / tüm komutlar), gereksiz soru
+  oranı (ilk planı doğru, belirsiz etiketli olmayan cevaplanmalı komutta soru / cevaplanmalı komutlar),
+  tesadüfi eşdeğerlik sayısı (H2 türü). Sonuncusu komutlar açılmadan ayrılamaz; bu yüzden **üst sınır** olarak
+  sayılır: ilk planı yalnız sonuç tablosu eşitliğiyle doğru sayılan cevaplanmalı komut sayısı.
+- **Sayısal hedefler (kademeli ana satır, sonuçtan önce):**
+  - ilk planda doğru ≥ %65;
+  - ilk 2'de doğru ≥ %80;
+  - uyarısız yanlış ≤ %5 (tüm komutlar);
+  - soru oranı ≤ %40 (tüm komutlar);
+  - 381'de bozulma yok: iyileştirme turundan önceki ölçüme (`2026-12-10_olcut2_*`) göre kademeli ilk / ilk 2 düşmez
+    ve yalnız kural bozulan 0. Tur sonu: adaptörsüz 353/358 (önce 353/358), LoRA 250 352/357 (önce 352/357),
+    yalnız kural her adımda bozulan 0.
+  - Her oranın %95 Wilson güven aralığı verilir (`eval/taze_tur.py: wilson`); "tuttu mu" nokta tahminine göre
+    yazılır, güven aralığı ayrıca okunur. Raporda iki yapılandırma yan yana verilir; hedefler ana sisteme
+    (adaptörsüz) uygulanır.
+- **Bilinen zayıflıklar (sonuçtan önce):**
+  - Anlamsız (anlamamalı) komut reddi tur 1'de 0/8 (D adımından sonra; 381'de 14/16).
+  - Geliştirme provasında (tur 1, kayıtlı model) soru oranı %57 (27/47): hedef (≤ %40) tur 1'de tutmuyor.
+  - tur 1 bu turda ayar için kullanıldı; görülmemiş tablo göstergesi değildir.
+- **Kural:** taze tur 3 bir kez ölçülür (iki yapılandırma, iki ayrı klasör `taze_testler/sonuclar/2026-12-10_taze_tur3_{adaptorsuz,lora250}`);
+  yalnız `ozet.md` okunur, `komutlar.jsonl` açılmaz. Anlama hataları düzeltilmez (Taze tur kuralı).
