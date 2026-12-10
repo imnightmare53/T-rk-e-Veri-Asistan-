@@ -84,6 +84,11 @@ Satış Tutarı, Müşteri No). Boş alanlar `null`, filtreler boş liste. `ek_o
   sütunla gruplamadır (boyut).
 - Tarih sütunu yoksa ve sayısal yıl sütunu varsa: "yıllara göre" boyut o sütundur.
 - İşlem söylenmemişse: fiyat, yaş, puan, maaş, süre gibi yoğun ölçülerde ortalama, diğerlerinde toplam.
+  İstisna, grup karşılaştırma ("A ile B'yi karşılaştır / kıyasla"): işlem söylenmemişse ölçü yoğun olmasa da
+  **ortalama** (gruplar farklı büyüklükte olabilir; karar 2026-12-10, kural ve eğitim verisi aynı).
+  "deluxe ve aile odalarının minibar harcamasını karşılaştır" → {islem: ortalama, olcu: Minibar Harcaması,
+  boyut: Oda Tipi, filtreler: [{Oda Tipi in [Deluxe, Aile]}]}. İşlem söylenirse o kullanılır ("toplam minibar
+  harcamasını karşılaştır" → toplam).
 - "En … olan Y" ve "hangi Y en …": Y bir grupsa toplam / ortalama + boyut Y + siralama n = 1. Y satırın
   kendisiyse liste.
 - "satan / satılan" (fiil) adet sütunudur; "satış", "ciro" tutar sütunudur.

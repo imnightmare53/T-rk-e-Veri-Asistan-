@@ -539,9 +539,8 @@ banka_kredi:
                gore: risk seviyesine göre}]
 
 otel_kat_hizmetleri:
-  birim: {tekil: temizlik, tekil_ilgi: temizliğin, tekil_yonelme: temizliğe, cogul: temizlikler,
-          cogul_ilgi: temizliklerin, cogul_belirtme: temizlikleri, cogul_iyelik_ilgi: temizliklerinin,
-          cogul_iyelik_belirtme: temizliklerini}
+  birim: {tekil: oda, tekil_ilgi: odanın, tekil_yonelme: odaya, cogul: odalar, cogul_ilgi: odaların,
+          cogul_belirtme: odaları, cogul_iyelik_ilgi: odalarının, cogul_iyelik_belirtme: odalarını}
   yok:
     - {yalin: oda fiyatı, iyelik: oda fiyatı, belirtme: oda fiyatını, ilgi: oda fiyatının}
     - {yalin: konaklama süresi, iyelik: konaklama süresi, belirtme: konaklama süresini, ilgi: konaklama süresinin}
@@ -560,13 +559,14 @@ otel_kat_hizmetleri:
       rol: kategori
       ad: {tr: Oda Tipi, en: [Room Type, Room Category, Room Class], kisa: [rm_type, rm_cat, rm_cls], ascii: oda_tipi}
       ifade: [{yalin: oda tipi, gore: oda tipine göre, cogul_ilgi: oda tiplerinin}]
-      degerler: [[Standart, Standard, standart oda, isim], [Suit, Suite, suit oda, isim],
-                 [Aile, Family, aile odası, isim], [Deluxe, Deluxe, deluxe oda, isim]]
+      degerler: [[Standart, Standard, standart, sifat], [Suit, Suite, suit, sifat],
+                 [Aile, Family, aile, isim], [Deluxe, Deluxe, deluxe, sifat]]
     temizlik_turu:
       rol: kategori
       ad: {tr: Temizlik Türü, en: [Cleaning Type, Service Type, Clean Type], kisa: [cln_type, svc_tp, cln_tp], ascii: temizlik_turu}
       ifade: [{yalin: temizlik türü, gore: temizlik türüne göre, cogul_ilgi: temizlik türlerinin}]
-      degerler: [[Günlük, Daily, günlük, sifat], [Çıkış, Checkout, çıkış, isim], [Derin, Deep, derin, sifat]]
+      degerler: [[Günlük, Daily, günlük temizlik yapılan, sifat], [Çıkış, Checkout, çıkış temizliği yapılan, sifat],
+                 [Derin, Deep, derin temizlik yapılan, sifat]]
     sure:
       rol: olcu
       yogun: false

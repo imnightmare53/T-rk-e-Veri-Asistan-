@@ -564,7 +564,7 @@ def k_grup_karsilastir(c: Baglam):
     if O.get("sifat_tamlamasi"):                     # "ekspres ve standart gönderilerde harcanan süreyi"
         ilgi = belirtme = c.bulunma(["", "", "", "isim" if isim else "sifat"]).strip()
     yogun = c.kv(o).get("yogun", True)
-    varsayilan = "ortalama" if yogun else "toplam"          # SEMA: işlem söylenmezse yoğun -> ortalama
+    varsayilan = "ortalama"            # SEMA: grup karşılaştırmada işlem söylenmezse ortalama (ölçü yoğun olmasa da)
     secenek = [("ortalama", f"{a[2]} ve {b[2]} {ilgi} ortalama {O['belirtme']} {fiil}"),
                ("ortalama", f"{a[2]} ile {b[2]} {ilgi} ortalama {O['belirtme']} {fiil}"),
                ("ortalama", f"ortalama {O['yalin']} açısından {a[2]} ve {b[2]} {belirtme} {fiil}"),
@@ -727,7 +727,7 @@ KALIPLAR = [  # (tür, işlev, ağırlık)
     ("tek_satir", k_tek_satir, 7), ("grup_karsilastir", k_grup_karsilastir, 7), ("kat_iliski", k_kat_iliski, 4),
     ("iliski", k_iliski, 4), ("ek_olculer", k_ek_olculer, 4.5), ("pay", k_pay, 4.5),
     ("ret_veri_degistirme", k_ret_veri_degistirme, 2.5), ("ret_tahmin", k_ret_tahmin, 2.5),
-    ("ret_tabloda_yok", k_ret_tabloda_yok, 2.5), ("ret_anlamsiz", k_ret_anlamsiz, 2.5)]
+    ("ret_tabloda_yok", k_ret_tabloda_yok, 4.5), ("ret_anlamsiz", k_ret_anlamsiz, 2.5)]
 
 
 # --- doğrulama ve çıktı -------------------------------------------------------------------------------------------
@@ -815,7 +815,7 @@ def uret(n_tablo: int, n_komut: int, klasor: str, tohum: int, dogrulama_orani: f
             ret = r[2] if len(r) > 2 else ""
             stil = "duz"
             if rng.random() < BOZUK_ORAN:
-                komut, stil = bozuk_yaz(komut, rng, tek_dolgu=True), "bozuk"
+                komut, stil = bozuk_yaz(komut, rng, tek_dolgu=True, tr_kucuk=True), "bozuk"
             if komut in gorulen:
                 continue
             p = None

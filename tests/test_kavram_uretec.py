@@ -88,3 +88,23 @@ def test_ad_secenekleri():
         for kv in a["kavramlar"].values():
             assert isinstance(kv["ad"]["en"], list) and len(kv["ad"]["en"]) == 3
             assert isinstance(kv["ad"]["kisa"], list) and len(kv["ad"]["kisa"]) == 3
+
+
+def test_turkce_kucuk_harf():
+    for i in range(50):
+        k = bozuk_yaz("İstanbul'daki ILGIN projeleri", random.Random(i), tr_kucuk=True)
+        assert "i̇" not in k
+
+
+def test_grup_karsilastirma_varsayilan_ortalama():
+    """SEMA.md (karar 2026-12-10): karşılaştırmada işlem söylenmezse ölçü yoğun olmasa da ortalama."""
+    from eval.egitim.kavram_uretec import k_grup_karsilastir
+    s = sozluk_oku()
+    rng = random.Random(3)
+    import pandas as pd
+    t = Tablo("x", "otel_kat_hizmetleri", "tr", "tr", {"oda_tipi": "Oda Tipi", "minibar": "Minibar Harcaması"}, [],
+              pd.DataFrame({"Oda Tipi": ["Standart", "Suit", "Aile", "Deluxe"] * 5, "Minibar Harcaması": range(20)}))
+    for _ in range(200):
+        r = k_grup_karsilastir(Baglam(rng, s, t))
+        if r and r[1]["islem"] == "toplam":
+            assert "toplam" in r[0], r[0]

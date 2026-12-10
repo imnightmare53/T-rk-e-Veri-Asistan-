@@ -477,15 +477,16 @@ GUNLUK_ON = ["", "bi ", "acaba ", "şunu bul: ", "lütfen ", "hocam ", "bakar m�
 GUNLUK_SON = ["", " lütfen", " ya", " acaba", "?", " bakalım"]
 
 
-def bozuk_yaz(komut: str, rng: random.Random, tek_dolgu: bool = False) -> str:
+def bozuk_yaz(komut: str, rng: random.Random, tek_dolgu: bool = False, tr_kucuk: bool = False) -> str:
     """Yazım hatası, Türkçe karaktersiz yazım, küçük harf, günlük dil (bir ya da birkaçı).
     tek_dolgu: baş ve son dolgu üst üste binmez ("şunu bul: … bakalım" olmaz; kavram üreteci, karar 2026-12-10).
+    tr_kucuk: Türkçe küçük harf (İ -> i, I -> ı); Python'un lower()'ı "İstanbul"u "i̇stanbul" yapar.
     Varsayılan eski davranış: eski üretecin çıktısı aynı kalır."""
     k = komut
     if rng.random() < .6:
         k = ascii_katla(k) if rng.random() < .7 else k
     if rng.random() < .7:
-        k = k.lower()
+        k = (k.replace("İ", "i").replace("I", "ı") if tr_kucuk else k).lower()
     if rng.random() < .5:
         kelimeler = k.split()
         adaylar = [i for i, w in enumerate(kelimeler) if len(w) >= 5 and w.isalpha()]

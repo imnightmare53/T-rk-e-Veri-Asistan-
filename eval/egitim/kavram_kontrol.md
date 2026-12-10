@@ -401,53 +401,53 @@ Biçimlerin kalıplarda kullanımı:
 
 ### otel_kat_hizmetleri
 
-- [ ] birim: tekil: **temizlik**, tekil_ilgi: **temizliğin**, tekil_yonelme: **temizliğe**, cogul: **temizlikler**, cogul_ilgi: **temizliklerin**, cogul_belirtme: **temizlikleri**, cogul_iyelik_ilgi: **temizliklerinin**, cogul_iyelik_belirtme: **temizliklerini**; bulunma: **temizliklerde**, iyelikli bulunma: **temizliklerinde**
+- [ ] birim: tekil: **oda**, tekil_ilgi: **odanın**, tekil_yonelme: **odaya**, cogul: **odalar**, cogul_ilgi: **odaların**, cogul_belirtme: **odaları**, cogul_iyelik_ilgi: **odalarının**, cogul_iyelik_belirtme: **odalarını**; bulunma: **odalarda**, iyelikli bulunma: **odalarında**
 - [ ] `kayit_no` (kimlik): Kayıt No / Task ID, Record No, Job Code / tsk_id, rec_no, job_no / kayit_no
 - [ ] `temizlik_tarihi` (tarih): Temizlik Tarihi / Cleaning Date, Service Date, Date Cleaned / cln_dt, svc_dt, dt_cln / temizlik_tarihi
 - [ ] `otel` (kategori): Otel / Hotel, Property, Hotel Name / htl, prop, htl_nm / otel
     - yalin: **otel**, gore: **otellere göre**, cogul_ilgi: **otellerin**
       - örnek: "otellere göre ortalama …", "otellerin dağılımı"
-    - değer Sahil / Seaside: ifade **Sahil otelindeki** (sifat) → "Sahil otelindeki temizliklerin …", "Sahil otelindeki temizliklerde …"
-    - değer Merkez / Downtown: ifade **Merkez otelindeki** (sifat) → "Merkez otelindeki temizliklerin …", "Merkez otelindeki temizliklerde …"
-    - değer Termal / Thermal: ifade **Termal otelindeki** (sifat) → "Termal otelindeki temizliklerin …", "Termal otelindeki temizliklerde …"
+    - değer Sahil / Seaside: ifade **Sahil otelindeki** (sifat) → "Sahil otelindeki odaların …", "Sahil otelindeki odalarda …"
+    - değer Merkez / Downtown: ifade **Merkez otelindeki** (sifat) → "Merkez otelindeki odaların …", "Merkez otelindeki odalarda …"
+    - değer Termal / Thermal: ifade **Termal otelindeki** (sifat) → "Termal otelindeki odaların …", "Termal otelindeki odalarda …"
 - [ ] `oda_tipi` (kategori): Oda Tipi / Room Type, Room Category, Room Class / rm_type, rm_cat, rm_cls / oda_tipi
     - yalin: **oda tipi**, gore: **oda tipine göre**, cogul_ilgi: **oda tiplerinin**
       - örnek: "oda tipine göre ortalama …", "oda tiplerinin dağılımı"
-    - değer Standart / Standard: ifade **standart oda** (isim) → "standart oda temizliklerinin …", "standart oda temizliklerinde …"
-    - değer Suit / Suite: ifade **suit oda** (isim) → "suit oda temizliklerinin …", "suit oda temizliklerinde …"
-    - değer Aile / Family: ifade **aile odası** (isim) → "aile odası temizliklerinin …", "aile odası temizliklerinde …"
-    - değer Deluxe / Deluxe: ifade **deluxe oda** (isim) → "deluxe oda temizliklerinin …", "deluxe oda temizliklerinde …"
+    - değer Standart / Standard: ifade **standart** (sifat) → "standart odaların …", "standart odalarda …"
+    - değer Suit / Suite: ifade **suit** (sifat) → "suit odaların …", "suit odalarda …"
+    - değer Aile / Family: ifade **aile** (isim) → "aile odalarının …", "aile odalarında …"
+    - değer Deluxe / Deluxe: ifade **deluxe** (sifat) → "deluxe odaların …", "deluxe odalarda …"
 - [ ] `temizlik_turu` (kategori): Temizlik Türü / Cleaning Type, Service Type, Clean Type / cln_type, svc_tp, cln_tp / temizlik_turu
     - yalin: **temizlik türü**, gore: **temizlik türüne göre**, cogul_ilgi: **temizlik türlerinin**
       - örnek: "temizlik türüne göre ortalama …", "temizlik türlerinin dağılımı"
-    - değer Günlük / Daily: ifade **günlük** (sifat) → "günlük temizliklerin …", "günlük temizliklerde …"
-    - değer Çıkış / Checkout: ifade **çıkış** (isim) → "çıkış temizliklerinin …", "çıkış temizliklerinde …"
-    - değer Derin / Deep: ifade **derin** (sifat) → "derin temizliklerin …", "derin temizliklerde …"
+    - değer Günlük / Daily: ifade **günlük temizlik yapılan** (sifat) → "günlük temizlik yapılan odaların …", "günlük temizlik yapılan odalarda …"
+    - değer Çıkış / Checkout: ifade **çıkış temizliği yapılan** (sifat) → "çıkış temizliği yapılan odaların …", "çıkış temizliği yapılan odalarda …"
+    - değer Derin / Deep: ifade **derin temizlik yapılan** (sifat) → "derin temizlik yapılan odaların …", "derin temizlik yapılan odalarda …"
 - [ ] `sure` (olcu): Temizlik Süresi (dk) / Cleaning Time (min), Duration (min), Minutes Spent / cln_min, dur, min_spent / temizlik_suresi_dk
-    - fiil: **en uzun süren** 3 temizlik / **en kısa süren** temizlik
+    - fiil: **en uzun süren** 3 oda / **en kısa süren** oda
     - yalin: **temizlik süresi**, iyelik: **temizlik süresi**, belirtme: **temizlik süresini**, ilgi: **temizlik süresinin**
-      - örnek: "temizliklerin ortalama temizlik süresi", "temizliklerin temizlik süresinin medyanı", "temizlik süresi 5 üzerinde olan temizlikler", "temizlik süresini karşılaştır"
+      - örnek: "odaların ortalama temizlik süresi", "odaların temizlik süresinin medyanı", "temizlik süresi 5 üzerinde olan odalar", "temizlik süresini karşılaştır"
 - [ ] `havlu` (olcu): Havlu Sayısı / Towels, Towels Changed, Towel Count / twl, twl_chg, twl_cnt / havlu_sayisi
     - yalin: **havlu sayısı**, iyelik: **havlu sayısı**, belirtme: **havlu sayısını**, ilgi: **havlu sayısının**
-      - örnek: "temizliklerin ortalama havlu sayısı", "temizliklerin havlu sayısının medyanı", "havlu sayısı 5 üzerinde olan temizlikler", "havlu sayısını karşılaştır"
+      - örnek: "odaların ortalama havlu sayısı", "odaların havlu sayısının medyanı", "havlu sayısı 5 üzerinde olan odalar", "havlu sayısını karşılaştır"
 - [ ] `malzeme` (olcu): Malzeme Maliyeti (TL) / Supply Cost, Materials Cost, Consumables Cost / sup_cost, mat_cost, cons_cost / malzeme_maliyeti
     - yalin: **malzeme maliyeti**, iyelik: **malzeme maliyeti**, belirtme: **malzeme maliyetini**, ilgi: **malzeme maliyetinin**
-      - örnek: "temizliklerin ortalama malzeme maliyeti", "temizliklerin malzeme maliyetinin medyanı", "malzeme maliyeti 5 üzerinde olan temizlikler", "malzeme maliyetini karşılaştır"
+      - örnek: "odaların ortalama malzeme maliyeti", "odaların malzeme maliyetinin medyanı", "malzeme maliyeti 5 üzerinde olan odalar", "malzeme maliyetini karşılaştır"
 - [ ] `minibar` (olcu): Minibar Harcaması / Minibar Spend, Minibar Charges, Minibar Revenue / mb_spend, mb_chg, mb_rev / minibar_harcamasi
     - yalin: **minibar harcaması**, iyelik: **minibar harcaması**, belirtme: **minibar harcamasını**, ilgi: **minibar harcamasının**
-      - örnek: "temizliklerin ortalama minibar harcaması", "temizliklerin minibar harcamasının medyanı", "minibar harcaması 5 üzerinde olan temizlikler", "minibar harcamasını karşılaştır"
+      - örnek: "odaların ortalama minibar harcaması", "odaların minibar harcamasının medyanı", "minibar harcaması 5 üzerinde olan odalar", "minibar harcamasını karşılaştır"
 - [ ] `deterjan` (olcu): Deterjan (ml) / Detergent (ml), Detergent Used, Chemical Use (ml) / det_ml, det_use, chem_ml / deterjan_ml
     - yalin: **deterjan kullanımı**, iyelik: **deterjan kullanımı**, belirtme: **deterjan kullanımını**, ilgi: **deterjan kullanımının**
-      - örnek: "temizliklerin ortalama deterjan kullanımı", "temizliklerin deterjan kullanımının medyanı", "deterjan kullanımı 5 üzerinde olan temizlikler", "deterjan kullanımını karşılaştır"
+      - örnek: "odaların ortalama deterjan kullanımı", "odaların deterjan kullanımının medyanı", "deterjan kullanımı 5 üzerinde olan odalar", "deterjan kullanımını karşılaştır"
 - [ ] `konuk` (olcek): Konuk Sayısı / Guests, Guest Count, Occupants / gst, gst_cnt, occ / konuk_sayisi
     - yalin: **konuk sayısı**, iyelik: **konuk sayısı**, belirtme: **konuk sayısını**, ilgi: **konuk sayısının**, gore: **konuk sayısına göre**
-      - örnek: "temizliklerin ortalama konuk sayısı", "temizliklerin konuk sayısının medyanı", "konuk sayısı 5 üzerinde olan temizlikler", "konuk sayısını karşılaştır"
+      - örnek: "odaların ortalama konuk sayısı", "odaların konuk sayısının medyanı", "konuk sayısı 5 üzerinde olan odalar", "konuk sayısını karşılaştır"
 - [ ] `memnuniyet` (olcek): Memnuniyet Puanı / Satisfaction, Guest Rating, Satisfaction Score / sat_scr, gst_rt, sat / memnuniyet_puani
     - yalin: **memnuniyet puanı**, iyelik: **memnuniyet puanı**, belirtme: **memnuniyet puanını**, ilgi: **memnuniyet puanının**, gore: **memnuniyet puanına göre**
-      - örnek: "temizliklerin ortalama memnuniyet puanı", "temizliklerin memnuniyet puanının medyanı", "memnuniyet puanı 5 üzerinde olan temizlikler", "memnuniyet puanını karşılaştır"
+      - örnek: "odaların ortalama memnuniyet puanı", "odaların memnuniyet puanının medyanı", "memnuniyet puanı 5 üzerinde olan odalar", "memnuniyet puanını karşılaştır"
 - [ ] `kat` (olcek): Kat / Floor, Floor Level, Storey / flr, flr_lvl, sty / kat
     - yalin: **kat**, iyelik: **katı**, belirtme: **katını**, ilgi: **katının**, gore: **katlara göre**
-      - örnek: "temizliklerin ortalama katı", "temizliklerin katının medyanı", "katı 5 üzerinde olan temizlikler", "katını karşılaştır"
+      - örnek: "odaların ortalama katı", "odaların katının medyanı", "katı 5 üzerinde olan odalar", "katını karşılaştır"
 - [ ] yok: yalin: **oda fiyatı**, iyelik: **oda fiyatı**, belirtme: **oda fiyatını**, ilgi: **oda fiyatının**
 - [ ] yok: yalin: **konaklama süresi**, iyelik: **konaklama süresi**, belirtme: **konaklama süresini**, ilgi: **konaklama süresinin**
 - [ ] yok: yalin: **elektrik tüketimi**, iyelik: **elektrik tüketimi**, belirtme: **elektrik tüketimini**, ilgi: **elektrik tüketiminin**
