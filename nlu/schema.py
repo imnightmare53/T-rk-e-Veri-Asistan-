@@ -108,6 +108,14 @@ class Filtre:
     def __post_init__(self) -> None:
         if self.op not in FILTRE_OPLARI:
             raise ValueError(f"Geçersiz filtre operatörü: {self.op!r}")
+        if self.op in ("ay==", "ay_in"):       # ay 1-12 (model ay_in'e yıl yazabiliyor: [2021, 2022])
+            for a in (self.deger if isinstance(self.deger, (list, tuple)) else [self.deger]):
+                try:
+                    gecerli = 1 <= int(a) <= 12 and float(a) == int(a)
+                except (TypeError, ValueError):
+                    gecerli = False
+                if not gecerli:
+                    raise ValueError(f"Geçersiz ay: {a!r} ({self.op})")
 
 
 @dataclass

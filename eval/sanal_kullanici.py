@@ -75,8 +75,11 @@ class KayitliModel:
             self.kayit[k] = {"plan": c.plan.to_dict() if c.plan else None, "ham": c.ham, "sure_ms": c.sure_ms,
                              "hata": c.hata, "istem_jeton": c.istem_jeton, "uyari": c.uyari}
         d = self.kayit[k]
-        return ModelCevabi(AnalizPlani.from_dict(d["plan"]) if d["plan"] else None, d["ham"], d["sure_ms"],
-                           d["hata"], d["istem_jeton"], d["uyari"])
+        try:
+            plan, hata = (AnalizPlani.from_dict(d["plan"]) if d["plan"] else None), d["hata"]
+        except (ValueError, KeyError, TypeError) as e:     # kayıttan sonra sıkılaşan şema denetimi: canlıdaki gibi
+            plan, hata = None, f"plan kurulamadı: {e}"
+        return ModelCevabi(plan, d["ham"], d["sure_ms"], hata, d["istem_jeton"], d["uyari"])
 
 
 # --- akış ----------------------------------------------------------------------

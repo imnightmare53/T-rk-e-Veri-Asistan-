@@ -53,3 +53,12 @@ def test_iliski_iki_olcu_ile_olusturulur():
 def test_iliski_tek_olcu_ile_reddedilir(eksik):
     with pytest.raises(ValueError, match="olcu2"):
         AnalizPlani(islem=Islem.ILISKI, **eksik)
+
+
+def test_ay_disi_deger_reddedilir():
+    """LoRA modeli ay_in'e yıl yazdı ([2021, ...]); açıklama çökmüştü (2026-12-10)."""
+    Filtre("Tarih", "ay==", 3)
+    Filtre("Tarih", "ay_in", [1, "2", 12])
+    for deger in ([2021, 2022], 0, 13, None, "mart", 2.5):
+        with pytest.raises(ValueError, match="ay"):
+            Filtre("Tarih", "ay_in" if isinstance(deger, list) else "ay==", deger)
