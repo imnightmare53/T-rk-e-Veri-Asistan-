@@ -6,7 +6,8 @@
 # Alan dışı tutulan konular (test kümelerine ayrıldı, kullanıcı kararı 2026-12-10): uyku / sağlık, öğrenci
 # performansı, telefon kullanımı, futbol istatistikleri, uçuş gecikmeleri, otomobil ilanları, film / dizi puanları,
 # şarkı özellikleri, ülke göstergeleri, hava kalitesi, baraj doluluk, toplu taşıma, deprem kayıtları. Kilitli küme
-# ihtiyatı (karar 2026-12-09): insan kaynakları ve okul da yok.
+# ihtiyatı (karar 2026-12-09): insan kaynakları ve okul da yok. Güneş santrali taze_tur2_yz'deki şarj istasyonlarına
+# komşu olduğu için çıkarıldı (yerine otel kat hizmetleri; su arıtma değil, baraj doluluk test konusu).
 #
 # Biçim
 #   birim: satırın ne olduğu, Türkçe ek biçimleriyle (kullanıcı kontrol eder: eval/egitim/kavram_kontrol.md)
@@ -23,11 +24,21 @@
 #       isim:  ifade + birim.cogul_iyelik_ilgi ("buğday tarlalarının")
 #     yogun: true ise toplanmaz (fiyat, oran, süre ortalaması); işlem söylenmezse ortalama, değilse toplam
 #     aralik, ondalik: üretilen değerler
+#     sifat_tamlamasi (ifade): baştaki kelime sıfat (-an/-en sıfat-fiil, "tahmini", "ekili"); iyelik eki almaz
+#       ("harcanan sürenin", "talep edilen tutarın"). Kalıplar bu ifadeyi birimin ilgi hâline bağlamaz:
+#       "görevlerin ortalama harcanan süresi" yerine "görevlerde ortalama harcanan süre" (kullanıcı kuralı 2026-12-10)
+#     fiil (ölçü): doğal sıralama sözü, {cok: "en çok ödünç alınan", az: "en az ödünç alınan"}
+#   yok: alanın konusundan, hiçbir tabloda sütunu olmayan ölçüler (tabloda_yok reddi; ifade biçimleri ölçüyle aynı)
 
 kargo:
   birim: {tekil: gönderi, tekil_ilgi: gönderinin, tekil_yonelme: gönderiye, cogul: gönderiler,
           cogul_ilgi: gönderilerin, cogul_belirtme: gönderileri, cogul_iyelik_ilgi: gönderilerinin,
           cogul_iyelik_belirtme: gönderilerini}
+  yok:
+    - {yalin: iade oranı, iyelik: iade oranı, belirtme: iade oranını, ilgi: iade oranının}
+    - {yalin: gümrük vergisi, iyelik: gümrük vergisi, belirtme: gümrük vergisini, ilgi: gümrük vergisinin}
+    - {yalin: hasar tazminatı, iyelik: hasar tazminatı, belirtme: hasar tazminatını, ilgi: hasar tazminatının}
+    - {yalin: kurye deneyimi, iyelik: kurye deneyimi, belirtme: kurye deneyimini, ilgi: kurye deneyiminin}
   kavramlar:
     gonderi_no: {rol: kimlik, ad: {tr: Gönderi No, en: Shipment ID, kisa: shp_id, ascii: gonderi_no}}
     gonderim_tarihi: {rol: tarih, ad: {tr: Gönderim Tarihi, en: Ship Date, kisa: shp_dt, ascii: gonderim_tarihi}}
@@ -55,6 +66,7 @@ kargo:
       aralik: [0.2, 30]
       ondalik: 1
       ad: {tr: Ağırlık (kg), en: Weight (kg), kisa: wght_kg, ascii: agirlik_kg}
+      fiil: {cok: en ağır, az: en hafif}
       ifade: [{yalin: ağırlık, iyelik: ağırlığı, belirtme: ağırlığını, ilgi: ağırlığının},
               {yalin: kilo, iyelik: kilosu, belirtme: kilosunu, ilgi: kilosunun}]
     teslim_suresi:
@@ -79,6 +91,7 @@ kargo:
       aralik: [5, 1500]
       ondalik: 0
       ad: {tr: Mesafe (km), en: Distance (km), kisa: dist_km, ascii: mesafe_km}
+      fiil: {cok: en uzağa giden, az: en yakına giden}
       ifade: [{yalin: mesafe, iyelik: mesafesi, belirtme: mesafesini, ilgi: mesafesinin}]
     musteri_puani:
       rol: olcek
@@ -90,6 +103,11 @@ kargo:
 tarim:
   birim: {tekil: tarla, tekil_ilgi: tarlanın, tekil_yonelme: tarlaya, cogul: tarlalar, cogul_ilgi: tarlaların,
           cogul_belirtme: tarlaları, cogul_iyelik_ilgi: tarlalarının, cogul_iyelik_belirtme: tarlalarını}
+  yok:
+    - {yalin: ilaç kullanımı, iyelik: ilaç kullanımı, belirtme: ilaç kullanımını, ilgi: ilaç kullanımının}
+    - {yalin: işçi sayısı, iyelik: işçi sayısı, belirtme: işçi sayısını, ilgi: işçi sayısının}
+    - {yalin: yağış miktarı, iyelik: yağış miktarı, belirtme: yağış miktarını, ilgi: yağış miktarının}
+    - {yalin: satış fiyatı, iyelik: satış fiyatı, belirtme: satış fiyatını, ilgi: satış fiyatının}
   kavramlar:
     tarla_no: {rol: kimlik, ad: {tr: Tarla No, en: Field ID, kisa: fld_id, ascii: tarla_no}}
     hasat_tarihi: {rol: tarih, ad: {tr: Hasat Tarihi, en: Harvest Date, kisa: hrv_dt, ascii: hasat_tarihi}}
@@ -117,7 +135,7 @@ tarim:
       aralik: [5, 400]
       ondalik: 1
       ad: {tr: Ekili Alan (Dönüm), en: Planted Area, kisa: pl_area, ascii: ekili_alan_donum}
-      ifade: [{yalin: ekili alan, iyelik: ekili alanı, belirtme: ekili alanını, ilgi: ekili alanının},
+      ifade: [{yalin: ekili alan, iyelik: ekili alan, belirtme: ekili alanı, ilgi: ekili alanın, sifat_tamlamasi: true},
               {yalin: ekim alanı, iyelik: ekim alanı, belirtme: ekim alanını, ilgi: ekim alanının}]
     uretim:
       rol: olcu
@@ -125,6 +143,7 @@ tarim:
       aralik: [1, 300]
       ondalik: 1
       ad: {tr: Üretim (Ton), en: Yield (t), kisa: yld_t, ascii: uretim_ton}
+      fiil: {cok: en çok ürün veren, az: en az ürün veren}
       ifade: [{yalin: üretim miktarı, iyelik: üretim miktarı, belirtme: üretim miktarını, ilgi: üretim miktarının},
               {yalin: rekolte, iyelik: rekoltesi, belirtme: rekoltesini, ilgi: rekoltesinin}]
     gubre:
@@ -152,6 +171,11 @@ tarim:
 emlak:
   birim: {tekil: ilan, tekil_ilgi: ilanın, tekil_yonelme: ilana, cogul: ilanlar, cogul_ilgi: ilanların,
           cogul_belirtme: ilanları, cogul_iyelik_ilgi: ilanlarının, cogul_iyelik_belirtme: ilanlarını}
+  yok:
+    - {yalin: kira getirisi, iyelik: kira getirisi, belirtme: kira getirisini, ilgi: kira getirisinin}
+    - {yalin: emlakçı komisyonu, iyelik: emlakçı komisyonu, belirtme: emlakçı komisyonunu, ilgi: emlakçı komisyonunun}
+    - {yalin: banyo sayısı, iyelik: banyo sayısı, belirtme: banyo sayısını, ilgi: banyo sayısının}
+    - {yalin: otopark kapasitesi, iyelik: otopark kapasitesi, belirtme: otopark kapasitesini, ilgi: otopark kapasitesinin}
   kavramlar:
     ilan_no: {rol: kimlik, ad: {tr: İlan No, en: Listing ID, kisa: lst_id, ascii: ilan_no}}
     ilan_tarihi: {rol: tarih, ad: {tr: İlan Tarihi, en: Listing Date, kisa: lst_dt, ascii: ilan_tarihi}}
@@ -179,6 +203,7 @@ emlak:
       aralik: [800000, 15000000]
       ondalik: 0
       ad: {tr: Fiyat (TL), en: Price (TRY), kisa: prc, ascii: fiyat_tl}
+      fiil: {cok: en pahalı, az: en ucuz}
       ifade: [{yalin: fiyat, iyelik: fiyatı, belirtme: fiyatını, ilgi: fiyatının},
               {yalin: satış fiyatı, iyelik: satış fiyatı, belirtme: satış fiyatını, ilgi: satış fiyatının}]
     metrekare:
@@ -209,6 +234,7 @@ emlak:
       aralik: [0, 3000]
       ondalik: 0
       ad: {tr: Görüntülenme, en: Views, kisa: vws, ascii: goruntulenme}
+      fiil: {cok: en çok görüntülenen, az: en az görüntülenen}
       ifade: [{yalin: görüntülenme sayısı, iyelik: görüntülenme sayısı, belirtme: görüntülenme sayısını,
                ilgi: görüntülenme sayısının}]
     oda_sayisi:
@@ -221,6 +247,11 @@ emlak:
 kutuphane:
   birim: {tekil: kitap, tekil_ilgi: kitabın, tekil_yonelme: kitaba, cogul: kitaplar, cogul_ilgi: kitapların,
           cogul_belirtme: kitapları, cogul_iyelik_ilgi: kitaplarının, cogul_iyelik_belirtme: kitaplarını}
+  yok:
+    - {yalin: baskı sayısı, iyelik: baskı sayısı, belirtme: baskı sayısını, ilgi: baskı sayısının}
+    - {yalin: yazar yaşı, iyelik: yazar yaşı, belirtme: yazar yaşını, ilgi: yazar yaşının}
+    - {yalin: rezervasyon sayısı, iyelik: rezervasyon sayısı, belirtme: rezervasyon sayısını, ilgi: rezervasyon sayısının}
+    - {yalin: cilt kalınlığı, iyelik: cilt kalınlığı, belirtme: cilt kalınlığını, ilgi: cilt kalınlığının}
   kavramlar:
     demirbas_no: {rol: kimlik, ad: {tr: Demirbaş No, en: Item ID, kisa: itm_id, ascii: demirbas_no}}
     kayit_tarihi: {rol: tarih, ad: {tr: Kayıt Tarihi, en: Added Date, kisa: add_dt, ascii: kayit_tarihi}}
@@ -255,6 +286,7 @@ kutuphane:
       aralik: [0, 120]
       ondalik: 0
       ad: {tr: Ödünç Sayısı, en: Loan Count, kisa: loan_cnt, ascii: odunc_sayisi}
+      fiil: {cok: en çok ödünç alınan, az: en az ödünç alınan}
       ifade: [{yalin: ödünç sayısı, iyelik: ödünç sayısı, belirtme: ödünç sayısını, ilgi: ödünç sayısının},
               {yalin: ödünç alınma sayısı, iyelik: ödünç alınma sayısı, belirtme: ödünç alınma sayısını,
                ilgi: ödünç alınma sayısının}]
@@ -264,6 +296,7 @@ kutuphane:
       aralik: [40, 900]
       ondalik: 2
       ad: {tr: Fiyat, en: Price, kisa: prc, ascii: fiyat}
+      fiil: {cok: en pahalı, az: en ucuz}
       ifade: [{yalin: fiyat, iyelik: fiyatı, belirtme: fiyatını, ilgi: fiyatının}]
     gecikme:
       rol: olcu
@@ -282,6 +315,11 @@ kutuphane:
 restoran:
   birim: {tekil: sipariş, tekil_ilgi: siparişin, tekil_yonelme: siparişe, cogul: siparişler, cogul_ilgi: siparişlerin,
           cogul_belirtme: siparişleri, cogul_iyelik_ilgi: siparişlerinin, cogul_iyelik_belirtme: siparişlerini}
+  yok:
+    - {yalin: bahşiş, iyelik: bahşişi, belirtme: bahşişini, ilgi: bahşişinin}
+    - {yalin: kalori miktarı, iyelik: kalori miktarı, belirtme: kalori miktarını, ilgi: kalori miktarının}
+    - {yalin: garson sayısı, iyelik: garson sayısı, belirtme: garson sayısını, ilgi: garson sayısının}
+    - {yalin: masa doluluğu, iyelik: masa doluluğu, belirtme: masa doluluğunu, ilgi: masa doluluğunun}
   kavramlar:
     siparis_no: {rol: kimlik, ad: {tr: Sipariş No, en: Order ID, kisa: ord_id, ascii: siparis_no}}
     siparis_tarihi: {rol: tarih, ad: {tr: Sipariş Tarihi, en: Order Date, kisa: ord_dt, ascii: siparis_tarihi}}
@@ -308,6 +346,7 @@ restoran:
       aralik: [80, 2500]
       ondalik: 2
       ad: {tr: Sipariş Tutarı, en: Order Amount, kisa: ord_amt, ascii: siparis_tutari}
+      fiil: {cok: en yüksek tutarlı, az: en düşük tutarlı}
       ifade: [{yalin: sipariş tutarı, iyelik: sipariş tutarı, belirtme: sipariş tutarını, ilgi: sipariş tutarının},
               {yalin: hesap tutarı, iyelik: hesap tutarı, belirtme: hesap tutarını, ilgi: hesap tutarının}]
     urun_adedi:
@@ -323,6 +362,7 @@ restoran:
       aralik: [5, 60]
       ondalik: 0
       ad: {tr: Hazırlama Süresi (dk), en: Prep Time (min), kisa: prep_min, ascii: hazirlama_suresi_dk}
+      fiil: {cok: en uzun sürede hazırlanan, az: en kısa sürede hazırlanan}
       ifade: [{yalin: hazırlama süresi, iyelik: hazırlama süresi, belirtme: hazırlama süresini,
                ilgi: hazırlama süresinin}]
     indirim:
@@ -348,6 +388,11 @@ restoran:
 fabrika:
   birim: {tekil: parti, tekil_ilgi: partinin, tekil_yonelme: partiye, cogul: partiler, cogul_ilgi: partilerin,
           cogul_belirtme: partileri, cogul_iyelik_ilgi: partilerinin, cogul_iyelik_belirtme: partilerini}
+  yok:
+    - {yalin: makine yaşı, iyelik: makine yaşı, belirtme: makine yaşını, ilgi: makine yaşının}
+    - {yalin: bakım maliyeti, iyelik: bakım maliyeti, belirtme: bakım maliyetini, ilgi: bakım maliyetinin}
+    - {yalin: işçi sayısı, iyelik: işçi sayısı, belirtme: işçi sayısını, ilgi: işçi sayısının}
+    - {yalin: hammadde maliyeti, iyelik: hammadde maliyeti, belirtme: hammadde maliyetini, ilgi: hammadde maliyetinin}
   kavramlar:
     parti_no: {rol: kimlik, ad: {tr: Parti No, en: Batch ID, kisa: btch_id, ascii: parti_no}}
     uretim_tarihi: {rol: tarih, ad: {tr: Üretim Tarihi, en: Production Date, kisa: prd_dt, ascii: uretim_tarihi}}
@@ -376,13 +421,14 @@ fabrika:
       ondalik: 0
       ad: {tr: Üretilen Adet, en: Units Produced, kisa: units, ascii: uretilen_adet}
       ifade: [{yalin: üretim adedi, iyelik: üretim adedi, belirtme: üretim adedini, ilgi: üretim adedinin},
-              {yalin: üretilen adet, iyelik: üretilen adedi, belirtme: üretilen adedini, ilgi: üretilen adedinin}]
+              {yalin: üretilen adet, iyelik: üretilen adet, belirtme: üretilen adedi, ilgi: üretilen adedin, sifat_tamlamasi: true}]
     hatali:
       rol: olcu
       yogun: false
       aralik: [0, 400]
       ondalik: 0
       ad: {tr: Hatalı Adet, en: Defective Units, kisa: dfct, ascii: hatali_adet}
+      fiil: {cok: en çok hatalı ürün çıkan, az: en az hatalı ürün çıkan}
       ifade: [{yalin: hatalı ürün sayısı, iyelik: hatalı ürün sayısı, belirtme: hatalı ürün sayısını,
                ilgi: hatalı ürün sayısının},
               {yalin: fire, iyelik: firesi, belirtme: firesini, ilgi: firesinin}]
@@ -418,6 +464,11 @@ banka_kredi:
   birim: {tekil: başvuru, tekil_ilgi: başvurunun, tekil_yonelme: başvuruya, cogul: başvurular,
           cogul_ilgi: başvuruların, cogul_belirtme: başvuruları, cogul_iyelik_ilgi: başvurularının,
           cogul_iyelik_belirtme: başvurularını}
+  yok:
+    - {yalin: kredi notu, iyelik: kredi notu, belirtme: kredi notunu, ilgi: kredi notunun}
+    - {yalin: kefil sayısı, iyelik: kefil sayısı, belirtme: kefil sayısını, ilgi: kefil sayısının}
+    - {yalin: teminat değeri, iyelik: teminat değeri, belirtme: teminat değerini, ilgi: teminat değerinin}
+    - {yalin: mevcut borç, iyelik: mevcut borcu, belirtme: mevcut borcunu, ilgi: mevcut borcunun}
   kavramlar:
     basvuru_no: {rol: kimlik, ad: {tr: Başvuru No, en: Application ID, kisa: app_id, ascii: basvuru_no}}
     basvuru_tarihi: {rol: tarih, ad: {tr: Başvuru Tarihi, en: Application Date, kisa: app_dt, ascii: basvuru_tarihi}}
@@ -445,9 +496,10 @@ banka_kredi:
       aralik: [5000, 3000000]
       ondalik: 0
       ad: {tr: Talep Edilen Tutar, en: Requested Amount, kisa: req_amt, ascii: talep_tutari}
+      fiil: {cok: en yüksek tutarlı, az: en düşük tutarlı}
       ifade: [{yalin: kredi tutarı, iyelik: kredi tutarı, belirtme: kredi tutarını, ilgi: kredi tutarının},
-              {yalin: talep edilen tutar, iyelik: talep edilen tutarı, belirtme: talep edilen tutarını,
-               ilgi: talep edilen tutarının}]
+              {yalin: talep edilen tutar, iyelik: talep edilen tutar, belirtme: talep edilen tutarı,
+               ilgi: talep edilen tutarın, sifat_tamlamasi: true}]
     vade:
       rol: olcu
       yogun: true
@@ -485,78 +537,100 @@ banka_kredi:
       ifade: [{yalin: risk seviyesi, iyelik: risk seviyesi, belirtme: risk seviyesini, ilgi: risk seviyesinin,
                gore: risk seviyesine göre}]
 
-gunes_santrali:
-  birim: {tekil: ölçüm, tekil_ilgi: ölçümün, tekil_yonelme: ölçüme, cogul: ölçümler, cogul_ilgi: ölçümlerin,
-          cogul_belirtme: ölçümleri, cogul_iyelik_ilgi: ölçümlerinin, cogul_iyelik_belirtme: ölçümlerini}
+otel_kat_hizmetleri:
+  birim: {tekil: temizlik, tekil_ilgi: temizliğin, tekil_yonelme: temizliğe, cogul: temizlikler,
+          cogul_ilgi: temizliklerin, cogul_belirtme: temizlikleri, cogul_iyelik_ilgi: temizliklerinin,
+          cogul_iyelik_belirtme: temizliklerini}
+  yok:
+    - {yalin: oda fiyatı, iyelik: oda fiyatı, belirtme: oda fiyatını, ilgi: oda fiyatının}
+    - {yalin: konaklama süresi, iyelik: konaklama süresi, belirtme: konaklama süresini, ilgi: konaklama süresinin}
+    - {yalin: elektrik tüketimi, iyelik: elektrik tüketimi, belirtme: elektrik tüketimini, ilgi: elektrik tüketiminin}
+    - {yalin: şikayet sayısı, iyelik: şikayet sayısı, belirtme: şikayet sayısını, ilgi: şikayet sayısının}
   kavramlar:
-    olcum_no: {rol: kimlik, ad: {tr: Ölçüm No, en: Reading ID, kisa: rd_id, ascii: olcum_no}}
-    olcum_tarihi: {rol: tarih, ad: {tr: Ölçüm Tarihi, en: Reading Date, kisa: rd_dt, ascii: olcum_tarihi}}
-    santral:
+    kayit_no: {rol: kimlik, ad: {tr: Kayıt No, en: Task ID, kisa: tsk_id, ascii: kayit_no}}
+    temizlik_tarihi: {rol: tarih, ad: {tr: Temizlik Tarihi, en: Cleaning Date, kisa: cln_dt, ascii: temizlik_tarihi}}
+    otel:
       rol: kategori
-      ad: {tr: Santral, en: Plant, kisa: plnt, ascii: santral}
-      ifade: [{yalin: santral, gore: santrallere göre, cogul_ilgi: santrallerin}]
-      degerler: [[Karapınar, Karapinar, Karapınar santralindeki, sifat], [Ilgın, Ilgin, Ilgın santralindeki, sifat],
-                 [Ereğli, Eregli, Ereğli santralindeki, sifat]]
-    panel:
+      ad: {tr: Otel, en: Hotel, kisa: htl, ascii: otel}
+      ifade: [{yalin: otel, gore: otellere göre, cogul_ilgi: otellerin}]
+      degerler: [[Sahil, Seaside, Sahil otelindeki, sifat], [Merkez, Downtown, Merkez otelindeki, sifat],
+                 [Termal, Thermal, Termal otelindeki, sifat]]
+    oda_tipi:
       rol: kategori
-      ad: {tr: Panel Tipi, en: Panel Type, kisa: pnl_type, ascii: panel_tipi}
-      ifade: [{yalin: panel tipi, gore: panel tipine göre, cogul_ilgi: panel tiplerinin}]
-      degerler: [[Monokristal, Monocrystalline, monokristal panelli, sifat],
-                 [Polikristal, Polycrystalline, polikristal panelli, sifat],
-                 [İnce Film, Thin Film, ince film panelli, sifat]]
-    hava:
+      ad: {tr: Oda Tipi, en: Room Type, kisa: rm_type, ascii: oda_tipi}
+      ifade: [{yalin: oda tipi, gore: oda tipine göre, cogul_ilgi: oda tiplerinin}]
+      degerler: [[Standart, Standard, standart oda, isim], [Suit, Suite, suit oda, isim],
+                 [Aile, Family, aile odası, isim], [Deluxe, Deluxe, deluxe oda, isim]]
+    temizlik_turu:
       rol: kategori
-      ad: {tr: Hava Durumu, en: Weather, kisa: wthr, ascii: hava_durumu}
-      ifade: [{yalin: hava durumu, gore: hava durumuna göre, cogul_ilgi: hava durumlarının}]
-      degerler: [[Güneşli, Sunny, güneşli havadaki, sifat], [Bulutlu, Cloudy, bulutlu havadaki, sifat],
-                 [Yağmurlu, Rainy, yağmurlu havadaki, sifat]]
-    uretim:
+      ad: {tr: Temizlik Türü, en: Cleaning Type, kisa: cln_type, ascii: temizlik_turu}
+      ifade: [{yalin: temizlik türü, gore: temizlik türüne göre, cogul_ilgi: temizlik türlerinin}]
+      degerler: [[Günlük, Daily, günlük, sifat], [Çıkış, Checkout, çıkış, isim], [Derin, Deep, derin, sifat]]
+    sure:
       rol: olcu
       yogun: false
-      aralik: [50, 5000]
-      ondalik: 1
-      ad: {tr: Üretilen Enerji (kWh), en: Energy Output (kWh), kisa: out_kwh, ascii: uretilen_enerji_kwh}
-      ifade: [{yalin: enerji üretimi, iyelik: enerji üretimi, belirtme: enerji üretimini, ilgi: enerji üretiminin},
-              {yalin: üretim, iyelik: üretimi, belirtme: üretimini, ilgi: üretiminin}]
-    sicaklik:
-      rol: olcu
-      yogun: true
-      aralik: [10, 70]
-      ondalik: 1
-      ad: {tr: Panel Sıcaklığı, en: Panel Temp, kisa: pnl_tmp, ascii: panel_sicakligi}
-      ifade: [{yalin: panel sıcaklığı, iyelik: panel sıcaklığı, belirtme: panel sıcaklığını, ilgi: panel sıcaklığının}]
-    isinim:
-      rol: olcu
-      yogun: true
-      aralik: [100, 1100]
+      aralik: [10, 90]
       ondalik: 0
-      ad: {tr: Güneş Işınımı (W/m2), en: Irradiance (W/m2), kisa: irr_wm2, ascii: gunes_isinimi}
-      ifade: [{yalin: güneş ışınımı, iyelik: güneş ışınımı, belirtme: güneş ışınımını, ilgi: güneş ışınımının}]
-    verim:
-      rol: olcu
-      yogun: true
-      aralik: [8, 24]
-      ondalik: 1
-      ad: {tr: Verimlilik (%), en: Efficiency (%), kisa: eff_pct, ascii: verimlilik}
-      ifade: [{yalin: verimlilik, iyelik: verimliliği, belirtme: verimliliğini, ilgi: verimliliğinin},
-              {yalin: verim, iyelik: verimi, belirtme: verimini, ilgi: veriminin}]
-    ariza:
+      ad: {tr: Temizlik Süresi (dk), en: Cleaning Time (min), kisa: cln_min, ascii: temizlik_suresi_dk}
+      fiil: {cok: en uzun süren, az: en kısa süren}
+      ifade: [{yalin: temizlik süresi, iyelik: temizlik süresi, belirtme: temizlik süresini, ilgi: temizlik süresinin}]
+    havlu:
       rol: olcu
       yogun: false
-      aralik: [0, 240]
+      aralik: [0, 12]
       ondalik: 0
-      ad: {tr: Arıza Süresi (dk), en: Downtime (min), kisa: dwn_min, ascii: ariza_suresi_dk}
-      ifade: [{yalin: arıza süresi, iyelik: arıza süresi, belirtme: arıza süresini, ilgi: arıza süresinin}]
-    kirlilik:
+      ad: {tr: Havlu Sayısı, en: Towels, kisa: twl, ascii: havlu_sayisi}
+      ifade: [{yalin: havlu sayısı, iyelik: havlu sayısı, belirtme: havlu sayısını, ilgi: havlu sayısının}]
+    malzeme:
+      rol: olcu
+      yogun: false
+      aralik: [10, 250]
+      ondalik: 2
+      ad: {tr: Malzeme Maliyeti (TL), en: Supply Cost, kisa: sup_cost, ascii: malzeme_maliyeti}
+      ifade: [{yalin: malzeme maliyeti, iyelik: malzeme maliyeti, belirtme: malzeme maliyetini,
+               ilgi: malzeme maliyetinin}]
+    minibar:
+      rol: olcu
+      yogun: false
+      aralik: [0, 1500]
+      ondalik: 2
+      ad: {tr: Minibar Harcaması, en: Minibar Spend, kisa: mb_spend, ascii: minibar_harcamasi}
+      ifade: [{yalin: minibar harcaması, iyelik: minibar harcaması, belirtme: minibar harcamasını,
+               ilgi: minibar harcamasının}]
+    deterjan:
+      rol: olcu
+      yogun: false
+      aralik: [20, 400]
+      ondalik: 0
+      ad: {tr: Deterjan (ml), en: Detergent (ml), kisa: det_ml, ascii: deterjan_ml}
+      ifade: [{yalin: deterjan kullanımı, iyelik: deterjan kullanımı, belirtme: deterjan kullanımını,
+               ilgi: deterjan kullanımının}]
+    konuk:
       rol: olcek
       aralik: [1, 5]
-      ad: {tr: Kirlilik Seviyesi, en: Soiling Level, kisa: soil_lvl, ascii: kirlilik_seviyesi}
-      ifade: [{yalin: kirlilik seviyesi, iyelik: kirlilik seviyesi, belirtme: kirlilik seviyesini,
-               ilgi: kirlilik seviyesinin, gore: kirlilik seviyesine göre}]
+      ad: {tr: Konuk Sayısı, en: Guests, kisa: gst, ascii: konuk_sayisi}
+      ifade: [{yalin: konuk sayısı, iyelik: konuk sayısı, belirtme: konuk sayısını, ilgi: konuk sayısının,
+               gore: konuk sayısına göre}]
+    memnuniyet:
+      rol: olcek
+      aralik: [1, 5]
+      ad: {tr: Memnuniyet Puanı, en: Satisfaction, kisa: sat_scr, ascii: memnuniyet_puani}
+      ifade: [{yalin: memnuniyet puanı, iyelik: memnuniyet puanı, belirtme: memnuniyet puanını,
+               ilgi: memnuniyet puanının, gore: memnuniyet puanına göre}]
+    kat:
+      rol: olcek
+      aralik: [1, 8]
+      ad: {tr: Kat, en: Floor, kisa: flr, ascii: kat}
+      ifade: [{yalin: kat, iyelik: katı, belirtme: katını, ilgi: katının, gore: katlara göre}]
 
 yazilim_gorev:
   birim: {tekil: görev, tekil_ilgi: görevin, tekil_yonelme: göreve, cogul: görevler, cogul_ilgi: görevlerin,
           cogul_belirtme: görevleri, cogul_iyelik_ilgi: görevlerinin, cogul_iyelik_belirtme: görevlerini}
+  yok:
+    - {yalin: kod satırı sayısı, iyelik: kod satırı sayısı, belirtme: kod satırı sayısını, ilgi: kod satırı sayısının}
+    - {yalin: test kapsamı, iyelik: test kapsamı, belirtme: test kapsamını, ilgi: test kapsamının}
+    - {yalin: müşteri memnuniyeti, iyelik: müşteri memnuniyeti, belirtme: müşteri memnuniyetini, ilgi: müşteri memnuniyetinin}
+    - {yalin: geliştirici deneyimi, iyelik: geliştirici deneyimi, belirtme: geliştirici deneyimini, ilgi: geliştirici deneyiminin}
   kavramlar:
     gorev_kodu: {rol: kimlik, ad: {tr: Görev Kodu, en: Ticket ID, kisa: tkt_id, ascii: gorev_kodu}}
     acilis_tarihi: {rol: tarih, ad: {tr: Açılış Tarihi, en: Created Date, kisa: crt_dt, ascii: acilis_tarihi}}
@@ -584,21 +658,22 @@ yazilim_gorev:
       aralik: [1, 80]
       ondalik: 0
       ad: {tr: Tahmini Süre (saat), en: Estimate (h), kisa: est_h, ascii: tahmini_sure_saat}
-      ifade: [{yalin: tahmini süre, iyelik: tahmini süresi, belirtme: tahmini süresini, ilgi: tahmini süresinin}]
+      ifade: [{yalin: tahmini süre, iyelik: tahmini süre, belirtme: tahmini süreyi, ilgi: tahmini sürenin, sifat_tamlamasi: true}]
     harcanan:
       rol: olcu
       yogun: false
       aralik: [1, 120]
       ondalik: 0
       ad: {tr: Harcanan Süre (saat), en: Time Spent (h), kisa: spent_h, ascii: harcanan_sure_saat}
-      ifade: [{yalin: harcanan süre, iyelik: harcanan süresi, belirtme: harcanan süresini, ilgi: harcanan süresinin},
-              {yalin: harcanan zaman, iyelik: harcanan zamanı, belirtme: harcanan zamanını, ilgi: harcanan zamanının}]
+      ifade: [{yalin: harcanan süre, iyelik: harcanan süre, belirtme: harcanan süreyi, ilgi: harcanan sürenin, sifat_tamlamasi: true},
+              {yalin: harcanan zaman, iyelik: harcanan zaman, belirtme: harcanan zamanı, ilgi: harcanan zamanın, sifat_tamlamasi: true}]
     yorum:
       rol: olcu
       yogun: false
       aralik: [0, 40]
       ondalik: 0
       ad: {tr: Yorum Sayısı, en: Comments, kisa: cmnts, ascii: yorum_sayisi}
+      fiil: {cok: en çok yorum alan, az: en az yorum alan}
       ifade: [{yalin: yorum sayısı, iyelik: yorum sayısı, belirtme: yorum sayısını, ilgi: yorum sayısının}]
     hata:
       rol: olcu
@@ -617,6 +692,11 @@ yazilim_gorev:
 depo_stok:
   birim: {tekil: ürün, tekil_ilgi: ürünün, tekil_yonelme: ürüne, cogul: ürünler, cogul_ilgi: ürünlerin,
           cogul_belirtme: ürünleri, cogul_iyelik_ilgi: ürünlerinin, cogul_iyelik_belirtme: ürünlerini}
+  yok:
+    - {yalin: iade oranı, iyelik: iade oranı, belirtme: iade oranını, ilgi: iade oranının}
+    - {yalin: kâr marjı, iyelik: kâr marjı, belirtme: kâr marjını, ilgi: kâr marjının}
+    - {yalin: sipariş sıklığı, iyelik: sipariş sıklığı, belirtme: sipariş sıklığını, ilgi: sipariş sıklığının}
+    - {yalin: son kullanma süresi, iyelik: son kullanma süresi, belirtme: son kullanma süresini, ilgi: son kullanma süresinin}
   kavramlar:
     stok_kodu: {rol: kimlik, ad: {tr: Stok Kodu, en: SKU Code, kisa: sku_code, ascii: stok_kodu}}
     sayim_tarihi: {rol: tarih, ad: {tr: Sayım Tarihi, en: Count Date, kisa: cnt_dt, ascii: sayim_tarihi}}
@@ -624,7 +704,7 @@ depo_stok:
       rol: kategori
       ad: {tr: Kategori, en: Category, kisa: cat, ascii: kategori}
       ifade: [{yalin: kategori, gore: kategoriye göre, cogul_ilgi: kategorilerin}]
-      degerler: [[Gıda, Food, gıda, isim], [Temizlik, Cleaning, temizlik, isim], [Kırtasiye, Stationery, kırtasiye, isim],
+      degerler: [[Hırdavat, Hardware, hırdavat, isim], [Temizlik, Cleaning, temizlik, isim], [Kırtasiye, Stationery, kırtasiye, isim],
                  [Elektronik, Electronics, elektronik, isim]]
     depo:
       rol: kategori
@@ -653,6 +733,7 @@ depo_stok:
       aralik: [2, 3000]
       ondalik: 2
       ad: {tr: Birim Fiyat, en: Unit Price, kisa: unit_prc, ascii: birim_fiyat}
+      fiil: {cok: en pahalı, az: en ucuz}
       ifade: [{yalin: birim fiyat, iyelik: birim fiyatı, belirtme: birim fiyatını, ilgi: birim fiyatının}]
     satis:
       rol: olcu
@@ -660,6 +741,7 @@ depo_stok:
       aralik: [0, 2000]
       ondalik: 0
       ad: {tr: Aylık Satış Adedi, en: Monthly Units Sold, kisa: mth_sold, ascii: aylik_satis_adedi}
+      fiil: {cok: en çok satan, az: en az satan}
       ifade: [{yalin: aylık satış adedi, iyelik: aylık satış adedi, belirtme: aylık satış adedini,
                ilgi: aylık satış adedinin}]
     raf_omru:
@@ -675,6 +757,7 @@ depo_stok:
       aralik: [0.1, 40]
       ondalik: 2
       ad: {tr: Ağırlık (kg), en: Weight (kg), kisa: wght_kg, ascii: agirlik_kg}
+      fiil: {cok: en ağır, az: en hafif}
       ifade: [{yalin: ağırlık, iyelik: ağırlığı, belirtme: ağırlığını, ilgi: ağırlığının}]
     raf_seviyesi:
       rol: olcek
@@ -686,6 +769,11 @@ depo_stok:
 otopark:
   birim: {tekil: giriş, tekil_ilgi: girişin, tekil_yonelme: girişe, cogul: girişler, cogul_ilgi: girişlerin,
           cogul_belirtme: girişleri, cogul_iyelik_ilgi: girişlerinin, cogul_iyelik_belirtme: girişlerini}
+  yok:
+    - {yalin: araç yaşı, iyelik: araç yaşı, belirtme: araç yaşını, ilgi: araç yaşının}
+    - {yalin: yakıt tüketimi, iyelik: yakıt tüketimi, belirtme: yakıt tüketimini, ilgi: yakıt tüketiminin}
+    - {yalin: hasar sayısı, iyelik: hasar sayısı, belirtme: hasar sayısını, ilgi: hasar sayısının}
+    - {yalin: sürücü yaşı, iyelik: sürücü yaşı, belirtme: sürücü yaşını, ilgi: sürücü yaşının}
   kavramlar:
     kayit_no: {rol: kimlik, ad: {tr: Kayıt No, en: Ticket No, kisa: tkt_no, ascii: kayit_no}}
     giris_tarihi: {rol: tarih, ad: {tr: Giriş Tarihi, en: Entry Date, kisa: ent_dt, ascii: giris_tarihi}}
@@ -713,6 +801,7 @@ otopark:
       aralik: [5, 1440]
       ondalik: 0
       ad: {tr: Park Süresi (dk), en: Duration (min), kisa: dur_min, ascii: park_suresi_dk}
+      fiil: {cok: en uzun kalan, az: en kısa kalan}
       ifade: [{yalin: park süresi, iyelik: park süresi, belirtme: park süresini, ilgi: park süresinin},
               {yalin: kalış süresi, iyelik: kalış süresi, belirtme: kalış süresini, ilgi: kalış süresinin}]
     ucret:
@@ -722,7 +811,7 @@ otopark:
       ondalik: 2
       ad: {tr: Ücret (TL), en: Fee (TRY), kisa: fee, ascii: ucret_tl}
       ifade: [{yalin: park ücreti, iyelik: park ücreti, belirtme: park ücretini, ilgi: park ücretinin},
-              {yalin: ödenen ücret, iyelik: ödenen ücreti, belirtme: ödenen ücretini, ilgi: ödenen ücretinin}]
+              {yalin: ödenen ücret, iyelik: ödenen ücret, belirtme: ödenen ücreti, ilgi: ödenen ücretin, sifat_tamlamasi: true}]
     doluluk:
       rol: olcu
       yogun: true
@@ -746,6 +835,11 @@ otopark:
 balikcilik:
   birim: {tekil: sefer, tekil_ilgi: seferin, tekil_yonelme: sefere, cogul: seferler, cogul_ilgi: seferlerin,
           cogul_belirtme: seferleri, cogul_iyelik_ilgi: seferlerinin, cogul_iyelik_belirtme: seferlerini}
+  yok:
+    - {yalin: su sıcaklığı, iyelik: su sıcaklığı, belirtme: su sıcaklığını, ilgi: su sıcaklığının}
+    - {yalin: motor gücü, iyelik: motor gücü, belirtme: motor gücünü, ilgi: motor gücünün}
+    - {yalin: tekne uzunluğu, iyelik: tekne uzunluğu, belirtme: tekne uzunluğunu, ilgi: tekne uzunluğunun}
+    - {yalin: buz kullanımı, iyelik: buz kullanımı, belirtme: buz kullanımını, ilgi: buz kullanımının}
   kavramlar:
     sefer_no: {rol: kimlik, ad: {tr: Sefer No, en: Trip ID, kisa: trp_id, ascii: sefer_no}}
     sefer_tarihi: {rol: tarih, ad: {tr: Sefer Tarihi, en: Trip Date, kisa: trp_dt, ascii: sefer_tarihi}}
@@ -773,6 +867,7 @@ balikcilik:
       aralik: [50, 8000]
       ondalik: 0
       ad: {tr: Av Miktarı (kg), en: Catch (kg), kisa: ctch_kg, ascii: av_miktari_kg}
+      fiil: {cok: en çok av yapılan, az: en az av yapılan}
       ifade: [{yalin: av miktarı, iyelik: av miktarı, belirtme: av miktarını, ilgi: av miktarının}]
     yakit:
       rol: olcu
@@ -787,6 +882,7 @@ balikcilik:
       aralik: [2, 72]
       ondalik: 0
       ad: {tr: Sefer Süresi (saat), en: Trip Hours, kisa: trp_h, ascii: sefer_suresi_saat}
+      fiil: {cok: en uzun süren, az: en kısa süren}
       ifade: [{yalin: sefer süresi, iyelik: sefer süresi, belirtme: sefer süresini, ilgi: sefer süresinin}]
     tayfa:
       rol: olcu
@@ -812,6 +908,11 @@ balikcilik:
 aricilik:
   birim: {tekil: kovan, tekil_ilgi: kovanın, tekil_yonelme: kovana, cogul: kovanlar, cogul_ilgi: kovanların,
           cogul_belirtme: kovanları, cogul_iyelik_ilgi: kovanlarının, cogul_iyelik_belirtme: kovanlarını}
+  yok:
+    - {yalin: polen miktarı, iyelik: polen miktarı, belirtme: polen miktarını, ilgi: polen miktarının}
+    - {yalin: ana arı yaşı, iyelik: ana arı yaşı, belirtme: ana arı yaşını, ilgi: ana arı yaşının}
+    - {yalin: nem oranı, iyelik: nem oranı, belirtme: nem oranını, ilgi: nem oranının}
+    - {yalin: şurup kullanımı, iyelik: şurup kullanımı, belirtme: şurup kullanımını, ilgi: şurup kullanımının}
   kavramlar:
     kovan_no: {rol: kimlik, ad: {tr: Kovan No, en: Hive ID, kisa: hive_id, ascii: kovan_no}}
     kontrol_tarihi: {rol: tarih, ad: {tr: Kontrol Tarihi, en: Inspection Date, kisa: insp_dt, ascii: kontrol_tarihi}}
@@ -838,6 +939,7 @@ aricilik:
       aralik: [0, 60]
       ondalik: 1
       ad: {tr: Bal Üretimi (kg), en: Honey Yield (kg), kisa: hny_kg, ascii: bal_uretimi_kg}
+      fiil: {cok: en çok bal veren, az: en az bal veren}
       ifade: [{yalin: bal üretimi, iyelik: bal üretimi, belirtme: bal üretimini, ilgi: bal üretiminin},
               {yalin: bal miktarı, iyelik: bal miktarı, belirtme: bal miktarını, ilgi: bal miktarının}]
     cerceve:
@@ -878,6 +980,11 @@ aricilik:
 insaat_projesi:
   birim: {tekil: proje, tekil_ilgi: projenin, tekil_yonelme: projeye, cogul: projeler, cogul_ilgi: projelerin,
           cogul_belirtme: projeleri, cogul_iyelik_ilgi: projelerinin, cogul_iyelik_belirtme: projelerini}
+  yok:
+    - {yalin: kat sayısı, iyelik: kat sayısı, belirtme: kat sayısını, ilgi: kat sayısının}
+    - {yalin: beton miktarı, iyelik: beton miktarı, belirtme: beton miktarını, ilgi: beton miktarının}
+    - {yalin: vinç sayısı, iyelik: vinç sayısı, belirtme: vinç sayısını, ilgi: vinç sayısının}
+    - {yalin: enerji tüketimi, iyelik: enerji tüketimi, belirtme: enerji tüketimini, ilgi: enerji tüketiminin}
   kavramlar:
     proje_kodu: {rol: kimlik, ad: {tr: Proje Kodu, en: Project Code, kisa: prj_cd, ascii: proje_kodu}}
     baslangic: {rol: tarih, ad: {tr: Başlangıç Tarihi, en: Start Date, kisa: strt_dt, ascii: baslangic_tarihi}}
@@ -906,6 +1013,7 @@ insaat_projesi:
       aralik: [1, 500]
       ondalik: 1
       ad: {tr: Bütçe (Milyon TL), en: Budget (M TRY), kisa: bdgt_m, ascii: butce_milyon}
+      fiil: {cok: en büyük bütçeli, az: en küçük bütçeli}
       ifade: [{yalin: bütçe, iyelik: bütçesi, belirtme: bütçesini, ilgi: bütçesinin}]
     maliyet:
       rol: olcu
@@ -914,14 +1022,15 @@ insaat_projesi:
       ondalik: 1
       ad: {tr: Gerçekleşen Maliyet (Milyon TL), en: Actual Cost (M TRY), kisa: act_cost, ascii: gerceklesen_maliyet}
       ifade: [{yalin: maliyet, iyelik: maliyeti, belirtme: maliyetini, ilgi: maliyetinin},
-              {yalin: gerçekleşen maliyet, iyelik: gerçekleşen maliyeti, belirtme: gerçekleşen maliyetini,
-               ilgi: gerçekleşen maliyetinin}]
+              {yalin: gerçekleşen maliyet, iyelik: gerçekleşen maliyet, belirtme: gerçekleşen maliyeti,
+               ilgi: gerçekleşen maliyetin, sifat_tamlamasi: true}]
     gecikme:
       rol: olcu
       yogun: false
       aralik: [0, 400]
       ondalik: 0
       ad: {tr: Gecikme (Gün), en: Delay (days), kisa: dly_d, ascii: gecikme_gun}
+      fiil: {cok: en çok geciken, az: en az geciken}
       ifade: [{yalin: gecikme, iyelik: gecikmesi, belirtme: gecikmesini, ilgi: gecikmesinin}]
     isci:
       rol: olcu

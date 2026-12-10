@@ -1,641 +1,750 @@
 # Kavram sözlüğü: Türkçe ek biçimleri kontrol listesi
 
-Kaynak: `eval/egitim/kavramlar.yaml` (bu dosya ondan üretilir: `python -m eval.egitim.kavram_uretec --kontrol-listesi eval/egitim/kavram_kontrol.md`). Yanlış bir biçimi YAML'da düzeltin.
+Kaynak: `eval/egitim/kavramlar.yaml` (bu dosya ondan üretilir: `python -m eval.egitim.kavram_uretec --kontrol-listesi eval/egitim/kavram_kontrol.md`). Yanlış bir biçimi YAML'da düzeltin; eğitimden önce veri yeniden üretilir.
+
+## 1. Sıfat tamlaması olarak işaretlenenler (iyelik eki almaz)
+
+Kural (kullanıcı, 2026-12-10): başında -an/-en ile biten kelime olan adlar iyelik eki almaz. "tahmini" ve "ekili" aynı yapıda olduğu için işaretlendi ("ekili alan": kullanıcı onayı 2026-12-10). Kalıplar bu ifadeleri birimin ilgi hâline bağlamaz, bulunma hâli kullanır: "görevlerin ortalama harcanan süresi" yerine "görevlerde ortalama harcanan süre".
+
+- [ ] tarim `ekili_alan`: yalın **ekili alan**, iyelik **ekili alan**, belirtme **ekili alanı**, ilgi **ekili alanın**
+    - örnek: "tarlalarda ortalama ekili alan", "tarlalarda ekili alanın medyanı", "ekili alan 5 üzerinde olan tarlalar", "ekili alanı karşılaştır"
+- [ ] fabrika `adet`: yalın **üretilen adet**, iyelik **üretilen adet**, belirtme **üretilen adedi**, ilgi **üretilen adedin**
+    - örnek: "partilerde ortalama üretilen adet", "partilerde üretilen adedin medyanı", "üretilen adet 5 üzerinde olan partiler", "üretilen adedi karşılaştır"
+- [ ] banka_kredi `tutar`: yalın **talep edilen tutar**, iyelik **talep edilen tutar**, belirtme **talep edilen tutarı**, ilgi **talep edilen tutarın**
+    - örnek: "başvurularda ortalama talep edilen tutar", "başvurularda talep edilen tutarın medyanı", "talep edilen tutar 5 üzerinde olan başvurular", "talep edilen tutarı karşılaştır"
+- [ ] yazilim_gorev `tahmini`: yalın **tahmini süre**, iyelik **tahmini süre**, belirtme **tahmini süreyi**, ilgi **tahmini sürenin**
+    - örnek: "görevlerde ortalama tahmini süre", "görevlerde tahmini sürenin medyanı", "tahmini süre 5 üzerinde olan görevler", "tahmini süreyi karşılaştır"
+- [ ] yazilim_gorev `harcanan`: yalın **harcanan süre**, iyelik **harcanan süre**, belirtme **harcanan süreyi**, ilgi **harcanan sürenin**
+    - örnek: "görevlerde ortalama harcanan süre", "görevlerde harcanan sürenin medyanı", "harcanan süre 5 üzerinde olan görevler", "harcanan süreyi karşılaştır"
+- [ ] yazilim_gorev `harcanan`: yalın **harcanan zaman**, iyelik **harcanan zaman**, belirtme **harcanan zamanı**, ilgi **harcanan zamanın**
+    - örnek: "görevlerde ortalama harcanan zaman", "görevlerde harcanan zamanın medyanı", "harcanan zaman 5 üzerinde olan görevler", "harcanan zamanı karşılaştır"
+- [ ] otopark `ucret`: yalın **ödenen ücret**, iyelik **ödenen ücret**, belirtme **ödenen ücreti**, ilgi **ödenen ücretin**
+    - örnek: "girişlerde ortalama ödenen ücret", "girişlerde ödenen ücretin medyanı", "ödenen ücret 5 üzerinde olan girişler", "ödenen ücreti karşılaştır"
+- [ ] insaat_projesi `maliyet`: yalın **gerçekleşen maliyet**, iyelik **gerçekleşen maliyet**, belirtme **gerçekleşen maliyeti**, ilgi **gerçekleşen maliyetin**
+    - örnek: "projelerde ortalama gerçekleşen maliyet", "projelerde gerçekleşen maliyetin medyanı", "gerçekleşen maliyet 5 üzerinde olan projeler", "gerçekleşen maliyeti karşılaştır"
+
+İşaretlenmeyen (kullanıcı kararı 2026-12-10): banka_kredi `yas` "başvuran yaşı" isim tamlamasıdır (başvuran yaşının, ortalama başvuran yaşı); sütun adlarındaki "Bulunan Hata", "Tahmini Arı Sayısı" komutta kullanılmaz.
+
+## 2. Alanlar
 
 Biçimlerin kalıplarda kullanımı:
 - birim `cogul_ilgi`: "**gönderilerin** ortalama ağırlığı"; `cogul_belirtme`: "**gönderileri** listele"
 - birim `cogul_iyelik_ilgi` / `cogul_iyelik_belirtme`: isim türü değerle "buğday **tarlalarının**"
 - birim `tekil_ilgi`: "… olan **gönderinin** bilgilerini göster"; `tekil_yonelme`: "hangi **gönderiye** ait"
+- birim bulunma (koddan türetilir, sıfat tamlamasıyla): "**gönderilerde** ortalama …", "buğday **tarlalarında**"
 - ölçü `iyelik`: "gönderilerin **ağırlığı**", "**ağırlığı** 5 üzerinde olan"; `belirtme`: "**ağırlığını** karşılaştır"; `ilgi`: "**ağırlığının** medyanı"
+- ölçü `fiil`: "**en çok ödünç alınan** 3 kitap" (azalan), "**en az ödünç alınan** kitap" (artan)
 - kategori `gore`: "**bölgeye göre** ortalama …"; `cogul_ilgi`: "**bölgelerin** dağılımı"
 - değer `sifat`: "**kuzeydeki** gönderilerin"; `isim`: "**buğday** tarlalarının"
+- `yok`: tabloda_yok reddi için alanın konusundan, hiçbir tabloda olmayan ölçüler
 
-## kargo
+### kargo
 
-- [ ] birim: tekil: **gönderi**, tekil_ilgi: **gönderinin**, tekil_yonelme: **gönderiye**, cogul: **gönderiler**, cogul_ilgi: **gönderilerin**, cogul_belirtme: **gönderileri**, cogul_iyelik_ilgi: **gönderilerinin**, cogul_iyelik_belirtme: **gönderilerini**
+- [ ] birim: tekil: **gönderi**, tekil_ilgi: **gönderinin**, tekil_yonelme: **gönderiye**, cogul: **gönderiler**, cogul_ilgi: **gönderilerin**, cogul_belirtme: **gönderileri**, cogul_iyelik_ilgi: **gönderilerinin**, cogul_iyelik_belirtme: **gönderilerini**; bulunma: **gönderilerde**, iyelikli bulunma: **gönderilerinde**
 - [ ] `gonderi_no` (kimlik): Gönderi No / Shipment ID / shp_id / gonderi_no
 - [ ] `gonderim_tarihi` (tarih): Gönderim Tarihi / Ship Date / shp_dt / gonderim_tarihi
 - [ ] `teslimat_tipi` (kategori): Teslimat Tipi / Delivery Type / dlv_type / teslimat_tipi
     - yalin: **teslimat tipi**, gore: **teslimat tipine göre**, cogul_ilgi: **teslimat tiplerinin**
       - örnek: "teslimat tipine göre ortalama …", "teslimat tiplerinin dağılımı"
-    - değer Standart / Standard: ifade **standart** (sifat) → "standart gönderilerin …"
-    - değer Ekspres / Express: ifade **ekspres** (sifat) → "ekspres gönderilerin …"
-    - değer Aynı Gün / Same Day: ifade **aynı gün teslimatlı** (sifat) → "aynı gün teslimatlı gönderilerin …"
+    - değer Standart / Standard: ifade **standart** (sifat) → "standart gönderilerin …", "standart gönderilerde …"
+    - değer Ekspres / Express: ifade **ekspres** (sifat) → "ekspres gönderilerin …", "ekspres gönderilerde …"
+    - değer Aynı Gün / Same Day: ifade **aynı gün teslimatlı** (sifat) → "aynı gün teslimatlı gönderilerin …", "aynı gün teslimatlı gönderilerde …"
 - [ ] `bolge` (kategori): Bölge / Region / rgn / bolge
     - yalin: **bölge**, gore: **bölgeye göre**, cogul_ilgi: **bölgelerin**
       - örnek: "bölgeye göre ortalama …", "bölgelerin dağılımı"
-    - değer Kuzey / North: ifade **kuzeydeki** (sifat) → "kuzeydeki gönderilerin …"
-    - değer Güney / South: ifade **güneydeki** (sifat) → "güneydeki gönderilerin …"
-    - değer Doğu / East: ifade **doğudaki** (sifat) → "doğudaki gönderilerin …"
-    - değer Batı / West: ifade **batıdaki** (sifat) → "batıdaki gönderilerin …"
+    - değer Kuzey / North: ifade **kuzeydeki** (sifat) → "kuzeydeki gönderilerin …", "kuzeydeki gönderilerde …"
+    - değer Güney / South: ifade **güneydeki** (sifat) → "güneydeki gönderilerin …", "güneydeki gönderilerde …"
+    - değer Doğu / East: ifade **doğudaki** (sifat) → "doğudaki gönderilerin …", "doğudaki gönderilerde …"
+    - değer Batı / West: ifade **batıdaki** (sifat) → "batıdaki gönderilerin …", "batıdaki gönderilerde …"
 - [ ] `paket_tipi` (kategori): Paket Tipi / Package Type / pkg_type / paket_tipi
     - yalin: **paket tipi**, gore: **paket tipine göre**, cogul_ilgi: **paket tiplerinin**
       - örnek: "paket tipine göre ortalama …", "paket tiplerinin dağılımı"
-    - değer Zarf / Envelope: ifade **zarf tipindeki** (sifat) → "zarf tipindeki gönderilerin …"
-    - değer Koli / Box: ifade **koli tipindeki** (sifat) → "koli tipindeki gönderilerin …"
-    - değer Palet / Pallet: ifade **palet tipindeki** (sifat) → "palet tipindeki gönderilerin …"
+    - değer Zarf / Envelope: ifade **zarf tipindeki** (sifat) → "zarf tipindeki gönderilerin …", "zarf tipindeki gönderilerde …"
+    - değer Koli / Box: ifade **koli tipindeki** (sifat) → "koli tipindeki gönderilerin …", "koli tipindeki gönderilerde …"
+    - değer Palet / Pallet: ifade **palet tipindeki** (sifat) → "palet tipindeki gönderilerin …", "palet tipindeki gönderilerde …"
 - [ ] `agirlik` (olcu): Ağırlık (kg) / Weight (kg) / wght_kg / agirlik_kg
+    - fiil: **en ağır** 3 gönderi / **en hafif** gönderi
     - yalin: **ağırlık**, iyelik: **ağırlığı**, belirtme: **ağırlığını**, ilgi: **ağırlığının**
-      - örnek: "gönderilerin ortalama ağırlığı", "ağırlığının medyanı", "ağırlığı 5 üzerinde olan gönderiler", "ağırlığını karşılaştır"
+      - örnek: "gönderilerin ortalama ağırlığı", "gönderilerin ağırlığının medyanı", "ağırlığı 5 üzerinde olan gönderiler", "ağırlığını karşılaştır"
     - yalin: **kilo**, iyelik: **kilosu**, belirtme: **kilosunu**, ilgi: **kilosunun**
-      - örnek: "gönderilerin ortalama kilosu", "kilosunun medyanı", "kilosu 5 üzerinde olan gönderiler", "kilosunu karşılaştır"
+      - örnek: "gönderilerin ortalama kilosu", "gönderilerin kilosunun medyanı", "kilosu 5 üzerinde olan gönderiler", "kilosunu karşılaştır"
 - [ ] `teslim_suresi` (olcu): Teslim Süresi (Gün) / Delivery Days / dlv_days / teslim_suresi_gun
     - yalin: **teslim süresi**, iyelik: **teslim süresi**, belirtme: **teslim süresini**, ilgi: **teslim süresinin**
-      - örnek: "gönderilerin ortalama teslim süresi", "teslim süresinin medyanı", "teslim süresi 5 üzerinde olan gönderiler", "teslim süresini karşılaştır"
+      - örnek: "gönderilerin ortalama teslim süresi", "gönderilerin teslim süresinin medyanı", "teslim süresi 5 üzerinde olan gönderiler", "teslim süresini karşılaştır"
     - yalin: **teslimat süresi**, iyelik: **teslimat süresi**, belirtme: **teslimat süresini**, ilgi: **teslimat süresinin**
-      - örnek: "gönderilerin ortalama teslimat süresi", "teslimat süresinin medyanı", "teslimat süresi 5 üzerinde olan gönderiler", "teslimat süresini karşılaştır"
+      - örnek: "gönderilerin ortalama teslimat süresi", "gönderilerin teslimat süresinin medyanı", "teslimat süresi 5 üzerinde olan gönderiler", "teslimat süresini karşılaştır"
 - [ ] `ucret` (olcu): Kargo Ücreti / Shipping Fee / shp_fee / kargo_ucreti
     - yalin: **kargo ücreti**, iyelik: **kargo ücreti**, belirtme: **kargo ücretini**, ilgi: **kargo ücretinin**
-      - örnek: "gönderilerin ortalama kargo ücreti", "kargo ücretinin medyanı", "kargo ücreti 5 üzerinde olan gönderiler", "kargo ücretini karşılaştır"
+      - örnek: "gönderilerin ortalama kargo ücreti", "gönderilerin kargo ücretinin medyanı", "kargo ücreti 5 üzerinde olan gönderiler", "kargo ücretini karşılaştır"
     - yalin: **gönderim bedeli**, iyelik: **gönderim bedeli**, belirtme: **gönderim bedelini**, ilgi: **gönderim bedelinin**
-      - örnek: "gönderilerin ortalama gönderim bedeli", "gönderim bedelinin medyanı", "gönderim bedeli 5 üzerinde olan gönderiler", "gönderim bedelini karşılaştır"
+      - örnek: "gönderilerin ortalama gönderim bedeli", "gönderilerin gönderim bedelinin medyanı", "gönderim bedeli 5 üzerinde olan gönderiler", "gönderim bedelini karşılaştır"
 - [ ] `mesafe` (olcu): Mesafe (km) / Distance (km) / dist_km / mesafe_km
+    - fiil: **en uzağa giden** 3 gönderi / **en yakına giden** gönderi
     - yalin: **mesafe**, iyelik: **mesafesi**, belirtme: **mesafesini**, ilgi: **mesafesinin**
-      - örnek: "gönderilerin ortalama mesafesi", "mesafesinin medyanı", "mesafesi 5 üzerinde olan gönderiler", "mesafesini karşılaştır"
+      - örnek: "gönderilerin ortalama mesafesi", "gönderilerin mesafesinin medyanı", "mesafesi 5 üzerinde olan gönderiler", "mesafesini karşılaştır"
 - [ ] `musteri_puani` (olcek): Müşteri Puanı / Customer Rating / cust_rt / musteri_puani
     - yalin: **müşteri puanı**, iyelik: **müşteri puanı**, belirtme: **müşteri puanını**, ilgi: **müşteri puanının**, gore: **müşteri puanına göre**
-      - örnek: "gönderilerin ortalama müşteri puanı", "müşteri puanının medyanı", "müşteri puanı 5 üzerinde olan gönderiler", "müşteri puanını karşılaştır"
+      - örnek: "gönderilerin ortalama müşteri puanı", "gönderilerin müşteri puanının medyanı", "müşteri puanı 5 üzerinde olan gönderiler", "müşteri puanını karşılaştır"
+- [ ] yok: yalin: **iade oranı**, iyelik: **iade oranı**, belirtme: **iade oranını**, ilgi: **iade oranının**
+- [ ] yok: yalin: **gümrük vergisi**, iyelik: **gümrük vergisi**, belirtme: **gümrük vergisini**, ilgi: **gümrük vergisinin**
+- [ ] yok: yalin: **hasar tazminatı**, iyelik: **hasar tazminatı**, belirtme: **hasar tazminatını**, ilgi: **hasar tazminatının**
+- [ ] yok: yalin: **kurye deneyimi**, iyelik: **kurye deneyimi**, belirtme: **kurye deneyimini**, ilgi: **kurye deneyiminin**
 
-## tarim
+### tarim
 
-- [ ] birim: tekil: **tarla**, tekil_ilgi: **tarlanın**, tekil_yonelme: **tarlaya**, cogul: **tarlalar**, cogul_ilgi: **tarlaların**, cogul_belirtme: **tarlaları**, cogul_iyelik_ilgi: **tarlalarının**, cogul_iyelik_belirtme: **tarlalarını**
+- [ ] birim: tekil: **tarla**, tekil_ilgi: **tarlanın**, tekil_yonelme: **tarlaya**, cogul: **tarlalar**, cogul_ilgi: **tarlaların**, cogul_belirtme: **tarlaları**, cogul_iyelik_ilgi: **tarlalarının**, cogul_iyelik_belirtme: **tarlalarını**; bulunma: **tarlalarda**, iyelikli bulunma: **tarlalarında**
 - [ ] `tarla_no` (kimlik): Tarla No / Field ID / fld_id / tarla_no
 - [ ] `hasat_tarihi` (tarih): Hasat Tarihi / Harvest Date / hrv_dt / hasat_tarihi
 - [ ] `urun` (kategori): Ürün / Crop / crp / urun
     - yalin: **ürün**, gore: **ürüne göre**, cogul_ilgi: **ürünlerin**
       - örnek: "ürüne göre ortalama …", "ürünlerin dağılımı"
-    - değer Buğday / Wheat: ifade **buğday** (isim) → "buğday tarlalarının …"
-    - değer Mısır / Corn: ifade **mısır** (isim) → "mısır tarlalarının …"
-    - değer Ayçiçeği / Sunflower: ifade **ayçiçeği** (isim) → "ayçiçeği tarlalarının …"
-    - değer Pamuk / Cotton: ifade **pamuk** (isim) → "pamuk tarlalarının …"
+    - değer Buğday / Wheat: ifade **buğday** (isim) → "buğday tarlalarının …", "buğday tarlalarında …"
+    - değer Mısır / Corn: ifade **mısır** (isim) → "mısır tarlalarının …", "mısır tarlalarında …"
+    - değer Ayçiçeği / Sunflower: ifade **ayçiçeği** (isim) → "ayçiçeği tarlalarının …", "ayçiçeği tarlalarında …"
+    - değer Pamuk / Cotton: ifade **pamuk** (isim) → "pamuk tarlalarının …", "pamuk tarlalarında …"
 - [ ] `sulama` (kategori): Sulama Türü / Irrigation / irr / sulama_turu
     - yalin: **sulama türü**, gore: **sulama türüne göre**, cogul_ilgi: **sulama türlerinin**
       - örnek: "sulama türüne göre ortalama …", "sulama türlerinin dağılımı"
-    - değer Damla / Drip: ifade **damla sulamalı** (sifat) → "damla sulamalı tarlaların …"
-    - değer Salma / Flood: ifade **salma sulamalı** (sifat) → "salma sulamalı tarlaların …"
-    - değer Yok / No Irrigation: ifade **sulamasız** (sifat) → "sulamasız tarlaların …"
+    - değer Damla / Drip: ifade **damla sulamalı** (sifat) → "damla sulamalı tarlaların …", "damla sulamalı tarlalarda …"
+    - değer Salma / Flood: ifade **salma sulamalı** (sifat) → "salma sulamalı tarlaların …", "salma sulamalı tarlalarda …"
+    - değer Yok / No Irrigation: ifade **sulamasız** (sifat) → "sulamasız tarlaların …", "sulamasız tarlalarda …"
 - [ ] `il` (kategori): İl / Province / prv / il
     - yalin: **il**, gore: **illere göre**, cogul_ilgi: **illerin**
       - örnek: "illere göre ortalama …", "illerin dağılımı"
-    - değer Konya / Konya: ifade **Konya'daki** (sifat) → "Konya'daki tarlaların …"
-    - değer Adana / Adana: ifade **Adana'daki** (sifat) → "Adana'daki tarlaların …"
-    - değer Şanlıurfa / Sanliurfa: ifade **Şanlıurfa'daki** (sifat) → "Şanlıurfa'daki tarlaların …"
-    - değer Edirne / Edirne: ifade **Edirne'deki** (sifat) → "Edirne'deki tarlaların …"
+    - değer Konya / Konya: ifade **Konya'daki** (sifat) → "Konya'daki tarlaların …", "Konya'daki tarlalarda …"
+    - değer Adana / Adana: ifade **Adana'daki** (sifat) → "Adana'daki tarlaların …", "Adana'daki tarlalarda …"
+    - değer Şanlıurfa / Sanliurfa: ifade **Şanlıurfa'daki** (sifat) → "Şanlıurfa'daki tarlaların …", "Şanlıurfa'daki tarlalarda …"
+    - değer Edirne / Edirne: ifade **Edirne'deki** (sifat) → "Edirne'deki tarlaların …", "Edirne'deki tarlalarda …"
 - [ ] `ekili_alan` (olcu): Ekili Alan (Dönüm) / Planted Area / pl_area / ekili_alan_donum
-    - yalin: **ekili alan**, iyelik: **ekili alanı**, belirtme: **ekili alanını**, ilgi: **ekili alanının**
-      - örnek: "tarlaların ortalama ekili alanı", "ekili alanının medyanı", "ekili alanı 5 üzerinde olan tarlalar", "ekili alanını karşılaştır"
+    - yalin: **ekili alan**, iyelik: **ekili alan**, belirtme: **ekili alanı**, ilgi: **ekili alanın** (sıfat tamlaması)
+      - örnek: "tarlalarda ortalama ekili alan", "tarlalarda ekili alanın medyanı", "ekili alan 5 üzerinde olan tarlalar", "ekili alanı karşılaştır"
     - yalin: **ekim alanı**, iyelik: **ekim alanı**, belirtme: **ekim alanını**, ilgi: **ekim alanının**
-      - örnek: "tarlaların ortalama ekim alanı", "ekim alanının medyanı", "ekim alanı 5 üzerinde olan tarlalar", "ekim alanını karşılaştır"
+      - örnek: "tarlaların ortalama ekim alanı", "tarlaların ekim alanının medyanı", "ekim alanı 5 üzerinde olan tarlalar", "ekim alanını karşılaştır"
 - [ ] `uretim` (olcu): Üretim (Ton) / Yield (t) / yld_t / uretim_ton
+    - fiil: **en çok ürün veren** 3 tarla / **en az ürün veren** tarla
     - yalin: **üretim miktarı**, iyelik: **üretim miktarı**, belirtme: **üretim miktarını**, ilgi: **üretim miktarının**
-      - örnek: "tarlaların ortalama üretim miktarı", "üretim miktarının medyanı", "üretim miktarı 5 üzerinde olan tarlalar", "üretim miktarını karşılaştır"
+      - örnek: "tarlaların ortalama üretim miktarı", "tarlaların üretim miktarının medyanı", "üretim miktarı 5 üzerinde olan tarlalar", "üretim miktarını karşılaştır"
     - yalin: **rekolte**, iyelik: **rekoltesi**, belirtme: **rekoltesini**, ilgi: **rekoltesinin**
-      - örnek: "tarlaların ortalama rekoltesi", "rekoltesinin medyanı", "rekoltesi 5 üzerinde olan tarlalar", "rekoltesini karşılaştır"
+      - örnek: "tarlaların ortalama rekoltesi", "tarlaların rekoltesinin medyanı", "rekoltesi 5 üzerinde olan tarlalar", "rekoltesini karşılaştır"
 - [ ] `gubre` (olcu): Gübre Kullanımı (kg) / Fertilizer Use / fert_kg / gubre_kg
     - yalin: **gübre kullanımı**, iyelik: **gübre kullanımı**, belirtme: **gübre kullanımını**, ilgi: **gübre kullanımının**
-      - örnek: "tarlaların ortalama gübre kullanımı", "gübre kullanımının medyanı", "gübre kullanımı 5 üzerinde olan tarlalar", "gübre kullanımını karşılaştır"
+      - örnek: "tarlaların ortalama gübre kullanımı", "tarlaların gübre kullanımının medyanı", "gübre kullanımı 5 üzerinde olan tarlalar", "gübre kullanımını karşılaştır"
     - yalin: **gübre miktarı**, iyelik: **gübre miktarı**, belirtme: **gübre miktarını**, ilgi: **gübre miktarının**
-      - örnek: "tarlaların ortalama gübre miktarı", "gübre miktarının medyanı", "gübre miktarı 5 üzerinde olan tarlalar", "gübre miktarını karşılaştır"
+      - örnek: "tarlaların ortalama gübre miktarı", "tarlaların gübre miktarının medyanı", "gübre miktarı 5 üzerinde olan tarlalar", "gübre miktarını karşılaştır"
 - [ ] `su` (olcu): Su Tüketimi (m3) / Water Use (m3) / wtr_m3 / su_tuketimi_m3
     - yalin: **su tüketimi**, iyelik: **su tüketimi**, belirtme: **su tüketimini**, ilgi: **su tüketiminin**
-      - örnek: "tarlaların ortalama su tüketimi", "su tüketiminin medyanı", "su tüketimi 5 üzerinde olan tarlalar", "su tüketimini karşılaştır"
+      - örnek: "tarlaların ortalama su tüketimi", "tarlaların su tüketiminin medyanı", "su tüketimi 5 üzerinde olan tarlalar", "su tüketimini karşılaştır"
 - [ ] `toprak` (olcek): Toprak Kalitesi / Soil Quality / soil_q / toprak_kalitesi
     - yalin: **toprak kalitesi**, iyelik: **toprak kalitesi**, belirtme: **toprak kalitesini**, ilgi: **toprak kalitesinin**, gore: **toprak kalitesine göre**
-      - örnek: "tarlaların ortalama toprak kalitesi", "toprak kalitesinin medyanı", "toprak kalitesi 5 üzerinde olan tarlalar", "toprak kalitesini karşılaştır"
+      - örnek: "tarlaların ortalama toprak kalitesi", "tarlaların toprak kalitesinin medyanı", "toprak kalitesi 5 üzerinde olan tarlalar", "toprak kalitesini karşılaştır"
+- [ ] yok: yalin: **ilaç kullanımı**, iyelik: **ilaç kullanımı**, belirtme: **ilaç kullanımını**, ilgi: **ilaç kullanımının**
+- [ ] yok: yalin: **işçi sayısı**, iyelik: **işçi sayısı**, belirtme: **işçi sayısını**, ilgi: **işçi sayısının**
+- [ ] yok: yalin: **yağış miktarı**, iyelik: **yağış miktarı**, belirtme: **yağış miktarını**, ilgi: **yağış miktarının**
+- [ ] yok: yalin: **satış fiyatı**, iyelik: **satış fiyatı**, belirtme: **satış fiyatını**, ilgi: **satış fiyatının**
 
-## emlak
+### emlak
 
-- [ ] birim: tekil: **ilan**, tekil_ilgi: **ilanın**, tekil_yonelme: **ilana**, cogul: **ilanlar**, cogul_ilgi: **ilanların**, cogul_belirtme: **ilanları**, cogul_iyelik_ilgi: **ilanlarının**, cogul_iyelik_belirtme: **ilanlarını**
+- [ ] birim: tekil: **ilan**, tekil_ilgi: **ilanın**, tekil_yonelme: **ilana**, cogul: **ilanlar**, cogul_ilgi: **ilanların**, cogul_belirtme: **ilanları**, cogul_iyelik_ilgi: **ilanlarının**, cogul_iyelik_belirtme: **ilanlarını**; bulunma: **ilanlarda**, iyelikli bulunma: **ilanlarında**
 - [ ] `ilan_no` (kimlik): İlan No / Listing ID / lst_id / ilan_no
 - [ ] `ilan_tarihi` (tarih): İlan Tarihi / Listing Date / lst_dt / ilan_tarihi
 - [ ] `konut_tipi` (kategori): Konut Tipi / Property Type / prp_type / konut_tipi
     - yalin: **konut tipi**, gore: **konut tipine göre**, cogul_ilgi: **konut tiplerinin**
       - örnek: "konut tipine göre ortalama …", "konut tiplerinin dağılımı"
-    - değer Daire / Apartment: ifade **daire** (isim) → "daire ilanlarının …"
-    - değer Müstakil / Detached: ifade **müstakil ev** (isim) → "müstakil ev ilanlarının …"
-    - değer Villa / Villa: ifade **villa** (isim) → "villa ilanlarının …"
-    - değer Rezidans / Residence: ifade **rezidans** (isim) → "rezidans ilanlarının …"
+    - değer Daire / Apartment: ifade **daire** (isim) → "daire ilanlarının …", "daire ilanlarında …"
+    - değer Müstakil / Detached: ifade **müstakil ev** (isim) → "müstakil ev ilanlarının …", "müstakil ev ilanlarında …"
+    - değer Villa / Villa: ifade **villa** (isim) → "villa ilanlarının …", "villa ilanlarında …"
+    - değer Rezidans / Residence: ifade **rezidans** (isim) → "rezidans ilanlarının …", "rezidans ilanlarında …"
 - [ ] `isitma` (kategori): Isıtma / Heating / htg / isitma
     - yalin: **ısıtma türü**, gore: **ısıtma türüne göre**, cogul_ilgi: **ısıtma türlerinin**
       - örnek: "ısıtma türüne göre ortalama …", "ısıtma türlerinin dağılımı"
-    - değer Kombi / Combi Boiler: ifade **kombili** (sifat) → "kombili ilanların …"
-    - değer Merkezi / Central: ifade **merkezi ısıtmalı** (sifat) → "merkezi ısıtmalı ilanların …"
-    - değer Yerden / Underfloor: ifade **yerden ısıtmalı** (sifat) → "yerden ısıtmalı ilanların …"
+    - değer Kombi / Combi Boiler: ifade **kombili** (sifat) → "kombili ilanların …", "kombili ilanlarda …"
+    - değer Merkezi / Central: ifade **merkezi ısıtmalı** (sifat) → "merkezi ısıtmalı ilanların …", "merkezi ısıtmalı ilanlarda …"
+    - değer Yerden / Underfloor: ifade **yerden ısıtmalı** (sifat) → "yerden ısıtmalı ilanların …", "yerden ısıtmalı ilanlarda …"
 - [ ] `sehir` (kategori): Şehir / City / cty / sehir
     - yalin: **şehir**, gore: **şehirlere göre**, cogul_ilgi: **şehirlerin**
       - örnek: "şehirlere göre ortalama …", "şehirlerin dağılımı"
-    - değer İstanbul / Istanbul: ifade **İstanbul'daki** (sifat) → "İstanbul'daki ilanların …"
-    - değer Ankara / Ankara: ifade **Ankara'daki** (sifat) → "Ankara'daki ilanların …"
-    - değer İzmir / Izmir: ifade **İzmir'deki** (sifat) → "İzmir'deki ilanların …"
-    - değer Bursa / Bursa: ifade **Bursa'daki** (sifat) → "Bursa'daki ilanların …"
+    - değer İstanbul / Istanbul: ifade **İstanbul'daki** (sifat) → "İstanbul'daki ilanların …", "İstanbul'daki ilanlarda …"
+    - değer Ankara / Ankara: ifade **Ankara'daki** (sifat) → "Ankara'daki ilanların …", "Ankara'daki ilanlarda …"
+    - değer İzmir / Izmir: ifade **İzmir'deki** (sifat) → "İzmir'deki ilanların …", "İzmir'deki ilanlarda …"
+    - değer Bursa / Bursa: ifade **Bursa'daki** (sifat) → "Bursa'daki ilanların …", "Bursa'daki ilanlarda …"
 - [ ] `fiyat` (olcu): Fiyat (TL) / Price (TRY) / prc / fiyat_tl
+    - fiil: **en pahalı** 3 ilan / **en ucuz** ilan
     - yalin: **fiyat**, iyelik: **fiyatı**, belirtme: **fiyatını**, ilgi: **fiyatının**
-      - örnek: "ilanların ortalama fiyatı", "fiyatının medyanı", "fiyatı 5 üzerinde olan ilanlar", "fiyatını karşılaştır"
+      - örnek: "ilanların ortalama fiyatı", "ilanların fiyatının medyanı", "fiyatı 5 üzerinde olan ilanlar", "fiyatını karşılaştır"
     - yalin: **satış fiyatı**, iyelik: **satış fiyatı**, belirtme: **satış fiyatını**, ilgi: **satış fiyatının**
-      - örnek: "ilanların ortalama satış fiyatı", "satış fiyatının medyanı", "satış fiyatı 5 üzerinde olan ilanlar", "satış fiyatını karşılaştır"
+      - örnek: "ilanların ortalama satış fiyatı", "ilanların satış fiyatının medyanı", "satış fiyatı 5 üzerinde olan ilanlar", "satış fiyatını karşılaştır"
 - [ ] `metrekare` (olcu): Brüt m2 / Gross Area (m2) / grs_m2 / brut_metrekare
     - yalin: **metrekare**, iyelik: **metrekaresi**, belirtme: **metrekaresini**, ilgi: **metrekaresinin**
-      - örnek: "ilanların ortalama metrekaresi", "metrekaresinin medyanı", "metrekaresi 5 üzerinde olan ilanlar", "metrekaresini karşılaştır"
+      - örnek: "ilanların ortalama metrekaresi", "ilanların metrekaresinin medyanı", "metrekaresi 5 üzerinde olan ilanlar", "metrekaresini karşılaştır"
     - yalin: **büyüklük**, iyelik: **büyüklüğü**, belirtme: **büyüklüğünü**, ilgi: **büyüklüğünün**
-      - örnek: "ilanların ortalama büyüklüğü", "büyüklüğünün medyanı", "büyüklüğü 5 üzerinde olan ilanlar", "büyüklüğünü karşılaştır"
+      - örnek: "ilanların ortalama büyüklüğü", "ilanların büyüklüğünün medyanı", "büyüklüğü 5 üzerinde olan ilanlar", "büyüklüğünü karşılaştır"
 - [ ] `bina_yasi` (olcu): Bina Yaşı / Building Age / bld_age / bina_yasi
     - yalin: **bina yaşı**, iyelik: **bina yaşı**, belirtme: **bina yaşını**, ilgi: **bina yaşının**
-      - örnek: "ilanların ortalama bina yaşı", "bina yaşının medyanı", "bina yaşı 5 üzerinde olan ilanlar", "bina yaşını karşılaştır"
+      - örnek: "ilanların ortalama bina yaşı", "ilanların bina yaşının medyanı", "bina yaşı 5 üzerinde olan ilanlar", "bina yaşını karşılaştır"
 - [ ] `aidat` (olcu): Aidat (TL) / Maintenance Fee / mnt_fee / aidat_tl
     - yalin: **aidat**, iyelik: **aidatı**, belirtme: **aidatını**, ilgi: **aidatının**
-      - örnek: "ilanların ortalama aidatı", "aidatının medyanı", "aidatı 5 üzerinde olan ilanlar", "aidatını karşılaştır"
+      - örnek: "ilanların ortalama aidatı", "ilanların aidatının medyanı", "aidatı 5 üzerinde olan ilanlar", "aidatını karşılaştır"
 - [ ] `goruntulenme` (olcu): Görüntülenme / Views / vws / goruntulenme
+    - fiil: **en çok görüntülenen** 3 ilan / **en az görüntülenen** ilan
     - yalin: **görüntülenme sayısı**, iyelik: **görüntülenme sayısı**, belirtme: **görüntülenme sayısını**, ilgi: **görüntülenme sayısının**
-      - örnek: "ilanların ortalama görüntülenme sayısı", "görüntülenme sayısının medyanı", "görüntülenme sayısı 5 üzerinde olan ilanlar", "görüntülenme sayısını karşılaştır"
+      - örnek: "ilanların ortalama görüntülenme sayısı", "ilanların görüntülenme sayısının medyanı", "görüntülenme sayısı 5 üzerinde olan ilanlar", "görüntülenme sayısını karşılaştır"
 - [ ] `oda_sayisi` (olcek): Oda Sayısı / Rooms / rms / oda_sayisi
     - yalin: **oda sayısı**, iyelik: **oda sayısı**, belirtme: **oda sayısını**, ilgi: **oda sayısının**, gore: **oda sayısına göre**
-      - örnek: "ilanların ortalama oda sayısı", "oda sayısının medyanı", "oda sayısı 5 üzerinde olan ilanlar", "oda sayısını karşılaştır"
+      - örnek: "ilanların ortalama oda sayısı", "ilanların oda sayısının medyanı", "oda sayısı 5 üzerinde olan ilanlar", "oda sayısını karşılaştır"
+- [ ] yok: yalin: **kira getirisi**, iyelik: **kira getirisi**, belirtme: **kira getirisini**, ilgi: **kira getirisinin**
+- [ ] yok: yalin: **emlakçı komisyonu**, iyelik: **emlakçı komisyonu**, belirtme: **emlakçı komisyonunu**, ilgi: **emlakçı komisyonunun**
+- [ ] yok: yalin: **banyo sayısı**, iyelik: **banyo sayısı**, belirtme: **banyo sayısını**, ilgi: **banyo sayısının**
+- [ ] yok: yalin: **otopark kapasitesi**, iyelik: **otopark kapasitesi**, belirtme: **otopark kapasitesini**, ilgi: **otopark kapasitesinin**
 
-## kutuphane
+### kutuphane
 
-- [ ] birim: tekil: **kitap**, tekil_ilgi: **kitabın**, tekil_yonelme: **kitaba**, cogul: **kitaplar**, cogul_ilgi: **kitapların**, cogul_belirtme: **kitapları**, cogul_iyelik_ilgi: **kitaplarının**, cogul_iyelik_belirtme: **kitaplarını**
+- [ ] birim: tekil: **kitap**, tekil_ilgi: **kitabın**, tekil_yonelme: **kitaba**, cogul: **kitaplar**, cogul_ilgi: **kitapların**, cogul_belirtme: **kitapları**, cogul_iyelik_ilgi: **kitaplarının**, cogul_iyelik_belirtme: **kitaplarını**; bulunma: **kitaplarda**, iyelikli bulunma: **kitaplarında**
 - [ ] `demirbas_no` (kimlik): Demirbaş No / Item ID / itm_id / demirbas_no
 - [ ] `kayit_tarihi` (tarih): Kayıt Tarihi / Added Date / add_dt / kayit_tarihi
 - [ ] `tur` (kategori): Tür / Genre / gnr / tur
     - yalin: **tür**, gore: **türlere göre**, cogul_ilgi: **türlerin**
       - örnek: "türlere göre ortalama …", "türlerin dağılımı"
-    - değer Roman / Novel: ifade **roman** (isim) → "roman kitaplarının …"
-    - değer Bilim / Science: ifade **bilim** (isim) → "bilim kitaplarının …"
-    - değer Şiir / Poetry: ifade **şiir** (isim) → "şiir kitaplarının …"
-    - değer Çocuk / Children: ifade **çocuk** (isim) → "çocuk kitaplarının …"
+    - değer Roman / Novel: ifade **roman** (isim) → "roman kitaplarının …", "roman kitaplarında …"
+    - değer Bilim / Science: ifade **bilim** (isim) → "bilim kitaplarının …", "bilim kitaplarında …"
+    - değer Şiir / Poetry: ifade **şiir** (isim) → "şiir kitaplarının …", "şiir kitaplarında …"
+    - değer Çocuk / Children: ifade **çocuk** (isim) → "çocuk kitaplarının …", "çocuk kitaplarında …"
 - [ ] `dil` (kategori): Dil / Language / lang / dil
     - yalin: **dil**, gore: **dillere göre**, cogul_ilgi: **dillerin**
       - örnek: "dillere göre ortalama …", "dillerin dağılımı"
-    - değer Türkçe / Turkish: ifade **Türkçe** (sifat) → "Türkçe kitapların …"
-    - değer İngilizce / English: ifade **İngilizce** (sifat) → "İngilizce kitapların …"
-    - değer Almanca / German: ifade **Almanca** (sifat) → "Almanca kitapların …"
+    - değer Türkçe / Turkish: ifade **Türkçe** (sifat) → "Türkçe kitapların …", "Türkçe kitaplarda …"
+    - değer İngilizce / English: ifade **İngilizce** (sifat) → "İngilizce kitapların …", "İngilizce kitaplarda …"
+    - değer Almanca / German: ifade **Almanca** (sifat) → "Almanca kitapların …", "Almanca kitaplarda …"
 - [ ] `sube` (kategori): Şube / Branch / brn / sube
     - yalin: **şube**, gore: **şubelere göre**, cogul_ilgi: **şubelerin**
       - örnek: "şubelere göre ortalama …", "şubelerin dağılımı"
-    - değer Merkez / Central: ifade **merkez şubedeki** (sifat) → "merkez şubedeki kitapların …"
-    - değer Kadıköy / Kadikoy: ifade **Kadıköy şubesindeki** (sifat) → "Kadıköy şubesindeki kitapların …"
-    - değer Çankaya / Cankaya: ifade **Çankaya şubesindeki** (sifat) → "Çankaya şubesindeki kitapların …"
+    - değer Merkez / Central: ifade **merkez şubedeki** (sifat) → "merkez şubedeki kitapların …", "merkez şubedeki kitaplarda …"
+    - değer Kadıköy / Kadikoy: ifade **Kadıköy şubesindeki** (sifat) → "Kadıköy şubesindeki kitapların …", "Kadıköy şubesindeki kitaplarda …"
+    - değer Çankaya / Cankaya: ifade **Çankaya şubesindeki** (sifat) → "Çankaya şubesindeki kitapların …", "Çankaya şubesindeki kitaplarda …"
 - [ ] `sayfa` (olcu): Sayfa Sayısı / Pages / pgs / sayfa_sayisi
     - yalin: **sayfa sayısı**, iyelik: **sayfa sayısı**, belirtme: **sayfa sayısını**, ilgi: **sayfa sayısının**
-      - örnek: "kitapların ortalama sayfa sayısı", "sayfa sayısının medyanı", "sayfa sayısı 5 üzerinde olan kitaplar", "sayfa sayısını karşılaştır"
+      - örnek: "kitapların ortalama sayfa sayısı", "kitapların sayfa sayısının medyanı", "sayfa sayısı 5 üzerinde olan kitaplar", "sayfa sayısını karşılaştır"
 - [ ] `odunc` (olcu): Ödünç Sayısı / Loan Count / loan_cnt / odunc_sayisi
+    - fiil: **en çok ödünç alınan** 3 kitap / **en az ödünç alınan** kitap
     - yalin: **ödünç sayısı**, iyelik: **ödünç sayısı**, belirtme: **ödünç sayısını**, ilgi: **ödünç sayısının**
-      - örnek: "kitapların ortalama ödünç sayısı", "ödünç sayısının medyanı", "ödünç sayısı 5 üzerinde olan kitaplar", "ödünç sayısını karşılaştır"
+      - örnek: "kitapların ortalama ödünç sayısı", "kitapların ödünç sayısının medyanı", "ödünç sayısı 5 üzerinde olan kitaplar", "ödünç sayısını karşılaştır"
     - yalin: **ödünç alınma sayısı**, iyelik: **ödünç alınma sayısı**, belirtme: **ödünç alınma sayısını**, ilgi: **ödünç alınma sayısının**
-      - örnek: "kitapların ortalama ödünç alınma sayısı", "ödünç alınma sayısının medyanı", "ödünç alınma sayısı 5 üzerinde olan kitaplar", "ödünç alınma sayısını karşılaştır"
+      - örnek: "kitapların ortalama ödünç alınma sayısı", "kitapların ödünç alınma sayısının medyanı", "ödünç alınma sayısı 5 üzerinde olan kitaplar", "ödünç alınma sayısını karşılaştır"
 - [ ] `fiyat` (olcu): Fiyat / Price / prc / fiyat
+    - fiil: **en pahalı** 3 kitap / **en ucuz** kitap
     - yalin: **fiyat**, iyelik: **fiyatı**, belirtme: **fiyatını**, ilgi: **fiyatının**
-      - örnek: "kitapların ortalama fiyatı", "fiyatının medyanı", "fiyatı 5 üzerinde olan kitaplar", "fiyatını karşılaştır"
+      - örnek: "kitapların ortalama fiyatı", "kitapların fiyatının medyanı", "fiyatı 5 üzerinde olan kitaplar", "fiyatını karşılaştır"
 - [ ] `gecikme` (olcu): Gecikme (Gün) / Overdue Days / ovd_days / gecikme_gun
     - yalin: **gecikme süresi**, iyelik: **gecikme süresi**, belirtme: **gecikme süresini**, ilgi: **gecikme süresinin**
-      - örnek: "kitapların ortalama gecikme süresi", "gecikme süresinin medyanı", "gecikme süresi 5 üzerinde olan kitaplar", "gecikme süresini karşılaştır"
+      - örnek: "kitapların ortalama gecikme süresi", "kitapların gecikme süresinin medyanı", "gecikme süresi 5 üzerinde olan kitaplar", "gecikme süresini karşılaştır"
 - [ ] `okur_puani` (olcek): Okur Puanı / Reader Rating / rdr_rt / okur_puani
     - yalin: **okur puanı**, iyelik: **okur puanı**, belirtme: **okur puanını**, ilgi: **okur puanının**, gore: **okur puanına göre**
-      - örnek: "kitapların ortalama okur puanı", "okur puanının medyanı", "okur puanı 5 üzerinde olan kitaplar", "okur puanını karşılaştır"
+      - örnek: "kitapların ortalama okur puanı", "kitapların okur puanının medyanı", "okur puanı 5 üzerinde olan kitaplar", "okur puanını karşılaştır"
+- [ ] yok: yalin: **baskı sayısı**, iyelik: **baskı sayısı**, belirtme: **baskı sayısını**, ilgi: **baskı sayısının**
+- [ ] yok: yalin: **yazar yaşı**, iyelik: **yazar yaşı**, belirtme: **yazar yaşını**, ilgi: **yazar yaşının**
+- [ ] yok: yalin: **rezervasyon sayısı**, iyelik: **rezervasyon sayısı**, belirtme: **rezervasyon sayısını**, ilgi: **rezervasyon sayısının**
+- [ ] yok: yalin: **cilt kalınlığı**, iyelik: **cilt kalınlığı**, belirtme: **cilt kalınlığını**, ilgi: **cilt kalınlığının**
 
-## restoran
+### restoran
 
-- [ ] birim: tekil: **sipariş**, tekil_ilgi: **siparişin**, tekil_yonelme: **siparişe**, cogul: **siparişler**, cogul_ilgi: **siparişlerin**, cogul_belirtme: **siparişleri**, cogul_iyelik_ilgi: **siparişlerinin**, cogul_iyelik_belirtme: **siparişlerini**
+- [ ] birim: tekil: **sipariş**, tekil_ilgi: **siparişin**, tekil_yonelme: **siparişe**, cogul: **siparişler**, cogul_ilgi: **siparişlerin**, cogul_belirtme: **siparişleri**, cogul_iyelik_ilgi: **siparişlerinin**, cogul_iyelik_belirtme: **siparişlerini**; bulunma: **siparişlerde**, iyelikli bulunma: **siparişlerinde**
 - [ ] `siparis_no` (kimlik): Sipariş No / Order ID / ord_id / siparis_no
 - [ ] `siparis_tarihi` (tarih): Sipariş Tarihi / Order Date / ord_dt / siparis_tarihi
 - [ ] `kanal` (kategori): Sipariş Kanalı / Channel / chnl / siparis_kanali
     - yalin: **sipariş kanalı**, gore: **sipariş kanalına göre**, cogul_ilgi: **sipariş kanallarının**
       - örnek: "sipariş kanalına göre ortalama …", "sipariş kanallarının dağılımı"
-    - değer Masa / Dine-in: ifade **masada verilen** (sifat) → "masada verilen siparişlerin …"
-    - değer Paket / Delivery: ifade **paket** (sifat) → "paket siparişlerin …"
-    - değer Gel-Al / Takeaway: ifade **gel-al** (sifat) → "gel-al siparişlerin …"
+    - değer Masa / Dine-in: ifade **masada verilen** (sifat) → "masada verilen siparişlerin …", "masada verilen siparişlerde …"
+    - değer Paket / Delivery: ifade **paket** (sifat) → "paket siparişlerin …", "paket siparişlerde …"
+    - değer Gel-Al / Takeaway: ifade **gel-al** (sifat) → "gel-al siparişlerin …", "gel-al siparişlerde …"
 - [ ] `sube` (kategori): Şube / Branch / brn / sube
     - yalin: **şube**, gore: **şubelere göre**, cogul_ilgi: **şubelerin**
       - örnek: "şubelere göre ortalama …", "şubelerin dağılımı"
-    - değer Moda / Moda: ifade **Moda şubesindeki** (sifat) → "Moda şubesindeki siparişlerin …"
-    - değer Bostancı / Bostanci: ifade **Bostancı şubesindeki** (sifat) → "Bostancı şubesindeki siparişlerin …"
-    - değer Ataşehir / Atasehir: ifade **Ataşehir şubesindeki** (sifat) → "Ataşehir şubesindeki siparişlerin …"
+    - değer Moda / Moda: ifade **Moda şubesindeki** (sifat) → "Moda şubesindeki siparişlerin …", "Moda şubesindeki siparişlerde …"
+    - değer Bostancı / Bostanci: ifade **Bostancı şubesindeki** (sifat) → "Bostancı şubesindeki siparişlerin …", "Bostancı şubesindeki siparişlerde …"
+    - değer Ataşehir / Atasehir: ifade **Ataşehir şubesindeki** (sifat) → "Ataşehir şubesindeki siparişlerin …", "Ataşehir şubesindeki siparişlerde …"
 - [ ] `ogun` (kategori): Öğün / Meal / meal / ogun
     - yalin: **öğün**, gore: **öğüne göre**, cogul_ilgi: **öğünlerin**
       - örnek: "öğüne göre ortalama …", "öğünlerin dağılımı"
-    - değer Kahvaltı / Breakfast: ifade **kahvaltı** (isim) → "kahvaltı siparişlerinin …"
-    - değer Öğle / Lunch: ifade **öğle yemeği** (isim) → "öğle yemeği siparişlerinin …"
-    - değer Akşam / Dinner: ifade **akşam yemeği** (isim) → "akşam yemeği siparişlerinin …"
+    - değer Kahvaltı / Breakfast: ifade **kahvaltı** (isim) → "kahvaltı siparişlerinin …", "kahvaltı siparişlerinde …"
+    - değer Öğle / Lunch: ifade **öğle yemeği** (isim) → "öğle yemeği siparişlerinin …", "öğle yemeği siparişlerinde …"
+    - değer Akşam / Dinner: ifade **akşam yemeği** (isim) → "akşam yemeği siparişlerinin …", "akşam yemeği siparişlerinde …"
 - [ ] `tutar` (olcu): Sipariş Tutarı / Order Amount / ord_amt / siparis_tutari
+    - fiil: **en yüksek tutarlı** 3 sipariş / **en düşük tutarlı** sipariş
     - yalin: **sipariş tutarı**, iyelik: **sipariş tutarı**, belirtme: **sipariş tutarını**, ilgi: **sipariş tutarının**
-      - örnek: "siparişlerin ortalama sipariş tutarı", "sipariş tutarının medyanı", "sipariş tutarı 5 üzerinde olan siparişler", "sipariş tutarını karşılaştır"
+      - örnek: "siparişlerin ortalama sipariş tutarı", "siparişlerin sipariş tutarının medyanı", "sipariş tutarı 5 üzerinde olan siparişler", "sipariş tutarını karşılaştır"
     - yalin: **hesap tutarı**, iyelik: **hesap tutarı**, belirtme: **hesap tutarını**, ilgi: **hesap tutarının**
-      - örnek: "siparişlerin ortalama hesap tutarı", "hesap tutarının medyanı", "hesap tutarı 5 üzerinde olan siparişler", "hesap tutarını karşılaştır"
+      - örnek: "siparişlerin ortalama hesap tutarı", "siparişlerin hesap tutarının medyanı", "hesap tutarı 5 üzerinde olan siparişler", "hesap tutarını karşılaştır"
 - [ ] `urun_adedi` (olcu): Ürün Adedi / Item Count / itm_cnt / urun_adedi
     - yalin: **ürün adedi**, iyelik: **ürün adedi**, belirtme: **ürün adedini**, ilgi: **ürün adedinin**
-      - örnek: "siparişlerin ortalama ürün adedi", "ürün adedinin medyanı", "ürün adedi 5 üzerinde olan siparişler", "ürün adedini karşılaştır"
+      - örnek: "siparişlerin ortalama ürün adedi", "siparişlerin ürün adedinin medyanı", "ürün adedi 5 üzerinde olan siparişler", "ürün adedini karşılaştır"
 - [ ] `hazirlama` (olcu): Hazırlama Süresi (dk) / Prep Time (min) / prep_min / hazirlama_suresi_dk
+    - fiil: **en uzun sürede hazırlanan** 3 sipariş / **en kısa sürede hazırlanan** sipariş
     - yalin: **hazırlama süresi**, iyelik: **hazırlama süresi**, belirtme: **hazırlama süresini**, ilgi: **hazırlama süresinin**
-      - örnek: "siparişlerin ortalama hazırlama süresi", "hazırlama süresinin medyanı", "hazırlama süresi 5 üzerinde olan siparişler", "hazırlama süresini karşılaştır"
+      - örnek: "siparişlerin ortalama hazırlama süresi", "siparişlerin hazırlama süresinin medyanı", "hazırlama süresi 5 üzerinde olan siparişler", "hazırlama süresini karşılaştır"
 - [ ] `indirim` (olcu): İndirim Tutarı / Discount / dsc / indirim_tutari
     - yalin: **indirim tutarı**, iyelik: **indirim tutarı**, belirtme: **indirim tutarını**, ilgi: **indirim tutarının**
-      - örnek: "siparişlerin ortalama indirim tutarı", "indirim tutarının medyanı", "indirim tutarı 5 üzerinde olan siparişler", "indirim tutarını karşılaştır"
+      - örnek: "siparişlerin ortalama indirim tutarı", "siparişlerin indirim tutarının medyanı", "indirim tutarı 5 üzerinde olan siparişler", "indirim tutarını karşılaştır"
 - [ ] `kisi` (olcek): Kişi Sayısı / Party Size / pty_sz / kisi_sayisi
     - yalin: **kişi sayısı**, iyelik: **kişi sayısı**, belirtme: **kişi sayısını**, ilgi: **kişi sayısının**, gore: **kişi sayısına göre**
-      - örnek: "siparişlerin ortalama kişi sayısı", "kişi sayısının medyanı", "kişi sayısı 5 üzerinde olan siparişler", "kişi sayısını karşılaştır"
+      - örnek: "siparişlerin ortalama kişi sayısı", "siparişlerin kişi sayısının medyanı", "kişi sayısı 5 üzerinde olan siparişler", "kişi sayısını karşılaştır"
 - [ ] `puan` (olcek): Değerlendirme Puanı / Review Score / rvw_scr / degerlendirme_puani
     - yalin: **değerlendirme puanı**, iyelik: **değerlendirme puanı**, belirtme: **değerlendirme puanını**, ilgi: **değerlendirme puanının**, gore: **değerlendirme puanına göre**
-      - örnek: "siparişlerin ortalama değerlendirme puanı", "değerlendirme puanının medyanı", "değerlendirme puanı 5 üzerinde olan siparişler", "değerlendirme puanını karşılaştır"
+      - örnek: "siparişlerin ortalama değerlendirme puanı", "siparişlerin değerlendirme puanının medyanı", "değerlendirme puanı 5 üzerinde olan siparişler", "değerlendirme puanını karşılaştır"
+- [ ] yok: yalin: **bahşiş**, iyelik: **bahşişi**, belirtme: **bahşişini**, ilgi: **bahşişinin**
+- [ ] yok: yalin: **kalori miktarı**, iyelik: **kalori miktarı**, belirtme: **kalori miktarını**, ilgi: **kalori miktarının**
+- [ ] yok: yalin: **garson sayısı**, iyelik: **garson sayısı**, belirtme: **garson sayısını**, ilgi: **garson sayısının**
+- [ ] yok: yalin: **masa doluluğu**, iyelik: **masa doluluğu**, belirtme: **masa doluluğunu**, ilgi: **masa doluluğunun**
 
-## fabrika
+### fabrika
 
-- [ ] birim: tekil: **parti**, tekil_ilgi: **partinin**, tekil_yonelme: **partiye**, cogul: **partiler**, cogul_ilgi: **partilerin**, cogul_belirtme: **partileri**, cogul_iyelik_ilgi: **partilerinin**, cogul_iyelik_belirtme: **partilerini**
+- [ ] birim: tekil: **parti**, tekil_ilgi: **partinin**, tekil_yonelme: **partiye**, cogul: **partiler**, cogul_ilgi: **partilerin**, cogul_belirtme: **partileri**, cogul_iyelik_ilgi: **partilerinin**, cogul_iyelik_belirtme: **partilerini**; bulunma: **partilerde**, iyelikli bulunma: **partilerinde**
 - [ ] `parti_no` (kimlik): Parti No / Batch ID / btch_id / parti_no
 - [ ] `uretim_tarihi` (tarih): Üretim Tarihi / Production Date / prd_dt / uretim_tarihi
 - [ ] `hat` (kategori): Üretim Hattı / Line / ln / uretim_hatti
     - yalin: **üretim hattı**, gore: **üretim hattına göre**, cogul_ilgi: **üretim hatlarının**
       - örnek: "üretim hattına göre ortalama …", "üretim hatlarının dağılımı"
-    - değer Hat A / Line A: ifade **A hattındaki** (sifat) → "A hattındaki partilerin …"
-    - değer Hat B / Line B: ifade **B hattındaki** (sifat) → "B hattındaki partilerin …"
-    - değer Hat C / Line C: ifade **C hattındaki** (sifat) → "C hattındaki partilerin …"
+    - değer Hat A / Line A: ifade **A hattındaki** (sifat) → "A hattındaki partilerin …", "A hattındaki partilerde …"
+    - değer Hat B / Line B: ifade **B hattındaki** (sifat) → "B hattındaki partilerin …", "B hattındaki partilerde …"
+    - değer Hat C / Line C: ifade **C hattındaki** (sifat) → "C hattındaki partilerin …", "C hattındaki partilerde …"
 - [ ] `vardiya` (kategori): Vardiya / Shift / shft / vardiya
     - yalin: **vardiya**, gore: **vardiyaya göre**, cogul_ilgi: **vardiyaların**
       - örnek: "vardiyaya göre ortalama …", "vardiyaların dağılımı"
-    - değer Sabah / Morning: ifade **sabah vardiyasındaki** (sifat) → "sabah vardiyasındaki partilerin …"
-    - değer Akşam / Evening: ifade **akşam vardiyasındaki** (sifat) → "akşam vardiyasındaki partilerin …"
-    - değer Gece / Night: ifade **gece vardiyasındaki** (sifat) → "gece vardiyasındaki partilerin …"
+    - değer Sabah / Morning: ifade **sabah vardiyasındaki** (sifat) → "sabah vardiyasındaki partilerin …", "sabah vardiyasındaki partilerde …"
+    - değer Akşam / Evening: ifade **akşam vardiyasındaki** (sifat) → "akşam vardiyasındaki partilerin …", "akşam vardiyasındaki partilerde …"
+    - değer Gece / Night: ifade **gece vardiyasındaki** (sifat) → "gece vardiyasındaki partilerin …", "gece vardiyasındaki partilerde …"
 - [ ] `urun_tipi` (kategori): Ürün Tipi / Product / prd / urun_tipi
     - yalin: **ürün tipi**, gore: **ürün tipine göre**, cogul_ilgi: **ürün tiplerinin**
       - örnek: "ürün tipine göre ortalama …", "ürün tiplerinin dağılımı"
-    - değer Vida / Screw: ifade **vida** (isim) → "vida partilerinin …"
-    - değer Somun / Nut: ifade **somun** (isim) → "somun partilerinin …"
-    - değer Pul / Washer: ifade **pul** (isim) → "pul partilerinin …"
-    - değer Cıvata / Bolt: ifade **cıvata** (isim) → "cıvata partilerinin …"
+    - değer Vida / Screw: ifade **vida** (isim) → "vida partilerinin …", "vida partilerinde …"
+    - değer Somun / Nut: ifade **somun** (isim) → "somun partilerinin …", "somun partilerinde …"
+    - değer Pul / Washer: ifade **pul** (isim) → "pul partilerinin …", "pul partilerinde …"
+    - değer Cıvata / Bolt: ifade **cıvata** (isim) → "cıvata partilerinin …", "cıvata partilerinde …"
 - [ ] `adet` (olcu): Üretilen Adet / Units Produced / units / uretilen_adet
     - yalin: **üretim adedi**, iyelik: **üretim adedi**, belirtme: **üretim adedini**, ilgi: **üretim adedinin**
-      - örnek: "partilerin ortalama üretim adedi", "üretim adedinin medyanı", "üretim adedi 5 üzerinde olan partiler", "üretim adedini karşılaştır"
-    - yalin: **üretilen adet**, iyelik: **üretilen adedi**, belirtme: **üretilen adedini**, ilgi: **üretilen adedinin**
-      - örnek: "partilerin ortalama üretilen adedi", "üretilen adedinin medyanı", "üretilen adedi 5 üzerinde olan partiler", "üretilen adedini karşılaştır"
+      - örnek: "partilerin ortalama üretim adedi", "partilerin üretim adedinin medyanı", "üretim adedi 5 üzerinde olan partiler", "üretim adedini karşılaştır"
+    - yalin: **üretilen adet**, iyelik: **üretilen adet**, belirtme: **üretilen adedi**, ilgi: **üretilen adedin** (sıfat tamlaması)
+      - örnek: "partilerde ortalama üretilen adet", "partilerde üretilen adedin medyanı", "üretilen adet 5 üzerinde olan partiler", "üretilen adedi karşılaştır"
 - [ ] `hatali` (olcu): Hatalı Adet / Defective Units / dfct / hatali_adet
+    - fiil: **en çok hatalı ürün çıkan** 3 parti / **en az hatalı ürün çıkan** parti
     - yalin: **hatalı ürün sayısı**, iyelik: **hatalı ürün sayısı**, belirtme: **hatalı ürün sayısını**, ilgi: **hatalı ürün sayısının**
-      - örnek: "partilerin ortalama hatalı ürün sayısı", "hatalı ürün sayısının medyanı", "hatalı ürün sayısı 5 üzerinde olan partiler", "hatalı ürün sayısını karşılaştır"
+      - örnek: "partilerin ortalama hatalı ürün sayısı", "partilerin hatalı ürün sayısının medyanı", "hatalı ürün sayısı 5 üzerinde olan partiler", "hatalı ürün sayısını karşılaştır"
     - yalin: **fire**, iyelik: **firesi**, belirtme: **firesini**, ilgi: **firesinin**
-      - örnek: "partilerin ortalama firesi", "firesinin medyanı", "firesi 5 üzerinde olan partiler", "firesini karşılaştır"
+      - örnek: "partilerin ortalama firesi", "partilerin firesinin medyanı", "firesi 5 üzerinde olan partiler", "firesini karşılaştır"
 - [ ] `sure` (olcu): Üretim Süresi (dk) / Run Time (min) / run_min / uretim_suresi_dk
     - yalin: **üretim süresi**, iyelik: **üretim süresi**, belirtme: **üretim süresini**, ilgi: **üretim süresinin**
-      - örnek: "partilerin ortalama üretim süresi", "üretim süresinin medyanı", "üretim süresi 5 üzerinde olan partiler", "üretim süresini karşılaştır"
+      - örnek: "partilerin ortalama üretim süresi", "partilerin üretim süresinin medyanı", "üretim süresi 5 üzerinde olan partiler", "üretim süresini karşılaştır"
 - [ ] `enerji` (olcu): Enerji Tüketimi (kWh) / Energy Use (kWh) / enrg_kwh / enerji_kwh
     - yalin: **enerji tüketimi**, iyelik: **enerji tüketimi**, belirtme: **enerji tüketimini**, ilgi: **enerji tüketiminin**
-      - örnek: "partilerin ortalama enerji tüketimi", "enerji tüketiminin medyanı", "enerji tüketimi 5 üzerinde olan partiler", "enerji tüketimini karşılaştır"
+      - örnek: "partilerin ortalama enerji tüketimi", "partilerin enerji tüketiminin medyanı", "enerji tüketimi 5 üzerinde olan partiler", "enerji tüketimini karşılaştır"
 - [ ] `sicaklik` (olcu): Ortam Sıcaklığı / Ambient Temp / amb_tmp / ortam_sicakligi
     - yalin: **ortam sıcaklığı**, iyelik: **ortam sıcaklığı**, belirtme: **ortam sıcaklığını**, ilgi: **ortam sıcaklığının**
-      - örnek: "partilerin ortalama ortam sıcaklığı", "ortam sıcaklığının medyanı", "ortam sıcaklığı 5 üzerinde olan partiler", "ortam sıcaklığını karşılaştır"
+      - örnek: "partilerin ortalama ortam sıcaklığı", "partilerin ortam sıcaklığının medyanı", "ortam sıcaklığı 5 üzerinde olan partiler", "ortam sıcaklığını karşılaştır"
 - [ ] `kalite` (olcek): Kalite Puanı / Quality Score / q_scr / kalite_puani
     - yalin: **kalite puanı**, iyelik: **kalite puanı**, belirtme: **kalite puanını**, ilgi: **kalite puanının**, gore: **kalite puanına göre**
-      - örnek: "partilerin ortalama kalite puanı", "kalite puanının medyanı", "kalite puanı 5 üzerinde olan partiler", "kalite puanını karşılaştır"
+      - örnek: "partilerin ortalama kalite puanı", "partilerin kalite puanının medyanı", "kalite puanı 5 üzerinde olan partiler", "kalite puanını karşılaştır"
+- [ ] yok: yalin: **makine yaşı**, iyelik: **makine yaşı**, belirtme: **makine yaşını**, ilgi: **makine yaşının**
+- [ ] yok: yalin: **bakım maliyeti**, iyelik: **bakım maliyeti**, belirtme: **bakım maliyetini**, ilgi: **bakım maliyetinin**
+- [ ] yok: yalin: **işçi sayısı**, iyelik: **işçi sayısı**, belirtme: **işçi sayısını**, ilgi: **işçi sayısının**
+- [ ] yok: yalin: **hammadde maliyeti**, iyelik: **hammadde maliyeti**, belirtme: **hammadde maliyetini**, ilgi: **hammadde maliyetinin**
 
-## banka_kredi
+### banka_kredi
 
-- [ ] birim: tekil: **başvuru**, tekil_ilgi: **başvurunun**, tekil_yonelme: **başvuruya**, cogul: **başvurular**, cogul_ilgi: **başvuruların**, cogul_belirtme: **başvuruları**, cogul_iyelik_ilgi: **başvurularının**, cogul_iyelik_belirtme: **başvurularını**
+- [ ] birim: tekil: **başvuru**, tekil_ilgi: **başvurunun**, tekil_yonelme: **başvuruya**, cogul: **başvurular**, cogul_ilgi: **başvuruların**, cogul_belirtme: **başvuruları**, cogul_iyelik_ilgi: **başvurularının**, cogul_iyelik_belirtme: **başvurularını**; bulunma: **başvurularda**, iyelikli bulunma: **başvurularında**
 - [ ] `basvuru_no` (kimlik): Başvuru No / Application ID / app_id / basvuru_no
 - [ ] `basvuru_tarihi` (tarih): Başvuru Tarihi / Application Date / app_dt / basvuru_tarihi
 - [ ] `kredi_turu` (kategori): Kredi Türü / Loan Type / ln_type / kredi_turu
     - yalin: **kredi türü**, gore: **kredi türüne göre**, cogul_ilgi: **kredi türlerinin**
       - örnek: "kredi türüne göre ortalama …", "kredi türlerinin dağılımı"
-    - değer İhtiyaç / Personal: ifade **ihtiyaç kredisi** (isim) → "ihtiyaç kredisi başvurularının …"
-    - değer Konut / Mortgage: ifade **konut kredisi** (isim) → "konut kredisi başvurularının …"
-    - değer Taşıt / Auto: ifade **taşıt kredisi** (isim) → "taşıt kredisi başvurularının …"
+    - değer İhtiyaç / Personal: ifade **ihtiyaç kredisi** (isim) → "ihtiyaç kredisi başvurularının …", "ihtiyaç kredisi başvurularında …"
+    - değer Konut / Mortgage: ifade **konut kredisi** (isim) → "konut kredisi başvurularının …", "konut kredisi başvurularında …"
+    - değer Taşıt / Auto: ifade **taşıt kredisi** (isim) → "taşıt kredisi başvurularının …", "taşıt kredisi başvurularında …"
 - [ ] `sonuc` (kategori): Sonuç / Status / sts / sonuc
     - yalin: **başvuru sonucu**, gore: **başvuru sonucuna göre**, cogul_ilgi: **başvuru sonuçlarının**
       - örnek: "başvuru sonucuna göre ortalama …", "başvuru sonuçlarının dağılımı"
-    - değer Onaylandı / Approved: ifade **onaylanan** (sifat) → "onaylanan başvuruların …"
-    - değer Reddedildi / Rejected: ifade **reddedilen** (sifat) → "reddedilen başvuruların …"
-    - değer Beklemede / Pending: ifade **bekleyen** (sifat) → "bekleyen başvuruların …"
+    - değer Onaylandı / Approved: ifade **onaylanan** (sifat) → "onaylanan başvuruların …", "onaylanan başvurularda …"
+    - değer Reddedildi / Rejected: ifade **reddedilen** (sifat) → "reddedilen başvuruların …", "reddedilen başvurularda …"
+    - değer Beklemede / Pending: ifade **bekleyen** (sifat) → "bekleyen başvuruların …", "bekleyen başvurularda …"
 - [ ] `kanal` (kategori): Başvuru Kanalı / Channel / chnl / basvuru_kanali
     - yalin: **başvuru kanalı**, gore: **başvuru kanalına göre**, cogul_ilgi: **başvuru kanallarının**
       - örnek: "başvuru kanalına göre ortalama …", "başvuru kanallarının dağılımı"
-    - değer Şube / Branch: ifade **şubeden yapılan** (sifat) → "şubeden yapılan başvuruların …"
-    - değer Mobil / Mobile: ifade **mobilden yapılan** (sifat) → "mobilden yapılan başvuruların …"
-    - değer İnternet / Web: ifade **internetten yapılan** (sifat) → "internetten yapılan başvuruların …"
+    - değer Şube / Branch: ifade **şubeden yapılan** (sifat) → "şubeden yapılan başvuruların …", "şubeden yapılan başvurularda …"
+    - değer Mobil / Mobile: ifade **mobilden yapılan** (sifat) → "mobilden yapılan başvuruların …", "mobilden yapılan başvurularda …"
+    - değer İnternet / Web: ifade **internetten yapılan** (sifat) → "internetten yapılan başvuruların …", "internetten yapılan başvurularda …"
 - [ ] `tutar` (olcu): Talep Edilen Tutar / Requested Amount / req_amt / talep_tutari
+    - fiil: **en yüksek tutarlı** 3 başvuru / **en düşük tutarlı** başvuru
     - yalin: **kredi tutarı**, iyelik: **kredi tutarı**, belirtme: **kredi tutarını**, ilgi: **kredi tutarının**
-      - örnek: "başvuruların ortalama kredi tutarı", "kredi tutarının medyanı", "kredi tutarı 5 üzerinde olan başvurular", "kredi tutarını karşılaştır"
-    - yalin: **talep edilen tutar**, iyelik: **talep edilen tutarı**, belirtme: **talep edilen tutarını**, ilgi: **talep edilen tutarının**
-      - örnek: "başvuruların ortalama talep edilen tutarı", "talep edilen tutarının medyanı", "talep edilen tutarı 5 üzerinde olan başvurular", "talep edilen tutarını karşılaştır"
+      - örnek: "başvuruların ortalama kredi tutarı", "başvuruların kredi tutarının medyanı", "kredi tutarı 5 üzerinde olan başvurular", "kredi tutarını karşılaştır"
+    - yalin: **talep edilen tutar**, iyelik: **talep edilen tutar**, belirtme: **talep edilen tutarı**, ilgi: **talep edilen tutarın** (sıfat tamlaması)
+      - örnek: "başvurularda ortalama talep edilen tutar", "başvurularda talep edilen tutarın medyanı", "talep edilen tutar 5 üzerinde olan başvurular", "talep edilen tutarı karşılaştır"
 - [ ] `vade` (olcu): Vade (Ay) / Term (Months) / trm_m / vade_ay
     - yalin: **vade**, iyelik: **vadesi**, belirtme: **vadesini**, ilgi: **vadesinin**
-      - örnek: "başvuruların ortalama vadesi", "vadesinin medyanı", "vadesi 5 üzerinde olan başvurular", "vadesini karşılaştır"
+      - örnek: "başvuruların ortalama vadesi", "başvuruların vadesinin medyanı", "vadesi 5 üzerinde olan başvurular", "vadesini karşılaştır"
 - [ ] `gelir` (olcu): Aylık Gelir / Monthly Income / mnth_inc / aylik_gelir
     - yalin: **aylık gelir**, iyelik: **aylık geliri**, belirtme: **aylık gelirini**, ilgi: **aylık gelirinin**
-      - örnek: "başvuruların ortalama aylık geliri", "aylık gelirinin medyanı", "aylık geliri 5 üzerinde olan başvurular", "aylık gelirini karşılaştır"
+      - örnek: "başvuruların ortalama aylık geliri", "başvuruların aylık gelirinin medyanı", "aylık geliri 5 üzerinde olan başvurular", "aylık gelirini karşılaştır"
     - yalin: **gelir**, iyelik: **geliri**, belirtme: **gelirini**, ilgi: **gelirinin**
-      - örnek: "başvuruların ortalama geliri", "gelirinin medyanı", "geliri 5 üzerinde olan başvurular", "gelirini karşılaştır"
+      - örnek: "başvuruların ortalama geliri", "başvuruların gelirinin medyanı", "geliri 5 üzerinde olan başvurular", "gelirini karşılaştır"
 - [ ] `faiz` (olcu): Faiz Oranı (%) / Interest Rate (%) / int_rt / faiz_orani
     - yalin: **faiz oranı**, iyelik: **faiz oranı**, belirtme: **faiz oranını**, ilgi: **faiz oranının**
-      - örnek: "başvuruların ortalama faiz oranı", "faiz oranının medyanı", "faiz oranı 5 üzerinde olan başvurular", "faiz oranını karşılaştır"
+      - örnek: "başvuruların ortalama faiz oranı", "başvuruların faiz oranının medyanı", "faiz oranı 5 üzerinde olan başvurular", "faiz oranını karşılaştır"
 - [ ] `yas` (olcu): Başvuran Yaşı / Applicant Age / app_age / basvuran_yasi
     - yalin: **başvuran yaşı**, iyelik: **başvuran yaşı**, belirtme: **başvuran yaşını**, ilgi: **başvuran yaşının**
-      - örnek: "başvuruların ortalama başvuran yaşı", "başvuran yaşının medyanı", "başvuran yaşı 5 üzerinde olan başvurular", "başvuran yaşını karşılaştır"
+      - örnek: "başvuruların ortalama başvuran yaşı", "başvuruların başvuran yaşının medyanı", "başvuran yaşı 5 üzerinde olan başvurular", "başvuran yaşını karşılaştır"
     - yalin: **yaş**, iyelik: **yaşı**, belirtme: **yaşını**, ilgi: **yaşının**
-      - örnek: "başvuruların ortalama yaşı", "yaşının medyanı", "yaşı 5 üzerinde olan başvurular", "yaşını karşılaştır"
+      - örnek: "başvuruların ortalama yaşı", "başvuruların yaşının medyanı", "yaşı 5 üzerinde olan başvurular", "yaşını karşılaştır"
 - [ ] `risk` (olcek): Risk Seviyesi / Risk Level / rsk_lvl / risk_seviyesi
     - yalin: **risk seviyesi**, iyelik: **risk seviyesi**, belirtme: **risk seviyesini**, ilgi: **risk seviyesinin**, gore: **risk seviyesine göre**
-      - örnek: "başvuruların ortalama risk seviyesi", "risk seviyesinin medyanı", "risk seviyesi 5 üzerinde olan başvurular", "risk seviyesini karşılaştır"
+      - örnek: "başvuruların ortalama risk seviyesi", "başvuruların risk seviyesinin medyanı", "risk seviyesi 5 üzerinde olan başvurular", "risk seviyesini karşılaştır"
+- [ ] yok: yalin: **kredi notu**, iyelik: **kredi notu**, belirtme: **kredi notunu**, ilgi: **kredi notunun**
+- [ ] yok: yalin: **kefil sayısı**, iyelik: **kefil sayısı**, belirtme: **kefil sayısını**, ilgi: **kefil sayısının**
+- [ ] yok: yalin: **teminat değeri**, iyelik: **teminat değeri**, belirtme: **teminat değerini**, ilgi: **teminat değerinin**
+- [ ] yok: yalin: **mevcut borç**, iyelik: **mevcut borcu**, belirtme: **mevcut borcunu**, ilgi: **mevcut borcunun**
 
-## gunes_santrali
+### otel_kat_hizmetleri
 
-- [ ] birim: tekil: **ölçüm**, tekil_ilgi: **ölçümün**, tekil_yonelme: **ölçüme**, cogul: **ölçümler**, cogul_ilgi: **ölçümlerin**, cogul_belirtme: **ölçümleri**, cogul_iyelik_ilgi: **ölçümlerinin**, cogul_iyelik_belirtme: **ölçümlerini**
-- [ ] `olcum_no` (kimlik): Ölçüm No / Reading ID / rd_id / olcum_no
-- [ ] `olcum_tarihi` (tarih): Ölçüm Tarihi / Reading Date / rd_dt / olcum_tarihi
-- [ ] `santral` (kategori): Santral / Plant / plnt / santral
-    - yalin: **santral**, gore: **santrallere göre**, cogul_ilgi: **santrallerin**
-      - örnek: "santrallere göre ortalama …", "santrallerin dağılımı"
-    - değer Karapınar / Karapinar: ifade **Karapınar santralindeki** (sifat) → "Karapınar santralindeki ölçümlerin …"
-    - değer Ilgın / Ilgin: ifade **Ilgın santralindeki** (sifat) → "Ilgın santralindeki ölçümlerin …"
-    - değer Ereğli / Eregli: ifade **Ereğli santralindeki** (sifat) → "Ereğli santralindeki ölçümlerin …"
-- [ ] `panel` (kategori): Panel Tipi / Panel Type / pnl_type / panel_tipi
-    - yalin: **panel tipi**, gore: **panel tipine göre**, cogul_ilgi: **panel tiplerinin**
-      - örnek: "panel tipine göre ortalama …", "panel tiplerinin dağılımı"
-    - değer Monokristal / Monocrystalline: ifade **monokristal panelli** (sifat) → "monokristal panelli ölçümlerin …"
-    - değer Polikristal / Polycrystalline: ifade **polikristal panelli** (sifat) → "polikristal panelli ölçümlerin …"
-    - değer İnce Film / Thin Film: ifade **ince film panelli** (sifat) → "ince film panelli ölçümlerin …"
-- [ ] `hava` (kategori): Hava Durumu / Weather / wthr / hava_durumu
-    - yalin: **hava durumu**, gore: **hava durumuna göre**, cogul_ilgi: **hava durumlarının**
-      - örnek: "hava durumuna göre ortalama …", "hava durumlarının dağılımı"
-    - değer Güneşli / Sunny: ifade **güneşli havadaki** (sifat) → "güneşli havadaki ölçümlerin …"
-    - değer Bulutlu / Cloudy: ifade **bulutlu havadaki** (sifat) → "bulutlu havadaki ölçümlerin …"
-    - değer Yağmurlu / Rainy: ifade **yağmurlu havadaki** (sifat) → "yağmurlu havadaki ölçümlerin …"
-- [ ] `uretim` (olcu): Üretilen Enerji (kWh) / Energy Output (kWh) / out_kwh / uretilen_enerji_kwh
-    - yalin: **enerji üretimi**, iyelik: **enerji üretimi**, belirtme: **enerji üretimini**, ilgi: **enerji üretiminin**
-      - örnek: "ölçümlerin ortalama enerji üretimi", "enerji üretiminin medyanı", "enerji üretimi 5 üzerinde olan ölçümler", "enerji üretimini karşılaştır"
-    - yalin: **üretim**, iyelik: **üretimi**, belirtme: **üretimini**, ilgi: **üretiminin**
-      - örnek: "ölçümlerin ortalama üretimi", "üretiminin medyanı", "üretimi 5 üzerinde olan ölçümler", "üretimini karşılaştır"
-- [ ] `sicaklik` (olcu): Panel Sıcaklığı / Panel Temp / pnl_tmp / panel_sicakligi
-    - yalin: **panel sıcaklığı**, iyelik: **panel sıcaklığı**, belirtme: **panel sıcaklığını**, ilgi: **panel sıcaklığının**
-      - örnek: "ölçümlerin ortalama panel sıcaklığı", "panel sıcaklığının medyanı", "panel sıcaklığı 5 üzerinde olan ölçümler", "panel sıcaklığını karşılaştır"
-- [ ] `isinim` (olcu): Güneş Işınımı (W/m2) / Irradiance (W/m2) / irr_wm2 / gunes_isinimi
-    - yalin: **güneş ışınımı**, iyelik: **güneş ışınımı**, belirtme: **güneş ışınımını**, ilgi: **güneş ışınımının**
-      - örnek: "ölçümlerin ortalama güneş ışınımı", "güneş ışınımının medyanı", "güneş ışınımı 5 üzerinde olan ölçümler", "güneş ışınımını karşılaştır"
-- [ ] `verim` (olcu): Verimlilik (%) / Efficiency (%) / eff_pct / verimlilik
-    - yalin: **verimlilik**, iyelik: **verimliliği**, belirtme: **verimliliğini**, ilgi: **verimliliğinin**
-      - örnek: "ölçümlerin ortalama verimliliği", "verimliliğinin medyanı", "verimliliği 5 üzerinde olan ölçümler", "verimliliğini karşılaştır"
-    - yalin: **verim**, iyelik: **verimi**, belirtme: **verimini**, ilgi: **veriminin**
-      - örnek: "ölçümlerin ortalama verimi", "veriminin medyanı", "verimi 5 üzerinde olan ölçümler", "verimini karşılaştır"
-- [ ] `ariza` (olcu): Arıza Süresi (dk) / Downtime (min) / dwn_min / ariza_suresi_dk
-    - yalin: **arıza süresi**, iyelik: **arıza süresi**, belirtme: **arıza süresini**, ilgi: **arıza süresinin**
-      - örnek: "ölçümlerin ortalama arıza süresi", "arıza süresinin medyanı", "arıza süresi 5 üzerinde olan ölçümler", "arıza süresini karşılaştır"
-- [ ] `kirlilik` (olcek): Kirlilik Seviyesi / Soiling Level / soil_lvl / kirlilik_seviyesi
-    - yalin: **kirlilik seviyesi**, iyelik: **kirlilik seviyesi**, belirtme: **kirlilik seviyesini**, ilgi: **kirlilik seviyesinin**, gore: **kirlilik seviyesine göre**
-      - örnek: "ölçümlerin ortalama kirlilik seviyesi", "kirlilik seviyesinin medyanı", "kirlilik seviyesi 5 üzerinde olan ölçümler", "kirlilik seviyesini karşılaştır"
+- [ ] birim: tekil: **temizlik**, tekil_ilgi: **temizliğin**, tekil_yonelme: **temizliğe**, cogul: **temizlikler**, cogul_ilgi: **temizliklerin**, cogul_belirtme: **temizlikleri**, cogul_iyelik_ilgi: **temizliklerinin**, cogul_iyelik_belirtme: **temizliklerini**; bulunma: **temizliklerde**, iyelikli bulunma: **temizliklerinde**
+- [ ] `kayit_no` (kimlik): Kayıt No / Task ID / tsk_id / kayit_no
+- [ ] `temizlik_tarihi` (tarih): Temizlik Tarihi / Cleaning Date / cln_dt / temizlik_tarihi
+- [ ] `otel` (kategori): Otel / Hotel / htl / otel
+    - yalin: **otel**, gore: **otellere göre**, cogul_ilgi: **otellerin**
+      - örnek: "otellere göre ortalama …", "otellerin dağılımı"
+    - değer Sahil / Seaside: ifade **Sahil otelindeki** (sifat) → "Sahil otelindeki temizliklerin …", "Sahil otelindeki temizliklerde …"
+    - değer Merkez / Downtown: ifade **Merkez otelindeki** (sifat) → "Merkez otelindeki temizliklerin …", "Merkez otelindeki temizliklerde …"
+    - değer Termal / Thermal: ifade **Termal otelindeki** (sifat) → "Termal otelindeki temizliklerin …", "Termal otelindeki temizliklerde …"
+- [ ] `oda_tipi` (kategori): Oda Tipi / Room Type / rm_type / oda_tipi
+    - yalin: **oda tipi**, gore: **oda tipine göre**, cogul_ilgi: **oda tiplerinin**
+      - örnek: "oda tipine göre ortalama …", "oda tiplerinin dağılımı"
+    - değer Standart / Standard: ifade **standart oda** (isim) → "standart oda temizliklerinin …", "standart oda temizliklerinde …"
+    - değer Suit / Suite: ifade **suit oda** (isim) → "suit oda temizliklerinin …", "suit oda temizliklerinde …"
+    - değer Aile / Family: ifade **aile odası** (isim) → "aile odası temizliklerinin …", "aile odası temizliklerinde …"
+    - değer Deluxe / Deluxe: ifade **deluxe oda** (isim) → "deluxe oda temizliklerinin …", "deluxe oda temizliklerinde …"
+- [ ] `temizlik_turu` (kategori): Temizlik Türü / Cleaning Type / cln_type / temizlik_turu
+    - yalin: **temizlik türü**, gore: **temizlik türüne göre**, cogul_ilgi: **temizlik türlerinin**
+      - örnek: "temizlik türüne göre ortalama …", "temizlik türlerinin dağılımı"
+    - değer Günlük / Daily: ifade **günlük** (sifat) → "günlük temizliklerin …", "günlük temizliklerde …"
+    - değer Çıkış / Checkout: ifade **çıkış** (isim) → "çıkış temizliklerinin …", "çıkış temizliklerinde …"
+    - değer Derin / Deep: ifade **derin** (sifat) → "derin temizliklerin …", "derin temizliklerde …"
+- [ ] `sure` (olcu): Temizlik Süresi (dk) / Cleaning Time (min) / cln_min / temizlik_suresi_dk
+    - fiil: **en uzun süren** 3 temizlik / **en kısa süren** temizlik
+    - yalin: **temizlik süresi**, iyelik: **temizlik süresi**, belirtme: **temizlik süresini**, ilgi: **temizlik süresinin**
+      - örnek: "temizliklerin ortalama temizlik süresi", "temizliklerin temizlik süresinin medyanı", "temizlik süresi 5 üzerinde olan temizlikler", "temizlik süresini karşılaştır"
+- [ ] `havlu` (olcu): Havlu Sayısı / Towels / twl / havlu_sayisi
+    - yalin: **havlu sayısı**, iyelik: **havlu sayısı**, belirtme: **havlu sayısını**, ilgi: **havlu sayısının**
+      - örnek: "temizliklerin ortalama havlu sayısı", "temizliklerin havlu sayısının medyanı", "havlu sayısı 5 üzerinde olan temizlikler", "havlu sayısını karşılaştır"
+- [ ] `malzeme` (olcu): Malzeme Maliyeti (TL) / Supply Cost / sup_cost / malzeme_maliyeti
+    - yalin: **malzeme maliyeti**, iyelik: **malzeme maliyeti**, belirtme: **malzeme maliyetini**, ilgi: **malzeme maliyetinin**
+      - örnek: "temizliklerin ortalama malzeme maliyeti", "temizliklerin malzeme maliyetinin medyanı", "malzeme maliyeti 5 üzerinde olan temizlikler", "malzeme maliyetini karşılaştır"
+- [ ] `minibar` (olcu): Minibar Harcaması / Minibar Spend / mb_spend / minibar_harcamasi
+    - yalin: **minibar harcaması**, iyelik: **minibar harcaması**, belirtme: **minibar harcamasını**, ilgi: **minibar harcamasının**
+      - örnek: "temizliklerin ortalama minibar harcaması", "temizliklerin minibar harcamasının medyanı", "minibar harcaması 5 üzerinde olan temizlikler", "minibar harcamasını karşılaştır"
+- [ ] `deterjan` (olcu): Deterjan (ml) / Detergent (ml) / det_ml / deterjan_ml
+    - yalin: **deterjan kullanımı**, iyelik: **deterjan kullanımı**, belirtme: **deterjan kullanımını**, ilgi: **deterjan kullanımının**
+      - örnek: "temizliklerin ortalama deterjan kullanımı", "temizliklerin deterjan kullanımının medyanı", "deterjan kullanımı 5 üzerinde olan temizlikler", "deterjan kullanımını karşılaştır"
+- [ ] `konuk` (olcek): Konuk Sayısı / Guests / gst / konuk_sayisi
+    - yalin: **konuk sayısı**, iyelik: **konuk sayısı**, belirtme: **konuk sayısını**, ilgi: **konuk sayısının**, gore: **konuk sayısına göre**
+      - örnek: "temizliklerin ortalama konuk sayısı", "temizliklerin konuk sayısının medyanı", "konuk sayısı 5 üzerinde olan temizlikler", "konuk sayısını karşılaştır"
+- [ ] `memnuniyet` (olcek): Memnuniyet Puanı / Satisfaction / sat_scr / memnuniyet_puani
+    - yalin: **memnuniyet puanı**, iyelik: **memnuniyet puanı**, belirtme: **memnuniyet puanını**, ilgi: **memnuniyet puanının**, gore: **memnuniyet puanına göre**
+      - örnek: "temizliklerin ortalama memnuniyet puanı", "temizliklerin memnuniyet puanının medyanı", "memnuniyet puanı 5 üzerinde olan temizlikler", "memnuniyet puanını karşılaştır"
+- [ ] `kat` (olcek): Kat / Floor / flr / kat
+    - yalin: **kat**, iyelik: **katı**, belirtme: **katını**, ilgi: **katının**, gore: **katlara göre**
+      - örnek: "temizliklerin ortalama katı", "temizliklerin katının medyanı", "katı 5 üzerinde olan temizlikler", "katını karşılaştır"
+- [ ] yok: yalin: **oda fiyatı**, iyelik: **oda fiyatı**, belirtme: **oda fiyatını**, ilgi: **oda fiyatının**
+- [ ] yok: yalin: **konaklama süresi**, iyelik: **konaklama süresi**, belirtme: **konaklama süresini**, ilgi: **konaklama süresinin**
+- [ ] yok: yalin: **elektrik tüketimi**, iyelik: **elektrik tüketimi**, belirtme: **elektrik tüketimini**, ilgi: **elektrik tüketiminin**
+- [ ] yok: yalin: **şikayet sayısı**, iyelik: **şikayet sayısı**, belirtme: **şikayet sayısını**, ilgi: **şikayet sayısının**
 
-## yazilim_gorev
+### yazilim_gorev
 
-- [ ] birim: tekil: **görev**, tekil_ilgi: **görevin**, tekil_yonelme: **göreve**, cogul: **görevler**, cogul_ilgi: **görevlerin**, cogul_belirtme: **görevleri**, cogul_iyelik_ilgi: **görevlerinin**, cogul_iyelik_belirtme: **görevlerini**
+- [ ] birim: tekil: **görev**, tekil_ilgi: **görevin**, tekil_yonelme: **göreve**, cogul: **görevler**, cogul_ilgi: **görevlerin**, cogul_belirtme: **görevleri**, cogul_iyelik_ilgi: **görevlerinin**, cogul_iyelik_belirtme: **görevlerini**; bulunma: **görevlerde**, iyelikli bulunma: **görevlerinde**
 - [ ] `gorev_kodu` (kimlik): Görev Kodu / Ticket ID / tkt_id / gorev_kodu
 - [ ] `acilis_tarihi` (tarih): Açılış Tarihi / Created Date / crt_dt / acilis_tarihi
 - [ ] `ekip` (kategori): Ekip / Team / team / ekip
     - yalin: **ekip**, gore: **ekiplere göre**, cogul_ilgi: **ekiplerin**
       - örnek: "ekiplere göre ortalama …", "ekiplerin dağılımı"
-    - değer Mobil / Mobile: ifade **mobil ekipteki** (sifat) → "mobil ekipteki görevlerin …"
-    - değer Web / Web: ifade **web ekibindeki** (sifat) → "web ekibindeki görevlerin …"
-    - değer Altyapı / Infrastructure: ifade **altyapı ekibindeki** (sifat) → "altyapı ekibindeki görevlerin …"
+    - değer Mobil / Mobile: ifade **mobil ekipteki** (sifat) → "mobil ekipteki görevlerin …", "mobil ekipteki görevlerde …"
+    - değer Web / Web: ifade **web ekibindeki** (sifat) → "web ekibindeki görevlerin …", "web ekibindeki görevlerde …"
+    - değer Altyapı / Infrastructure: ifade **altyapı ekibindeki** (sifat) → "altyapı ekibindeki görevlerin …", "altyapı ekibindeki görevlerde …"
 - [ ] `oncelik` (kategori): Öncelik / Priority / prio / oncelik
     - yalin: **öncelik**, gore: **önceliğe göre**, cogul_ilgi: **önceliklerin**
       - örnek: "önceliğe göre ortalama …", "önceliklerin dağılımı"
-    - değer Düşük / Low: ifade **düşük öncelikli** (sifat) → "düşük öncelikli görevlerin …"
-    - değer Orta / Medium: ifade **orta öncelikli** (sifat) → "orta öncelikli görevlerin …"
-    - değer Yüksek / High: ifade **yüksek öncelikli** (sifat) → "yüksek öncelikli görevlerin …"
-    - değer Kritik / Critical: ifade **kritik** (sifat) → "kritik görevlerin …"
+    - değer Düşük / Low: ifade **düşük öncelikli** (sifat) → "düşük öncelikli görevlerin …", "düşük öncelikli görevlerde …"
+    - değer Orta / Medium: ifade **orta öncelikli** (sifat) → "orta öncelikli görevlerin …", "orta öncelikli görevlerde …"
+    - değer Yüksek / High: ifade **yüksek öncelikli** (sifat) → "yüksek öncelikli görevlerin …", "yüksek öncelikli görevlerde …"
+    - değer Kritik / Critical: ifade **kritik** (sifat) → "kritik görevlerin …", "kritik görevlerde …"
 - [ ] `durum` (kategori): Durum / Status / sts / durum
     - yalin: **durum**, gore: **duruma göre**, cogul_ilgi: **durumların**
       - örnek: "duruma göre ortalama …", "durumların dağılımı"
-    - değer Açık / Open: ifade **açık** (sifat) → "açık görevlerin …"
-    - değer Devam Ediyor / In Progress: ifade **devam eden** (sifat) → "devam eden görevlerin …"
-    - değer Kapandı / Closed: ifade **kapanan** (sifat) → "kapanan görevlerin …"
+    - değer Açık / Open: ifade **açık** (sifat) → "açık görevlerin …", "açık görevlerde …"
+    - değer Devam Ediyor / In Progress: ifade **devam eden** (sifat) → "devam eden görevlerin …", "devam eden görevlerde …"
+    - değer Kapandı / Closed: ifade **kapanan** (sifat) → "kapanan görevlerin …", "kapanan görevlerde …"
 - [ ] `tahmini` (olcu): Tahmini Süre (saat) / Estimate (h) / est_h / tahmini_sure_saat
-    - yalin: **tahmini süre**, iyelik: **tahmini süresi**, belirtme: **tahmini süresini**, ilgi: **tahmini süresinin**
-      - örnek: "görevlerin ortalama tahmini süresi", "tahmini süresinin medyanı", "tahmini süresi 5 üzerinde olan görevler", "tahmini süresini karşılaştır"
+    - yalin: **tahmini süre**, iyelik: **tahmini süre**, belirtme: **tahmini süreyi**, ilgi: **tahmini sürenin** (sıfat tamlaması)
+      - örnek: "görevlerde ortalama tahmini süre", "görevlerde tahmini sürenin medyanı", "tahmini süre 5 üzerinde olan görevler", "tahmini süreyi karşılaştır"
 - [ ] `harcanan` (olcu): Harcanan Süre (saat) / Time Spent (h) / spent_h / harcanan_sure_saat
-    - yalin: **harcanan süre**, iyelik: **harcanan süresi**, belirtme: **harcanan süresini**, ilgi: **harcanan süresinin**
-      - örnek: "görevlerin ortalama harcanan süresi", "harcanan süresinin medyanı", "harcanan süresi 5 üzerinde olan görevler", "harcanan süresini karşılaştır"
-    - yalin: **harcanan zaman**, iyelik: **harcanan zamanı**, belirtme: **harcanan zamanını**, ilgi: **harcanan zamanının**
-      - örnek: "görevlerin ortalama harcanan zamanı", "harcanan zamanının medyanı", "harcanan zamanı 5 üzerinde olan görevler", "harcanan zamanını karşılaştır"
+    - yalin: **harcanan süre**, iyelik: **harcanan süre**, belirtme: **harcanan süreyi**, ilgi: **harcanan sürenin** (sıfat tamlaması)
+      - örnek: "görevlerde ortalama harcanan süre", "görevlerde harcanan sürenin medyanı", "harcanan süre 5 üzerinde olan görevler", "harcanan süreyi karşılaştır"
+    - yalin: **harcanan zaman**, iyelik: **harcanan zaman**, belirtme: **harcanan zamanı**, ilgi: **harcanan zamanın** (sıfat tamlaması)
+      - örnek: "görevlerde ortalama harcanan zaman", "görevlerde harcanan zamanın medyanı", "harcanan zaman 5 üzerinde olan görevler", "harcanan zamanı karşılaştır"
 - [ ] `yorum` (olcu): Yorum Sayısı / Comments / cmnts / yorum_sayisi
+    - fiil: **en çok yorum alan** 3 görev / **en az yorum alan** görev
     - yalin: **yorum sayısı**, iyelik: **yorum sayısı**, belirtme: **yorum sayısını**, ilgi: **yorum sayısının**
-      - örnek: "görevlerin ortalama yorum sayısı", "yorum sayısının medyanı", "yorum sayısı 5 üzerinde olan görevler", "yorum sayısını karşılaştır"
+      - örnek: "görevlerin ortalama yorum sayısı", "görevlerin yorum sayısının medyanı", "yorum sayısı 5 üzerinde olan görevler", "yorum sayısını karşılaştır"
 - [ ] `hata` (olcu): Bulunan Hata / Bugs Found / bugs / bulunan_hata
     - yalin: **hata sayısı**, iyelik: **hata sayısı**, belirtme: **hata sayısını**, ilgi: **hata sayısının**
-      - örnek: "görevlerin ortalama hata sayısı", "hata sayısının medyanı", "hata sayısı 5 üzerinde olan görevler", "hata sayısını karşılaştır"
+      - örnek: "görevlerin ortalama hata sayısı", "görevlerin hata sayısının medyanı", "hata sayısı 5 üzerinde olan görevler", "hata sayısını karşılaştır"
 - [ ] `zorluk` (olcek): Zorluk Puanı / Difficulty / diff / zorluk_puani
     - yalin: **zorluk puanı**, iyelik: **zorluk puanı**, belirtme: **zorluk puanını**, ilgi: **zorluk puanının**, gore: **zorluk puanına göre**
-      - örnek: "görevlerin ortalama zorluk puanı", "zorluk puanının medyanı", "zorluk puanı 5 üzerinde olan görevler", "zorluk puanını karşılaştır"
+      - örnek: "görevlerin ortalama zorluk puanı", "görevlerin zorluk puanının medyanı", "zorluk puanı 5 üzerinde olan görevler", "zorluk puanını karşılaştır"
+- [ ] yok: yalin: **kod satırı sayısı**, iyelik: **kod satırı sayısı**, belirtme: **kod satırı sayısını**, ilgi: **kod satırı sayısının**
+- [ ] yok: yalin: **test kapsamı**, iyelik: **test kapsamı**, belirtme: **test kapsamını**, ilgi: **test kapsamının**
+- [ ] yok: yalin: **müşteri memnuniyeti**, iyelik: **müşteri memnuniyeti**, belirtme: **müşteri memnuniyetini**, ilgi: **müşteri memnuniyetinin**
+- [ ] yok: yalin: **geliştirici deneyimi**, iyelik: **geliştirici deneyimi**, belirtme: **geliştirici deneyimini**, ilgi: **geliştirici deneyiminin**
 
-## depo_stok
+### depo_stok
 
-- [ ] birim: tekil: **ürün**, tekil_ilgi: **ürünün**, tekil_yonelme: **ürüne**, cogul: **ürünler**, cogul_ilgi: **ürünlerin**, cogul_belirtme: **ürünleri**, cogul_iyelik_ilgi: **ürünlerinin**, cogul_iyelik_belirtme: **ürünlerini**
+- [ ] birim: tekil: **ürün**, tekil_ilgi: **ürünün**, tekil_yonelme: **ürüne**, cogul: **ürünler**, cogul_ilgi: **ürünlerin**, cogul_belirtme: **ürünleri**, cogul_iyelik_ilgi: **ürünlerinin**, cogul_iyelik_belirtme: **ürünlerini**; bulunma: **ürünlerde**, iyelikli bulunma: **ürünlerinde**
 - [ ] `stok_kodu` (kimlik): Stok Kodu / SKU Code / sku_code / stok_kodu
 - [ ] `sayim_tarihi` (tarih): Sayım Tarihi / Count Date / cnt_dt / sayim_tarihi
 - [ ] `kategori` (kategori): Kategori / Category / cat / kategori
     - yalin: **kategori**, gore: **kategoriye göre**, cogul_ilgi: **kategorilerin**
       - örnek: "kategoriye göre ortalama …", "kategorilerin dağılımı"
-    - değer Gıda / Food: ifade **gıda** (isim) → "gıda ürünlerinin …"
-    - değer Temizlik / Cleaning: ifade **temizlik** (isim) → "temizlik ürünlerinin …"
-    - değer Kırtasiye / Stationery: ifade **kırtasiye** (isim) → "kırtasiye ürünlerinin …"
-    - değer Elektronik / Electronics: ifade **elektronik** (isim) → "elektronik ürünlerinin …"
+    - değer Hırdavat / Hardware: ifade **hırdavat** (isim) → "hırdavat ürünlerinin …", "hırdavat ürünlerinde …"
+    - değer Temizlik / Cleaning: ifade **temizlik** (isim) → "temizlik ürünlerinin …", "temizlik ürünlerinde …"
+    - değer Kırtasiye / Stationery: ifade **kırtasiye** (isim) → "kırtasiye ürünlerinin …", "kırtasiye ürünlerinde …"
+    - değer Elektronik / Electronics: ifade **elektronik** (isim) → "elektronik ürünlerinin …", "elektronik ürünlerinde …"
 - [ ] `depo` (kategori): Depo / Warehouse / wh / depo
     - yalin: **depo**, gore: **depolara göre**, cogul_ilgi: **depoların**
       - örnek: "depolara göre ortalama …", "depoların dağılımı"
-    - değer Gebze / Gebze: ifade **Gebze deposundaki** (sifat) → "Gebze deposundaki ürünlerin …"
-    - değer Esenyurt / Esenyurt: ifade **Esenyurt deposundaki** (sifat) → "Esenyurt deposundaki ürünlerin …"
-    - değer Kemalpaşa / Kemalpasa: ifade **Kemalpaşa deposundaki** (sifat) → "Kemalpaşa deposundaki ürünlerin …"
+    - değer Gebze / Gebze: ifade **Gebze deposundaki** (sifat) → "Gebze deposundaki ürünlerin …", "Gebze deposundaki ürünlerde …"
+    - değer Esenyurt / Esenyurt: ifade **Esenyurt deposundaki** (sifat) → "Esenyurt deposundaki ürünlerin …", "Esenyurt deposundaki ürünlerde …"
+    - değer Kemalpaşa / Kemalpasa: ifade **Kemalpaşa deposundaki** (sifat) → "Kemalpaşa deposundaki ürünlerin …", "Kemalpaşa deposundaki ürünlerde …"
 - [ ] `tedarikci` (kategori): Tedarikçi / Supplier / sup / tedarikci
     - yalin: **tedarikçi**, gore: **tedarikçiye göre**, cogul_ilgi: **tedarikçilerin**
       - örnek: "tedarikçiye göre ortalama …", "tedarikçilerin dağılımı"
-    - değer Yıldız Tedarik / Yildiz Supply: ifade **Yıldız Tedarik'ten gelen** (sifat) → "Yıldız Tedarik'ten gelen ürünlerin …"
-    - değer Ege Dağıtım / Ege Distribution: ifade **Ege Dağıtım'dan gelen** (sifat) → "Ege Dağıtım'dan gelen ürünlerin …"
-    - değer Marmara Lojistik / Marmara Logistics: ifade **Marmara Lojistik'ten gelen** (sifat) → "Marmara Lojistik'ten gelen ürünlerin …"
+    - değer Yıldız Tedarik / Yildiz Supply: ifade **Yıldız Tedarik'ten gelen** (sifat) → "Yıldız Tedarik'ten gelen ürünlerin …", "Yıldız Tedarik'ten gelen ürünlerde …"
+    - değer Ege Dağıtım / Ege Distribution: ifade **Ege Dağıtım'dan gelen** (sifat) → "Ege Dağıtım'dan gelen ürünlerin …", "Ege Dağıtım'dan gelen ürünlerde …"
+    - değer Marmara Lojistik / Marmara Logistics: ifade **Marmara Lojistik'ten gelen** (sifat) → "Marmara Lojistik'ten gelen ürünlerin …", "Marmara Lojistik'ten gelen ürünlerde …"
 - [ ] `stok` (olcu): Stok Miktarı / Stock Qty / stk_qty / stok_miktari
     - yalin: **stok miktarı**, iyelik: **stok miktarı**, belirtme: **stok miktarını**, ilgi: **stok miktarının**
-      - örnek: "ürünlerin ortalama stok miktarı", "stok miktarının medyanı", "stok miktarı 5 üzerinde olan ürünler", "stok miktarını karşılaştır"
+      - örnek: "ürünlerin ortalama stok miktarı", "ürünlerin stok miktarının medyanı", "stok miktarı 5 üzerinde olan ürünler", "stok miktarını karşılaştır"
     - yalin: **stok**, iyelik: **stoku**, belirtme: **stokunu**, ilgi: **stokunun**
-      - örnek: "ürünlerin ortalama stoku", "stokunun medyanı", "stoku 5 üzerinde olan ürünler", "stokunu karşılaştır"
+      - örnek: "ürünlerin ortalama stoku", "ürünlerin stokunun medyanı", "stoku 5 üzerinde olan ürünler", "stokunu karşılaştır"
 - [ ] `birim_fiyat` (olcu): Birim Fiyat / Unit Price / unit_prc / birim_fiyat
+    - fiil: **en pahalı** 3 ürün / **en ucuz** ürün
     - yalin: **birim fiyat**, iyelik: **birim fiyatı**, belirtme: **birim fiyatını**, ilgi: **birim fiyatının**
-      - örnek: "ürünlerin ortalama birim fiyatı", "birim fiyatının medyanı", "birim fiyatı 5 üzerinde olan ürünler", "birim fiyatını karşılaştır"
+      - örnek: "ürünlerin ortalama birim fiyatı", "ürünlerin birim fiyatının medyanı", "birim fiyatı 5 üzerinde olan ürünler", "birim fiyatını karşılaştır"
 - [ ] `satis` (olcu): Aylık Satış Adedi / Monthly Units Sold / mth_sold / aylik_satis_adedi
+    - fiil: **en çok satan** 3 ürün / **en az satan** ürün
     - yalin: **aylık satış adedi**, iyelik: **aylık satış adedi**, belirtme: **aylık satış adedini**, ilgi: **aylık satış adedinin**
-      - örnek: "ürünlerin ortalama aylık satış adedi", "aylık satış adedinin medyanı", "aylık satış adedi 5 üzerinde olan ürünler", "aylık satış adedini karşılaştır"
+      - örnek: "ürünlerin ortalama aylık satış adedi", "ürünlerin aylık satış adedinin medyanı", "aylık satış adedi 5 üzerinde olan ürünler", "aylık satış adedini karşılaştır"
 - [ ] `raf_omru` (olcu): Raf Ömrü (Gün) / Shelf Life (days) / shlf_d / raf_omru_gun
     - yalin: **raf ömrü**, iyelik: **raf ömrü**, belirtme: **raf ömrünü**, ilgi: **raf ömrünün**
-      - örnek: "ürünlerin ortalama raf ömrü", "raf ömrünün medyanı", "raf ömrü 5 üzerinde olan ürünler", "raf ömrünü karşılaştır"
+      - örnek: "ürünlerin ortalama raf ömrü", "ürünlerin raf ömrünün medyanı", "raf ömrü 5 üzerinde olan ürünler", "raf ömrünü karşılaştır"
 - [ ] `agirlik` (olcu): Ağırlık (kg) / Weight (kg) / wght_kg / agirlik_kg
+    - fiil: **en ağır** 3 ürün / **en hafif** ürün
     - yalin: **ağırlık**, iyelik: **ağırlığı**, belirtme: **ağırlığını**, ilgi: **ağırlığının**
-      - örnek: "ürünlerin ortalama ağırlığı", "ağırlığının medyanı", "ağırlığı 5 üzerinde olan ürünler", "ağırlığını karşılaştır"
+      - örnek: "ürünlerin ortalama ağırlığı", "ürünlerin ağırlığının medyanı", "ağırlığı 5 üzerinde olan ürünler", "ağırlığını karşılaştır"
 - [ ] `raf_seviyesi` (olcek): Raf Seviyesi / Shelf Level / shlf_lvl / raf_seviyesi
     - yalin: **raf seviyesi**, iyelik: **raf seviyesi**, belirtme: **raf seviyesini**, ilgi: **raf seviyesinin**, gore: **raf seviyesine göre**
-      - örnek: "ürünlerin ortalama raf seviyesi", "raf seviyesinin medyanı", "raf seviyesi 5 üzerinde olan ürünler", "raf seviyesini karşılaştır"
+      - örnek: "ürünlerin ortalama raf seviyesi", "ürünlerin raf seviyesinin medyanı", "raf seviyesi 5 üzerinde olan ürünler", "raf seviyesini karşılaştır"
+- [ ] yok: yalin: **iade oranı**, iyelik: **iade oranı**, belirtme: **iade oranını**, ilgi: **iade oranının**
+- [ ] yok: yalin: **kâr marjı**, iyelik: **kâr marjı**, belirtme: **kâr marjını**, ilgi: **kâr marjının**
+- [ ] yok: yalin: **sipariş sıklığı**, iyelik: **sipariş sıklığı**, belirtme: **sipariş sıklığını**, ilgi: **sipariş sıklığının**
+- [ ] yok: yalin: **son kullanma süresi**, iyelik: **son kullanma süresi**, belirtme: **son kullanma süresini**, ilgi: **son kullanma süresinin**
 
-## otopark
+### otopark
 
-- [ ] birim: tekil: **giriş**, tekil_ilgi: **girişin**, tekil_yonelme: **girişe**, cogul: **girişler**, cogul_ilgi: **girişlerin**, cogul_belirtme: **girişleri**, cogul_iyelik_ilgi: **girişlerinin**, cogul_iyelik_belirtme: **girişlerini**
+- [ ] birim: tekil: **giriş**, tekil_ilgi: **girişin**, tekil_yonelme: **girişe**, cogul: **girişler**, cogul_ilgi: **girişlerin**, cogul_belirtme: **girişleri**, cogul_iyelik_ilgi: **girişlerinin**, cogul_iyelik_belirtme: **girişlerini**; bulunma: **girişlerde**, iyelikli bulunma: **girişlerinde**
 - [ ] `kayit_no` (kimlik): Kayıt No / Ticket No / tkt_no / kayit_no
 - [ ] `giris_tarihi` (tarih): Giriş Tarihi / Entry Date / ent_dt / giris_tarihi
 - [ ] `otopark` (kategori): Otopark / Car Park / prk / otopark
     - yalin: **otopark**, gore: **otoparklara göre**, cogul_ilgi: **otoparkların**
       - örnek: "otoparklara göre ortalama …", "otoparkların dağılımı"
-    - değer AVM / Mall: ifade **AVM otoparkındaki** (sifat) → "AVM otoparkındaki girişlerin …"
-    - değer Havalimanı / Airport: ifade **havalimanı otoparkındaki** (sifat) → "havalimanı otoparkındaki girişlerin …"
-    - değer Hastane / Hospital: ifade **hastane otoparkındaki** (sifat) → "hastane otoparkındaki girişlerin …"
+    - değer AVM / Mall: ifade **AVM otoparkındaki** (sifat) → "AVM otoparkındaki girişlerin …", "AVM otoparkındaki girişlerde …"
+    - değer Havalimanı / Airport: ifade **havalimanı otoparkındaki** (sifat) → "havalimanı otoparkındaki girişlerin …", "havalimanı otoparkındaki girişlerde …"
+    - değer Hastane / Hospital: ifade **hastane otoparkındaki** (sifat) → "hastane otoparkındaki girişlerin …", "hastane otoparkındaki girişlerde …"
 - [ ] `arac_tipi` (kategori): Araç Tipi / Vehicle Type / veh_type / arac_tipi
     - yalin: **araç tipi**, gore: **araç tipine göre**, cogul_ilgi: **araç tiplerinin**
       - örnek: "araç tipine göre ortalama …", "araç tiplerinin dağılımı"
-    - değer Otomobil / Car: ifade **otomobil** (isim) → "otomobil girişlerinin …"
-    - değer Motosiklet / Motorcycle: ifade **motosiklet** (isim) → "motosiklet girişlerinin …"
-    - değer Minibüs / Minibus: ifade **minibüs** (isim) → "minibüs girişlerinin …"
+    - değer Otomobil / Car: ifade **otomobil** (isim) → "otomobil girişlerinin …", "otomobil girişlerinde …"
+    - değer Motosiklet / Motorcycle: ifade **motosiklet** (isim) → "motosiklet girişlerinin …", "motosiklet girişlerinde …"
+    - değer Minibüs / Minibus: ifade **minibüs** (isim) → "minibüs girişlerinin …", "minibüs girişlerinde …"
 - [ ] `odeme` (kategori): Ödeme Yöntemi / Payment / pay_mtd / odeme_yontemi
     - yalin: **ödeme yöntemi**, gore: **ödeme yöntemine göre**, cogul_ilgi: **ödeme yöntemlerinin**
       - örnek: "ödeme yöntemine göre ortalama …", "ödeme yöntemlerinin dağılımı"
-    - değer Nakit / Cash: ifade **nakit ödenen** (sifat) → "nakit ödenen girişlerin …"
-    - değer Kart / Card: ifade **kartla ödenen** (sifat) → "kartla ödenen girişlerin …"
-    - değer Abonelik / Subscription: ifade **aboneli** (sifat) → "aboneli girişlerin …"
+    - değer Nakit / Cash: ifade **nakit ödenen** (sifat) → "nakit ödenen girişlerin …", "nakit ödenen girişlerde …"
+    - değer Kart / Card: ifade **kartla ödenen** (sifat) → "kartla ödenen girişlerin …", "kartla ödenen girişlerde …"
+    - değer Abonelik / Subscription: ifade **aboneli** (sifat) → "aboneli girişlerin …", "aboneli girişlerde …"
 - [ ] `sure` (olcu): Park Süresi (dk) / Duration (min) / dur_min / park_suresi_dk
+    - fiil: **en uzun kalan** 3 giriş / **en kısa kalan** giriş
     - yalin: **park süresi**, iyelik: **park süresi**, belirtme: **park süresini**, ilgi: **park süresinin**
-      - örnek: "girişlerin ortalama park süresi", "park süresinin medyanı", "park süresi 5 üzerinde olan girişler", "park süresini karşılaştır"
+      - örnek: "girişlerin ortalama park süresi", "girişlerin park süresinin medyanı", "park süresi 5 üzerinde olan girişler", "park süresini karşılaştır"
     - yalin: **kalış süresi**, iyelik: **kalış süresi**, belirtme: **kalış süresini**, ilgi: **kalış süresinin**
-      - örnek: "girişlerin ortalama kalış süresi", "kalış süresinin medyanı", "kalış süresi 5 üzerinde olan girişler", "kalış süresini karşılaştır"
+      - örnek: "girişlerin ortalama kalış süresi", "girişlerin kalış süresinin medyanı", "kalış süresi 5 üzerinde olan girişler", "kalış süresini karşılaştır"
 - [ ] `ucret` (olcu): Ücret (TL) / Fee (TRY) / fee / ucret_tl
     - yalin: **park ücreti**, iyelik: **park ücreti**, belirtme: **park ücretini**, ilgi: **park ücretinin**
-      - örnek: "girişlerin ortalama park ücreti", "park ücretinin medyanı", "park ücreti 5 üzerinde olan girişler", "park ücretini karşılaştır"
-    - yalin: **ödenen ücret**, iyelik: **ödenen ücreti**, belirtme: **ödenen ücretini**, ilgi: **ödenen ücretinin**
-      - örnek: "girişlerin ortalama ödenen ücreti", "ödenen ücretinin medyanı", "ödenen ücreti 5 üzerinde olan girişler", "ödenen ücretini karşılaştır"
+      - örnek: "girişlerin ortalama park ücreti", "girişlerin park ücretinin medyanı", "park ücreti 5 üzerinde olan girişler", "park ücretini karşılaştır"
+    - yalin: **ödenen ücret**, iyelik: **ödenen ücret**, belirtme: **ödenen ücreti**, ilgi: **ödenen ücretin** (sıfat tamlaması)
+      - örnek: "girişlerde ortalama ödenen ücret", "girişlerde ödenen ücretin medyanı", "ödenen ücret 5 üzerinde olan girişler", "ödenen ücreti karşılaştır"
 - [ ] `doluluk` (olcu): Doluluk (%) / Occupancy (%) / occ_pct / doluluk_orani
     - yalin: **doluluk oranı**, iyelik: **doluluk oranı**, belirtme: **doluluk oranını**, ilgi: **doluluk oranının**
-      - örnek: "girişlerin ortalama doluluk oranı", "doluluk oranının medyanı", "doluluk oranı 5 üzerinde olan girişler", "doluluk oranını karşılaştır"
+      - örnek: "girişlerin ortalama doluluk oranı", "girişlerin doluluk oranının medyanı", "doluluk oranı 5 üzerinde olan girişler", "doluluk oranını karşılaştır"
 - [ ] `bekleme` (olcu): Giriş Bekleme (dk) / Entry Wait (min) / wait_min / giris_bekleme_dk
     - yalin: **bekleme süresi**, iyelik: **bekleme süresi**, belirtme: **bekleme süresini**, ilgi: **bekleme süresinin**
-      - örnek: "girişlerin ortalama bekleme süresi", "bekleme süresinin medyanı", "bekleme süresi 5 üzerinde olan girişler", "bekleme süresini karşılaştır"
+      - örnek: "girişlerin ortalama bekleme süresi", "girişlerin bekleme süresinin medyanı", "bekleme süresi 5 üzerinde olan girişler", "bekleme süresini karşılaştır"
 - [ ] `park_kati` (olcek): Park Katı / Level / lvl / park_kati
     - yalin: **park katı**, iyelik: **park katı**, belirtme: **park katını**, ilgi: **park katının**, gore: **park katına göre**
-      - örnek: "girişlerin ortalama park katı", "park katının medyanı", "park katı 5 üzerinde olan girişler", "park katını karşılaştır"
+      - örnek: "girişlerin ortalama park katı", "girişlerin park katının medyanı", "park katı 5 üzerinde olan girişler", "park katını karşılaştır"
+- [ ] yok: yalin: **araç yaşı**, iyelik: **araç yaşı**, belirtme: **araç yaşını**, ilgi: **araç yaşının**
+- [ ] yok: yalin: **yakıt tüketimi**, iyelik: **yakıt tüketimi**, belirtme: **yakıt tüketimini**, ilgi: **yakıt tüketiminin**
+- [ ] yok: yalin: **hasar sayısı**, iyelik: **hasar sayısı**, belirtme: **hasar sayısını**, ilgi: **hasar sayısının**
+- [ ] yok: yalin: **sürücü yaşı**, iyelik: **sürücü yaşı**, belirtme: **sürücü yaşını**, ilgi: **sürücü yaşının**
 
-## balikcilik
+### balikcilik
 
-- [ ] birim: tekil: **sefer**, tekil_ilgi: **seferin**, tekil_yonelme: **sefere**, cogul: **seferler**, cogul_ilgi: **seferlerin**, cogul_belirtme: **seferleri**, cogul_iyelik_ilgi: **seferlerinin**, cogul_iyelik_belirtme: **seferlerini**
+- [ ] birim: tekil: **sefer**, tekil_ilgi: **seferin**, tekil_yonelme: **sefere**, cogul: **seferler**, cogul_ilgi: **seferlerin**, cogul_belirtme: **seferleri**, cogul_iyelik_ilgi: **seferlerinin**, cogul_iyelik_belirtme: **seferlerini**; bulunma: **seferlerde**, iyelikli bulunma: **seferlerinde**
 - [ ] `sefer_no` (kimlik): Sefer No / Trip ID / trp_id / sefer_no
 - [ ] `sefer_tarihi` (tarih): Sefer Tarihi / Trip Date / trp_dt / sefer_tarihi
 - [ ] `liman` (kategori): Liman / Port / prt / liman
     - yalin: **liman**, gore: **limanlara göre**, cogul_ilgi: **limanların**
       - örnek: "limanlara göre ortalama …", "limanların dağılımı"
-    - değer Sinop / Sinop: ifade **Sinop limanından çıkan** (sifat) → "Sinop limanından çıkan seferlerin …"
-    - değer Trabzon / Trabzon: ifade **Trabzon limanından çıkan** (sifat) → "Trabzon limanından çıkan seferlerin …"
-    - değer Çanakkale / Canakkale: ifade **Çanakkale limanından çıkan** (sifat) → "Çanakkale limanından çıkan seferlerin …"
+    - değer Sinop / Sinop: ifade **Sinop limanından çıkan** (sifat) → "Sinop limanından çıkan seferlerin …", "Sinop limanından çıkan seferlerde …"
+    - değer Trabzon / Trabzon: ifade **Trabzon limanından çıkan** (sifat) → "Trabzon limanından çıkan seferlerin …", "Trabzon limanından çıkan seferlerde …"
+    - değer Çanakkale / Canakkale: ifade **Çanakkale limanından çıkan** (sifat) → "Çanakkale limanından çıkan seferlerin …", "Çanakkale limanından çıkan seferlerde …"
 - [ ] `balik` (kategori): Balık Türü / Species / spc / balik_turu
     - yalin: **balık türü**, gore: **balık türüne göre**, cogul_ilgi: **balık türlerinin**
       - örnek: "balık türüne göre ortalama …", "balık türlerinin dağılımı"
-    - değer Hamsi / Anchovy: ifade **hamsi** (isim) → "hamsi seferlerinin …"
-    - değer Palamut / Bonito: ifade **palamut** (isim) → "palamut seferlerinin …"
-    - değer İstavrit / Horse Mackerel: ifade **istavrit** (isim) → "istavrit seferlerinin …"
+    - değer Hamsi / Anchovy: ifade **hamsi** (isim) → "hamsi seferlerinin …", "hamsi seferlerinde …"
+    - değer Palamut / Bonito: ifade **palamut** (isim) → "palamut seferlerinin …", "palamut seferlerinde …"
+    - değer İstavrit / Horse Mackerel: ifade **istavrit** (isim) → "istavrit seferlerinin …", "istavrit seferlerinde …"
 - [ ] `ag` (kategori): Ağ Tipi / Gear / gear / ag_tipi
     - yalin: **ağ tipi**, gore: **ağ tipine göre**, cogul_ilgi: **ağ tiplerinin**
       - örnek: "ağ tipine göre ortalama …", "ağ tiplerinin dağılımı"
-    - değer Gırgır / Purse Seine: ifade **gırgır ağlı** (sifat) → "gırgır ağlı seferlerin …"
-    - değer Trol / Trawl: ifade **trol ağlı** (sifat) → "trol ağlı seferlerin …"
-    - değer Uzatma / Gillnet: ifade **uzatma ağlı** (sifat) → "uzatma ağlı seferlerin …"
+    - değer Gırgır / Purse Seine: ifade **gırgır ağlı** (sifat) → "gırgır ağlı seferlerin …", "gırgır ağlı seferlerde …"
+    - değer Trol / Trawl: ifade **trol ağlı** (sifat) → "trol ağlı seferlerin …", "trol ağlı seferlerde …"
+    - değer Uzatma / Gillnet: ifade **uzatma ağlı** (sifat) → "uzatma ağlı seferlerin …", "uzatma ağlı seferlerde …"
 - [ ] `av` (olcu): Av Miktarı (kg) / Catch (kg) / ctch_kg / av_miktari_kg
+    - fiil: **en çok av yapılan** 3 sefer / **en az av yapılan** sefer
     - yalin: **av miktarı**, iyelik: **av miktarı**, belirtme: **av miktarını**, ilgi: **av miktarının**
-      - örnek: "seferlerin ortalama av miktarı", "av miktarının medyanı", "av miktarı 5 üzerinde olan seferler", "av miktarını karşılaştır"
+      - örnek: "seferlerin ortalama av miktarı", "seferlerin av miktarının medyanı", "av miktarı 5 üzerinde olan seferler", "av miktarını karşılaştır"
 - [ ] `yakit` (olcu): Yakıt (L) / Fuel (L) / fuel_l / yakit_litre
     - yalin: **yakıt tüketimi**, iyelik: **yakıt tüketimi**, belirtme: **yakıt tüketimini**, ilgi: **yakıt tüketiminin**
-      - örnek: "seferlerin ortalama yakıt tüketimi", "yakıt tüketiminin medyanı", "yakıt tüketimi 5 üzerinde olan seferler", "yakıt tüketimini karşılaştır"
+      - örnek: "seferlerin ortalama yakıt tüketimi", "seferlerin yakıt tüketiminin medyanı", "yakıt tüketimi 5 üzerinde olan seferler", "yakıt tüketimini karşılaştır"
 - [ ] `sure` (olcu): Sefer Süresi (saat) / Trip Hours / trp_h / sefer_suresi_saat
+    - fiil: **en uzun süren** 3 sefer / **en kısa süren** sefer
     - yalin: **sefer süresi**, iyelik: **sefer süresi**, belirtme: **sefer süresini**, ilgi: **sefer süresinin**
-      - örnek: "seferlerin ortalama sefer süresi", "sefer süresinin medyanı", "sefer süresi 5 üzerinde olan seferler", "sefer süresini karşılaştır"
+      - örnek: "seferlerin ortalama sefer süresi", "seferlerin sefer süresinin medyanı", "sefer süresi 5 üzerinde olan seferler", "sefer süresini karşılaştır"
 - [ ] `tayfa` (olcu): Tayfa Sayısı / Crew Size / crew / tayfa_sayisi
     - yalin: **tayfa sayısı**, iyelik: **tayfa sayısı**, belirtme: **tayfa sayısını**, ilgi: **tayfa sayısının**
-      - örnek: "seferlerin ortalama tayfa sayısı", "tayfa sayısının medyanı", "tayfa sayısı 5 üzerinde olan seferler", "tayfa sayısını karşılaştır"
+      - örnek: "seferlerin ortalama tayfa sayısı", "seferlerin tayfa sayısının medyanı", "tayfa sayısı 5 üzerinde olan seferler", "tayfa sayısını karşılaştır"
 - [ ] `kg_fiyati` (olcu): Kilo Fiyatı (TL) / Price per kg / prc_kg / kg_fiyati
     - yalin: **kilo fiyatı**, iyelik: **kilo fiyatı**, belirtme: **kilo fiyatını**, ilgi: **kilo fiyatının**
-      - örnek: "seferlerin ortalama kilo fiyatı", "kilo fiyatının medyanı", "kilo fiyatı 5 üzerinde olan seferler", "kilo fiyatını karşılaştır"
+      - örnek: "seferlerin ortalama kilo fiyatı", "seferlerin kilo fiyatının medyanı", "kilo fiyatı 5 üzerinde olan seferler", "kilo fiyatını karşılaştır"
 - [ ] `deniz` (olcek): Deniz Durumu / Sea State / sea_st / deniz_durumu
     - yalin: **deniz durumu**, iyelik: **deniz durumu**, belirtme: **deniz durumunu**, ilgi: **deniz durumunun**, gore: **deniz durumuna göre**
-      - örnek: "seferlerin ortalama deniz durumu", "deniz durumunun medyanı", "deniz durumu 5 üzerinde olan seferler", "deniz durumunu karşılaştır"
+      - örnek: "seferlerin ortalama deniz durumu", "seferlerin deniz durumunun medyanı", "deniz durumu 5 üzerinde olan seferler", "deniz durumunu karşılaştır"
+- [ ] yok: yalin: **su sıcaklığı**, iyelik: **su sıcaklığı**, belirtme: **su sıcaklığını**, ilgi: **su sıcaklığının**
+- [ ] yok: yalin: **motor gücü**, iyelik: **motor gücü**, belirtme: **motor gücünü**, ilgi: **motor gücünün**
+- [ ] yok: yalin: **tekne uzunluğu**, iyelik: **tekne uzunluğu**, belirtme: **tekne uzunluğunu**, ilgi: **tekne uzunluğunun**
+- [ ] yok: yalin: **buz kullanımı**, iyelik: **buz kullanımı**, belirtme: **buz kullanımını**, ilgi: **buz kullanımının**
 
-## aricilik
+### aricilik
 
-- [ ] birim: tekil: **kovan**, tekil_ilgi: **kovanın**, tekil_yonelme: **kovana**, cogul: **kovanlar**, cogul_ilgi: **kovanların**, cogul_belirtme: **kovanları**, cogul_iyelik_ilgi: **kovanlarının**, cogul_iyelik_belirtme: **kovanlarını**
+- [ ] birim: tekil: **kovan**, tekil_ilgi: **kovanın**, tekil_yonelme: **kovana**, cogul: **kovanlar**, cogul_ilgi: **kovanların**, cogul_belirtme: **kovanları**, cogul_iyelik_ilgi: **kovanlarının**, cogul_iyelik_belirtme: **kovanlarını**; bulunma: **kovanlarda**, iyelikli bulunma: **kovanlarında**
 - [ ] `kovan_no` (kimlik): Kovan No / Hive ID / hive_id / kovan_no
 - [ ] `kontrol_tarihi` (tarih): Kontrol Tarihi / Inspection Date / insp_dt / kontrol_tarihi
 - [ ] `bolge` (kategori): Bölge / Region / rgn / bolge
     - yalin: **bölge**, gore: **bölgelere göre**, cogul_ilgi: **bölgelerin**
       - örnek: "bölgelere göre ortalama …", "bölgelerin dağılımı"
-    - değer Muğla / Mugla: ifade **Muğla'daki** (sifat) → "Muğla'daki kovanların …"
-    - değer Ordu / Ordu: ifade **Ordu'daki** (sifat) → "Ordu'daki kovanların …"
-    - değer Erzurum / Erzurum: ifade **Erzurum'daki** (sifat) → "Erzurum'daki kovanların …"
+    - değer Muğla / Mugla: ifade **Muğla'daki** (sifat) → "Muğla'daki kovanların …", "Muğla'daki kovanlarda …"
+    - değer Ordu / Ordu: ifade **Ordu'daki** (sifat) → "Ordu'daki kovanların …", "Ordu'daki kovanlarda …"
+    - değer Erzurum / Erzurum: ifade **Erzurum'daki** (sifat) → "Erzurum'daki kovanların …", "Erzurum'daki kovanlarda …"
 - [ ] `irk` (kategori): Arı Irkı / Bee Breed / brd / ari_irki
     - yalin: **arı ırkı**, gore: **arı ırkına göre**, cogul_ilgi: **arı ırklarının**
       - örnek: "arı ırkına göre ortalama …", "arı ırklarının dağılımı"
-    - değer Kafkas / Caucasian: ifade **Kafkas arılı** (sifat) → "Kafkas arılı kovanların …"
-    - değer Anadolu / Anatolian: ifade **Anadolu arılı** (sifat) → "Anadolu arılı kovanların …"
-    - değer Karniyol / Carniolan: ifade **Karniyol arılı** (sifat) → "Karniyol arılı kovanların …"
+    - değer Kafkas / Caucasian: ifade **Kafkas arılı** (sifat) → "Kafkas arılı kovanların …", "Kafkas arılı kovanlarda …"
+    - değer Anadolu / Anatolian: ifade **Anadolu arılı** (sifat) → "Anadolu arılı kovanların …", "Anadolu arılı kovanlarda …"
+    - değer Karniyol / Carniolan: ifade **Karniyol arılı** (sifat) → "Karniyol arılı kovanların …", "Karniyol arılı kovanlarda …"
 - [ ] `kovan_tipi` (kategori): Kovan Tipi / Hive Type / hv_type / kovan_tipi
     - yalin: **kovan tipi**, gore: **kovan tipine göre**, cogul_ilgi: **kovan tiplerinin**
       - örnek: "kovan tipine göre ortalama …", "kovan tiplerinin dağılımı"
-    - değer Langstroth / Langstroth: ifade **Langstroth tipi** (sifat) → "Langstroth tipi kovanların …"
-    - değer Dadant / Dadant: ifade **Dadant tipi** (sifat) → "Dadant tipi kovanların …"
-    - değer Yerli / Traditional: ifade **yerli tip** (sifat) → "yerli tip kovanların …"
+    - değer Langstroth / Langstroth: ifade **Langstroth tipi** (sifat) → "Langstroth tipi kovanların …", "Langstroth tipi kovanlarda …"
+    - değer Dadant / Dadant: ifade **Dadant tipi** (sifat) → "Dadant tipi kovanların …", "Dadant tipi kovanlarda …"
+    - değer Yerli / Traditional: ifade **yerli tip** (sifat) → "yerli tip kovanların …", "yerli tip kovanlarda …"
 - [ ] `bal` (olcu): Bal Üretimi (kg) / Honey Yield (kg) / hny_kg / bal_uretimi_kg
+    - fiil: **en çok bal veren** 3 kovan / **en az bal veren** kovan
     - yalin: **bal üretimi**, iyelik: **bal üretimi**, belirtme: **bal üretimini**, ilgi: **bal üretiminin**
-      - örnek: "kovanların ortalama bal üretimi", "bal üretiminin medyanı", "bal üretimi 5 üzerinde olan kovanlar", "bal üretimini karşılaştır"
+      - örnek: "kovanların ortalama bal üretimi", "kovanların bal üretiminin medyanı", "bal üretimi 5 üzerinde olan kovanlar", "bal üretimini karşılaştır"
     - yalin: **bal miktarı**, iyelik: **bal miktarı**, belirtme: **bal miktarını**, ilgi: **bal miktarının**
-      - örnek: "kovanların ortalama bal miktarı", "bal miktarının medyanı", "bal miktarı 5 üzerinde olan kovanlar", "bal miktarını karşılaştır"
+      - örnek: "kovanların ortalama bal miktarı", "kovanların bal miktarının medyanı", "bal miktarı 5 üzerinde olan kovanlar", "bal miktarını karşılaştır"
 - [ ] `cerceve` (olcu): Çerçeve Sayısı / Frames / frm / cerceve_sayisi
     - yalin: **çerçeve sayısı**, iyelik: **çerçeve sayısı**, belirtme: **çerçeve sayısını**, ilgi: **çerçeve sayısının**
-      - örnek: "kovanların ortalama çerçeve sayısı", "çerçeve sayısının medyanı", "çerçeve sayısı 5 üzerinde olan kovanlar", "çerçeve sayısını karşılaştır"
+      - örnek: "kovanların ortalama çerçeve sayısı", "kovanların çerçeve sayısının medyanı", "çerçeve sayısı 5 üzerinde olan kovanlar", "çerçeve sayısını karşılaştır"
 - [ ] `ari_sayisi` (olcu): Tahmini Arı Sayısı / Bee Count / bee_cnt / ari_sayisi
     - yalin: **arı sayısı**, iyelik: **arı sayısı**, belirtme: **arı sayısını**, ilgi: **arı sayısının**
-      - örnek: "kovanların ortalama arı sayısı", "arı sayısının medyanı", "arı sayısı 5 üzerinde olan kovanlar", "arı sayısını karşılaştır"
+      - örnek: "kovanların ortalama arı sayısı", "kovanların arı sayısının medyanı", "arı sayısı 5 üzerinde olan kovanlar", "arı sayısını karşılaştır"
 - [ ] `ilac` (olcu): İlaç Kullanımı (ml) / Treatment (ml) / trt_ml / ilac_ml
     - yalin: **ilaç kullanımı**, iyelik: **ilaç kullanımı**, belirtme: **ilaç kullanımını**, ilgi: **ilaç kullanımının**
-      - örnek: "kovanların ortalama ilaç kullanımı", "ilaç kullanımının medyanı", "ilaç kullanımı 5 üzerinde olan kovanlar", "ilaç kullanımını karşılaştır"
+      - örnek: "kovanların ortalama ilaç kullanımı", "kovanların ilaç kullanımının medyanı", "ilaç kullanımı 5 üzerinde olan kovanlar", "ilaç kullanımını karşılaştır"
 - [ ] `sicaklik` (olcu): Kovan Sıcaklığı / Hive Temp / hv_tmp / kovan_sicakligi
     - yalin: **kovan sıcaklığı**, iyelik: **kovan sıcaklığı**, belirtme: **kovan sıcaklığını**, ilgi: **kovan sıcaklığının**
-      - örnek: "kovanların ortalama kovan sıcaklığı", "kovan sıcaklığının medyanı", "kovan sıcaklığı 5 üzerinde olan kovanlar", "kovan sıcaklığını karşılaştır"
+      - örnek: "kovanların ortalama kovan sıcaklığı", "kovanların kovan sıcaklığının medyanı", "kovan sıcaklığı 5 üzerinde olan kovanlar", "kovan sıcaklığını karşılaştır"
 - [ ] `koloni` (olcek): Koloni Gücü / Colony Strength / col_str / koloni_gucu
     - yalin: **koloni gücü**, iyelik: **koloni gücü**, belirtme: **koloni gücünü**, ilgi: **koloni gücünün**, gore: **koloni gücüne göre**
-      - örnek: "kovanların ortalama koloni gücü", "koloni gücünün medyanı", "koloni gücü 5 üzerinde olan kovanlar", "koloni gücünü karşılaştır"
+      - örnek: "kovanların ortalama koloni gücü", "kovanların koloni gücünün medyanı", "koloni gücü 5 üzerinde olan kovanlar", "koloni gücünü karşılaştır"
+- [ ] yok: yalin: **polen miktarı**, iyelik: **polen miktarı**, belirtme: **polen miktarını**, ilgi: **polen miktarının**
+- [ ] yok: yalin: **ana arı yaşı**, iyelik: **ana arı yaşı**, belirtme: **ana arı yaşını**, ilgi: **ana arı yaşının**
+- [ ] yok: yalin: **nem oranı**, iyelik: **nem oranı**, belirtme: **nem oranını**, ilgi: **nem oranının**
+- [ ] yok: yalin: **şurup kullanımı**, iyelik: **şurup kullanımı**, belirtme: **şurup kullanımını**, ilgi: **şurup kullanımının**
 
-## insaat_projesi
+### insaat_projesi
 
-- [ ] birim: tekil: **proje**, tekil_ilgi: **projenin**, tekil_yonelme: **projeye**, cogul: **projeler**, cogul_ilgi: **projelerin**, cogul_belirtme: **projeleri**, cogul_iyelik_ilgi: **projelerinin**, cogul_iyelik_belirtme: **projelerini**
+- [ ] birim: tekil: **proje**, tekil_ilgi: **projenin**, tekil_yonelme: **projeye**, cogul: **projeler**, cogul_ilgi: **projelerin**, cogul_belirtme: **projeleri**, cogul_iyelik_ilgi: **projelerinin**, cogul_iyelik_belirtme: **projelerini**; bulunma: **projelerde**, iyelikli bulunma: **projelerinde**
 - [ ] `proje_kodu` (kimlik): Proje Kodu / Project Code / prj_cd / proje_kodu
 - [ ] `baslangic` (tarih): Başlangıç Tarihi / Start Date / strt_dt / baslangic_tarihi
 - [ ] `yapi_tipi` (kategori): Yapı Tipi / Building Type / bld_type / yapi_tipi
     - yalin: **yapı tipi**, gore: **yapı tipine göre**, cogul_ilgi: **yapı tiplerinin**
       - örnek: "yapı tipine göre ortalama …", "yapı tiplerinin dağılımı"
-    - değer Konut / Residential: ifade **konut** (isim) → "konut projelerinin …"
-    - değer Ofis / Office: ifade **ofis** (isim) → "ofis projelerinin …"
-    - değer Hastane / Hospital: ifade **hastane** (isim) → "hastane projelerinin …"
-    - değer AVM / Mall: ifade **AVM** (isim) → "AVM projelerinin …"
+    - değer Konut / Residential: ifade **konut** (isim) → "konut projelerinin …", "konut projelerinde …"
+    - değer Ofis / Office: ifade **ofis** (isim) → "ofis projelerinin …", "ofis projelerinde …"
+    - değer Hastane / Hospital: ifade **hastane** (isim) → "hastane projelerinin …", "hastane projelerinde …"
+    - değer AVM / Mall: ifade **AVM** (isim) → "AVM projelerinin …", "AVM projelerinde …"
 - [ ] `il` (kategori): İl / Province / prv / il
     - yalin: **il**, gore: **illere göre**, cogul_ilgi: **illerin**
       - örnek: "illere göre ortalama …", "illerin dağılımı"
-    - değer İstanbul / Istanbul: ifade **İstanbul'daki** (sifat) → "İstanbul'daki projelerin …"
-    - değer Kocaeli / Kocaeli: ifade **Kocaeli'deki** (sifat) → "Kocaeli'deki projelerin …"
-    - değer Antalya / Antalya: ifade **Antalya'daki** (sifat) → "Antalya'daki projelerin …"
+    - değer İstanbul / Istanbul: ifade **İstanbul'daki** (sifat) → "İstanbul'daki projelerin …", "İstanbul'daki projelerde …"
+    - değer Kocaeli / Kocaeli: ifade **Kocaeli'deki** (sifat) → "Kocaeli'deki projelerin …", "Kocaeli'deki projelerde …"
+    - değer Antalya / Antalya: ifade **Antalya'daki** (sifat) → "Antalya'daki projelerin …", "Antalya'daki projelerde …"
 - [ ] `yuklenici` (kategori): Yüklenici / Contractor / cntr / yuklenici
     - yalin: **yüklenici**, gore: **yükleniciye göre**, cogul_ilgi: **yüklenicilerin**
       - örnek: "yükleniciye göre ortalama …", "yüklenicilerin dağılımı"
-    - değer Atlas Yapı / Atlas Construction: ifade **Atlas Yapı'nın üstlendiği** (sifat) → "Atlas Yapı'nın üstlendiği projelerin …"
-    - değer Kuzey İnşaat / North Build: ifade **Kuzey İnşaat'ın üstlendiği** (sifat) → "Kuzey İnşaat'ın üstlendiği projelerin …"
-    - değer Delta Yapı / Delta Build: ifade **Delta Yapı'nın üstlendiği** (sifat) → "Delta Yapı'nın üstlendiği projelerin …"
+    - değer Atlas Yapı / Atlas Construction: ifade **Atlas Yapı'nın üstlendiği** (sifat) → "Atlas Yapı'nın üstlendiği projelerin …", "Atlas Yapı'nın üstlendiği projelerde …"
+    - değer Kuzey İnşaat / North Build: ifade **Kuzey İnşaat'ın üstlendiği** (sifat) → "Kuzey İnşaat'ın üstlendiği projelerin …", "Kuzey İnşaat'ın üstlendiği projelerde …"
+    - değer Delta Yapı / Delta Build: ifade **Delta Yapı'nın üstlendiği** (sifat) → "Delta Yapı'nın üstlendiği projelerin …", "Delta Yapı'nın üstlendiği projelerde …"
 - [ ] `butce` (olcu): Bütçe (Milyon TL) / Budget (M TRY) / bdgt_m / butce_milyon
+    - fiil: **en büyük bütçeli** 3 proje / **en küçük bütçeli** proje
     - yalin: **bütçe**, iyelik: **bütçesi**, belirtme: **bütçesini**, ilgi: **bütçesinin**
-      - örnek: "projelerin ortalama bütçesi", "bütçesinin medyanı", "bütçesi 5 üzerinde olan projeler", "bütçesini karşılaştır"
+      - örnek: "projelerin ortalama bütçesi", "projelerin bütçesinin medyanı", "bütçesi 5 üzerinde olan projeler", "bütçesini karşılaştır"
 - [ ] `maliyet` (olcu): Gerçekleşen Maliyet (Milyon TL) / Actual Cost (M TRY) / act_cost / gerceklesen_maliyet
     - yalin: **maliyet**, iyelik: **maliyeti**, belirtme: **maliyetini**, ilgi: **maliyetinin**
-      - örnek: "projelerin ortalama maliyeti", "maliyetinin medyanı", "maliyeti 5 üzerinde olan projeler", "maliyetini karşılaştır"
-    - yalin: **gerçekleşen maliyet**, iyelik: **gerçekleşen maliyeti**, belirtme: **gerçekleşen maliyetini**, ilgi: **gerçekleşen maliyetinin**
-      - örnek: "projelerin ortalama gerçekleşen maliyeti", "gerçekleşen maliyetinin medyanı", "gerçekleşen maliyeti 5 üzerinde olan projeler", "gerçekleşen maliyetini karşılaştır"
+      - örnek: "projelerin ortalama maliyeti", "projelerin maliyetinin medyanı", "maliyeti 5 üzerinde olan projeler", "maliyetini karşılaştır"
+    - yalin: **gerçekleşen maliyet**, iyelik: **gerçekleşen maliyet**, belirtme: **gerçekleşen maliyeti**, ilgi: **gerçekleşen maliyetin** (sıfat tamlaması)
+      - örnek: "projelerde ortalama gerçekleşen maliyet", "projelerde gerçekleşen maliyetin medyanı", "gerçekleşen maliyet 5 üzerinde olan projeler", "gerçekleşen maliyeti karşılaştır"
 - [ ] `gecikme` (olcu): Gecikme (Gün) / Delay (days) / dly_d / gecikme_gun
+    - fiil: **en çok geciken** 3 proje / **en az geciken** proje
     - yalin: **gecikme**, iyelik: **gecikmesi**, belirtme: **gecikmesini**, ilgi: **gecikmesinin**
-      - örnek: "projelerin ortalama gecikmesi", "gecikmesinin medyanı", "gecikmesi 5 üzerinde olan projeler", "gecikmesini karşılaştır"
+      - örnek: "projelerin ortalama gecikmesi", "projelerin gecikmesinin medyanı", "gecikmesi 5 üzerinde olan projeler", "gecikmesini karşılaştır"
 - [ ] `isci` (olcu): İşçi Sayısı / Workers / wrkrs / isci_sayisi
     - yalin: **işçi sayısı**, iyelik: **işçi sayısı**, belirtme: **işçi sayısını**, ilgi: **işçi sayısının**
-      - örnek: "projelerin ortalama işçi sayısı", "işçi sayısının medyanı", "işçi sayısı 5 üzerinde olan projeler", "işçi sayısını karşılaştır"
+      - örnek: "projelerin ortalama işçi sayısı", "projelerin işçi sayısının medyanı", "işçi sayısı 5 üzerinde olan projeler", "işçi sayısını karşılaştır"
 - [ ] `alan` (olcu): İnşaat Alanı (m2) / Floor Area (m2) / flr_m2 / insaat_alani_m2
     - yalin: **inşaat alanı**, iyelik: **inşaat alanı**, belirtme: **inşaat alanını**, ilgi: **inşaat alanının**
-      - örnek: "projelerin ortalama inşaat alanı", "inşaat alanının medyanı", "inşaat alanı 5 üzerinde olan projeler", "inşaat alanını karşılaştır"
+      - örnek: "projelerin ortalama inşaat alanı", "projelerin inşaat alanının medyanı", "inşaat alanı 5 üzerinde olan projeler", "inşaat alanını karşılaştır"
 - [ ] `kaza` (olcek): İş Kazası Sayısı / Accidents / acc / is_kazasi_sayisi
     - yalin: **iş kazası sayısı**, iyelik: **iş kazası sayısı**, belirtme: **iş kazası sayısını**, ilgi: **iş kazası sayısının**, gore: **iş kazası sayısına göre**
-      - örnek: "projelerin ortalama iş kazası sayısı", "iş kazası sayısının medyanı", "iş kazası sayısı 5 üzerinde olan projeler", "iş kazası sayısını karşılaştır"
+      - örnek: "projelerin ortalama iş kazası sayısı", "projelerin iş kazası sayısının medyanı", "iş kazası sayısı 5 üzerinde olan projeler", "iş kazası sayısını karşılaştır"
+- [ ] yok: yalin: **kat sayısı**, iyelik: **kat sayısı**, belirtme: **kat sayısını**, ilgi: **kat sayısının**
+- [ ] yok: yalin: **beton miktarı**, iyelik: **beton miktarı**, belirtme: **beton miktarını**, ilgi: **beton miktarının**
+- [ ] yok: yalin: **vinç sayısı**, iyelik: **vinç sayısı**, belirtme: **vinç sayısını**, ilgi: **vinç sayısının**
+- [ ] yok: yalin: **enerji tüketimi**, iyelik: **enerji tüketimi**, belirtme: **enerji tüketimini**, ilgi: **enerji tüketiminin**
 

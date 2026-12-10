@@ -477,8 +477,10 @@ GUNLUK_ON = ["", "bi ", "acaba ", "şunu bul: ", "lütfen ", "hocam ", "bakar m�
 GUNLUK_SON = ["", " lütfen", " ya", " acaba", "?", " bakalım"]
 
 
-def bozuk_yaz(komut: str, rng: random.Random) -> str:
-    """Yazım hatası, Türkçe karaktersiz yazım, küçük harf, günlük dil (bir ya da birkaçı)."""
+def bozuk_yaz(komut: str, rng: random.Random, tek_dolgu: bool = False) -> str:
+    """Yazım hatası, Türkçe karaktersiz yazım, küçük harf, günlük dil (bir ya da birkaçı).
+    tek_dolgu: baş ve son dolgu üst üste binmez ("şunu bul: … bakalım" olmaz; kavram üreteci, karar 2026-12-10).
+    Varsayılan eski davranış: eski üretecin çıktısı aynı kalır."""
     k = komut
     if rng.random() < .6:
         k = ascii_katla(k) if rng.random() < .7 else k
@@ -494,7 +496,10 @@ def bozuk_yaz(komut: str, rng: random.Random) -> str:
             kelimeler[i] = rng.choice([w[:j] + w[j + 1:], w[:j] + w[j + 1] + w[j] + w[j + 2:]])   # silme / yer değişimi
             k = " ".join(kelimeler)
     if rng.random() < .6:
-        k = rng.choice(GUNLUK_ON) + k + rng.choice(GUNLUK_SON)
+        on, son = rng.choice(GUNLUK_ON), rng.choice(GUNLUK_SON)
+        if tek_dolgu and on and son and son != "?":
+            on, son = (on, "") if rng.random() < .5 else ("", son)
+        k = on + k + son
     return k.strip()
 
 

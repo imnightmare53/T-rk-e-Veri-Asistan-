@@ -2,13 +2,16 @@
 import json
 import shutil
 
-from eval.egitim.kavram_uretec import VERI, sozluk_oku, uret
+import random
+
+from eval.egitim.kavram_uretec import VERI, Baglam, Tablo, sozluk_oku, uret
+from eval.egitim.uretec import bozuk_yaz
 
 BIRIM = {"tekil", "tekil_ilgi", "tekil_yonelme", "cogul", "cogul_ilgi", "cogul_belirtme", "cogul_iyelik_ilgi",
          "cogul_iyelik_belirtme"}
 # Test kümelerine ayrılan konular (kullanıcı kararı 2026-12-10) + kilitli küme ihtiyatı
 YASAK = ("uyku", "ogrenci", "telefon", "futbol", "ucus", "otomobil_ilan", "film", "sarki", "ulke", "hava_kalitesi",
-         "baraj", "toplu_tasima", "deprem", "insan_kaynak", "okul")
+         "baraj", "toplu_tasima", "deprem", "insan_kaynak", "okul", "gunes", "su_aritma")
 
 
 def test_sozluk_yapisi():
@@ -30,7 +33,7 @@ def test_sozluk_yapisi():
 
 def test_kucuk_uretim_gecerli():
     try:
-        ornekler, atilan, rol_farki, tablolar = uret(3, 6, "egitim2/_test", 7, 0.34)
+        ornekler, atilan, rol_farki, tablolar, anl = uret(3, 6, "egitim2/_test", 7, 0.34)
         assert len(ornekler) == 18 and not rol_farki
         for o in ornekler:
             if o["bolum"] == "egitim":
@@ -39,3 +42,27 @@ def test_kucuk_uretim_gecerli():
             assert o["messages"][0]["role"] == "system" and "Komut: " in o["messages"][1]["content"]
     finally:
         shutil.rmtree(VERI / "egitim2" / "_test", ignore_errors=True)
+
+
+def test_sifat_tamlamasi_ilgiye_baglanmaz():
+    """Kullanıcı kuralı 2026-12-10: "-an/-en" sıfatlı adlar iyelik eki almaz; birimin ilgi hâline bağlanmaz."""
+    s = sozluk_oku()
+    c = Baglam(random.Random(0), s, Tablo("", "yazilim_gorev", "", "", {}, []))
+    harcanan = s["yazilim_gorev"]["kavramlar"]["harcanan"]["ifade"][0]
+    assert harcanan["sifat_tamlamasi"] and harcanan["ilgi"] == "harcanan sürenin"
+    assert c.ait(harcanan, "ortalama ") == "görevlerde ortalama harcanan süre"
+    yorum = s["yazilim_gorev"]["kavramlar"]["yorum"]["ifade"][0]
+    assert c.ait(yorum, "ortalama ") == "görevlerin ortalama yorum sayısı"
+    t = Baglam(random.Random(0), s, Tablo("", "tarim", "", "", {}, []))
+    assert t.bulunma(["", "", "buğday", "isim"]) == "buğday tarlalarında"
+
+
+def test_tek_dolgu_ust_uste_binmez():
+    for i in range(300):
+        k = bozuk_yaz("ortalama fiyat", random.Random(i), tek_dolgu=True)
+        bas = any(k.startswith(o) for o in ("bi ", "acaba ", "şunu bul", "lütfen ", "hocam ", "bakar mısın", "sunu bul"))
+        son = any(k.endswith(s) for s in (" lütfen", " ya", " acaba", " bakalım", " lutfen"))
+        assert not (bas and son), k
+    # varsayılan: eski üretecin çıktısı değişmez
+    assert bozuk_yaz("Şehirlere göre ortalama gecelik fiyat", random.Random(5)) == \
+        bozuk_yaz("Şehirlere göre ortalama gecelik fiyat", random.Random(5), tek_dolgu=False)

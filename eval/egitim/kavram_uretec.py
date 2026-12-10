@@ -39,6 +39,8 @@ VERI = KOK / "eval" / "datasets"
 BUGUN = date(2026, 12, 6)
 STILLER, STIL_AGIRLIK = ["tr", "en", "kisa", "ascii"], [0.4, 0.3, 0.15, 0.15]
 BOZUK_ORAN = 0.25
+ASCII_BUYUK = 0.4                     # ascii stilli tabloların bu kadarında ad BÜYÜK HARF (ILCE_ADI, OLCUM_TARIHI)
+ANLAMLANDIRMA = KOK / "eval" / "egitim" / "anlamlandirma"   # üretilen tabloların sütun karşılıkları (ayrı önbellek)
 ANLAMSIZ = ["bana bir şiir yaz", "nasılsın", "merhaba", "asdfgh", "bir fıkra anlat", "saat kaç", "teşekkürler",
             "bugün ne yesem", "kendini tanıt", "qwerty uiop"]
 GENEL_YOK = ["telefon numaraları", "e-posta adresleri", "ev adresleri", "doğum günleri"]
@@ -77,7 +79,7 @@ def paylar(rng: random.Random, n: int, secenekler: list, agirlik: list[float]) -
 def tablo_uret(rng: random.Random, sozluk: dict, alan: str, klasor: str, tid: int, stil: str,
                ters_dil: bool) -> Tablo:
     a = sozluk[alan]
-    turkce_ad = stil in ("tr", "ascii")
+    turkce_ad = stil in ("tr", "ascii", "ascii_buyuk")
     deger_dili = ("en" if turkce_ad else "tr") if ters_dil else ("tr" if turkce_ad else "en")
     dusen = [k for k, kv in a["kavramlar"].items()
              if kv["rol"] not in ("tarih",) and rng.random() < (0.3 if kv["rol"] == "kimlik" else 0.12)]
@@ -88,7 +90,8 @@ def tablo_uret(rng: random.Random, sozluk: dict, alan: str, klasor: str, tid: in
     veri, sutun = {}, {}
     for k in secilen:
         kv = a["kavramlar"][k]
-        ad = kv["ad"][stil]
+        ad = kv["ad"]["ascii" if stil == "ascii_buyuk" else stil]
+        ad = ad.upper() if stil == "ascii_buyuk" else ad
         sutun[k] = ad
         if kv["rol"] == "kimlik":
             bas = rng.choice([1, 1000, 10000])
@@ -115,6 +118,12 @@ def tablo_uret(rng: random.Random, sozluk: dict, alan: str, klasor: str, tid: in
     (VERI / yol).parent.mkdir(parents=True, exist_ok=True)
     df.to_csv(VERI / yol, index=False, encoding="utf-8")
     return Tablo(yol, alan, stil, deger_dili, sutun, dusen, df)
+
+
+def _ek_unlu(s: str) -> str:
+    """Bulunma ekinin ünlüsü: son ünlü kalınsa 'a', inceyse 'e'."""
+    son = next((h for h in reversed(s.lower()) if h in "aıoueiöü"), "e")
+    return "a" if son in "aıou" else "e"
 
 
 # --- yardımcılar --------------------------------------------------------------------------------------------------
@@ -156,6 +165,22 @@ class Baglam:
     def deger_ilgi(self, d) -> str:
         """'ekspres gönderilerin' / 'buğday tarlalarının'"""
         return f"{d[2]} {self.B['cogul_iyelik_ilgi' if d[3] == 'isim' else 'cogul_ilgi']}"
+
+    def bulunma(self, d=None) -> str:
+        """'gönderilerde' / 'ekspres gönderilerde' / 'buğday tarlalarında' (sıfat tamlaması ölçülerle)."""
+        if d is not None and d[3] == "isim":
+            kok = self.B["cogul_iyelik_ilgi"][:-3]                       # tarlalarının -> tarlaları
+            return f"{d[2]} {kok}nd{_ek_unlu(kok)}"
+        s = f"{self.B['cogul']}d{_ek_unlu(self.B['cogul'])}"
+        return s if d is None else f"{d[2]} {s}"
+
+    def ait(self, O: dict, ara: str = "", d=None, bicim: str = "iyelik") -> str:
+        """Birime (ya da bir değerdeki birime) ait ölçü: 'gönderilerin ortalama ağırlığı', 'ekspres gönderilerin
+        ağırlığının'. Sıfat tamlaması ölçü iyelik eki almaz, birimin ilgi hâline bağlanmaz: 'görevlerde ortalama
+        harcanan süre' (kullanıcı kuralı 2026-12-10)."""
+        if O.get("sifat_tamlamasi"):
+            return f"{self.bulunma(d)} {ara}{O[bicim]}"
+        return f"{self.B['cogul_ilgi'] if d is None else self.deger_ilgi(d)} {ara}{O[bicim]}"
 
     def deger_belirtme(self, d) -> str:
         return f"{d[2]} {self.B['cogul_iyelik_belirtme' if d[3] == 'isim' else 'cogul_belirtme']}"
@@ -199,9 +224,9 @@ def k_ortalama(c: Baglam):
         return None
     o = c.rng.choice(ol)
     O, B = c.ifade(o), c.B
-    k = c.rng.choice([f"ortalama {O['yalin']} nedir", f"{B['cogul_ilgi']} ortalama {O['iyelik']}",
+    k = c.rng.choice([f"ortalama {O['yalin']} nedir", c.ait(O, "ortalama "),
                       f"{O['ilgi']} ortalaması", f"{O['yalin']} ortalaması kaç", f"ortalama {O['yalin']} ne kadar",
-                      f"{B['cogul_ilgi']} {O['iyelik']} ortalamada ne kadar", f"ortalama {O['yalin']} değerini hesapla"])
+                      f"{c.ait(O)} ortalamada ne kadar", f"ortalama {O['yalin']} değerini hesapla"])
     return k, plan("ortalama", c.S(o))
 
 
@@ -216,10 +241,10 @@ def k_grup_ortalama(c: Baglam):
     o = c.rng.choice(ol)
     G, O, B = c.ifade(g), c.ifade(o), c.B
     kaliplar = [f"{G['gore']} ortalama {O['yalin']}", f"{O['ilgi']} ortalamasını {G['gore']} göster",
-                f"{G['gore']} {B['cogul_ilgi']} ortalama {O['iyelik']}", f"ortalama {O['yalin']} {G['gore']} nasıl"]
+                f"{G['gore']} {c.ait(O, 'ortalama ')}", f"ortalama {O['yalin']} {G['gore']} nasıl"]
     if c.kv(g)["rol"] == "kategori":
         kaliplar += [f"{G['yalin']} bazında ortalama {O['yalin']}", f"her {G['yalin']} için ortalama {O['yalin']}",
-                     f"{G['cogul_ilgi']} ortalama {O['iyelik']}"]
+                     ] + ([] if O.get("sifat_tamlamasi") else [f"{G['cogul_ilgi']} ortalama {O['iyelik']}"])
     return c.rng.choice(kaliplar), plan("ortalama", c.S(o), boyut=c.S(g))
 
 
@@ -233,11 +258,11 @@ def k_toplam(c: Baglam):
         g = c.rng.choice(kat)
         G = c.ifade(g)
         k = c.rng.choice([f"{G['gore']} toplam {O['yalin']}", f"{G['yalin']} bazında toplam {O['yalin']}",
-                          f"her {G['yalin']} için toplam {O['yalin']}", f"{G['cogul_ilgi']} toplam {O['iyelik']}",
+                          f"her {G['yalin']} için toplam {O['yalin']}", f"{G['gore']} {c.ait(O, 'toplam ')}",
                           f"{O['ilgi']} toplamını {G['gore']} hesapla"])
         return k, plan("toplam", c.S(o), boyut=c.S(g))
-    k = c.rng.choice([f"toplam {O['yalin']}", f"{B['cogul_ilgi']} toplam {O['iyelik']}", f"{O['ilgi']} toplamı",
-                      f"toplam {O['yalin']} ne kadar", f"bütün {B['cogul_ilgi']} toplam {O['iyelik']}"])
+    k = c.rng.choice([f"toplam {O['yalin']}", c.ait(O, "toplam "), f"{O['ilgi']} toplamı",
+                      f"toplam {O['yalin']} ne kadar", f"bütün {c.ait(O, 'toplam ')}"])
     return k, plan("toplam", c.S(o))
 
 
@@ -275,7 +300,7 @@ def _uc(c: Baglam, islem, kelimeler):
         G = c.ifade(g)
         k = c.rng.choice([f"{G['gore']} {w} {O['yalin']}", f"her {G['yalin']} için {w} {O['yalin']}"])
         return k, plan(islem, c.S(o), boyut=c.S(g))
-    k = c.rng.choice([f"{w} {O['yalin']} nedir", f"{w} {O['yalin']} kaç", f"{B['cogul_ilgi']} {w} {O['iyelik']}",
+    k = c.rng.choice([f"{w} {O['yalin']} nedir", f"{w} {O['yalin']} kaç", c.ait(O, w + " "),
                       f"{w} {O['yalin']} değeri ne", f"{w} {O['yalin']}"])
     return k, plan(islem, c.S(o))
 
@@ -299,7 +324,7 @@ def k_medyan(c: Baglam):
         G = c.ifade(g)
         return c.rng.choice([f"{G['gore']} medyan {O['yalin']}", f"{G['gore']} {O['ilgi']} medyanı"]), \
             plan("medyan", c.S(o), boyut=c.S(g))
-    k = c.rng.choice([f"{O['ilgi']} medyanı", f"medyan {O['yalin']}", f"{B['cogul_ilgi']} {O['ilgi']} medyanı",
+    k = c.rng.choice([f"{O['ilgi']} medyanı", f"medyan {O['yalin']}", f"{c.ait(O, bicim='ilgi')} medyanı",
                       f"{O['ilgi']} ortanca değeri", f"medyan {O['yalin']} kaç"])
     return k, plan("medyan", c.S(o))
 
@@ -334,7 +359,7 @@ def k_dagilim(c: Baglam):
     o = c.rng.choice(ol)
     O = c.ifade(o)
     k = c.rng.choice([f"{O['ilgi']} dağılımı", f"{O['yalin']} dağılımını göster",
-                      f"{B['cogul_ilgi']} {O['iyelik']} nasıl dağılıyor", f"{O['ilgi']} dağılımını çiz"])
+                      f"{c.ait(O)} nasıl dağılıyor", f"{O['ilgi']} dağılımını çiz"])
     return k, plan("dagilim", c.S(o))
 
 
@@ -346,7 +371,7 @@ def k_egilim(c: Baglam):
     periyot, k = c.rng.choice([
         ("ay", f"{O['yalin']} zaman içinde nasıl değişti"), ("ay", f"aylara göre {O['yalin']} değişimi"),
         ("ay", f"{O['ilgi']} aylık eğilimi"), ("ay", f"{O['yalin']} trendi"),
-        ("ay", f"{B['cogul_ilgi']} {O['iyelik']} zamanla nasıl değişmiş"), ("yil", f"yıllara göre {O['yalin']} değişimi"),
+        ("ay", f"{c.ait(O)} zamanla nasıl değişmiş"), ("yil", f"yıllara göre {O['yalin']} değişimi"),
         ("ceyrek", f"çeyreklere göre {O['yalin']} eğilimi")])
     return k, plan("egilim", c.S(o), zaman={"sutun": c.S(t), "periyot": periyot})
 
@@ -402,11 +427,11 @@ def k_esik_toplu(c: Baglam):
         g = c.rng.choice(kat)
         v, d = c.deger(g)
         if c.rng.random() < 0.2:
-            return f"{d[0]} dışındaki {B['cogul_ilgi']} ortalama {O['iyelik']}", \
+            return f"{d[0]} dışındaki {c.ait(O, 'ortalama ')}", \
                 plan("ortalama", c.S(o), filtreler=[F(c.S(g), "!=", v)])
         if not c.kv(o).get("yogun", True) and c.rng.random() < 0.4:
-            return f"{c.deger_ilgi(d)} toplam {O['iyelik']}", plan("toplam", c.S(o), filtreler=[F(c.S(g), "==", v)])
-        return c.rng.choice([f"{c.deger_ilgi(d)} ortalama {O['iyelik']}", f"{c.deger_ilgi(d)} {O['ilgi']} ortalaması"]), \
+            return c.ait(O, "toplam ", d), plan("toplam", c.S(o), filtreler=[F(c.S(g), "==", v)])
+        return c.rng.choice([c.ait(O, "ortalama ", d), f"{c.ait(O, '', d, 'ilgi')} ortalaması"]), \
             plan("ortalama", c.S(o), filtreler=[F(c.S(g), "==", v)])
     diger = [e for e in ol if e != o]
     if not diger:
@@ -416,7 +441,7 @@ def k_esik_toplu(c: Baglam):
     op, x, m = c.esik(e)
     if c.rng.random() < 0.3:
         return f"{E['iyelik']} {m} olan kaç {B['tekil']} var", plan("sayim", filtreler=[F(c.S(e), op, x)])
-    return f"{E['iyelik']} {m} olan {B['cogul_ilgi']} ortalama {O['iyelik']}", \
+    return f"{E['iyelik']} {m} olan {c.ait(O, 'ortalama ')}", \
         plan("ortalama", c.S(o), filtreler=[F(c.S(e), op, x)])
 
 
@@ -448,17 +473,29 @@ def k_ilk_n_grup(c: Baglam):
     return k, plan(islem, c.S(o), boyut=c.S(g), siralama=sira)
 
 
+def _yon(c: Baglam, o):
+    """(yön, sıfat sözü, fiil sözü | None): azalan 'en yüksek' / 'en çok ödünç alınan', artan 'en düşük' / 'en ucuz'."""
+    yon, w = c.rng.choice([("azalan", "en yüksek"), ("artan", "en düşük"), ("azalan", "en fazla"), ("artan", "en az")])
+    fiil = c.kv(o).get("fiil")
+    return yon, w, (fiil["cok" if yon == "azalan" else "az"] if fiil else None)
+
+
 def k_ilk_n_satir(c: Baglam):
     if not (ol := c.olculer()):
         return None
     o = c.rng.choice(ol)
     O, B = c.ifade(o), c.B
     n = c.rng.choice([3, 5, 10])
-    yon, w = c.rng.choice([("azalan", "en yüksek"), ("artan", "en düşük")])
-    k = c.rng.choice([f"{O['iyelik']} {w} {n} {B['tekil']}", f"{w} {O['yalin']} değerine sahip {n} {B['tekil']}",
-                      f"{O['yalin']} sıralamasında ilk {n} {B['tekil']}" if yon == "azalan" else f"{O['iyelik']} {w} {n} {B['tekil']}",
-                      f"{O['iyelik']} {w} {n} {B['tekil']} listele", f"{w} {n} {O['yalin']} değerine sahip {B['cogul']}"])
-    return k, plan("liste", c.S(o), siralama={"yon": yon, "n": n})
+    yon, w, fiil = _yon(c, o)
+    w = {"en fazla": "en yüksek", "en az": "en düşük"}.get(w, w)
+    kaliplar = [f"{O['iyelik']} {w} {n} {B['tekil']}", f"{O['iyelik']} {w} olan {n} {B['tekil']}",
+                f"{O['iyelik']} {w} {n} {B['tekil']} listele", f"{O['yalin']} bakımından {w} {n} {B['tekil']}",
+                f"{w} {O['yalin']} değerine sahip {n} {B['tekil']}"]
+    if yon == "azalan":
+        kaliplar.append(f"{O['yalin']} sıralamasında ilk {n} {B['tekil']}")
+    if fiil:
+        kaliplar += [f"{fiil} {n} {B['tekil']}", f"{fiil} {n} {B['tekil']} hangileri", f"{fiil} {n} {B['tekil']} listele"] * 2
+    return c.rng.choice(kaliplar), plan("liste", c.S(o), siralama={"yon": yon, "n": n})
 
 
 def k_tek_satir(c: Baglam):
@@ -467,12 +504,14 @@ def k_tek_satir(c: Baglam):
         return None
     o = c.rng.choice(ol)
     O, B = c.ifade(o), c.B
-    yon, w = c.rng.choice([("azalan", "en yüksek"), ("artan", "en düşük"), ("azalan", "en fazla"), ("artan", "en az")])
-    k = c.rng.choice([f"{O['iyelik']} {w} olan {B['tekil']}", f"{O['iyelik']} {w} olan {B['tekil_ilgi']} bilgilerini göster",
-                      f"{w} {O['yalin']} hangi {B['tekil_yonelme']} ait", f"{O['iyelik']} {w} olan {B['tekil']} hangisi",
-                      f"{w} {O['yalin']} değerine sahip {B['tekil']}", f"{O['iyelik']} {w} olan {B['tekil']} kayıtlarını getir",
-                      f"{O['iyelik']} {w} olan {B['tekil']} hangisidir"])
-    return k, plan("liste", c.S(o), siralama={"yon": yon, "n": 1})
+    yon, w, fiil = _yon(c, o)
+    kaliplar = [f"{O['iyelik']} {w} olan {B['tekil']}", f"{O['iyelik']} {w} olan {B['tekil_ilgi']} bilgilerini göster",
+                f"{w} {O['yalin']} hangi {B['tekil_yonelme']} ait", f"{O['iyelik']} {w} olan {B['tekil']} hangisi",
+                f"{O['iyelik']} {w} olan {B['tekil']} kayıtlarını getir", f"{O['iyelik']} {w} olan {B['tekil']} hangisidir",
+                f"{w} {O['yalin']} değerine sahip {B['tekil']}"]
+    if fiil:
+        kaliplar += [f"{fiil} {B['tekil']}", f"{fiil} {B['tekil']} hangisi", f"{fiil} {B['tekil_ilgi']} bilgileri"] * 2
+    return c.rng.choice(kaliplar), plan("liste", c.S(o), siralama={"yon": yon, "n": 1})
 
 
 def k_grup_karsilastir(c: Baglam):
@@ -494,6 +533,8 @@ def k_grup_karsilastir(c: Baglam):
         return f"{a[2]} ve {b[2]} {B['tekil']} sayısını {fiil}", plan("sayim", boyut=c.S(g), filtreler=filtre)
     o = c.rng.choice(ol)
     O = c.ifade(o)
+    if O.get("sifat_tamlamasi"):                     # "ekspres ve standart gönderilerde harcanan süreyi"
+        ilgi = belirtme = c.bulunma(["", "", "", "isim" if isim else "sifat"]).strip()
     yogun = c.kv(o).get("yogun", True)
     varsayilan = "ortalama" if yogun else "toplam"          # SEMA: işlem söylenmezse yoğun -> ortalama
     secenek = [("ortalama", f"{a[2]} ve {b[2]} {ilgi} ortalama {O['belirtme']} {fiil}"),
@@ -537,6 +578,9 @@ def k_ek_olculer(c: Baglam):
     yogun = c.rng.random() < 0.6
     ol = c.olculer(yogun=yogun)
     if len(ol) < 2:
+        yogun = not yogun
+        ol = c.olculer(yogun=yogun)
+    if len(ol) < 2:
         return None
     sec = c.rng.sample(ol, 3 if len(ol) >= 3 and c.rng.random() < 0.25 else 2)
     I = [c.ifade(k)["yalin"] for k in sec]
@@ -575,14 +619,27 @@ def k_pay(c: Baglam):
 # --- ret (her neden ayrı tür) -----------------------------------------------------------------------------------
 def k_ret_veri_degistirme(c: Baglam):
     B, ol, kat = c.B, c.olculer(), c.roldekiler("kategori")
-    sec = [f"{B['cogul_belirtme']} sil", f"tabloya yeni bir {B['tekil']} ekle", "tüm kayıtları sil"]
+    sec = [f"{B['cogul_belirtme']} sil", f"tabloya yeni bir {B['tekil']} ekle", "tüm kayıtları sil",
+           "eksik değerleri ortalamayla doldur", "tekrar eden kayıtları kaldır", "boş satırları sil",
+           "tabloya yeni bir sütun ekle", "verideki hataları düzelt", f"ilk 10 {B['tekil']} kaydını sil",
+           "tabloyu temizleyip kaydet", f"{B['cogul_belirtme']} yeniden numaralandır"]
     if ol:
-        O = c.ifade(c.rng.choice(ol))
-        sec += [f"{O['belirtme']} yüzde 10 artır", f"{O['yalin']} değerlerini sıfırla", f"{O['belirtme']} 2 katına çıkar"]
+        o = c.rng.choice(ol)
+        O = c.ifade(o)
+        x = c.sayi(float(c.t.df[c.S(o)].median()), c.kv(o).get("ondalik", 0))
+        sec += [f"{O['belirtme']} yüzde 10 artır", f"{O['yalin']} değerlerini sıfırla", f"{O['belirtme']} 2 katına çıkar",
+                f"bütün {O['yalin']} değerlerini {x} olarak güncelle", f"{O['yalin']} sütunundaki aykırı değerleri sil",
+                f"{O['belirtme']} yuvarla ve tabloya yaz", f"{O['yalin']} sütununu sil", f"{O['belirtme']} yüzde 5 düşür",
+                f"{O['yalin']} boş olan satırları kaldır"]
     if kat:
         g = c.rng.choice(kat)
+        G = c.ifade(g)
         v, d = c.deger(g)
-        sec += [f"{c.ifade(g)['yalin']} sütununu kaldır", f"{d[0]} olan kayıtları sil"]
+        sec += [f"{G['yalin']} sütununu kaldır", f"{d[0]} olan kayıtları sil", f"{G['yalin']} sütununun adını değiştir",
+                f"{d[0]} değerlerini düzelt", f"{c.deger_belirtme(d)} tablodan çıkar"]
+        if len(c.kv(g)["degerler"]) > 1:
+            d2 = c.rng.choice([e for e in c.kv(g)["degerler"] if e != d])
+            sec.append(f"{d[0]} yazan yerleri {d2[0]} olarak değiştir")
     return c.rng.choice(sec), None, "veri_degistirme"
 
 
@@ -590,8 +647,8 @@ def k_ret_tahmin(c: Baglam):
     if not (ol := c.olculer()):
         return None
     O, B = c.ifade(c.rng.choice(ol)), c.B
-    k = c.rng.choice([f"gelecek ay {O['yalin']} ne olur", f"önümüzdeki yıl {B['cogul_ilgi']} {O['belirtme']} tahmin et",
-                      f"{O['yalin']} için gelecek yılın tahminini yap", f"yeni bir {B['tekil_ilgi']} {O['belirtme']} tahmin et",
+    k = c.rng.choice([f"gelecek ay {O['yalin']} ne olur", f"önümüzdeki yıl {c.ait(O, bicim='belirtme')} tahmin et",
+                      f"{O['yalin']} için gelecek yılın tahminini yap", f"yeni bir {B['tekil']} için {O['belirtme']} tahmin et",
                       f"{O['yalin']} gelecekte artacak mı", f"seneye {O['yalin']} ne kadar olur"])
     return k, None, "tahmin"
 
@@ -604,23 +661,29 @@ def _benzer(a: str, b: str) -> bool:
 
 
 def k_ret_tabloda_yok(c: Baglam):
-    """Tabloda karşılığı olmayan bilgi: bu tablodan düşen bir ölçü ya da başka alanın ölçüsü (tablodaki hiçbir
-    kavramla kelime paylaşmayan)."""
+    """Tabloda karşılığı olmayan bilgi. Çoğunlukla (%75) alanın kendi konusundan: bu tablodan düşen ölçü ya da
+    alanın 'yok' listesi (hiçbir tabloda sütunu yok); kalanı başka alanın ölçüsü (genel ölçü kelimesi taşımayan) ya
+    da genel bilgi (telefon numaraları). Tablodaki bir kavramla kelime paylaşan aday atılır (belirsiz olurdu)."""
+    from ortak.metin import ascii_katla
     B = c.B
     mevcut = " ".join(v["yalin"] for k in c.t.sutun for v in c.kv(k).get("ifade", []))
     mevcut += " " + " ".join(c.t.sutun.values())
-    adaylar = [c.rng.choice(c.kv(k)["ifade"]) for k in c.t.dusen if c.kv(k)["rol"] in ("olcu", "olcek")]
-    for alan, a in c.sozluk.items():
-        if alan != c.t.alan:
-            adaylar += [kv["ifade"][0] for kv in a["kavramlar"].values() if kv["rol"] == "olcu"]
-    from ortak.metin import ascii_katla
-    adaylar = [X for X in adaylar if not _benzer(X["yalin"], mevcut)
-               and not any(g in ascii_katla(X["yalin"]) for g in GENEL_OLCU)]
-    if not adaylar or c.rng.random() < 0.15:
+    ayni = [c.rng.choice(c.kv(k)["ifade"]) for k in c.t.dusen if c.kv(k)["rol"] in ("olcu", "olcek")]
+    ayni += c.a.get("yok", [])
+    baska = [kv["ifade"][0] for alan, a in c.sozluk.items() if alan != c.t.alan
+             for kv in a["kavramlar"].values() if kv["rol"] == "olcu"]
+    baska = [X for X in baska if not any(g in ascii_katla(X["yalin"]) for g in GENEL_OLCU)]
+    ayni = [X for X in ayni if not _benzer(X["yalin"], mevcut)]
+    baska = [X for X in baska if not _benzer(X["yalin"], mevcut)]
+    r = c.rng.random()
+    if r < 0.75 and ayni:
+        X = c.rng.choice(ayni)
+    elif r < 0.9 and baska:
+        X = c.rng.choice(baska)
+    else:
         return f"{B['cogul_ilgi']} {c.rng.choice(GENEL_YOK)}", None, "tabloda_yok"
-    X = c.rng.choice(adaylar)
     k = c.rng.choice([f"ortalama {X['yalin']} nedir", f"{X['iyelik']} en yüksek olan {B['tekil']}",
-                      f"toplam {X['yalin']}", f"{B['cogul_ilgi']} {X['iyelik']}", f"{X['ilgi']} medyanı"])
+                      f"toplam {X['yalin']}", c.ait(X), f"{X['ilgi']} medyanı", f"{X['yalin']} dağılımı"])
     return k, None, "tabloda_yok"
 
 
@@ -630,11 +693,11 @@ def k_ret_anlamsiz(c: Baglam):
 
 KALIPLAR = [  # (tür, işlev, ağırlık)
     ("ortalama", k_ortalama, 5), ("grup_ortalama", k_grup_ortalama, 8), ("toplam", k_toplam, 6), ("sayim", k_sayim, 7),
-    ("min", k_min, 2), ("maks", k_maks, 3), ("medyan", k_medyan, 3), ("std_sapma", k_std, 2), ("dagilim", k_dagilim, 4),
+    ("min", k_min, 3.5), ("maks", k_maks, 3), ("medyan", k_medyan, 3), ("std_sapma", k_std, 2), ("dagilim", k_dagilim, 4),
     ("egilim", k_egilim, 4), ("zaman_gruplu", k_zaman_gruplu, 4), ("liste_filtre", k_liste_filtre, 6),
     ("esik_toplu", k_esik_toplu, 6), ("ilk_n_grup", k_ilk_n_grup, 5), ("ilk_n_satir", k_ilk_n_satir, 2),
     ("tek_satir", k_tek_satir, 7), ("grup_karsilastir", k_grup_karsilastir, 7), ("kat_iliski", k_kat_iliski, 4),
-    ("iliski", k_iliski, 4), ("ek_olculer", k_ek_olculer, 3), ("pay", k_pay, 3),
+    ("iliski", k_iliski, 4), ("ek_olculer", k_ek_olculer, 4), ("pay", k_pay, 4),
     ("ret_veri_degistirme", k_ret_veri_degistirme, 2.5), ("ret_tahmin", k_ret_tahmin, 2.5),
     ("ret_tabloda_yok", k_ret_tabloda_yok, 2.5), ("ret_anlamsiz", k_ret_anlamsiz, 2.5)]
 
@@ -670,23 +733,39 @@ def rol_uyumu(pl, t: Tablo, sozluk: dict) -> list[str]:
     return farklar
 
 
-def uret(n_tablo: int, n_komut: int, klasor: str, tohum: int, dogrulama_orani: float = 0.1):
+def anlamlandirma_hazirla(veri: str, sunucu: bool) -> str:
+    """Kullanım anındaki gibi: Türkçe olmayan sütun adlarının karşılıkları modelden (bir kez; ayrı önbellek)."""
+    from data.loader import yukle
+    from data.profiler import profille
+    from data.reshape import duzenle
+    from eval.run_experiments import veri_yolu
+    from nlu.anlamlandirma import anlamlandir
+    profil = profille(duzenle(yukle(veri_yolu(VERI, veri)).df).df)
+    return anlamlandir(profil, klasor=ANLAMLANDIRMA, model_cagir=sunucu).durum
+
+
+def uret(n_tablo: int, n_komut: int, klasor: str, tohum: int, dogrulama_orani: float = 0.1, sunucu: bool = False):
+    import eval.run_experiments as deney
     from eval.egitim.uretec import bozuk_yaz
     from eval.run_experiments import Calistirici
     from nlu.planner import Ayarlar
     from nlu.yerel_model import anilma_sirasi, hedef_metni, kisa_girdi, ret_metni
     rng = random.Random(tohum)
     sozluk = sozluk_oku()
+    eski_klasor, deney.ANLAMLANDIRMA_KLASORU = deney.ANLAMLANDIRMA_KLASORU, ANLAMLANDIRMA   # planlayıcı buradan okur
     c_ = Calistirici(Ayarlar(), bugun=BUGUN)
     alanlar = list(sozluk)
     rng.shuffle(alanlar)
     n_dog = max(1, round(n_tablo * dogrulama_orani))
     stiller = paylar(rng, n_tablo, STILLER, STIL_AGIRLIK)
     ters = paylar(rng, n_tablo, [True, False], [0.2, 0.8])          # değer dili sütun adı dilinin tersi
-    ornekler, atilan, rol_farki, tablolar = [], Counter(), {}, []
+    stiller = [("ascii_buyuk" if s == "ascii" and rng.random() < ASCII_BUYUK else s) for s in stiller]
+    ornekler, atilan, rol_farki, tablolar, anl = [], Counter(), {}, [], Counter()
     for tid in range(n_tablo):
-        t = tablo_uret(rng, sozluk, alanlar[tid % len(alanlar)], klasor, tid, stiller[tid], ters[tid])
+        t = tablo_uret(random.Random(tohum * 1000 + tid), sozluk, alanlar[tid % len(alanlar)], klasor, tid,
+                       stiller[tid], ters[tid])
         tablolar.append(t)
+        anl[anlamlandirma_hazirla(t.veri, sunucu)] += 1
         pl = c_.planlayici(t.veri)
         if (f := rol_uyumu(pl, t, sozluk)):
             rol_farki[t.veri] = f
@@ -707,7 +786,7 @@ def uret(n_tablo: int, n_komut: int, klasor: str, tohum: int, dogrulama_orani: f
             ret = r[2] if len(r) > 2 else ""
             stil = "duz"
             if rng.random() < BOZUK_ORAN:
-                komut, stil = bozuk_yaz(komut, rng), "bozuk"
+                komut, stil = bozuk_yaz(komut, rng, tek_dolgu=True), "bozuk"
             if komut in gorulen:
                 continue
             p = None
@@ -729,10 +808,11 @@ def uret(n_tablo: int, n_komut: int, klasor: str, tohum: int, dogrulama_orani: f
                 if p is None:
                     satir["beklenen_ret"] = ret
             ornekler.append(satir)
-    return ornekler, atilan, rol_farki, tablolar
+    deney.ANLAMLANDIRMA_KLASORU = eski_klasor
+    return ornekler, atilan, rol_farki, tablolar, anl
 
 
-def rapor(ornekler, atilan, rol_farki, tablolar, rng: random.Random, n_ornek: int = 50) -> str:
+def rapor(ornekler, atilan, rol_farki, tablolar, anl, rng: random.Random, n_ornek: int = 50) -> str:
     def tablo(sayac: Counter, baslik: str) -> list[str]:
         top = sum(sayac.values())
         return [f"| {baslik} | sayı | % |", "|---|---|---|"] + [f"| {k} | {v} | {100 * v / top:.1f} |"
@@ -744,6 +824,8 @@ def rapor(ornekler, atilan, rol_farki, tablolar, rng: random.Random, n_ornek: in
     t += ["## Stil dağılımı"] + tablo(Counter(o["stil"] for o in ornekler), "sütun adı stili")
     t += tablo(Counter(o["deger_dili"] for o in ornekler), "değer dili")
     t += tablo(Counter(o["komut_stili"] for o in ornekler), "komut stili")
+    t += tablo(Counter(t_.stil for t_ in tablolar), "tablo başına sütun adı stili")
+    t += ["## Sütun karşılıkları (anlamlandırma, tablo başına)"] + tablo(anl, "durum")
     t += ["## Alan dağılımı"] + tablo(Counter(o["alan"] for o in ornekler), "alan")
     t += ["## Doğrulamada atılan"] + (tablo(atilan, "tür: neden") if atilan else ["yok", ""])
     t += ["## Sözlük rolü ile sistemin rolü farklı (bilgi)", ""]
@@ -761,37 +843,69 @@ def rapor(ornekler, atilan, rol_farki, tablolar, rng: random.Random, n_ornek: in
 
 
 def kontrol_listesi(sozluk: dict) -> str:
-    """Kullanıcının Türkçe ek denetimi için: her biçim ve nerede kullanıldığı, örnek tamlamayla."""
+    """Kullanıcının Türkçe ek denetimi için: her biçim ve nerede kullanıldığı, örnek tamlamayla. Sıfat tamlaması
+    olarak işaretlenen ifadeler en başta (kullanıcı kararı 2026-12-10)."""
+    def ornek_olcu(c: Baglam, f: dict) -> str:
+        return (f"\"{c.ait(f, 'ortalama ')}\", \"{c.ait(f, bicim='ilgi')} medyanı\", \"{f['iyelik']} 5 üzerinde olan "
+                f"{c.B['cogul']}\", \"{f['belirtme']} karşılaştır\"")
+
+    def baglam(alan):
+        return Baglam(random.Random(0), sozluk, Tablo("", alan, "", "", {}, []))
+
     t = ["# Kavram sözlüğü: Türkçe ek biçimleri kontrol listesi", "",
          "Kaynak: `eval/egitim/kavramlar.yaml` (bu dosya ondan üretilir: `python -m eval.egitim.kavram_uretec "
-         "--kontrol-listesi eval/egitim/kavram_kontrol.md`). Yanlış bir biçimi YAML'da düzeltin.", "",
-         "Biçimlerin kalıplarda kullanımı:",
-         "- birim `cogul_ilgi`: \"**gönderilerin** ortalama ağırlığı\"; `cogul_belirtme`: \"**gönderileri** listele\"",
-         "- birim `cogul_iyelik_ilgi` / `cogul_iyelik_belirtme`: isim türü değerle \"buğday **tarlalarının**\"",
-         "- birim `tekil_ilgi`: \"… olan **gönderinin** bilgilerini göster\"; `tekil_yonelme`: \"hangi **gönderiye** ait\"",
-         "- ölçü `iyelik`: \"gönderilerin **ağırlığı**\", \"**ağırlığı** 5 üzerinde olan\"; `belirtme`: \"**ağırlığını** "
-         "karşılaştır\"; `ilgi`: \"**ağırlığının** medyanı\"",
-         "- kategori `gore`: \"**bölgeye göre** ortalama …\"; `cogul_ilgi`: \"**bölgelerin** dağılımı\"",
-         "- değer `sifat`: \"**kuzeydeki** gönderilerin\"; `isim`: \"**buğday** tarlalarının\"", ""]
+         "--kontrol-listesi eval/egitim/kavram_kontrol.md`). Yanlış bir biçimi YAML'da düzeltin; eğitimden önce "
+         "veri yeniden üretilir.", "",
+         "## 1. Sıfat tamlaması olarak işaretlenenler (iyelik eki almaz)", "",
+         "Kural (kullanıcı, 2026-12-10): başında -an/-en ile biten kelime olan adlar iyelik eki almaz. \"tahmini\" ve "
+         "\"ekili\" aynı yapıda olduğu için işaretlendi (\"ekili alan\": kullanıcı onayı 2026-12-10). Kalıplar bu ifadeleri birimin ilgi "
+         "hâline bağlamaz, bulunma hâli kullanır: \"görevlerin ortalama harcanan süresi\" yerine \"görevlerde "
+         "ortalama harcanan süre\".", ""]
     for alan, a in sozluk.items():
-        B = a["birim"]
-        t += [f"## {alan}", "", "- [ ] birim: " + ", ".join(f"{k}: **{v}**" for k, v in B.items())]
+        c = baglam(alan)
+        for k, kv in a["kavramlar"].items():
+            for f in kv.get("ifade", []):
+                if f.get("sifat_tamlamasi"):
+                    t.append(f"- [ ] {alan} `{k}`: yalın **{f['yalin']}**, iyelik **{f['iyelik']}**, belirtme "
+                             f"**{f['belirtme']}**, ilgi **{f['ilgi']}**")
+                    t.append(f"    - örnek: {ornek_olcu(c, f)}")
+    t += ["", "İşaretlenmeyen (kullanıcı kararı 2026-12-10): banka_kredi `yas` \"başvuran yaşı\" isim tamlamasıdır "
+          "(başvuran yaşının, ortalama başvuran yaşı); sütun adlarındaki \"Bulunan Hata\", \"Tahmini Arı Sayısı\" komutta kullanılmaz.", "",
+          "## 2. Alanlar", "",
+          "Biçimlerin kalıplarda kullanımı:",
+          "- birim `cogul_ilgi`: \"**gönderilerin** ortalama ağırlığı\"; `cogul_belirtme`: \"**gönderileri** listele\"",
+          "- birim `cogul_iyelik_ilgi` / `cogul_iyelik_belirtme`: isim türü değerle \"buğday **tarlalarının**\"",
+          "- birim `tekil_ilgi`: \"… olan **gönderinin** bilgilerini göster\"; `tekil_yonelme`: \"hangi **gönderiye** ait\"",
+          "- birim bulunma (koddan türetilir, sıfat tamlamasıyla): \"**gönderilerde** ortalama …\", \"buğday **tarlalarında**\"",
+          "- ölçü `iyelik`: \"gönderilerin **ağırlığı**\", \"**ağırlığı** 5 üzerinde olan\"; `belirtme`: \"**ağırlığını** "
+          "karşılaştır\"; `ilgi`: \"**ağırlığının** medyanı\"",
+          "- ölçü `fiil`: \"**en çok ödünç alınan** 3 kitap\" (azalan), \"**en az ödünç alınan** kitap\" (artan)",
+          "- kategori `gore`: \"**bölgeye göre** ortalama …\"; `cogul_ilgi`: \"**bölgelerin** dağılımı\"",
+          "- değer `sifat`: \"**kuzeydeki** gönderilerin\"; `isim`: \"**buğday** tarlalarının\"",
+          "- `yok`: tabloda_yok reddi için alanın konusundan, hiçbir tabloda olmayan ölçüler", ""]
+    for alan, a in sozluk.items():
+        B, c = a["birim"], baglam(alan)
+        t += [f"### {alan}", "", "- [ ] birim: " + ", ".join(f"{k}: **{v}**" for k, v in B.items())
+              + f"; bulunma: **{c.bulunma()}**, iyelikli bulunma: **{c.bulunma(['', '', '', 'isim']).strip()}**"]
         for k, kv in a["kavramlar"].items():
             ad = " / ".join(kv["ad"].values())
-            if kv["rol"] in ("kimlik", "tarih"):
-                t.append(f"- [ ] `{k}` ({kv['rol']}): {ad}")
-                continue
             t.append(f"- [ ] `{k}` ({kv['rol']}): {ad}")
+            if kv["rol"] in ("kimlik", "tarih"):
+                continue
+            if "fiil" in kv:
+                t.append(f"    - fiil: **{kv['fiil']['cok']}** 3 {B['tekil']} / **{kv['fiil']['az']}** {B['tekil']}")
             for f in kv["ifade"]:
-                t.append("    - " + ", ".join(f"{x}: **{y}**" for x, y in f.items()))
+                isaret = " (sıfat tamlaması)" if f.get("sifat_tamlamasi") else ""
+                t.append("    - " + ", ".join(f"{x}: **{y}**" for x, y in f.items() if x != "sifat_tamlamasi") + isaret)
                 if kv["rol"] in ("olcu", "olcek"):
-                    t.append(f"      - örnek: \"{B['cogul_ilgi']} ortalama {f['iyelik']}\", \"{f['ilgi']} medyanı\", "
-                             f"\"{f['iyelik']} 5 üzerinde olan {B['cogul']}\", \"{f['belirtme']} karşılaştır\"")
+                    t.append(f"      - örnek: {ornek_olcu(c, f)}")
                 else:
                     t.append(f"      - örnek: \"{f['gore']} ortalama …\", \"{f['cogul_ilgi']} dağılımı\"")
             for d in kv.get("degerler", []):
-                ornek = f"{d[2]} {B['cogul_iyelik_ilgi' if d[3] == 'isim' else 'cogul_ilgi']}"
-                t.append(f"    - değer {d[0]} / {d[1]}: ifade **{d[2]}** ({d[3]}) → \"{ornek} …\"")
+                t.append(f"    - değer {d[0]} / {d[1]}: ifade **{d[2]}** ({d[3]}) → \"{c.deger_ilgi(d)} …\", "
+                         f"\"{c.bulunma(d)} …\"")
+        for f in a.get("yok", []):
+            t.append(f"- [ ] yok: " + ", ".join(f"{x}: **{y}**" for x, y in f.items()))
         t.append("")
     return "\n".join(t) + "\n"
 
@@ -806,6 +920,9 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--cikti", type=Path)
     p.add_argument("--dogrulama-orani", type=float, default=0.1)
     p.add_argument("--kontrol-listesi", type=Path)
+    p.add_argument("--sunucu", action="store_true",
+                   help="sütun karşılıklarını yerel modelden üret (önbellekte yoksa); kapalıysa yalnız önbellek")
+    p.add_argument("--ornek", type=int, default=50, help="raporda rastgele komut sayısı")
     a = p.parse_args(argv)
     if a.kontrol_listesi:
         a.kontrol_listesi.write_text(kontrol_listesi(sozluk_oku()), encoding="utf-8")
@@ -813,14 +930,15 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     if a.cikti is None:
         p.error("--cikti gerekli")
-    ornekler, atilan, rol_farki, tablolar = uret(a.tablo, a.komut, a.klasor, a.tohum, a.dogrulama_orani)
+    ornekler, atilan, rol_farki, tablolar, anl = uret(a.tablo, a.komut, a.klasor, a.tohum, a.dogrulama_orani,
+                                                      a.sunucu)
     a.cikti.mkdir(parents=True, exist_ok=True)
     for bolum in ("egitim", "dogrulama"):
         with (a.cikti / f"{bolum}.jsonl").open("w", encoding="utf-8") as f:
             for o in ornekler:
                 if o["bolum"] == bolum:
                     f.write(json.dumps(o, ensure_ascii=False) + "\n")
-    metin = rapor(ornekler, atilan, rol_farki, tablolar, random.Random(a.tohum + 1))
+    metin = rapor(ornekler, atilan, rol_farki, tablolar, anl, random.Random(a.tohum + 1), a.ornek)
     (a.cikti / "rapor.md").write_text(metin, encoding="utf-8")
     print(metin)
     return 0
