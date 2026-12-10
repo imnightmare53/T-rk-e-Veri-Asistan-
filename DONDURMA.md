@@ -459,3 +459,23 @@ de tur1 gibi **görülmemiş veri göstergesi değildir**; yalnız ara kontrol o
 deneyinin taze_tur3 ölçümü (yukarıdaki ön kayıt) tavan analizinden ÖNCE yapılır ve önceden yazılan kurallarla
 değerlendirilir. taze_tur3 komutları yine açılmaz; analiz betiği yalnız sayıları yazar. Görülmemiş veri kanıtı:
 taze_tur4 (dondurma-3'ten sonra, bir kez) ve kilitli küme.
+
+## Yeniden eğitim deneyi: ara sonuçlar (kontrol 340, Kaggle, 2026-12-11)
+
+| | tümü (340) | ayrık (89) | kalan (251) | ret nedeni yanlış | geçerli JSON |
+|---|---|---|---|---|---|
+| L250 (yalnız doğrulama) | 224 | 61 | 163 | 18 | 340 |
+| Y, adım 200 | 283 | 74 | 209 | 1 | 340 |
+
+Doğrulama süresi: L250 1059 sn, Y adım 200 1111 sn. Eğitim 8,0 sn/adım. Adım 400, 600, 765 eğitim bitince eklenir.
+
+**Rapor dili (kullanıcı kararı 2026-12-11):**
+- "Ezber değil, genelleme" yazılmaz. Yazılan: Y'nin kazancı ayrık kalıplarda +14,6, kalanda +18,3 puan (adım 200).
+  L250 de ayrıkta kalandan 3,6 puan iyi; ayrık örnekler kendiliğinden biraz kolay olabilir. 89 örnekte bu fark
+  gürültü içinde; ayrık kalıplar da aynı üretecin kelimeleriyle kurulu.
+- Seçilen adımın 340 örnekteki puanı dört adımın en iyisi olduğu için iyimserdir: raporda "doğruluk" değil
+  **"seçim puanı"** diye geçer. Asıl doğruluk tur1 + taze_tur3 ölçümünden gelir.
+- L250'nin 18 ret nedeni hatası, çıktılar indirilince verilen ve beklenen nedene göre gruplanır. Ret adları eski
+  ve yeni veride aynı dört ad (veri_degistirme, anlamsiz, tahmin, tabloda_yok); fark adlarda değil dağılımda:
+  eski eğitimde tabloda_yok 16, yeni eğitimde 121 örnek. Gruplama farkın ne kadarının bu dağılımdan geldiğini
+  gösterecek.
