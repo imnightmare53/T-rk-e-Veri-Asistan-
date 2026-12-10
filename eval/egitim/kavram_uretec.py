@@ -721,11 +721,11 @@ def k_ret_anlamsiz(c: Baglam):
 
 KALIPLAR = [  # (tür, işlev, ağırlık)
     ("ortalama", k_ortalama, 5), ("grup_ortalama", k_grup_ortalama, 8), ("toplam", k_toplam, 6), ("sayim", k_sayim, 7),
-    ("min", k_min, 3.5), ("maks", k_maks, 3), ("medyan", k_medyan, 3), ("std_sapma", k_std, 2), ("dagilim", k_dagilim, 4),
+    ("min", k_min, 4), ("maks", k_maks, 3), ("medyan", k_medyan, 3), ("std_sapma", k_std, 2), ("dagilim", k_dagilim, 4),
     ("egilim", k_egilim, 4), ("zaman_gruplu", k_zaman_gruplu, 4), ("liste_filtre", k_liste_filtre, 6),
     ("esik_toplu", k_esik_toplu, 6), ("ilk_n_grup", k_ilk_n_grup, 5), ("ilk_n_satir", k_ilk_n_satir, 2),
     ("tek_satir", k_tek_satir, 7), ("grup_karsilastir", k_grup_karsilastir, 7), ("kat_iliski", k_kat_iliski, 4),
-    ("iliski", k_iliski, 4), ("ek_olculer", k_ek_olculer, 4), ("pay", k_pay, 4),
+    ("iliski", k_iliski, 4), ("ek_olculer", k_ek_olculer, 4.5), ("pay", k_pay, 4.5),
     ("ret_veri_degistirme", k_ret_veri_degistirme, 2.5), ("ret_tahmin", k_ret_tahmin, 2.5),
     ("ret_tabloda_yok", k_ret_tabloda_yok, 2.5), ("ret_anlamsiz", k_ret_anlamsiz, 2.5)]
 

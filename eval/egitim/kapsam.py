@@ -4,9 +4,9 @@
 
 Kural (önceden tanımlı, sonuca bakılmadan):
   hedef sütunlar: beklenen planın olcu, olcu2, ek_olculer, boyut ve filtre sütunları (zaman sütunu hariç).
-  Bir sütun sözlükte VAR: adının ya da sütun karşılıklarının (anlamlandırma, Türkçe) normal biçimi, sözlükteki
-  bir kavramın ad biçimlerinden (tr / en / kisa / ascii, tüm seçenekler) ya da ifadelerinden (yalın) birinin normal
-  biçimine EŞİT. Normal biçim: parantezli birim atılır, küçük harf, Türkçe karaktersiz, harf/rakam dışı -> boşluk.
+  Bir sütun sözlükte VAR: YALNIZ sütun adının normal biçimi, sözlükteki bir kavramın ad biçimlerinden (tr / en /
+  kisa / ascii, tüm seçenekler) ya da ifadelerinden (yalın) birinin normal biçimine EŞİT. Modelin ürettiği Türkçe
+  karşılıklar (anlamlandırma) kullanılmaz (kullanıcı kararı 2026-12-10; DONDURMA.md). Normal biçim: parantezli birim atılır, küçük harf, Türkçe karaktersiz, harf/rakam dışı -> boşluk.
   Komut: tüm hedef sütunlar var -> "var"; hiçbiri -> "yok"; arada -> "kısmen"; hedef sütunu olmayan (ret,
   anlamamalı, salt sayım) -> "hedef sütun yok".
 """
@@ -48,14 +48,13 @@ def hedef_sutunlar(plan: dict | None) -> list[str]:
     return list(dict.fromkeys(x for x in s if x and x != zaman))
 
 
-def sutun_var(ad: str, karsiliklar: list[str] = ()) -> bool:
-    b = sozluk_bicimleri()
-    return any(normal(x) in b for x in [ad, *karsiliklar])
+def sutun_var(ad: str) -> bool:
+    return normal(ad) in sozluk_bicimleri()
 
 
-def kapsam(plan: dict | None, karsilik: dict[str, list[str]] | None = None) -> str:
+def kapsam(plan: dict | None) -> str:
     hs = hedef_sutunlar(plan)
     if not hs:
         return "hedef sütun yok"
-    var = [sutun_var(h, (karsilik or {}).get(h, [])) for h in hs]
+    var = [sutun_var(h) for h in hs]
     return "var" if all(var) else "yok" if not any(var) else "kısmen"

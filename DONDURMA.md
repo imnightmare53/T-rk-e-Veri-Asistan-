@@ -358,3 +358,27 @@ Sonuçlar: `taze_testler/sonuclar/2026-12-10_taze_tur3_{adaptorsuz,lora250}/ozet
   - taze tur 3, adaptörsüz, kademeli (ana): ilk 26 → 28, ilk 2 29 → 31, uyarısız yanlış 14 → 14, soru 25 → 33
     (%36 → %48; hedef ≤ %40), gereksiz soru 9 → 12. LoRA 250: değişiklik yok (bozuk cevabı yok).
   - **Benimsenmedi** (varsayılan kapalı): bozuk cevapların yarısından fazlası doğruya dönmedi; (b) kararı kullanıcıyla.
+
+## Sözlük kapsamı ayrımı (karar 2026-12-10; taze tur 4'ten ÖNCE yazıldı)
+
+Yeniden eğitilen modelin ölçümünde (`eval/taze_tur.py`, "Sözlük kapsamına göre" bölümü) insan yazımı setler
+(tur1, taze_tur3, taze_tur4) komut dosyası başına ayrıca, hedef sütunların kavramının yeni eğitim sözlüğünde
+(`eval/egitim/kavramlar.yaml`) olup olmamasına göre verilir. Tanım (`eval/egitim/kapsam.py`), sonuç görülmeden
+sabitlendi:
+
+- **Hedef sütunlar:** beklenen planın `olcu`, `olcu2`, `ek_olculer`, `boyut` ve filtre sütunları (zaman sütunu
+  hariç).
+- **Sütun sözlükte var:** YALNIZ sütun adının normal biçimi, sözlükteki bir kavramın ad biçimlerinden (tr / en /
+  kisa / ascii, tüm seçenekler; kimlik ve tarih kavramları hariç) ya da ifadelerinden (yalın) birinin normal
+  biçimine eşitse. Normal biçim: parantezli birim atılır, bitişik büyük harf ayrılır (DailyUsage -> daily usage),
+  küçük harf, Türkçe karaktersiz, harf/rakam dışı karakterler boşluk. Modelin ürettiği Türkçe karşılıklar
+  (anlamlandırma) **kullanılmaz** (kullanıcı kararı: sınıflandırma modelin çevirisine bağlı olmasın).
+- **Komut sınıfı:** tüm hedef sütunlar var -> "var"; hiçbiri -> "yok"; arada -> "kısmen"; hedef sütunu olmayan
+  (ret, anlamamalı, salt sayım) -> "hedef sütun yok".
+- **Bilinen sınır (kabul edildi):** eşleşme kelimeye bakar, anlama değil; aynı kelime farklı konuda da eşleşir
+  (tur1'de okul tablosundaki `branch`, sözlükteki şube "Branch" ile). Ölçülen şey "model bu sütun adını eğitimde
+  gördü mü" sorusudur.
+- tur1 (geliştirme, sözlüğün bu sürümüyle): var 1, kısmen 4, yok 34, hedef sütun yok 8 (eşleşen sütunlar: `Age`,
+  `branch`). taze_tur3 ve taze_tur4 için sınıflandırma ölçüm betiğinde hesaplanır; dosyalar açılmaz, yalnız
+  `ozet.md` okunur.
+- Sözlük taze tur 4 ölçümünden sonra değişirse ayrım, ölçümdeki sözlükle (eğitim verisini üreten commit) yapılır.

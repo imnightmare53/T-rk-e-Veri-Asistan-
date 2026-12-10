@@ -405,13 +405,11 @@ def kapsam_bolumu(ornekler: list[Ornek], s: dict[str, list[Sonuc]], c, setler: l
     """Sözlük kapsamına göre (karar 2026-12-10, eval/egitim/kapsam.py): hedef sütunların kavramı kavram üretecinin
     sözlüğünde var mı. Her komut dosyası (set) ayrı verilir; yalnız sayılar yazılır."""
     from eval.egitim.kapsam import kapsam
-    def karsilik(v):
-        a = c.planlayici(v).anlamlandirma
-        return a.sutunlar if a else None
-    k = [kapsam(x.beklenen.to_dict() if x.beklenen else None, karsilik(x.veri)) for x in ornekler]
+    k = [kapsam(x.beklenen.to_dict() if x.beklenen else None) for x in ornekler]
     setler = setler or ["tümü"] * len(ornekler)
     satirlar = ["yalnız model (zengin girdi)", "**kademeli (ana)**"]
     cikti = ["## Sözlük kapsamına göre (eval/egitim/kapsam.py; hedef sütunların kavramı eğitim sözlüğünde var mı)", "",
+             "Yalnız sütun adı (normalleştirilmiş) sözlükle karşılaştırılır; modelin Türkçe karşılıkları kullanılmaz. "
              "Eşleşme yüzey biçimiyle: aynı kelime farklı konuda da eşleşir (ör. okul tablosundaki \"branch\").", ""]
     for ad in dict.fromkeys(setler):
         for sinif_ in ("var", "kısmen", "yok", "hedef sütun yok"):
