@@ -466,8 +466,9 @@ taze_tur4 (dondurma-3'ten sonra, bir kez) ve kilitli küme.
 |---|---|---|---|---|---|
 | L250 (yalnız doğrulama) | 224 | 61 | 163 | 18 | 340 |
 | Y, adım 200 | 283 | 74 | 209 | 1 | 340 |
+| Y, adım 400 | 271 | 69 | 202 | 8 | 340 |
 
-Doğrulama süresi: L250 1059 sn, Y adım 200 1111 sn. Eğitim 8,0 sn/adım. Adım 400, 600, 765 eğitim bitince eklenir.
+Doğrulama süresi: L250 1059 sn, Y adım 200 1111 sn, adım 400 1093 sn. Eğitim 8,0 sn/adım. Adım 400, 600, 765 eğitim bitince eklenir.
 
 **Rapor dili (kullanıcı kararı 2026-12-11):**
 - "Ezber değil, genelleme" yazılmaz. Yazılan: Y'nin kazancı ayrık kalıplarda +14,6, kalanda +18,3 puan (adım 200).
