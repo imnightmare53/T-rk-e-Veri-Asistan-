@@ -224,3 +224,18 @@ def test_her_periyot_aciklanir(periyot):
         p = AnalizPlani.from_dict({"islem": "sayim", "olcu": None, "olcu2": None, "boyut": boyut,
                                    "zaman": {"sutun": "Tarih", "periyot": periyot}, "filtreler": [], "siralama": None})
         assert acikla(p)
+
+
+# --- model cevabının ortak çözümü (onarım a, varsayılan kapalı) ------------------
+def test_cevap_coz_onarim_acik_kapali(monkeypatch):
+    import json
+    import nlu.yerel_model as ym
+    ham = json.dumps({"islem": "ortalama", "olcu": None, "olcu2": None, "boyut": "Meslek", "zaman": None,
+                      "filtreler": [], "siralama": None, "ek_olculer": ["Uyku Süresi", "Yaş"], "pay": None})
+    monkeypatch.setattr(ym, "MODEL_ONARIMI", False)
+    plan, hata, ret, onarim = ym.cevap_coz(ham)
+    assert plan is None and hata.startswith("plan kurulamadı") and not onarim
+    monkeypatch.setattr(ym, "MODEL_ONARIMI", True)
+    plan, hata, ret, onarim = ym.cevap_coz(ham)
+    assert plan.olcu == "Uyku Süresi" and plan.ek_olculer == ["Yaş"] and onarim == "ek_olculer_ilki_olcu"
+    assert ym.cevap_coz('{"ret": "tahmin"}')[2] == "tahmin"

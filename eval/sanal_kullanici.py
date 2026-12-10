@@ -76,11 +76,18 @@ class KayitliModel:
             self.kayit[k] = {"plan": c.plan.to_dict() if c.plan else None, "ham": c.ham, "sure_ms": c.sure_ms,
                              "hata": c.hata, "istem_jeton": c.istem_jeton, "uyari": c.uyari}
         d = self.kayit[k]
+        if d["plan"] is None and d["ham"] and d["hata"].startswith("plan kurulamadı"):
+            # Plan kurulamamış cevabın ham metni canlıdaki yoldan yeniden çözülür (cevap_coz): sonradan eklenen
+            # onarım kayıttan hesaplamada da canlıdaki gibi işler
+            from nlu.yerel_model import cevap_coz
+            plan, hata, ret, onarim = cevap_coz(d["ham"])
+            return ModelCevabi(plan, d["ham"], d["sure_ms"], hata, d["istem_jeton"], d["uyari"], ret, onarim)
         try:
             plan, hata = (AnalizPlani.from_dict(d["plan"]) if d["plan"] else None), d["hata"]
         except (ValueError, KeyError, TypeError) as e:     # kayıttan sonra sıkılaşan şema denetimi: canlıdaki gibi
             plan, hata = None, f"plan kurulamadı: {e}"
-        return ModelCevabi(plan, d["ham"], d["sure_ms"], hata, d["istem_jeton"], d["uyari"])
+        return ModelCevabi(plan, d["ham"], d["sure_ms"], hata, d["istem_jeton"], d["uyari"],
+                           str(d["hata"])[5:] if str(d["hata"]).startswith("ret: ") else "")
 
 
 # --- akış ----------------------------------------------------------------------

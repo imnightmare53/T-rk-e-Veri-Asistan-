@@ -350,3 +350,11 @@ Sonuçlar: `taze_testler/sonuclar/2026-12-10_taze_tur3_{adaptorsuz,lora250}/ozet
   aykırı (`ek_olculer` var, `olcu` yok) ve plan kurulamadı; bu komutlarda kademeli kurallara düştü. LoRA 250'de
   bu hata 0 (3 ret: veri değiştirme).
 - 381 bozulma yok (bkz. ön kayıt). Hedeflerin üçü ana sistemde tutmadı.
+- **Onarım (a) denemesi (2026-12-10, kayıtlardan, sunucusuz; yalnız özet okundu):** model cevabında `olcu` boş,
+  `ek_olculer` doluysa ilki `olcu` olur (`nlu/yerel_model.py: cevap_coz`, `TVA_MODEL_ONARIMI=1`).
+  - 381 ve tur 1: iki yapılandırmada da bu bozukluk yok; hiçbir sayı değişmedi (karar kuralı boş geçti).
+  - taze tur 3, adaptörsüz, yalnız model: 21 bozuk cevabın 21'i plana döndü: 10 doğru, 9 uyarısız yanlış,
+    2 anlamamalı komuta düz cevap (ret 2/6 → 0/6). Uyarısız yanlış 28 → 39.
+  - taze tur 3, adaptörsüz, kademeli (ana): ilk 26 → 28, ilk 2 29 → 31, uyarısız yanlış 14 → 14, soru 25 → 33
+    (%36 → %48; hedef ≤ %40), gereksiz soru 9 → 12. LoRA 250: değişiklik yok (bozuk cevabı yok).
+  - **Benimsenmedi** (varsayılan kapalı): bozuk cevapların yarısından fazlası doğruya dönmedi; (b) kararı kullanıcıyla.

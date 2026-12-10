@@ -390,6 +390,29 @@ class ModelCevabi:
     istem_jeton: int = 0          # sunucunun saydığı istem uzunluğu (her istekte kaydedilir)
     uyari: str = ""               # istem bağlam sınırına yaklaştıysa
     ret: str = ""                 # model plan yerine ret verdiyse nedeni (RET_NEDENLERI)
+    onarim: str = ""              # cevap_coz'un yaptığı onarım (boşsa yok)
+
+
+# Onarım (a), karar 2026-12-10: taze tur 3'te temel modelin 74 cevabının 21'i olcu boş, ek_olculer dolu geldi
+# (şema reddediyor). olcu boşsa ek_olculer'in ilki olcu olur. BENİMSENMEDİ (varsayılan kapalı): taze tur 3'te
+# 21 cevabın 10'u doğru, 11'i uyarısız yanlış oldu; karar kullanıcıda (ROADMAP). TVA_MODEL_ONARIMI=1 açar.
+MODEL_ONARIMI = os.environ.get("TVA_MODEL_ONARIMI", "0") == "1"
+
+
+def cevap_coz(ham: str) -> tuple[AnalizPlani | None, str, str, str]:
+    """Modelin ham JSON metni -> (plan, hata, ret nedeni, onarım). Canlı model ve kayıttan okuma aynı yolu izler."""
+    try:
+        d = json.loads(ham)
+        if isinstance(d, dict) and "ret" in d:                         # model reddetti (plan yok)
+            return None, f"ret: {d['ret']}", str(d["ret"]), ""
+        onarim = ""
+        if (MODEL_ONARIMI and isinstance(d, dict) and not d.get("olcu") and isinstance(d.get("ek_olculer"), list)
+                and d["ek_olculer"]):
+            d = {**d, "olcu": d["ek_olculer"][0], "ek_olculer": d["ek_olculer"][1:]}
+            onarim = "ek_olculer_ilki_olcu"
+        return AnalizPlani.from_dict(d), "", "", onarim
+    except (ValueError, KeyError, TypeError) as e:
+        return None, f"plan kurulamadı: {e}", "", ""
 
 
 def plan_istek_govdesi(mesajlar: list[dict], sema: dict) -> dict:
@@ -486,13 +509,7 @@ class YerelModel:
             uyari = (f"istem {jeton} jeton, bağlam {n_ctx}: sınıra yakın (sütun sayısı çok olabilir; "
                      f"sunucuyu daha büyük -c ile başlatın)")
             log.warning(uyari)
-        try:
-            d = json.loads(ham)
-            if isinstance(d, dict) and "ret" in d:                     # model reddetti (plan yok)
-                return ModelCevabi(None, ham, sure, f"ret: {d['ret']}", istem_jeton=jeton, uyari=uyari,
-                                   ret=str(d["ret"]))
-            return ModelCevabi(AnalizPlani.from_dict(d), ham, sure, istem_jeton=jeton, uyari=uyari)
-        except (ValueError, KeyError, TypeError) as e:
-            if cevap["choices"][0].get("finish_reason") == "length":
-                e = f"cevap {CEVAP_JETON} jetonda kesildi ({e})"
-            return ModelCevabi(None, ham, sure, f"plan kurulamadı: {e}", istem_jeton=jeton, uyari=uyari)
+        plan, hata, ret, onarim = cevap_coz(ham)
+        if plan is None and not ret and cevap["choices"][0].get("finish_reason") == "length":
+            hata = f"cevap {CEVAP_JETON} jetonda kesildi ({hata})"
+        return ModelCevabi(plan, ham, sure, hata, istem_jeton=jeton, uyari=uyari, ret=ret, onarim=onarim)
