@@ -922,6 +922,7 @@ yöntem aşamasından sonraya bırakılacaktır."* Yeni özellikler bu tabloya e
 | **Should** | Tablodan elle düzenleme (`st.data_editor`) + geri alma + değiştirilmiş veriyi indirme | Düşük–Orta | 3 sonrası |
 | **Could** | Hesaplanmış sütun ekleme ("birim fiyat = tutar / adet"); komutla yapılırsa yeni işlem türü → şema ve etiketleme etkilenir | Orta–Yüksek | 4 |
 | **Could** | Birden fazla grafiği panoda toplayıp tek seferde kaydetme (PDF/HTML rapor) | Orta | 4 |
+| **Should** (karar 2026-12-11) | **Aday oylaması + parça sorusu:** kural ve model adayları sonuçlarına göre gruplanır; anlaşmazlık olan plan parçası kullanıcıya sorulur ("Diğer…" ve sütunların Türkçe karşılıklarıyla), seçim aynı tablo için hatırlanır. Ayrıntı: bölüm 7, "Seçim ve parça sorusu" | Orta–Yüksek | dondurma-3 öncesi |
 | **Won't** (bu dönem) | Türkçe komutla kalıcı silme/ekleme | — | — |
 | **Won't** | Birden fazla dosyayı birleştirme, veritabanı bağlantısı | Yüksek | — |
 
@@ -933,6 +934,46 @@ yöntem aşamasından sonraya bırakılacaktır."* Yeni özellikler bu tabloya e
 - Gerçek düzenleme yalnızca tablodan elle yapılır ve geri alınabilir.
 
 ## 7. Sıradaki adımlar
+
+### Güncel sıra (karar 2026-12-11)
+1. **Y eğitimi** (Kaggle) ve ön kayıtlı ölçümü (DONDURMA.md, "Yeniden eğitim deneyi ön kaydı"); devam kuralıyla
+   adaptör seçimi.
+2. **Tavan analizi** (aşağıda), yalnız geliştirme kümelerinde: 381, tur1, taze_tur3.
+3. **Seçim ve parça sorusu tasarımı:** örneklerle kullanıcıya sunulur, onaydan sonra kodlanır.
+4. Ön kayıt, dondurma-3, taze_tur4 (tek ölçüm), kilitli küme (dönem sonu, bir kez).
+5. Sonra yalnız arayüz, rapor, sunum; yeni eğitim ya da iyileştirme turu yok.
+
+Yüzde tahminleri tavan analizinden önce hiçbir belgeye yazılmaz.
+
+### Seçim ve parça sorusu (tasarım ilkeleri, karar 2026-12-11)
+- **Aday havuzu:** kural (ilk plan ve alternatifi) ve model adayları (seçilen adaptör, diğer adaptör, adaptörsüz model).
+- **Anlaşma sonuca göre:** adaylar planların yazısına göre değil, tabloda çalıştırılınca verdikleri sonuca göre
+  karşılaştırılır; aynı sonucu veren adaylar anlaşmış sayılır.
+- **Soru sırası:** önce ret mi plan mı; sonra işlem, ölçü, grup, filtre. İkiden fazla parçada ayrılık varsa soru
+  sorulmaz; kullanıcıdan komutu biraz açması istenir.
+- **Seçenekler:** her soruda "Diğer…" seçeneği; seçeneklerde sütunların Türkçe karşılıkları da görünür.
+- **Hafıza:** kullanıcının bir sorudaki seçimi aynı tablo için hatırlanır.
+
+### Tavan analizi (karar 2026-12-11)
+Geliştirme kümelerinde (381, tur1, taze_tur3) her komut beş gruptan birine ayrılır:
+- a) adaylar anlaştı, cevap doğru;
+- b) adaylar anlaştı, cevap yanlış;
+- c) adaylar ayrıldı, doğru parça adaylardan birinde var ve en çok 2 soru yetiyor;
+- d) adaylar ayrıldı, doğru parça hiçbir adayda yok ("Diğer" gerekir);
+- e) ikiden fazla parçada ayrıldılar.
+
+Her adayın katkısı: o aday havuzdan çıkarılınca grupların nasıl değiştiği.
+taze_tur3 komutları açılmaz: analiz betiği yalnız sayıları ve özeti yazar.
+
+### Ölçüm eğrisi (seçim tasarımı için)
+- 0 soruyla doğru; en çok 1 soruyla doğru; en çok 2 soruyla doğru.
+- "Diğer" ile gelen doğrular.
+- Ortalama soru sayısı, gereksiz soru sayısı, uyarısız yanlış.
+- Komut başına model çağrısı sayısı ve ortalama yanıt süresi.
+
+Sanal kullanıcı parça sorularını da yanıtlayacak biçimde genişletilir (doğru planı bilen politika).
+
+### Eski liste
 
 1. Faz 1a: ek ayırıcı — kökle birlikte **ekleri de** döndürecek (Katkı 1 için şart)
 2. Literatür notları (BIRDTurk, TURSpider, Chat2VIS dahil) + Türkçe NL2VIS taraması

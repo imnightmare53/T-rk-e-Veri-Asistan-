@@ -451,3 +451,11 @@ sözlük kapsamı ayrımı (var / kısmen / yok, yukarıdaki tanım), set başı
   tablosunun kimlik sütunu `prj_cd` (kısa stil), `rolleri_belirle` tarafından ölçü olarak tanındı. Komutlarda
   kimlik sütunu geçmez; etkisi o tablonun 17 eğitim örneğinin istemindeki profil. Kullanıcı kararı: tablo olduğu
   gibi kalır (gerçekçi gürültü). `nlu/roles.py`'ye dondurma-3'ten önce dokunulmaz.
+
+## taze_tur3 geliştirme kümesi sayılır (kullanıcı kararı 2026-12-11)
+
+Seçim ve parça sorusu tasarımının tavan analizi 381, tur1 ve taze_tur3'te yapılır. Bu analizden sonra taze_tur3
+de tur1 gibi **görülmemiş veri göstergesi değildir**; yalnız ara kontrol olarak raporlanır. Yeniden eğitim
+deneyinin taze_tur3 ölçümü (yukarıdaki ön kayıt) tavan analizinden ÖNCE yapılır ve önceden yazılan kurallarla
+değerlendirilir. taze_tur3 komutları yine açılmaz; analiz betiği yalnız sayıları yazar. Görülmemiş veri kanıtı:
+taze_tur4 (dondurma-3'ten sonra, bir kez) ve kilitli küme.
