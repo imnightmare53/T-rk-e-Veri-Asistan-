@@ -1,9 +1,9 @@
 """İyileştirme turu (karar 2026-12-10): A kimlik sütunu, B ölçek rolü, C kalıplar, D eşikte model, E ortak sıralama.
-import pytest
 Genel Türkçe kalıplarla, tur 1 cümleleri kullanılmadan."""
 from datetime import date
 
 import pandas as pd
+import pytest
 
 from data.profiler import profille
 from nlu.planner import Ayarlar, Planlayici
