@@ -326,3 +326,27 @@ Her adımda 381 (+ kapsam, çoklu) bozulan / düzelen komut listesi raporlanır.
   - tur 1 bu turda ayar için kullanıldı; görülmemiş tablo göstergesi değildir.
 - **Kural:** taze tur 3 bir kez ölçülür (iki yapılandırma, iki ayrı klasör `taze_testler/sonuclar/2026-12-10_taze_tur3_{adaptorsuz,lora250}`);
   yalnız `ozet.md` okunur, `komutlar.jsonl` açılmaz. Anlama hataları düzeltilmez (Taze tur kuralı).
+
+### Taze tur 3 sonucu (2026-12-10, dondurma-2 + 5163f24; yalnız ozet.md okundu)
+69 komut (cevaplanmalı 63, anlamamalı 6), 3 veri dosyası, Türkçe sütunlu. Kayıtta olmayan istem 0 (iki yapılandırma).
+Sonuçlar: `taze_testler/sonuclar/2026-12-10_taze_tur3_{adaptorsuz,lora250}/ozet.md`.
+
+| kademeli (ana) | adaptörsüz (ana sistem) | LoRA 250 (ikincil) | hedef |
+|---|---|---|---|
+| ilk planda doğru | 26/63 %41,3 (GA %30,0–53,6) | 29/63 %46,0 (GA %34,3–58,2) | ≥ %65: tutmadı |
+| ilk 2'de doğru | 29/63 %46,0 (GA %34,3–58,2) | 36/63 %57,1 (GA %44,9–68,6) | ≥ %80: tutmadı |
+| uyarısız yanlış | 14/69 %20,3 (GA %12,5–31,2) | 15/69 %21,7 (GA %13,6–32,8) | ≤ %5: tutmadı |
+| soru oranı | 25/69 %36,2 (GA %25,9–48,0) | 29/69 %42,0 (GA %31,1–53,8) | ≤ %40: adaptörsüz tuttu |
+| katı ilk / ilk 2 | 26 / 29 | 29 / 35 | yan |
+| anlamamalı ret | 1/6 | 3/6 | yan |
+| gereksiz soru | 9/63 | 11/63 | yan |
+| yalnız tablo eşitliğiyle doğru | 0 | 0 | yan |
+
+- Yalnız kural 24/63 (ilk), 25/63 (ilk 2). Yalnız model: adaptörsüz 20/63, LoRA 250 40/63.
+- Kademeli, önce model (LoRA 250): ilk 35/63; önce kural / önce model McNemar 1'e 7, p = 0,070.
+- **Yazılım hatası (düzeltildi, 5163f24):** açıklama metni döngüsel periyotta (`haftanin_gunu`) KeyError ile
+  çöktü; ölçüm 2. aşamada durdu. Yalnız açıklama metni; plan ve sayılar etkilenmez. Hangi komut olduğu açılmadı.
+- **Model çıktısı hatası (düzeltilmedi, anlama hatası sayılır):** adaptörsüz modelin 74 cevabının 21'i şemaya
+  aykırı (`ek_olculer` var, `olcu` yok) ve plan kurulamadı; bu komutlarda kademeli kurallara düştü. LoRA 250'de
+  bu hata 0 (3 ret: veri değiştirme).
+- 381 bozulma yok (bkz. ön kayıt). Hedeflerin üçü ana sistemde tutmadı.
