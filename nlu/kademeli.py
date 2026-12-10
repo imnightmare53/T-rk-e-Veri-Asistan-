@@ -14,6 +14,10 @@ Modelin planı seçenek olarak sunulmaz:
     hal_eki_zaman    zaman ifadesi bulunma ekli / filtre ("mart ayında"), gruplama işareti yok, model gruplamış
     hal_eki_esik     "-den sonra / önce" eşiği var, model eşitlik filtresi yazmış ("2020 yılı")
 
+Ortak sıralama (karar 2026-12-10, E): denetimlerden geçen model planı, (tür ihlali az, yerleşmeyen parça az, kapsam
+çok: tanınan sütun / değer bağları + komuttaki sayılar) sırasıyla kuralınkinden kesin üstünse ilk olur; eşitlikte
+kuralın planı ilk kalır.
+
 Sunucu yanıt vermezse (kapalı, hata, zaman aşımı) yalnız kuralların sonucu döner.
 Denetimler KademeAyarlari ile tek tek kapatılabilir (taze turda açık / kapalı karşılaştırması).
 """
@@ -52,6 +56,7 @@ class KademeAyarlari:
     gecerlilik: bool = True
     toplanabilirlik: bool = True
     hal_eki: bool = True
+    ortak_siralama: bool = True            # E (karar 2026-12-10): tür ihlali, sonra kapsam; eşitlikte kural
 
 
 @dataclass
@@ -113,6 +118,56 @@ def elenme_nedenleri(pl: Planlayici, kural: PlanSonucu, model: AnalizPlani, komu
             if not (tarih_oplari & ESIK_OPLARI) and (tarih_oplari & ESITLIK_OPLARI):
                 neden.append("hal_eki_esik")
     return neden
+
+
+def tur_ihlali(pl: Planlayici, plan: AnalizPlani) -> int:
+    """Planın sütunları rollerine aykırı kaç yerde kullanılıyor: ölçü olamayan sütun ölçü (sayım/liste dışında),
+    grup olamayan ya da kimlik sütunu grup."""
+    from nlu.roles import Rol
+    r, n = pl.roller, 0
+    if plan.islem not in (Islem.SAYIM, Islem.LISTE):
+        n += sum(1 for s in (plan.olcu, plan.olcu2, *plan.ek_olculer) if s in r and not r[s].olabilir(Rol.OLCU))
+    if plan.boyut in r and (r[plan.boyut].ana is Rol.KIMLIK or not r[plan.boyut].olabilir(Rol.BOYUT)):
+        n += 1
+    return n
+
+
+def _plan_sayilari(plan: AnalizPlani) -> set[float]:
+    s: set[float] = set()
+    for f in plan.filtreler + (plan.pay.kosul if plan.pay is not None else []):
+        for d in (f.deger if isinstance(f.deger, list) else [f.deger]):
+            if isinstance(d, (int, float)) and not isinstance(d, bool):
+                s.add(float(d))
+    if plan.siralama is not None and plan.siralama.n:
+        s.add(float(plan.siralama.n))
+    return s
+
+
+def kapsam(adimlar: dict, plan: AnalizPlani) -> int:
+    """Kuralların tanıdığı sütun / değer bağlarından kaçı planda (adayların biri plan sütunuysa sayılır) + komuttaki
+    (zaman ifadesi dışı) sayılardan kaçı planda geçiyor ("7 saatten fazla": filtre değeri)."""
+    from nlu.yerlesme import plan_sutunlari
+    zamanda = {i for z in adimlar.get("zamanlar", ()) or () for i in range(z.bas, z.bit)}
+    sayilar = {float(x.deger) for i, x in enumerate(adimlar.get("tokenler", ()) or ())
+               if x.deger is not None and i not in zamanda}
+    n = len(sayilar & _plan_sayilari(plan))
+    if plan.islem is Islem.LISTE:                         # liste satırları bütün sütunları gösterir
+        return n + len(adimlar.get("eslesmeler", ()) or ())
+    sutunlar = plan_sutunlari(plan)
+    return n + sum(1 for e in adimlar.get("eslesmeler", ()) or ()
+               if ({e.sutun} | {a.sutun for a in e.alternatifler}) & sutunlar)
+
+
+def model_one_gecer(pl: Planlayici, kural: PlanSonucu, model: AnalizPlani) -> bool:
+    """Ortak sıralama (E): (tür ihlali az, yerleşmeyen parça az, kapsam çok) sırasıyla modelin planı kesin
+    üstünse öne geçer; eşitlikte kuralın planı ilk kalır."""
+    a = kural.adimlar
+    kimlik, zaman, tarih = pl._kimlik_sutunlari(), pl._zaman_sutunlari(), bool(pl.tarih_sutunlari)
+
+    def anahtar(plan):
+        return (tur_ihlali(pl, plan), len(yerlesmeyenler(a["tokenler"], a, plan, kimlik, zaman, tarih)),
+                -kapsam(a, plan))
+    return anahtar(model) < anahtar(kural.plan)
 
 
 def modele_gider(kural: PlanSonucu) -> bool:
@@ -182,6 +237,10 @@ class KademeliPlanlayici:
             # Kurallar tanıdığı bir parçayı plana koyamadı, model koydu (karar 2026-12-09): modelin planı ilk,
             # kuralların eksik planı (uyarısıyla) seçenek
             kural.adimlar["kademe"] = Kademe("model_ilk", "", cevap)
+            eksik = Secenek(KURAL_ETIKETI, kural.plan, acikla(kural.plan))
+            return replace(kural, plan=plan, aciklama=acikla(plan), alternatifler=[eksik] + kural.alternatifler)
+        if self.ayar.ortak_siralama and model_one_gecer(self.pl, kural, plan):
+            kural.adimlar["kademe"] = Kademe("model_ilk", "ortak_siralama", cevap)
             eksik = Secenek(KURAL_ETIKETI, kural.plan, acikla(kural.plan))
             return replace(kural, plan=plan, aciklama=acikla(plan), alternatifler=[eksik] + kural.alternatifler)
         secenek = Secenek(MODEL_ETIKETI, plan, acikla(plan))

@@ -482,6 +482,9 @@ Türkçe açıklama → sonuç tablosu; grafik türü seçiliyor ama çizilmiyor
          sorulur; denetimlerden geçen model planı ilk (uyarılı), aynı plan / aynı tablo kuralınkini doğrular,
          ret ya da elenme "kısmen anlaşıldı". Bağsız komut ("asdfgh") modele gitmez. 381 değişmedi; tur 1'de bir
          anlamamalı komut ("… her parametre türü açısından kıyasla") ret yerine uyarılı plan alıyor.
+       - E: ortak sıralama (tür ihlali, yerleşmeyen parça, kapsam = tanınan bağlar + komuttaki sayılar; eşitlikte
+         kural). Liste planında bütün sütunlar görünür sayılır (ilk denemede "tek seferde … hangi şubede" bozuldu).
+         381 değişmedi; tur 1'de 2 liste komutu düzeldi (komuttaki sayıyı filtreye koyan model planı ilk).
 5. Dönem sonu: **kilitli küme bir kez açılır** (`kilitli_plan.csv` doldurulmuş olmalı), sonuç rapora girer.
    2. dönem için yeni bir kilitli küme yazılır.
 

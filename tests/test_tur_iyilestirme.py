@@ -1,4 +1,5 @@
 """İyileştirme turu (karar 2026-12-10): A kimlik sütunu, B ölçek rolü, C kalıplar, D eşikte model, E ortak sıralama.
+import pytest
 Genel Türkçe kalıplarla, tur 1 cümleleri kullanılmadan."""
 from datetime import date
 
@@ -171,3 +172,35 @@ def test_d_tabloya_bag_yoksa_model_sorulmaz():
     m = _Model({"islem": "sayim"})
     s = KademeliPlanlayici(_pl(_saglik()), m).planla("zorlu kurgulu fiyakalı şatafatlı gösterişli")
     assert m.cagri == 0 and s.plan is None
+
+
+# --- E: kural ve model planlarının ortak sıralaması -------------------------------
+def test_e_model_komuttaki_sayiyi_kullaniyorsa_one_gecer():
+    from nlu.kademeli import KademeliPlanlayici
+    pl = _pl(_saglik())
+    komut = "7 saatten fazla uyuyan kişileri listele"
+    kural = pl.planla(komut)
+    if kural.plan is None or kural.plan.filtreler or not kural.aciklanamayan:
+        pytest.skip("kurallar bu komutu artık çözüyor ya da modele gitmiyor")
+    m = _Model({"islem": "liste", "filtreler": [{"sutun": "Uyku Süresi", "op": ">", "deger": 7}]})
+    s = KademeliPlanlayici(pl, m).planla(komut)
+    assert s.adimlar["kademe"].yol == "model_ilk" and s.plan.filtreler
+
+
+def test_e_esitlikte_kuralin_plani_ilk_kalir():
+    from nlu.kademeli import model_one_gecer
+    from nlu.schema import AnalizPlani
+    pl = _pl(_saglik())
+    kural = pl.planla("mesleklere göre ortalama uyku süresi", son_karar=False)
+    model = AnalizPlani.from_dict({"islem": "medyan", "olcu": "Uyku Süresi", "olcu2": None, "boyut": "Meslek",
+                                   "zaman": None, "filtreler": [], "siralama": None})
+    assert not model_one_gecer(pl, kural, pl._bitir(model, None))
+
+
+def test_e_kimlik_grubu_tur_ihlalidir():
+    from nlu.kademeli import tur_ihlali
+    from nlu.schema import AnalizPlani
+    pl = _pl(_ogrenciler())
+    p = AnalizPlani.from_dict({"islem": "ortalama", "olcu": "Not", "olcu2": None, "boyut": "OgrenciNo",
+                               "zaman": None, "filtreler": [], "siralama": None})
+    assert tur_ihlali(pl, p) == 1
