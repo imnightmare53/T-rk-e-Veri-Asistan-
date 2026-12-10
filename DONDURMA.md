@@ -422,6 +422,19 @@ sözlük kapsamı ayrımı (var / kısmen / yok, yukarıdaki tanım), set başı
 
 **Kullanılmayacaklar:** taze_tur4 ve kilitli küme bu aşamada kullanılmaz.
 
-**Benimseme (öneri, kullanıcı onayıyla kesinleşir):** Y, sistemin ikincil adaptörü olarak L250'nin yerine
-geçer, eğer ana ölçütte Y > L250 (McNemar p < 0,05) ve 208 komut ölçütü tutmuşsa. Aksi hâlde L250 kalır; sonuç
-yine raporlanır.
+**Karar kuralları (kullanıcı kararı 2026-12-10):**
+- **İddia kuralı** (raporda "Y daha iyi" demek için): ana ölçütte Y > L250, McNemar p < 0,05, ve 208 komut ölçütü
+  tutmuş. Fark anlamlı değilse raporda yalnız "eğilim" olarak yazılır.
+- **Devam kuralı** (hangi adaptörle devam edilir): aşağıdakilerin hepsi tutarsa Y, yoksa L250 kalır.
+  1. Ana ölçütte (tur1 + taze_tur3, yalnız model, ilk planda doğru) Y ≥ L250.
+  2. 208 görülmemiş komutta anlamlı kayıp yok (yukarıdaki 381 ölçütü).
+  3. tur1 + taze_tur3'te, yalnız model: Y'nin uyarısız yanlış sayısı ≤ L250'ninki ve şemaya aykırı cevap sayısı ≤
+     L250'ninki.
+  4. tur1 yanlılığına karşı: taze_tur3'te tek başına Y ≥ L250 (ilk planda doğru); Y geride kalırsa devam kuralı
+     tutmamış sayılır.
+- **Ana sistem seçimi** (dondurma-3'te, taze_tur4'ten önce): kademeli sistemde T (uzun istem, adaptörsüz; şimdiki
+  ana sistem) ile Y (kısa istem, adaptör) tur1 + taze_tur3'te karşılaştırılır. Ana ölçüt sanal kullanıcı başarısı
+  (a, gerçekçi); koşul: kademeli sistemin uyarısız yanlış sayısı T'ye göre artmamalı. Y'nin sanal kullanıcı
+  başarısı T'ninkinden yüksekse ve koşul tutuyorsa Y ana sistem olur; eşitlikte ya da koşul tutmazsa T kalır.
+  Fark anlamlı değilse (McNemar, sanal kullanıcı başarısı üzerinde) raporda "eğilim" olarak yazılır; seçim yine bu
+  kuralla yapılır. Y devam kuralını geçemediyse ana sistem seçimine girmez (T kalır).
