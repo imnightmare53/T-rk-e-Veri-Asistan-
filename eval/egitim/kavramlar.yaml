@@ -136,7 +136,7 @@ tarim:
       aralik: [5, 400]
       ondalik: 1
       ad: {tr: Ekili Alan (Dönüm), en: [Planted Area, Sown Area, Cultivated Area], kisa: [pl_area, sown_ar, cult_area], ascii: ekili_alan_donum}
-      ifade: [{yalin: ekili alan, iyelik: ekili alan, belirtme: ekili alanı, ilgi: ekili alanın, sifat_tamlamasi: true},
+      ifade: [{yalin: ekili alan, iyelik: ekili alanı, belirtme: ekili alanı, ilgi: ekili alanın, sifat_tamlamasi: true},
               {yalin: ekim alanı, iyelik: ekim alanı, belirtme: ekim alanını, ilgi: ekim alanının}]
     uretim:
       rol: olcu
@@ -422,7 +422,7 @@ fabrika:
       ondalik: 0
       ad: {tr: Üretilen Adet, en: [Units Produced, Output Units, Quantity Produced], kisa: [units, out_qty, qty_prd], ascii: uretilen_adet}
       ifade: [{yalin: üretim adedi, iyelik: üretim adedi, belirtme: üretim adedini, ilgi: üretim adedinin},
-              {yalin: üretilen adet, iyelik: üretilen adet, belirtme: üretilen adedi, ilgi: üretilen adedin, sifat_tamlamasi: true}]
+              {yalin: üretilen adet, iyelik: üretilen adedi, belirtme: üretilen adedi, ilgi: üretilen adedin, sifat_tamlamasi: true}]
     hatali:
       rol: olcu
       yogun: false
@@ -469,7 +469,7 @@ banka_kredi:
     - {yalin: kredi notu, iyelik: kredi notu, belirtme: kredi notunu, ilgi: kredi notunun}
     - {yalin: kefil sayısı, iyelik: kefil sayısı, belirtme: kefil sayısını, ilgi: kefil sayısının}
     - {yalin: teminat değeri, iyelik: teminat değeri, belirtme: teminat değerini, ilgi: teminat değerinin}
-    - {yalin: mevcut borç, iyelik: mevcut borcu, belirtme: mevcut borcunu, ilgi: mevcut borcunun}
+    - {yalin: mevcut borç, iyelik: mevcut borcu, belirtme: mevcut borcu, ilgi: mevcut borcun, sifat_tamlamasi: true}
   kavramlar:
     basvuru_no: {rol: kimlik, ad: {tr: Başvuru No, en: [Application ID, Application No, Ref Code], kisa: [app_id, app_no, ref_no], ascii: basvuru_no}}
     basvuru_tarihi: {rol: tarih, ad: {tr: Başvuru Tarihi, en: [Application Date, Applied On, Submission Date], kisa: [app_dt, appl_date, sub_dt], ascii: basvuru_tarihi}}
@@ -499,7 +499,7 @@ banka_kredi:
       ad: {tr: Talep Edilen Tutar, en: [Requested Amount, Loan Amount, Amount Requested], kisa: [req_amt, ln_amt, amt_req], ascii: talep_tutari}
       fiil: {cok: en yüksek tutarlı, az: en düşük tutarlı}
       ifade: [{yalin: kredi tutarı, iyelik: kredi tutarı, belirtme: kredi tutarını, ilgi: kredi tutarının},
-              {yalin: talep edilen tutar, iyelik: talep edilen tutar, belirtme: talep edilen tutarı,
+              {yalin: talep edilen tutar, iyelik: talep edilen tutarı, belirtme: talep edilen tutarı,
                ilgi: talep edilen tutarın, sifat_tamlamasi: true}]
     vade:
       rol: olcu
@@ -514,7 +514,7 @@ banka_kredi:
       aralik: [17000, 200000]
       ondalik: 0
       ad: {tr: Aylık Gelir, en: [Monthly Income, Income, Net Income], kisa: [mnth_inc, inc, net_inc], ascii: aylik_gelir}
-      ifade: [{yalin: aylık gelir, iyelik: aylık geliri, belirtme: aylık gelirini, ilgi: aylık gelirinin},
+      ifade: [{yalin: aylık gelir, iyelik: aylık geliri, belirtme: aylık geliri, ilgi: aylık gelirin, sifat_tamlamasi: true},
               {yalin: gelir, iyelik: geliri, belirtme: gelirini, ilgi: gelirinin}]
     faiz:
       rol: olcu
@@ -547,8 +547,8 @@ otel_kat_hizmetleri:
     - {yalin: elektrik tüketimi, iyelik: elektrik tüketimi, belirtme: elektrik tüketimini, ilgi: elektrik tüketiminin}
     - {yalin: şikayet sayısı, iyelik: şikayet sayısı, belirtme: şikayet sayısını, ilgi: şikayet sayısının}
   kavramlar:
-    kayit_no: {rol: kimlik, ad: {tr: Kayıt No, en: [Task ID, Record No, Job Code], kisa: [tsk_id, rec_no, job_no], ascii: kayit_no}}
-    temizlik_tarihi: {rol: tarih, ad: {tr: Temizlik Tarihi, en: [Cleaning Date, Service Date, Date Cleaned], kisa: [cln_dt, svc_dt, dt_cln], ascii: temizlik_tarihi}}
+    oda_no: {rol: kimlik, ad: {tr: Oda No, en: [Room ID, Room No, Room Code], kisa: [rm_id, rm_no, rm_code], ascii: oda_no}}
+    son_temizlik: {rol: tarih, ad: {tr: Son Temizlik Tarihi, en: [Last Cleaned, Last Cleaning Date, Last Service Date], kisa: [lst_cln_dt, last_cln, lst_svc_dt], ascii: son_temizlik_tarihi}}
     otel:
       rol: kategori
       ad: {tr: Otel, en: [Hotel, Property, Hotel Name], kisa: [htl, prop, htl_nm], ascii: otel}
@@ -573,7 +573,7 @@ otel_kat_hizmetleri:
       aralik: [10, 90]
       ondalik: 0
       ad: {tr: Temizlik Süresi (dk), en: [Cleaning Time (min), Duration (min), Minutes Spent], kisa: [cln_min, dur, min_spent], ascii: temizlik_suresi_dk}
-      fiil: {cok: en uzun süren, az: en kısa süren}
+      fiil: {cok: temizliği en uzun süren, az: temizliği en kısa süren}
       ifade: [{yalin: temizlik süresi, iyelik: temizlik süresi, belirtme: temizlik süresini, ilgi: temizlik süresinin}]
     havlu:
       rol: olcu
@@ -659,15 +659,15 @@ yazilim_gorev:
       aralik: [1, 80]
       ondalik: 0
       ad: {tr: Tahmini Süre (saat), en: [Estimate (h), Estimated Hours, Planned Hours], kisa: [est_h, est_hrs, pln_h], ascii: tahmini_sure_saat}
-      ifade: [{yalin: tahmini süre, iyelik: tahmini süre, belirtme: tahmini süreyi, ilgi: tahmini sürenin, sifat_tamlamasi: true}]
+      ifade: [{yalin: tahmini süre, iyelik: tahmini süresi, belirtme: tahmini süreyi, ilgi: tahmini sürenin, sifat_tamlamasi: true}]
     harcanan:
       rol: olcu
       yogun: false
       aralik: [1, 120]
       ondalik: 0
       ad: {tr: Harcanan Süre (saat), en: [Time Spent (h), Actual Hours, Logged Hours], kisa: [spent_h, act_h, log_h], ascii: harcanan_sure_saat}
-      ifade: [{yalin: harcanan süre, iyelik: harcanan süre, belirtme: harcanan süreyi, ilgi: harcanan sürenin, sifat_tamlamasi: true},
-              {yalin: harcanan zaman, iyelik: harcanan zaman, belirtme: harcanan zamanı, ilgi: harcanan zamanın, sifat_tamlamasi: true}]
+      ifade: [{yalin: harcanan süre, iyelik: harcanan süresi, belirtme: harcanan süreyi, ilgi: harcanan sürenin, sifat_tamlamasi: true},
+              {yalin: harcanan zaman, iyelik: harcanan zamanı, belirtme: harcanan zamanı, ilgi: harcanan zamanın, sifat_tamlamasi: true}]
     yorum:
       rol: olcu
       yogun: false
@@ -706,7 +706,7 @@ depo_stok:
       ad: {tr: Kategori, en: [Category, Product Category, Item Category], kisa: [cat, prd_cat, itm_cat], ascii: kategori}
       ifade: [{yalin: kategori, gore: kategoriye göre, cogul_ilgi: kategorilerin}]
       degerler: [[Hırdavat, Hardware, hırdavat, isim], [Temizlik, Cleaning, temizlik, isim], [Kırtasiye, Stationery, kırtasiye, isim],
-                 [Elektronik, Electronics, elektronik, isim]]
+                 [Elektronik, Electronics, elektronik, sifat]]
     depo:
       rol: kategori
       ad: {tr: Depo, en: [Warehouse, Depot, Storage Site], kisa: [wh, dpt, site], ascii: depo}
@@ -795,7 +795,7 @@ otopark:
       ad: {tr: Ödeme Yöntemi, en: [Payment, Payment Method, Pay Type], kisa: [pay_mtd, pmt, pay_tp], ascii: odeme_yontemi}
       ifade: [{yalin: ödeme yöntemi, gore: ödeme yöntemine göre, cogul_ilgi: ödeme yöntemlerinin}]
       degerler: [[Nakit, Cash, nakit ödenen, sifat], [Kart, Card, kartla ödenen, sifat],
-                 [Abonelik, Subscription, aboneli, sifat]]
+                 [Abonelik, Subscription, abonelikle ödenen, sifat]]
     sure:
       rol: olcu
       yogun: false
@@ -812,7 +812,7 @@ otopark:
       ondalik: 2
       ad: {tr: Ücret (TL), en: [Fee (TRY), Parking Fee, Amount Paid], kisa: [fee, prk_fee, paid], ascii: ucret_tl}
       ifade: [{yalin: park ücreti, iyelik: park ücreti, belirtme: park ücretini, ilgi: park ücretinin},
-              {yalin: ödenen ücret, iyelik: ödenen ücret, belirtme: ödenen ücreti, ilgi: ödenen ücretin, sifat_tamlamasi: true}]
+              {yalin: ödenen ücret, iyelik: ödenen ücreti, belirtme: ödenen ücreti, ilgi: ödenen ücretin, sifat_tamlamasi: true}]
     doluluk:
       rol: olcu
       yogun: true
@@ -1023,7 +1023,7 @@ insaat_projesi:
       ondalik: 1
       ad: {tr: Gerçekleşen Maliyet (Milyon TL), en: [Actual Cost (M TRY), Actual Cost, Cost to Date], kisa: [act_cost, cost, ctd], ascii: gerceklesen_maliyet}
       ifade: [{yalin: maliyet, iyelik: maliyeti, belirtme: maliyetini, ilgi: maliyetinin},
-              {yalin: gerçekleşen maliyet, iyelik: gerçekleşen maliyet, belirtme: gerçekleşen maliyeti,
+              {yalin: gerçekleşen maliyet, iyelik: gerçekleşen maliyeti, belirtme: gerçekleşen maliyeti,
                ilgi: gerçekleşen maliyetin, sifat_tamlamasi: true}]
     gecikme:
       rol: olcu

@@ -4,24 +4,28 @@ Kaynak: `eval/egitim/kavramlar.yaml` (bu dosya ondan üretilir: `python -m eval.
 
 ## 1. Sıfat tamlaması olarak işaretlenenler (iyelik eki almaz)
 
-Kural (kullanıcı, 2026-12-10): başında -an/-en ile biten kelime olan adlar iyelik eki almaz. "tahmini" ve "ekili" aynı yapıda olduğu için işaretlendi ("ekili alan": kullanıcı onayı 2026-12-10). Kalıplar bu ifadeleri birimin ilgi hâline bağlamaz, bulunma hâli kullanır: "görevlerin ortalama harcanan süresi" yerine "görevlerde ortalama harcanan süre".
+Kural (kullanıcı, 2026-12-10): başta sıfat olan adlar (-an/-en sıfat-fiil, "tahmini", "ekili", "aylık", "mevcut") TEK BAŞINA iyelik eki almaz: "ortalama harcanan süre", "harcanan sürenin medyanı", "harcanan süreyi karşılaştır". Satırın özelliğini anlatan "… olan" kalıbında iyelik ekli biçim kullanılır: "harcanan süresi 5 üzerinde olan görevler", "ekili alanı en büyük olan tarla". Kalıplar bu ifadeleri birimin ilgi hâline bağlamaz, bulunma hâli kullanır: "görevlerde ortalama harcanan süre".
 
-- [ ] tarim `ekili_alan`: yalın **ekili alan**, iyelik **ekili alan**, belirtme **ekili alanı**, ilgi **ekili alanın**
-    - örnek: "tarlalarda ortalama ekili alan", "tarlalarda ekili alanın medyanı", "ekili alan 5 üzerinde olan tarlalar", "ekili alanı karşılaştır"
-- [ ] fabrika `adet`: yalın **üretilen adet**, iyelik **üretilen adet**, belirtme **üretilen adedi**, ilgi **üretilen adedin**
-    - örnek: "partilerde ortalama üretilen adet", "partilerde üretilen adedin medyanı", "üretilen adet 5 üzerinde olan partiler", "üretilen adedi karşılaştır"
-- [ ] banka_kredi `tutar`: yalın **talep edilen tutar**, iyelik **talep edilen tutar**, belirtme **talep edilen tutarı**, ilgi **talep edilen tutarın**
-    - örnek: "başvurularda ortalama talep edilen tutar", "başvurularda talep edilen tutarın medyanı", "talep edilen tutar 5 üzerinde olan başvurular", "talep edilen tutarı karşılaştır"
-- [ ] yazilim_gorev `tahmini`: yalın **tahmini süre**, iyelik **tahmini süre**, belirtme **tahmini süreyi**, ilgi **tahmini sürenin**
-    - örnek: "görevlerde ortalama tahmini süre", "görevlerde tahmini sürenin medyanı", "tahmini süre 5 üzerinde olan görevler", "tahmini süreyi karşılaştır"
-- [ ] yazilim_gorev `harcanan`: yalın **harcanan süre**, iyelik **harcanan süre**, belirtme **harcanan süreyi**, ilgi **harcanan sürenin**
-    - örnek: "görevlerde ortalama harcanan süre", "görevlerde harcanan sürenin medyanı", "harcanan süre 5 üzerinde olan görevler", "harcanan süreyi karşılaştır"
-- [ ] yazilim_gorev `harcanan`: yalın **harcanan zaman**, iyelik **harcanan zaman**, belirtme **harcanan zamanı**, ilgi **harcanan zamanın**
-    - örnek: "görevlerde ortalama harcanan zaman", "görevlerde harcanan zamanın medyanı", "harcanan zaman 5 üzerinde olan görevler", "harcanan zamanı karşılaştır"
-- [ ] otopark `ucret`: yalın **ödenen ücret**, iyelik **ödenen ücret**, belirtme **ödenen ücreti**, ilgi **ödenen ücretin**
-    - örnek: "girişlerde ortalama ödenen ücret", "girişlerde ödenen ücretin medyanı", "ödenen ücret 5 üzerinde olan girişler", "ödenen ücreti karşılaştır"
-- [ ] insaat_projesi `maliyet`: yalın **gerçekleşen maliyet**, iyelik **gerçekleşen maliyet**, belirtme **gerçekleşen maliyeti**, ilgi **gerçekleşen maliyetin**
-    - örnek: "projelerde ortalama gerçekleşen maliyet", "projelerde gerçekleşen maliyetin medyanı", "gerçekleşen maliyet 5 üzerinde olan projeler", "gerçekleşen maliyeti karşılaştır"
+- [ ] tarim `ekili_alan`: yalın **ekili alan**, iyelik (… olan) **ekili alanı**, belirtme **ekili alanı**, ilgi **ekili alanın**
+    - örnek: "tarlalarda ortalama ekili alan", "tarlalarda ekili alanın medyanı", "ekili alanı 5 üzerinde olan tarlalar", "ekili alanı karşılaştır"
+- [ ] fabrika `adet`: yalın **üretilen adet**, iyelik (… olan) **üretilen adedi**, belirtme **üretilen adedi**, ilgi **üretilen adedin**
+    - örnek: "partilerde ortalama üretilen adet", "partilerde üretilen adedin medyanı", "üretilen adedi 5 üzerinde olan partiler", "üretilen adedi karşılaştır"
+- [ ] banka_kredi `tutar`: yalın **talep edilen tutar**, iyelik (… olan) **talep edilen tutarı**, belirtme **talep edilen tutarı**, ilgi **talep edilen tutarın**
+    - örnek: "başvurularda ortalama talep edilen tutar", "başvurularda talep edilen tutarın medyanı", "talep edilen tutarı 5 üzerinde olan başvurular", "talep edilen tutarı karşılaştır"
+- [ ] banka_kredi `gelir`: yalın **aylık gelir**, iyelik (… olan) **aylık geliri**, belirtme **aylık geliri**, ilgi **aylık gelirin**
+    - örnek: "başvurularda ortalama aylık gelir", "başvurularda aylık gelirin medyanı", "aylık geliri 5 üzerinde olan başvurular", "aylık geliri karşılaştır"
+- [ ] banka_kredi `yok`: yalın **mevcut borç**, iyelik (… olan) **mevcut borcu**, belirtme **mevcut borcu**, ilgi **mevcut borcun**
+    - örnek: "başvurularda ortalama mevcut borç", "başvurularda mevcut borcun medyanı", "mevcut borcu 5 üzerinde olan başvurular", "mevcut borcu karşılaştır"
+- [ ] yazilim_gorev `tahmini`: yalın **tahmini süre**, iyelik (… olan) **tahmini süresi**, belirtme **tahmini süreyi**, ilgi **tahmini sürenin**
+    - örnek: "görevlerde ortalama tahmini süre", "görevlerde tahmini sürenin medyanı", "tahmini süresi 5 üzerinde olan görevler", "tahmini süreyi karşılaştır"
+- [ ] yazilim_gorev `harcanan`: yalın **harcanan süre**, iyelik (… olan) **harcanan süresi**, belirtme **harcanan süreyi**, ilgi **harcanan sürenin**
+    - örnek: "görevlerde ortalama harcanan süre", "görevlerde harcanan sürenin medyanı", "harcanan süresi 5 üzerinde olan görevler", "harcanan süreyi karşılaştır"
+- [ ] yazilim_gorev `harcanan`: yalın **harcanan zaman**, iyelik (… olan) **harcanan zamanı**, belirtme **harcanan zamanı**, ilgi **harcanan zamanın**
+    - örnek: "görevlerde ortalama harcanan zaman", "görevlerde harcanan zamanın medyanı", "harcanan zamanı 5 üzerinde olan görevler", "harcanan zamanı karşılaştır"
+- [ ] otopark `ucret`: yalın **ödenen ücret**, iyelik (… olan) **ödenen ücreti**, belirtme **ödenen ücreti**, ilgi **ödenen ücretin**
+    - örnek: "girişlerde ortalama ödenen ücret", "girişlerde ödenen ücretin medyanı", "ödenen ücreti 5 üzerinde olan girişler", "ödenen ücreti karşılaştır"
+- [ ] insaat_projesi `maliyet`: yalın **gerçekleşen maliyet**, iyelik (… olan) **gerçekleşen maliyeti**, belirtme **gerçekleşen maliyeti**, ilgi **gerçekleşen maliyetin**
+    - örnek: "projelerde ortalama gerçekleşen maliyet", "projelerde gerçekleşen maliyetin medyanı", "gerçekleşen maliyeti 5 üzerinde olan projeler", "gerçekleşen maliyeti karşılaştır"
 
 İşaretlenmeyen (kullanıcı kararı 2026-12-10): banka_kredi `yas` "başvuran yaşı" isim tamlamasıdır (başvuran yaşının, ortalama başvuran yaşı); sütun adlarındaki "Bulunan Hata", "Tahmini Arı Sayısı" komutta kullanılmaz.
 
@@ -77,7 +81,7 @@ Biçimlerin kalıplarda kullanımı:
     - yalin: **kargo ücreti**, iyelik: **kargo ücreti**, belirtme: **kargo ücretini**, ilgi: **kargo ücretinin**
       - örnek: "gönderilerin ortalama kargo ücreti", "gönderilerin kargo ücretinin medyanı", "kargo ücreti 5 üzerinde olan gönderiler", "kargo ücretini karşılaştır"
     - yalin: **gönderim bedeli**, iyelik: **gönderim bedeli**, belirtme: **gönderim bedelini**, ilgi: **gönderim bedelinin**
-      - örnek: "gönderilerin ortalama gönderim bedeli", "gönderilerin gönderim bedelinin medyanı", "gönderim bedeli 5 üzerinde olan gönderiler", "gönderim bedelini karşılaştır"
+      - örnek: "ortalama gönderim bedeli", "gönderim bedelinin medyanı", "gönderim bedeli 5 üzerinde olan gönderiler", "gönderim bedelini karşılaştır"
 - [ ] `mesafe` (olcu): Mesafe (km) / Distance (km), Route Length (km), Km Traveled / dist_km, rt_km, dst / mesafe_km
     - fiil: **en uzağa giden** 3 gönderi / **en yakına giden** gönderi
     - yalin: **mesafe**, iyelik: **mesafesi**, belirtme: **mesafesini**, ilgi: **mesafesinin**
@@ -116,8 +120,8 @@ Biçimlerin kalıplarda kullanımı:
     - değer Şanlıurfa / Sanliurfa: ifade **Şanlıurfa'daki** (sifat) → "Şanlıurfa'daki tarlaların …", "Şanlıurfa'daki tarlalarda …"
     - değer Edirne / Edirne: ifade **Edirne'deki** (sifat) → "Edirne'deki tarlaların …", "Edirne'deki tarlalarda …"
 - [ ] `ekili_alan` (olcu): Ekili Alan (Dönüm) / Planted Area, Sown Area, Cultivated Area / pl_area, sown_ar, cult_area / ekili_alan_donum
-    - yalin: **ekili alan**, iyelik: **ekili alan**, belirtme: **ekili alanı**, ilgi: **ekili alanın** (sıfat tamlaması)
-      - örnek: "tarlalarda ortalama ekili alan", "tarlalarda ekili alanın medyanı", "ekili alan 5 üzerinde olan tarlalar", "ekili alanı karşılaştır"
+    - yalin: **ekili alan**, iyelik: **ekili alanı**, belirtme: **ekili alanı**, ilgi: **ekili alanın** (sıfat tamlaması)
+      - örnek: "tarlalarda ortalama ekili alan", "tarlalarda ekili alanın medyanı", "ekili alanı 5 üzerinde olan tarlalar", "ekili alanı karşılaştır"
     - yalin: **ekim alanı**, iyelik: **ekim alanı**, belirtme: **ekim alanını**, ilgi: **ekim alanının**
       - örnek: "tarlaların ortalama ekim alanı", "tarlaların ekim alanının medyanı", "ekim alanı 5 üzerinde olan tarlalar", "ekim alanını karşılaştır"
 - [ ] `uretim` (olcu): Üretim (Ton) / Yield (t), Harvest (t), Production (tons) / yld_t, hrv_t, prod_t / uretim_ton
@@ -270,7 +274,7 @@ Biçimlerin kalıplarda kullanımı:
 - [ ] `tutar` (olcu): Sipariş Tutarı / Order Amount, Bill Total, Check Amount / ord_amt, bill, chk_amt / siparis_tutari
     - fiil: **en yüksek tutarlı** 3 sipariş / **en düşük tutarlı** sipariş
     - yalin: **sipariş tutarı**, iyelik: **sipariş tutarı**, belirtme: **sipariş tutarını**, ilgi: **sipariş tutarının**
-      - örnek: "siparişlerin ortalama sipariş tutarı", "siparişlerin sipariş tutarının medyanı", "sipariş tutarı 5 üzerinde olan siparişler", "sipariş tutarını karşılaştır"
+      - örnek: "ortalama sipariş tutarı", "sipariş tutarının medyanı", "sipariş tutarı 5 üzerinde olan siparişler", "sipariş tutarını karşılaştır"
     - yalin: **hesap tutarı**, iyelik: **hesap tutarı**, belirtme: **hesap tutarını**, ilgi: **hesap tutarının**
       - örnek: "siparişlerin ortalama hesap tutarı", "siparişlerin hesap tutarının medyanı", "hesap tutarı 5 üzerinde olan siparişler", "hesap tutarını karşılaştır"
 - [ ] `urun_adedi` (olcu): Ürün Adedi / Item Count, Items, Item Qty / itm_cnt, items, itm_qty / urun_adedi
@@ -321,8 +325,8 @@ Biçimlerin kalıplarda kullanımı:
 - [ ] `adet` (olcu): Üretilen Adet / Units Produced, Output Units, Quantity Produced / units, out_qty, qty_prd / uretilen_adet
     - yalin: **üretim adedi**, iyelik: **üretim adedi**, belirtme: **üretim adedini**, ilgi: **üretim adedinin**
       - örnek: "partilerin ortalama üretim adedi", "partilerin üretim adedinin medyanı", "üretim adedi 5 üzerinde olan partiler", "üretim adedini karşılaştır"
-    - yalin: **üretilen adet**, iyelik: **üretilen adet**, belirtme: **üretilen adedi**, ilgi: **üretilen adedin** (sıfat tamlaması)
-      - örnek: "partilerde ortalama üretilen adet", "partilerde üretilen adedin medyanı", "üretilen adet 5 üzerinde olan partiler", "üretilen adedi karşılaştır"
+    - yalin: **üretilen adet**, iyelik: **üretilen adedi**, belirtme: **üretilen adedi**, ilgi: **üretilen adedin** (sıfat tamlaması)
+      - örnek: "partilerde ortalama üretilen adet", "partilerde üretilen adedin medyanı", "üretilen adedi 5 üzerinde olan partiler", "üretilen adedi karşılaştır"
 - [ ] `hatali` (olcu): Hatalı Adet / Defective Units, Defects, Scrap Units / dfct, dfcts, scrap / hatali_adet
     - fiil: **en çok hatalı ürün çıkan** 3 parti / **en az hatalı ürün çıkan** parti
     - yalin: **hatalı ürün sayısı**, iyelik: **hatalı ürün sayısı**, belirtme: **hatalı ürün sayısını**, ilgi: **hatalı ürün sayısının**
@@ -373,14 +377,14 @@ Biçimlerin kalıplarda kullanımı:
     - fiil: **en yüksek tutarlı** 3 başvuru / **en düşük tutarlı** başvuru
     - yalin: **kredi tutarı**, iyelik: **kredi tutarı**, belirtme: **kredi tutarını**, ilgi: **kredi tutarının**
       - örnek: "başvuruların ortalama kredi tutarı", "başvuruların kredi tutarının medyanı", "kredi tutarı 5 üzerinde olan başvurular", "kredi tutarını karşılaştır"
-    - yalin: **talep edilen tutar**, iyelik: **talep edilen tutar**, belirtme: **talep edilen tutarı**, ilgi: **talep edilen tutarın** (sıfat tamlaması)
-      - örnek: "başvurularda ortalama talep edilen tutar", "başvurularda talep edilen tutarın medyanı", "talep edilen tutar 5 üzerinde olan başvurular", "talep edilen tutarı karşılaştır"
+    - yalin: **talep edilen tutar**, iyelik: **talep edilen tutarı**, belirtme: **talep edilen tutarı**, ilgi: **talep edilen tutarın** (sıfat tamlaması)
+      - örnek: "başvurularda ortalama talep edilen tutar", "başvurularda talep edilen tutarın medyanı", "talep edilen tutarı 5 üzerinde olan başvurular", "talep edilen tutarı karşılaştır"
 - [ ] `vade` (olcu): Vade (Ay) / Term (Months), Loan Term, Tenor (months) / trm_m, ln_trm, tenor / vade_ay
     - yalin: **vade**, iyelik: **vadesi**, belirtme: **vadesini**, ilgi: **vadesinin**
       - örnek: "başvuruların ortalama vadesi", "başvuruların vadesinin medyanı", "vadesi 5 üzerinde olan başvurular", "vadesini karşılaştır"
 - [ ] `gelir` (olcu): Aylık Gelir / Monthly Income, Income, Net Income / mnth_inc, inc, net_inc / aylik_gelir
-    - yalin: **aylık gelir**, iyelik: **aylık geliri**, belirtme: **aylık gelirini**, ilgi: **aylık gelirinin**
-      - örnek: "başvuruların ortalama aylık geliri", "başvuruların aylık gelirinin medyanı", "aylık geliri 5 üzerinde olan başvurular", "aylık gelirini karşılaştır"
+    - yalin: **aylık gelir**, iyelik: **aylık geliri**, belirtme: **aylık geliri**, ilgi: **aylık gelirin** (sıfat tamlaması)
+      - örnek: "başvurularda ortalama aylık gelir", "başvurularda aylık gelirin medyanı", "aylık geliri 5 üzerinde olan başvurular", "aylık geliri karşılaştır"
     - yalin: **gelir**, iyelik: **geliri**, belirtme: **gelirini**, ilgi: **gelirinin**
       - örnek: "başvuruların ortalama geliri", "başvuruların gelirinin medyanı", "geliri 5 üzerinde olan başvurular", "gelirini karşılaştır"
 - [ ] `faiz` (olcu): Faiz Oranı (%) / Interest Rate (%), Rate, APR (%) / int_rt, rate, apr / faiz_orani
@@ -388,7 +392,7 @@ Biçimlerin kalıplarda kullanımı:
       - örnek: "başvuruların ortalama faiz oranı", "başvuruların faiz oranının medyanı", "faiz oranı 5 üzerinde olan başvurular", "faiz oranını karşılaştır"
 - [ ] `yas` (olcu): Başvuran Yaşı / Applicant Age, Age, Customer Age / app_age, age, cst_age / basvuran_yasi
     - yalin: **başvuran yaşı**, iyelik: **başvuran yaşı**, belirtme: **başvuran yaşını**, ilgi: **başvuran yaşının**
-      - örnek: "başvuruların ortalama başvuran yaşı", "başvuruların başvuran yaşının medyanı", "başvuran yaşı 5 üzerinde olan başvurular", "başvuran yaşını karşılaştır"
+      - örnek: "ortalama başvuran yaşı", "başvuran yaşının medyanı", "başvuran yaşı 5 üzerinde olan başvurular", "başvuran yaşını karşılaştır"
     - yalin: **yaş**, iyelik: **yaşı**, belirtme: **yaşını**, ilgi: **yaşının**
       - örnek: "başvuruların ortalama yaşı", "başvuruların yaşının medyanı", "yaşı 5 üzerinde olan başvurular", "yaşını karşılaştır"
 - [ ] `risk` (olcek): Risk Seviyesi / Risk Level, Risk Score, Risk Grade / rsk_lvl, rsk_scr, rsk_grd / risk_seviyesi
@@ -397,13 +401,13 @@ Biçimlerin kalıplarda kullanımı:
 - [ ] yok: yalin: **kredi notu**, iyelik: **kredi notu**, belirtme: **kredi notunu**, ilgi: **kredi notunun**
 - [ ] yok: yalin: **kefil sayısı**, iyelik: **kefil sayısı**, belirtme: **kefil sayısını**, ilgi: **kefil sayısının**
 - [ ] yok: yalin: **teminat değeri**, iyelik: **teminat değeri**, belirtme: **teminat değerini**, ilgi: **teminat değerinin**
-- [ ] yok: yalin: **mevcut borç**, iyelik: **mevcut borcu**, belirtme: **mevcut borcunu**, ilgi: **mevcut borcunun**
+- [ ] yok: yalin: **mevcut borç**, iyelik: **mevcut borcu**, belirtme: **mevcut borcu**, ilgi: **mevcut borcun** (sıfat tamlaması)
 
 ### otel_kat_hizmetleri
 
 - [ ] birim: tekil: **oda**, tekil_ilgi: **odanın**, tekil_yonelme: **odaya**, cogul: **odalar**, cogul_ilgi: **odaların**, cogul_belirtme: **odaları**, cogul_iyelik_ilgi: **odalarının**, cogul_iyelik_belirtme: **odalarını**; bulunma: **odalarda**, iyelikli bulunma: **odalarında**
-- [ ] `kayit_no` (kimlik): Kayıt No / Task ID, Record No, Job Code / tsk_id, rec_no, job_no / kayit_no
-- [ ] `temizlik_tarihi` (tarih): Temizlik Tarihi / Cleaning Date, Service Date, Date Cleaned / cln_dt, svc_dt, dt_cln / temizlik_tarihi
+- [ ] `oda_no` (kimlik): Oda No / Room ID, Room No, Room Code / rm_id, rm_no, rm_code / oda_no
+- [ ] `son_temizlik` (tarih): Son Temizlik Tarihi / Last Cleaned, Last Cleaning Date, Last Service Date / lst_cln_dt, last_cln, lst_svc_dt / son_temizlik_tarihi
 - [ ] `otel` (kategori): Otel / Hotel, Property, Hotel Name / htl, prop, htl_nm / otel
     - yalin: **otel**, gore: **otellere göre**, cogul_ilgi: **otellerin**
       - örnek: "otellere göre ortalama …", "otellerin dağılımı"
@@ -424,7 +428,7 @@ Biçimlerin kalıplarda kullanımı:
     - değer Çıkış / Checkout: ifade **çıkış temizliği yapılan** (sifat) → "çıkış temizliği yapılan odaların …", "çıkış temizliği yapılan odalarda …"
     - değer Derin / Deep: ifade **derin temizlik yapılan** (sifat) → "derin temizlik yapılan odaların …", "derin temizlik yapılan odalarda …"
 - [ ] `sure` (olcu): Temizlik Süresi (dk) / Cleaning Time (min), Duration (min), Minutes Spent / cln_min, dur, min_spent / temizlik_suresi_dk
-    - fiil: **en uzun süren** 3 oda / **en kısa süren** oda
+    - fiil: **temizliği en uzun süren** 3 oda / **temizliği en kısa süren** oda
     - yalin: **temizlik süresi**, iyelik: **temizlik süresi**, belirtme: **temizlik süresini**, ilgi: **temizlik süresinin**
       - örnek: "odaların ortalama temizlik süresi", "odaların temizlik süresinin medyanı", "temizlik süresi 5 üzerinde olan odalar", "temizlik süresini karşılaştır"
 - [ ] `havlu` (olcu): Havlu Sayısı / Towels, Towels Changed, Towel Count / twl, twl_chg, twl_cnt / havlu_sayisi
@@ -478,13 +482,13 @@ Biçimlerin kalıplarda kullanımı:
     - değer Devam Ediyor / In Progress: ifade **devam eden** (sifat) → "devam eden görevlerin …", "devam eden görevlerde …"
     - değer Kapandı / Closed: ifade **kapanan** (sifat) → "kapanan görevlerin …", "kapanan görevlerde …"
 - [ ] `tahmini` (olcu): Tahmini Süre (saat) / Estimate (h), Estimated Hours, Planned Hours / est_h, est_hrs, pln_h / tahmini_sure_saat
-    - yalin: **tahmini süre**, iyelik: **tahmini süre**, belirtme: **tahmini süreyi**, ilgi: **tahmini sürenin** (sıfat tamlaması)
-      - örnek: "görevlerde ortalama tahmini süre", "görevlerde tahmini sürenin medyanı", "tahmini süre 5 üzerinde olan görevler", "tahmini süreyi karşılaştır"
+    - yalin: **tahmini süre**, iyelik: **tahmini süresi**, belirtme: **tahmini süreyi**, ilgi: **tahmini sürenin** (sıfat tamlaması)
+      - örnek: "görevlerde ortalama tahmini süre", "görevlerde tahmini sürenin medyanı", "tahmini süresi 5 üzerinde olan görevler", "tahmini süreyi karşılaştır"
 - [ ] `harcanan` (olcu): Harcanan Süre (saat) / Time Spent (h), Actual Hours, Logged Hours / spent_h, act_h, log_h / harcanan_sure_saat
-    - yalin: **harcanan süre**, iyelik: **harcanan süre**, belirtme: **harcanan süreyi**, ilgi: **harcanan sürenin** (sıfat tamlaması)
-      - örnek: "görevlerde ortalama harcanan süre", "görevlerde harcanan sürenin medyanı", "harcanan süre 5 üzerinde olan görevler", "harcanan süreyi karşılaştır"
-    - yalin: **harcanan zaman**, iyelik: **harcanan zaman**, belirtme: **harcanan zamanı**, ilgi: **harcanan zamanın** (sıfat tamlaması)
-      - örnek: "görevlerde ortalama harcanan zaman", "görevlerde harcanan zamanın medyanı", "harcanan zaman 5 üzerinde olan görevler", "harcanan zamanı karşılaştır"
+    - yalin: **harcanan süre**, iyelik: **harcanan süresi**, belirtme: **harcanan süreyi**, ilgi: **harcanan sürenin** (sıfat tamlaması)
+      - örnek: "görevlerde ortalama harcanan süre", "görevlerde harcanan sürenin medyanı", "harcanan süresi 5 üzerinde olan görevler", "harcanan süreyi karşılaştır"
+    - yalin: **harcanan zaman**, iyelik: **harcanan zamanı**, belirtme: **harcanan zamanı**, ilgi: **harcanan zamanın** (sıfat tamlaması)
+      - örnek: "görevlerde ortalama harcanan zaman", "görevlerde harcanan zamanın medyanı", "harcanan zamanı 5 üzerinde olan görevler", "harcanan zamanı karşılaştır"
 - [ ] `yorum` (olcu): Yorum Sayısı / Comments, Comment Count, Replies / cmnts, cmt_cnt, rpl / yorum_sayisi
     - fiil: **en çok yorum alan** 3 görev / **en az yorum alan** görev
     - yalin: **yorum sayısı**, iyelik: **yorum sayısı**, belirtme: **yorum sayısını**, ilgi: **yorum sayısının**
@@ -511,7 +515,7 @@ Biçimlerin kalıplarda kullanımı:
     - değer Hırdavat / Hardware: ifade **hırdavat** (isim) → "hırdavat ürünlerinin …", "hırdavat ürünlerinde …"
     - değer Temizlik / Cleaning: ifade **temizlik** (isim) → "temizlik ürünlerinin …", "temizlik ürünlerinde …"
     - değer Kırtasiye / Stationery: ifade **kırtasiye** (isim) → "kırtasiye ürünlerinin …", "kırtasiye ürünlerinde …"
-    - değer Elektronik / Electronics: ifade **elektronik** (isim) → "elektronik ürünlerinin …", "elektronik ürünlerinde …"
+    - değer Elektronik / Electronics: ifade **elektronik** (sifat) → "elektronik ürünlerin …", "elektronik ürünlerde …"
 - [ ] `depo` (kategori): Depo / Warehouse, Depot, Storage Site / wh, dpt, site / depo
     - yalin: **depo**, gore: **depolara göre**, cogul_ilgi: **depoların**
       - örnek: "depolara göre ortalama …", "depoların dağılımı"
@@ -574,7 +578,7 @@ Biçimlerin kalıplarda kullanımı:
       - örnek: "ödeme yöntemine göre ortalama …", "ödeme yöntemlerinin dağılımı"
     - değer Nakit / Cash: ifade **nakit ödenen** (sifat) → "nakit ödenen girişlerin …", "nakit ödenen girişlerde …"
     - değer Kart / Card: ifade **kartla ödenen** (sifat) → "kartla ödenen girişlerin …", "kartla ödenen girişlerde …"
-    - değer Abonelik / Subscription: ifade **aboneli** (sifat) → "aboneli girişlerin …", "aboneli girişlerde …"
+    - değer Abonelik / Subscription: ifade **abonelikle ödenen** (sifat) → "abonelikle ödenen girişlerin …", "abonelikle ödenen girişlerde …"
 - [ ] `sure` (olcu): Park Süresi (dk) / Duration (min), Parking Time (min), Stay (min) / dur_min, prk_min, stay / park_suresi_dk
     - fiil: **en uzun kalan** 3 giriş / **en kısa kalan** giriş
     - yalin: **park süresi**, iyelik: **park süresi**, belirtme: **park süresini**, ilgi: **park süresinin**
@@ -584,8 +588,8 @@ Biçimlerin kalıplarda kullanımı:
 - [ ] `ucret` (olcu): Ücret (TL) / Fee (TRY), Parking Fee, Amount Paid / fee, prk_fee, paid / ucret_tl
     - yalin: **park ücreti**, iyelik: **park ücreti**, belirtme: **park ücretini**, ilgi: **park ücretinin**
       - örnek: "girişlerin ortalama park ücreti", "girişlerin park ücretinin medyanı", "park ücreti 5 üzerinde olan girişler", "park ücretini karşılaştır"
-    - yalin: **ödenen ücret**, iyelik: **ödenen ücret**, belirtme: **ödenen ücreti**, ilgi: **ödenen ücretin** (sıfat tamlaması)
-      - örnek: "girişlerde ortalama ödenen ücret", "girişlerde ödenen ücretin medyanı", "ödenen ücret 5 üzerinde olan girişler", "ödenen ücreti karşılaştır"
+    - yalin: **ödenen ücret**, iyelik: **ödenen ücreti**, belirtme: **ödenen ücreti**, ilgi: **ödenen ücretin** (sıfat tamlaması)
+      - örnek: "girişlerde ortalama ödenen ücret", "girişlerde ödenen ücretin medyanı", "ödenen ücreti 5 üzerinde olan girişler", "ödenen ücreti karşılaştır"
 - [ ] `doluluk` (olcu): Doluluk (%) / Occupancy (%), Occupancy Rate, Fill Rate (%) / occ_pct, occ_rt, fill / doluluk_orani
     - yalin: **doluluk oranı**, iyelik: **doluluk oranı**, belirtme: **doluluk oranını**, ilgi: **doluluk oranının**
       - örnek: "girişlerin ortalama doluluk oranı", "girişlerin doluluk oranının medyanı", "doluluk oranı 5 üzerinde olan girişler", "doluluk oranını karşılaştır"
@@ -633,7 +637,7 @@ Biçimlerin kalıplarda kullanımı:
 - [ ] `sure` (olcu): Sefer Süresi (saat) / Trip Hours, Hours at Sea, Trip Duration (h) / trp_h, sea_h, dur_h / sefer_suresi_saat
     - fiil: **en uzun süren** 3 sefer / **en kısa süren** sefer
     - yalin: **sefer süresi**, iyelik: **sefer süresi**, belirtme: **sefer süresini**, ilgi: **sefer süresinin**
-      - örnek: "seferlerin ortalama sefer süresi", "seferlerin sefer süresinin medyanı", "sefer süresi 5 üzerinde olan seferler", "sefer süresini karşılaştır"
+      - örnek: "ortalama sefer süresi", "sefer süresinin medyanı", "sefer süresi 5 üzerinde olan seferler", "sefer süresini karşılaştır"
 - [ ] `tayfa` (olcu): Tayfa Sayısı / Crew Size, Crew, Crew Count / crew, crw_cnt, crw / tayfa_sayisi
     - yalin: **tayfa sayısı**, iyelik: **tayfa sayısı**, belirtme: **tayfa sayısını**, ilgi: **tayfa sayısının**
       - örnek: "seferlerin ortalama tayfa sayısı", "seferlerin tayfa sayısının medyanı", "tayfa sayısı 5 üzerinde olan seferler", "tayfa sayısını karşılaştır"
@@ -688,7 +692,7 @@ Biçimlerin kalıplarda kullanımı:
       - örnek: "kovanların ortalama ilaç kullanımı", "kovanların ilaç kullanımının medyanı", "ilaç kullanımı 5 üzerinde olan kovanlar", "ilaç kullanımını karşılaştır"
 - [ ] `sicaklik` (olcu): Kovan Sıcaklığı / Hive Temp, Hive Temperature, Internal Temp / hv_tmp, hv_temp, int_tmp / kovan_sicakligi
     - yalin: **kovan sıcaklığı**, iyelik: **kovan sıcaklığı**, belirtme: **kovan sıcaklığını**, ilgi: **kovan sıcaklığının**
-      - örnek: "kovanların ortalama kovan sıcaklığı", "kovanların kovan sıcaklığının medyanı", "kovan sıcaklığı 5 üzerinde olan kovanlar", "kovan sıcaklığını karşılaştır"
+      - örnek: "ortalama kovan sıcaklığı", "kovan sıcaklığının medyanı", "kovan sıcaklığı 5 üzerinde olan kovanlar", "kovan sıcaklığını karşılaştır"
 - [ ] `koloni` (olcek): Koloni Gücü / Colony Strength, Colony Score, Strength / col_str, col_scr, strength / koloni_gucu
     - yalin: **koloni gücü**, iyelik: **koloni gücü**, belirtme: **koloni gücünü**, ilgi: **koloni gücünün**, gore: **koloni gücüne göre**
       - örnek: "kovanların ortalama koloni gücü", "kovanların koloni gücünün medyanı", "koloni gücü 5 üzerinde olan kovanlar", "koloni gücünü karşılaştır"
@@ -728,8 +732,8 @@ Biçimlerin kalıplarda kullanımı:
 - [ ] `maliyet` (olcu): Gerçekleşen Maliyet (Milyon TL) / Actual Cost (M TRY), Actual Cost, Cost to Date / act_cost, cost, ctd / gerceklesen_maliyet
     - yalin: **maliyet**, iyelik: **maliyeti**, belirtme: **maliyetini**, ilgi: **maliyetinin**
       - örnek: "projelerin ortalama maliyeti", "projelerin maliyetinin medyanı", "maliyeti 5 üzerinde olan projeler", "maliyetini karşılaştır"
-    - yalin: **gerçekleşen maliyet**, iyelik: **gerçekleşen maliyet**, belirtme: **gerçekleşen maliyeti**, ilgi: **gerçekleşen maliyetin** (sıfat tamlaması)
-      - örnek: "projelerde ortalama gerçekleşen maliyet", "projelerde gerçekleşen maliyetin medyanı", "gerçekleşen maliyet 5 üzerinde olan projeler", "gerçekleşen maliyeti karşılaştır"
+    - yalin: **gerçekleşen maliyet**, iyelik: **gerçekleşen maliyeti**, belirtme: **gerçekleşen maliyeti**, ilgi: **gerçekleşen maliyetin** (sıfat tamlaması)
+      - örnek: "projelerde ortalama gerçekleşen maliyet", "projelerde gerçekleşen maliyetin medyanı", "gerçekleşen maliyeti 5 üzerinde olan projeler", "gerçekleşen maliyeti karşılaştır"
 - [ ] `gecikme` (olcu): Gecikme (Gün) / Delay (days), Days Delayed, Schedule Slip / dly_d, dly, slip / gecikme_gun
     - fiil: **en çok geciken** 3 proje / **en az geciken** proje
     - yalin: **gecikme**, iyelik: **gecikmesi**, belirtme: **gecikmesini**, ilgi: **gecikmesinin**

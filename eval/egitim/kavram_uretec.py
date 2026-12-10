@@ -204,11 +204,25 @@ class Baglam:
 
     def ait(self, O: dict, ara: str = "", d=None, bicim: str = "iyelik") -> str:
         """Birime (ya da bir değerdeki birime) ait ölçü: 'gönderilerin ortalama ağırlığı', 'ekspres gönderilerin
-        ağırlığının'. Sıfat tamlaması ölçü iyelik eki almaz, birimin ilgi hâline bağlanmaz: 'görevlerde ortalama
-        harcanan süre' (kullanıcı kuralı 2026-12-10)."""
+        ağırlığının'. Kullanıcı kuralları (2026-12-10):
+        - Sıfat tamlaması ölçü tek başına iyelik eki almaz, birimin ilgi hâline bağlanmaz: 'görevlerde ortalama
+          harcanan süre', 'harcanan sürenin medyanı'. ('... olan' kalıbında iyelik ekli biçim doğrudan kullanılır:
+          'harcanan süresi 5 üzerinde olan görevler'.)
+        - Ölçü adı birimin adını içeriyorsa sahip eklenmez: 'seferlerin ortalama sefer süresi' değil 'ortalama sefer
+          süresi' (bir değer verilmişse sahip kalır: 'Sinop limanından çıkan seferlerin ortalama sefer süresi')."""
+        bicim_ = "yalin" if O.get("sifat_tamlamasi") and bicim == "iyelik" else bicim
+        if d is None and self.birim_adli(O):
+            return f"{ara}{O[bicim_]}"
         if O.get("sifat_tamlamasi"):
-            return f"{self.bulunma(d)} {ara}{O[bicim]}"
+            return f"{self.bulunma(d)} {ara}{O[bicim_]}"
         return f"{self.B['cogul_ilgi'] if d is None else self.deger_ilgi(d)} {ara}{O[bicim]}"
+
+    def birim_adli(self, O: dict) -> bool:
+        """'sefer süresi' (birim sefer), 'başvuran yaşı' (birim başvuru): ilk 5 harfi ortak bir kelime."""
+        from ortak.metin import ascii_katla
+        b = ascii_katla(self.B["tekil"].lower())
+        n = min(5, len(b))
+        return any(ascii_katla(w)[:n] == b[:n] and len(w) >= n for w in O["yalin"].lower().split())
 
     def deger_belirtme(self, d) -> str:
         return f"{d[2]} {self.B['cogul_iyelik_belirtme' if d[3] == 'isim' else 'cogul_belirtme']}"
@@ -894,16 +908,19 @@ def kontrol_listesi(sozluk: dict) -> str:
          "--kontrol-listesi eval/egitim/kavram_kontrol.md`). Yanlış bir biçimi YAML'da düzeltin; eğitimden önce "
          "veri yeniden üretilir.", "",
          "## 1. Sıfat tamlaması olarak işaretlenenler (iyelik eki almaz)", "",
-         "Kural (kullanıcı, 2026-12-10): başında -an/-en ile biten kelime olan adlar iyelik eki almaz. \"tahmini\" ve "
-         "\"ekili\" aynı yapıda olduğu için işaretlendi (\"ekili alan\": kullanıcı onayı 2026-12-10). Kalıplar bu ifadeleri birimin ilgi "
-         "hâline bağlamaz, bulunma hâli kullanır: \"görevlerin ortalama harcanan süresi\" yerine \"görevlerde "
-         "ortalama harcanan süre\".", ""]
+         "Kural (kullanıcı, 2026-12-10): başta sıfat olan adlar (-an/-en sıfat-fiil, \"tahmini\", \"ekili\", "
+         "\"aylık\", \"mevcut\") TEK BAŞINA iyelik eki almaz: \"ortalama harcanan süre\", \"harcanan sürenin "
+         "medyanı\", \"harcanan süreyi karşılaştır\". Satırın özelliğini anlatan \"… olan\" kalıbında iyelik ekli "
+         "biçim kullanılır: \"harcanan süresi 5 üzerinde olan görevler\", \"ekili alanı en büyük olan tarla\". "
+         "Kalıplar bu ifadeleri birimin ilgi hâline bağlamaz, bulunma hâli kullanır: \"görevlerde ortalama harcanan "
+         "süre\".", ""]
     for alan, a in sozluk.items():
         c = baglam(alan)
-        for k, kv in a["kavramlar"].items():
-            for f in kv.get("ifade", []):
+        ifadeler = [(k, f) for k, kv in a["kavramlar"].items() for f in kv.get("ifade", [])]
+        ifadeler += [("yok", f) for f in a.get("yok", [])]
+        for k, f in ifadeler:
                 if f.get("sifat_tamlamasi"):
-                    t.append(f"- [ ] {alan} `{k}`: yalın **{f['yalin']}**, iyelik **{f['iyelik']}**, belirtme "
+                    t.append(f"- [ ] {alan} `{k}`: yalın **{f['yalin']}**, iyelik (… olan) **{f['iyelik']}**, belirtme "
                              f"**{f['belirtme']}**, ilgi **{f['ilgi']}**")
                     t.append(f"    - örnek: {ornek_olcu(c, f)}")
     t += ["", "İşaretlenmeyen (kullanıcı kararı 2026-12-10): banka_kredi `yas` \"başvuran yaşı\" isim tamlamasıdır "
@@ -942,7 +959,8 @@ def kontrol_listesi(sozluk: dict) -> str:
                 t.append(f"    - değer {d[0]} / {d[1]}: ifade **{d[2]}** ({d[3]}) → \"{c.deger_ilgi(d)} …\", "
                          f"\"{c.bulunma(d)} …\"")
         for f in a.get("yok", []):
-            t.append(f"- [ ] yok: " + ", ".join(f"{x}: **{y}**" for x, y in f.items()))
+            t.append(f"- [ ] yok: " + ", ".join(f"{x}: **{y}**" for x, y in f.items() if x != "sifat_tamlamasi")
+                     + (" (sıfat tamlaması)" if f.get("sifat_tamlamasi") else ""))
         t.append("")
     return "\n".join(t) + "\n"
 
