@@ -842,9 +842,12 @@ class _Kurulum:
                    and not (r.sutun in self.pl.tarih_sutunlari and r.kanit not in GRUPLAMA_KANITLARI)
                    and not (islem is not Islem.SAYIM and r.bas in kac_sonrasi and r.kanit.startswith("ek ipucu yok"))
                    and not (r.kanit not in GRUPLAMA_KANITLARI and self._tek_degere_suzulen(r.sutun))
-                   # "en yüksek maaşlı 5 personel": kimlik sütunu (PersonelNo) açık "göre" olmadan gruplanmaz
-                   and not (self.pl.roller[r.sutun].ana is Rol.KIMLIK and r.kanit not in GRUPLAMA_KANITLARI
-                            and self._yalniz_parca_ile(r))]
+                   # Kimlik sütunu açık gruplama ("göre", "bazında", "her X", "X başına") olmadan gruplanmaz.
+                   # Her satırda farklı kimlik (student_id; karar 2026-12-10, A): hiç ("öğrencilerin ortalama
+                   # devamı", "öğrencileri listele"). Tekrarlı kimlik (yan rolü boyut: "Ayakkabı Numarası"): yalnız
+                   # adının bir parçasıyla anıldıysa ("en yüksek maaşlı 5 personel" -> PersonelNo)
+                   and not (self.pl.roller[r.sutun].ana is Rol.KIMLIK and not self._acik_gruplama(r)
+                            and (not self.pl.roller[r.sutun].olabilir(Rol.BOYUT) or self._yalniz_parca_ile(r)))]
         en_iyi = _en_iyi(adaylar)
         if en_iyi is None:
             return None, None
@@ -896,6 +899,14 @@ class _Kurulum:
             return Islem.DAGILIM, olcu, None
         self.uyarilar.append("İlişkisi incelenecek iki sayısal sütun bulunamadı; kayıtlar sayıldı.")
         return Islem.SAYIM, None, None
+
+    def _acik_gruplama(self, r: RolIpucu) -> bool:
+        """Açık gruplama: "-e göre", "bazında", "her X", "X başına"."""
+        if r.kanit in GRUPLAMA_KANITLARI:
+            return True
+        onceki = ascii_katla(self.t[r.bas - 1].kok) if r.bas > 0 else ""
+        sonraki = ascii_katla(self.t[r.bit].kok) if r.bit < len(self.t) else ""
+        return onceki == "her" or sonraki in ("bas", "basina")
 
     def _yalniz_parca_ile(self, r: RolIpucu) -> bool:
         """Sütun yalnız adının bir parçasıyla anıldı mı ("personel" -> PersonelNo; "ayakkabı numarası" değil)."""
