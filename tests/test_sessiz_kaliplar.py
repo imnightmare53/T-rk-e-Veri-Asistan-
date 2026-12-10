@@ -63,8 +63,9 @@ def test_satir_sorusu_ve_sifat_egilim_sessiz_kalmaz():
                        "Tarih": pd.date_range("2024-01-01", periods=8, freq="MS")})
     pl = Planlayici(profille(df), Ayarlar(anlam=False))
     s = pl.planla("uyku süresi en yüksek olan kişinin mesleğini göster")
-    assert s.plan.boyut == "Meslek"                    # kurallar gruplar (düzeltilmez): işaretli, modele gider
-    assert modele_gider(s) and any("tek bir kayıt" in u for u in s.plan.uyarilar)
+    # Karar 2026-12-10 (C): kurallar tek satırı kurar (eskiden yalnız işaretleyip modele bırakıyordu)
+    assert s.plan.islem.value == "liste" and s.plan.boyut is None and s.plan.siralama.n == 1
+    assert not s.plan.uyarilar
     s = pl.planla("2024 yılının trend renk nedir")
     assert s.plan.islem.value == "egilim"
     assert modele_gider(s) and any("sıfat olarak" in u for u in s.plan.uyarilar)

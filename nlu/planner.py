@@ -681,6 +681,8 @@ class _Kurulum:
             # dahil, yürütücü _ilk_n_esitlerle); ölçü "en"in solundaki sayısal sütun
             satir_hedefi, olcu, olcu2 = tek_satir[0], tek_satir[1] or olcu, None
             islem, boyut = Islem.LISTE, None
+            self.varsayilan_islem = False                 # listede "ortalaması alındı" uyarısı yanlış olur
+            self.uyarilar = [u for u in self.uyarilar if "işlem belirtilmediği için" not in u]
             self.n = replace(self.n, islem=islem, belirsiz=False, alternatifler=[])
         ilk_islem = islem
         if satir_hedefi and olcu and tek_satir is None:
