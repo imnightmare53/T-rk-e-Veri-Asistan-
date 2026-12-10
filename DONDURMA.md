@@ -428,8 +428,9 @@ sözlük kapsamı ayrımı (var / kısmen / yok, yukarıdaki tanım), set başı
 - **Devam kuralı** (hangi adaptörle devam edilir): aşağıdakilerin hepsi tutarsa Y, yoksa L250 kalır.
   1. Ana ölçütte (tur1 + taze_tur3, yalnız model, ilk planda doğru) Y ≥ L250.
   2. 208 görülmemiş komutta anlamlı kayıp yok (yukarıdaki 381 ölçütü).
-  3. tur1 + taze_tur3'te, yalnız model: Y'nin uyarısız yanlış sayısı ≤ L250'ninki ve şemaya aykırı cevap sayısı ≤
-     L250'ninki.
+  3. tur1 + taze_tur3'te: (a) uyarısız yanlış **kademeli sistemde** sayılır (model tek başına uyarı vermediği için
+     orada her yanlış uyarısızdır), anlamamalı komutlar dahil tüm komutlarda; Y'li kademeli ≤ L250'li kademeli.
+     (b) şemaya aykırı cevap **model tek başına** sayılır; Y ≤ L250.
   4. tur1 yanlılığına karşı: taze_tur3'te tek başına Y ≥ L250 (ilk planda doğru); Y geride kalırsa devam kuralı
      tutmamış sayılır.
 - **Ana sistem seçimi** (dondurma-3'te, taze_tur4'ten önce): kademeli sistemde T (uzun istem, adaptörsüz; şimdiki
@@ -437,4 +438,9 @@ sözlük kapsamı ayrımı (var / kısmen / yok, yukarıdaki tanım), set başı
   (a, gerçekçi); koşul: kademeli sistemin uyarısız yanlış sayısı T'ye göre artmamalı. Y'nin sanal kullanıcı
   başarısı T'ninkinden yüksekse ve koşul tutuyorsa Y ana sistem olur; eşitlikte ya da koşul tutmazsa T kalır.
   Fark anlamlı değilse (McNemar, sanal kullanıcı başarısı üzerinde) raporda "eğilim" olarak yazılır; seçim yine bu
-  kuralla yapılır. Y devam kuralını geçemediyse ana sistem seçimine girmez (T kalır).
+  kuralla yapılır. Y devam kuralını geçemediyse ana sistem seçimine girmez (T kalır). Ek koşullar (hepsi tutmalı):
+  - **Soru oranı** (sanal kullanıcı başarısı seçenek eklenerek şişirilebilir): Y'li kademelinin soru oranı en fazla
+    %40 ve T'ninkinden en fazla 5 yüzde puanı yüksek (tur1 + taze_tur3, anlamamalı dahil tüm komutlar; raporlardaki
+    soru oranı tanımı).
+  - **taze_tur3 tek başına:** Y'li kademelinin taze_tur3'teki sanal kullanıcı başarısı T'ninkinin gerisinde kalırsa
+    Y ana sistem olmaz.
