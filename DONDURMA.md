@@ -278,3 +278,10 @@ doğrulamasına da girmez:
 Doğrulama: gerçek ayakkabı komutları (17) + sentetik sigorta hasar (100). Eksilen eğitim örnekleri kalan tablolara
 aynı oranla (yeni alan 200'e proje tablosu 82) yeniden üretildi (`eval/egitim/uretec.py: KILITLI_IHTIYAT`).
 Kuralların geliştirme ölçümü bu tabloları kullanmaya devam eder; yalnız modelin eğitim verisinden çıktılar.
+
+## İyileştirme turu ve tur 1 (karar 2026-12-10)
+Dondurma-2 öncesi iyileştirme turu (A kimlik sütunu, B ölçek rolü, C tek satır / grup karşılaştırma /
+kategorik-sayısal ilişki kalıpları, D eşikte model, E kural-model ortak sıralaması) tur 1'in 25 hatasına bakılarak
+tasarlandı. **Bu turdan sonra tur 1 "görülmemiş tablo" göstergesi değildir**; yalnız ara kontrol olarak raporlanır.
+Görülmemiş veri kanıtı taze kümeler (tur bitince bir kez) ve kilitli kümedir (dönem sonu, dokunulmaz).
+Her adımda 381 (+ kapsam, çoklu) bozulan / düzelen komut listesi raporlanır.
