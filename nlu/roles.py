@@ -51,12 +51,14 @@ class SutunRolu:
     gerekce: str = ""
     birim: str | None = None        # sayısal zaman sütununun birimi: "yil" | "ay" | "ceyrek" | "hafta" | "gun"
     yogun: bool = False             # toplanması anlamsız ölçü: fiyat, puan, yaş, oran (KS 4)
+    olcek: bool = False             # ölçek (karar 2026-12-10, B): az değerli tam sayı; ölçü de grup da olur
 
     def olabilir(self, rol: Rol) -> bool:
         return rol == self.ana or rol in self.yanlar
 
 
 AZ_DEGER = 12            # bundan az farklı değerli sayısal sütun gruplanabilir (yan rol boyut)
+OLCEK_EN_COK = 10        # ölçek: değerleri tam sayı, en çok bu kadar farklı değer (SEMA.md "Sütun rolleri")
 BOYUT_EN_COK = 20        # adı boyut diyen sayısal sütunun en çok farklı değeri ("sınıf" 1-4)
 # Zaman birimi: (en küçük, en büyük, en az farklı değer)
 ZAMAN_ARALIKLARI = {"yil": (1900, 2100, 1), "ay": (1, 12, 1), "ceyrek": (1, 4, 1),
@@ -115,10 +117,19 @@ def sutun_rolu(p: SutunProfili, ad_ipuclari_kullanilsin: bool = True) -> SutunRo
 
     # 6-7. sayısal
     boyut_kelimesi = next((k for k in kelimeler if k in ipucu["boyut"]), None)
-    if boyut_kelimesi and p.benzersiz_sayi <= BOYUT_EN_COK:
-        return SutunRolu(Rol.BOYUT, (Rol.OLCU,), f"adında '{boyut_kelimesi}' var, {p.benzersiz_sayi} farklı değer")
     yogun_kelimesi = next((k for k in kelimeler if k in ipucu["yogun"]), None)
     yogun_not = f"; adında '{yogun_kelimesi}' var: toplanmaz" if yogun_kelimesi else ""
+    # Ölçek (karar 2026-12-10, B): az değerli tam sayı sütunu ölçü de grup da olur. Adında grup kelimesi varsa
+    # ("sınıf", "level") ipucusuz grup gibi davranır (ana rol boyut); işlem kelimesi ya da sayı karşılaştırması
+    # ölçü yapar (nlu/case_roles.py). Grup kelimesi yoksa ana rol ölçü (eskisi gibi).
+    if p.istatistik.get("tam_sayi") and boyut_kelimesi and p.benzersiz_sayi <= BOYUT_EN_COK:
+        return SutunRolu(Rol.BOYUT, (Rol.OLCU,), f"ölçek (adında '{boyut_kelimesi}' var, {p.benzersiz_sayi} farklı "
+                         f"tam sayı)", olcek=True)
+    if p.istatistik.get("tam_sayi") and p.benzersiz_sayi <= OLCEK_EN_COK:
+        return SutunRolu(Rol.OLCU, (Rol.BOYUT,), f"ölçek ({p.benzersiz_sayi} farklı tam sayı)" + yogun_not,
+                         yogun=yogun_kelimesi is not None, olcek=True)
+    if boyut_kelimesi and p.benzersiz_sayi <= BOYUT_EN_COK:
+        return SutunRolu(Rol.BOYUT, (Rol.OLCU,), f"adında '{boyut_kelimesi}' var, {p.benzersiz_sayi} farklı değer")
     if p.benzersiz_sayi <= AZ_DEGER:
         return SutunRolu(Rol.OLCU, (Rol.BOYUT,), f"sayısal sütun ({p.benzersiz_sayi} farklı değer: gruplanabilir)"
                          + yogun_not, yogun=yogun_kelimesi is not None)

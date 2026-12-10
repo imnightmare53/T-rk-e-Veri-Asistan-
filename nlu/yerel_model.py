@@ -139,6 +139,8 @@ def sema_ozeti(pl: Planlayici) -> str:
         rol = pl.roller[ad]
         tur = {"sayisal": "sayı", "tarih": "tarih", "mantiksal": "evet/hayır", "metin": "metin"}.get(sp.tip, sp.tip)
         etiket = {Rol.OLCU: "ölçü", Rol.BOYUT: "kategori", Rol.ZAMAN: "zaman", Rol.KIMLIK: "kimlik"}[rol.ana]
+        # Ölçek (karar 2026-12-10, B) istemde ayrı yazılmaz: "(sayı, ölçek)" denendi, temel model okul tablosunda
+        # sayım planlarına ek ölçü yazdı (35 bozuk cevap), yalnız model 381'de 309 -> 293, tur 1'de 26 -> 13.
         if sp.tip == "sayisal" and sp.istatistik:
             ornek = f"en küçük {sp.istatistik.get('min')}, en büyük {sp.istatistik.get('maks')}"
         elif sp.tip == "tarih" and sp.istatistik:

@@ -97,6 +97,12 @@ def olcu_sutunlari(sutun_rolleri: dict[str, SutunRolu]) -> set[str]:
     return {ad for ad, r in sutun_rolleri.items() if r.ana == Rol.OLCU}
 
 
+def olcek_sutunlari(sutun_rolleri: dict[str, SutunRolu]) -> set[str]:
+    """Ana rolü grup olan ölçekler ("Stress Level", "sınıf"; karar 2026-12-10, B): işlem kelimesinden sonra ya da
+    sayı karşılaştırmasında ölçü olurlar."""
+    return {ad for ad, r in sutun_rolleri.items() if r.olcek and r.ana != Rol.OLCU}
+
+
 def rolleri_cikar(tokenler: list[Token], eslesmeler: list[Eslesme], zamanlar: list[ZamanIfadesi],
                   sutun_rolleri: dict[str, SutunRolu], ekler_kullanilsin: bool = True,
                   deger_kumeleri: dict[str, set] | None = None) -> list[RolIpucu]:
@@ -123,7 +129,7 @@ def rolleri_cikar(tokenler: list[Token], eslesmeler: list[Eslesme], zamanlar: li
                                          "zaman ifadesi (ek yok sayıldı)", zaman=z))
         return sorted(ipuclari, key=lambda r: (r.bas, r.bit))
 
-    karsilastirmalar = _karsilastirmalar(tokenler, eslesmeler, zamanlar, olculer)
+    karsilastirmalar = _karsilastirmalar(tokenler, eslesmeler, zamanlar, olculer | olcek_sutunlari(sutun_rolleri))
     karsilastirma_yerleri = {(r.bas, r.bit) for r in karsilastirmalar}
     ipuclari += karsilastirmalar
     kullanilan_sayilar = {i for r in karsilastirmalar for i in range(r.bas, r.bit) if tokenler[i].tur == SAYI}
@@ -358,13 +364,14 @@ def _eslesme_ipucu(e: Eslesme, onceki: Eslesme | None, sonraki: Eslesme | None, 
     # 4b. Belirtisiz isim tamlaması: eksiz sayısal sütun + iyelik ekli işlem kelimesi ("yaş ortalaması", "satış
     #     tutarı toplamı", "fiyat medyanı", "not standart sapması"). Türkçede ölçüyü söylemenin en yaygın yolu;
     #     ilgi ekli biçimle ("yaşın ortalaması") aynı güveni alır.
-    if tur == "olcu" and hal is None and _islem_tamlanani(tokenler, e.bit):
+    olcek = e.sutun in olcek_sutunlari(sutun_rolleri)
+    if (tur == "olcu" or olcek) and hal is None and _islem_tamlanani(tokenler, e.bit):
         return _ipucu(e, OLCU, P_TAMLAYAN_OLCU, f"belirtisiz tamlamada tamlayan sayısal sütun "
                                                 f"({_al(tokenler, e.bit).yuzey} ...)")
 
     # 5. İşlem kelimesinden hemen sonra sayısal sütun: "ortalama satış adedi", "toplam tutar"
     onu = _al(tokenler, e.bas - 1)
-    if tur == "olcu" and _islem_kelimesi(onu) and not onu.ekler:
+    if (tur == "olcu" or olcek) and _islem_kelimesi(onu) and not onu.ekler:
         return _ipucu(e, OLCU, P_ISLEM_SONRASI, f"'{onu.yuzey}' kelimesinden sonra sayısal sütun")
 
     # 6. Ek ipucu yok: yalnız sütun türü

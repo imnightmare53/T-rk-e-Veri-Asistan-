@@ -88,6 +88,22 @@ Satış Tutarı, Müşteri No). Boş alanlar `null`, filtreler boş liste. `ek_o
   kendisiyse liste.
 - "satan / satılan" (fiil) adet sütunudur; "satış", "ciro" tutar sütunudur.
 
+## Sütun rolleri (karar 2026-12-10)
+
+Her sütunun bir ana rolü vardır: ölçü, kategori (grup), zaman, kimlik. Model istemi bunu "(sayı, ölçü)" gibi yazar.
+
+- **Ölçek:** sayısal sütun, değerleri tam sayı ve **en çok 10 farklı değer**; ya da adında bir grup kelimesi
+  geçen ve en çok 20 farklı değerli tam sayı sütun. Ölçek sayısal kalır: ölçü olur ("ortalama stres düzeyi",
+  "stres düzeyi 6'dan büyük", ilişki) ve grup da olur ("stres düzeyine göre", "10. sınıflar"). Ek ipucu yoksa
+  adında grup kelimesi olan ölçek grup ("sınıfların ortalama notu"), olmayan ölçüdür. Ölçek kural tarafındadır;
+  model istemi ana rolü yazar ("ölçü" ya da "kategori"): "(sayı, ölçek)" denendi, temel modeli bozdu (ROADMAP).
+- **Grup kelimeleri** (`resources/sutun_rolleri.json`, "boyut"; Türkçe karaktersiz, sütun adının kelimeleriyle
+  karşılaştırılır): sınıf, kat, seviye, kademe, grup, bölüm, derece, şube, dönem, blok, level, grade.
+  Değerleri tam sayı değilse ve en çok 20 farklı değerliyse sütun kategoridir (ölçü de olabilir).
+- **Kimlik:** adında no, numara, id, kod, tc, kimlik, sicil, protokol, number, code geçen ya da kod biçimli
+  değerli sütun. Açık gruplama ("-e göre", "bazında", "her X", "X başına") olmadan grup olmaz; her satırda farklı
+  kimlik hiç olmaz (karar 2026-12-10, A).
+
 ## Eşdeğer yazımlar
 
 Ölçüm, aynı anlamı farklı yazan planları eşit sayar (ön kayıt, DONDURMA.md):

@@ -467,6 +467,12 @@ Türkçe açıklama → sonuç tablosu; grafik türü seçiliyor ama çizilmiyor
        - Eski ölçüt (tam plan aynılığı) özetin "eski ölçüt" tablosunda ve `komutlar.jsonl`'de `ilk_kati`,
          `ilk2_kati` olarak yan yana durur. `tam_plan_ayni` değişmedi (sistem `ayni_plan` için kullanır).
        - tur 1:34 ("en çok ödev hangi bölümdeki öğrenciye verilmiş") belirsiz işaretlendi, etiketi aynı.
+     - **İyileştirme turu (karar 2026-12-10, A → E; DONDURMA.md: tur 1 artık görülmemiş tablo göstergesi değil).**
+       - A (474c75a): kimlik sütunu açık gruplama olmadan grup olmaz. 381 bozulan 0.
+       - B: ölçek rolü (tam sayı, en çok 10 farklı değer ya da adında grup kelimesi; SEMA.md "Sütun rolleri").
+         İstemde "(sayı, ölçek)" denendi ve geri alındı: temel model okul tablosunda sayım planlarına ek ölçü
+         yazdı (145 yeni istemde 35 bozuk cevap); yalnız model 381'de 309 → 293, tur 1'de 26 → 13; kademeli 381
+         ilk 353 → 351 (`eval/results/2026-12-10_tur_B_olcek_etiketi_adaptorsuz`). Ölçek yalnız kural tarafında.
 5. Dönem sonu: **kilitli küme bir kez açılır** (`kilitli_plan.csv` doldurulmuş olmalı), sonuç rapora girer.
    2. dönem için yeni bir kilitli küme yazılır.
 
