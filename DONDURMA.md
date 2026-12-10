@@ -382,3 +382,46 @@ sabitlendi:
   `branch`). taze_tur3 ve taze_tur4 için sınıflandırma ölçüm betiğinde hesaplanır; dosyalar açılmaz, yalnız
   `ozet.md` okunur.
 - Sözlük taze tur 4 ölçümünden sonra değişirse ayrım, ölçümdeki sözlükle (eğitim verisini üreten commit) yapılır.
+
+## Yeniden eğitim deneyi ön kaydı (karar 2026-12-10; eğitimden ve ölçümden ÖNCE yazıldı)
+
+Kod ve eğitim bu kayıttan sonra. Veri: kavram üreteci (`eval/egitim/kavram_uretec.py`, sözlük 53f49e1 ve
+sonrası), 200 tablo × 17 komut; tablo düzeyinde bölme, kontrol (doğrulama) tabloları eğitimde yok.
+
+**Karşılaştırılan modeller** (üçü de aynı temel model: `gemma-4-E4B-it`, yerelde Q4_K_M GGUF):
+- T: eğitimsiz temel model (uzun istem, `zengin_girdi`; sistemdeki kullanımıyla aynı).
+- L250: eski LoRA, adım 250 (`tam/adaptor_500_en_iyi.gguf`; eski veri, 2000 örnek, 157 geliştirme komutu dahil).
+- Y: yeni veriyle eğitilecek LoRA. **Yalnız yeni veri** (eski 2000 örnek ve geliştirme komutları yok).
+- L250 ve Y aynı LoRA ayarlarıyla: r = 16, öğrenme oranı 2e-4, birikim 4, fp16, kısa istem (`kisa_girdi`), tohum 0,
+  Kaggle T4. LoRA'lar kısa istemle ölçülür (eğitimdeki istem).
+
+**Adım seçimi (Y):** yeni kontrol tablolarıyla. Ara doğrulama adım 200, 400, 600 ve sonda (~1 tur). Seçim puanı:
+kontrol örneklerinin tümünde sonuç eşdeğerliği (yürütme doğruluğu; ret örneğinde doğru ret nedeni); eşitlikte
+erken adım. Ayrık kalıplı örnekler (eğitimde hiç görülmeyen söyleyişler) ve diğerleri **ayrıca** raporlanır;
+seçimde ayrı ağırlıkları yok. L250 de aynı kontrol tablolarında, aynı doğrulama koduyla ölçülür (yeni veride
+yalnız doğrulama kipi; küçük kod eklentisi).
+
+**Ana ölçüt:** model tek başına ("yalnız model" satırı), insan yazımı ve görülmemiş tablolu setlerde: tur1 +
+taze_tur3, cevaplanmalı komutlar (39 + 63 = 102), ilk planda doğru (sonuç eşdeğerliğiyle, `eval/metrics.py`).
+Y ile L250 arasında McNemar (tam, iki yönlü, α = 0,05). Birleşik sayı ana sayıdır; tur1 ve taze_tur3 ayrıca
+verilir. T de raporlanır (karşılaştırmasız tablo satırı).
+- T ve L250'nin taze_tur3 cevapları mevcut model kayıtlarından yeniden hesaplanır (2026-12-10 ölçümü); yalnız Y
+  için yeni model çalıştırması yapılır. taze_tur3 dosyası açılmaz; yalnız `ozet.md` ve sayılar okunur.
+- **Bilinen yanlılık:** tur1 bir geliştirme setidir ve hataları (tek satır, grup karşılaştırma, kategorik-sayısal
+  ilişki) yeni üretecin kalıp seçimini etkiledi; tur1'deki kazanç iyimser olabilir. taze_tur3'ün içeriği üreteci
+  etkilemedi (yalnız özet okundu); daha temiz olan odur.
+
+**381 geliştirme komutu (yalnız model, Y ile L250):**
+- L250'nin eğitiminde geçen 157 komutta Y için düşüş beklenir (L250 onları gördü); raporlanır, test edilmez.
+- Eğitimde geçmeyen 208 komutta anlamlı düşüş olmamalı: McNemar iki yönlü p < 0,05 ve kayıp > kazanç ise ölçüt
+  **tutmamış** sayılır.
+
+**Yan ölçütler** (T, L250, Y): kademeli sistemde ilk plan ve ilk 2; sanal kullanıcı başarısı (a, gerçekçi);
+uyarısız yanlış; anlamamalı komut reddi; şemaya aykırı cevap sayısı (ek_olculer dolu, olcu boş vb.; onarım kapalı);
+sözlük kapsamı ayrımı (var / kısmen / yok, yukarıdaki tanım), set başına.
+
+**Kullanılmayacaklar:** taze_tur4 ve kilitli küme bu aşamada kullanılmaz.
+
+**Benimseme (öneri, kullanıcı onayıyla kesinleşir):** Y, sistemin ikincil adaptörü olarak L250'nin yerine
+geçer, eğer ana ölçütte Y > L250 (McNemar p < 0,05) ve 208 komut ölçütü tutmuşsa. Aksi hâlde L250 kalır; sonuç
+yine raporlanır.
