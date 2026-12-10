@@ -7,8 +7,10 @@ Doğrulama satırları lora_veri.py --dogrulama ile üretilir (beklenen plan, an
   json     : çıktı kendi başına geçerli JSON (eğitimde şema zorlaması yok; sunucuda var: bu oran bilgi içindir)
   tam      : biçim düzelticiden sonra plan beklenenle alan alan aynı (eval.metrics.tam_plan_ayni)
   yurutme  : plan tabloda çalışınca sonuç tablosu beklenen planınkiyle aynı (eval.metrics.tablolar_ayni)
-Ara kayıt seçimi yürütme doğruluğuna göredir: kümelerin oranlarının ortalaması (Karar 3a, 2026-12-08: sentetik ve
-gerçek komutlu doğrulama ayrı raporlanır, seçim ikisine birden bakar).
+  dogru    : yürütme doğru; ret beklenen örnekte ret nedeni de aynı (yeniden eğitim ön kaydı, 2026-12-10)
+Ara kayıt seçimi (lora_egit.py --secim): kume_ort = kümelerin yürütme oranlarının ortalaması ("puan"; Karar 3a,
+2026-12-08); tum = bütün örneklerde "dogru" oranı ("secim_puani"; yeniden eğitim deneyi, DONDURMA.md).
+Parçalar: tum, ayrik (yeni_kalip: eğitimde görülmeyen kalıplar), kalan; ayrı raporlanır, seçimde ağırlıkları yok.
 """
 from __future__ import annotations
 
@@ -46,11 +48,12 @@ def json_ayikla(ham: str) -> tuple[object | None, bool]:
 def degerlendir(ham: str, satir: dict, df) -> dict:
     nesne, gecerli = json_ayikla(ham)
     sonuc = {"kume": satir.get("kume", ""), "kaynak": satir.get("kaynak", ""), "json": gecerli,
-             "tam": False, "yurutme": False, "hata": ""}
+             "tam": False, "yurutme": False, "dogru": False, "yeni_kalip": bool(satir.get("yeni_kalip")), "hata": ""}
     if satir.get("beklenen_ret"):                     # kapsam dışı örnek: doğru cevap ret (nedeni ayrıca bilgi)
         ret = nesne.get("ret") if isinstance(nesne, dict) else None
         sonuc["tam"] = sonuc["yurutme"] = ret is not None
         sonuc["ret_nedeni_ayni"] = ret == satir["beklenen_ret"]
+        sonuc["dogru"] = sonuc["ret_nedeni_ayni"]
         return sonuc
     if isinstance(nesne, dict) and "ret" in nesne:
         sonuc["hata"] = f"cevaplanabilir komutta ret: {nesne['ret']}"
@@ -67,17 +70,28 @@ def degerlendir(ham: str, satir: dict, df) -> dict:
     beklenen = AnalizPlani.from_dict(satir["beklenen"])
     sonuc["tam"] = tam_plan_ayni(beklenen, plan)
     if sonuc["tam"]:
-        sonuc["yurutme"] = True
+        sonuc["yurutme"] = sonuc["dogru"] = True
         return sonuc
     try:
         sonuc["yurutme"] = tablolar_ayni(calistir(df, beklenen).tablo, calistir(df, plan).tablo)
     except Exception as e:  # yanlış plan yürütücüde hata verebilir: yanlış sayılır
         sonuc["hata"] = f"çalışmadı: {type(e).__name__}: {e}"
+    sonuc["dogru"] = sonuc["yurutme"]
     return sonuc
 
 
+def _parca(sonuclar: list[dict]) -> dict:
+    n = len(sonuclar)
+    d = {"n": n}
+    for alan in ("json", "tam", "yurutme", "dogru"):
+        k = sum(bool(s.get(alan)) for s in sonuclar)
+        d[alan + "_sayi"], d[alan] = k, round(k / n, 4) if n else 0.0
+    return d
+
+
 def ozetle(sonuclar: list[dict]) -> dict:
-    """{küme: {n, json, tam, yurutme (oran)}, "puan": küme yürütme oranlarının ortalaması}."""
+    """{küme: {n, json, tam, yurutme (oran)}, "puan": küme yürütme oranlarının ortalaması,
+    "parcalar": {tum, ayrik, kalan}, "secim_puani": tum örneklerde dogru oranı}."""
     kumeler: dict[str, dict] = {}
     for s in sonuclar:
         k = kumeler.setdefault(s["kume"], {"n": 0, "json": 0, "tam": 0, "yurutme": 0})
@@ -88,4 +102,7 @@ def ozetle(sonuclar: list[dict]) -> dict:
         for alan in ("json", "tam", "yurutme"):
             k[alan] = round(k[alan] / k["n"], 4)
     puan = sum(k["yurutme"] for k in kumeler.values()) / len(kumeler) if kumeler else 0.0
-    return {"kumeler": kumeler, "puan": round(puan, 4)}
+    parcalar = {"tum": _parca(sonuclar), "ayrik": _parca([s for s in sonuclar if s.get("yeni_kalip")]),
+                "kalan": _parca([s for s in sonuclar if not s.get("yeni_kalip")])}
+    return {"kumeler": kumeler, "puan": round(puan, 4), "parcalar": parcalar,
+            "secim_puani": parcalar["tum"]["dogru"]}

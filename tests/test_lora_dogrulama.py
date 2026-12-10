@@ -89,3 +89,21 @@ def test_haric_veri_egitime_hic_girmez():
 def test_yasak_dosya_reddedilir():
     with pytest.raises(SystemExit):
         ornek_uret([KOK / "eval" / "commands" / "gelistirme_kullanici.jsonl"], None, None, 0, dogrulama=True, kume="x")
+
+
+def test_secim_puani_ret_nedeni_ve_ayrik_parca():
+    s = [{"kume": "kavram", "json": True, "tam": True, "yurutme": True, "dogru": True, "yeni_kalip": True},
+         {"kume": "kavram", "json": True, "tam": True, "yurutme": True, "dogru": False, "yeni_kalip": False},  # ret nedeni yanlış
+         {"kume": "kavram", "json": True, "tam": False, "yurutme": False, "dogru": False, "yeni_kalip": False},
+         {"kume": "kavram", "json": True, "tam": True, "yurutme": True, "dogru": True, "yeni_kalip": False}]
+    o = ozetle(s)
+    assert o["puan"] == 0.75 and o["secim_puani"] == 0.5
+    assert o["parcalar"]["ayrik"]["n"] == 1 and o["parcalar"]["ayrik"]["dogru"] == 1.0
+    assert o["parcalar"]["kalan"]["n"] == 3 and o["parcalar"]["kalan"]["dogru_sayi"] == 1
+
+
+def test_ret_beklenen_ornekte_dogru_ret_nedeni_ister():
+    satir = {"kume": "kavram", "beklenen_ret": "tahmin", "yeni_kalip": True}
+    assert degerlendir('{"ret": "tahmin"}', satir, None)["dogru"]
+    r = degerlendir('{"ret": "anlamsiz"}', satir, None)
+    assert r["yurutme"] and not r["dogru"] and r["yeni_kalip"]

@@ -5,6 +5,8 @@
 
 Klasöre dört dosya girer: lora_egit.py (projedeki), egitim.jsonl ve dogrulama.jsonl (kaynaktan), kod.zip (colab_paket
 ile yeniden üretilir: güncel kod + yalnız doğrulama tabloları). Yanına yukleme_denetimi.json (özetler ve sayılar).
+--adaptor KLASÖR verilirse (yeniden eğitim deneyi: L250) adapter_config.json, adapter_model.safetensors ve istem.json
+l250/ altına kopyalanır; istemi kısa olmalı. Özetler alt klasörlerdeki dosyaları da kapsar (yol: l250/...).
 
 Denetimler (biri tutmazsa klasör boşaltılır, çıkış 1):
   1. kod.zip'te adında kilitli/taze/tur1/kullanici geçen dosya yok; tablo olarak yalnız doğrulama tabloları var.
@@ -155,6 +157,7 @@ def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--kaynak", type=Path, required=True, help="egitim.jsonl ve dogrulama.jsonl'in klasörü")
     p.add_argument("--cikti", type=Path, required=True, help="Kaggle'a yüklenecek klasör (proje dışında)")
+    p.add_argument("--adaptor", type=Path, default=None, help="yalnız doğrulamayla ölçülecek adaptör (l250/ olarak)")
     a = p.parse_args(argv)
     if KOK in a.cikti.resolve().parents:
         print("Çıktı klasörü proje dışında olmalı.", file=sys.stderr)
@@ -166,6 +169,10 @@ def main(argv: list[str] | None = None) -> int:
     for ad in ("egitim.jsonl", "dogrulama.jsonl"):
         shutil.copy2(a.kaynak / ad, a.cikti / ad)
     shutil.copy2(KOK / "eval/egitim/lora_egit.py", a.cikti / "lora_egit.py")
+    if a.adaptor:
+        (a.cikti / "l250").mkdir()
+        for ad in ("adapter_config.json", "adapter_model.safetensors", "istem.json"):
+            shutil.copy2(a.adaptor / ad, a.cikti / "l250" / ad)
     egitim, dogrulama = satirlar(a.cikti / "egitim.jsonl"), satirlar(a.cikti / "dogrulama.jsonl")
     with zipfile.ZipFile(a.cikti / "kod.zip", "w", zipfile.ZIP_DEFLATED) as z:
         for f in dosyalar({d["veri"] for d in dogrulama}):
@@ -174,6 +181,8 @@ def main(argv: list[str] | None = None) -> int:
     sayi, hatalar = denetle(egitim, dogrulama, a.cikti / "kod.zip", KISA_SISTEM, gizli, taze_veri_dosyalari())
     sayi["gizli_dosya"] = n_gizli
     sayi["egitim_ornek"], sayi["dogrulama_ornek"] = len(egitim), len(dogrulama)
+    if a.adaptor and json.loads((a.cikti / "l250" / "istem.json").read_text(encoding="utf-8"))["istem"] != "kisa":
+        hatalar.append("adaptör kısa istemle eğitilmemiş")
     if n_gizli == 0:
         hatalar.append(f"taze/kilitli komut dosyası bulunamadı ({TAZE_KLASORU}): denetim yapılamadı")
     for k, v in sayi.items():
@@ -183,9 +192,10 @@ def main(argv: list[str] | None = None) -> int:
         shutil.rmtree(a.cikti)
         print("\nYÜKLEME YOK, klasör silindi:\n- " + "\n- ".join(hatalar))
         return 1
-    rapor = {"dosyalar": {f.name: sha(f) for f in sorted(a.cikti.iterdir())}, "istem": "kisa", **sayi}
+    rapor = {"dosyalar": {f.relative_to(a.cikti).as_posix(): sha(f) for f in sorted(a.cikti.rglob("*")) if f.is_file()},
+             "istem": "kisa", "adaptor": str(a.adaptor) if a.adaptor else None, **sayi}
     (a.cikti / "yukleme_denetimi.json").write_text(json.dumps(rapor, ensure_ascii=False, indent=1), encoding="utf-8")
-    print(f"\nTAMAM: {a.cikti} içindeki 5 dosya Kaggle'a yüklenebilir.")
+    print(f"\nTAMAM: {a.cikti} içindeki {len(rapor['dosyalar']) + 1} dosya (alt klasörler dahil) Kaggle'a yüklenebilir.")
     return 0
 
 

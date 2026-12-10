@@ -18,6 +18,14 @@ Kaggle (karar 2026-12-09, Colab GPU hakkı bitti): --yer kaggle (hepsi ekran kar
 /kaggle/working altında. Kesilen bir versiyonun çıktısı yeni versiyona girdi olarak eklenir ve --onceki ile verilir:
 --devam son ara kaydı <cikti>/ara/ ile --onceki altındaki ara/ klasörlerinin hepsinde arar. --en-cok-saat dolunca
 eğitim ara kaydı yazıp temiz biter (Kaggle'ın oturum sınırından önce; çıktı versiyonda kalır).
+Yeniden eğitim deneyi (DONDURMA.md, 2026-12-10):
+  --yalniz-uzunluk: yalnız jetonlayıcı; sohbet şablonu uygulanmış eğitim örneklerinden --en-uzun'u aşanları sayar
+    (sıfır değilse çıkış 1), model yüklenmez.
+  --yalniz-dogrulama <adaptör klasörü>: eğitim yok; model eğitimdekiyle aynı biçimde kurulur, adaptör ağırlıkları
+    yüklenir (--devam ile aynı yol), doğrulama aynı dogrula() ile (aynı istem, üretim ayarları, puanlama) yapılır.
+    Çıktı: <cikti>/dogrulama/adaptor.jsonl ve <cikti>/rapor.json.
+  --secim tum: ara kayıt seçimi bütün doğrulama örneklerinde "dogru" oranıyla (ret örneğinde ret nedeni de);
+    eşitlikte erken adım. Varsayılan kume_ort (eski davranış).
 İstem (--istem kisa|uzun): bütün eğitim ve doğrulama örneklerinin sistem iletisi bu istemle aynı olmalı, değilse
 eğitim başlamaz; istem türü her adaptörün yanına istem.json olarak yazılır (ölçümde aynı istem kullanılsın).
 
@@ -40,7 +48,7 @@ from pathlib import Path
 os.environ.setdefault("PYTORCH_CUDA_ALLOC_CONF", "expandable_segments:True")
 
 import torch
-from peft import LoraConfig, get_peft_model, set_peft_model_state_dict
+from peft import LoraConfig, get_peft_model, get_peft_model_state_dict, set_peft_model_state_dict
 from safetensors.torch import load_file
 from transformers import AutoModelForImageTextToText, AutoTokenizer, BitsAndBytesConfig
 
@@ -174,6 +182,51 @@ def istem_yaz(klasor: Path, bilgi: dict) -> None:
     (klasor / "istem.json").write_text(json.dumps(bilgi, ensure_ascii=False, indent=1), encoding="utf-8")
 
 
+def parca_ozeti(ozet: dict) -> str:
+    return " | ".join(f"{ad}: {p['dogru_sayi']}/{p['n']} = {p['dogru']:.3f}" for ad, p in ozet["parcalar"].items())
+
+
+def yalniz_dogrula(a, model, tok, dogrulama, tablolar, istem_bilgisi, yukleme) -> int:
+    """Var olan adaptörü, eğitimdeki doğrulamanın aynısıyla ölçer (yeniden eğitim ön kaydı: L250)."""
+    if not dogrulama:
+        print("DURDU: --yalniz-dogrulama için --dogrulama gerekli", flush=True)
+        return 1
+    k = a.yalniz_dogrulama
+    cfg = json.loads((k / "adapter_config.json").read_text(encoding="utf-8"))
+    if cfg.get("r") != a.r or cfg.get("lora_alpha") != 2 * a.r:
+        print(f"DURDU: adaptör r={cfg.get('r')}, alpha={cfg.get('lora_alpha')}; beklenen r={a.r}", flush=True)
+        return 1
+    if (k / "istem.json").exists() and a.istem:
+        i = json.loads((k / "istem.json").read_text(encoding="utf-8"))["istem"]
+        if i != a.istem:
+            print(f"DURDU: adaptör '{i}' istemle eğitilmiş, ölçüm '{a.istem}'", flush=True)
+            return 1
+    agirlik = load_file(str(k / "adapter_model.safetensors"))
+    sonuc = set_peft_model_state_dict(model, agirlik)
+    beklenmeyen = list(getattr(sonuc, "unexpected_keys", []) or [])
+    if beklenmeyen:
+        print(f"DURDU: adaptörde modele uymayan {len(beklenmeyen)} ağırlık (ilk: {beklenmeyen[:3]})", flush=True)
+        return 1
+    n_model = len(get_peft_model_state_dict(model))
+    if len(agirlik) != n_model or cfg.get("target_modules") != HEDEF:
+        print(f"DURDU: adaptörde {len(agirlik)} ağırlık, modelde {n_model}; hedef {cfg.get('target_modules')!r}",
+              flush=True)
+        return 1
+    print(f"adaptör yüklendi: {k} ({len(agirlik)} ağırlık, modeldekiyle aynı)", flush=True)
+    ozet, ayrinti, sure = dogrula(model, tok, dogrulama, tablolar, a.toplu)
+    print(f"doğrulama (yalnız): {json.dumps(ozet, ensure_ascii=False)} ({sure:.0f} sn)", flush=True)
+    print(f"PARÇALAR: {parca_ozeti(ozet)}", flush=True)
+    (a.cikti / "dogrulama").mkdir(exist_ok=True)
+    (a.cikti / "dogrulama" / "adaptor.jsonl").write_text(
+        "\n".join(json.dumps(r, ensure_ascii=False) for r in ayrinti) + "\n", encoding="utf-8")
+    rapor = {"kip": "yalniz_dogrulama", "adaptor": str(k), "istem": a.istem, "dogrulama": ozet,
+             "dogrulama_sn": round(sure), "yukleme_sn": round(yukleme), "toplu": a.toplu,
+             "gpu": torch.cuda.get_device_name(0)}
+    (a.cikti / "rapor.json").write_text(json.dumps(rapor, ensure_ascii=False, indent=1), encoding="utf-8")
+    print("BİTTİ.", flush=True)
+    return 0
+
+
 def main() -> int:
     p = argparse.ArgumentParser()
     p.add_argument("--model", required=True)
@@ -204,6 +257,11 @@ def main() -> int:
     p.add_argument("--kod", type=Path, help="proje kodunun klasörü (data/, nlu/, ortak/, eval/): doğrulama için")
     p.add_argument("--veri-klasoru", type=Path, help="doğrulama tablolarının klasörü")
     p.add_argument("--toplu", type=int, default=8, help="doğrulamada aynı anda üretilen örnek")
+    p.add_argument("--secim", choices=["kume_ort", "tum"], default="kume_ort",
+                   help="ara kayıt seçimi: kume_ort (kümelerin yürütme ortalaması) ya da tum (bütün örneklerde doğru)")
+    p.add_argument("--yalniz-uzunluk", action="store_true", help="yalnız uzunluk denetimi (model yüklenmez)")
+    p.add_argument("--yalniz-dogrulama", type=Path, default=None,
+                   help="eğitim yok: bu adaptörü (adapter_model.safetensors) doğrulama satırlarında ölç")
     a = p.parse_args()
     a.dogrulama_araligi = a.dogrulama_araligi or a.kayit_araligi
     if a.dogrulama and not (a.kod and a.veri_klasoru):
@@ -228,7 +286,17 @@ def main() -> int:
     ornekler, asan = ornekleri_hazirla(tok, a.veri, a.en_uzun)
     uzunluklar = [len(o["input_ids"]) for o in ornekler]
     en_uzun_ornek = max(uzunluklar, default=0)
-    print(f"{len(ornekler)} örnek; en uzun {en_uzun_ornek} jeton, sınır {a.en_uzun}", flush=True)
+    print(f"{len(ornekler)} örnek; en uzun {en_uzun_ornek} jeton, ortalama "
+          f"{sum(uzunluklar) / max(1, len(uzunluklar)):.0f}, sınır {a.en_uzun}", flush=True)
+    print(f"UZUNLUK: sohbet şablonu uygulanmış hâliyle {a.en_uzun} jetonu aşan eğitim örneği: {len(asan)}", flush=True)
+    if a.yalniz_uzunluk:
+        if a.dogrulama:
+            ist = [len(tok(istem_metni(tok, json.loads(s)["messages"]), add_special_tokens=False)["input_ids"])
+                   for s in a.dogrulama.read_text(encoding="utf-8").splitlines() if s.strip()]
+            print(f"doğrulama istemleri: {len(ist)}; en uzun {max(ist)} jeton (+ en çok {CEVAP_JETON} cevap jetonu)",
+                  flush=True)
+        print("DURDU: sınırı aşan örnek var" if asan else "UZUNLUK TAMAM", flush=True)
+        return 1 if asan else 0
     if asan:
         (a.cikti / "rapor.json").write_text(json.dumps(
             {"hata": f"{len(asan)} örnek {a.en_uzun} jetonu aşıyor; eğitim başlamadı", "en_uzun_sinir": a.en_uzun,
@@ -263,6 +331,9 @@ def main() -> int:
                                              task_type="CAUSAL_LM"))
     egitilen = sum(x.numel() for x in model.parameters() if x.requires_grad)
     opt = torch.optim.AdamW([x for x in model.parameters() if x.requires_grad], lr=a.oran)
+
+    if a.yalniz_dogrulama:
+        return yalniz_dogrula(a, model, tok, dogrulama, tablolar, istem_bilgisi, yukleme)
 
     bas_adim, kayiplar, sira, gecmis, en_iyi = 0, [], [], [], None
     dogrulama_sn = 0.0              # bu çalıştırmadaki doğrulama süresi (eğitim süresinden ayrı)
@@ -342,11 +413,13 @@ def main() -> int:
                 dogrulama_sn += sure
                 gecmis.append({"adim": n, **ozet, "sure_sn": round(sure)})
                 print(f"doğrulama adım {n}: {json.dumps(ozet, ensure_ascii=False)} ({sure:.0f} sn)", flush=True)
+                print(f"PARÇALAR adım {n}: {parca_ozeti(ozet)}", flush=True)
                 (a.cikti / "dogrulama").mkdir(exist_ok=True)
                 (a.cikti / "dogrulama" / f"adim_{n}.jsonl").write_text(
                     "\n".join(json.dumps(r, ensure_ascii=False) for r in ayrinti) + "\n", encoding="utf-8")
-                if en_iyi is None or ozet["puan"] > en_iyi["puan"]:
-                    en_iyi = {"adim": n, "puan": ozet["puan"]}
+                puan = ozet["secim_puani"] if a.secim == "tum" else ozet["puan"]
+                if en_iyi is None or puan > en_iyi["puan"]:            # eşitlikte erken adım kalır
+                    en_iyi = {"adim": n, "puan": puan, "secim": a.secim}
                     if (a.cikti / "en_iyi").exists():
                         shutil.rmtree(a.cikti / "en_iyi")
                     model.save_pretrained(a.cikti / "en_iyi")

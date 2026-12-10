@@ -444,3 +444,10 @@ sözlük kapsamı ayrımı (var / kısmen / yok, yukarıdaki tanım), set başı
     soru oranı tanımı).
   - **taze_tur3 tek başına:** Y'li kademelinin taze_tur3'teki sanal kullanıcı başarısı T'ninkinin gerisinde kalırsa
     Y ana sistem olmaz.
+
+## Bilinen sorunlar (dondurma-3'ten önce koda dokunulmaz)
+
+- **Kısaltılmış kimlik adları ölçü sanılabiliyor** (2026-12-10): kavram üreteci tam üretiminde `insaat_projesi_125`
+  tablosunun kimlik sütunu `prj_cd` (kısa stil), `rolleri_belirle` tarafından ölçü olarak tanındı. Komutlarda
+  kimlik sütunu geçmez; etkisi o tablonun 17 eğitim örneğinin istemindeki profil. Kullanıcı kararı: tablo olduğu
+  gibi kalır (gerçekçi gürültü). `nlu/roles.py`'ye dondurma-3'ten önce dokunulmaz.
