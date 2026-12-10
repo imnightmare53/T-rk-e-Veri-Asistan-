@@ -457,6 +457,16 @@ Türkçe açıklama → sonuç tablosu; grafik türü seçiliyor ama çizilmiyor
          - tur 1'de 5 uyarı kaybı: model de aynı yanlış planı buldu (23, 34, 38, 65, anlamamalı 53). Bunlar artık
            sessiz yanlış; ölçütün bilinen bedeli.
          - İlk plan doğruluğu değişmedi.
+     - **YAPILDI (karar 2026-12-10): ölçüm ölçütü, bütün kümelere** (`eval.metrics.Degerlendirici`; taze_tur ve
+       sanal kullanıcı kullanır; etiketler elle değiştirilmedi).
+       - Kural 1: ilişkide sütun sırası önemsiz (tur 1'de 4 etiket SEMA'daki "A ile B → olcu2 = A" sırasına
+         tersti).
+       - Kural 2: plan farklı ama ikisi de çalışıp aynı (boş olmayan) sonuç tablosunu veriyorsa doğru.
+         Bedeli: eşdeğerlik o veride geçerlidir (tur 1 "en yüksek stresli kişi": "≥ 8" planı, en büyük değer 8
+         olduğu için "en yüksek 1" ile aynı 70 satırı verir).
+       - Eski ölçüt (tam plan aynılığı) özetin "eski ölçüt" tablosunda ve `komutlar.jsonl`'de `ilk_kati`,
+         `ilk2_kati` olarak yan yana durur. `tam_plan_ayni` değişmedi (sistem `ayni_plan` için kullanır).
+       - tur 1:34 ("en çok ödev hangi bölümdeki öğrenciye verilmiş") belirsiz işaretlendi, etiketi aynı.
 5. Dönem sonu: **kilitli küme bir kez açılır** (`kilitli_plan.csv` doldurulmuş olmalı), sonuç rapora girer.
    2. dönem için yeni bir kilitli küme yazılır.
 

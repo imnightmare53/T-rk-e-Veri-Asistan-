@@ -167,6 +167,68 @@ def tablolar_ayni(a: pd.DataFrame, b: pd.DataFrame) -> bool:
 
 
 # ---------------------------------------------------------------------------
+# Ölçüm ölçütü (karar 2026-12-10): kademeli ölçümün (taze_tur, sanal kullanıcı) "doğru"su
+# ---------------------------------------------------------------------------
+def iliski_simetrik_ayni(beklenen: AnalizPlani, bulunan: AnalizPlani | None) -> bool:
+    """Kural 1: ilişkide sütun sırası önemsiz (olcu ile olcu2 yer değiştirmiş plan da aynı). tam_plan_ayni
+    değişmez: sistem (kademeli, 'ayni_plan') onu kullanır; bu yalnız ölçüm içindir."""
+    if bulunan is None:
+        return False
+    if tam_plan_ayni(beklenen, bulunan):
+        return True
+    if beklenen.islem.value == "iliski" and bulunan.islem.value == "iliski":
+        import copy
+        ters = copy.deepcopy(beklenen)
+        ters.olcu, ters.olcu2 = beklenen.olcu2, beklenen.olcu
+        return tam_plan_ayni(ters, bulunan)
+    return False
+
+
+class Degerlendirici:
+    """Ölçümün doğru ölçütü (karar 2026-12-10, bütün kümelere):
+      1. ilişki simetrik (iliski_simetrik_ayni);
+      2. sonuç eşdeğerliği: plan farklı ama ikisi de çalışıp aynı sonuç tablosunu veriyorsa doğru
+         (tablolar_ayni; beklenen tablo boşsa sayılmaz: iki boş tablo rastlantıyla aynı olur).
+    tablo_al: veri adı -> DataFrame (planlayıcının profil.df'i); None ise yalnız kural 1.
+    kati(): eski ölçüt (tam_plan_ayni), yan yana raporlamak için."""
+
+    def __init__(self, tablo_al=None) -> None:
+        self.tablo_al = tablo_al
+        self._tablolar: dict = {}
+
+    @staticmethod
+    def kati(o: Ornek, p: AnalizPlani | None) -> bool:
+        return p is not None and o.beklenen is not None and tam_plan_ayni(o.beklenen, p)
+
+    def dogru(self, o: Ornek, p: AnalizPlani | None) -> bool:
+        if p is None or o.beklenen is None:
+            return False
+        if iliski_simetrik_ayni(o.beklenen, p):
+            return True
+        if self.tablo_al is None:
+            return False
+        beklenen = self._tablo(o.veri, o.beklenen)
+        if beklenen is None or beklenen.empty:
+            return False
+        bulunan = self._tablo(o.veri, p)
+        return bulunan is not None and tablolar_ayni(beklenen, bulunan)
+
+    def _tablo(self, veri: str, plan: AnalizPlani):
+        from data.executor import calistir
+        try:
+            df = self.tablo_al(veri)
+        except Exception:                      # veri yüklenemiyor: yalnız plan karşılaştırması (kural 1)
+            return None
+        k = (id(df), plan.to_json())
+        if k not in self._tablolar:
+            try:
+                self._tablolar[k] = calistir(df, plan).tablo
+            except Exception:                  # çalışmayan plan eşdeğer sayılmaz
+                self._tablolar[k] = None
+        return self._tablolar[k]
+
+
+# ---------------------------------------------------------------------------
 # Özet
 # ---------------------------------------------------------------------------
 @dataclass

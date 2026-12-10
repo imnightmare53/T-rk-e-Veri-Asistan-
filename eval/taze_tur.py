@@ -35,10 +35,10 @@ from dataclasses import replace, dataclass, field
 from datetime import date
 from pathlib import Path
 
-from eval.metrics import Ornek, tam_plan_ayni
+from eval.metrics import Degerlendirici, Ornek
 from eval.run_experiments import Calistirici, ornekleri_oku
 from eval.taze_klasoru import komut_yolu, sonuc_yolu, cikti_denetle
-from eval.sanal_kullanici import KayitliModel, calistir as sanal_calistir, istem_ozeti, ozet as sanal_ozet
+from eval.sanal_kullanici import DEGERLENDIRICI, KayitliModel, calistir as sanal_calistir, istem_ozeti, ozet as sanal_ozet
 from nlu.kademeli import KademeAyarlari, KademeliPlanlayici
 from nlu.planner import RED_ESIGI, Ayarlar, Planlayici, PlanSonucu
 from nlu.schema import AnalizPlani
@@ -84,7 +84,7 @@ def kismi_cevap(s: PlanSonucu) -> bool:
     return any(kismi_uyari_mi(u) or u.startswith(ayri) for u in s.plan.uyarilar)
 
 
-def sinif(o: Ornek, s: Sonuc, suzgecsiz: bool = False) -> str:
+def sinif(o: Ornek, s: Sonuc, suzgecsiz: bool = False, dogru=None) -> str:
     """Ön kayıt (karar 2026-12-09), birincil ölçütün yanında: doğru | uyarılı | sessiz_yanlis.
     Cevaplanabilir: ilk plan doğruysa doğru (birincil ölçütle aynı); değilse kullanıcı bir eksiklik işareti
     görüyorsa (kısmi cevap uyarısı, "kısmen anlaşıldı", "anlayamadım", seçenekli soru) uyarılı; hiçbiri yoksa sessiz
@@ -97,13 +97,17 @@ def sinif(o: Ornek, s: Sonuc, suzgecsiz: bool = False) -> str:
         if s.plan is None and not s.soru:
             return "dogru"
         return "uyarili" if (s.uyarili or s.soru) else "sessiz_yanlis"
-    if _dogru(o, s.plan):
+    if (dogru or _dogru)(o, s.plan):
         return "dogru"
     return "uyarili" if (s.plan is None or s.uyarili or s.soru) else "sessiz_yanlis"
 
 
 def _dogru(o: Ornek, p: AnalizPlani | None) -> bool:
-    return p is not None and o.beklenen is not None and tam_plan_ayni(o.beklenen, p)
+    """Ölçüt (karar 2026-12-10): eval.metrics.Degerlendirici (ilişki simetrik + sonuç eşdeğerliği)."""
+    return DEGERLENDIRICI.dogru(o, p)
+
+
+_dogru_kati = Degerlendirici.kati        # eski ölçüt (tam plan aynılığı), yan yana raporlanır
 
 
 def model_plani(pl: Planlayici, komut: str, cevap) -> AnalizPlani | None:
@@ -194,19 +198,20 @@ class Olcum:
         return sonuc
 
 
-def gereksiz_soru(o: Ornek, s: Sonuc) -> bool:
+def gereksiz_soru(o: Ornek, s: Sonuc, dogru=None) -> bool:
     """Soru sorulan ama ilk planı zaten doğru olan, belirsiz etiketli olmayan komut (Katkı 1: denetimler bunu
     azaltmalı, doğru cevabı kaybetmeden)."""
-    return s.soru and not o.anlamamali and not o.belirsiz and _dogru(o, s.plan)
+    return s.soru and not o.anlamamali and not o.belirsiz and (dogru or _dogru)(o, s.plan)
 
 
-def metrikler(ornekler: list[Ornek], sonuclar: list[Sonuc]) -> dict:
+def metrikler(ornekler: list[Ornek], sonuclar: list[Sonuc], dogru=None) -> dict:
+    dogru = dogru or _dogru
     m = {"n": 0, "ilk": 0, "ilk2": 0, "soru": 0, "gereksiz": 0, "cevap": 0, "cevap_dogru": 0, "an": 0,
          "an_red": 0, "yanlis": 0, "red": 0, "an_cevap": 0, "dogru": 0, "uyarili": 0, "sessiz_yanlis": 0,
          "suzgecsiz_dogru": 0, "suzgecsiz_uyarili": 0, "suzgecsiz_sessiz_yanlis": 0}
     for o, s in zip(ornekler, sonuclar):
-        m[sinif(o, s)] += 1
-        m["suzgecsiz_" + sinif(o, s, suzgecsiz=True)] += 1
+        m[sinif(o, s, dogru=dogru)] += 1
+        m["suzgecsiz_" + sinif(o, s, suzgecsiz=True, dogru=dogru)] += 1
         m["soru"] += s.soru
         if o.anlamamali:
             m["an"] += 1
@@ -215,10 +220,10 @@ def metrikler(ornekler: list[Ornek], sonuclar: list[Sonuc]) -> dict:
             m["an_cevap"] += s.plan is not None
             continue
         m["n"] += 1
-        m["gereksiz"] += gereksiz_soru(o, s)
-        d = _dogru(o, s.plan)
+        m["gereksiz"] += gereksiz_soru(o, s, dogru)
+        d = dogru(o, s.plan)
         m["ilk"] += d
-        m["ilk2"] += d or _dogru(o, s.ikinci)
+        m["ilk2"] += d or dogru(o, s.ikinci)
         if s.plan is None:
             m["red"] += 1
         else:
@@ -351,6 +356,7 @@ def hesapla(ornekler: list[Ornek], kayit: dict, bugun: date,
             diller: dict[str, str] | None = None, lora: bool = False) -> tuple[str, list[dict]]:
     m = SayanModel(kayit, lora)
     o = Olcum(ornekler, m, bugun)
+    DEGERLENDIRICI.tablo_al = lambda v: o.calistirici().planlayici(v).profil.df
     s = {"yalnız kural": o.kural(), "yalnız model (zengin girdi)": o.yalniz_model()}
     s["**kademeli (ana)**"] = o.kademeli()
     s["kademeli, önce model"] = o.once_model()
@@ -374,7 +380,11 @@ def hesapla(ornekler: list[Ornek], kayit: dict, bugun: date,
            + ".",
            "Ana satır: kademeli, önce kural, denetimler açık, eşik ≤3, anlam kapalı. \"İlk 2'de doğru\" kullanıcının "
            "doğru seçeneği seçtiğini varsayar.", "",
-           "## Ana satırlar", satir_tablosu({k: metrikler(ornekler, v) for k, v in s.items()}), ""]
+           "## Ana satırlar", satir_tablosu({k: metrikler(ornekler, v) for k, v in s.items()}), "",
+           "Ölçüt (karar 2026-12-10): beklenen planla aynı plan; ilişkide sütun sırası önemsiz; ya da plan farklı "
+           "ama aynı (boş olmayan) sonuç tablosu. Eski ölçüt (tam plan aynılığı) aşağıda.", "",
+           "## Ana satırlar, eski ölçüt (tam plan aynılığı)",
+           satir_tablosu({k: metrikler(ornekler, v, _dogru_kati) for k, v in s.items()}), ""]
     diller = diller or {}
     dil = {v: diller.get(v) or diller.get(Path(v).name) or veri_dili(c.planlayici(v).profil) + " (sezgisel)" for v in {x.veri for x in ornekler}}
     for d in sorted(set(dil.values())):
@@ -408,6 +418,8 @@ def hesapla(ornekler: list[Ornek], kayit: dict, bugun: date,
     for i, x in enumerate(ornekler):
         komutlar.append({"veri": x.veri, "satir": x.satir, "komut": x.komut, "anlamamali": x.anlamamali,
                          **{ad: {"ilk": _dogru(x, v[i].plan), "ilk2": _dogru(x, v[i].plan) or _dogru(x, v[i].ikinci),
+                                 "ilk_kati": _dogru_kati(x, v[i].plan),
+                                 "ilk2_kati": _dogru_kati(x, v[i].plan) or _dogru_kati(x, v[i].ikinci),
                                  "plan": v[i].plan is not None, "soru": v[i].soru,
                                  "gereksiz": gereksiz_soru(x, v[i]), "yol": v[i].yol, "sinif": sinif(x, v[i]),
                                  "sinif_suzgecsiz": sinif(x, v[i], suzgecsiz=True)}

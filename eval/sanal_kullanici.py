@@ -17,8 +17,9 @@ komutlara etkisini görmez. Sanal kullanıcı bir oturumu taklit eder:
     Vazgeçme    anlaşılmayan / kısmen anlaşılan komut yeniden yazılmaz, kısmi sonuç istenmez: cevaplanmadı.
                 Doğru olan gösterilmediyse ilk plan (varsa) kullanıcıda kalır: yanlış cevap.
     Anlamamalı  plan da seçenek de yoksa doğru red (kısmi teklif red sayılır, karar 1a).
-    Doğru       beklenen planla tam plan aynılığı (eval.metrics.tam_plan_ayni); belirsiz komutlarda da yalnız
-                beklenen plan (komut başına ölçümle aynı).
+    Doğru       eval.metrics.Degerlendirici (karar 2026-12-10): beklenen planla aynı plan, ilişkide sütun sırası
+                önemsiz, ya da aynı sonuç tablosu; belirsiz komutlarda da yalnız beklenen plan (komut başına
+                ölçümle aynı).
 
 İki politika ayrı oturumlarda çalışır (seçimler farklı olabilir, hafıza da). Model cevapları istemin özetiyle
 saklanır: ikinci politika ve --kayittan yeniden çalıştırma sunucusuz aynı cevapları kullanır. Ham kayıt
@@ -38,7 +39,7 @@ from dataclasses import dataclass, field
 from datetime import date
 from pathlib import Path
 
-from eval.metrics import Ornek, tam_plan_ayni
+from eval.metrics import Degerlendirici, Ornek
 from eval.run_experiments import Calistirici, ornekleri_oku
 from eval.taze_klasoru import cikti_denetle
 from nlu.planner import Ayarlar, Planlayici, Secenek
@@ -93,8 +94,11 @@ class Adim:
     kayit: dict = field(default_factory=dict)
 
 
+DEGERLENDIRICI = Degerlendirici()        # ölçümün tabloları calistir()'da bağlanır (taze_tur da bunu kullanır)
+
+
 def _dogru(o: Ornek, p: AnalizPlani | None) -> bool:
-    return p is not None and o.beklenen is not None and tam_plan_ayni(o.beklenen, p)
+    return DEGERLENDIRICI.dogru(o, p)
 
 
 def _tarih_sorusu(s) -> bool:
@@ -138,6 +142,7 @@ def oturumlar(ornekler: list[Ornek]) -> dict[str, list[Ornek]]:
 
 def calistir(ornekler: list[Ornek], c: Calistirici, model, politika: str, engelleyici: bool) -> list[Adim]:
     from nlu.kademeli import KademeliPlanlayici
+    DEGERLENDIRICI.tablo_al = lambda v: c.planlayici(v).profil.df
     adimlar = []
     for veri, liste in oturumlar(ornekler).items():
         taze = c.planlayici(veri)                                  # hafızasız: sorulacak soruyu görmek için
