@@ -212,3 +212,15 @@ def test_wilson_araligi():
     lo, hi = wilson(26, 39)
     assert abs(lo - 0.5094) < 0.002 and abs(hi - 0.7929) < 0.002
     assert wilson(0, 0) == (0.0, 1.0) and wilson(0, 10)[0] == 0.0
+
+
+# --- taze tur 3 yazılım hatası: döngüsel periyodun açıklaması çöküyordu ---------
+@pytest.mark.parametrize("periyot", ["gun", "hafta", "ay", "ceyrek", "yil", "ay_adi", "haftanin_gunu", "saat"])
+def test_her_periyot_aciklanir(periyot):
+    from nlu.explain import acikla
+    from nlu.schema import AnalizPlani, Periyot
+    assert {p.value for p in Periyot} == {"gun", "hafta", "ay", "ceyrek", "yil", "ay_adi", "haftanin_gunu", "saat"}
+    for boyut in (None, "Meslek"):
+        p = AnalizPlani.from_dict({"islem": "sayim", "olcu": None, "olcu2": None, "boyut": boyut,
+                                   "zaman": {"sutun": "Tarih", "periyot": periyot}, "filtreler": [], "siralama": None})
+        assert acikla(p)

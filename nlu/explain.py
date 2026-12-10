@@ -11,7 +11,10 @@ from datetime import date
 
 from nlu.schema import AnalizPlani, Filtre, Islem
 
-_PERIYOT = {"gun": "günlere", "hafta": "haftalara", "ay": "aylara", "ceyrek": "çeyreklere", "yil": "yıllara"}
+_PERIYOT = {"gun": "günlere", "hafta": "haftalara", "ay": "aylara", "ceyrek": "çeyreklere", "yil": "yıllara",
+            # K2 döngüsel periyotlar (taze tur 3 ölçümünde çökme, 2026-12-10)
+            "ay_adi": "ay adlarına (yıllar birleşik)", "haftanin_gunu": "haftanın günlerine (haftalar birleşik)",
+            "saat": "günün saatlerine (günler birleşik)"}
 _FIIL = {Islem.TOPLAM: "toplandı", Islem.ORTALAMA: "ortalaması alındı", Islem.MIN: "en düşük değeri bulundu",
          Islem.MAKS: "en yüksek değeri bulundu", Islem.EGILIM: "toplandı (değişim)",
          Islem.MEDYAN: "medyanı alındı", Islem.STD_SAPMA: "örneklem standart sapması (n−1) hesaplandı"}
