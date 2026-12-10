@@ -8,7 +8,7 @@
   "~/taze_testler/izbb-sebzemeyve-hal-fiyatlari.csv": "28040bedd31df0c89d3eab9571038a116631a6c7c5a202ce55fd40ef4d8fbf33"
  },
  "sistem": {
-  "etiket": "dondurma-2026-12-07",
+  "etiket": "dondurma-2",
   "dosyalar": {
    "resources/birimler.json": "26cf841c17b76c85140218225f76261061c3c32fdb281686ab083190cfb9f23c",
    "resources/deger_takma_adlari.json": "489aa1de09a3d3b01f211db29d1ee30e009f078fa3d8054f565e64b5c105e0c6",
@@ -19,12 +19,17 @@
    "resources/kapsam.json": "aaf79ae74d049eb7ef18672c1797ada2fae54f7a50c23863910ae1999878f8aa",
    "resources/komut_kelimeleri.txt": "3a86b9968f31eaad954e1944b702bb4d87f2ddb70fb1bfb03b51410dbe447ce2",
    "resources/olaylar.json": "92289f2213c3efaba6e8bf67e27c08f86939037a65d889805a3fec786c0880cf",
-   "resources/sozluk.json": "19928638ef6645e7b68a16d7ef880784e18a23924429baef86ed2f1181394462",
+   "resources/sozluk.json": "63d63c7bea8d9fe351b2bc5c426034990cb3c6499896ca04bdc668182d7d195f",
    "resources/sutun_rolleri.json": "044959ebe3db32edd0646797b498d2fe0c365ee680a849d828fa6736a2b87662",
    "resources/ustunluk.json": "5a8fb41162c6afd33bdf7731bdba6f67f41bd5d3de4b705c9177faa35fb119ad",
    "resources/yer_kurum.txt": "af59adace291f78ca19d6683ace39874db07865f0053e661efa1fd63b3b551e1",
    "resources/yon.json": "b25361a27512cb8407b40f51d69b2dd39e5fc996d7ad915ce022998dd59e4aa5",
    "eval/egitim/islem_egitim.jsonl": "e79ec9d6904df0c92d2b50a91391b065d574c47c22d3f27ce1b35589273d9530",
+   "eval/datasets/egitim/cagri_merkezi.csv": "c9bd76839d91a162aa45e4e14d258233055ea2cf2cdabc0ec5631a43ca638252",
+   "eval/datasets/egitim/online_kurs_kayitlari.csv": "088c321e9861ba3341cdd52250a28ce64755fc3235ea99c9825016af0051c98f",
+   "eval/datasets/egitim/otel_konaklama.csv": "920793c13a14ead02e82db2153489e634fb51b0b69fa5f8dd72707f9dfe79f20",
+   "eval/datasets/egitim/sigorta_hasar.csv": "4a0e0ebe94d366466fd4b8850dec49f2d084f85cef645241d3f549912808603c",
+   "eval/datasets/egitim/spor_salonu_uyelik.csv": "befd6e674ff893bbb2fb419343224aee5f69f85f76e7aafd888706a22b4b25d2",
    "eval/datasets/gorulmemis_ayakkabi.csv": "91a6a541d5f2a40b1c0c6667a913d68a83c992e42e2d8f8bbebff2a8ee4f4e3d",
    "eval/datasets/gorulmemis_emlak.csv": "c4e8331bde7e6bcfe24d7bfb4e989b9a9836157b53d56b0959239282a6e4478b",
    "eval/datasets/gorulmemis_kafe.csv": "d1ceea366c5498bdb0cef8750cbdc96d66435895e3e51bc384f7854c5fb5643f",
@@ -38,6 +43,9 @@
    "eval/datasets/sentetik_hastane.csv": "b22b66c5c32e1537d7522a617bdb47c1151d964453a9562ff8fe3957e4a50d46",
    "eval/datasets/sentetik_ik.xlsx": "5443e7170d839b4f101918f28b0f933ff6cd2670c469106eea5fddbb2f5396fb",
    "eval/datasets/sentetik_okul.csv": "dd21d386561f0c9096f5e41ee149efb2ef55d2136f33293cb8d08a441f3bf328",
+   "eval/datasets/tur1/Sleep_health_and_lifestyle_dataset.csv": "c141c56ae0a59ee6ce3bd46dbac3a0d3c851ba562f6559cccba59e72502810d3",
+   "eval/datasets/tur1/Social_media_impact_on_life.csv": "893bcfc9165dc2d92caf2511bc10a0753b67df22c2a370a43b513f2417468a3f",
+   "eval/datasets/tur1/student_data.csv": "73671b9318b5baae301f51480f353745a64298fc2b57523059d46c407e65c494",
    "models/anlam_tr.npz": "44361dc3431ec042b7e149e35d6c94113f471eb7ea36e16eec2cb56669366ef7",
    "models/kucuk_g0_k0.npz": "ddd9ee0205212a650825a937297a0bcb6c053a3d8672855c3b1508d1797d083e",
    "models/kucuk_g1_k0.npz": "0c6e99e2aff71a9e79697fad1d282ae3679b2dcd208e368a1c30a854820f97bb",
@@ -46,7 +54,8 @@
    "models/retro_g1_k0.npz": "ce41bfe6a79d40cb5056ca41419adc535e68e1906f950907e41df10758b278ac",
    "models/retro_g1_k1.npz": "3604ab74af1bd1ce67e7c4f3580447687805e1db3de021d518b4be3dd7ccd9c0",
    "~/yerel_modeller/gguf/gemma-4-E4B-it-Q4_K_M.gguf": "85a896a047553e842f25297ee5b031d64ff30147d9c4af17b1e4b394cd1fab87",
-   "~/yerel_modeller/gguf/Qwen3.5-4B-Q4_K_M.gguf": "00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4"
+   "~/yerel_modeller/gguf/Qwen3.5-4B-Q4_K_M.gguf": "00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4",
+   "~/yerel_modeller/egitim/tam/adaptor_500_en_iyi.gguf": "941ed9eb0d5ef541bbdbf06cd20eea4a9f323703a5ada5b7e5880ac509ab3057"
   }
  },
  "kilitli": {
