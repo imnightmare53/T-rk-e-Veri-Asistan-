@@ -467,8 +467,27 @@ taze_tur4 (dondurma-3'ten sonra, bir kez) ve kilitli küme.
 | L250 (yalnız doğrulama) | 224 | 61 | 163 | 18 | 340 |
 | Y, adım 200 | 283 | 74 | 209 | 1 | 340 |
 | Y, adım 400 | 271 | 69 | 202 | 8 | 340 |
+| Y, adım 600 | 300 | 77 | 223 | 0 | 340 |
+| **Y, adım 765 (son; seçilen)** | **311** | 76 | 235 | 1 | 339 |
 
-Doğrulama süresi: L250 1059 sn, Y adım 200 1111 sn, adım 400 1093 sn. Eğitim 8,0 sn/adım. Adım 400, 600, 765 eğitim bitince eklenir.
+Doğrulama süresi: L250 1059 sn, Y adım 200 1111 sn, adım 400 1093 sn, adım 600 1089 sn, adım 765 1099 sn. Eğitim
+8,0 sn/adım, toplam 6148 sn. Seçim kuralıyla (tümünde doğru, eşitlikte erken adım) **adım 765** seçildi
+(`en_iyi` = `son`). Yerel kopya: `C:/Users/Tunahan/yerel_modeller/egitim/tam/adaptor_Y/`.
+
+- Adım 765'teki tek bozuk JSON (ayrık, `pay` komutu): iç içe nesnede bir kapanış parantezi eksik. Kaggle
+  doğrulaması kısıtsız üretimle yapılır; yerel sunucu `json_schema` ile kısıtladığı için bu tür hata orada oluşmaz.
+- Adım 400'deki düşüş geçici: 8 ret nedeni hatasının 7'si `tabloda_yok` yerine `anlamsiz`.
+- **L250'nin 18 yanlış ret nedeni** (beklenen -> verilen): `anlamsiz` -> `veri_degistirme` 5 (örn. "kendini
+  tanıt"); `tabloda_yok` -> serbest metin ("veri setinde bulunmayan sütun" vb., şemadaki ad değil) 8,
+  -> `veri_degistirme` 3, -> `veri_seti_yok` 1; `tahmin` -> `veri_degistirme` 1. Yani L250'nin hatalarının
+  yarısı nedeni şemadaki adla yazmamaktan geliyor; yerel sunucuda ret nedeni şemada `enum` ile kısıtlı
+  (`nlu/yerel_model.py`), bu yüzden bunların bir kısmı orada doğru ada düşebilir (kontrol ölçümü kısıtsızdır).
+- Y adım 765'in tek yanlış ret nedeni: `tahmin` -> `tabloda_yok` ("seneye temizlik sureis ne kadar olur").
+- **Kazanç nereden geliyor:** adım 200'den 765'e kazancın neredeyse tamamı eğitimde görülen kalıplarda (kalan
+  +26 örnek, ayrık +2). Ayrık parçada adımlar arasında fark yok (74, 77, 76). Bu yüzden adım 765'in kontrol
+  kümesindeki %91,5'i insan yazımı komutlar için **beklenti olarak kullanılmaz**.
+- **Gelecek deneyler için ders** (bu deneyde seçim kuralı değişmez): adım seçimi ayrık parçaya (eğitimde görülmeyen
+  söyleyişler) göre yapılmalı; bütün kontrol örnekleri görülen kalıplara yakın kayboluyor.
 
 **Rapor dili (kullanıcı kararı 2026-12-11):**
 - "Ezber değil, genelleme" yazılmaz. Yazılan: Y'nin kazancı ayrık kalıplarda +14,6, kalanda +18,3 puan (adım 200).
