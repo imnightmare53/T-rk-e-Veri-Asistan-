@@ -591,3 +591,36 @@ aynı oturumda yeniden çalıştırılır.
   p < 0,05, 208 ölçütü) ayrı tablolarda; her koşul sayısıyla ve geçti / kaldı bilgisiyle.
 - **Tavan analizi yalnız bu oturumun cevaplarıyla** (`2026-12-11_oturum_*` klasörleri) yapılır; eski kayıtlar
   kullanılmaz.
+
+### Yeniden eğitim deneyi: sonuç (2026-12-11, aynı oturumda T, L250, Y)
+
+Puanlama kipi: eval.taze_tur komut başına sonuçları (sonuç eşdeğerliği, json_schema kısıtlı, model onarımı kapalı,
+yalnız modelde okunamayan cevap ret sayılmaz); tam rapor proje dışında (`taze_testler/sonuclar/2026-12-11_karar.md`),
+`eval/egitim/yeniden_egitim_karar.py` ile.
+
+- **Ölçüm:** `eval/egitim/oturum_olcum.sh`. Claude Code bellek darlığında arka plan işini iki kez durdurdu
+  (L250 geliştirme 411/430'da, Y geliştirme 106/430'da); iki kez de kaldığı yerden aynı ayarlarla sürdü (yarım
+  satır yoktu), Y'nin kalanı kullanıcının kendi terminalinde. Doğrulama: her model ve küme için kayıt 430 / 74
+  farklı istem, iki kez sorulan 0, kayıtta olmayan 0; komut 428 (191 + 163 + 27 + 47) ve 69; sunucu hatası 0.
+- **L250 dosyası:** `adaptor_500_en_iyi.gguf` 250. adımın ağırlıkları (adındaki 500 toplam adım). Doğrulama:
+  `adaptor_500/en_iyi` yeniden dönüştürüldü, sha256 birebir aynı (941ed9eb…); `adaptor_500/rapor.json` en iyi adım
+  250. 500. adım `adaptor_500_son.gguf` (cfb7d481…), kullanılmadı.
+- **Ana ölçüt** (tur1 + taze_tur3, 102 cevaplanmalı, yalnız model ilk): T 31, L250 64, Y 65; Y'nin düzelttiği 14,
+  bozduğu 13, p = 1,000. tur1: L250 24, Y 29 (6 / 1, p = .125); taze_tur3: L250 40, Y 36 (8 / 12, p = .503).
+- **208 görülmemiş geliştirme komutu:** L250 183, Y 171; düzelttiği 6, bozduğu 18, p = .023: ölçüt tutmadı.
+  L250 eğitiminde geçen 157: L250 145, Y 133 (1 / 13), raporlanır, test edilmez.
+- **Devam kuralı: L250 kalır.** 1. ana ölçüt Y ≥ L250 65 / 64 geçti; 2. 208 ölçütü kaldı; 3a. kademeli uyarısız
+  yanlış 16 / 15 kaldı; 3b. şemaya aykırı 6 / 0 kaldı; 4. taze_tur3 36 / 40 kaldı.
+- **İddia kuralı: eğilim** (Y > L250 65 / 64 geçti; p = 1,000 kaldı; 208 ölçütü kaldı).
+- **Ana sistem: T kalır** (Y devam kuralını geçmedi; ayrıca uyarısız yanlış Y 16 / T 14, soru oranı Y %44,8 > %40).
+  Sanal başarı Y 71 / T 56 (18 / 3, p = .001) ve taze_tur3 sanal başarı 36 / 29 Y lehine, ama koşullar tümüyle
+  sağlanmadığı için karar değişmez.
+- **T'nin şemaya aykırı cevapları (yan bulgu):** yeni oturumda T geliştirmede 80, tur1 + taze_tur3'te 35 komutta
+  plan kuramadı; geliştirmedeki 81 cevabın hepsi aynı hata: sayım komutunda `olcu` boş, `ek_olculer` dolu
+  ("'ek_olculer' için önce 'olcu' verilmelidir", nlu/schema.py). Örnek: "Her bölgede kaç satış var". Eski şemalı
+  T kayıtlarında bu alan olmadığı için hata da yoktu; L250 ve Y kısa istemle bu hatayı yapmıyor (0 ve 3).
+- **Eski şemalı T'ye dayanan sonuçlar** (yalnız model, T -> L250): 381 cevaplanmalı önce 292 -> 312 p=.013, yeni
+  248 -> 328 (91 / 11); görülmemiş 208 önce 157 -> 172 p=.028, yeni 140 -> 183 (51 / 8); tablosu eğitimde olmayan
+  191 önce 149 -> 160 p=.090, yeni 130 -> 171 (48 / 7); tur1 önce 19 -> 19, yeni 13 -> 24 (12 / 1). Yeni
+  sayılar kullanılır. L250'nin T'ye üstünlüğü yeni oturumda büyüyor; farkın büyük kısmı T'nin yukarıdaki şemaya
+  aykırı cevaplarından geliyor.

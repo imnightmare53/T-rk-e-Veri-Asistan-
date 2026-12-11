@@ -38,6 +38,11 @@ PUANLAMA = ("Puanlama kipi: eval.taze_tur komut başına sonuçları (sonuç eş
             "yok; yalnız modelde okunamayan cevap ret sayılmaz). Sanal kullanıcı başarısı: politika a, doğru 0 ya da 1 "
             "tıkla, cevaplanmalı komutlar (anlamamalılar ayrı). Şemaya aykırı cevap: plan kurulamadı ya da 400 jetonda "
             "kesildi (sunucu hatası ayrı, kurala girmez); payda tüm komutlar.")
+# Doğrulama 2026-12-11: adaptor_500/en_iyi yeniden dönüştürüldü, sha256 adaptor_500_en_iyi.gguf ile aynı (941ed9eb…);
+# en_iyi = adım 250 (adaptor_500/rapor.json en_iyi.adim; safetensors 20:58 = dogrulama/adim_250.jsonl).
+L250_NOTU = ("L250 dosyası: adaptor_500_en_iyi.gguf. Adındaki 500, eğitimin toplam adım sayısıdır; dosya 250. adımın "
+             "ağırlıkları (eğitim raporunda en iyi adım 250; en_iyi kaydı yeniden dönüştürüldü, sha256 birebir aynı "
+             "941ed9eb…; 500. adımın dosyası adaptor_500_son.gguf, cfb7d481…, burada kullanılmadı).")
 
 
 def oku(klasor: Path) -> dict[tuple, dict]:
@@ -115,7 +120,7 @@ def karar(gel: dict[str, Path], taze: dict[str, Path], egitim: Path = EGITIM_L25
     gor = gel381.cevaplanmali().alt(lambda k, d: (k[0], k[2]) in gorulen)
     gormeyen = gel381.cevaplanmali().alt(lambda k, d: (k[0], k[2]) not in gorulen)
 
-    t = ["# Yeniden eğitim deneyi: karar kuralları (DONDURMA.md ön kaydı, 2026-12-10)", "", PUANLAMA, "",
+    t = ["# Yeniden eğitim deneyi: karar kuralları (DONDURMA.md ön kaydı, 2026-12-10)", "", PUANLAMA, "", L250_NOTU, "",
          f"Komutlar: tur1 {len(tur1.k)} (cevaplanmalı {len(tur1.cevaplanmali().k)}), taze_tur3 {len(tz.k)} "
          f"(cevaplanmalı {len(tz.cevaplanmali().k)}); 381: cevaplanmalı {len(gel381.cevaplanmali().k)} = L250 "
          f"eğitiminde geçen {len(gor.k)} + geçmeyen {len(gormeyen.k)}.", ""]
