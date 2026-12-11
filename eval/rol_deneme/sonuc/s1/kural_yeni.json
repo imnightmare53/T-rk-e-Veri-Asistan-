@@ -1,0 +1,230 @@
+{
+ "komutlar": [
+  {
+   "kod": "A1",
+   "plan": {
+    "islem": "sayim",
+    "olcu": null,
+    "olcu2": null,
+    "boyut": null,
+    "zaman": null,
+    "filtreler": [],
+    "siralama": null,
+    "grafik": "sayi",
+    "guven": 0.9,
+    "uyarilar": []
+   },
+   "dogru": false,
+   "uyarili": false
+  },
+  {
+   "kod": "A2",
+   "plan": {
+    "islem": "sayim",
+    "olcu": null,
+    "olcu2": null,
+    "boyut": "trip_hour",
+    "zaman": null,
+    "filtreler": [],
+    "siralama": null,
+    "grafik": "cizgi",
+    "guven": 0.85,
+    "uyarilar": [
+     "Uygulayamadım: 'saatlere' (döngüsel zaman (günün saati) plana girmedi)."
+    ]
+   },
+   "dogru": false,
+   "uyarili": true
+  },
+  {
+   "kod": "A3",
+   "plan": {
+    "islem": "toplam",
+    "olcu": "number_of_riders",
+    "olcu2": null,
+    "boyut": "vehicle_type_id",
+    "zaman": null,
+    "filtreler": [],
+    "siralama": null,
+    "grafik": "sutun",
+    "guven": 0.4,
+    "uyarilar": []
+   },
+   "dogru": true,
+   "uyarili": false
+  },
+  {
+   "kod": "A4",
+   "plan": {
+    "islem": "ortalama",
+    "olcu": "average_speed",
+    "olcu2": null,
+    "boyut": null,
+    "zaman": null,
+    "filtreler": [],
+    "siralama": null,
+    "grafik": "sayi",
+    "guven": 0.4,
+    "uyarilar": []
+   },
+   "dogru": true,
+   "uyarili": false
+  },
+  {
+   "kod": "B1",
+   "plan": {
+    "islem": "toplam",
+    "olcu": "Tutar",
+    "olcu2": null,
+    "boyut": "Şehir",
+    "zaman": null,
+    "filtreler": [],
+    "siralama": null,
+    "grafik": "sutun",
+    "guven": 0.4,
+    "uyarilar": []
+   },
+   "dogru": true,
+   "uyarili": false
+  },
+  {
+   "kod": "B2",
+   "plan": {
+    "islem": "sayim",
+    "olcu": null,
+    "olcu2": null,
+    "boyut": null,
+    "zaman": null,
+    "filtreler": [],
+    "siralama": null,
+    "grafik": "sayi",
+    "guven": 0.9,
+    "uyarilar": [
+     "Hangi sayısal sütunun toplam alınacağı anlaşılamadı; kayıtlar sayıldı."
+    ]
+   },
+   "dogru": false,
+   "uyarili": false
+  },
+  {
+   "kod": "B3",
+   "plan": {
+    "islem": "toplam",
+    "olcu": "Tutar",
+    "olcu2": null,
+    "boyut": "Müşteri Numarası",
+    "zaman": null,
+    "filtreler": [],
+    "siralama": null,
+    "grafik": "sutun",
+    "guven": 0.4,
+    "uyarilar": []
+   },
+   "dogru": true,
+   "uyarili": false
+  },
+  {
+   "kod": "B4",
+   "plan": {
+    "islem": "sayim",
+    "olcu": null,
+    "olcu2": null,
+    "boyut": "Müşteri Numarası",
+    "zaman": null,
+    "filtreler": [],
+    "siralama": null,
+    "grafik": "sutun",
+    "guven": 0.95,
+    "uyarilar": [
+     "Müşteri Numarası sayısal bir sütun değil; ortalama yerine kayıtlar sayıldı.",
+     "Uygulayamadım: 'ortalamasını' (istenen işlem (ortalama) planda yok)."
+    ]
+   },
+   "dogru": false,
+   "uyarili": true
+  },
+  {
+   "kod": "C1",
+   "plan": {
+    "islem": "liste",
+    "olcu": "No_of_Reviews",
+    "olcu2": null,
+    "boyut": null,
+    "zaman": null,
+    "filtreler": [],
+    "siralama": {
+     "yon": "azalan",
+     "n": 3
+    },
+    "grafik": "tablo",
+    "guven": 0.4,
+    "uyarilar": [
+     "Tanımadığım kelime: 'alan'. Sonuç bu kelime dikkate alınmadan hesaplandı."
+    ]
+   },
+   "dogru": true,
+   "uyarili": true
+  },
+  {
+   "kod": "C2",
+   "plan": {
+    "islem": "ortalama",
+    "olcu": "annual_revenue",
+    "olcu2": null,
+    "boyut": null,
+    "zaman": null,
+    "filtreler": [],
+    "siralama": null,
+    "grafik": "sayi",
+    "guven": 0.7,
+    "uyarilar": []
+   },
+   "dogru": true,
+   "uyarili": false
+  },
+  {
+   "kod": "C3",
+   "plan": {
+    "islem": "ortalama",
+    "olcu": "rating",
+    "olcu2": null,
+    "boyut": "segment",
+    "zaman": null,
+    "filtreler": [],
+    "siralama": null,
+    "grafik": "sutun",
+    "guven": 0.7,
+    "uyarilar": []
+   },
+   "dogru": true,
+   "uyarili": false
+  },
+  {
+   "kod": "C4",
+   "plan": {
+    "islem": "sayim",
+    "olcu": null,
+    "olcu2": null,
+    "boyut": null,
+    "zaman": null,
+    "filtreler": [],
+    "siralama": null,
+    "grafik": "sayi",
+    "guven": 0.95,
+    "uyarilar": [
+     "Hangi sayısal sütunun toplam alınacağı anlaşılamadı; kayıtlar sayıldı."
+    ]
+   },
+   "dogru": false,
+   "uyarili": false
+  }
+ ],
+ "istem_sutunlari": {
+  "ulasim_deneme.csv": "- trip_date (tarih, zaman): 2026-03-01 – 2026-03-20\n- trip_hour (sayı, zaman): en küçük 0, en büyük 23\n- vehicle_type_id (sayı, kimlik): en küçük 1, en büyük 3\n- route_name (metin, kategori): 10 farklı değer: Hat A1, Hat A2, Hat B1, Hat B2, Hat C1, Hat C2 …\n- number_of_trips (sayı, ölçü): en küçük 1, en büyük 13\n- number_of_riders (sayı, ölçü): en küçük 74, en büyük 1745\n- average_speed (sayı, ölçü): en küçük 12.6, en büyük 37.4",
+  "siparis_deneme.csv": "- Sipariş No (sayı, kimlik): en küçük 500003, en büyük 500749\n- Sipariş Tarihi (tarih, zaman): 2026-01-01 – 2026-04-30\n- Müşteri Numarası (sayı, kimlik): en küçük 21996, en büyük 99516\n- Ürün Kodu (sayı, kimlik): en küçük 1001, en büyük 1050\n- Şehir (metin, kategori): 5 farklı değer: Ankara, Antalya, Bursa, İstanbul, İzmir\n- Ürün Sayısı (sayı, ölçü): en küçük 1, en büyük 30\n- Tutar (sayı, ölçü): en küçük 54.83, en büyük 10948.72",
+  "musteri_deneme.csv": "- Index (sayı, kimlik): en küçük 1, en büyük 180\n- customer_number (sayı, kimlik): en küçük 107199, en büyük 998389\n- No_of_Reviews (sayı, ölçü): en küçük 0, en büyük 59\n- rating (sayı, ölçü): en küçük 1.0, en büyük 5.0\n- annual_revenue (sayı, ölçü): en küçük 14427.56, en büyük 1639215.26\n- segment (metin, kategori): 4 farklı değer: Bireysel, KOBİ, Kamu, Kurumsal"
+ },
+ "belirsiz": {
+  "route_name": "adı ad/isim diyor, değerler kod biçimli"
+ }
+}

@@ -41,3 +41,6 @@ eval/anlamlandirma/6e43367421ec7a27.json
 eval/anlamlandirma/b3ad8d90b4380663.json
 eval/anlamlandirma/c352e8db0eb1f940.json
 eval/anlamlandirma/dc0b214bcd48a07c.json
+
+# Sütun rolü denemesinin anlamlandırma önbelleği (model çıktısı) commitlenmez
+eval/rol_deneme/anlamlandirma/

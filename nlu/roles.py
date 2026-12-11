@@ -3,7 +3,15 @@
 Her sütun bir ANA rol ve izin verilen YAN roller alır (Karar 1b): `Yıl` ana rolü zaman, yan rolü boyut
 ("2024'te" filtresi de "yıllara göre" gruplama da çalışır). Her rolün gerekçesi saklanır (açıklama için).
 
-Kurallar (sırayla, ilk uyan kazanır):
+Son kural seti (2026-12-11, eval/rol_deneme/RAPOR.md; SEMA.md "Sütun rolleri"). Bugünkü kuralların önüne:
+    S1. sayısal + sayı kalıbı (baş kelime sayı kelimesi; "number/no of X"; "num X")   -> ölçü
+         (adında kimlik kelimesi olsa da: No_of_Reviews, "Kod Sayısı"; customer_number değil)
+    S2. baş kelime saat + 0-23 tam sayı + en az 12 farklı değer + adda süre kelimesi yok -> kategori (günün saati)
+Kimlik kuralına (3) istisna: baş kelimesi ad/isim olan (name, adı, title...) ve adında kimlik kelimesi olmayan
+sütunu kod biçimli değerler kimlik yapmaz ("route_name": Hat A1) -> kategori, belirsiz.
+Belirsiz işareti (SutunRolu.belirsiz) rolü değiştirmez; arayüz tablo yüklenirken bir kez sorar. Ölçümde yok sayılır.
+
+Bugünkü kurallar (sırayla, ilk uyan kazanır):
     1. tarih tipi                                              -> zaman
     2. sayısal + adında zaman kelimesi + değerler uygun (4a)   -> zaman (yan: boyut)
          yıl: 1900-2100 · ay: 1-12 · çeyrek: 1-4 · hafta: 1-53, en az 40 farklı · gün: 1-31, en az 28 farklı
@@ -25,7 +33,8 @@ bakılır (sayısal -> ölçü, tarih -> zaman, diğerleri -> boyut).
 from __future__ import annotations
 
 import json
-from dataclasses import dataclass
+import re
+from dataclasses import dataclass, replace
 from enum import Enum
 from functools import lru_cache
 from typing import TYPE_CHECKING
@@ -52,6 +61,8 @@ class SutunRolu:
     birim: str | None = None        # sayısal zaman sütununun birimi: "yil" | "ay" | "ceyrek" | "hafta" | "gun"
     yogun: bool = False             # toplanması anlamsız ölçü: fiyat, puan, yaş, oran (KS 4)
     olcek: bool = False             # ölçek (karar 2026-12-10, B): az değerli tam sayı; ölçü de grup da olur
+    gunun_saati: bool = False       # 0-23 saat sütunu (S2): tarihte saat yoksa "saatlere göre" bununla gruplanır
+    belirsiz: str | None = None     # ad ile veri çelişiyor (gerekçe); rolü değiştirmez, ölçümde yok sayılır
 
     def olabilir(self, rol: Rol) -> bool:
         return rol == self.ana or rol in self.yanlar
@@ -75,6 +86,10 @@ def ad_ipuclari() -> dict:
         "zaman": {kelime: birim for birim, kelimeler in veri["zaman"].items() for kelime in kelimeler},
         "boyut": frozenset(veri["boyut"]),
         "yogun": frozenset(veri.get("yogun", ())),
+        "sayi": frozenset(veri["sayi"]),
+        "saat": frozenset(veri["saat"]),
+        "sure": frozenset(veri["sure"]),
+        "ad": frozenset(veri["ad"]),
     }
 
 
@@ -86,7 +101,93 @@ def sutun_rolu(p: SutunProfili, ad_ipuclari_kullanilsin: bool = True) -> SutunRo
     if not ad_ipuclari_kullanilsin:
         rol = {"sayisal": Rol.OLCU, "tarih": Rol.ZAMAN}.get(p.tip, Rol.BOYUT)
         return SutunRolu(rol, (), f"yalnız veri tipi ({p.tip})")
+    rol, kural = _son_kural(p)
+    return replace(rol, belirsiz=_belirsiz(p, rol, kural))
 
+
+# --- son kural seti (2026-12-11) ------------------------------------------------------------------------
+def ad_kelimeleri(ad: str, parantez: bool = True) -> list[str]:
+    """Ön işlem: bitişik adlar büyük harften bölünür (OrderID -> order, id), Türkçe küçük harf, Türkçe karaktersiz,
+    harf ve rakam dışındaki her işaretten bölünür. İyelik eki atılmaz (bugünkü kimlik kuralı atar)."""
+    if not parantez:
+        ad = re.sub(r"\([^)]*\)", " ", ad)
+    s = re.sub(r"([a-zçğıöşü0-9])([A-ZÇĞİÖŞÜ])", r"\1 \2", ad)
+    s = re.sub(r"([A-ZÇĞİÖŞÜ]+)([A-ZÇĞİÖŞÜ][a-zçğıöşü])", r"\1 \2", s)
+    s = ascii_katla(s.replace("I", "ı").replace("İ", "i").lower())
+    return [k for k in re.split(r"[^0-9a-z]+", s) if k]
+
+
+def bas_kelime(ad: str) -> str | None:
+    """Parantez içi ve sayılar atıldıktan sonra kalan son kelime; "X of Y" kalıbında X (hour_of_day -> hour)."""
+    k = [x for x in ad_kelimeleri(ad, parantez=False) if not x.isdigit()]
+    if "of" in k[1:]:
+        return k[k.index("of", 1) - 1]
+    return k[-1] if k else None
+
+
+def sayi_kalibi(ad: str) -> bool:
+    sayi = ad_ipuclari()["sayi"]
+    k = ad_kelimeleri(ad)
+    if "of" in k[1:] and k[k.index("of", 1) - 1] in {"number", "no"} | sayi:
+        return True
+    if len(k) >= 2 and k[0] == "num":
+        return True
+    return bas_kelime(ad) in sayi
+
+
+def _tam_en_cok_23(p: SutunProfili) -> bool:
+    ist = p.istatistik
+    return (p.tip == "sayisal" and bool(ist.get("tam_sayi")) and ist.get("min") is not None
+            and ist["min"] >= 0 and ist["maks"] <= 23)
+
+
+def gunun_saati(p: SutunProfili) -> bool:
+    ipucu = ad_ipuclari()
+    return (bas_kelime(p.ad) in ipucu["saat"] and _tam_en_cok_23(p) and p.benzersiz_sayi >= 12
+            and not set(ad_kelimeleri(p.ad)) & ipucu["sure"])
+
+
+def kimlik_kelimesi(ad: str) -> str | None:
+    """Bugünkü kimlik kuralının kelimesi (bugünkü liste; son kelimeden iyelik eki atılır)."""
+    liste = ad_ipuclari()["kimlik"]
+    return next((k for k in (ascii_katla(x) for x in sutun_adi_kelimeleri(ad)) if k in liste), None)
+
+
+def _son_kural(p: SutunProfili) -> tuple[SutunRolu, str]:
+    """(rol, rolü veren kural): "sayi" | "saat" | "ad" | "bugunku"."""
+    if p.tip == "sayisal" and sayi_kalibi(p.ad):
+        liste = ad_ipuclari()["kimlik"]
+        kalan = [x for x in sutun_adi_kelimeleri(p.ad) if ascii_katla(x) not in liste]
+        r = _bugunku_rol(replace(p, ad=" ".join(kalan) or "deger"))
+        if r.ana is not Rol.OLCU:
+            r = SutunRolu(Rol.OLCU, tuple(y for y in (r.ana, *r.yanlar) if y not in (Rol.OLCU, Rol.ZAMAN)),
+                          r.gerekce, None, r.yogun, r.olcek)
+        return replace(r, gerekce="sayı kalıbı: ölçü (" + r.gerekce + ")"), "sayi"
+    if gunun_saati(p):
+        return SutunRolu(Rol.BOYUT, (), f"günün saati ({p.benzersiz_sayi} farklı değer, 0-23)",
+                         gunun_saati=True), "saat"
+    r = _bugunku_rol(p)
+    if r.ana is Rol.KIMLIK and kimlik_kelimesi(p.ad) is None and bas_kelime(p.ad) in ad_ipuclari()["ad"]:
+        return SutunRolu(Rol.BOYUT, (), "metin sütunu (adı ad/isim diyor; kod biçimli değerler kimlik yapmadı)"), "ad"
+    return r, "bugunku"
+
+
+def _belirsiz(p: SutunProfili, rol: SutunRolu, kural: str) -> str | None:
+    ipucu = ad_ipuclari()
+    k = set(ad_kelimeleri(p.ad))
+    if kural == "ad":
+        return "adı ad/isim diyor, değerler kod biçimli"
+    if kimlik_kelimesi(p.ad) and k & (ipucu["sayi"] | ipucu["saat"]) and kural != "sayi":
+        return "adda kimlik kelimesiyle birlikte sayı ya da saat kelimesi var"
+    if rol.ana is Rol.KIMLIK and p.tip == "sayisal" and not p.istatistik.get("tam_sayi"):
+        return "rol kimlik ama ondalık değer var"
+    if bas_kelime(p.ad) in ipucu["saat"] and kural != "saat" and not k & ipucu["sure"] and _tam_en_cok_23(p):
+        return "baş kelime saat ama değerler günün saati gibi yayılmıyor"
+    return None
+
+
+def _bugunku_rol(p: SutunProfili) -> SutunRolu:
+    """Son kural setinden önceki kurallar (1-7), değişmeden."""
     ipucu = ad_ipuclari()
     kelimeler = [ascii_katla(k) for k in sutun_adi_kelimeleri(p.ad)]
     tekrarli = "hepsi_benzersiz" not in p.ipuclari

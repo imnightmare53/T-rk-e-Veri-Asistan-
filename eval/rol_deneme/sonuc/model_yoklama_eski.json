@@ -1,0 +1,818 @@
+{
+ "komutlar": [
+  {
+   "kod": "Y1",
+   "adaylar": {
+    "kural": {
+     "plan": {
+      "islem": "sayim",
+      "olcu": null,
+      "olcu2": null,
+      "boyut": "trip_hour",
+      "zaman": null,
+      "filtreler": [],
+      "siralama": null,
+      "grafik": "sutun",
+      "guven": 0.9,
+      "uyarilar": [
+       "Hangi sayısal sütunun toplam alınacağı anlaşılamadı; kayıtlar sayıldı.",
+       "Uygulayamadım: 'saatlere' (döngüsel zaman (günün saati) plana girmedi)."
+      ]
+     },
+     "bozuk": false,
+     "neden": "",
+     "dogru": false
+    },
+    "L250": {
+     "plan": {
+      "islem": "toplam",
+      "olcu": "average_speed",
+      "olcu2": null,
+      "boyut": "number_of_riders",
+      "zaman": null,
+      "filtreler": [],
+      "siralama": null,
+      "grafik": "sutun",
+      "guven": 1.0,
+      "uyarilar": []
+     },
+     "bozuk": false,
+     "neden": "",
+     "dogru": false
+    },
+    "Y": {
+     "plan": {
+      "islem": "toplam",
+      "olcu": "trip_hour",
+      "olcu2": null,
+      "boyut": "number_of_riders",
+      "zaman": null,
+      "filtreler": [],
+      "siralama": null,
+      "grafik": "sutun",
+      "guven": 1.0,
+      "uyarilar": []
+     },
+     "bozuk": false,
+     "neden": "",
+     "dogru": false
+    },
+    "T kurallı": {
+     "plan": {
+      "islem": "toplam",
+      "olcu": "average_speed",
+      "olcu2": null,
+      "boyut": "route_name",
+      "zaman": null,
+      "filtreler": [],
+      "siralama": null,
+      "grafik": "sutun",
+      "guven": 1.0,
+      "uyarilar": [
+       "trip_date sütununda saat bilgisi yok; saate göre gruplanmadı."
+      ],
+      "ek_olculer": [
+       "trip_hour"
+      ]
+     },
+     "bozuk": false,
+     "neden": "",
+     "dogru": false
+    }
+   },
+   "sure": 10.58523410000089,
+   "p5": {
+    "plan": {
+     "islem": "toplam",
+     "olcu": "number_of_riders",
+     "olcu2": null,
+     "boyut": "trip_hour",
+     "zaman": null,
+     "filtreler": [],
+     "siralama": null,
+     "grafik": "sutun",
+     "guven": 1.0,
+     "uyarilar": [
+      "trip_date sütununda saat bilgisi yok; saate göre gruplanmadı."
+     ]
+    },
+    "soru": 2,
+    "sorulan": [
+     "ölçü",
+     "grup"
+    ],
+    "acma": false,
+    "diger": true,
+    "uyari": false,
+    "dogru": true
+   }
+  },
+  {
+   "kod": "Y2",
+   "adaylar": {
+    "kural": {
+     "plan": {
+      "islem": "ortalama",
+      "olcu": "average_speed",
+      "olcu2": null,
+      "boyut": "trip_hour",
+      "zaman": null,
+      "filtreler": [],
+      "siralama": null,
+      "grafik": "sutun",
+      "guven": 0.4,
+      "uyarilar": [
+       "Uygulayamadım: 'günün saatlerine' (döngüsel zaman (günün saati) plana girmedi)."
+      ]
+     },
+     "bozuk": false,
+     "neden": "",
+     "dogru": true
+    },
+    "L250": {
+     "plan": {
+      "islem": "ortalama",
+      "olcu": "average_speed",
+      "olcu2": null,
+      "boyut": "route_name",
+      "zaman": null,
+      "filtreler": [],
+      "siralama": null,
+      "grafik": "sutun",
+      "guven": 1.0,
+      "uyarilar": []
+     },
+     "bozuk": false,
+     "neden": "",
+     "dogru": false
+    },
+    "Y": {
+     "plan": {
+      "islem": "ortalama",
+      "olcu": "average_speed",
+      "olcu2": null,
+      "boyut": "route_name",
+      "zaman": null,
+      "filtreler": [],
+      "siralama": null,
+      "grafik": "sutun",
+      "guven": 1.0,
+      "uyarilar": [
+       "trip_date sütununda saat bilgisi yok; saate göre gruplanmadı."
+      ]
+     },
+     "bozuk": false,
+     "neden": "",
+     "dogru": false
+    },
+    "T kurallı": {
+     "plan": {
+      "islem": "ortalama",
+      "olcu": "average_speed",
+      "olcu2": null,
+      "boyut": "route_name",
+      "zaman": null,
+      "filtreler": [],
+      "siralama": null,
+      "grafik": "sutun",
+      "guven": 1.0,
+      "uyarilar": [
+       "trip_date sütununda saat bilgisi yok; saate göre gruplanmadı."
+      ],
+      "ek_olculer": [
+       "trip_hour"
+      ]
+     },
+     "bozuk": false,
+     "neden": "",
+     "dogru": false
+    }
+   },
+   "sure": 18.166403799999898,
+   "p5": {
+    "plan": {
+     "islem": "ortalama",
+     "olcu": "average_speed",
+     "olcu2": null,
+     "boyut": "route_name",
+     "zaman": null,
+     "filtreler": [],
+     "siralama": null,
+     "grafik": "sutun",
+     "guven": 1.0,
+     "uyarilar": [
+      "trip_date sütununda saat bilgisi yok; saate göre gruplanmadı."
+     ]
+    },
+    "soru": 0,
+    "sorulan": [],
+    "acma": false,
+    "diger": false,
+    "uyari": false,
+    "dogru": false
+   }
+  },
+  {
+   "kod": "Y3",
+   "adaylar": {
+    "kural": {
+     "plan": {
+      "islem": "maks",
+      "olcu": "trip_hour",
+      "olcu2": null,
+      "boyut": null,
+      "zaman": null,
+      "filtreler": [],
+      "siralama": null,
+      "grafik": "sayi",
+      "guven": 0.4,
+      "uyarilar": [
+       "Uygulayamadım: 'hangi saatte' (döngüsel zaman (günün saati) plana girmedi)."
+      ]
+     },
+     "bozuk": false,
+     "neden": "",
+     "dogru": false
+    },
+    "L250": {
+     "plan": {
+      "islem": "toplam",
+      "olcu": "average_speed",
+      "olcu2": null,
+      "boyut": "number_of_riders",
+      "zaman": null,
+      "filtreler": [],
+      "siralama": {
+       "yon": "azalan",
+       "n": 1
+      },
+      "grafik": "sutun",
+      "guven": 1.0,
+      "uyarilar": []
+     },
+     "bozuk": false,
+     "neden": "",
+     "dogru": false
+    },
+    "Y": {
+     "plan": {
+      "islem": "ortalama",
+      "olcu": "average_speed",
+      "olcu2": null,
+      "boyut": "route_name",
+      "zaman": null,
+      "filtreler": [],
+      "siralama": {
+       "yon": "azalan",
+       "n": 1
+      },
+      "grafik": "sutun",
+      "guven": 1.0,
+      "uyarilar": []
+     },
+     "bozuk": false,
+     "neden": "",
+     "dogru": false
+    },
+    "T kurallı": {
+     "plan": {
+      "islem": "ortalama",
+      "olcu": "average_speed",
+      "olcu2": null,
+      "boyut": "route_name",
+      "zaman": null,
+      "filtreler": [],
+      "siralama": {
+       "yon": "azalan",
+       "n": 1
+      },
+      "grafik": "sutun",
+      "guven": 1.0,
+      "uyarilar": [
+       "Pay (yüzde) yalnız kayıt sayısı ve toplam için hesaplanır; ortalama için pay hesaplanmadı.",
+       "trip_date sütununda saat bilgisi yok; saate göre gruplanmadı."
+      ],
+      "ek_olculer": [
+       "trip_hour"
+      ]
+     },
+     "bozuk": false,
+     "neden": "",
+     "dogru": false
+    }
+   },
+   "sure": 12.84353849999934,
+   "p5": {
+    "plan": null,
+    "soru": 1,
+    "sorulan": [
+     "işlem",
+     "ölçü",
+     "grup"
+    ],
+    "acma": true,
+    "diger": false,
+    "uyari": false,
+    "dogru": false
+   }
+  },
+  {
+   "kod": "Y4",
+   "adaylar": {
+    "kural": {
+     "plan": {
+      "islem": "toplam",
+      "olcu": "trip_hour",
+      "olcu2": null,
+      "boyut": null,
+      "zaman": null,
+      "filtreler": [],
+      "siralama": null,
+      "grafik": "sayi",
+      "guven": 0.4,
+      "uyarilar": [
+       "Uygulayamadım: 'saat dilimlerine' (döngüsel zaman (günün saati) plana girmedi)."
+      ]
+     },
+     "bozuk": false,
+     "neden": "",
+     "dogru": false
+    },
+    "L250": {
+     "plan": {
+      "islem": "toplam",
+      "olcu": "average_speed",
+      "olcu2": null,
+      "boyut": "vehicle_type_id",
+      "zaman": null,
+      "filtreler": [],
+      "siralama": null,
+      "grafik": "sutun",
+      "guven": 1.0,
+      "uyarilar": [
+       "trip_date sütununda saat bilgisi yok; saate göre gruplanmadı."
+      ]
+     },
+     "bozuk": false,
+     "neden": "",
+     "dogru": false
+    },
+    "Y": {
+     "plan": {
+      "islem": "toplam",
+      "olcu": "trip_hour",
+      "olcu2": null,
+      "boyut": "route_name",
+      "zaman": null,
+      "filtreler": [],
+      "siralama": null,
+      "grafik": "sutun",
+      "guven": 1.0,
+      "uyarilar": [
+       "trip_date sütununda saat bilgisi yok; saate göre gruplanmadı."
+      ]
+     },
+     "bozuk": false,
+     "neden": "",
+     "dogru": false
+    },
+    "T kurallı": {
+     "plan": {
+      "islem": "toplam",
+      "olcu": "average_speed",
+      "olcu2": null,
+      "boyut": null,
+      "zaman": null,
+      "filtreler": [],
+      "siralama": null,
+      "grafik": "sayi",
+      "guven": 1.0,
+      "uyarilar": [
+       "average_speed, trip_hour toplanabilir bir ölçü değil; payı hesaplanmadı.",
+       "trip_date sütununda saat bilgisi yok; saate göre gruplanmadı."
+      ],
+      "ek_olculer": [
+       "trip_hour"
+      ]
+     },
+     "bozuk": false,
+     "neden": "",
+     "dogru": false
+    }
+   },
+   "sure": 12.272786100000303,
+   "p5": {
+    "plan": {
+     "islem": "toplam",
+     "olcu": "number_of_riders",
+     "olcu2": null,
+     "boyut": "trip_hour",
+     "zaman": null,
+     "filtreler": [],
+     "siralama": null,
+     "grafik": "sayi",
+     "guven": 1.0,
+     "uyarilar": [
+      "average_speed, trip_hour toplanabilir bir ölçü değil; payı hesaplanmadı.",
+      "trip_date sütununda saat bilgisi yok; saate göre gruplanmadı."
+     ]
+    },
+    "soru": 2,
+    "sorulan": [
+     "ölçü",
+     "grup"
+    ],
+    "acma": false,
+    "diger": true,
+    "uyari": false,
+    "dogru": true
+   }
+  },
+  {
+   "kod": "Y5",
+   "adaylar": {
+    "kural": {
+     "plan": {
+      "islem": "ortalama",
+      "olcu": "trip_hour",
+      "olcu2": null,
+      "boyut": "number_of_riders",
+      "zaman": null,
+      "filtreler": [],
+      "siralama": null,
+      "grafik": "sutun",
+      "guven": 0.3,
+      "uyarilar": [
+       "Uygulayamadım: 'saatlik' (döngüsel zaman (günün saati) plana girmedi)."
+      ]
+     },
+     "bozuk": false,
+     "neden": "",
+     "dogru": false
+    },
+    "L250": {
+     "plan": {
+      "islem": "ortalama",
+      "olcu": "average_speed",
+      "olcu2": null,
+      "boyut": "number_of_riders",
+      "zaman": null,
+      "filtreler": [],
+      "siralama": null,
+      "grafik": "sutun",
+      "guven": 1.0,
+      "uyarilar": [
+       "trip_date sütununda saat bilgisi yok; saate göre gruplanmadı."
+      ]
+     },
+     "bozuk": false,
+     "neden": "",
+     "dogru": false
+    },
+    "Y": {
+     "plan": {
+      "islem": "ortalama",
+      "olcu": "trip_hour",
+      "olcu2": null,
+      "boyut": "number_of_riders",
+      "zaman": null,
+      "filtreler": [],
+      "siralama": null,
+      "grafik": "sutun",
+      "guven": 1.0,
+      "uyarilar": []
+     },
+     "bozuk": false,
+     "neden": "",
+     "dogru": false
+    },
+    "T kurallı": {
+     "plan": {
+      "islem": "ortalama",
+      "olcu": "average_speed",
+      "olcu2": null,
+      "boyut": "route_name",
+      "zaman": null,
+      "filtreler": [],
+      "siralama": null,
+      "grafik": "sutun",
+      "guven": 1.0,
+      "uyarilar": [
+       "Pay (yüzde) yalnız kayıt sayısı ve toplam için hesaplanır; ortalama için pay hesaplanmadı.",
+       "trip_date sütununda saat bilgisi yok; saate göre gruplanmadı."
+      ],
+      "ek_olculer": [
+       "trip_hour"
+      ]
+     },
+     "bozuk": false,
+     "neden": "",
+     "dogru": false
+    }
+   },
+   "sure": 12.100414900000033,
+   "p5": {
+    "plan": {
+     "islem": "ortalama",
+     "olcu": "number_of_riders",
+     "olcu2": null,
+     "boyut": "number_of_riders",
+     "zaman": null,
+     "filtreler": [],
+     "siralama": null,
+     "grafik": "sutun",
+     "guven": 1.0,
+     "uyarilar": [
+      "Pay (yüzde) yalnız kayıt sayısı ve toplam için hesaplanır; ortalama için pay hesaplanmadı.",
+      "trip_date sütununda saat bilgisi yok; saate göre gruplanmadı."
+     ]
+    },
+    "soru": 1,
+    "sorulan": [
+     "ölçü"
+    ],
+    "acma": false,
+    "diger": true,
+    "uyari": false,
+    "dogru": false
+   }
+  },
+  {
+   "kod": "Y6",
+   "adaylar": {
+    "kural": {
+     "plan": {
+      "islem": "sayim",
+      "olcu": null,
+      "olcu2": null,
+      "boyut": null,
+      "zaman": null,
+      "filtreler": [],
+      "siralama": null,
+      "grafik": "sayi",
+      "guven": 0.95,
+      "uyarilar": [
+       "Hangi sayısal sütunun toplam alınacağı anlaşılamadı; kayıtlar sayıldı.",
+       "Tanımadığım kelime: 'sabah'. Sonuç bu kelime dikkate alınmadan hesaplandı."
+      ]
+     },
+     "bozuk": false,
+     "neden": "",
+     "dogru": false
+    },
+    "L250": {
+     "plan": {
+      "islem": "toplam",
+      "olcu": "average_speed",
+      "olcu2": null,
+      "boyut": null,
+      "zaman": null,
+      "filtreler": [
+       {
+        "sutun": "trip_hour",
+        "op": "in",
+        "deger": [
+         7,
+         8
+        ]
+       }
+      ],
+      "siralama": null,
+      "grafik": "sayi",
+      "guven": 1.0,
+      "uyarilar": []
+     },
+     "bozuk": false,
+     "neden": "",
+     "dogru": false
+    },
+    "Y": {
+     "plan": {
+      "islem": "toplam",
+      "olcu": "average_speed",
+      "olcu2": null,
+      "boyut": null,
+      "zaman": {
+       "sutun": "trip_date",
+       "periyot": "ay"
+      },
+      "filtreler": [
+       {
+        "sutun": "trip_hour",
+        "op": ">=",
+        "deger": 7
+       },
+       {
+        "sutun": "trip_hour",
+        "op": "<=",
+        "deger": 9
+       }
+      ],
+      "siralama": null,
+      "grafik": "cizgi",
+      "guven": 1.0,
+      "uyarilar": []
+     },
+     "bozuk": false,
+     "neden": "",
+     "dogru": false
+    },
+    "T kurallı": {
+     "plan": {
+      "islem": "toplam",
+      "olcu": "average_speed",
+      "olcu2": null,
+      "boyut": null,
+      "zaman": null,
+      "filtreler": [
+       {
+        "sutun": "trip_hour",
+        "op": ">=",
+        "deger": 7
+       },
+       {
+        "sutun": "trip_hour",
+        "op": "<=",
+        "deger": 9
+       }
+      ],
+      "siralama": null,
+      "grafik": "sayi",
+      "guven": 1.0,
+      "uyarilar": [
+       "average_speed, trip_hour toplanabilir bir ölçü değil; payı hesaplanmadı.",
+       "trip_date sütununda saat bilgisi yok; saate göre gruplanmadı."
+      ],
+      "ek_olculer": [
+       "trip_hour"
+      ]
+     },
+     "bozuk": false,
+     "neden": "",
+     "dogru": false
+    }
+   },
+   "sure": 16.805701900000713,
+   "p5": {
+    "plan": {
+     "islem": "toplam",
+     "olcu": "number_of_riders",
+     "olcu2": null,
+     "boyut": null,
+     "zaman": null,
+     "filtreler": [
+      {
+       "sutun": "trip_hour",
+       "op": ">=",
+       "deger": 7
+      },
+      {
+       "sutun": "trip_hour",
+       "op": "<=",
+       "deger": 9
+      }
+     ],
+     "siralama": null,
+     "grafik": "sayi",
+     "guven": 1.0,
+     "uyarilar": [
+      "average_speed, trip_hour toplanabilir bir ölçü değil; payı hesaplanmadı.",
+      "trip_date sütununda saat bilgisi yok; saate göre gruplanmadı."
+     ]
+    },
+    "soru": 2,
+    "sorulan": [
+     "ölçü",
+     "filtre"
+    ],
+    "acma": false,
+    "diger": true,
+    "uyari": false,
+    "dogru": true
+   }
+  },
+  {
+   "kod": "Y7",
+   "adaylar": {
+    "kural": {
+     "plan": {
+      "islem": "ortalama",
+      "olcu": "average_speed",
+      "olcu2": null,
+      "boyut": null,
+      "zaman": null,
+      "filtreler": [],
+      "siralama": null,
+      "grafik": "sayi",
+      "guven": 0.4,
+      "uyarilar": [
+       "Tanımadığım kelimeler: 'akşam', 'sonra'. Sonuç bu kelimeler dikkate alınmadan hesaplandı."
+      ]
+     },
+     "bozuk": false,
+     "neden": "",
+     "dogru": false
+    },
+    "L250": {
+     "plan": {
+      "islem": "ortalama",
+      "olcu": "average_speed",
+      "olcu2": null,
+      "boyut": null,
+      "zaman": null,
+      "filtreler": [
+       {
+        "sutun": "trip_hour",
+        "op": ">",
+        "deger": 18
+       }
+      ],
+      "siralama": null,
+      "grafik": "sayi",
+      "guven": 1.0,
+      "uyarilar": []
+     },
+     "bozuk": false,
+     "neden": "",
+     "dogru": false
+    },
+    "Y": {
+     "plan": {
+      "islem": "ortalama",
+      "olcu": "average_speed",
+      "olcu2": null,
+      "boyut": null,
+      "zaman": null,
+      "filtreler": [
+       {
+        "sutun": "trip_hour",
+        "op": ">=",
+        "deger": 18
+       }
+      ],
+      "siralama": null,
+      "grafik": "sayi",
+      "guven": 1.0,
+      "uyarilar": []
+     },
+     "bozuk": false,
+     "neden": "",
+     "dogru": true
+    },
+    "T kurallı": {
+     "plan": {
+      "islem": "ortalama",
+      "olcu": "average_speed",
+      "olcu2": null,
+      "boyut": null,
+      "zaman": null,
+      "filtreler": [
+       {
+        "sutun": "trip_hour",
+        "op": ">=",
+        "deger": 18
+       }
+      ],
+      "siralama": null,
+      "grafik": "sayi",
+      "guven": 1.0,
+      "uyarilar": []
+     },
+     "bozuk": false,
+     "neden": "",
+     "dogru": true
+    }
+   },
+   "sure": 11.644146399999954,
+   "p5": {
+    "plan": {
+     "islem": "ortalama",
+     "olcu": "average_speed",
+     "olcu2": null,
+     "boyut": null,
+     "zaman": null,
+     "filtreler": [
+      {
+       "sutun": "trip_hour",
+       "op": ">=",
+       "deger": 18
+      }
+     ],
+     "siralama": null,
+     "grafik": "sayi",
+     "guven": 1.0,
+     "uyarilar": []
+    },
+    "soru": 1,
+    "sorulan": [
+     "filtre"
+    ],
+    "acma": false,
+    "diger": false,
+    "uyari": false,
+    "dogru": true
+   }
+  }
+ ],
+ "belirsiz": {}
+}

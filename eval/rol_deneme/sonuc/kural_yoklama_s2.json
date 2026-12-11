@@ -1,0 +1,144 @@
+{
+ "komutlar": [
+  {
+   "kod": "Y1",
+   "plan": {
+    "islem": "toplam",
+    "olcu": "number_of_riders",
+    "olcu2": null,
+    "boyut": "trip_hour",
+    "zaman": null,
+    "filtreler": [],
+    "siralama": null,
+    "grafik": "sutun",
+    "guven": 0.7,
+    "uyarilar": [
+     "Uygulayamadım: 'saatlere' (döngüsel zaman (günün saati) plana girmedi)."
+    ]
+   },
+   "dogru": true,
+   "uyarili": true
+  },
+  {
+   "kod": "Y2",
+   "plan": {
+    "islem": "ortalama",
+    "olcu": "average_speed",
+    "olcu2": null,
+    "boyut": "trip_hour",
+    "zaman": null,
+    "filtreler": [],
+    "siralama": null,
+    "grafik": "sutun",
+    "guven": 0.4,
+    "uyarilar": [
+     "Uygulayamadım: 'günün saatlerine' (döngüsel zaman (günün saati) plana girmedi)."
+    ]
+   },
+   "dogru": true,
+   "uyarili": true
+  },
+  {
+   "kod": "Y3",
+   "plan": {
+    "islem": "toplam",
+    "olcu": "number_of_riders",
+    "olcu2": null,
+    "boyut": "trip_hour",
+    "zaman": null,
+    "filtreler": [],
+    "siralama": {
+     "yon": "azalan",
+     "n": 1
+    },
+    "grafik": "sutun",
+    "guven": 0.3,
+    "uyarilar": [
+     "Uygulayamadım: 'hangi saatte' (döngüsel zaman (günün saati) plana girmedi)."
+    ]
+   },
+   "dogru": true,
+   "uyarili": true
+  },
+  {
+   "kod": "Y4",
+   "plan": {
+    "islem": "toplam",
+    "olcu": "number_of_riders",
+    "olcu2": null,
+    "boyut": "trip_hour",
+    "zaman": null,
+    "filtreler": [],
+    "siralama": null,
+    "grafik": "sutun",
+    "guven": 0.3,
+    "uyarilar": [
+     "Uygulayamadım: 'saat dilimlerine' (döngüsel zaman (günün saati) plana girmedi)."
+    ]
+   },
+   "dogru": true,
+   "uyarili": true
+  },
+  {
+   "kod": "Y5",
+   "plan": {
+    "islem": "ortalama",
+    "olcu": "number_of_riders",
+    "olcu2": null,
+    "boyut": "trip_hour",
+    "zaman": null,
+    "filtreler": [],
+    "siralama": null,
+    "grafik": "sutun",
+    "guven": 0.3,
+    "uyarilar": [
+     "Uygulayamadım: 'saatlik' (döngüsel zaman (günün saati) plana girmedi)."
+    ]
+   },
+   "dogru": true,
+   "uyarili": true
+  },
+  {
+   "kod": "Y6",
+   "plan": {
+    "islem": "toplam",
+    "olcu": "number_of_riders",
+    "olcu2": null,
+    "boyut": null,
+    "zaman": null,
+    "filtreler": [],
+    "siralama": null,
+    "grafik": "sayi",
+    "guven": 0.7,
+    "uyarilar": [
+     "Tanımadığım kelime: 'sabah'. Sonuç bu kelime dikkate alınmadan hesaplandı."
+    ]
+   },
+   "dogru": false,
+   "uyarili": true
+  },
+  {
+   "kod": "Y7",
+   "plan": {
+    "islem": "ortalama",
+    "olcu": "average_speed",
+    "olcu2": null,
+    "boyut": null,
+    "zaman": null,
+    "filtreler": [],
+    "siralama": null,
+    "grafik": "sayi",
+    "guven": 0.4,
+    "uyarilar": [
+     "Tanımadığım kelimeler: 'akşam', 'sonra'. Sonuç bu kelimeler dikkate alınmadan hesaplandı."
+    ]
+   },
+   "dogru": false,
+   "uyarili": true
+  }
+ ],
+ "istem_sutunlari": {
+  "ulasim_deneme.csv": "- trip_date (tarih, zaman): 2026-03-01 – 2026-03-20\n- trip_hour (sayı, kategori): en küçük 0, en büyük 23\n- vehicle_type_id (sayı, kimlik): en küçük 1, en büyük 3\n- route_name (metin, kimlik): 10 farklı değer: Hat A1, Hat A2, Hat B1, Hat B2, Hat C1, Hat C2 …\n- number_of_trips (sayı, ölçü): en küçük 1, en büyük 13\n- number_of_riders (sayı, ölçü): en küçük 74, en büyük 1745\n- average_speed (sayı, ölçü): en küçük 12.6, en büyük 37.4"
+ },
+ "belirsiz": {}
+}

@@ -1,0 +1,7 @@
+{
+ "_aciklama": "Son kural setinin beklenen rolleri (kullanıcının tanımı, 2026-12-11). ana: olcu | boyut (kategori) | zaman | kimlik; '!kimlik' = kimlik değil. belirsiz: işaret beklenir mi. Index ve row_index: 1..N kuralı çıkarıldı, bugünkü gibi ölçü (RAPOR.md).",
+ "ulasim_deneme.csv": {"trip_date": ["zaman", false], "trip_hour": ["boyut", false], "vehicle_type_id": ["kimlik", false], "route_name": ["boyut", true], "number_of_trips": ["olcu", false], "number_of_riders": ["olcu", false], "average_speed": ["olcu", false]},
+ "siparis_deneme.csv": {"Sipariş No": ["kimlik", false], "Sipariş Tarihi": ["zaman", false], "Müşteri Numarası": ["kimlik", false], "Ürün Kodu": ["kimlik", false], "Şehir": ["boyut", false], "Ürün Sayısı": ["olcu", false], "Tutar": ["olcu", false]},
+ "musteri_deneme.csv": {"Index": ["olcu", false], "customer_number": ["kimlik", false], "No_of_Reviews": ["olcu", false], "rating": ["olcu", false], "annual_revenue": ["olcu", false], "segment": ["boyut", false]},
+ "rol_kenar_durumlari.csv": {"total_customer_id": ["kimlik", true], "hour_id": ["kimlik", true], "Count of Order ID": ["olcu", false], "row_index": ["olcu", false], "Kod": ["kimlik", true], "Ders Saati": ["olcu", true], "flight_hours": ["olcu", false], "Saat": ["boyut", false], "key": ["!kimlik", false], "Ürün Kodu": ["kimlik", false], "haftalik_saat": ["olcu", false], "Ürün Adı": ["boyut", true], "ad_id": ["kimlik", false]}
+}

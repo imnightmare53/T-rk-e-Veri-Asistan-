@@ -1055,9 +1055,25 @@ class _Kurulum:
         return next((ad for ad, r in self.pl.roller.items()
                      if r.ana is Rol.ZAMAN and r.birim == birim and self.pl.profil.sutunlar[ad].tip == "sayisal"), None)
 
+    def _gunun_saati_sutunu(self) -> str | None:
+        return next((ad for ad, r in self.pl.roller.items() if r.gunun_saati), None)
+
+    def _saat_bilgili(self, tarih: str) -> bool:
+        from data.executor import saat_bilgisi_var
+        df = self.pl.profil.df
+        return tarih not in df.columns or bool(saat_bilgisi_var(df[tarih]))
+
     def _periyot_gruplamasi(self, periyot: str, tarih: str | None,
                             boyut: str | None) -> tuple[Zaman | None, str | None, str | None]:
-        """(zaman, boyut, seçenek olarak önerilecek boyut). Karar 4a: tarih yoksa sayısal Yıl/Ay sütunu boyut."""
+        """(zaman, boyut, seçenek olarak önerilecek boyut). Karar 4a: tarih yoksa sayısal Yıl/Ay sütunu boyut.
+        Son kural seti (2026-12-11): "saatlere göre" ve tarih sütununda saat bilgisi yoksa günün saati sütunu
+        (0-23, roles.gunun_saati) boyut olur (yıl kuralının saat karşılığı)."""
+        saat = self._gunun_saati_sutunu() if periyot == Periyot.SAAT.value else None
+        if saat and (tarih is None or not self._saat_bilgili(tarih)):
+            if boyut is None or boyut == saat:
+                return None, saat, None
+            self.uyarilar.append(f"Günün saati gruplaması için {saat} sütunu da seçenek olarak sunuldu.")
+            return None, boyut, saat
         if tarih:
             return Zaman(tarih, Periyot(periyot)), boyut, None
         sutun = self._sayisal_zaman(periyot)

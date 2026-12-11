@@ -1,0 +1,1067 @@
+{
+ "komutlar": [
+  {
+   "kod": "A1",
+   "adaylar": {
+    "kural": {
+     "plan": {
+      "islem": "sayim",
+      "olcu": null,
+      "olcu2": null,
+      "boyut": null,
+      "zaman": null,
+      "filtreler": [],
+      "siralama": null,
+      "grafik": "sayi",
+      "guven": 0.9,
+      "uyarilar": []
+     },
+     "bozuk": false,
+     "neden": "",
+     "dogru": false
+    },
+    "L250": {
+     "plan": {
+      "islem": "toplam",
+      "olcu": "average_speed",
+      "olcu2": null,
+      "boyut": null,
+      "zaman": null,
+      "filtreler": [],
+      "siralama": null,
+      "grafik": "sayi",
+      "guven": 1.0,
+      "uyarilar": []
+     },
+     "bozuk": false,
+     "neden": "",
+     "dogru": false
+    },
+    "Y": {
+     "plan": {
+      "islem": "toplam",
+      "olcu": "average_speed",
+      "olcu2": null,
+      "boyut": null,
+      "zaman": null,
+      "filtreler": [],
+      "siralama": null,
+      "grafik": "sayi",
+      "guven": 1.0,
+      "uyarilar": []
+     },
+     "bozuk": false,
+     "neden": "",
+     "dogru": false
+    },
+    "T kurallı": {
+     "plan": {
+      "islem": "toplam",
+      "olcu": "average_speed",
+      "olcu2": null,
+      "boyut": null,
+      "zaman": null,
+      "filtreler": [],
+      "siralama": null,
+      "grafik": "sayi",
+      "guven": 1.0,
+      "uyarilar": [],
+      "ek_olculer": [
+       "trip_hour"
+      ]
+     },
+     "bozuk": false,
+     "neden": "",
+     "dogru": false
+    }
+   },
+   "sure": 9.801339399999051,
+   "p5": {
+    "plan": {
+     "islem": "toplam",
+     "olcu": "number_of_riders",
+     "olcu2": null,
+     "boyut": null,
+     "zaman": null,
+     "filtreler": [],
+     "siralama": null,
+     "grafik": "sayi",
+     "guven": 1.0,
+     "uyarilar": []
+    },
+    "soru": 1,
+    "sorulan": [
+     "ölçü"
+    ],
+    "acma": false,
+    "diger": true,
+    "uyari": false,
+    "dogru": true
+   }
+  },
+  {
+   "kod": "A2",
+   "adaylar": {
+    "kural": {
+     "plan": {
+      "islem": "sayim",
+      "olcu": null,
+      "olcu2": null,
+      "boyut": "trip_hour",
+      "zaman": null,
+      "filtreler": [],
+      "siralama": null,
+      "grafik": "sutun",
+      "guven": 0.85,
+      "uyarilar": [
+       "Uygulayamadım: 'saatlere' (döngüsel zaman (günün saati) plana girmedi)."
+      ]
+     },
+     "bozuk": false,
+     "neden": "",
+     "dogru": false
+    },
+    "L250": {
+     "plan": {
+      "islem": "sayim",
+      "olcu": null,
+      "olcu2": null,
+      "boyut": "vehicle_type_id",
+      "zaman": null,
+      "filtreler": [],
+      "siralama": null,
+      "grafik": "sutun",
+      "guven": 1.0,
+      "uyarilar": []
+     },
+     "bozuk": false,
+     "neden": "",
+     "dogru": false
+    },
+    "Y": {
+     "plan": {
+      "islem": "sayim",
+      "olcu": null,
+      "olcu2": null,
+      "boyut": "route_name",
+      "zaman": null,
+      "filtreler": [],
+      "siralama": null,
+      "grafik": "sutun",
+      "guven": 1.0,
+      "uyarilar": [
+       "trip_date sütununda saat bilgisi yok; saate göre gruplanmadı."
+      ]
+     },
+     "bozuk": false,
+     "neden": "",
+     "dogru": false
+    },
+    "T kurallı": {
+     "plan": {
+      "islem": "sayim",
+      "olcu": null,
+      "olcu2": null,
+      "boyut": "route_name",
+      "zaman": null,
+      "filtreler": [],
+      "siralama": null,
+      "grafik": "sutun",
+      "guven": 1.0,
+      "uyarilar": [
+       "trip_date sütununda saat bilgisi yok; saate göre gruplanmadı."
+      ]
+     },
+     "bozuk": false,
+     "neden": "",
+     "dogru": false
+    }
+   },
+   "sure": 10.482345700000224,
+   "p5": {
+    "plan": {
+     "islem": "sayim",
+     "olcu": null,
+     "olcu2": null,
+     "boyut": "trip_hour",
+     "zaman": null,
+     "filtreler": [],
+     "siralama": null,
+     "grafik": "sutun",
+     "guven": 1.0,
+     "uyarilar": [
+      "trip_date sütununda saat bilgisi yok; saate göre gruplanmadı."
+     ]
+    },
+    "soru": 1,
+    "sorulan": [
+     "grup"
+    ],
+    "acma": false,
+    "diger": false,
+    "uyari": false,
+    "dogru": false
+   }
+  },
+  {
+   "kod": "A3",
+   "adaylar": {
+    "kural": {
+     "plan": {
+      "islem": "sayim",
+      "olcu": null,
+      "olcu2": null,
+      "boyut": "vehicle_type_id",
+      "zaman": null,
+      "filtreler": [],
+      "siralama": null,
+      "grafik": "sutun",
+      "guven": 0.7,
+      "uyarilar": []
+     },
+     "bozuk": false,
+     "neden": "",
+     "dogru": false
+    },
+    "L250": {
+     "plan": {
+      "islem": "toplam",
+      "olcu": "average_speed",
+      "olcu2": null,
+      "boyut": "vehicle_type_id",
+      "zaman": null,
+      "filtreler": [],
+      "siralama": null,
+      "grafik": "sutun",
+      "guven": 1.0,
+      "uyarilar": []
+     },
+     "bozuk": false,
+     "neden": "",
+     "dogru": false
+    },
+    "Y": {
+     "plan": {
+      "islem": "ortalama",
+      "olcu": "average_speed",
+      "olcu2": null,
+      "boyut": "vehicle_type_id",
+      "zaman": null,
+      "filtreler": [],
+      "siralama": null,
+      "grafik": "sutun",
+      "guven": 1.0,
+      "uyarilar": []
+     },
+     "bozuk": false,
+     "neden": "",
+     "dogru": false
+    },
+    "T kurallı": {
+     "plan": {
+      "islem": "ortalama",
+      "olcu": "average_speed",
+      "olcu2": null,
+      "boyut": "vehicle_type_id",
+      "zaman": null,
+      "filtreler": [],
+      "siralama": null,
+      "grafik": "sutun",
+      "guven": 1.0,
+      "uyarilar": []
+     },
+     "bozuk": false,
+     "neden": "",
+     "dogru": false
+    }
+   },
+   "sure": 15.630337899998267,
+   "p5": {
+    "plan": {
+     "islem": "toplam",
+     "olcu": "average_speed",
+     "olcu2": null,
+     "boyut": "vehicle_type_id",
+     "zaman": null,
+     "filtreler": [],
+     "siralama": null,
+     "grafik": "sutun",
+     "guven": 1.0,
+     "uyarilar": []
+    },
+    "soru": 1,
+    "sorulan": [
+     "işlem"
+    ],
+    "acma": false,
+    "diger": false,
+    "uyari": false,
+    "dogru": false
+   }
+  },
+  {
+   "kod": "A4",
+   "adaylar": {
+    "kural": {
+     "plan": {
+      "islem": "ortalama",
+      "olcu": "average_speed",
+      "olcu2": null,
+      "boyut": null,
+      "zaman": null,
+      "filtreler": [],
+      "siralama": null,
+      "grafik": "sayi",
+      "guven": 0.4,
+      "uyarilar": []
+     },
+     "bozuk": false,
+     "neden": "",
+     "dogru": true
+    },
+    "L250": {
+     "plan": {
+      "islem": "ortalama",
+      "olcu": "average_speed",
+      "olcu2": null,
+      "boyut": null,
+      "zaman": null,
+      "filtreler": [],
+      "siralama": null,
+      "grafik": "sayi",
+      "guven": 1.0,
+      "uyarilar": []
+     },
+     "bozuk": false,
+     "neden": "",
+     "dogru": true
+    },
+    "Y": {
+     "plan": {
+      "islem": "ortalama",
+      "olcu": "average_speed",
+      "olcu2": null,
+      "boyut": null,
+      "zaman": null,
+      "filtreler": [],
+      "siralama": null,
+      "grafik": "sayi",
+      "guven": 1.0,
+      "uyarilar": []
+     },
+     "bozuk": false,
+     "neden": "",
+     "dogru": true
+    }
+   },
+   "sure": 5.23614439999983,
+   "p5": {
+    "plan": {
+     "islem": "ortalama",
+     "olcu": "average_speed",
+     "olcu2": null,
+     "boyut": null,
+     "zaman": null,
+     "filtreler": [],
+     "siralama": null,
+     "grafik": "sayi",
+     "guven": 0.4,
+     "uyarilar": []
+    },
+    "soru": 0,
+    "sorulan": [],
+    "acma": false,
+    "diger": false,
+    "uyari": false,
+    "dogru": true
+   }
+  },
+  {
+   "kod": "B1",
+   "adaylar": {
+    "kural": {
+     "plan": {
+      "islem": "toplam",
+      "olcu": "Tutar",
+      "olcu2": null,
+      "boyut": "Şehir",
+      "zaman": null,
+      "filtreler": [],
+      "siralama": null,
+      "grafik": "sutun",
+      "guven": 0.4,
+      "uyarilar": []
+     },
+     "bozuk": false,
+     "neden": "",
+     "dogru": true
+    },
+    "L250": {
+     "plan": {
+      "islem": "toplam",
+      "olcu": "Tutar",
+      "olcu2": null,
+      "boyut": "Şehir",
+      "zaman": null,
+      "filtreler": [],
+      "siralama": null,
+      "grafik": "sutun",
+      "guven": 1.0,
+      "uyarilar": []
+     },
+     "bozuk": false,
+     "neden": "",
+     "dogru": true
+    },
+    "Y": {
+     "plan": {
+      "islem": "toplam",
+      "olcu": "Tutar",
+      "olcu2": null,
+      "boyut": "Şehir",
+      "zaman": null,
+      "filtreler": [],
+      "siralama": null,
+      "grafik": "sutun",
+      "guven": 1.0,
+      "uyarilar": []
+     },
+     "bozuk": false,
+     "neden": "",
+     "dogru": true
+    }
+   },
+   "sure": 5.358972599999106,
+   "p5": {
+    "plan": {
+     "islem": "toplam",
+     "olcu": "Tutar",
+     "olcu2": null,
+     "boyut": "Şehir",
+     "zaman": null,
+     "filtreler": [],
+     "siralama": null,
+     "grafik": "sutun",
+     "guven": 0.4,
+     "uyarilar": []
+    },
+    "soru": 0,
+    "sorulan": [],
+    "acma": false,
+    "diger": false,
+    "uyari": false,
+    "dogru": true
+   }
+  },
+  {
+   "kod": "B2",
+   "adaylar": {
+    "kural": {
+     "plan": {
+      "islem": "sayim",
+      "olcu": null,
+      "olcu2": null,
+      "boyut": null,
+      "zaman": null,
+      "filtreler": [],
+      "siralama": null,
+      "grafik": "sayi",
+      "guven": 0.9,
+      "uyarilar": [
+       "Hangi sayısal sütunun toplam alınacağı anlaşılamadı; kayıtlar sayıldı."
+      ]
+     },
+     "bozuk": false,
+     "neden": "",
+     "dogru": false
+    },
+    "L250": {
+     "plan": {
+      "islem": "toplam",
+      "olcu": "Ürün Sayısı",
+      "olcu2": null,
+      "boyut": null,
+      "zaman": null,
+      "filtreler": [],
+      "siralama": null,
+      "grafik": "sayi",
+      "guven": 1.0,
+      "uyarilar": []
+     },
+     "bozuk": false,
+     "neden": "",
+     "dogru": true
+    },
+    "Y": {
+     "plan": {
+      "islem": "toplam",
+      "olcu": "Ürün Sayısı",
+      "olcu2": null,
+      "boyut": null,
+      "zaman": null,
+      "filtreler": [],
+      "siralama": null,
+      "grafik": "sayi",
+      "guven": 1.0,
+      "uyarilar": []
+     },
+     "bozuk": false,
+     "neden": "",
+     "dogru": true
+    },
+    "T kurallı": {
+     "plan": {
+      "islem": "toplam",
+      "olcu": "Ürün Sayısı",
+      "olcu2": null,
+      "boyut": null,
+      "zaman": null,
+      "filtreler": [],
+      "siralama": null,
+      "grafik": "sayi",
+      "guven": 1.0,
+      "uyarilar": []
+     },
+     "bozuk": false,
+     "neden": "",
+     "dogru": true
+    }
+   },
+   "sure": 8.551965500000733,
+   "p5": {
+    "plan": {
+     "islem": "toplam",
+     "olcu": "Ürün Sayısı",
+     "olcu2": null,
+     "boyut": null,
+     "zaman": null,
+     "filtreler": [],
+     "siralama": null,
+     "grafik": "sayi",
+     "guven": 1.0,
+     "uyarilar": []
+    },
+    "soru": 0,
+    "sorulan": [],
+    "acma": false,
+    "diger": false,
+    "uyari": false,
+    "dogru": true
+   }
+  },
+  {
+   "kod": "B3",
+   "adaylar": {
+    "kural": {
+     "plan": {
+      "islem": "toplam",
+      "olcu": "Tutar",
+      "olcu2": null,
+      "boyut": "Müşteri Numarası",
+      "zaman": null,
+      "filtreler": [],
+      "siralama": null,
+      "grafik": "sutun",
+      "guven": 0.4,
+      "uyarilar": []
+     },
+     "bozuk": false,
+     "neden": "",
+     "dogru": true
+    },
+    "L250": {
+     "plan": {
+      "islem": "toplam",
+      "olcu": "Tutar",
+      "olcu2": null,
+      "boyut": "Müşteri Numarası",
+      "zaman": null,
+      "filtreler": [],
+      "siralama": null,
+      "grafik": "sutun",
+      "guven": 1.0,
+      "uyarilar": []
+     },
+     "bozuk": false,
+     "neden": "",
+     "dogru": true
+    },
+    "Y": {
+     "plan": {
+      "islem": "toplam",
+      "olcu": "Tutar",
+      "olcu2": null,
+      "boyut": "Müşteri Numarası",
+      "zaman": null,
+      "filtreler": [],
+      "siralama": null,
+      "grafik": "sutun",
+      "guven": 1.0,
+      "uyarilar": []
+     },
+     "bozuk": false,
+     "neden": "",
+     "dogru": true
+    }
+   },
+   "sure": 5.447291099999347,
+   "p5": {
+    "plan": {
+     "islem": "toplam",
+     "olcu": "Tutar",
+     "olcu2": null,
+     "boyut": "Müşteri Numarası",
+     "zaman": null,
+     "filtreler": [],
+     "siralama": null,
+     "grafik": "sutun",
+     "guven": 0.4,
+     "uyarilar": []
+    },
+    "soru": 0,
+    "sorulan": [],
+    "acma": false,
+    "diger": false,
+    "uyari": false,
+    "dogru": true
+   }
+  },
+  {
+   "kod": "B4",
+   "adaylar": {
+    "kural": {
+     "plan": {
+      "islem": "sayim",
+      "olcu": null,
+      "olcu2": null,
+      "boyut": "Müşteri Numarası",
+      "zaman": null,
+      "filtreler": [],
+      "siralama": null,
+      "grafik": "sutun",
+      "guven": 0.95,
+      "uyarilar": [
+       "Müşteri Numarası sayısal bir sütun değil; ortalama yerine kayıtlar sayıldı.",
+       "Uygulayamadım: 'ortalamasını' (istenen işlem (ortalama) planda yok)."
+      ]
+     },
+     "bozuk": false,
+     "neden": "",
+     "dogru": false
+    },
+    "L250": {
+     "plan": {
+      "islem": "ortalama",
+      "olcu": "Tutar",
+      "olcu2": null,
+      "boyut": "Müşteri Numarası",
+      "zaman": null,
+      "filtreler": [],
+      "siralama": null,
+      "grafik": "sutun",
+      "guven": 1.0,
+      "uyarilar": []
+     },
+     "bozuk": false,
+     "neden": "",
+     "dogru": false
+    },
+    "Y": {
+     "plan": {
+      "islem": "ortalama",
+      "olcu": "Ürün Sayısı",
+      "olcu2": null,
+      "boyut": null,
+      "zaman": null,
+      "filtreler": [],
+      "siralama": null,
+      "grafik": "sayi",
+      "guven": 1.0,
+      "uyarilar": []
+     },
+     "bozuk": false,
+     "neden": "",
+     "dogru": false
+    },
+    "T kurallı": {
+     "plan": {
+      "islem": "ortalama",
+      "olcu": "Tutar",
+      "olcu2": null,
+      "boyut": "Müşteri Numarası",
+      "zaman": null,
+      "filtreler": [],
+      "siralama": null,
+      "grafik": "sutun",
+      "guven": 1.0,
+      "uyarilar": []
+     },
+     "bozuk": false,
+     "neden": "",
+     "dogru": false
+    }
+   },
+   "sure": 9.391599399999905,
+   "p5": {
+    "plan": null,
+    "soru": 1,
+    "sorulan": [
+     "ölçü",
+     "işlem",
+     "grup"
+    ],
+    "acma": true,
+    "diger": false,
+    "uyari": false,
+    "dogru": true
+   }
+  },
+  {
+   "kod": "C1",
+   "adaylar": {
+    "kural": {
+     "plan": {
+      "islem": "sayim",
+      "olcu": null,
+      "olcu2": null,
+      "boyut": null,
+      "zaman": null,
+      "filtreler": [],
+      "siralama": null,
+      "grafik": "sayi",
+      "guven": 0.7,
+      "uyarilar": [
+       "Tanımadığım kelime: 'alan'. Sonuç bu kelime dikkate alınmadan hesaplandı."
+      ]
+     },
+     "bozuk": false,
+     "neden": "",
+     "dogru": false
+    },
+    "L250": {
+     "plan": {
+      "islem": "liste",
+      "olcu": "rating",
+      "olcu2": null,
+      "boyut": "No_of_Reviews",
+      "zaman": null,
+      "filtreler": [],
+      "siralama": {
+       "yon": "azalan",
+       "n": 3
+      },
+      "grafik": "tablo",
+      "guven": 1.0,
+      "uyarilar": []
+     },
+     "bozuk": false,
+     "neden": "",
+     "dogru": false
+    },
+    "Y": {
+     "plan": {
+      "islem": "liste",
+      "olcu": "rating",
+      "olcu2": null,
+      "boyut": "No_of_Reviews",
+      "zaman": null,
+      "filtreler": [],
+      "siralama": {
+       "yon": "azalan",
+       "n": 3
+      },
+      "grafik": "tablo",
+      "guven": 1.0,
+      "uyarilar": []
+     },
+     "bozuk": false,
+     "neden": "",
+     "dogru": false
+    },
+    "T kurallı": {
+     "plan": {
+      "islem": "toplam",
+      "olcu": "rating",
+      "olcu2": null,
+      "boyut": "segment",
+      "zaman": null,
+      "filtreler": [],
+      "siralama": {
+       "yon": "azalan",
+       "n": 3
+      },
+      "grafik": "sutun",
+      "guven": 1.0,
+      "uyarilar": [
+       "rating toplanabilir bir ölçü değil; payı hesaplanmadı."
+      ]
+     },
+     "bozuk": false,
+     "neden": "",
+     "dogru": false
+    }
+   },
+   "sure": 11.613301399998818,
+   "p5": {
+    "plan": {
+     "islem": "liste",
+     "olcu": "rating",
+     "olcu2": null,
+     "boyut": null,
+     "zaman": null,
+     "filtreler": [],
+     "siralama": {
+      "yon": "azalan",
+      "n": 3
+     },
+     "grafik": "sutun",
+     "guven": 1.0,
+     "uyarilar": [
+      "rating toplanabilir bir ölçü değil; payı hesaplanmadı."
+     ]
+    },
+    "soru": 2,
+    "sorulan": [
+     "işlem",
+     "grup"
+    ],
+    "acma": false,
+    "diger": false,
+    "uyari": false,
+    "dogru": false
+   }
+  },
+  {
+   "kod": "C2",
+   "adaylar": {
+    "kural": {
+     "plan": {
+      "islem": "ortalama",
+      "olcu": "annual_revenue",
+      "olcu2": null,
+      "boyut": null,
+      "zaman": null,
+      "filtreler": [],
+      "siralama": null,
+      "grafik": "sayi",
+      "guven": 0.7,
+      "uyarilar": []
+     },
+     "bozuk": false,
+     "neden": "",
+     "dogru": true
+    },
+    "L250": {
+     "plan": {
+      "islem": "ortalama",
+      "olcu": "annual_revenue",
+      "olcu2": null,
+      "boyut": null,
+      "zaman": null,
+      "filtreler": [],
+      "siralama": null,
+      "grafik": "sayi",
+      "guven": 1.0,
+      "uyarilar": []
+     },
+     "bozuk": false,
+     "neden": "",
+     "dogru": true
+    },
+    "Y": {
+     "plan": {
+      "islem": "ortalama",
+      "olcu": "annual_revenue",
+      "olcu2": null,
+      "boyut": null,
+      "zaman": null,
+      "filtreler": [],
+      "siralama": null,
+      "grafik": "sayi",
+      "guven": 1.0,
+      "uyarilar": []
+     },
+     "bozuk": false,
+     "neden": "",
+     "dogru": true
+    }
+   },
+   "sure": 5.068344200000865,
+   "p5": {
+    "plan": {
+     "islem": "ortalama",
+     "olcu": "annual_revenue",
+     "olcu2": null,
+     "boyut": null,
+     "zaman": null,
+     "filtreler": [],
+     "siralama": null,
+     "grafik": "sayi",
+     "guven": 0.7,
+     "uyarilar": []
+    },
+    "soru": 0,
+    "sorulan": [],
+    "acma": false,
+    "diger": false,
+    "uyari": false,
+    "dogru": true
+   }
+  },
+  {
+   "kod": "C3",
+   "adaylar": {
+    "kural": {
+     "plan": {
+      "islem": "ortalama",
+      "olcu": "rating",
+      "olcu2": null,
+      "boyut": "segment",
+      "zaman": null,
+      "filtreler": [],
+      "siralama": null,
+      "grafik": "sutun",
+      "guven": 0.7,
+      "uyarilar": []
+     },
+     "bozuk": false,
+     "neden": "",
+     "dogru": true
+    },
+    "L250": {
+     "plan": {
+      "islem": "ortalama",
+      "olcu": "rating",
+      "olcu2": null,
+      "boyut": "segment",
+      "zaman": null,
+      "filtreler": [],
+      "siralama": null,
+      "grafik": "sutun",
+      "guven": 1.0,
+      "uyarilar": []
+     },
+     "bozuk": false,
+     "neden": "",
+     "dogru": true
+    },
+    "Y": {
+     "plan": {
+      "islem": "ortalama",
+      "olcu": "rating",
+      "olcu2": null,
+      "boyut": "segment",
+      "zaman": null,
+      "filtreler": [],
+      "siralama": null,
+      "grafik": "sutun",
+      "guven": 1.0,
+      "uyarilar": []
+     },
+     "bozuk": false,
+     "neden": "",
+     "dogru": true
+    }
+   },
+   "sure": 5.119805100001031,
+   "p5": {
+    "plan": {
+     "islem": "ortalama",
+     "olcu": "rating",
+     "olcu2": null,
+     "boyut": "segment",
+     "zaman": null,
+     "filtreler": [],
+     "siralama": null,
+     "grafik": "sutun",
+     "guven": 0.7,
+     "uyarilar": []
+    },
+    "soru": 0,
+    "sorulan": [],
+    "acma": false,
+    "diger": false,
+    "uyari": false,
+    "dogru": true
+   }
+  },
+  {
+   "kod": "C4",
+   "adaylar": {
+    "kural": {
+     "plan": {
+      "islem": "toplam",
+      "olcu": "Index",
+      "olcu2": null,
+      "boyut": null,
+      "zaman": null,
+      "filtreler": [],
+      "siralama": null,
+      "grafik": "sayi",
+      "guven": 0.4,
+      "uyarilar": []
+     },
+     "bozuk": false,
+     "neden": "",
+     "dogru": false
+    },
+    "L250": {
+     "plan": {
+      "islem": "toplam",
+      "olcu": "Index",
+      "olcu2": null,
+      "boyut": null,
+      "zaman": null,
+      "filtreler": [],
+      "siralama": null,
+      "grafik": "sayi",
+      "guven": 1.0,
+      "uyarilar": []
+     },
+     "bozuk": false,
+     "neden": "",
+     "dogru": false
+    },
+    "Y": {
+     "plan": {
+      "islem": "toplam",
+      "olcu": "Index",
+      "olcu2": null,
+      "boyut": null,
+      "zaman": null,
+      "filtreler": [],
+      "siralama": null,
+      "grafik": "sayi",
+      "guven": 1.0,
+      "uyarilar": []
+     },
+     "bozuk": false,
+     "neden": "",
+     "dogru": false
+    }
+   },
+   "sure": 5.216510299998845,
+   "p5": {
+    "plan": {
+     "islem": "toplam",
+     "olcu": "Index",
+     "olcu2": null,
+     "boyut": null,
+     "zaman": null,
+     "filtreler": [],
+     "siralama": null,
+     "grafik": "sayi",
+     "guven": 0.4,
+     "uyarilar": []
+    },
+    "soru": 0,
+    "sorulan": [],
+    "acma": false,
+    "diger": false,
+    "uyari": false,
+    "dogru": false
+   }
+  }
+ ],
+ "belirsiz": {}
+}

@@ -1,0 +1,15 @@
+// Sütun rolü denemesi (kullanıcının komutları ve beklentileri, 2026-12-11). Tablolar eval/rol_deneme/veri/ (veri yolu eval/datasets'e göre).
+{"veri": "../rol_deneme/veri/ulasim_deneme.csv", "komut": "toplam kaç kişi yolculuk yapmış", "beklenen_plan": {"islem": "toplam", "olcu": "number_of_riders"}, "kod": "A1"}
+{"veri": "../rol_deneme/veri/ulasim_deneme.csv", "komut": "saatlere göre sefer sayısı", "beklenen_plan": {"islem": "toplam", "olcu": "number_of_trips", "boyut": "trip_hour"}, "kod": "A2"}
+{"veri": "../rol_deneme/veri/ulasim_deneme.csv", "komut": "araç türlerine göre yolcu sayılarını karşılaştır", "beklenen_plan": {"islem": "toplam|ortalama", "olcu": "number_of_riders", "boyut": "vehicle_type_id"}, "kod": "A3"}
+{"veri": "../rol_deneme/veri/ulasim_deneme.csv", "komut": "ortalama hız ne kadar", "beklenen_plan": {"islem": "ortalama", "olcu": "average_speed"}, "kod": "A4"}
+{"veri": "../rol_deneme/veri/siparis_deneme.csv", "komut": "şehirlere göre toplam tutar", "beklenen_plan": {"islem": "toplam", "olcu": "Tutar", "boyut": "Şehir"}, "kod": "B1"}
+{"veri": "../rol_deneme/veri/siparis_deneme.csv", "komut": "toplam kaç ürün satılmış", "beklenen_plan": {"islem": "toplam", "olcu": "Ürün Sayısı"}, "kod": "B2"}
+{"veri": "../rol_deneme/veri/siparis_deneme.csv", "komut": "müşteri bazında toplam tutar", "beklenen_plan": {"islem": "toplam", "olcu": "Tutar", "boyut": "Müşteri Numarası"}, "kod": "B3"}
+{"veri": "../rol_deneme/veri/siparis_deneme.csv", "komut": "müşteri numaralarının ortalamasını hesapla", "anlamamali": true, "ret": "anlamsiz", "kod": "B4"}
+{"veri": "../rol_deneme/veri/musteri_deneme.csv", "komut": "en çok yorum alan 3 müşteri", "beklenen_plan": {"islem": "liste", "olcu": "No_of_Reviews", "siralama": {"yon": "azalan", "n": 3}}, "kod": "C1"}
+{"veri": "../rol_deneme/veri/musteri_deneme.csv", "komut": "ortalama yıllık gelir", "beklenen_plan": {"islem": "ortalama", "olcu": "annual_revenue"}, "kod": "C2"}
+{"veri": "../rol_deneme/veri/musteri_deneme.csv", "komut": "segmentlere göre ortalama puan", "beklenen_plan": {"islem": "ortalama", "olcu": "rating", "boyut": "segment"}, "kod": "C3"}
+{"veri": "../rol_deneme/veri/musteri_deneme.csv", "komut": "index değerlerinin toplamını bul", "anlamamali": true, "ret": "anlamsiz", "kod": "C4"}
+{"veri": "../rol_deneme/veri/musteri_deneme.csv", "komut": "index'i 5'ten küçük kayıtları getir", "beklenen_plan": {"islem": "liste", "olcu": null, "filtreler": [{"sutun": "Index", "op": "<", "deger": 5}]}, "kod": "C5"}
+{"veri": "../rol_deneme/veri/musteri_deneme.csv", "komut": "index'e göre ilk 10 kaydı listele", "beklenen_plan": {"islem": "liste", "olcu": "Index", "siralama": {"yon": "artan", "n": 10}}, "kod": "C6"}

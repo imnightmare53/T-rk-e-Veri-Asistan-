@@ -15,6 +15,15 @@
   "_boyut_aciklama": "Sayısal ama gruplama için kullanılan sütunlar (Karar 2a): 'sinif' 1-4, 'kat' 1-10.",
   "boyut": ["sinif", "kat", "seviye", "kademe", "grup", "bolum", "derece", "sube", "donem", "blok", "level", "grade"],
 
+  "_son_kural_aciklama": "Son kural seti (2026-12-11, eval/rol_deneme/RAPOR.md, SEMA.md 'Sütun rolleri'). Bu dört liste ad kelimeleriyle (iyelik eki atılmadan) ve baş kelimeyle karşılaştırılır. sayi: baş kelimesi bunlardan biri olan ya da 'number of X', 'no of X', 'num X' biçimli sayısal sütun ölçüdür, adında kimlik kelimesi olsa da ('No_of_Reviews', 'Kod Sayısı'). saat: baş kelimesi bunlardan biri, 0-23 tam sayı, en az 12 farklı değerli sütun günün saatidir (kategori). sure: adında bunlardan biri geçen sütun günün saati olmaz ('Çalışma Saati', 'haftalik_saat'). ad: baş kelimesi bunlardan biri olan metin sütunu, değerleri kod biçimli olsa da ('Hat A1') kategoridir. 'volume' (ses, hacim), 'hours', 'hourly', 'saatlik' (süre, ücret) ve 'key' (müzikte ton) bilerek yok.",
+  "sayi": ["count", "counts", "cnt", "ct", "qty", "quantity", "total", "sum", "amount", "amt", "sayi", "sayisi",
+           "sayilari", "sayim", "sayimi", "adet", "adedi", "adetler", "adetleri", "miktar", "miktari", "miktarlar",
+           "miktarlari", "toplam", "toplami", "toplamlar", "toplamlari", "tutar", "tutari", "tutarlar", "tutarlari"],
+  "saat": ["saat", "saati", "hour"],
+  "sure": ["sure", "suresi", "duration", "calisma", "mesai", "hours", "haftalik", "gunluk", "aylik", "yillik",
+           "weekly", "daily", "monthly"],
+  "ad": ["name", "names", "ad", "adi", "adlari", "isim", "ismi", "isimleri", "title", "titles"],
+
   "_yogun_aciklama": "Toplanması anlamsız ölçüler (hata analizi KS 4, RISKLER 11): fiyat, puan, not, yaş, oran, yüzde, ortalama; süre ve saat (karar 1a, 2026-12-07). Toplam istenirse geçerlilik denetimi ortalamaya çevirir ve uyarır ('en pahalı 5 ürün' fiyatları toplamaz).",
   "yogun": ["fiyat", "price", "puan", "puani", "not", "notu", "score", "rating", "yas", "age", "oran", "orani", "rate",
             "yuzde", "percent", "ortalama", "average", "avg", "sicaklik", "temperature", "enlem", "boylam",

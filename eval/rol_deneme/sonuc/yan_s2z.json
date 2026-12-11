@@ -1,0 +1,1781 @@
+{
+ "roller": {
+  "eval/datasets/egitim/cagri_merkezi.csv": {
+   "Çağrı No": {
+    "ana": "kimlik",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "3. kural: adında 'no' var"
+   },
+   "Çağrı Zamanı": {
+    "ana": "zaman",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü zaman, kimlikten önce): tarih sütunu"
+   },
+   "Konu": {
+    "ana": "boyut",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü): metin sütunu"
+   },
+   "Kanal": {
+    "ana": "boyut",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü): metin sütunu"
+   },
+   "Temsilci": {
+    "ana": "kimlik",
+    "yanlar": [
+     "boyut"
+    ],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "3. kural: sabit uzunlukta kod biçimli değerler"
+   },
+   "Şehir": {
+    "ana": "boyut",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü): metin sütunu"
+   },
+   "Bekleme Süresi (sn)": {
+    "ana": "olcu",
+    "yanlar": [],
+    "birim": null,
+    "yogun": true,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü): sayısal sütun; adında 'sure' var: toplanmaz"
+   },
+   "Görüşme Süresi (dk)": {
+    "ana": "olcu",
+    "yanlar": [],
+    "birim": null,
+    "yogun": true,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü): sayısal sütun; adında 'sure' var: toplanmaz"
+   },
+   "Memnuniyet Puanı": {
+    "ana": "olcu",
+    "yanlar": [
+     "boyut"
+    ],
+    "birim": null,
+    "yogun": true,
+    "olcek": true,
+    "gerekce": "5. kural (bugünkü): ölçek (5 farklı tam sayı); adında 'puan' var: toplanmaz"
+   },
+   "Çözüldü": {
+    "ana": "boyut",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü): iki değerli (evet/hayır) sütun"
+   }
+  },
+  "eval/datasets/egitim/online_kurs_kayitlari.csv": {
+   "kayit_id": {
+    "ana": "kimlik",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "3. kural: adında 'id' var"
+   },
+   "kayit_tarihi": {
+    "ana": "zaman",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü zaman, kimlikten önce): tarih sütunu"
+   },
+   "kurs_adi": {
+    "ana": "boyut",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü): metin sütunu"
+   },
+   "kategori": {
+    "ana": "boyut",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü): metin sütunu"
+   },
+   "egitmen": {
+    "ana": "boyut",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü): metin sütunu"
+   },
+   "seviye": {
+    "ana": "boyut",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü): metin sütunu"
+   },
+   "cihaz": {
+    "ana": "boyut",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü): metin sütunu"
+   },
+   "sehir": {
+    "ana": "boyut",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü): metin sütunu"
+   },
+   "ucret_tl": {
+    "ana": "olcu",
+    "yanlar": [
+     "boyut"
+    ],
+    "birim": null,
+    "yogun": true,
+    "olcek": true,
+    "gerekce": "5. kural (bugünkü): ölçek (10 farklı tam sayı); adında 'ucret' var: toplanmaz"
+   },
+   "ilerleme_yuzde": {
+    "ana": "olcu",
+    "yanlar": [],
+    "birim": null,
+    "yogun": true,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü): sayısal sütun; adında 'yuzde' var: toplanmaz"
+   },
+   "puan": {
+    "ana": "olcu",
+    "yanlar": [],
+    "birim": null,
+    "yogun": true,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü): sayısal sütun; adında 'puan' var: toplanmaz"
+   },
+   "tamamlandi": {
+    "ana": "boyut",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü): iki değerli (evet/hayır) sütun"
+   }
+  },
+  "eval/datasets/egitim/otel_konaklama.csv": {
+   "Rezervasyon No": {
+    "ana": "kimlik",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "3. kural: adında 'no' var"
+   },
+   "Giriş Tarihi": {
+    "ana": "zaman",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü zaman, kimlikten önce): tarih sütunu"
+   },
+   "Çıkış Tarihi": {
+    "ana": "zaman",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü zaman, kimlikten önce): tarih sütunu"
+   },
+   "Otel": {
+    "ana": "boyut",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü): metin sütunu"
+   },
+   "Şehir": {
+    "ana": "boyut",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü): metin sütunu"
+   },
+   "Oda Tipi": {
+    "ana": "boyut",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü): metin sütunu"
+   },
+   "Rezervasyon Kanalı": {
+    "ana": "boyut",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü): metin sütunu"
+   },
+   "Kişi Sayısı": {
+    "ana": "olcu",
+    "yanlar": [
+     "boyut"
+    ],
+    "birim": null,
+    "yogun": false,
+    "olcek": true,
+    "gerekce": "1. kural: sayı kalıbı -> ölçü (ölçek (5 farklı tam sayı))"
+   },
+   "Gece Sayısı": {
+    "ana": "olcu",
+    "yanlar": [
+     "boyut"
+    ],
+    "birim": null,
+    "yogun": false,
+    "olcek": true,
+    "gerekce": "1. kural: sayı kalıbı -> ölçü (ölçek (9 farklı tam sayı))"
+   },
+   "Gecelik Fiyat (TL)": {
+    "ana": "olcu",
+    "yanlar": [],
+    "birim": null,
+    "yogun": true,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü): sayısal sütun; adında 'fiyat' var: toplanmaz"
+   },
+   "Toplam Tutar (TL)": {
+    "ana": "olcu",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "1. kural: sayı kalıbı -> ölçü (sayısal sütun)"
+   },
+   "İptal": {
+    "ana": "boyut",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü): iki değerli (evet/hayır) sütun"
+   }
+  },
+  "eval/datasets/egitim/sigorta_hasar.csv": {
+   "claim_no": {
+    "ana": "kimlik",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "3. kural: adında 'no' var"
+   },
+   "incident_date": {
+    "ana": "zaman",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü zaman, kimlikten önce): tarih sütunu"
+   },
+   "report_date": {
+    "ana": "zaman",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü zaman, kimlikten önce): tarih sütunu"
+   },
+   "policy_type": {
+    "ana": "boyut",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü): metin sütunu"
+   },
+   "claim_type": {
+    "ana": "boyut",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü): metin sütunu"
+   },
+   "province": {
+    "ana": "boyut",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü): metin sütunu"
+   },
+   "status": {
+    "ana": "boyut",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü): metin sütunu"
+   },
+   "claimed_amount_tl": {
+    "ana": "olcu",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü): sayısal sütun"
+   },
+   "paid_amount_tl": {
+    "ana": "olcu",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü): sayısal sütun"
+   },
+   "adjuster_days": {
+    "ana": "olcu",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü): sayısal sütun"
+   }
+  },
+  "eval/datasets/egitim/spor_salonu_uyelik.csv": {
+   "MemberID": {
+    "ana": "kimlik",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "3. kural: adında 'id' var"
+   },
+   "JoinDate": {
+    "ana": "zaman",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü zaman, kimlikten önce): tarih sütunu"
+   },
+   "MembershipType": {
+    "ana": "boyut",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü): metin sütunu"
+   },
+   "Branch": {
+    "ana": "boyut",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü): metin sütunu"
+   },
+   "Gender": {
+    "ana": "boyut",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü): metin sütunu"
+   },
+   "Age": {
+    "ana": "olcu",
+    "yanlar": [],
+    "birim": null,
+    "yogun": true,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü): sayısal sütun; adında 'age' var: toplanmaz"
+   },
+   "MonthlyFee": {
+    "ana": "olcu",
+    "yanlar": [
+     "boyut"
+    ],
+    "birim": null,
+    "yogun": false,
+    "olcek": true,
+    "gerekce": "5. kural (bugünkü): ölçek (4 farklı tam sayı)"
+   },
+   "WeeklyVisits": {
+    "ana": "olcu",
+    "yanlar": [
+     "boyut"
+    ],
+    "birim": null,
+    "yogun": false,
+    "olcek": true,
+    "gerekce": "5. kural (bugünkü): ölçek (7 farklı tam sayı)"
+   },
+   "LastCheckIn": {
+    "ana": "zaman",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü zaman, kimlikten önce): tarih sütunu"
+   },
+   "PersonalTrainer": {
+    "ana": "boyut",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü): iki değerli (evet/hayır) sütun"
+   }
+  },
+  "eval/datasets/gorulmemis_ayakkabi.csv": {
+   "Satış Tarihi": {
+    "ana": "zaman",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü zaman, kimlikten önce): tarih sütunu"
+   },
+   "Mağaza": {
+    "ana": "boyut",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü): metin sütunu"
+   },
+   "Marka": {
+    "ana": "boyut",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü): metin sütunu"
+   },
+   "Model Türü": {
+    "ana": "boyut",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü): metin sütunu"
+   },
+   "Renk": {
+    "ana": "boyut",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü): metin sütunu"
+   },
+   "Ayakkabı Numarası": {
+    "ana": "kimlik",
+    "yanlar": [
+     "boyut"
+    ],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "3. kural: adında 'numara' var"
+   },
+   "Fiyat": {
+    "ana": "olcu",
+    "yanlar": [],
+    "birim": null,
+    "yogun": true,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü): sayısal sütun; adında 'fiyat' var: toplanmaz"
+   },
+   "Adet": {
+    "ana": "olcu",
+    "yanlar": [
+     "boyut"
+    ],
+    "birim": null,
+    "yogun": false,
+    "olcek": true,
+    "gerekce": "1. kural: sayı kalıbı -> ölçü (ölçek (3 farklı tam sayı))"
+   },
+   "İade": {
+    "ana": "boyut",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü): iki değerli (evet/hayır) sütun"
+   }
+  },
+  "eval/datasets/gorulmemis_emlak.csv": {
+   "İlan Tarihi": {
+    "ana": "zaman",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü zaman, kimlikten önce): tarih sütunu"
+   },
+   "İlçe": {
+    "ana": "boyut",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü): metin sütunu"
+   },
+   "Oda Sayısı": {
+    "ana": "kimlik",
+    "yanlar": [
+     "boyut"
+    ],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "3. kural: sabit uzunlukta kod biçimli değerler"
+   },
+   "Brüt m²": {
+    "ana": "olcu",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü): sayısal sütun"
+   },
+   "Bina Yaşı": {
+    "ana": "olcu",
+    "yanlar": [],
+    "birim": null,
+    "yogun": true,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü): sayısal sütun; adında 'yas' var: toplanmaz"
+   },
+   "Kat": {
+    "ana": "boyut",
+    "yanlar": [
+     "olcu"
+    ],
+    "birim": null,
+    "yogun": false,
+    "olcek": true,
+    "gerekce": "5. kural (bugünkü): ölçek (adında 'kat' var, 13 farklı tam sayı)"
+   },
+   "Isınma": {
+    "ana": "boyut",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü): metin sütunu"
+   },
+   "Eşyalı": {
+    "ana": "boyut",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü): iki değerli (evet/hayır) sütun"
+   },
+   "Fiyat (TL)": {
+    "ana": "olcu",
+    "yanlar": [],
+    "birim": null,
+    "yogun": true,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü): sayısal sütun; adında 'fiyat' var: toplanmaz"
+   }
+  },
+  "eval/datasets/gorulmemis_kafe.csv": {
+   "sipariş zamanı": {
+    "ana": "zaman",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü zaman, kimlikten önce): tarih sütunu"
+   },
+   "şube": {
+    "ana": "boyut",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü): metin sütunu"
+   },
+   "ürün": {
+    "ana": "boyut",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü): metin sütunu"
+   },
+   "kategori": {
+    "ana": "boyut",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü): metin sütunu"
+   },
+   "adet": {
+    "ana": "olcu",
+    "yanlar": [
+     "boyut"
+    ],
+    "birim": null,
+    "yogun": false,
+    "olcek": true,
+    "gerekce": "1. kural: sayı kalıbı -> ölçü (ölçek (4 farklı tam sayı))"
+   },
+   "fiyat (₺)": {
+    "ana": "olcu",
+    "yanlar": [
+     "boyut"
+    ],
+    "birim": null,
+    "yogun": true,
+    "olcek": true,
+    "gerekce": "5. kural (bugünkü): ölçek (9 farklı tam sayı); adında 'fiyat' var: toplanmaz"
+   },
+   "tutar (₺)": {
+    "ana": "olcu",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "1. kural: sayı kalıbı -> ölçü (sayısal sütun)"
+   },
+   "ödeme yöntemi": {
+    "ana": "boyut",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü): metin sütunu"
+   },
+   "bahşiş": {
+    "ana": "olcu",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü): sayısal sütun"
+   }
+  },
+  "eval/datasets/gorulmemis_kargo.csv": {
+   "gonderi_no": {
+    "ana": "kimlik",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "3. kural: adında 'no' var"
+   },
+   "cikis_zamani": {
+    "ana": "zaman",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü zaman, kimlikten önce): tarih sütunu"
+   },
+   "firma": {
+    "ana": "boyut",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü): metin sütunu"
+   },
+   "cikis_sehri": {
+    "ana": "boyut",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü): metin sütunu"
+   },
+   "varis_sehri": {
+    "ana": "boyut",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü): metin sütunu"
+   },
+   "agirlik_kg": {
+    "ana": "olcu",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü): sayısal sütun"
+   },
+   "teslim_suresi_saat": {
+    "ana": "olcu",
+    "yanlar": [],
+    "birim": null,
+    "yogun": true,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü): sayısal sütun; adında 'suresi' var: toplanmaz"
+   },
+   "ucret_tl": {
+    "ana": "olcu",
+    "yanlar": [],
+    "birim": null,
+    "yogun": true,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü): sayısal sütun; adında 'ucret' var: toplanmaz"
+   },
+   "durum": {
+    "ana": "boyut",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü): metin sütunu"
+   }
+  },
+  "eval/datasets/gorulmemis_kutuphane.xlsx": {
+   "OduncTarihi": {
+    "ana": "zaman",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü zaman, kimlikten önce): tarih sütunu"
+   },
+   "IadeTarihi": {
+    "ana": "zaman",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü zaman, kimlikten önce): tarih sütunu"
+   },
+   "KitapTuru": {
+    "ana": "boyut",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü): metin sütunu"
+   },
+   "SayfaSayisi": {
+    "ana": "olcu",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "1. kural: sayı kalıbı -> ölçü (sayısal sütun)"
+   },
+   "UyeTipi": {
+    "ana": "boyut",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü): metin sütunu"
+   },
+   "Sube": {
+    "ana": "boyut",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü): metin sütunu"
+   },
+   "GecikmeGun": {
+    "ana": "olcu",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü): sayısal sütun"
+   },
+   "GecikmeCezasi": {
+    "ana": "olcu",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü): sayısal sütun"
+   }
+  },
+  "eval/datasets/ibb_dogalgaz_aylik.xlsx": {
+   "Yıl": {
+    "ana": "zaman",
+    "yanlar": [
+     "boyut"
+    ],
+    "birim": "yil",
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü zaman, kimlikten önce): adında 'yil' var, değerler yıl aralığında"
+   },
+   "Ay No": {
+    "ana": "zaman",
+    "yanlar": [
+     "boyut"
+    ],
+    "birim": "ay",
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü zaman, kimlikten önce): adında 'ay' var, değerler ay aralığında"
+   },
+   "İlçe": {
+    "ana": "boyut",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü): metin sütunu"
+   },
+   "Dogalgaz Tüketim Miktarı (m3)": {
+    "ana": "olcu",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "1. kural: sayı kalıbı -> ölçü (sayısal sütun)"
+   }
+  },
+  "eval/datasets/ibb_dogalgaz_musteri.csv": {
+   "yil": {
+    "ana": "zaman",
+    "yanlar": [
+     "boyut"
+    ],
+    "birim": "yil",
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü zaman, kimlikten önce): adında 'yil' var, değerler yıl aralığında"
+   },
+   "ilce": {
+    "ana": "boyut",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü): metin sütunu"
+   },
+   "ilce_kodu": {
+    "ana": "kimlik",
+    "yanlar": [
+     "boyut"
+    ],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "3. kural: adında 'kod' var"
+   },
+   "musteri_tipi": {
+    "ana": "boyut",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü): metin sütunu"
+   },
+   "gaz_abone_sayisi": {
+    "ana": "olcu",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "1. kural: sayı kalıbı -> ölçü (sayısal sütun)"
+   },
+   "gaz_kullanici_sayisi": {
+    "ana": "olcu",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "1. kural: sayı kalıbı -> ölçü (sayısal sütun)"
+   },
+   "gaz_tuketimi": {
+    "ana": "olcu",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü): sayısal sütun"
+   }
+  },
+  "eval/datasets/ibb_muze_ziyaretci.xlsx": {
+   "Müze Adı": {
+    "ana": "boyut",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü): metin sütunu"
+   },
+   "Yıl": {
+    "ana": "zaman",
+    "yanlar": [
+     "boyut"
+    ],
+    "birim": "yil",
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü zaman, kimlikten önce): adında 'yil' var, değerler yıl aralığında"
+   },
+   "Değer": {
+    "ana": "olcu",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü): sayısal sütun"
+   }
+  },
+  "eval/datasets/ibb_rayli_sistem_2023.csv": {
+   "passage_cnt": {
+    "ana": "olcu",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "1. kural: sayı kalıbı -> ölçü (sayısal sütun)"
+   },
+   "passanger_cnt": {
+    "ana": "olcu",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "1. kural: sayı kalıbı -> ölçü (sayısal sütun)"
+   },
+   "transaction_year": {
+    "ana": "zaman",
+    "yanlar": [
+     "boyut"
+    ],
+    "birim": "yil",
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü zaman, kimlikten önce): adında 'year' var, değerler yıl aralığında"
+   },
+   "transaction_month": {
+    "ana": "zaman",
+    "yanlar": [
+     "boyut"
+    ],
+    "birim": "ay",
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü zaman, kimlikten önce): adında 'month' var, değerler ay aralığında"
+   },
+   "transaction_day": {
+    "ana": "zaman",
+    "yanlar": [
+     "boyut"
+    ],
+    "birim": "gun",
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü zaman, kimlikten önce): adında 'day' var, değerler gün aralığında"
+   },
+   "line": {
+    "ana": "boyut",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü): metin sütunu"
+   },
+   "station_name": {
+    "ana": "boyut",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü): metin sütunu"
+   },
+   "station_number": {
+    "ana": "kimlik",
+    "yanlar": [
+     "boyut"
+    ],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "3. kural: adında 'number' var"
+   },
+   "town": {
+    "ana": "boyut",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü): metin sütunu"
+   },
+   "longitude": {
+    "ana": "boyut",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü): metin sütunu"
+   },
+   "latitude": {
+    "ana": "olcu",
+    "yanlar": [],
+    "birim": null,
+    "yogun": true,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü): sayısal sütun; adında 'latitude' var: toplanmaz"
+   }
+  },
+  "eval/datasets/satis.csv": {
+   "Tarih": {
+    "ana": "zaman",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü zaman, kimlikten önce): tarih sütunu"
+   },
+   "Bölge": {
+    "ana": "boyut",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü): metin sütunu"
+   },
+   "Şehir": {
+    "ana": "boyut",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü): metin sütunu"
+   },
+   "Ürün Kategorisi": {
+    "ana": "boyut",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü): metin sütunu"
+   },
+   "Satış Adedi": {
+    "ana": "olcu",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "1. kural: sayı kalıbı -> ölçü (sayısal sütun)"
+   },
+   "Satış Tutarı": {
+    "ana": "olcu",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "1. kural: sayı kalıbı -> ölçü (sayısal sütun)"
+   },
+   "Müşteri No": {
+    "ana": "kimlik",
+    "yanlar": [
+     "boyut"
+    ],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "3. kural: adında 'no' var"
+   }
+  },
+  "eval/datasets/sentetik_hastane.csv": {
+   "Protokol No": {
+    "ana": "kimlik",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "3. kural: adında 'protokol' var"
+   },
+   "Yatış Tarihi": {
+    "ana": "zaman",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü zaman, kimlikten önce): tarih sütunu"
+   },
+   "Taburcu Tarihi": {
+    "ana": "zaman",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü zaman, kimlikten önce): tarih sütunu"
+   },
+   "Klinik": {
+    "ana": "boyut",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü): metin sütunu"
+   },
+   "Yaş": {
+    "ana": "olcu",
+    "yanlar": [],
+    "birim": null,
+    "yogun": true,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü): sayısal sütun; adında 'yas' var: toplanmaz"
+   },
+   "Cinsiyet": {
+    "ana": "boyut",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü): metin sütunu"
+   },
+   "İlçe": {
+    "ana": "boyut",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü): metin sütunu"
+   },
+   "SGK": {
+    "ana": "boyut",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü): iki değerli (evet/hayır) sütun"
+   },
+   "Sigorta Türü": {
+    "ana": "boyut",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü): metin sütunu"
+   },
+   "Yatış Süresi (gün)": {
+    "ana": "olcu",
+    "yanlar": [],
+    "birim": null,
+    "yogun": true,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü): sayısal sütun; adında 'sure' var: toplanmaz"
+   },
+   "Tedavi Maliyeti (TL)": {
+    "ana": "olcu",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü): sayısal sütun"
+   },
+   "Taburcu Şekli": {
+    "ana": "boyut",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü): metin sütunu"
+   }
+  },
+  "eval/datasets/sentetik_ik.xlsx": {
+   "PersonelNo": {
+    "ana": "kimlik",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "3. kural: adında 'no' var"
+   },
+   "Departman": {
+    "ana": "boyut",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü): metin sütunu"
+   },
+   "Unvan": {
+    "ana": "boyut",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü): metin sütunu"
+   },
+   "Cinsiyet": {
+    "ana": "boyut",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü): metin sütunu"
+   },
+   "DogumYili": {
+    "ana": "zaman",
+    "yanlar": [
+     "boyut"
+    ],
+    "birim": "yil",
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü zaman, kimlikten önce): adında 'yil' var, değerler yıl aralığında"
+   },
+   "IseGirisTarihi": {
+    "ana": "zaman",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü zaman, kimlikten önce): tarih sütunu"
+   },
+   "Sehir": {
+    "ana": "boyut",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü): metin sütunu"
+   },
+   "CalismaSekli": {
+    "ana": "boyut",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü): metin sütunu"
+   },
+   "BrutMaas": {
+    "ana": "olcu",
+    "yanlar": [],
+    "birim": null,
+    "yogun": true,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü): sayısal sütun; adında 'maas' var: toplanmaz"
+   },
+   "PerformansPuani": {
+    "ana": "olcu",
+    "yanlar": [],
+    "birim": null,
+    "yogun": true,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü): sayısal sütun; adında 'puan' var: toplanmaz"
+   },
+   "KullanilanIzinGun": {
+    "ana": "olcu",
+    "yanlar": [],
+    "birim": null,
+    "yogun": true,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü): sayısal sütun; adında 'izin' var: toplanmaz"
+   },
+   "AyrilisTarihi": {
+    "ana": "zaman",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü zaman, kimlikten önce): tarih sütunu"
+   }
+  },
+  "eval/datasets/sentetik_okul.csv": {
+   "ogr_no": {
+    "ana": "kimlik",
+    "yanlar": [
+     "boyut"
+    ],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "3. kural: adında 'no' var"
+   },
+   "sinif": {
+    "ana": "boyut",
+    "yanlar": [
+     "olcu"
+    ],
+    "birim": null,
+    "yogun": false,
+    "olcek": true,
+    "gerekce": "5. kural (bugünkü): ölçek (adında 'sinif' var, 4 farklı tam sayı)"
+   },
+   "sube": {
+    "ana": "boyut",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü): metin sütunu"
+   },
+   "cinsiyet": {
+    "ana": "boyut",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü): metin sütunu"
+   },
+   "donem": {
+    "ana": "boyut",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü): metin sütunu"
+   },
+   "ders": {
+    "ana": "boyut",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü): metin sütunu"
+   },
+   "haftalik_saat": {
+    "ana": "olcu",
+    "yanlar": [
+     "boyut"
+    ],
+    "birim": null,
+    "yogun": true,
+    "olcek": true,
+    "gerekce": "5. kural (bugünkü): ölçek (5 farklı tam sayı); adında 'saat' var: toplanmaz"
+   },
+   "vize_notu": {
+    "ana": "olcu",
+    "yanlar": [],
+    "birim": null,
+    "yogun": true,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü): sayısal sütun; adında 'not' var: toplanmaz"
+   },
+   "final_notu": {
+    "ana": "olcu",
+    "yanlar": [],
+    "birim": null,
+    "yogun": true,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü): sayısal sütun; adında 'not' var: toplanmaz"
+   },
+   "devamsizlik_gun": {
+    "ana": "olcu",
+    "yanlar": [
+     "boyut"
+    ],
+    "birim": null,
+    "yogun": false,
+    "olcek": true,
+    "gerekce": "5. kural (bugünkü): ölçek (9 farklı tam sayı)"
+   }
+  },
+  "eval/datasets/tur1/Sleep_health_and_lifestyle_dataset.csv": {
+   "Person ID": {
+    "ana": "kimlik",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "3. kural: adında 'id' var"
+   },
+   "Gender": {
+    "ana": "boyut",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü): metin sütunu"
+   },
+   "Age": {
+    "ana": "olcu",
+    "yanlar": [],
+    "birim": null,
+    "yogun": true,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü): sayısal sütun; adında 'age' var: toplanmaz"
+   },
+   "Occupation": {
+    "ana": "boyut",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü): metin sütunu"
+   },
+   "Sleep Duration": {
+    "ana": "olcu",
+    "yanlar": [],
+    "birim": null,
+    "yogun": true,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü): sayısal sütun; adında 'duration' var: toplanmaz"
+   },
+   "Quality of Sleep": {
+    "ana": "olcu",
+    "yanlar": [
+     "boyut"
+    ],
+    "birim": null,
+    "yogun": false,
+    "olcek": true,
+    "gerekce": "5. kural (bugünkü): ölçek (6 farklı tam sayı)"
+   },
+   "Physical Activity Level": {
+    "ana": "boyut",
+    "yanlar": [
+     "olcu"
+    ],
+    "birim": null,
+    "yogun": false,
+    "olcek": true,
+    "gerekce": "5. kural (bugünkü): ölçek (adında 'level' var, 16 farklı tam sayı)"
+   },
+   "Stress Level": {
+    "ana": "boyut",
+    "yanlar": [
+     "olcu"
+    ],
+    "birim": null,
+    "yogun": false,
+    "olcek": true,
+    "gerekce": "5. kural (bugünkü): ölçek (adında 'level' var, 6 farklı tam sayı)"
+   },
+   "BMI Category": {
+    "ana": "boyut",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü): metin sütunu"
+   },
+   "Blood Pressure": {
+    "ana": "kimlik",
+    "yanlar": [
+     "boyut"
+    ],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "3. kural: sabit uzunlukta kod biçimli değerler"
+   }
+  },
+  "eval/datasets/tur1/Social_media_impact_on_life.csv": {
+   "Student_ID": {
+    "ana": "kimlik",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "3. kural: adında 'id' var"
+   },
+   "Age": {
+    "ana": "olcu",
+    "yanlar": [
+     "boyut"
+    ],
+    "birim": null,
+    "yogun": true,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü): sayısal sütun (12 farklı değer: gruplanabilir); adında 'age' var: toplanmaz"
+   },
+   "Gender": {
+    "ana": "boyut",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü): metin sütunu"
+   },
+   "Academic_Level": {
+    "ana": "boyut",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü): metin sütunu"
+   },
+   "Primary_Platform": {
+    "ana": "boyut",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü): metin sütunu"
+   },
+   "Daily_Usage_Hours": {
+    "ana": "olcu",
+    "yanlar": [],
+    "birim": null,
+    "yogun": true,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü): sayısal sütun; adında 'hours' var: toplanmaz"
+   },
+   "Weekend_Extra_Hours": {
+    "ana": "olcu",
+    "yanlar": [],
+    "birim": null,
+    "yogun": true,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü): sayısal sütun; adında 'hours' var: toplanmaz"
+   },
+   "Device_Type": {
+    "ana": "boyut",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü): metin sütunu"
+   },
+   "Sleep_Duration_Hours": {
+    "ana": "olcu",
+    "yanlar": [],
+    "birim": null,
+    "yogun": true,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü): sayısal sütun; adında 'duration' var: toplanmaz"
+   },
+   "Sleep_Quality_Score": {
+    "ana": "olcu",
+    "yanlar": [
+     "boyut"
+    ],
+    "birim": null,
+    "yogun": true,
+    "olcek": true,
+    "gerekce": "5. kural (bugünkü): ölçek (5 farklı tam sayı); adında 'score' var: toplanmaz"
+   },
+   "Late_Night_Usage": {
+    "ana": "boyut",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü): iki değerli (evet/hayır) sütun"
+   },
+   "Social_Comparison_Frequency": {
+    "ana": "boyut",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü): metin sütunu"
+   },
+   "Perceived_Stress_Score": {
+    "ana": "olcu",
+    "yanlar": [],
+    "birim": null,
+    "yogun": true,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü): sayısal sütun; adında 'score' var: toplanmaz"
+   },
+   "Mental_Health_Index": {
+    "ana": "olcu",
+    "yanlar": [],
+    "birim": null,
+    "yogun": true,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü): sayısal sütun; adında 'index' var: toplanmaz"
+   },
+   "Academic_Performance_GPA": {
+    "ana": "olcu",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü): sayısal sütun"
+   },
+   "Overall_Impact": {
+    "ana": "boyut",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü): metin sütunu"
+   }
+  },
+  "eval/datasets/tur1/student_data.csv": {
+   "student_id": {
+    "ana": "kimlik",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "3. kural: adında 'id' var"
+   },
+   "student_name": {
+    "ana": "boyut",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü): metin sütunu"
+   },
+   "branch": {
+    "ana": "boyut",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü): metin sütunu"
+   },
+   "semester": {
+    "ana": "olcu",
+    "yanlar": [
+     "boyut"
+    ],
+    "birim": null,
+    "yogun": false,
+    "olcek": true,
+    "gerekce": "5. kural (bugünkü): ölçek (8 farklı tam sayı)"
+   },
+   "study_hours_per_day": {
+    "ana": "olcu",
+    "yanlar": [],
+    "birim": null,
+    "yogun": true,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü): sayısal sütun; adında 'hours' var: toplanmaz"
+   },
+   "attendance_percentage": {
+    "ana": "olcu",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü): sayısal sütun"
+   },
+   "assignments_completed": {
+    "ana": "olcu",
+    "yanlar": [
+     "boyut"
+    ],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü): sayısal sütun (12 farklı değer: gruplanabilir)"
+   },
+   "total_assignments": {
+    "ana": "olcu",
+    "yanlar": [
+     "boyut"
+    ],
+    "birim": null,
+    "yogun": false,
+    "olcek": true,
+    "gerekce": "5. kural (bugünkü): ölçek (8 farklı tam sayı)"
+   },
+   "previous_score": {
+    "ana": "olcu",
+    "yanlar": [],
+    "birim": null,
+    "yogun": true,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü): sayısal sütun; adında 'score' var: toplanmaz"
+   },
+   "class_participation_score": {
+    "ana": "olcu",
+    "yanlar": [
+     "boyut"
+    ],
+    "birim": null,
+    "yogun": true,
+    "olcek": true,
+    "gerekce": "5. kural (bugünkü): ölçek (8 farklı tam sayı); adında 'score' var: toplanmaz"
+   },
+   "sleep_hours_per_day": {
+    "ana": "olcu",
+    "yanlar": [],
+    "birim": null,
+    "yogun": true,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü): sayısal sütun; adında 'hours' var: toplanmaz"
+   },
+   "extracurricular_hours_per_week": {
+    "ana": "olcu",
+    "yanlar": [],
+    "birim": null,
+    "yogun": true,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü): sayısal sütun; adında 'hours' var: toplanmaz"
+   },
+   "commute_minutes": {
+    "ana": "olcu",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü): sayısal sütun"
+   },
+   "internet_access": {
+    "ana": "boyut",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü): metin sütunu"
+   },
+   "study_group": {
+    "ana": "boyut",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü): iki değerli (evet/hayır) sütun"
+   },
+   "final_score": {
+    "ana": "olcu",
+    "yanlar": [],
+    "birim": null,
+    "yogun": true,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü): sayısal sütun; adında 'score' var: toplanmaz"
+   },
+   "pass_status": {
+    "ana": "boyut",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü): metin sütunu"
+   }
+  }
+ },
+ "belirsiz": {
+  "haftalik_saat": "baş kelime saat ama değerler günün saati koşulunu tutmuyor"
+ }
+}

@@ -1,0 +1,276 @@
+{
+ "roller": {
+  "musteri_deneme.csv": {
+   "Index": {
+    "ana": "kimlik",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "4. kural: değerler ardışık (1..180)"
+   },
+   "customer_number": {
+    "ana": "kimlik",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "3. kural: adında 'number' var"
+   },
+   "No_of_Reviews": {
+    "ana": "olcu",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "1. kural: sayı kalıbı -> ölçü (sayısal sütun)"
+   },
+   "rating": {
+    "ana": "olcu",
+    "yanlar": [],
+    "birim": null,
+    "yogun": true,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü): sayısal sütun; adında 'rating' var: toplanmaz"
+   },
+   "annual_revenue": {
+    "ana": "olcu",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü): sayısal sütun"
+   },
+   "segment": {
+    "ana": "boyut",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü): metin sütunu"
+   }
+  },
+  "rol_kenar_durumlari.csv": {
+   "total_customer_id": {
+    "ana": "kimlik",
+    "yanlar": [
+     "boyut"
+    ],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "3. kural: adında 'id' var"
+   },
+   "hour_id": {
+    "ana": "kimlik",
+    "yanlar": [
+     "boyut"
+    ],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "3. kural: adında 'id' var"
+   },
+   "Count of Order ID": {
+    "ana": "olcu",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "1. kural: sayı kalıbı -> ölçü (sayısal sütun)"
+   },
+   "row_index": {
+    "ana": "kimlik",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "4. kural: değerler ardışık (0..149)"
+   },
+   "Kod": {
+    "ana": "kimlik",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "3. kural: adında 'kod' var"
+   },
+   "Ders Saati": {
+    "ana": "olcu",
+    "yanlar": [
+     "boyut"
+    ],
+    "birim": null,
+    "yogun": true,
+    "olcek": true,
+    "gerekce": "5. kural (bugünkü): ölçek (5 farklı tam sayı); adında 'saat' var: toplanmaz"
+   },
+   "flight_hours": {
+    "ana": "olcu",
+    "yanlar": [],
+    "birim": null,
+    "yogun": true,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü): sayısal sütun; adında 'hours' var: toplanmaz"
+   },
+   "Saat": {
+    "ana": "boyut",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "2. kural: günün saati (24 farklı değer, 0-23)"
+   },
+   "key": {
+    "ana": "olcu",
+    "yanlar": [
+     "boyut"
+    ],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü): sayısal sütun (12 farklı değer: gruplanabilir)"
+   },
+   "Ürün Kodu": {
+    "ana": "kimlik",
+    "yanlar": [
+     "boyut"
+    ],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "3. kural: adında 'kod' var"
+   }
+  },
+  "siparis_deneme.csv": {
+   "Sipariş No": {
+    "ana": "kimlik",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "3. kural: adında 'no' var"
+   },
+   "Sipariş Tarihi": {
+    "ana": "zaman",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü): tarih sütunu"
+   },
+   "Müşteri Numarası": {
+    "ana": "kimlik",
+    "yanlar": [
+     "boyut"
+    ],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "3. kural: adında 'numara' var"
+   },
+   "Ürün Kodu": {
+    "ana": "kimlik",
+    "yanlar": [
+     "boyut"
+    ],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "3. kural: adında 'kod' var"
+   },
+   "Şehir": {
+    "ana": "boyut",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü): metin sütunu"
+   },
+   "Ürün Sayısı": {
+    "ana": "olcu",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "1. kural: sayı kalıbı -> ölçü (sayısal sütun)"
+   },
+   "Tutar": {
+    "ana": "olcu",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "1. kural: sayı kalıbı -> ölçü (sayısal sütun)"
+   }
+  },
+  "ulasim_deneme.csv": {
+   "trip_date": {
+    "ana": "zaman",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü): tarih sütunu"
+   },
+   "trip_hour": {
+    "ana": "boyut",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "2. kural: günün saati (24 farklı değer, 0-23)"
+   },
+   "vehicle_type_id": {
+    "ana": "kimlik",
+    "yanlar": [
+     "boyut"
+    ],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "3. kural: adında 'id' var"
+   },
+   "route_name": {
+    "ana": "kimlik",
+    "yanlar": [
+     "boyut"
+    ],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "3. kural: sabit uzunlukta kod biçimli değerler"
+   },
+   "number_of_trips": {
+    "ana": "olcu",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "1. kural: sayı kalıbı -> ölçü (sayısal sütun)"
+   },
+   "number_of_riders": {
+    "ana": "olcu",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "1. kural: sayı kalıbı -> ölçü (sayısal sütun)"
+   },
+   "average_speed": {
+    "ana": "olcu",
+    "yanlar": [],
+    "birim": null,
+    "yogun": true,
+    "olcek": false,
+    "gerekce": "5. kural (bugünkü): sayısal sütun; adında 'average' var: toplanmaz"
+   }
+  }
+ },
+ "belirsiz": {
+  "total_customer_id": "adda kimlik kelimesiyle birlikte sayı ya da saat kelimesi var",
+  "hour_id": "adda kimlik kelimesiyle birlikte sayı ya da saat kelimesi var",
+  "Kod": "rol kimlik ama ondalık değer var",
+  "Ders Saati": "baş kelime saat ama değerler günün saati koşulunu tutmuyor"
+ }
+}

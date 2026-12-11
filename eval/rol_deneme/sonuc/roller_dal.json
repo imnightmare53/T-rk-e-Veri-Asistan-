@@ -1,0 +1,295 @@
+{
+ "roller": {
+  "musteri_deneme.csv": {
+   "Index": {
+    "ana": "olcu",
+    "yanlar": [],
+    "birim": null,
+    "yogun": true,
+    "olcek": false,
+    "gerekce": "sayısal sütun; adında 'index' var: toplanmaz"
+   },
+   "customer_number": {
+    "ana": "kimlik",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "adında 'number' var"
+   },
+   "No_of_Reviews": {
+    "ana": "olcu",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "sayı kalıbı: ölçü (sayısal sütun)"
+   },
+   "rating": {
+    "ana": "olcu",
+    "yanlar": [],
+    "birim": null,
+    "yogun": true,
+    "olcek": false,
+    "gerekce": "sayısal sütun; adında 'rating' var: toplanmaz"
+   },
+   "annual_revenue": {
+    "ana": "olcu",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "sayısal sütun"
+   },
+   "segment": {
+    "ana": "boyut",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "metin sütunu"
+   }
+  },
+  "rol_kenar_durumlari.csv": {
+   "total_customer_id": {
+    "ana": "kimlik",
+    "yanlar": [
+     "boyut"
+    ],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "adında 'id' var"
+   },
+   "hour_id": {
+    "ana": "kimlik",
+    "yanlar": [
+     "boyut"
+    ],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "adında 'id' var"
+   },
+   "Count of Order ID": {
+    "ana": "olcu",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "sayı kalıbı: ölçü (sayısal sütun)"
+   },
+   "row_index": {
+    "ana": "olcu",
+    "yanlar": [],
+    "birim": null,
+    "yogun": true,
+    "olcek": false,
+    "gerekce": "sayısal sütun; adında 'index' var: toplanmaz"
+   },
+   "Kod": {
+    "ana": "kimlik",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "adında 'kod' var"
+   },
+   "Ders Saati": {
+    "ana": "olcu",
+    "yanlar": [
+     "boyut"
+    ],
+    "birim": null,
+    "yogun": true,
+    "olcek": true,
+    "gerekce": "ölçek (5 farklı tam sayı); adında 'saat' var: toplanmaz"
+   },
+   "flight_hours": {
+    "ana": "olcu",
+    "yanlar": [],
+    "birim": null,
+    "yogun": true,
+    "olcek": false,
+    "gerekce": "sayısal sütun; adında 'hours' var: toplanmaz"
+   },
+   "Saat": {
+    "ana": "boyut",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "günün saati (24 farklı değer, 0-23)"
+   },
+   "key": {
+    "ana": "olcu",
+    "yanlar": [
+     "boyut"
+    ],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "sayısal sütun (12 farklı değer: gruplanabilir)"
+   },
+   "Ürün Kodu": {
+    "ana": "kimlik",
+    "yanlar": [
+     "boyut"
+    ],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "adında 'kod' var"
+   },
+   "haftalik_saat": {
+    "ana": "olcu",
+    "yanlar": [],
+    "birim": null,
+    "yogun": true,
+    "olcek": false,
+    "gerekce": "sayısal sütun; adında 'saat' var: toplanmaz"
+   },
+   "Ürün Adı": {
+    "ana": "boyut",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "metin sütunu (adı ad/isim diyor; kod biçimli değerler kimlik yapmadı)"
+   },
+   "ad_id": {
+    "ana": "kimlik",
+    "yanlar": [
+     "boyut"
+    ],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "adında 'id' var"
+   }
+  },
+  "siparis_deneme.csv": {
+   "Sipariş No": {
+    "ana": "kimlik",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "adında 'no' var"
+   },
+   "Sipariş Tarihi": {
+    "ana": "zaman",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "tarih sütunu"
+   },
+   "Müşteri Numarası": {
+    "ana": "kimlik",
+    "yanlar": [
+     "boyut"
+    ],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "adında 'numara' var"
+   },
+   "Ürün Kodu": {
+    "ana": "kimlik",
+    "yanlar": [
+     "boyut"
+    ],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "adında 'kod' var"
+   },
+   "Şehir": {
+    "ana": "boyut",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "metin sütunu"
+   },
+   "Ürün Sayısı": {
+    "ana": "olcu",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "sayı kalıbı: ölçü (sayısal sütun)"
+   },
+   "Tutar": {
+    "ana": "olcu",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "sayı kalıbı: ölçü (sayısal sütun)"
+   }
+  },
+  "ulasim_deneme.csv": {
+   "trip_date": {
+    "ana": "zaman",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "tarih sütunu"
+   },
+   "trip_hour": {
+    "ana": "boyut",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "günün saati (24 farklı değer, 0-23)"
+   },
+   "vehicle_type_id": {
+    "ana": "kimlik",
+    "yanlar": [
+     "boyut"
+    ],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "adında 'id' var"
+   },
+   "route_name": {
+    "ana": "boyut",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "metin sütunu (adı ad/isim diyor; kod biçimli değerler kimlik yapmadı)"
+   },
+   "number_of_trips": {
+    "ana": "olcu",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "sayı kalıbı: ölçü (sayısal sütun)"
+   },
+   "number_of_riders": {
+    "ana": "olcu",
+    "yanlar": [],
+    "birim": null,
+    "yogun": false,
+    "olcek": false,
+    "gerekce": "sayı kalıbı: ölçü (sayısal sütun)"
+   },
+   "average_speed": {
+    "ana": "olcu",
+    "yanlar": [],
+    "birim": null,
+    "yogun": true,
+    "olcek": false,
+    "gerekce": "sayısal sütun; adında 'average' var: toplanmaz"
+   }
+  }
+ },
+ "belirsiz": {}
+}
