@@ -64,6 +64,7 @@ class Sonuc:
     ek: dict = field(default_factory=dict)
     uyarili: bool = False                  # kısmi cevap uyarısı ya da "kısmen anlaşıldı" (sessiz değil)
     notlu: bool = False                    # süzgeçle uyarıdan nota inen "Tanımadığım kelime" (süzgeçsiz sayımda uyarı)
+    bozuk: bool = False                    # yalnız model: cevap okunamadı (şemaya aykırı, kesik, sunucu hatası); ret DEĞİL
 
 
 def _sonuc(s: PlanSonucu) -> Sonuc:
@@ -94,7 +95,7 @@ def sinif(o: Ornek, s: Sonuc, suzgecsiz: bool = False, dogru=None) -> str:
     if suzgecsiz and s.notlu:
         s = replace(s, uyarili=True)
     if o.anlamamali:
-        if s.plan is None and not s.soru:
+        if s.plan is None and not s.soru and not s.bozuk:
             return "dogru"
         return "uyarili" if (s.uyarili or s.soru) else "sessiz_yanlis"
     if (dogru or _dogru)(o, s.plan):
@@ -171,7 +172,8 @@ class Olcum:
         for o in self.ornekler:
             pl = c.planlayici(o.veri)
             cevap = self.model.plan_uret(girdi(pl, o.komut, o.veri), cevap_semasi(pl))
-            sonuc.append(Sonuc(model_plani(pl, o.komut, cevap), yol="model", ek={"hata": cevap.hata}))
+            sonuc.append(Sonuc(model_plani(pl, o.komut, cevap), yol="model", ek={"hata": cevap.hata},
+                               bozuk=hata_turu(cevap.hata) not in ("", "ret")))
         return sonuc
 
     def once_model(self) -> list[Sonuc]:
@@ -198,6 +200,30 @@ class Olcum:
         return sonuc
 
 
+def hata_turu(hata: str) -> str:
+    """Yalnız model cevabının hata türü: "" (plan var) | ret | sema (plan kurulamadı: şemaya aykırı alan ya da
+    geçersiz JSON; ön kayıttaki "şemaya aykırı cevap") | kesik (CEVAP_JETON'da kesildi) | sunucu (bağlantı, zaman
+    aşımı)."""
+    if not hata:
+        return ""
+    if hata.startswith("ret:"):
+        return "ret"
+    if hata.startswith("plan kurulamadı"):
+        return "sema"
+    if hata.startswith("cevap ") and "kesildi" in hata:
+        return "kesik"
+    return "sunucu"
+
+
+PUANLAMA_KIPI = ("Puanlama kipi: sonuç eşdeğerliği (eval/metrics.py Degerlendirici, karar 2026-12-10: beklenen planla "
+                 "aynı plan, ilişkide sütun sırası önemsiz, ya da aynı boş olmayan sonuç tablosu); eski ölçüt (tam "
+                 "plan aynılığı) ayrıca. Model cevabı sunucuda json_schema ile kısıtlı; model onarımı "
+                 + ("AÇIK" if __import__("nlu.yerel_model", fromlist=["x"]).MODEL_ONARIMI else "kapalı")
+                 + ". Ret: anlamamalı komutta doğru = plan da seçenek de yok; yalnız modelde okunamayan cevap ret "
+                 "sayılmaz; ret nedeni sayılmaz (insan yazımı setlerde beklenen neden yok). Cevaplanmalı komutta "
+                 "ret yanlıştır.")
+
+
 def gereksiz_soru(o: Ornek, s: Sonuc, dogru=None) -> bool:
     """Soru sorulan ama ilk planı zaten doğru olan, belirsiz etiketli olmayan komut (Katkı 1: denetimler bunu
     azaltmalı, doğru cevabı kaybetmeden)."""
@@ -215,7 +241,7 @@ def metrikler(ornekler: list[Ornek], sonuclar: list[Sonuc], dogru=None) -> dict:
         m["soru"] += s.soru
         if o.anlamamali:
             m["an"] += 1
-            red = s.plan is None and not s.soru
+            red = s.plan is None and not s.soru and not s.bozuk   # okunamayan cevap ret sayılmaz (2026-12-11)
             m["an_red"] += red
             m["an_cevap"] += s.plan is not None
             continue
@@ -442,11 +468,14 @@ def hesapla(ornekler: list[Ornek], kayit: dict, bugun: date,
 
     n_cev = sum(not x.anlamamali for x in ornekler)
     model_cevaplari = s["yalnız model (zengin girdi)"]
+    turler = [hata_turu(x.ek.get("hata", "")) for x in model_cevaplari]
     bas = [f"# Taze tur ölçümü · {len(ornekler)} komut (cevaplanmalı {n_cev}, anlamamalı {len(ornekler) - n_cev})"
-           f" · {len({x.veri for x in ornekler})} veri dosyası",
+           f" · {len({x.veri for x in ornekler})} veri dosyası", "", PUANLAMA_KIPI, "",
            f"Model kaydı: {len(kayit)} istem; kayıtta olmayan istem: **{len(m.eksik)}** (0 olmalı); yalnız modelde "
            f"cevapsız/hatalı: {sum(bool(x.ek.get('hata')) and not x.ek['hata'].startswith('ret:') for x in model_cevaplari)}"
-           f", modelin reddi: {sum(x.ek.get('hata', '').startswith('ret:') for x in model_cevaplari)}.",
+           f", modelin reddi: {sum(x.ek.get('hata', '').startswith('ret:') for x in model_cevaplari)}. "
+           f"Yalnız model hata türleri (bütün komutlar): şemaya aykırı {turler.count('sema')}, kesik "
+           f"{turler.count('kesik')}, sunucu {turler.count('sunucu')}.",
            "Model istemi: " + ("**kısa** (LoRA adaptörü yüklü; eğitimdeki istem)" if lora else "uzun (zengin girdi)")
            + ".",
            "Ana satır: kademeli, önce kural, denetimler açık, eşik ≤3, anlam kapalı. \"İlk 2'de doğru\" kullanıcının "
@@ -491,6 +520,7 @@ def hesapla(ornekler: list[Ornek], kayit: dict, bugun: date,
     hepsi = {**s, **denetim, **anlam, **{f"eşik {k}": v for k, v in esik.items()}}
     for i, x in enumerate(ornekler):
         komutlar.append({"veri": x.veri, "satir": x.satir, "komut": x.komut, "anlamamali": x.anlamamali,
+                         "set": (setler or [""] * len(ornekler))[i],
                          **{ad: {"ilk": _dogru(x, v[i].plan), "ilk2": _dogru(x, v[i].plan) or _dogru(x, v[i].ikinci),
                                  "ilk_kati": _dogru_kati(x, v[i].plan),
                                  "ilk2_kati": _dogru_kati(x, v[i].plan) or _dogru_kati(x, v[i].ikinci),
@@ -498,6 +528,7 @@ def hesapla(ornekler: list[Ornek], kayit: dict, bugun: date,
                                  "gereksiz": gereksiz_soru(x, v[i]), "yol": v[i].yol, "sinif": sinif(x, v[i]),
                                  "sinif_suzgecsiz": sinif(x, v[i], suzgecsiz=True)}
                             for ad, v in hepsi.items()},
+                         "model_hata": hata_turu(model_cevaplari[i].ek.get("hata", "")),
                          "sanal": {ad: v[i].sonuc for ad, v in sanal.items()}})
     return "\n".join(bas), komutlar
 

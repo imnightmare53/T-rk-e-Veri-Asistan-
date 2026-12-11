@@ -29,3 +29,18 @@ def test_suzgecli_ve_suzgecsiz_sinif():
     o = Ornek.from_dict({"veri": "v.csv", "komut": "k", "beklenen_plan": p("sayim").to_dict()})
     s = Sonuc(p("liste"), notlu=True)                  # model de aynı yanlış planı buldu: not
     assert sinif(o, s) == "sessiz_yanlis" and sinif(o, s, suzgecsiz=True) == "uyarili"
+
+
+def test_okunamayan_model_cevabi_ret_sayilmaz():
+    """Denetim (2026-12-11): yalnız modelde şemaya aykırı / kesik / sunucu hatalı cevap anlamamalı komutta ret
+    sayılmaz; gerçek ret ({"ret": ...}) sayılır. Hata türleri ayrı sayılır."""
+    from eval.metrics import Ornek
+    from eval.taze_tur import Sonuc, hata_turu, metrikler, sinif
+    an = Ornek.from_dict({"veri": "v.csv", "komut": "k", "anlamamali": True})
+    assert hata_turu("") == "" and hata_turu("ret: anlamsiz") == "ret"
+    assert hata_turu("plan kurulamadı: olcu boş") == "sema"
+    assert hata_turu("cevap 400 jetonda kesildi (plan kurulamadı: x)") == "kesik"
+    assert hata_turu("sunucu: timed out") == "sunucu"
+    ret, bozuk = Sonuc(None), Sonuc(None, bozuk=True)
+    assert sinif(an, ret) == "dogru" and sinif(an, bozuk) == "sessiz_yanlis"
+    assert metrikler([an, an], [ret, bozuk])["an_red"] == 1

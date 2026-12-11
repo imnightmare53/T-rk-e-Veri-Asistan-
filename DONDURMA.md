@@ -499,3 +499,47 @@ Doğrulama süresi: L250 1059 sn, Y adım 200 1111 sn, adım 400 1093 sn, adım 
   ve yeni veride aynı dört ad (veri_degistirme, anlamsiz, tahmin, tabloda_yok); fark adlarda değil dağılımda:
   eski eğitimde tabloda_yok 16, yeni eğitimde 121 örnek. Gruplama farkın ne kadarının bu dağılımdan geldiğini
   gösterecek.
+
+## Dönüşüm kontrolü (2026-12-11, ana ölçümden önce)
+
+Y (adım 765) GGUF'a dönüştürüldü (`tam/adaptor_Y_son.gguf`, `convert_lora_to_gguf.py`). Yerel sunucuda (Q4_K_M
+temel model), kontrol kümesinden tohum 0 ile seçilen 100 örnekte, Kaggle'daki puanlamayla (kısıtsız üretim)
+çalıştırıldı; L250 aynı örneklerde kontrol (`eval/egitim/donusum_kontrol.py`, `eval/results/2026-12-11_donusum_kontrol/`).
+
+| adaptör | Kaggle | yerel | fark | ayrık (29): Kaggle -> yerel |
+|---|---|---|---|---|
+| L250 | 69 | 68 | -1 | 18 -> 19 |
+| Y | 88 | 88 | 0 | 21 -> 24 |
+
+Düşüş benzer (Y'de yok): dönüşümde sorun görülmedi. Not: L250 kısıtsız üretimde bir örnekte `ek_olculer` içine
+nesne yazdı (Kaggle'da o örnekte yazmamıştı); puanlama bunu yanlış sayar (sunucuda şema kısıtlı, oluşmaz).
+
+## Ön kayıt–kod denetimi (2026-12-11, Y'nin insan yazımı setlerde ölçümünden önce)
+
+Ön kayıttaki her ölçüt kodla karşılaştırıldı. Kod ön kayda göre düzeltildi; ön kayıt değişmedi.
+
+- **Ret nedeni.** Kontrol kümesinde (adım seçimi) ret beklenen örnekte doğru = ret ve neden aynı
+  (`eval/egitim/dogrulama.py`); Kaggle paketindeki `beklenen_ret` 40 ret örneğinin kaynağıyla aynı. İnsan
+  yazımı setlerde beklenen neden yok: anlamamalı komutta doğru = plan da seçenek de yok (neden sayılmaz);
+  cevaplanmalı komutta ret yanlıştır. Ön kayıtla uyumlu.
+- **Fark 1 (düzeltildi): okunamayan cevap ret sayılıyordu.** Yalnız model satırında şemaya aykırı / kesik /
+  sunucu hatalı cevap anlamamalı komutta "doğru ret" sayılıyordu (plan yok). Artık yalnız gerçek ret sayılır
+  (`eval/taze_tur.py`, `Sonuc.bozuk`). Etkisi: T, taze_tur3, yalnız model anlamamalı reddi 2/6 -> 0/6 (2 bozuk
+  cevap); karar kurallarında kullanılmıyor.
+- **Fark 2 (düzeltildi): şemaya aykırı cevap ayrı sayılmıyordu.** Özetteki "cevapsız/hatalı" sunucu hatalarını
+  da içeriyordu. Artık hata türleri ayrı: şemaya aykırı (plan kurulamadı: şemaya aykırı alan ya da geçersiz
+  JSON), kesik (400 jetonda), sunucu. Komut başına `model_hata` alanı.
+- **Fark 3 (eklendi): karar kurallarını hesaplayan kod yoktu.** `taze_tur --taban` yalnız kademeli satırında ve
+  tek sette McNemar yapıyordu. `eval/egitim/yeniden_egitim_karar.py`: ana ölçüt (tur1 + taze_tur3 birleşik ve
+  ayrı, yalnız model, Y-L250 McNemar), 381 ölçütü (157 / 208 ayrımı L250 eğitim dosyasının `kaynak` alanından:
+  157'nin hepsi geliştirme dosyalarındaki satırla eşleşti, hiçbiri anlamamalı değil; 365 = 157 + 208), devam
+  kuralının dört koşulu, iddia kuralı, ana sistem seçimi (sanal kullanıcı McNemar, soru oranı, taze_tur3 tek
+  başına), yan ölçütler. Komut başına sonuçlara `set` alanı eklendi (tur1 ile 381 aynı klasörde).
+- **Puanlama kipi** her raporun başında yazılır (`taze_tur` özeti, karar raporu, dönüşüm kontrolü).
+- T ve L250 mevcut kayıtlardan yeni klasörlere yeniden hesaplandı (`eval/results/2026-12-11_yeniden_gel_*`,
+  `taze_testler/sonuclar/2026-12-11_yeniden_taze3_*`): kayıtta olmayan istem 0; sayılar eski özetlerle aynı
+  (yalnız Fark 1'in satırı ve sonradan eklenen sözlük kapsamı bölümü farklı).
+- Uyumlu bulunanlar: ilk planda doğru (sonuç eşdeğerliği, `Degerlendirici`); kademeli uyarısız yanlış (tüm
+  komutlar, süzgeçli = ana sınıf, ön kayıt 2026-12-09); soru oranı (kademeli, tüm komutlar); model onarımı
+  kapalı; LoRA'lı kayıtta kısa istem; Y için yeni kayıt klasörü (L250'nin kaydı aynı kısa istemle aynı özeti
+  verir, karışmamalı).
