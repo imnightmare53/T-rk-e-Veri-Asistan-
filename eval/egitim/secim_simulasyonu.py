@@ -118,6 +118,12 @@ def kullanici_sec(k: Komut, pc: str, cikis: Cikis) -> AnalizPlani:
     a = anahtar(k.o.beklenen, pc)
     if a in s:
         return s[a]
+    if pc == "işlem" and k.o.n_serbest[:1] == [True] and k.o.beklenen.siralama is not None:
+        # n serbest: işlem ve yön tutan seçenek yeter (sistemin n'i yok sayılır)
+        b = k.o.beklenen
+        for p in s.values():
+            if (p.islem, p.pay, p.siralama and p.siralama.yon) == (b.islem, b.pay, b.siralama.yon):
+                return p
     cikis.diger = True
     return k.o.beklenen
 
@@ -392,6 +398,30 @@ def kume_raporu(ad: str, orn: list[Ornek], ad_: dict, idx: list[int], tokenler: 
     return t
 
 
+def tek_alternatifle(o: Ornek, alt: AnalizPlani, serbest: bool) -> Ornek:
+    from dataclasses import replace as dc_replace
+    return dc_replace(o, beklenen=alt, alternatifler=[], n_serbest=[serbest])
+
+
+def alternatifli(hesap, k: Komut) -> Cikis:
+    """Beklenen cevapta alternatif varsa sanal kullanıcı bir alternatife bağlı kalır: konuşma her alternatif için
+    ayrı yürütülür; en az soruyla doğruya ulaşan (eşitlikte "Diğer"siz, sonra dosyadaki sıra) seçilir. hesap(k):
+    Komut -> Cikis. Doğruluk bütün alternatiflere göre (Degerlendirici)."""
+    bek = k.o.beklenenler()
+    if len(bek) <= 1 or not DEGERLENDIRICI.genis:
+        return hesap(k)
+    en_iyi = None
+    for sira, (alt, serbest) in enumerate(bek):
+        kk = Komut.__new__(Komut)
+        kk.__dict__ = {**k.__dict__, "o": tek_alternatifle(k.o, alt, serbest)}
+        c = hesap(kk)
+        dogru = not c.acma and DEGERLENDIRICI.dogru(k.o, c.plan)
+        anahtar_ = (not dogru, 1 if c.acma else len(c.sorulan), c.diger, sira)
+        if en_iyi is None or anahtar_ < en_iyi[0]:
+            en_iyi = (anahtar_, c)
+    return en_iyi[1]
+
+
 def t_beklenmez(k: Komut) -> bool:
     """Kural, L250 ve Y her parçada anlaşıyorsa (hepsi ret ya da hepsinin planı her parçada aynı) T'nin oyu
     çoğunluğu değiştiremez: T beklenmez."""
@@ -428,10 +458,9 @@ def secilen_raporu(ad: str, orn: list[Ornek], ad_: dict, idx: list[int]) -> tupl
          *BASLIK_SECILEN]
     olcumler = {}
     for pol in ("P5", "P5r"):
-        temel = [politika(pol, k) for k in ks]
         for kad, so in (("", False), (" + sonuç kontrolü", True)):
-            cs = [kontrollu(k, Cikis(c.plan, list(c.sorulan), c.acma, c.diger, False, c.cevapsiz), False, so, set())
-                  for k, c in zip(ks, temel)]
+            cs = [alternatifli(lambda kk, pol=pol, so=so: kontrollu(kk, politika(pol, kk), False, so, set()), k)
+                  for k in ks]
             m = olc(ks, cs)
             olcumler[pol + kad] = m
             t.append(satir(f"**{pol}{kad}**" if kad else f"{pol}{kad}", m).replace(
@@ -466,12 +495,16 @@ def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(prog="python -m eval.egitim.secim_simulasyonu")
     p.add_argument("--cikti", type=Path, default=SONUC_KLASORU / "2026-12-11_secim.md")
     p.add_argument("--secilen", action="store_true", help="yalnız P5 ve P5r (T'li havuz) ve T'yi beklememe denetimi")
+    p.add_argument("--genis", action="store_true",
+                   help="2026-12-11 ön kaydının puanlaması (alternatifler, ilk n, eğilim, dağılım; BEKLENEN_BICIM.md)")
     a = p.parse_args(argv)
     taze = komut_yolu(Path("taze_tur3.jsonl"))
     if (h := cikti_denetle(GEL_DOSYALARI + [taze], [a.cikti])):
         print(h, file=sys.stderr)
         return 2
+    DEGERLENDIRICI.genis = a.genis
     t = ["# Seçim ve parça sorusu politikaları: simülasyon (2026-12-11 oturumunun kayıtlı cevapları)", "",
+         f"Puanlama: **{'geniş (2026-12-11 ön kaydı: alternatifler, ilk n, eğilim, dağılım)' if a.genis else 'eski (yalnız beklenen_plan)'}**.",
          "Puanlama kipi: eval.taze_tur ile aynı (Degerlendirici: sonuç eşdeğerliği); adaylar yalnız model ilk plan "
          "ve kuralların ilk planı; model yeniden çalıştırılmadı. Sayım kuralı: "
          f"**{'AÇIK' if ym.SAYIM_KURALI else 'kapalı'}** (T = T kurallı).",

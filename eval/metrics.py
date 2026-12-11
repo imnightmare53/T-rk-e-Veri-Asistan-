@@ -16,8 +16,10 @@ küçük harfe göre karşılaştırılır; tarihler gün çözünürlüğünded
 """
 from __future__ import annotations
 
+import itertools
 import math
-from dataclasses import dataclass, field
+import re
+from dataclasses import dataclass, field, replace
 from typing import Any
 
 import pandas as pd
@@ -30,24 +32,75 @@ TAM_PLAN_ALANLARI = [a for a in ALANLAR if a != "grafik"]
 ILK_K = 3
 
 
+# --- beklenen cevap biçimi (eval/BEKLENEN_BICIM.md, karar 2026-12-11) ----------------------------------
+EN_COK_ALTERNATIF = 32
+_AYRAC = re.compile(r"(?<!\\)\|")
+
+
+def _ayir(s: str) -> list[str]:
+    """"A|B" -> ["A", "B"]; "\\|" gerçek "|" karakteridir."""
+    return [x.replace("\\|", "|") for x in _AYRAC.split(s)]
+
+
+def _ac(x: Any) -> list[Any]:
+    """Bir JSON değerindeki "|" alternatiflerinin bütün birleşimleri (metin değerlerinde)."""
+    if isinstance(x, str):
+        return _ayir(x)
+    if isinstance(x, dict):
+        anahtarlar = list(x)
+        return [dict(zip(anahtarlar, k)) for k in itertools.product(*(_ac(x[a]) for a in anahtarlar))]
+    if isinstance(x, list):
+        return [list(k) for k in itertools.product(*(_ac(e) for e in x))]
+    return [x]
+
+
+def beklenenleri_ac(d: dict[str, Any]) -> list[tuple[dict, bool]]:
+    """beklenen_plan (tek plan ya da liste) ve alternatif_planlar -> [(plan sözlüğü, n serbest mi)], dosyadaki sırayla.
+    "n": "*" -> n yok sayılır (serbest). EN_COK_ALTERNATIF aşılırsa ValueError."""
+    bp = d.get("beklenen_plan")
+    planlar = (bp if isinstance(bp, list) else [bp]) + list(d.get("alternatif_planlar", []))
+    sonuc = []
+    for p in planlar:
+        for a in _ac(p):
+            s = a.get("siralama") if isinstance(a, dict) else None
+            serbest = isinstance(s, dict) and s.get("n") == "*"
+            if serbest:
+                a = {**a, "siralama": {**s, "n": None}}
+            sonuc.append((a, serbest))
+            if len(sonuc) > EN_COK_ALTERNATIF:
+                raise ValueError(f"komut başına en çok {EN_COK_ALTERNATIF} alternatif")
+    return sonuc
+
+
 @dataclass
 class Ornek:
     veri: str
     komut: str
-    beklenen: AnalizPlani | None          # anlamamalı komutlarda None
+    beklenen: AnalizPlani | None          # anlamamalı komutlarda None; alternatif varsa ilki
     belirsiz: bool = False
     alternatifler: list[AnalizPlani] = field(default_factory=list)
     anlamamali: bool = False
     olgular: list[str] = field(default_factory=list)
     satir: int = 0                        # dosyadaki satır numarası (hata listesinde)
+    n_serbest: list[bool] = field(default_factory=list)       # [beklenen] + alternatifler sırasıyla
+    ret_nedenleri: list[str] = field(default_factory=list)    # anlamamalıda kabul edilen ret nedenleri
+
+    def beklenenler(self) -> list[tuple[AnalizPlani, bool]]:
+        planlar = ([self.beklenen] if self.beklenen is not None else []) + list(self.alternatifler)
+        serbest = self.n_serbest or [False] * len(planlar)
+        return list(zip(planlar, serbest))
 
     @classmethod
     def from_dict(cls, d: dict[str, Any], satir: int = 0) -> "Ornek":
         anlamamali = bool(d.get("anlamamali"))
-        beklenen = None if anlamamali else AnalizPlani.from_dict(d["beklenen_plan"])
-        return cls(d["veri"], d["komut"], beklenen, bool(d.get("belirsiz")),
-                   [AnalizPlani.from_dict(p) for p in d.get("alternatif_planlar", [])],
-                   anlamamali, list(d.get("olgular", [])), satir)
+        nedenler = _ayir(d["ret"]) if isinstance(d.get("ret"), str) else []
+        if anlamamali:
+            return cls(d["veri"], d["komut"], None, bool(d.get("belirsiz")), [], True,
+                       list(d.get("olgular", [])), satir, [], nedenler)
+        acik = beklenenleri_ac(d)
+        planlar = [AnalizPlani.from_dict(p) for p, _ in acik]
+        return cls(d["veri"], d["komut"], planlar[0], bool(d.get("belirsiz")), planlar[1:], False,
+                   list(d.get("olgular", [])), satir, [s for _, s in acik], nedenler)
 
 
 @dataclass
@@ -192,9 +245,11 @@ class Degerlendirici:
     tablo_al: veri adı -> DataFrame (planlayıcının profil.df'i); None ise yalnız kural 1.
     kati(): eski ölçüt (tam_plan_ayni), yan yana raporlamak için."""
 
-    def __init__(self, tablo_al=None) -> None:
+    def __init__(self, tablo_al=None, genis: bool = False) -> None:
         self.tablo_al = tablo_al
+        self.genis = genis          # 2026-12-11 ön kaydı: alternatifler, ilk n, eğilim ve dağılım kuralları
         self._tablolar: dict = {}
+        self._sonuclar: dict = {}
 
     @staticmethod
     def kati(o: Ornek, p: AnalizPlani | None) -> bool:
@@ -203,15 +258,72 @@ class Degerlendirici:
     def dogru(self, o: Ornek, p: AnalizPlani | None) -> bool:
         if p is None or o.beklenen is None:
             return False
-        if iliski_simetrik_ayni(o.beklenen, p):
+        if not self.genis:              # eski ölçüt: yalnız beklenen_plan (alternatif_planlar sayılmaz)
+            return self._tek(o.veri, o.beklenen, p)
+        return any(self._genis_tek(o.veri, b, p, serbest) for b, serbest in o.beklenenler())
+
+    def _tek(self, veri: str, beklenen_plan: AnalizPlani, p: AnalizPlani) -> bool:
+        if iliski_simetrik_ayni(beklenen_plan, p):
             return True
         if self.tablo_al is None:
             return False
-        beklenen = self._tablo(o.veri, o.beklenen)
+        beklenen = self._tablo(veri, beklenen_plan)
         if beklenen is None or beklenen.empty:
             return False
-        bulunan = self._tablo(o.veri, p)
+        bulunan = self._tablo(veri, p)
         return bulunan is not None and tablolar_ayni(beklenen, bulunan)
+
+    def _genis_tek(self, veri: str, b: AnalizPlani, p: AnalizPlani, n_serbest: bool) -> bool:
+        """2026-12-11 ön kaydının puanlama kuralları (ana doğruluk yine sonuç eşdeğerliği)."""
+        if n_serbest and b.siralama is not None:            # n serbest: sistemin n'i yok sayılır
+            if p.siralama is None:
+                return False
+            p = replace(p, siralama=replace(p.siralama, n=None))
+        if self._tek(veri, b, p):
+            return True
+        if b.islem.value == "egilim" and p.islem.value == "egilim":       # zaman ayrıntısı serbest
+            return (b.zaman is not None and p.zaman is not None and b.zaman.sutun == p.zaman.sutun
+                    and (b.olcu, frozenset(b.ek_olculer)) == (p.olcu, frozenset(p.ek_olculer))
+                    and b.boyut == p.boyut and _filtreler(b) == _filtreler(p))
+        if b.islem.value == "dagilim" and p.islem.value == "dagilim":     # aralık sayısı serbest
+            return (b.olcu or b.boyut) == (p.olcu or p.boyut) and _filtreler(b) == _filtreler(p)
+        if not n_serbest and b.siralama is not None and b.siralama.n:      # ilk n: sıralama sütununun değerleri
+            return self._ilk_n_ayni(veri, b, p)
+        return False
+
+    def _sonuc(self, veri: str, plan: AnalizPlani):
+        from data.executor import calistir
+        if self.tablo_al is None:
+            return None
+        try:
+            df = self.tablo_al(veri)
+        except Exception:
+            return None
+        k = (id(df), plan.to_json())
+        if k not in self._sonuclar:
+            try:
+                self._sonuclar[k] = calistir(df, plan)
+            except Exception:
+                self._sonuclar[k] = None
+        return self._sonuclar[k]
+
+    def _ilk_n_ayni(self, veri: str, b: AnalizPlani, p: AnalizPlani) -> bool:
+        """Satırlar değil, sıralama sütununun adı ve sıralı ilk n değeri (sınırdaki eşitlikte hangi satırın
+        seçildiği önemsiz)."""
+        if p.siralama is None or p.siralama.yon != b.siralama.yon:
+            return False
+        sb, sp = self._sonuc(veri, b), self._sonuc(veri, p)
+        if sb is None or sp is None:
+            return False
+        sutun = lambda plan, s: plan.olcu if plan.islem.value == "liste" else s.y      # noqa: E731
+        cb, cp = sutun(b, sb), sutun(p, sp)
+        if not cb or cb != cp or cb not in sb.tablo.columns or cp not in sp.tablo.columns:
+            return False
+        n = b.siralama.n
+        x, y = sb.tablo[cb].head(n).reset_index(drop=True), sp.tablo[cp].head(n).reset_index(drop=True)
+        if len(x) == 0 or len(x) != len(y):
+            return False
+        return tablolar_ayni(x.to_frame(), y.to_frame())
 
     def _tablo(self, veri: str, plan: AnalizPlani):
         from data.executor import calistir

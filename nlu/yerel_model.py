@@ -437,6 +437,9 @@ def plan_istek_govdesi(mesajlar: list[dict], sema: dict) -> dict:
         "max_tokens": CEVAP_JETON,
         "response_format": {"type": "json_schema", "json_schema": {"name": "plan", "schema": sema}},
         "chat_template_kwargs": {"enable_thinking": False},   # Qwen için; Gemma'da sunucu --reasoning off
+        # İstem önbelleği kapalı (karar 2026-12-11, dondurulan ayar): açıkken aynı istem farklı cevap verebiliyordu
+        # (T'nin 30 isteminde iki çalıştırmada 19 aynı; tek slotla 28). Kapalıyken 30/30 (T, L250, Y).
+        "cache_prompt": False,
     }
 
 
