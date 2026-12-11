@@ -40,7 +40,7 @@ from datetime import date
 from pathlib import Path
 
 from eval.egitim.tavan_analizi import (GEL, GEL_DOSYALARI, OTURUM, PARCALAR, adaylari_topla, ayni_sonuc,
-                                       parca_degeri)
+                                       parca_anahtari, parca_degeri)
 from eval.egitim.yeniden_egitim_karar import gorulen_157
 from eval.metrics import Ornek
 from eval.run_experiments import ornekleri_oku
@@ -64,7 +64,7 @@ class Cikis:
 
 
 def anahtar(p: AnalizPlani, pc: str) -> str:
-    return repr(parca_degeri(p, pc))
+    return parca_anahtari(p, pc)
 
 
 def birlestir(secim: dict[str, AnalizPlani]) -> AnalizPlani | None:
@@ -92,9 +92,12 @@ def calisir(o: Ornek, p: AnalizPlani | None) -> bool:
 class Komut:
     """Bir komut, bir havuz: adayların cevapları ve parça değerleri."""
 
-    def __init__(self, o: Ornek, cevaplar: dict[str, tuple[AnalizPlani | None, bool]], tokenler=None) -> None:
+    def __init__(self, o: Ornek, cevaplar: dict, tokenler=None) -> None:
+        """cevaplar: aday adı -> Aday (tavan_analizi) ya da (plan, bozuk)."""
         self.o, self.tokenler = o, tokenler
-        self.c = {m: p for m, (p, bozuk) in cevaplar.items() if not bozuk}      # okunamayan aday değil
+        cevaplar = {m: (a.plan, a.bozuk, a.neden) if hasattr(a, "plan") else (*a, "") for m, a in cevaplar.items()}
+        self.c = {m: p for m, (p, bozuk, _) in cevaplar.items() if not bozuk}      # okunamayan aday değil
+        self.neden = {m: n for m, (p, bozuk, n) in cevaplar.items() if not bozuk and p is None}
         self.planli = {m: p for m, p in self.c.items() if p is not None}
 
     def anlasti(self, a: str, b: str) -> bool:
@@ -222,6 +225,11 @@ def politika(ad: str, k: Komut, agirlik=None, esik: float = 0.5) -> Cikis:
             return hemen(k, k.c["kural"])
         return oylama(k, agirlik, esik)
     if ad == "P5":
+        return oylama(k, None)
+    if ad == "P5r":     # L250 ve Y aynı nedenle ret diyorsa o nedenle ret; değilse P5 (karar 2026-12-11)
+        if ("L250" in k.c and "Y" in k.c and k.c["L250"] is None and k.c["Y"] is None
+                and k.neden.get("L250") and k.neden.get("L250") == k.neden.get("Y")):
+            return hemen(k, None)
         return oylama(k, None)
     if ad == "P6":
         return oylama(k, agirlik, esik)
@@ -384,6 +392,60 @@ def kume_raporu(ad: str, orn: list[Ornek], ad_: dict, idx: list[int], tokenler: 
     return t
 
 
+def t_beklenmez(k: Komut) -> bool:
+    """Kural, L250 ve Y her parçada anlaşıyorsa (hepsi ret ya da hepsinin planı her parçada aynı) T'nin oyu
+    çoğunluğu değiştiremez: T beklenmez."""
+    uc = ("kural", "L250", "Y")
+    if not all(m in k.c for m in uc):
+        return False
+    planlar = [k.c[m] for m in uc]
+    if all(p is None for p in planlar):
+        return True
+    if any(p is None for p in planlar):
+        return False
+    return all(len({anahtar(p, pc) for p in planlar}) == 1 for pc in PARCALAR)
+
+
+def ayni_cikis(o: Ornek, a: Cikis, b: Cikis) -> bool:
+    return (a.acma == b.acma and len(a.sorulan) == len(b.sorulan) and a.uyari == b.uyari and a.diger == b.diger
+            and a.cevapsiz == b.cevapsiz and ayni_sonuc(o, a.plan, b.plan)
+            and DEGERLENDIRICI.dogru(o, a.plan) == DEGERLENDIRICI.dogru(o, b.plan))
+
+
+BASLIK_SECILEN = ["| politika (T'li havuz) | sorusuz doğru | ≤1 soruyla doğru | ≤2 soruyla doğru | soru oranı (payda: "
+                  "bütün komutlar) | ort. soru (payda: bütün komutlar) | açma isteği | uyarısız yanlış | \"Diğer\" ile "
+                  "doğru | anlamamalı: doğru ret | sonuç kontrolünün doğruya gereksiz uyarısı |",
+                  "|---|---|---|---|---|---|---|---|---|---|---|"]
+
+
+def secilen_raporu(ad: str, orn: list[Ornek], ad_: dict, idx: list[int]) -> tuple[list[str], dict]:
+    """P5 ve P5r (T'li havuz), sonuç kontrolüyle ve kontrolsüz; T'nin beklenmediği komutlar ve doğrulaması."""
+    uyeler = HAVUZLAR["T'li"]
+    ks = [Komut(orn[i], {m: ad_[m][i] for m in uyeler}) for i in idx]
+    ks3 = [Komut(orn[i], {m: ad_[m][i] for m in uyeler if m != "T kurallı"}) for i in idx]
+    n_cev = sum(not k.o.anlamamali for k in ks)
+    t = [f"## {ad} (cevaplanmalı {n_cev}, anlamamalı {len(ks) - n_cev}; soru oranı paydası {len(ks)})", "",
+         *BASLIK_SECILEN]
+    olcumler = {}
+    for pol in ("P5", "P5r"):
+        temel = [politika(pol, k) for k in ks]
+        for kad, so in (("", False), (" + sonuç kontrolü", True)):
+            cs = [kontrollu(k, Cikis(c.plan, list(c.sorulan), c.acma, c.diger, False, c.cevapsiz), False, so, set())
+                  for k, c in zip(ks, temel)]
+            m = olc(ks, cs)
+            olcumler[pol + kad] = m
+            t.append(satir(f"**{pol}{kad}**" if kad else f"{pol}{kad}", m).replace(
+                f"| {m['an_ret']}/{m['an']} |", f"| **{m['an_ret']}/{m['an']}** |"))
+    bekle = [t_beklenmez(k) for k in ks]
+    farkli = {pol: sum(not ayni_cikis(k.o, politika(pol, k), politika(pol, k3))
+                       for k, k3, b in zip(ks, ks3, bekle) if b) for pol in ("P5", "P5r")}
+    t += ["", f"T beklenmeyen komut (kural, L250, Y her parçada anlaşıyor): **{sum(bekle)}/{len(ks)}** "
+          f"(cevaplanmalı {sum(b for b, k in zip(bekle, ks) if not k.o.anlamamali)}, anlamamalı "
+          f"{sum(b for b, k in zip(bekle, ks) if k.o.anlamamali)}). Bu komutlarda T'siz çıkışın T'li çıkıştan farklı "
+          f"olduğu komut: P5 {farkli['P5']}, P5r {farkli['P5r']} (0 olmalı).", ""]
+    return t, {"olc": olcumler, "bekle": bekle, "farkli": farkli}
+
+
 def tokenleri_al(orn: list[Ornek], ad_: dict) -> list:
     """Komut başına (tokenler, sütun eşleşmesi aralığındaki indisler): kuralların planlayıcısından."""
     from eval.taze_tur import Olcum
@@ -403,6 +465,7 @@ def main(argv: list[str] | None = None) -> int:
     import nlu.yerel_model as ym
     p = argparse.ArgumentParser(prog="python -m eval.egitim.secim_simulasyonu")
     p.add_argument("--cikti", type=Path, default=SONUC_KLASORU / "2026-12-11_secim.md")
+    p.add_argument("--secilen", action="store_true", help="yalnız P5 ve P5r (T'li havuz) ve T'yi beklememe denetimi")
     a = p.parse_args(argv)
     taze = komut_yolu(Path("taze_tur3.jsonl"))
     if (h := cikti_denetle(GEL_DOSYALARI + [taze], [a.cikti])):
@@ -420,18 +483,24 @@ def main(argv: list[str] | None = None) -> int:
     orn = [o for d in GEL_DOSYALARI for o in ornekleri_oku(d)]
     setler = [d.stem for d in GEL_DOSYALARI for _ in ornekleri_oku(d)]
     ad_ = adaylari_topla(orn, date(2026, 12, 6), {m: GEL / f"2026-12-11_oturum_gel_{m}" for m in OTURUM})
-    tok = tokenleri_al(orn, ad_)
+    tok = None if a.secilen else tokenleri_al(orn, ad_)
     orn3 = ornekleri_oku(taze)
     ad3 = adaylari_topla(orn3, date(2026, 12, 10), {m: SONUC_KLASORU / f"2026-12-11_oturum_taze3_{m}" for m in OTURUM})
-    tok3 = tokenleri_al(orn3, ad3)
+    tok3 = None if a.secilen else tokenleri_al(orn3, ad3)
     it1 = [i for i, s in enumerate(setler) if s == "gelistirme_tur1"]
     orn_ana = [orn[i] for i in it1] + orn3
     ad_ana = {m: [ad_[m][i] for i in it1] + ad3[m] for m in ad_}
-    tok_ana = [tok[i] for i in it1] + tok3
-    t += kume_raporu("**Karar kümesi: tur1 + taze_tur3**", orn_ana, ad_ana, list(range(len(orn_ana))), tok_ana)
+    tok_ana = None if a.secilen else [tok[i] for i in it1] + tok3
     gorulen = gorulen_157()
     i208 = [i for i, s in enumerate(setler) if s != "gelistirme_tur1" and (s, orn[i].satir) not in gorulen]
-    t += kume_raporu("Kontrol: 381'in L250 eğitiminde geçmeyen kısmı (208 + anlamamalı 16)", orn, ad_, i208, tok)
+    if a.secilen:
+        b, _ = secilen_raporu("**Karar kümesi: tur1 + taze_tur3**", orn_ana, ad_ana, list(range(len(orn_ana))))
+        t += b
+        b, _ = secilen_raporu("Kontrol: 381'in L250 eğitiminde geçmeyen kısmı (208 + anlamamalı 16)", orn, ad_, i208)
+        t += b
+    else:
+        t += kume_raporu("**Karar kümesi: tur1 + taze_tur3**", orn_ana, ad_ana, list(range(len(orn_ana))), tok_ana)
+        t += kume_raporu("Kontrol: 381'in L250 eğitiminde geçmeyen kısmı (208 + anlamamalı 16)", orn, ad_, i208, tok)
     a.cikti.write_text("\n".join(t) + "\n", encoding="utf-8")
     print(f"yazıldı: {a.cikti}")
     return 0

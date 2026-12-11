@@ -63,6 +63,20 @@ def parca_degeri(p: AnalizPlani, parca: str):
     return _filtreler(p)
 
 
+def kanonik(x) -> str:
+    """Sıradan bağımsız metin: kümelerin öğeleri sıralanır (repr(frozenset) sırası süreçten sürece değişir;
+    2026-12-11 düzeltmesi: aynı değer farklı anahtar alıp sahte ayrılık sayılıyordu)."""
+    if isinstance(x, (set, frozenset)):
+        return "{" + ",".join(sorted(kanonik(e) for e in x)) + "}"
+    if isinstance(x, (tuple, list)):
+        return "(" + ",".join(kanonik(e) for e in x) + ")"
+    return repr(x)
+
+
+def parca_anahtari(p: AnalizPlani, parca: str) -> str:
+    return kanonik(parca_degeri(p, parca))
+
+
 def parca_koy(p: AnalizPlani, kaynak: AnalizPlani, parcalar) -> AnalizPlani | None:
     """p'nin verilen parçalarını kaynaktakiyle değiştirir; kurulamazsa None."""
     d, k = p.to_dict(), kaynak.to_dict()
@@ -81,8 +95,8 @@ def parca_koy(p: AnalizPlani, kaynak: AnalizPlani, parcalar) -> AnalizPlani | No
 class Aday:
     """Bir komut için bir adayın cevabı: plan, ret (plan None) ya da okunamayan (bozuk; aday sayılmaz)."""
 
-    def __init__(self, ad: str, plan: AnalizPlani | None, bozuk: bool = False) -> None:
-        self.ad, self.plan, self.bozuk = ad, plan, bozuk
+    def __init__(self, ad: str, plan: AnalizPlani | None, bozuk: bool = False, neden: str = "") -> None:
+        self.ad, self.plan, self.bozuk, self.neden = ad, plan, bozuk, neden      # neden: modelin ret nedeni
 
 
 def ayni_sonuc(o: Ornek, a: AnalizPlani | None, b: AnalizPlani | None) -> bool:
@@ -110,7 +124,7 @@ def grup(o: Ornek, adaylar: list[Aday]) -> str:
     soru = int(len(planlar) < len(temsil))                 # ret mi plan mı
     if not planlar:
         return "b"
-    ayrilan = [pc for pc in PARCALAR if len({repr(parca_degeri(p, pc)) for p in planlar}) > 1]
+    ayrilan = [pc for pc in PARCALAR if len({parca_anahtari(p, pc) for p in planlar}) > 1]
     soru += len(ayrilan)
     if soru > 2:
         return "e"
@@ -144,7 +158,8 @@ def adaylari_topla(ornekler: list[Ornek], bugun: date, klasor: dict[str, Path]) 
                 TABLOLAR.setdefault(v, o.calistirici().planlayici(v).profil.df)
             DEGERLENDIRICI.tablo_al = TABLOLAR.__getitem__
             s = o.yalniz_model()
-            sonuc["T kurallı" if kurali else ad] = [Aday(ad, x.plan, x.bozuk) for x in s]
+            sonuc["T kurallı" if kurali else ad] = [
+                Aday(ad, x.plan, x.bozuk, h[5:] if (h := x.ek.get("hata", "")).startswith("ret: ") else "") for x in s]
     ym.SAYIM_KURALI = eski
     k = o.kural()
     sonuc["kural"] = [Aday("kural", x.plan) for x in k]
