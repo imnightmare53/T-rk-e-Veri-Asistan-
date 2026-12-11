@@ -122,7 +122,7 @@ def karar(gel: dict[str, Path], taze: dict[str, Path], egitim: Path = EGITIM_L25
 
     # --- ana ölçüt
     t += ["## Ana ölçüt: yalnız model, ilk planda doğru (cevaplanmalı)", "",
-          "| küme | T | L250 | Y | yalnız Y doğru | yalnız L250 doğru | p (Y-L250) |", "|---|---|---|---|---|---|---|"]
+          "| küme | T | L250 | Y | Y'nin düzelttiği (L250 yanlış, Y doğru) | Y'nin bozduğu (L250 doğru, Y yanlış) | p (Y-L250) |", "|---|---|---|---|---|---|---|"]
     sonuc = {}
     for ad, k in (("**tur1 + taze_tur3 (ana)**", ana), ("tur1", tur1), ("taze_tur3", tz)):
         c = k.cevaplanmali()
@@ -137,7 +137,7 @@ def karar(gel: dict[str, Path], taze: dict[str, Path], egitim: Path = EGITIM_L25
 
     # --- 381
     t += ["", "## 381 geliştirme komutu: yalnız model, ilk planda doğru (Y ile L250)", "",
-          "| parça | L250 | Y | yalnız Y doğru | yalnız L250 doğru | p |", "|---|---|---|---|---|---|"]
+          "| parça | L250 | Y | Y'nin düzelttiği (L250 yanlış, Y doğru) | Y'nin bozduğu (L250 doğru, Y yanlış) | p |", "|---|---|---|---|---|---|"]
     olcut208 = True
     for ad, c in (("L250 eğitiminde geçen (raporlanır, test edilmez)", gor), ("**geçmeyen (ölçüt)**", gormeyen)):
         y, l = c.deger("Y", ilk_model), c.deger("L250", ilk_model)
@@ -153,7 +153,7 @@ def karar(gel: dict[str, Path], taze: dict[str, Path], egitim: Path = EGITIM_L25
     e = {m: sum(ana.deger(m, sema)) for m in ("T", "L250", "Y")}
     kosullar = [
         ("1. ana ölçütte Y ≥ L250", f"{y_ana} / {l_ana}", y_ana >= l_ana),
-        ("2. 208 görülmemiş komutta anlamlı kayıp yok", f"kazanç {k208[0]}, kayıp {k208[1]}, p = {k208[2]:.3f}",
+        ("2. 208 görülmemiş komutta anlamlı kayıp yok", f"düzeltilen {k208[0]}, bozulan {k208[1]}, p = {k208[2]:.3f}",
          olcut208),
         (f"3a. kademeli uyarısız yanlış (tüm {len(ana.k)} komut) Y ≤ L250", f"{s['Y']} / {s['L250']}",
          s["Y"] <= s["L250"]),
@@ -167,7 +167,7 @@ def karar(gel: dict[str, Path], taze: dict[str, Path], egitim: Path = EGITIM_L25
               f"{e['T']}.)"]
     ik = [("Y > L250 (ana ölçüt)", f"{y_ana} / {l_ana}", y_ana > l_ana),
           ("McNemar p < 0,05 (ana ölçüt)", f"p = {p_ana:.3f}", p_ana < 0.05),
-          ("208 ölçütü tutmuş", f"kazanç {k208[0]}, kayıp {k208[1]}, p = {k208[2]:.3f}", olcut208)]
+          ("208 ölçütü tutmuş", f"düzeltilen {k208[0]}, bozulan {k208[1]}, p = {k208[2]:.3f}", olcut208)]
     iddia = all(k[2] for k in ik)
     t += ["", "## İddia kuralı (raporda \"Y daha iyi\" demek için)", "", "| koşul | sayı | geçti mi |", "|---|---|---|"]
     t += [f"| {a} | {b} | {'geçti' if c else 'KALDI'} |" for a, b, c in ik]
@@ -193,7 +193,7 @@ def karar(gel: dict[str, Path], taze: dict[str, Path], egitim: Path = EGITIM_L25
     t += ["", "## Ana sistem seçimi (kademeli T ile Y; tur1 + taze_tur3)", "", "| koşul | Y / T | tuttu mu |",
           "|---|---|---|"]
     t += [f"| {a} | {b_} | {'evet' if c_ else 'HAYIR'} |" for a, b_, c_ in ak]
-    t += ["", f"McNemar (sanal başarı, Y-T): yalnız Y {ya}, yalnız T {yt}, p = {p:.3f}"
+    t += ["", f"McNemar (sanal başarı, Y-T): Y'nin düzelttiği (T yanlış, Y doğru) {ya}, bozduğu (T doğru, Y yanlış) {yt}, p = {p:.3f}"
               + ("" if p < 0.05 else " (anlamlı değil: raporda \"eğilim\")"),
           "", f"Ana sistem: **{'Y' if secim else 'T kalır'}**"]
 
@@ -232,10 +232,10 @@ def karar(gel: dict[str, Path], taze: dict[str, Path], egitim: Path = EGITIM_L25
 
 # Eski şemalı T cevaplarına dayanan önceki sonuçlar (kullanıcı isteği 2026-12-11): ilk raporlandıkları biçimde
 # (eski ölçüt/kod; notlar 2026-12-10), yanlarında aynı karşılaştırma eski kayıtlardan bugünkü kodla ve yeni oturumla.
-ONCEKI = {"381 cevaplanmalı (365)": "292 -> 312 (+40/-20, p=.013)",
-          "L250 eğitiminde geçen (157)": "135 -> 140 (+12/-7)",
-          "geçmeyen (208)": "157 -> 172 (+28/-13, p=.028)",
-          "geçmeyen, tablosu eğitimde olmayan": "(191) 149 -> 160 (p=.090)",
+ONCEKI = {"381 cevaplanmalı (365)": "292 -> 312; düzelttiği 40, bozduğu 20; p=.013",
+          "L250 eğitiminde geçen (157)": "135 -> 140; düzelttiği 12, bozduğu 7",
+          "geçmeyen (208)": "157 -> 172; düzelttiği 28, bozduğu 13; p=.028",
+          "geçmeyen, tablosu eğitimde olmayan": "(191) 149 -> 160; p=.090 (düzelten/bozan notlarda yok)",
           "tur1 (39)": "19 -> 19"}
 
 
@@ -251,16 +251,17 @@ def eski_t_bolumu(G: dict, E: dict, egitim: Path) -> list[str]:
     t = ["", "## Eski şemalı T'ye dayanan önceki sonuçlar: L250 ile T, yalnız model, ilk planda doğru", "",
          "Önceki geliştirme ölçümlerinde T'nin cevapları kapsam genişletmesinden (2026-12-08) önceki şemayla "
          "üretilmişti (DONDURMA.md, ayar aynılığı kontrolü). Raporda **yeni oturumun** sayıları kullanılır; eskiler "
-         "yalnız karşılaştırma için.", "",
-         "| parça | önce raporlanan (T -> L250) | eski kayıtlar, bugünkü kod: T -> L250 (+/-, p) | "
-         "**yeni oturum: T -> L250 (+/-, p)** |", "|---|---|---|---|"]
+         "yalnız karşılaştırma için. Her hücrede L250'nin T'ye göre düzelttiği (T yanlış, L250 doğru) ve bozduğu "
+         "(T doğru, L250 yanlış) komut sayısı; McNemar p bu iki sayıdan.", "",
+         "| parça | önce raporlanan (T -> L250) | eski kayıtlar, bugünkü kod: T -> L250 | "
+         "**yeni oturum: T -> L250** |", "|---|---|---|---|"]
     for ad, sec in parcalar:
         hucre = []
         for M in (E, G):
             c = Kume({"T": M["T"], "L250": M["L250"], "Y": M["L250"]}, sec).cevaplanmali()
             tv, lv = c.deger("T", ilk_model), c.deger("L250", ilk_model)
             ya, yt, p = mcnemar(lv, tv)
-            hucre.append(f"({len(c.k)}) {sum(tv)} -> {sum(lv)} (+{ya}/-{yt}, p={p:.3f})")
+            hucre.append(f"({len(c.k)}) {sum(tv)} -> {sum(lv)}; düzelttiği {ya}, bozduğu {yt}; p={p:.3f}")
         t.append(f"| {ad} | {ONCEKI[ad]} | {hucre[0]} | **{hucre[1]}** |")
     t += ["", "Önce raporlanan sayılar eski ölçütle (sonuç eşdeğerliği öncesi, 2026-12-10 öğlen) hesaplanmıştı; "
           "orta sütun aynı eski kayıtları bugünkü ölçüt ve kodla verir (fark ölçütten ve aradaki tur değişikliklerinden), "
