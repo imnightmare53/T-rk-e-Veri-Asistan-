@@ -448,6 +448,33 @@ class YerelModel:
         self.adres, self.zaman_asimi = adres.rstrip("/"), zaman_asimi
         self._baglam: int | None = None
         self._lora: bool | None = None
+        self._adaptor_listesi: list[dict] | None = None
+
+    def _adaptorler(self) -> list[dict] | None:
+        """Sunucunun /lora-adapters listesi; ulaşılamazsa None (bir sonraki çağrıda yeniden sorulur)."""
+        if self._adaptor_listesi is None:
+            try:
+                with urllib.request.urlopen(f"{self.adres}/lora-adapters", timeout=3) as y:
+                    liste = json.loads(y.read().decode("utf-8"))
+            except (urllib.error.URLError, OSError, ValueError):
+                return None
+            self._adaptor_listesi = [a for a in liste if isinstance(a, dict)] if isinstance(liste, list) else []
+        return self._adaptor_listesi
+
+    def ikili_sunucu(self) -> bool:
+        """Dondurma-3 sunucusu mu (nlu/model_sunucu.py: iki adaptör, --lora-init-without-apply)? Bu sunucu
+        adaptörlerin ölçeğini /lora-adapters'ta 1.0 bildiriyor ve "lora" alanı olmayan isteğe adaptörleri
+        uyguluyor (2026-12-11 denemesi). Bu yüzden istekler ölçeği açıkça verir (lora_alani)."""
+        from nlu.model_sunucu import ADAPTORLER
+        liste = self._adaptorler()
+        return bool(liste) and [os.path.basename(str(a.get("path", ""))) for a in liste] == list(ADAPTORLER["gemma"])
+
+    def lora_alani(self) -> list[dict] | None:
+        """İsteğin "lora" alanı: dondurma-3 sunucusunda bütün adaptörler ölçek 0 (T, temel model; canlı provadaki
+        T isteğiyle aynı); başka sunucuda None (alan gönderilmez, eski davranış)."""
+        if not self.ikili_sunucu():
+            return None
+        return [{"id": int(a.get("id", i)), "scale": 0.0} for i, a in enumerate(self._adaptorler() or [])]
 
     def baglam(self) -> int:
         """Sunucunun bağlam uzunluğu (n_ctx); öğrenilemezse 0."""
@@ -464,12 +491,11 @@ class YerelModel:
         """Sunucuda etkin (ölçeği 0 olmayan) bir LoRA adaptörü var mı (llama-server /lora-adapters)? Sunucuya
         ulaşılamazsa False (bir sonraki çağrıda yeniden sorulur)."""
         if self._lora is None:
-            try:
-                with urllib.request.urlopen(f"{self.adres}/lora-adapters", timeout=3) as y:
-                    liste = json.loads(y.read().decode("utf-8"))
-            except (urllib.error.URLError, OSError, ValueError):
+            liste = self._adaptorler()
+            if liste is None:
                 return False
-            self._lora = any(float(a.get("scale", 1.0)) != 0 for a in liste if isinstance(a, dict))
+            # dondurma-3 sunucusunda istekler adaptörleri 0 ölçekle gönderir: model T, istem uzun
+            self._lora = not self.ikili_sunucu() and any(float(a.get("scale", 1.0)) != 0 for a in liste)
         return self._lora
 
     def hazir_mi(self) -> bool:
@@ -484,6 +510,8 @@ class YerelModel:
         govde = {"messages": mesajlar, "temperature": 0, "max_tokens": en_cok_jeton,
                  "response_format": {"type": "json_schema", "json_schema": {"name": "cevap", "schema": sema}},
                  "chat_template_kwargs": {"enable_thinking": False}}
+        if (lora := self.lora_alani()) is not None:
+            govde["lora"] = lora
         istek = urllib.request.Request(f"{self.adres}/v1/chat/completions", json.dumps(govde).encode("utf-8"),
                                        {"Content-Type": "application/json"})
         try:
@@ -508,6 +536,8 @@ class YerelModel:
 
     def plan_uret(self, mesajlar: list[dict], sema: dict) -> ModelCevabi:
         govde = plan_istek_govdesi(mesajlar, sema)
+        if (lora := self.lora_alani()) is not None:
+            govde["lora"] = lora
         istek = urllib.request.Request(f"{self.adres}/v1/chat/completions", json.dumps(govde).encode("utf-8"),
                                        {"Content-Type": "application/json"})
         bas = time.perf_counter()

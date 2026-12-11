@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 import time
 import urllib.error
@@ -38,8 +39,21 @@ class Cevap:
         self.plan, self.hata, self.ret = plan, hata, ret
 
 
-def sor(mesajlar: list[dict], sema: dict, model: str) -> tuple[Cevap, str, float]:
-    """nlu.yerel_model.YerelModel.plan_uret ile aynı çözüm; yalnız adaptör ölçeği istekte."""
+class SunucuHatasi(RuntimeError):
+    """Sunucuya ulaşılamadı: ölçüm durur (kayıttaki cevaplarla --devam edilebilir)."""
+
+
+def cevabi_coz(ham: str, bitis: str) -> Cevap:
+    """Ham cevap -> Cevap (canlı ve kayıttan sürdürmede aynı yol)."""
+    plan, hata, ret, _ = cevap_coz(ham)
+    if plan is None and not ret and bitis == "length":
+        hata = f"cevap {CEVAP_JETON} jetonda kesildi ({hata})"
+    return Cevap(plan, hata, ret)
+
+
+def sor(mesajlar: list[dict], sema: dict, model: str) -> tuple[Cevap, str, float, str]:
+    """nlu.yerel_model.YerelModel.plan_uret ile aynı çözüm; yalnız adaptör ölçeği istekte.
+    Dönüş: (cevap, ham metin, süre, finish_reason)."""
     g = {**plan_istek_govdesi(mesajlar, sema),
          "lora": [{"id": 0, "scale": OLCEK[model][0]}, {"id": 1, "scale": OLCEK[model][1]}]}
     istek = urllib.request.Request(f"{SUNUCU}/v1/chat/completions", json.dumps(g).encode("utf-8"),
@@ -49,17 +63,19 @@ def sor(mesajlar: list[dict], sema: dict, model: str) -> tuple[Cevap, str, float
         with urllib.request.urlopen(istek, timeout=300) as y:
             c = json.loads(y.read().decode("utf-8"))
     except (urllib.error.URLError, OSError, ValueError) as e:
-        return Cevap(None, f"sunucu: {type(e).__name__}", ""), "", time.perf_counter() - bas
+        return Cevap(None, f"sunucu: {type(e).__name__}", ""), "", time.perf_counter() - bas, ""
     sure = time.perf_counter() - bas
     ham = c["choices"][0]["message"].get("content") or ""
-    plan, hata, ret, _ = cevap_coz(ham)
-    if plan is None and not ret and c["choices"][0].get("finish_reason") == "length":
-        hata = f"cevap {CEVAP_JETON} jetonda kesildi ({hata})"
-    return Cevap(plan, hata, ret), ham, sure
+    bitis = c["choices"][0].get("finish_reason") or ""
+    return cevabi_coz(ham, bitis), ham, sure, bitis
 
 
-def canli_adaylar(orn, bugun: date, kayit_dosyasi):
-    """Komut başına {aday: Aday}, sorulan modeller ve süre."""
+def canli_adaylar(orn, bugun: date, kayit_dosyasi, onceki: dict[int, dict] | None = None,
+                  sunucu_hatasinda_dur: bool = False):
+    """Komut başına ({aday: Aday}, süre). onceki: sıra -> kayıt satırı (kaldığı yerden sürdürme): o komutların
+    ham cevapları yeniden çözülür, sunucuya sorulmaz, kayda yeniden yazılmaz. sunucu_hatasinda_dur: sunucu
+    hatası aday "okunamadı" sayılmaz, SunucuHatasi atılır."""
+    onceki = onceki or {}
     c = Olcum(orn, None, bugun).calistirici()
     for o in orn:
         TABLOLAR.setdefault(o.veri, c.planlayici(o.veri).profil.df)
@@ -68,21 +84,37 @@ def canli_adaylar(orn, bugun: date, kayit_dosyasi):
     for o in orn:
         pl = c.planlayici(o.veri)
         bas = time.perf_counter()
+        eski = onceki.get(len(sonuc))
         k = _sonuc(pl.planla(o.komut))
         ad = {"kural": Aday("kural", k.plan)}
         sema = cevap_semasi(pl)
-        hamlar = {}
+        hamlar, bitisler = {}, {}
         for m, mes in (("L250", kisa_girdi), ("Y", kisa_girdi), ("T", zengin_girdi)):
             if m == "T" and t_beklenmez(Komut(o, ad)):
                 break
-            cv, ham, _ = sor(mes(pl, o.komut, o.veri), sema, m)
-            hamlar[m] = ham
+            if eski is not None:
+                if m not in eski["hamlar"]:
+                    raise ValueError(f"kayıtta {len(sonuc)}. komutun {m} cevabı yok (kayıt bu akışla yazılmamış)")
+                ham, bitis = eski["hamlar"][m], eski.get("bitis", {}).get(m, "")
+                cv = cevabi_coz(ham, bitis)
+            else:
+                cv, ham, _, bitis = sor(mes(pl, o.komut, o.veri), sema, m)
+                if sunucu_hatasinda_dur and hata_turu(cv.hata) == "sunucu":
+                    raise SunucuHatasi(f"{len(sonuc) + 1}. komut, {m}: {cv.hata}")
+            hamlar[m], bitisler[m] = ham, bitis
             bozuk = hata_turu(cv.hata) not in ("", "ret")
             ad["T kurallı" if m == "T" else m] = Aday(m, model_plani(pl, o.komut, cv) if cv.plan else None, bozuk,
                                                        cv.ret if cv.plan is None and not bozuk else "")
-        sure = time.perf_counter() - bas
-        kayit_dosyasi.write(json.dumps({"sira": len(sonuc), "hamlar": hamlar, "sure": sure}, ensure_ascii=False) + "\n")
-        kayit_dosyasi.flush()
+        if eski is not None:
+            if set(eski["hamlar"]) != set(hamlar):
+                raise ValueError(f"kayıtta {len(sonuc)}. komutun sorulan modelleri farklı")
+            sure = eski["sure"]
+        else:
+            sure = time.perf_counter() - bas
+            kayit_dosyasi.write(json.dumps({"sira": len(sonuc), "hamlar": hamlar, "bitis": bitisler, "sure": sure},
+                                           ensure_ascii=False) + "\n")
+            kayit_dosyasi.flush()
+            os.fsync(kayit_dosyasi.fileno())
         sonuc.append((ad, sure))
         print(f"{len(sonuc)}", file=sys.stderr, flush=True)
     return sonuc

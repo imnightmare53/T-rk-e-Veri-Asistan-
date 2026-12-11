@@ -34,7 +34,7 @@ taze tur bitene kadar değişmez. Doğrulama (taze turdan hemen önce):
 | sha256 | `85a896a047553e842f25297ee5b031d64ff30147d9c4af17b1e4b394cd1fab87` |
 | Yedek (sunum, `--qwen`) | `Qwen3.5-4B-Q4_K_M.gguf`, sha256 `00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4`; taze turda ölçülmez |
 | Sunucu | llama.cpp `llama-server` build 13043 (commit 6606b17dd), CUDA 12.4 |
-| Başlatma | `python -m nlu.model_sunucu` → `-ngl 99 -c 4096 --jinja --reasoning off --reasoning-budget 0` |
+| Başlatma | `python -m nlu.model_sunucu` → `-ngl 99 -c 4096 --jinja --reasoning off --reasoning-budget 0`. **dondurma-3'ten beri** iki adaptörle: `--lora adaptor_500_en_iyi.gguf --lora adaptor_Y_son.gguf --lora-init-without-apply`, 4 slot (varsayılan), istekte `cache_prompt: false` ve adaptör ölçekleri (aşağıda, "Dondurma-3") |
 | Düşünme | kapalı (`--reasoning off --reasoning-budget 0`; Gemma `enable_thinking=false`'a uymuyor) |
 | Bağlam | 4096 jeton (en uzun istem 2709 + cevap 400) |
 | İstek | `/v1/chat/completions`, `temperature: 0`, `max_tokens: 400` (`CEVAP_JETON`), `response_format: json_schema` |
@@ -650,3 +650,169 @@ plan. Anlaşma sonuca göre. Parçalar: işlem (islem + pay + siralama), ölçü
 Ana küme (tur1 + taze_tur3, 102 cevaplanmalı), tam havuz (T kuralsız ya da kurallı, ikisi aynı): a) 26, b) 1,
 c) 42, d) 11, e) 22. Tamamlayıcılık L250–Y: ikisi de doğru 51, yalnız L250 13, yalnız Y 14, en az biri 78; T, L250,
 Y'den doğru olan model sayısı 0 / 1 / 2 / 3: 23 / 20 / 37 / 22 (T kurallı: 23 / 19 / 27 / 33).
+
+## Dondurma-3: seçim sistemi ve taze_tur4 ön kaydı (2026-12-11; taze_tur4 açılmadan ve ölçülmeden ÖNCE)
+
+**Sürüm:** git etiketi `dondurma-3` (bu bölümü ve `eval/dondurma.json` sistem grubunu içeren commit; sistem grubu
+`--sistem-yaz dondurma-3 --adaptor ~/yerel_modeller/egitim/tam/adaptor_500_en_iyi.gguf --adaptor
+~/yerel_modeller/egitim/tam/adaptor_Y_son.gguf` ile yazıldı). taze_tur4'ün 9 tablosu ve komut dosyası `taze`
+grubunda (`--taze-ekle`; özetler kullanıcının değerleriyle 10/10 aynı).
+
+**Sistem (dondurma-3'te donar):**
+- Adaylar: kural sistemi (ilk plan), T (temel model, uzun istem, sayım kuralı açık), L250 (`adaptor_500_en_iyi.gguf`,
+  250. adım), Y (`adaptor_Y_son.gguf`, 765. adım). Hepsi tek llama-server'da (-ngl 99 -c 4096, --jinja
+  --reasoning off --reasoning-budget 0, 4 slot (llama-server varsayılanı), istem önbelleği kapalı: istek gövdesinde
+  `cache_prompt: false`); iki adaptör `--lora-init-without-apply` ile yüklü,
+  adaptör istek başına ölçekle seçilir.
+- **Arayüz de ölçülen sunucu ayarıyla çalışır** (4 slot, istem önbelleği kapalı, aynı bayraklar ve adaptörler),
+  çünkü slot sayısı ve istem önbelleği cevabı değiştiriyor (aşağıda, tekrar edilebilirlik). Sunucu bayrakları tek
+  yerde tanımlanır (`nlu/model_sunucu.py`); arayüz, prova ve ölçüm sunucuyu oradan başlatır. İstek gövdesi
+  uygulamada ve ölçümde aynı (`nlu/yerel_model.plan_istek_govdesi`).
+- Seçim: **P5, parça başına eşit çoğunluk.** Parçalar ret/plan, işlem (islem + pay + siralama), ölçü (olcu, olcu2,
+  ek_olculer), grup (boyut + zaman), filtre. Bütün adaylar sonuçta anlaşıyorsa sormadan o cevap. Değilse her
+  parçada oyların yarısından fazlasını alan değer alınır; yoksa o parça sorulur ("Diğer…" seçeneğiyle). İkiden
+  fazla soru gerekecekse soru yerine komutu biraz açması istenir. Birleştirilen plan önce çalıştırılır; kurulamaz
+  ya da çalışmazsa oybirliği olmayan parçalar sorulur. Plan kuramayan model cevabı aday sayılmaz.
+- **T beklenmez:** kural, L250 ve Y her parçada anlaşıyorsa (hepsi ret ya da planları her parçada aynı) T sorulmaz.
+  Kayıtlı cevaplarla doğrulandı: sonucu hiçbir komutta değiştirmiyor (geliştirmede 116 komutun 33'ünde T
+  beklenmedi).
+- **İstekler sıralı, bağlam 4096** (karar): önce L250 ve Y, sonra gerekiyorsa T. Paralel çalışma yok.
+- **Sonuç kontrolü açık:** sonuç boşsa ya da filtre hiçbir satırı elemiyorsa cevap uyarıyla verilir.
+- Tutarlılık kontrolü yok (geliştirme kümesinde hiç tetiklenmedi). P5r alınmadı (aşağıda).
+- **Hafıza ölçümde kapalı:** komutlar birbirinden bağımsız ölçülür. Arayüzde açık olursa raporda ayrı bir özellik
+  olarak anlatılır, ölçülmez.
+- taze_tur4, canlı provadaki akışla ölçülür (canli_prova.py'deki P5 ve sanal kullanıcı). P5'in uygulamaya taşınması
+  ölçümden sonra yapılır. Taşınan kodun geliştirme kümesinde ve taze_tur4'ün kayıtlı aday cevaplarında aynı çıkışı
+  verdiği, yalnız uyuşmazlık sayısını basan bir betikle denetlenir. Uyuşmazlık çıkarsa ölçülen akış esas alınır ve
+  taşınan kod ona göre düzeltilir.
+- **Adaptör ölçeği her istekte açık** (bulgu 2026-12-11, dondurma-3 hazırlığında): bu sunucu `--lora-init-without-apply`
+  ile de `/lora-adapters`'ta ölçeği 1.0 bildiriyor ve "lora" alanı olmayan isteğe adaptörleri uyguluyor ("lora"sız
+  istek ile ölçek 0'lı istek farklı cevap verdi). Ölçüm istekleri ölçeği zaten açıkça veriyordu (prova etkilenmedi).
+  Uygulama tarafı düzeltildi: `nlu/yerel_model.YerelModel`, sunucuda tam olarak bu iki adaptör yüklüyse plan ve sütun
+  anlamlandırma isteklerinde bütün adaptörleri 0 ölçekle gönderir ve uzun istemi seçer (T). Sunucuda doğrulandı:
+  tur1'in ilk 5 komutunda arayüzün isteği ile provanın T isteği ham cevapta 5/5 aynı. Başka sunucularda (tek
+  adaptör, adaptörsüz) davranış değişmedi. Böylece taze_tur4'ün sütun anlamlandırması da temel modelle üretilir.
+
+**Ölçüm kümesi:** taze_tur4, dondurma-3'ten sonra, **bir kez**, canlı. Dosya açılmaz; betik yalnız sayıları ve
+özeti yazar. Kayıtlar (ham cevaplar, rapor, ilerleme) repo dışında kalır (`taze_testler/sonuclar/taze_tur4_*`);
+Claude yalnız özet sayıları okur. Göreli tarihler için "bugün" kilit günüdür: 2026-12-11. Kilitli küme bu aşamada kullanılmaz. taze_tur4 kilitlenince dosyaların SHA256 değerleri bu ön kayda
+eklenir (aşağıda). Dosya biçimi `eval/beklenen_dogrula.py` ile denetlenir (yalnız sayı ve hata türü basar).
+
+Doğrulayıcı çıktısı (kullanıcı çalıştırdı, 2026-12-11; `python -m eval.beklenen_dogrula
+~/taze_testler/taze_tur4/taze_tur4_beklenen.jsonl`): satır 99; cevaplanmalı 89; anlamamalı 10; alternatifli
+komut 12; alternatif (toplam) 103; n serbest alternatif 1; ret nedeni yazılı 10; hata 0, uyarı 0. Tablo: 9.
+
+SHA256 (`~/taze_testler/taze_tur4/`, 2026-12-11; kullanıcı hesapladı, dosyalar açılmadı):
+
+```
+c9cba1bcf17317282c1a1d608455f28c8a2e12cbae4cd4e096f0ca8df335e86e *Airline_Delay_Cause.csv
+2bdf5da8da644fbc182b8993a6db81c783242d6bcc0a9545a91aaee36487551b *Spotify-2000.csv
+a2fa32c0dd5e625762de335601bc620176357ba948fb5d1a32ecf0e19ac02f0c *countries_of_the_world.csv
+98b455563be807cbc9fe438f1c31b8518ed18a5ba0b447f970f4bbab999869d0 *hourly_transportation_sentetik.csv
+0875ba237a09b92ef4ea6ad14812e3ff8817887f129030e48f17a757e9cbb077 *imdb_top_1000.csv
+627890898cbdf2b0d08847b3a8fe824395a432222d17b5958deadb47dbee317d *istanbul-dams-daily-occupancy-rates.xlsx
+b903937ef6e71ade91649e806650dd63f3664ba54a81d284e6063d82c83170a4 *taze_tur4_beklenen.jsonl
+5745f32bd370c98d25d8b852326cedf09236ab18c41521c7c1ed4f0d6bbe341a *taze_tur4_komutlar_v7.md
+822fc05092e11e0a7d70aa149ca0a1dba8aade118d833214458835955b9b8c4d *temizlik_notu.md
+c6d57b8e39271816868397246284814f3c1472578329bdb71aa9624423412890 *toplu_uret.py
+f6ccb8ab76045fbf3bffde94689dcc194ad050771dfd6fa2a97337471f00dcf0 *tsl_dataset.csv
+9dbf3adb1a2495afc6c0d1ff9a19190c007f75641550458f839493a601051947 *turkey_car_market.csv
+fd7458965b6377222d0ffb52b8dc6d291cd76f56a83d9efa78c86d727032ff03 *veriler.csv
+```
+Ölçüm betiği başlarken bu değerleri denetler; biri tutmazsa ölçüm başlamaz.
+
+**Ölçüm** (kullanıcının terminalinde): `bash eval/egitim/taze4_olcum.sh` (`eval/egitim/taze4_olcum.py`; sunucuyu
+`nlu/model_sunucu.py` komutuyla açar ve kapatır). Başlangıç kontrolleri sırasıyla: kod commitli (çalışma kopyasında
+değişiklik yok), SHA256 (13 dosya), anlamlandırma önbelleği (aşağıda), her komutun tablosu taze_tur4 klasöründen
+çözülüyor (aynı adlı bir proje tablosu yerine geçmesin) ve 9 tablo kullanılıyor, sunucudaki adaptörlerin adı ve
+sırası. Biri tutmazsa ölçüm başlamaz ve kayıt yazılmaz. Kayıt zaten varsa yeniden başlamaz (ölçüm bir kez).
+Kontroller uydurma tablolarla test edildi (`tests/test_taze4_baslangic.py`).
+
+**Yarıda kalırsa** (`bash eval/egitim/taze4_olcum.sh --devam`): kayıttaki ham cevaplar yeniden kullanılır, kalan
+komutlar sorulur. Dondurulan ayar tekrar edilebilir (30/30), bu yüzden sürdürmek baştan çalıştırmakla aynı sonucu
+verir. Sürdürme yolu sunucusuz doğrulandı: provanın 116 kayıtlı cevabı bu yoldan geçirilince prova raporunun
+sayıları birebir çıktı (iki puanlamada da; T sorulan 84, ortalama 12,71 sn). Sunucu hatasında ölçüm durur; cevap
+"okunamadı" sayılmaz. `--devam` yalnız kayıttaki başlangıç kontrolü geçmişse ve kod aynıysa çalışır.
+
+**Sentetik tablo:** taze_tur4'ün 9 tablosundan biri (toplu taşıma), İBB veri sitesine ulaşılamadığı için İBB'nin
+sütun yapısıyla üretilmiş sentetik bir tablodur. Sonuçlar tablo tablo ve bu tablo hariç (88 komut) ayrıca verilir.
+
+**Sütun anlamlandırma önbelleği:** ölçüm, önbellekte olmayan tablonun sütun karşılıklarını modelle bir kez üretip
+`eval/anlamlandirma/<anahtar>.json` dosyasına yazar (`eval/taze_tur.anlamlandirma_uret`). Sonraki çalıştırmalar bu
+dosyaları yeniden okur (anahtar, tablonun profilinden hesaplanır). Sunucu bu adımda kapanırsa ölçüm durur
+(karşılıksız sürmek sistemi değiştirirdi). Bu yüzden:
+- **Ölçüm başlarken** (SHA256 denetiminden sonra) betik taze_tur4'ün 9 tablosunun anahtarını hesaplar. Klasörde
+  bu anahtarlardan biriyle dosya varsa ölçüm başlamaz. Betik yalnız sayıyı basar; dosya adı ya da içerik basmaz.
+  `--devam`da bu denetim yapılmaz (dosyalar ölçümün ilk çalıştırmasında oluştu; ilk çalıştırmanın sonucu kayıtta).
+- **Ölçüm sırasında oluşan dosyalar** açılmaz ve commitlenmez; taze_tur3'ünkiler gibi git'in dışında kalır.
+- Bugünkü durum: klasörde 19 dosya var. 16'sı commitli, geliştirme tablolarının (DONDURMA.md). 3'ü commitsiz,
+  2026-12-10 18:53–18:54'te taze_tur3 ölçümü sırasında oluştu. Bu tarihten sonra klasörde yeni dosya oluşmadı.
+
+**Sanal kullanıcı:** doğru planı bilir. ret/plan sorusunda doğru olanı seçer; parça sorusunda beklenen değeri
+seçer; beklenen değer seçeneklerde yoksa "Diğer…" ile verir. Beklenen cevapta alternatif varsa bir komut içinde
+tek alternatife bağlı kalır (`eval/BEKLENEN_BICIM.md`).
+
+**Puanlama** (`eval/BEKLENEN_BICIM.md`; `Degerlendirici(genis=True)`):
+- Ana doğruluk sonuç eşdeğerliğiyle ölçülür (aynı plan ya da aynı boş olmayan sonuç tablosu); katı eşleşme yan
+  ölçüt.
+- eğilim: zaman ayrıntısı (gün, ay, yıl) serbest; ölçü, zaman sütunu ve filtre karşılaştırılır (boyut da).
+- dağılım: sütun ve filtre karşılaştırılır; aralık sayısı serbest.
+- ilişki: iki sütunun sırası önemsiz.
+- ilk n: satırlar değil sıralama sütununun ilk n değeri; sınırdaki eşitlik önemsiz; `"n": "*"` ise yalnız sütun
+  ve yön.
+- Alternatifler (`|`, plan listesi, `alternatif_planlar`): herhangi biri.
+- Anlamamalı: **ana ölçüt "ret verdi mi"**; ret nedeni yan ölçüt.
+
+**Ölçütler** (taze_tur4, cevaplanmalı ve anlamamalı ayrı sayılarla):
+- **Ana başarı ölçütü: en fazla 2 soruyla doğru** (cevaplanmalı komutlar). Gerekçe: sistem tasarım gereği en fazla 2
+  parça soruyor; daha fazlası gerekince soru yerine komutu açması istenir.
+- Aynı tabloda yan ölçütler: sorusuz doğru, **en fazla 1 soruyla doğru**, **ortalama soru sayısı** (payda: bütün
+  komutlar; açma isteği 1 etkileşim), soru oranı (payda: bütün komutlar), uyarısız yanlış (soru ve uyarı olmadan
+  verilen yanlış; anlamamalıda düz cevap), açma isteği sayısı, anlamamalıda doğru ret, sonuç kontrolünün doğru
+  cevaplara gereksiz uyarısı, "Diğer" ile gelen doğrular.
+- Diğer yan: komut başına ortalama süre, T'nin beklenmediği komut sayısı, ret nedeni doğru (kural sistemi neden
+  vermez), katı eşleşme.
+- Referans satırları (karar için değil): tek başına L250, tek başına Y, tek başına kural sistemi (soru yok).
+- **Eski hedef tutmadı:** başta konan "0–1 tıklamayla doğru" hedefi geliştirme kümesinde tutmadı (≤1 soruyla doğru
+  102'de 77; 25 komut ya 2 soru istiyor ya da hiç doğruya ulaşmıyor). Ana ölçüt bu yüzden ≤2.
+
+**Geliştirme kümesindeki sayılar** (tur1 + taze_tur3: 116 komut, 102 cevaplanmalı, 14 anlamamalı; geniş
+puanlama; beklenti olarak değil, karşılaştırma için). Bu kümede seçim yapıldı (politika, havuz, kontroller);
+taze_tur4'te daha düşük sonuç beklenir.
+
+| | simülasyon (kayıtlı cevaplar, önbellek açık) | canlı prova (dondurulacak ayar) |
+|---|---|---|
+| sorusuz doğru | 55 | 55 |
+| ≤1 soruyla doğru | 77 | 77 |
+| **≤2 soruyla doğru** (payda 102) | 86 | 84 |
+| **soru oranı** (payda 116) | 51/116 (%44,0) | 50/116 (%43,1) |
+| ortalama soru (payda 116) | 0,56 | 0,53 |
+| açma isteği | 2 | 3 |
+| uyarısız yanlış | 8 | 9 |
+| anlamamalı: doğru ret | 3/14 | 4/14 |
+| sonuç kontrolünün gereksiz uyarısı | 5 | 5 |
+| "Diğer" ile doğru | 4 | 4 |
+| T sorulan komut | 116 (kayıtta hepsi vardı) | 84 |
+| komut başına ortalama süre | — | 12,7 sn |
+
+Canlı prova: commit d196fac, `eval/egitim/prova.sh`, rapor `taze_testler/sonuclar/2026-12-11_prova.md`. Süre kural
+ve modellerin toplamıdır (istekler sıralı, önbellek kapalı). Adayların cevabı 6 komutta simülasyondakinden farklıdır
+(kayıtlar önbellek açıkken alınmıştı). Geliştirme kümelerinde alternatif ve `"n": "*"` yok; eski ve geniş puanlama
+bu 116 komutta aynı sayıları verir.
+
+**Bilinen sınırlamalar:**
+- **Anlamamalı komutlarda ret zayıf:** geliştirmede 14'te 3. Seçim kuralları reddi iyileştirmiyor (P5r sonucu
+  aşağıda).
+- **Tekrar edilebilirlik** (`eval/egitim/tekrar_olcum.py`, 30 istem, iki çalıştırma birbiriyle): istem önbelleği
+  açıkken T'nin ham cevabı 30'un 19'unda aynıydı. Önbellek kapalıyken T, L250 ve Y 30/30 aynı. Slot sayısı da
+  cevabı değiştiriyor (önbelleksiz 4 slot ile tek slot arasında T 17/30 aynı). Bu yüzden ayar "4 slot, önbellek
+  kapalı" olarak sabit. Simülasyon sayıları önbellek açıkken alınmış kayıtlardan gelir.
+
+**P5r (alınmadı):** L250 ve Y aynı nedenle ret diyorsa ret. Kabul kuralı önceden yazıldı (anlamamalı doğru ret
+artar, ≤2 soruyla doğru en çok 1 azalır, uyarısız yanlış artmaz). Sonuç P5 ile birebir aynı: 116 komutun hiçbirinde
+L250 ve Y aynı nedenle ret demedi (ikisinin ret dediği tek komutta nedenler farklı). İlk koşul tutmadı, P5 kaldı.
+
+**Puanlama değişikliğinin geliştirmedeki etkisi** (yalnız model doğruları; eski → geniş; alternatifli komutlar elle
+11, kullanıcı 8, taze_tur3 8): elle T 105→109, L250 131→135, Y 110→115; kullanıcı T 11→12, L250 15→17, Y 11→15;
+taze_tur3 T 29→30, Y 36→37; kural, şablon ve tur1 değişmedi. Seçim tablosu (116) değişmedi; 208 kontrolünde ≤1
+199→200, ≤2 204→205. Yeniden eğitim kararı (L250 kalır, ana sistem T) eski puanlamayla verildi; değiştirilmez.
