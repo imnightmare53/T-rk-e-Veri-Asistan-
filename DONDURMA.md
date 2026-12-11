@@ -886,3 +886,140 @@ için kullanılmaz; 2026-12-11 kararları (devam L250, ana sistem) değişmez.
 - Uyarısız yanlışların 4'ü veriler.csv'de (9 cevaplanmalı komutta ≤2 soruyla doğru 5).
 - Okunamayan (şemaya aykırı ya da kesik) model cevabı 0.
 - taze_tur4 bu ölçümle **harcandı**. Ölçüm sırasında `eval/anlamlandirma/` altında oluşan dosyalar commitlenmez.
+
+## Dondurma-4: sütun rolü son kural seti ve kilitli küme ön kaydı (2026-12-11; kilitli küme açılmadan ÖNCE)
+
+Dondurma-4 son sistemdir; uygulamada dondurma-4 kullanılır. Seçim sistemi (P5, sanal kullanıcı, sunucu ayarı, iki
+adaptör, istemler) dondurma-3 ile aynıdır; değişen yalnız sütun rolü kuralıdır. Kod: dal `sutun-rolu-son`
+(`nlu/roles.py`, `nlu/planner.py: _periyot_gruplamasi`, `resources/sutun_rolleri.json`). Deneme ve gerekçeler:
+`eval/rol_deneme/RAPOR.md`.
+
+### Neden
+
+taze_tur4 hata analizinde 20 hatanın yaklaşık 9'u sütun rolü kuralıyla açıklanıyordu. Kontrollü denemede doğrulanan
+hipotezler:
+- `number_of_X` ve `No_of_X` biçimli sayım sütunları "number" ve "no" kelimesi yüzünden kimlik oluyordu ve model
+  şemasında ölçü olarak seçilemiyordu.
+- 0-23 değerli saat sütunu toplanamayan (yoğun) ölçü oluyordu.
+
+### Değişen kurallar
+
+1. **Ön işlem:** eşleşme kelime bazındadır. Baş kelime, parantez içi ve sayılar atıldıktan sonra kalan son
+   kelimedir; "X of Y" kalıbında X'tir. Ondalık kısmı sıfır olan sayılar tam sayı sayılır.
+2. **Sayı kalıbı → ölçü:** sayısal sütunun baş kelimesi bir sayı/miktar kelimesiyse ya da adı "number/no of X",
+   "num X" biçimindeyse sütun ölçüdür, adında kimlik kelimesi olsa da. Gerekçe: gözlenen hata.
+3. **Günün saati → kategori:** koşullar:
+   - baş kelime saat, saati ya da hour;
+   - dolu değerlerin hepsi 0-23 arası tam sayı;
+   - en az 12 farklı değer;
+   - adda süre kelimesi yok (süre, duration, çalışma, mesai, hours, haftalık, günlük, aylık, yıllık, weekly, daily,
+     monthly).
+   Tarihte saat bilgisi yoksa "saatlere göre" bu sütunla gruplanır. Gerekçe: gözlenen hata.
+4. **Sıra:** bugünkü tarih ve sayısal zaman kuralları kimlik kuralından önce kalır. Gerekçe: denemenin 2. sürümünde
+   kimlik önce geldi; "Ay No" (1-12) kimlik oldu ve 4 geliştirme komutu bozuldu.
+5. **Ad sütunu istisnası:** baş kelimesi name, ad, isim ya da title (ekli biçimleri dahil) olan ve adında kimlik
+   kelimesi olmayan sütunu kod biçimli değerler kimlik yapmaz; sütun kategori olur ve belirsiz işaretlenir. Bu kural
+   ilk öneride yoktu, **deneme sırasında eklendi**: deneme tablosundaki route_name ("Hat A1") bugünkü kuralla kimlik
+   oluyordu. Son sette baş kelimeye bağlandı.
+6. **Belirsiz işareti:** rolü değiştirmez; arayüz tablo yüklenirken bir kez sorar. Konduğu durumlar:
+   - adda kimlik kelimesiyle birlikte sayı ya da saat kelimesi var ve rol sayı kalıbından gelmedi;
+   - rol kimlik ama sütunda ondalık değer var;
+   - baş kelime saat, günün saati koşulu tutmuyor, değerler 23'ü aşmayan tam sayılar ve adda süre kelimesi yok;
+   - ad sütunu istisnası uygulandı.
+
+### Denenip çıkarılan kurallar
+
+- **Değerleri 1..N olan sütun kimliktir:** gözlenmiş bir hatayı çözmüyordu, ama bu sütunlarla sıralamayı ve kural
+  sisteminin karşılaştırma filtresini kapatıyordu (deneme komutları C5, C6). Index ve row_index bugünkü gibi ölçü.
+- **Kimlik listesine yeni kelimeler** (uuid, guid, serial, ref, reference, identifier ve Türkçe çekimler):
+  gözlenmiş bir hatayla ilgili değiller; Türkçe ekler zaten atılıyor.
+- **Saat filtresi dönüştürme yolu:** denemede hiç tetiklenmedi, denenmemiş sayıldı.
+
+### Rol düzeltmesinin kanıtı
+
+- **taze_tur4 hata analizi:** 20 hatanın yaklaşık 9'u rol kuralıyla açıklanıyor.
+- **Kontrollü denemeler (eval/rol_deneme/):**
+  - 33 deneme sütununun 33'ü beklenen rolde ve beklenen belirsiz işaretiyle.
+  - 14 deneme komutunda P5, ≤2 soruyla doğru 8 → 10 (payda 12). Eski kurala göre bozulan 0; A3 ve C1 düzeldi;
+    C5 sorusuz doğru.
+  - Rolü değişen sütun: geliştirme tablolarında 0 (207 sütun), eğitim tablolarında 0 (1873 sütun).
+  - Geliştirme kümelerinde yalnız kural sistemiyle bozulan komut 0.
+  - Testler: eski 1196 testin hepsi geçti; yeni testlerle hepsi geçiyor.
+  - Dalın üretim kodu deneme koduyla birebir aynı çıktıyı verdi.
+- **116 geliştirme komutu (tur1 47 + taze_tur3 69), modellerle, canlı prova akışıyla:**
+  - Ham model cevapları dondurma-3 provasıyla 116/116 aynı.
+  - Rapordaki bütün sayılar aynı (≤2 soruyla doğru 84/102).
+- **Düzeltmenin görülmemiş tablolardaki etkisi ölçülmedi.** Rolü değişen sütunlar yalnız deneme tablolarında var;
+  taze_tur4 yeniden ölçülmedi, yeni bir taze tur yok.
+
+### Kilitli küme: ne ölçer
+
+- Kilitli küme son sistemi (dondurma-4) bir kez ölçmek için kullanılır. Dondurma-3 ile karşılaştırma yapılmaz:
+  kilitli küme geliştirme tablolarında ve bu tablolarda hiçbir sütunun rolü değişmedi. İki sistem burada aynı sonucu
+  verir; kilitli küme rol düzeltmesini ölçemez.
+- Ölçtüğü şey **"görülmemiş komut, görülmüş tablo"**:
+  - Komutlar kullanıcının 2026-12-05'te yazdığı kilitli komutlardır.
+  - Tablolar `eval/datasets`'teki 8 geliştirme tablosudur.
+- taze_tur4 ise "görülmemiş tablo" ölçüyordu. **Ana sonuç yine taze_tur4'tür.**
+- Kilitli komutlar 2026-12-06 12:51'den depo gizlenene kadar GitHub'da herkese açıktı (yukarıda, "Kilitli küme
+  herkese açık kaldı"). Sistemi geliştiren taraf dosyaları hiç açmadı.
+
+### Kilitli küme: beklenen cevaplar
+
+- Beklenen cevaplar, dondurma-4 kilitlendikten sonra sistemi geliştirmeyen tarafça doğrudan BEKLENEN_BICIM'de
+  yazılır. Dosya: `~/taze_testler/kilitli/kilitli_beklenen.jsonl`. 2026-12-05 tarihli şablon CSV
+  (`kilitli_plan.csv`) ve dönüştürme betiği kullanılmaz.
+- Kesin komut sayısı, başlık satırları çıkarıldıktan sonra, beklenen cevap dosyası yazılırken belirlenir.
+- Ölçümden önce şunlar kayda geçer:
+  - komut sayısı (cevaplanmalı ve anlamamalı);
+  - dosyanın SHA256 özeti: DONDURMA.md'ye ve `python -m eval.dondurma_dogrula --kilitli-ekle` ile
+    `eval/dondurma.json`'un kilitli grubuna;
+- Göreli tarihler ("bu ay", "geçen yıl") için **"bugün" 2026-12-11'dir**. Beklenen cevaplar bu tarihe göre yazılır;
+  ölçüm `--bugun 2026-12-11` ile çalışır (betik başka bir tarihle başlamaz).
+- Dosya kayda geçtikten sonra değişmez; değişirse ölçüm başlamaz.
+- Beklenen cevapları yazan taraf (sohbetteki Claude), rol kural setini öneren taraftır ama kodu yazmadı. Kural seti,
+  kilitli komutlar görülmeden donduruldu; bu yüzden beklenen cevaplar sistemi etkileyemez.
+
+### Kilitli küme: ölçüm
+
+- **Betik:** `bash eval/egitim/kilitli_olcum.sh --bugun 2026-12-11` (`eval/egitim/kilitli_olcum.py`). Dondurma-4
+  commit'inde kilitlidir. Kullanıcının terminalinde bir kez çalışır. Yarıda kalırsa `--devam` ile yalnız kayıttaki
+  cevaplarla sürer.
+- **Akış ve metrikler taze_tur4'tekilerle aynı:**
+  - tek sunucu, iki adaptör, 4 slot, istem önbelleği kapalı;
+  - P5 (T'li havuz), sonuç kontrolü açık, sanal kullanıcı, geniş puanlama;
+  - ana ölçüt "en fazla 2 soruyla doğru" (cevaplanmalı);
+  - P5 tablosu (sorusuz, ≤1, ≤2, soru oranı, ortalama soru, açma, uyarısız yanlış, ret, Diğer, gereksiz uyarı);
+  - katı eşleşme;
+  - referans satırları: tek başına kural, L250, Y.
+- **Gruplar:** toplam; LoRA eğitimine girmeyen 4 tablo (sentetik_okul, sentetik_ik, ibb_rayli_sistem_2023,
+  ibb_dogalgaz_aylik); diğer 4 tablo (satis, sentetik_hastane, ibb_dogalgaz_musteri, ibb_muze_ziyaretci; müze
+  yalnız LoRA doğrulamasından çıkarılmıştı); tablo tablo.
+- **Ölçüm denetimleri taze_tur4'tekilerle aynı.** Sunucuya istek gitmeden şunlar denetlenir; biri tutmazsa ölçüm
+  başlamaz:
+  - çalışma kopyası temiz (donmuş kod);
+  - kilitli gruptaki bütün dosyaların SHA256'sı tutuyor (beklenen cevap dosyası kayıtlı olmalı);
+  - 8 tablonun SHA256'sı dondurma-4 sistem grubundakiyle aynı;
+  - her komutun tablosu bu 8 tablodan biri;
+  - 8 tablonun anlamlandırma önbelleği var (commitli; ölçüm yeni karşılık üretmez);
+  - sunucudaki adaptörler beklenen adlarda ve sırada.
+- Betik yalnız sayı basar. Cevaplar ve rapor proje dışına yazılır (`~/taze_testler/sonuclar/kilitli_*`). Claude
+  yalnız özet raporu okur.
+- **Belirsiz işareti ölçümde yok sayılır:** ölçümde arayüz yoktur, soru sorulmaz; kuralların verdiği rol kullanılır.
+
+### Bilinen sınırlar (bu düzeltmenin dışında, değişmeyecek)
+
+1. Planlayıcı kimlik ve saat sütunlarında sayı karşılaştırması kurmaz. Kural sistemi bu filtreleri kuramıyor,
+   modeller kurabiliyor.
+2. Kimlikle sıralama yapılamaz; SEMA ve model şeması değişmedi (deneme komutu C6).
+3. "X sayısı" komutlarında X'i sayan sütunu toplama kuralı yok (deneme komutu A2; beklenti değişmedi).
+4. Kimliğin toplamı istendiğinde modeller başka bir sütunu topluyor (deneme komutu C4).
+
+**Risk:** sayım sütunu olan tablolarda "X sayısı" komutları uyarısız yanlışa dönebilir. Eskiden sayım sütunu kimlik
+olduğu için adaylar ayrışıyor ve soru soruluyordu; artık aynı yanlış sayıma anlaşabiliyorlar (deneme komutu A2).
+
+### Kilit
+
+- Etiket `dondurma-4`.
+- `eval/dondurma.json` sistem grubu bu etiketle yeniden kilitlenir (`--sistem-yaz dondurma-4`, iki adaptörle).
+- SEMA.md "Sütun rolleri" bölümü aynı commit'te güncellenir.

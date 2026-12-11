@@ -8,8 +8,9 @@
             LoRA adaptörü). Geliştirme sürdükçe değişir; farkı YALNIZ BİLGİDİR. Ölçümden hemen önce yeni etiketle
             yeniden kilitlenir (ör. eğitim sonrası ölçümden önce "dondurma-2", adaptör özetiyle birlikte).
     kilitli dönem sonu kilitli kümesi: proje DIŞINDA, ~/taze_testler/kilitli/ (karar 2026-12-09). İçeriklerine
-            bakılmadan eklenir ve HİÇ değişmez (taze gibi: farklı ya da eksik dosya HATADIR). kilitli_plan.csv
-            kullanıcı doldurduktan sonra --kilitli-ekle --plan ile kilitlenir; o zamana kadar yalnız "bekliyor".
+            bakılmadan eklenir ve HİÇ değişmez (taze gibi: farklı ya da eksik dosya HATADIR). Beklenen cevap dosyası
+            kilitli_beklenen.jsonl (BEKLENEN_BICIM; dondurma-4 kararı, 2026-12-11) yazılınca --kilitli-ekle ile
+            kilitlenir; o zamana kadar "bekliyor". kilitli_plan.csv şablonu kullanılmıyor (--plan yalnız eski kayıt).
 
     python -m eval.dondurma_dogrula                                   # iki grubu doğrula
     python -m eval.dondurma_dogrula --taze-ekle                       # kayıtsız taze dosyaları ekle (eskiler değişmez)
@@ -37,7 +38,8 @@ KAYIT = KOK / "eval" / "dondurma.json"
 YEREL = Path(os.environ.get("TVA_YEREL_MODELLER", Path.home() / "yerel_modeller"))
 YEREL_ONEKI = "~/yerel_modeller/"
 KILITLI_ONEKI = TAZE_ONEKI + "kilitli/"
-KILITLI_ADLARI = ("kilitli.txt", "kilitli_sutunlar.txt")      # komutlar ve sütun listesi: şimdi kilitlenir
+KILITLI_ADLARI = ("kilitli.txt", "kilitli_sutunlar.txt", "kilitli_beklenen.jsonl")   # beklenen: yazılınca
+KILITLI_BEKLENEN = "kilitli_beklenen.jsonl"                   # ölçümün okuduğu dosya (eval/egitim/kilitli_olcum.py)
 KILITLI_PLAN = "kilitli_plan.csv"                             # kullanıcı doldurduktan sonra (--plan)
 
 
@@ -134,8 +136,8 @@ def dogrula(kayit: dict) -> tuple[int, list[str]]:
     for d, ad in kilitli_sat:
         rapor.append(f"  HATA     {d:<8} {ad}" if d != "KAYITSIZ"
                      else f"  UYARI    KİLİTSİZ {ad} (python -m eval.dondurma_dogrula --kilitli-ekle)")
-    if not plan_kilitli:
-        rapor.append(f"  bekliyor {KILITLI_PLAN}: doldurulunca --kilitli-ekle --plan ile kilitlenir")
+    if KILITLI_ONEKI + KILITLI_BEKLENEN not in kilitli:
+        rapor.append(f"  bekliyor {KILITLI_BEKLENEN}: yazılınca --kilitli-ekle ile kilitlenir")
     rapor.append("  tamam: kilitli dosyalar kilitli hâlleriyle aynı" if not kilitli_hata
                  else f"  {kilitli_hata} kilitli dosya değişmiş ya da eksik")
 

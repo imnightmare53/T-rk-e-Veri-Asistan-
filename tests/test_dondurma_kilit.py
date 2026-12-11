@@ -146,6 +146,22 @@ def test_kilitli_grup_ayri_ve_plan_bekler(tmp_path, monkeypatch):
     kayit = {"taze": {}, "kilitli": {ad: dd.ozet(y) for ad, y in ekli.items()}, "sistem": {}}
     hata, rapor = dd.dogrula(kayit)
     assert hata == 0 and any(r.startswith("[kilitli] 2 dosya") for r in rapor)
-    assert any("bekliyor kilitli_plan.csv" in r for r in rapor)
+    assert any("bekliyor kilitli_beklenen.jsonl" in r for r in rapor)
     (k / "kilitli.txt").write_text("y", encoding="utf-8")
     assert dd.dogrula(kayit)[0] == 1
+
+
+def test_kilitli_beklenen_dosyasi_eklenir(tmp_path, monkeypatch):
+    from eval import dondurma_dogrula as dd
+    k = tmp_path / "kilitli"
+    k.mkdir()
+    for ad in ("kilitli.txt", "kilitli_sutunlar.txt", "kilitli_beklenen.jsonl"):
+        (k / ad).write_text("x", encoding="utf-8")
+    monkeypatch.setattr(dd, "KILITLI_KLASORU", k)
+    monkeypatch.setattr(dd, "taze_dosyalari", lambda: {})
+    monkeypatch.setattr(dd, "sistem_dosyalari", lambda: {})
+    ekli = dd.kilitli_dosyalari()
+    assert sorted(p.name for p in ekli.values()) == ["kilitli.txt", "kilitli_beklenen.jsonl", "kilitli_sutunlar.txt"]
+    kayit = {"taze": {}, "kilitli": {ad: dd.ozet(y) for ad, y in ekli.items()}, "sistem": {}}
+    hata, rapor = dd.dogrula(kayit)
+    assert hata == 0 and not any("bekliyor" in r for r in rapor)

@@ -107,7 +107,35 @@ Her sütunun bir ana rolü vardır: ölçü, kategori (grup), zaman, kimlik. Mod
   Değerleri tam sayı değilse ve en çok 20 farklı değerliyse sütun kategoridir (ölçü de olabilir).
 - **Kimlik:** adında no, numara, id, kod, tc, kimlik, sicil, protokol, number, code geçen ya da kod biçimli
   değerli sütun. Açık gruplama ("-e göre", "bazında", "her X", "X başına") olmadan grup olmaz; her satırda farklı
-  kimlik hiç olmaz (karar 2026-12-10, A).
+  kimlik hiç olmaz (karar 2026-12-10, A). Ölçü olmaz, sıralamada kullanılmaz. Filtrede eşitlikle kullanılır;
+  kural sistemi kimlikte sayı karşılaştırması kurmaz (bilinen sınır, 2026-12-11).
+- **Sütun adı ön işlemi (karar 2026-12-11):** ad Türkçe kuralıyla küçültülür, Türkçe karaktersiz yazılır,
+  harf ve rakam dışındaki her işaretten ve bitişik adlarda büyük harften (OrderID → order, id) bölünür. Eşleşme
+  kelime bazındadır ("Holiday" içindeki "id" eşleşmez). **Baş kelime**, parantez içi ve sayılar atıldıktan sonra
+  kalan son kelimedir ("Saat (0-23)" → saat); "X of Y" kalıbında X'tir (hour_of_day → hour). Ondalık kısmı sıfır
+  olan sayılar (1.0) tam sayı sayılır.
+- **Sıra (karar 2026-12-11):** sayı kalıbı → günün saati → tarih ve sayısal zaman (yıl, ay...) → kimlik → diğer
+  kurallar. Rolü ilk tutan kural verir.
+- **Sayı kalıbı (karar 2026-12-11):** sayısal sütunun baş kelimesi bir sayı/miktar kelimesiyse (count, cnt, qty,
+  total, sum, amount, sayısı, adet, miktar, toplam, tutar...; liste `resources/sutun_rolleri.json`, "sayi"), ya da
+  adı "number of X", "no of X" ya da "num X" biçimindeyse sütun ölçüdür, adında kimlik kelimesi olsa da:
+  number_of_trips, No_of_Reviews, "Count of Order ID", "Kod Sayısı" ölçü; customer_number kimlik.
+- **Günün saati (karar 2026-12-11):** baş kelimesi saat, saati ya da hour olan, dolu değerlerinin hepsi 0-23 arası
+  tam sayı, en az 12 farklı değerli ve adında süre kelimesi (süre, duration, çalışma, mesai, hours, haftalık,
+  günlük, aylık, yıllık, weekly, daily, monthly) olmayan sütun kategoridir; ölçü olmaz. Tarih sütununda saat bilgisi
+  yoksa "saatlere göre", "günün saatleri", "hangi saatte", "saat dilimleri", "saatlik" bu sütunla gruplanır (yıl
+  kuralının saat karşılığı). Model isteminde "(sayı, kategori)" yazar; yeni etiket yoktur.
+- **Ad sütunu (karar 2026-12-11):** baş kelimesi name, ad, isim ya da title (ekli biçimleri dahil: adı, ismi...)
+  olan ve adında kimlik kelimesi olmayan sütunu kod biçimli değerler kimlik yapmaz: route_name ("Hat A1") kategori.
+- **Belirsiz işareti (karar 2026-12-11):** rolü değiştirmez; arayüz tablo yüklenirken bir kez sorar. Konduğu
+  durumlar: adda kimlik kelimesiyle birlikte sayı ya da saat kelimesi var ve rol sayı kalıbından gelmedi
+  (total_customer_id, hour_id); rol kimlik ama ondalık değer var; baş kelime saat ama değerler günün saati koşulunu
+  tutmuyor (0-23 arası tam sayılar, adında süre kelimesi yok: "Ders Saati" 2-6); ad sütunu istisnası uygulandı.
+  Ölçümde yok sayılır. Arayüzde kullanıcının cevabı dosya içeriğinin SHA256 özeti ve sütun adıyla saklanır.
+- **Bilinen sınırlar (2026-12-11):** kural sistemi kimlik ve günün saati sütunlarında sayı karşılaştırması kurmaz
+  (modeller kurar); kimlikle sıralama yapılmaz; "X sayısı" komutunda X'i sayan bir sütun varsa bile kayıt sayılır
+  (sayim); kimliğin toplamı istenince modeller başka bir sütunu toplayabilir. Benzersiz sayım işlemi yoktur ("kaç
+  farklı müşteri").
 
 ## Eşdeğer yazımlar
 

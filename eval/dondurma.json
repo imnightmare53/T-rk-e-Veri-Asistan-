@@ -18,7 +18,7 @@
   "~/taze_testler/veriler.csv": "fd7458965b6377222d0ffb52b8dc6d291cd76f56a83d9efa78c86d727032ff03"
  },
  "sistem": {
-  "etiket": "dondurma-3",
+  "etiket": "dondurma-4",
   "dosyalar": {
    "resources/birimler.json": "26cf841c17b76c85140218225f76261061c3c32fdb281686ab083190cfb9f23c",
    "resources/deger_takma_adlari.json": "489aa1de09a3d3b01f211db29d1ee30e009f078fa3d8054f565e64b5c105e0c6",
@@ -30,7 +30,7 @@
    "resources/komut_kelimeleri.txt": "3a86b9968f31eaad954e1944b702bb4d87f2ddb70fb1bfb03b51410dbe447ce2",
    "resources/olaylar.json": "92289f2213c3efaba6e8bf67e27c08f86939037a65d889805a3fec786c0880cf",
    "resources/sozluk.json": "63d63c7bea8d9fe351b2bc5c426034990cb3c6499896ca04bdc668182d7d195f",
-   "resources/sutun_rolleri.json": "044959ebe3db32edd0646797b498d2fe0c365ee680a849d828fa6736a2b87662",
+   "resources/sutun_rolleri.json": "db4a8d4212eb679125b772c0868d1b4df79397b3cb5c9ef0ecdf1b9b2bcfc2e0",
    "resources/ustunluk.json": "5a8fb41162c6afd33bdf7731bdba6f67f41bd5d3de4b705c9177faa35fb119ad",
    "resources/yer_kurum.txt": "af59adace291f78ca19d6683ace39874db07865f0053e661efa1fd63b3b551e1",
    "resources/yon.json": "b25361a27512cb8407b40f51d69b2dd39e5fc996d7ad915ce022998dd59e4aa5",
