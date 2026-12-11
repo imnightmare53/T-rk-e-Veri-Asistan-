@@ -239,3 +239,26 @@ def test_cevap_coz_onarim_acik_kapali(monkeypatch):
     plan, hata, ret, onarim = ym.cevap_coz(ham)
     assert plan.olcu == "Uyku Süresi" and plan.ek_olculer == ["Yaş"] and onarim == "ek_olculer_ilki_olcu"
     assert ym.cevap_coz('{"ret": "tahmin"}')[2] == "tahmin"
+
+
+# --- sayım kuralı (karar 2026-12-11, varsayılan kapalı; geliştirme kümesinde denenir) -------------------
+def test_cevap_coz_sayim_kurali(monkeypatch):
+    import json
+    import nlu.yerel_model as ym
+    monkeypatch.setattr(ym, "MODEL_ONARIMI", False)
+    taban = {"islem": "sayim", "olcu": None, "olcu2": None, "boyut": "Bölge", "zaman": None, "filtreler": [],
+             "siralama": None, "ek_olculer": ["Satış Adedi"], "pay": None}
+    monkeypatch.setattr(ym, "SAYIM_KURALI", False)
+    plan, hata, _, onarim = ym.cevap_coz(json.dumps(taban))
+    assert plan is None and hata.startswith("plan kurulamadı") and not onarim
+    monkeypatch.setattr(ym, "SAYIM_KURALI", True)
+    plan, hata, _, onarim = ym.cevap_coz(json.dumps(taban))
+    assert plan is not None and not hata and onarim == "sayim_ek_olculer_atildi"
+    assert plan.islem.value == "sayim" and plan.olcu is None and plan.ek_olculer == [] and plan.boyut == "Bölge"
+    # yalnız sayım: liste ve dağılım dokunulmaz ("satışları sil" -> liste uyarısız cevap olmasın)
+    for islem in ("liste", "dagilim", "egilim"):
+        plan, hata, _, onarim = ym.cevap_coz(json.dumps({**taban, "islem": islem}))
+        assert plan is None and hata.startswith("plan kurulamadı") and not onarim
+    # olcu doluysa kural işlemez (geçerli plan olduğu gibi kalır)
+    plan, _, _, onarim = ym.cevap_coz(json.dumps({**taban, "olcu": "Satış Tutarı"}))
+    assert plan is not None and plan.ek_olculer == ["Satış Adedi"] and not onarim

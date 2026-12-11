@@ -624,3 +624,29 @@ yalnız modelde okunamayan cevap ret sayılmaz); tam rapor proje dışında (`ta
   191 önce 149 -> 160 p=.090, yeni 130 -> 171 (48 / 7); tur1 önce 19 -> 19, yeni 13 -> 24 (12 / 1). Yeni
   sayılar kullanılır. L250'nin T'ye üstünlüğü yeni oturumda büyüyor: 381'de eski kayıtta doğru olup yeni
   oturumda yanlış olan 62 T komutunun 47'si yukarıdaki şemaya aykırı cevap (ters yönde 1 komut).
+
+### Sayım kuralı (sistem değişikliği; kullanıcı kararı 2026-12-11, yeni ön kayda yazılacak)
+
+- **Kural** (`nlu/yerel_model.py`, `cevap_coz`): işlem sayım, `olcu` boş, `ek_olculer` dolu → `ek_olculer` atılır;
+  başka alana dokunulmaz. Liste, dağılım, eğilim kapsam dışı ("satışları sil" → liste örneği). Onarım (a)'nın
+  tersi (o, ek ölçüyü `olcu` yapıyordu; yürütücü ölçülü sayımı toplama çevirdiği için uyarısız yanlış üretiyordu).
+- **Karar ölçütü** (kullanıcı): geliştirme kümesi (428), kademeli sistem, T: doğru artmalı ve uyarısız yanlış
+  artmamalı; yalnız model ayrıca; taze_tur3 yalnız kontrol. Kayıtlı cevaplara uygulandı, model yeniden çalıştırılmadı
+  (`eval/egitim/sayim_kurali_karar.py`; klasörler `2026-12-11_kurali_*`, kayıtta olmayan istem 0).
+- **Sonuç: benimsendi.** Kademeli T 391 → 392 doğru (düzelen 1, bozulan 0), uyarısız yanlış 0 → 0. Yalnız model T:
+  47 plan kurtuldu, 38 doğru, 9 uyarısız yanlış (2'si anlamamalı); doğru 261 → 299, uyarısız yanlış 99 → 106; 33
+  şemaya aykırı cevap kalıyor (sayım dışı). L250 ve Y'de etkisiz (kurtulan 0). taze_tur3 (kontrol): kademeli T 27 →
+  29, uyarısız yanlış 14 → 14; yalnız model T 17 kurtulan, 11 doğru, 6 uyarısız yanlış.
+- **Donmuş yapılandırmanın parçası:** `SAYIM_KURALI = True`, ortam değişkeni yok; her taze_tur raporunun puanlama
+  kipi satırında kuralın durumu yazar. 2026-12-11 kararları (devam, iddia, ana sistem) kuralsız ölçümle verildi,
+  değişmez. `2026-12-11_oturum_*` klasörlerinin ozet/komutlar dosyaları kuralsızdır; bu klasörler bugünkü kodla
+  yeniden hesaplanırsa kural açık olur.
+
+### Tavan analizi (2026-12-11; yalnız bu oturumun cevaplarıyla)
+
+`eval/egitim/tavan_analizi.py`, rapor proje dışında (`taze_testler/sonuclar/2026-12-11_tavan.md`; taze_tur3 yalnız
+sayılar). Adaylar: kural (ilk plan + ilk seçenek), T (kuralsız ve kurallı ayrı havuzlarda), L250, Y; yalnız model ilk
+plan. Anlaşma sonuca göre. Parçalar: işlem (islem + pay + siralama), ölçü, grup (boyut + zaman), filtre.
+Ana küme (tur1 + taze_tur3, 102 cevaplanmalı), tam havuz (T kuralsız ya da kurallı, ikisi aynı): a) 26, b) 1,
+c) 42, d) 11, e) 22. Tamamlayıcılık L250–Y: ikisi de doğru 51, yalnız L250 13, yalnız Y 14, en az biri 78; T, L250,
+Y'den doğru olan model sayısı 0 / 1 / 2 / 3: 23 / 20 / 37 / 22 (T kurallı: 23 / 19 / 27 / 33).

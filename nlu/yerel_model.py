@@ -398,6 +398,15 @@ class ModelCevabi:
 # 21 cevabın 10'u doğru, 11'i uyarısız yanlış oldu; karar kullanıcıda (ROADMAP). TVA_MODEL_ONARIMI=1 açar.
 MODEL_ONARIMI = os.environ.get("TVA_MODEL_ONARIMI", "0") == "1"
 
+# Sayım kuralı (karar 2026-12-11; BENİMSENDİ 2026-12-11, donmuş yapılandırmanın parçası, ortam değişkeni yok):
+# geliştirme kümesinde (428) kademeli T 391 -> 392 doğru, uyarısız yanlış 0 -> 0 (eval/egitim/sayim_kurali_karar.py;
+# yalnız modelde 47 plan kurtuldu: 38 doğru, 9 uyarısız yanlış). Yeni ön kayda sistem değişikliği olarak yazılır;
+# 2026-12-11 kararları kuralsız ölçümle verildi, değişmez. İşlem sayım, olcu boş, ek_olculer dolu -> ek_olculer atılır,
+# başka alana dokunulmaz. Temel model (uzun istem) "Her bölgede kaç satış var" komutunda ek_olculer'e sayılan
+# şeyi yazıyor; şema bunu reddediyordu. Onarım (a)'nın tersi: o ek ölçüyü olcu yapıyordu, yürütücü ölçülü sayımı
+# toplama çevirdiği için uyarısız yanlış üretiyordu. Liste/dağılım/eğilim kapsam dışı ("satışları sil" -> liste).
+SAYIM_KURALI = True              # analizler kuralsız hâli için yalnız bu adı değiştirir
+
 
 def cevap_coz(ham: str) -> tuple[AnalizPlani | None, str, str, str]:
     """Modelin ham JSON metni -> (plan, hata, ret nedeni, onarım). Canlı model ve kayıttan okuma aynı yolu izler."""
@@ -410,6 +419,10 @@ def cevap_coz(ham: str) -> tuple[AnalizPlani | None, str, str, str]:
                 and d["ek_olculer"]):
             d = {**d, "olcu": d["ek_olculer"][0], "ek_olculer": d["ek_olculer"][1:]}
             onarim = "ek_olculer_ilki_olcu"
+        elif (SAYIM_KURALI and isinstance(d, dict) and d.get("islem") == "sayim" and not d.get("olcu")
+                and isinstance(d.get("ek_olculer"), list) and d["ek_olculer"]):
+            d = {**d, "ek_olculer": []}
+            onarim = "sayim_ek_olculer_atildi"
         return AnalizPlani.from_dict(d), "", "", onarim
     except (ValueError, KeyError, TypeError) as e:
         return None, f"plan kurulamadı: {e}", "", ""

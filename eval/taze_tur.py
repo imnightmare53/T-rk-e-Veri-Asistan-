@@ -219,6 +219,8 @@ PUANLAMA_KIPI = ("Puanlama kipi: sonuç eşdeğerliği (eval/metrics.py Degerlen
                  "aynı plan, ilişkide sütun sırası önemsiz, ya da aynı boş olmayan sonuç tablosu); eski ölçüt (tam "
                  "plan aynılığı) ayrıca. Model cevabı sunucuda json_schema ile kısıtlı; model onarımı "
                  + ("AÇIK" if __import__("nlu.yerel_model", fromlist=["x"]).MODEL_ONARIMI else "kapalı")
+                 + "; sayım kuralı (sayımda olcu boşsa ek_olculer atılır) "
+                 + ("AÇIK" if __import__("nlu.yerel_model", fromlist=["x"]).SAYIM_KURALI else "kapalı")
                  + ". Ret: anlamamalı komutta doğru = plan da seçenek de yok; yalnız modelde okunamayan cevap ret "
                  "sayılmaz; ret nedeni sayılmaz (insan yazımı setlerde beklenen neden yok). Cevaplanmalı komutta "
                  "ret yanlıştır.")
