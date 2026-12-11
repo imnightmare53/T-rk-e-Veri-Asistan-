@@ -816,3 +816,73 @@ L250 ve Y aynı nedenle ret demedi (ikisinin ret dediği tek komutta nedenler fa
 11, kullanıcı 8, taze_tur3 8): elle T 105→109, L250 131→135, Y 110→115; kullanıcı T 11→12, L250 15→17, Y 11→15;
 taze_tur3 T 29→30, Y 36→37; kural, şablon ve tur1 değişmedi. Seçim tablosu (116) değişmedi; 208 kontrolünde ≤1
 199→200, ≤2 204→205. Yeniden eğitim kararı (L250 kalır, ana sistem T) eski puanlamayla verildi; değiştirilmez.
+
+### taze_tur4 sonucu (2026-12-11 19:14–19:38, dondurma-3 = ce9dc38; yalnız özet rapor okundu)
+
+Rapor proje dışında: `taze_testler/sonuclar/taze_tur4_olcum.md`; ham cevaplar (`taze_tur4_cevaplar.jsonl`) ve
+komutlar açılmadı. Rapordaki kod commit'i `ce9dc38` (commitlenmemiş değişiklik yok). Başlangıç kontrolleri: SHA256
+13/13, ölçümden önce anlamlandırma önbelleğinde taze_tur4 dosyası 0. Komut: 99 (89 cevaplanmalı, 10 anlamamalı),
+9 tablo. T 80 komutta soruldu (19'unda beklenmedi). Komut başına ortalama süre 11,25 sn (kural + modeller).
+Güven aralıkları %95 Wilson (`eval/taze_tur.wilson`).
+
+**P5 + sonuç kontrolü:**
+
+| ölçüt | toplam (99; 89 cevaplanmalı) | sentetik tablo hariç (88; 79 cevaplanmalı) |
+|---|---|---|
+| **≤2 soruyla doğru (ana ölçüt)** | **69/89 %77,5 (GA %67,8–85,0)** | **67/79 %84,8 (GA %75,3–91,1)** |
+| ≤1 soruyla doğru | 60/89 %67,4 (GA %57,1–76,3) | 59/79 %74,7 (GA %64,1–83,0) |
+| sorusuz doğru | 41/89 %46,1 (GA %36,1–56,4) | 40/79 %50,6 (GA %39,8–61,4) |
+| soru oranı (payda: bütün komutlar) | 43/99 %43,4 (GA %34,1–53,3) | 37/88 %42,0 (GA %32,3–52,5) |
+| ortalama soru (payda: bütün komutlar) | 0,58 | 0,56 |
+| uyarısız yanlış (payda: bütün komutlar) | 8/99 %8,1 (GA %4,2–15,1) | 5/88 %5,7 (GA %2,5–12,6) |
+| açma isteği | 4 | 3 |
+| "Diğer" ile doğru | 5 | 5 |
+| anlamamalı: doğru ret | 8/10 | 7/9 |
+| sonuç kontrolünün doğruya gereksiz uyarısı | 0 | 0 |
+| katı eşleşme (son plan) | 62/89 | 60/79 |
+
+**Tablo tablo** (her tabloda 11 komut; veriler.csv'de 9 cevaplanmalı + 2 anlamamalı, diğerlerinde 10 + 1):
+
+| tablo | sorusuz | ≤1 | ≤2 | soru oranı | uyarısız yanlış | anlamamalı ret |
+|---|---|---|---|---|---|---|
+| Airline_Delay_Cause.csv | 6 | 9 | 10/10 | 5/11 | 0 | 1/1 |
+| Spotify-2000.csv | 6 | 8 | 10/10 | 4/11 | 0 | 1/1 |
+| countries_of_the_world.csv | 6 | 9 | 9/10 | 4/11 | 0 | 1/1 |
+| hourly_transportation_sentetik.csv (sentetik) | 1 | 1 | 2/10 | 6/11 | 3 | 1/1 |
+| imdb_top_1000.csv | 5 | 7 | 7/10 | 5/11 | 0 | 1/1 |
+| istanbul-dams-daily-occupancy-rates.xlsx | 5 | 7 | 8/10 | 3/11 | 1 | 1/1 |
+| tsl_dataset.csv | 2 | 5 | 8/10 | 9/11 | 0 | 1/1 |
+| turkey_car_market.csv | 7 | 9 | 10/10 | 4/11 | 0 | 0/1 |
+| veriler.csv | 3 | 5 | 5/9 | 3/11 | 4 | 1/2 |
+
+**Hedeflere göre durum.** Bu ön kayıt ≤2 ana ölçütüne sayısal hedef koymadı. Aşağıdaki hedefler dondurma-2 ön
+kaydından (kademeli ana satır için yazılmıştı); "tuttu mu" nokta tahminine göre. "İlk planda doğru" burada sorusuz
+doğruya, "0–1 tıklamayla doğru" ≤1 soruyla doğruya karşılık gelir (yukarıda, "Eski hedef tutmadı").
+
+| hedef | toplam | sentetik hariç |
+|---|---|---|
+| sorusuz (ilk planda) doğru ≥ %65 | %46,1: tutmadı | %50,6: tutmadı |
+| ≤1 soruyla (0–1 tık) doğru ≥ %80 | %67,4: tutmadı | %74,7: tutmadı |
+| uyarısız yanlış ≤ %5 | %8,1: tutmadı | %5,7: tutmadı |
+| soru oranı ≤ %40 | %43,4: tutmadı | %42,0: tutmadı |
+| ≤2 soruyla doğru (ana ölçüt; sayısal hedef yok) | %77,5 | %84,8 |
+
+Geliştirme kümesindeki canlı provayla (116 komut, aynı akış) karşılaştırma: ≤2 soruyla doğru %82,4 (84/102) →
+%77,5; ≤1 %75,5 → %67,4; sorusuz %53,9 → %46,1; anlamamalı doğru ret 4/14 → 8/10; uyarısız yanlış 9/116 → 8/99.
+
+**Referans satırları** (karar için değil; tek başına aday, soru yok):
+
+| aday | ilk planda doğru (toplam) | sentetik hariç | uyarısız yanlış (toplam / hariç) | anlamamalı ret (toplam / hariç) | okunamayan cevap | ret nedeni doğru |
+|---|---|---|---|---|---|---|
+| kural | 19/89 %21,3 (GA %14,1–31,0) | 18/79 %22,8 | 56 / 48 | 6/10 / 5/9 | 0 | — |
+| L250 | 46/89 %51,7 (GA %41,5–61,8) | 45/79 %57,0 | 46 / 37 | 6/10 / 5/9 | 0 | 2/6 |
+| Y | 59/89 %66,3 (GA %56,0–75,3) | 58/79 %73,4 | 31 / 22 | 9/10 / 8/9 | 0 | 8/9 |
+
+T tek başına verilmez (yalnız kural, L250 ve Y anlaşmadığında soruldu). Referans satırları ön kayıt gereği karar
+için kullanılmaz; 2026-12-11 kararları (devam L250, ana sistem) değişmez.
+
+**Notlar:**
+- Sentetik tablo toplamı belirgin biçimde düşürüyor: ≤2 soruyla doğru 2/10, uyarısız yanlışın 3'ü bu tabloda.
+- Uyarısız yanlışların 4'ü veriler.csv'de (9 cevaplanmalı komutta ≤2 soruyla doğru 5).
+- Okunamayan (şemaya aykırı ya da kesik) model cevabı 0.
+- taze_tur4 bu ölçümle **harcandı**. Ölçüm sırasında `eval/anlamlandirma/` altında oluşan dosyalar commitlenmez.
