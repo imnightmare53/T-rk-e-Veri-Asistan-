@@ -580,3 +580,14 @@ aynı oturumda yeniden çalıştırılır.
   taze_tur3 cevapları mevcut kayıtlardan yeniden hesaplanır" maddesinin yerine geçer (kullanıcı kararı, Y'nin
   sonucu görülmeden). Kayıttan hesaplanan eski sayılar ayrıca bir satırda verilir, karar için kullanılmaz.
 - Yan bulgu: önceki turlarda geliştirme kümesindeki T sayıları eski şemalı cevaplardan hesaplanmıştı.
+
+### Rapor ve tavan analizi kuralları (kullanıcı kararı 2026-12-11, ölçüm sürerken, sonuçlardan önce)
+
+- **Eski şemalı T'nin etkisi raporlanır:** önceki turlarda eski T cevaplarına dayanan sonuçlar (381 yalnız model
+  T -> L250 292 -> 312 p=.013; görülmemiş 208 komut 157 -> 172 p=.028; tablosu eğitimde olmayan 191 komut
+  p=.090; tur1 19 -> 19; tur sonu kademeli sayıları ve taze_tur3 T satırları) listelenir ve aynı karşılaştırma yeni
+  oturumla tekrar verilir. Raporda yeni sayılar kullanılır; eskiler kısa açıklamayla ayrı durur.
+- **Kararlar ayrı satırlarda:** devam kuralı (Y, L250'nin yerini alır mı) ve iddia kuralı (Y > L250, McNemar
+  p < 0,05, 208 ölçütü) ayrı tablolarda; her koşul sayısıyla ve geçti / kaldı bilgisiyle.
+- **Tavan analizi yalnız bu oturumun cevaplarıyla** (`2026-12-11_oturum_*` klasörleri) yapılır; eski kayıtlar
+  kullanılmaz.

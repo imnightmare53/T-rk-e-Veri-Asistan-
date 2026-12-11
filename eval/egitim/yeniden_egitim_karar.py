@@ -102,7 +102,8 @@ soru = lambda d: d[KADEMELI]["soru"]                                          # 
 sanal_basari = lambda d: d["sanal"][SANAL] in ("dogru_0", "dogru_1")          # noqa: E731
 
 
-def karar(gel: dict[str, Path], taze: dict[str, Path], egitim: Path = EGITIM_L250) -> str:
+def karar(gel: dict[str, Path], taze: dict[str, Path], egitim: Path = EGITIM_L250,
+          eski_gel: dict[str, Path] | None = None, eski_taze: dict[str, Path] | None = None) -> str:
     G = {ad: oku(k) for ad, k in gel.items()}
     Z = {ad: oku(k) for ad, k in taze.items()}
     birlesik = {ad: {**{k: v for k, v in G[ad].items() if k[0] == TUR1}, **Z[ad]} for ad in G}
@@ -144,6 +145,7 @@ def karar(gel: dict[str, Path], taze: dict[str, Path], egitim: Path = EGITIM_L25
         t.append(f"| {ad} ({len(c.k)}) | {yuzde(sum(l), len(c.k))} | {yuzde(sum(y), len(c.k))} | {ya} | {yl} | {p:.3f} |")
         if c is gormeyen:
             olcut208 = not (p < 0.05 and yl > ya)
+            k208 = (ya, yl, p)
     t += ["", f"208 ölçütü (anlamlı kayıp yok): **{'tuttu' if olcut208 else 'TUTMADI'}**"]
 
     # --- devam kuralı
@@ -151,20 +153,25 @@ def karar(gel: dict[str, Path], taze: dict[str, Path], egitim: Path = EGITIM_L25
     e = {m: sum(ana.deger(m, sema)) for m in ("T", "L250", "Y")}
     kosullar = [
         ("1. ana ölçütte Y ≥ L250", f"{y_ana} / {l_ana}", y_ana >= l_ana),
-        ("2. 208 görülmemiş komutta anlamlı kayıp yok", "yukarıda", olcut208),
+        ("2. 208 görülmemiş komutta anlamlı kayıp yok", f"kazanç {k208[0]}, kayıp {k208[1]}, p = {k208[2]:.3f}",
+         olcut208),
         (f"3a. kademeli uyarısız yanlış (tüm {len(ana.k)} komut) Y ≤ L250", f"{s['Y']} / {s['L250']}",
          s["Y"] <= s["L250"]),
         (f"3b. yalnız model şemaya aykırı cevap (tüm {len(ana.k)} komut) Y ≤ L250", f"{e['Y']} / {e['L250']}",
          e["Y"] <= e["L250"]),
         ("4. taze_tur3'te tek başına Y ≥ L250", f"{y_tz} / {l_tz}", y_tz >= l_tz)]
     devam = all(k[2] for k in kosullar)
-    t += ["", "## Devam kuralı (Y mi L250 mi)", "", "| koşul | Y / L250 | tuttu mu |", "|---|---|---|"]
-    t += [f"| {a} | {b} | {'evet' if c else 'HAYIR'} |" for a, b, c in kosullar]
+    t += ["", "## Devam kuralı (Y, L250'nin yerini alır mı)", "", "| koşul | sayı (Y / L250) | geçti mi |", "|---|---|---|"]
+    t += [f"| {a} | {b} | {'geçti' if c else 'KALDI'} |" for a, b, c in kosullar]
     t += ["", f"Devam: **{'Y' if devam else 'L250 kalır'}**. (T için: uyarısız yanlış {s['T']}, şemaya aykırı "
               f"{e['T']}.)"]
-    iddia = y_ana > l_ana and p_ana < 0.05 and olcut208
-    t += ["", f"İddia kuralı (\"Y daha iyi\"): **{'tutuyor' if iddia else 'tutmuyor'}**"
-              + ("" if iddia or y_ana <= l_ana else " (fark anlamlı değil ya da 208 ölçütü tutmadı: yalnız \"eğilim\")")]
+    ik = [("Y > L250 (ana ölçüt)", f"{y_ana} / {l_ana}", y_ana > l_ana),
+          ("McNemar p < 0,05 (ana ölçüt)", f"p = {p_ana:.3f}", p_ana < 0.05),
+          ("208 ölçütü tutmuş", f"kazanç {k208[0]}, kayıp {k208[1]}, p = {k208[2]:.3f}", olcut208)]
+    iddia = all(k[2] for k in ik)
+    t += ["", "## İddia kuralı (raporda \"Y daha iyi\" demek için)", "", "| koşul | sayı | geçti mi |", "|---|---|---|"]
+    t += [f"| {a} | {b} | {'geçti' if c else 'KALDI'} |" for a, b, c in ik]
+    t += ["", f"İddia: **{'Y daha iyi (anlamlı)' if iddia else ('eğilim (Y önde, anlamlı değil)' if y_ana > l_ana else 'iddia yok')}**"]
 
     # --- ana sistem
     c = ana.cevaplanmali()
@@ -205,13 +212,66 @@ def karar(gel: dict[str, Path], taze: dict[str, Path], egitim: Path = EGITIM_L25
                  f"{sum(an.deger(m, lambda d: d[MODEL]['sinif'] == 'dogru'))} / "
                  f"{sum(an.deger(m, lambda d: d[KADEMELI]['sinif'] == 'dogru'))} ({len(an.k)}) | "
                  f"{sum(ana.deger(m, sema))} | {sum(ana.deger(m, sunucu))} |")
+    if eski_gel is not None:
+        t += eski_t_bolumu(G, {ad: oku(k) for ad, k in eski_gel.items()}, egitim)
+    if eski_taze is not None:
+        EZ = {ad: oku(k) for ad, k in eski_taze.items()}
+        EG = {ad: oku(k) for ad, k in eski_gel.items()} if eski_gel else None
+        t += ["", "## Ana ölçüt, eski kayıtlardan (karar için KULLANILMAZ; DONDURMA.md ayar aynılığı kontrolü)", "",
+              "T'nin eski kayıtları bugünkü ayarlarla tekrar edilemedi (geliştirme: eski şema; taze_tur3: 19/69 farklı).",
+              "", "| küme | T (eski kayıt) | L250 (eski kayıt) |", "|---|---|---|"]
+        for ad, kume in (("taze_tur3", EZ), ("tur1", {a: {k: v for k, v in EG[a].items() if k[0] == TUR1}
+                                                       for a in EG} if EG else None)):
+            if kume is None:
+                continue
+            c = Kume({**kume, "Y": kume["L250"]}, lambda k, d: not d["anlamamali"])
+            t.append(f"| {ad} | {yuzde(sum(c.deger('T', ilk_model)), len(c.k))} | "
+                     f"{yuzde(sum(c.deger('L250', ilk_model)), len(c.k))} |")
     return "\n".join(t)
 
 
-def _ciftler(degerler: list[str]) -> dict[str, Path]:
+# Eski şemalı T cevaplarına dayanan önceki sonuçlar (kullanıcı isteği 2026-12-11): ilk raporlandıkları biçimde
+# (eski ölçüt/kod; notlar 2026-12-10), yanlarında aynı karşılaştırma eski kayıtlardan bugünkü kodla ve yeni oturumla.
+ONCEKI = {"381 cevaplanmalı (365)": "292 -> 312 (+40/-20, p=.013)",
+          "L250 eğitiminde geçen (157)": "135 -> 140 (+12/-7)",
+          "geçmeyen (208)": "157 -> 172 (+28/-13, p=.028)",
+          "geçmeyen, tablosu eğitimde olmayan": "(191) 149 -> 160 (p=.090)",
+          "tur1 (39)": "19 -> 19"}
+
+
+def eski_t_bolumu(G: dict, E: dict, egitim: Path) -> list[str]:
+    gorulen = gorulen_157(egitim)
+    tablolar = {Path(json.loads(s)["veri"]).name for s in egitim.read_text(encoding="utf-8").splitlines() if s}
+    parcalar = [("381 cevaplanmalı (365)", lambda k, d: k[0] in GELISTIRME_381),
+                ("L250 eğitiminde geçen (157)", lambda k, d: k[0] in GELISTIRME_381 and (k[0], k[2]) in gorulen),
+                ("geçmeyen (208)", lambda k, d: k[0] in GELISTIRME_381 and (k[0], k[2]) not in gorulen),
+                ("geçmeyen, tablosu eğitimde olmayan", lambda k, d: k[0] in GELISTIRME_381
+                 and (k[0], k[2]) not in gorulen and Path(k[1]).name not in tablolar),
+                ("tur1 (39)", lambda k, d: k[0] == TUR1)]
+    t = ["", "## Eski şemalı T'ye dayanan önceki sonuçlar: L250 ile T, yalnız model, ilk planda doğru", "",
+         "Önceki geliştirme ölçümlerinde T'nin cevapları kapsam genişletmesinden (2026-12-08) önceki şemayla "
+         "üretilmişti (DONDURMA.md, ayar aynılığı kontrolü). Raporda **yeni oturumun** sayıları kullanılır; eskiler "
+         "yalnız karşılaştırma için.", "",
+         "| parça | önce raporlanan (T -> L250) | eski kayıtlar, bugünkü kod: T -> L250 (+/-, p) | "
+         "**yeni oturum: T -> L250 (+/-, p)** |", "|---|---|---|---|"]
+    for ad, sec in parcalar:
+        hucre = []
+        for M in (E, G):
+            c = Kume({"T": M["T"], "L250": M["L250"], "Y": M["L250"]}, sec).cevaplanmali()
+            tv, lv = c.deger("T", ilk_model), c.deger("L250", ilk_model)
+            ya, yt, p = mcnemar(lv, tv)
+            hucre.append(f"({len(c.k)}) {sum(tv)} -> {sum(lv)} (+{ya}/-{yt}, p={p:.3f})")
+        t.append(f"| {ad} | {ONCEKI[ad]} | {hucre[0]} | **{hucre[1]}** |")
+    t += ["", "Önce raporlanan sayılar eski ölçütle (sonuç eşdeğerliği öncesi, 2026-12-10 öğlen) hesaplanmıştı; "
+          "orta sütun aynı eski kayıtları bugünkü ölçüt ve kodla verir (fark ölçütten ve aradaki tur değişikliklerinden), "
+          "sağ sütun yeni oturumun cevaplarıyla."]
+    return t
+
+
+def _ciftler(degerler: list[str], adlar=("T", "L250", "Y")) -> dict[str, Path]:
     d = dict(x.split("=", 1) for x in degerler)
-    if set(d) != {"T", "L250", "Y"}:
-        raise SystemExit("T=, L250= ve Y= verilmeli")
+    if set(d) != set(adlar):
+        raise SystemExit(" ve ".join(a + "=" for a in adlar) + " verilmeli")
     from eval.taze_klasoru import sonuc_yolu
     return {k: sonuc_yolu(Path(v)) for k, v in d.items()}
 
@@ -222,12 +282,15 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--gelistirme", nargs=3, required=True)
     p.add_argument("--taze", nargs=3, required=True)
     p.add_argument("--cikti", type=Path, required=True, help="proje dışında (taze girdi)")
+    p.add_argument("--eski-gelistirme", nargs=2, help="T=<klasör> L250=<klasör>: eski kayıtlar (yalnız karşılaştırma)")
+    p.add_argument("--eski-taze", nargs=2, help="T=<klasör> L250=<klasör>: eski kayıtlar (yalnız karşılaştırma)")
     a = p.parse_args(argv)
     from eval.taze_klasoru import KOK
     if KOK in a.cikti.resolve().parents:
         print("Taze girdili rapor proje dışına yazılır (taze_testler/sonuclar/).", file=sys.stderr)
         return 2
-    metin = karar(_ciftler(a.gelistirme), _ciftler(a.taze))
+    eski = lambda x: _ciftler(x, ("T", "L250")) if x else None          # noqa: E731
+    metin = karar(_ciftler(a.gelistirme), _ciftler(a.taze), EGITIM_L250, eski(a.eski_gelistirme), eski(a.eski_taze))
     a.cikti.parent.mkdir(parents=True, exist_ok=True)
     a.cikti.write_text(metin + "\n", encoding="utf-8")
     print(metin)
