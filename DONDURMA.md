@@ -622,5 +622,5 @@ yalnız modelde okunamayan cevap ret sayılmaz); tam rapor proje dışında (`ta
 - **Eski şemalı T'ye dayanan sonuçlar** (yalnız model, T -> L250): 381 cevaplanmalı önce 292 -> 312 p=.013, yeni
   248 -> 328 (91 / 11); görülmemiş 208 önce 157 -> 172 p=.028, yeni 140 -> 183 (51 / 8); tablosu eğitimde olmayan
   191 önce 149 -> 160 p=.090, yeni 130 -> 171 (48 / 7); tur1 önce 19 -> 19, yeni 13 -> 24 (12 / 1). Yeni
-  sayılar kullanılır. L250'nin T'ye üstünlüğü yeni oturumda büyüyor; farkın büyük kısmı T'nin yukarıdaki şemaya
-  aykırı cevaplarından geliyor.
+  sayılar kullanılır. L250'nin T'ye üstünlüğü yeni oturumda büyüyor: 381'de eski kayıtta doğru olup yeni
+  oturumda yanlış olan 62 T komutunun 47'si yukarıdaki şemaya aykırı cevap (ters yönde 1 komut).
