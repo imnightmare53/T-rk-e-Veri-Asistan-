@@ -1023,3 +1023,39 @@ olduğu için adaylar ayrışıyor ve soru soruluyordu; artık aynı yanlış sa
 - Etiket `dondurma-4`.
 - `eval/dondurma.json` sistem grubu bu etiketle yeniden kilitlenir (`--sistem-yaz dondurma-4`, iki adaptörle).
 - SEMA.md "Sütun rolleri" bölümü aynı commit'te güncellenir.
+
+### Kilitli küme beklenen cevap dosyası kaydı (2026-12-11, ölçümden ÖNCE)
+
+Dosya `~/taze_testler/kilitli/kilitli_beklenen.jsonl`. Beklenen cevapları dondurma-4'ten (451a5c5) sonra sistemi
+geliştirmeyen taraf (sohbetteki Claude) yazdı. Sistemi geliştiren taraf dosyayı açmadı; aşağıdaki sayıları
+doğrulayıcı çıktısından ve ölçüm okuyucusunun (`eval.run_experiments.ornekleri_oku`) yalnız sayı basan denetiminden
+aldı.
+
+- **SHA256:** `a9d3ff6be20e65154aeb5373ea01cab65372e1f09f9467172a1f002dba798c7e`. Kilitli gruba
+  `python -m eval.dondurma_dogrula --kilitli-ekle` ile eklendi.
+- **Komut:** 42 (35 cevaplanmalı, 7 anlamamalı); 8 tablonun hepsi kullanılıyor.
+  - LoRA eğitimine girmeyen 4 tabloda 22 komut;
+  - diğer 4 tabloda 20 komut.
+- **Satırlar:** 52 boş olmayan satırın 10'u `//` ile başlayan açıklama satırıdır (2 genel not, her tablonun başında
+  1 başlık). Ölçüm okuyucusu bunları atlar.
+- **Alternatifler:** 17 komut alternatifli, toplam 56 alternatif; 2'si serbest n alternatifi.
+- **Ret nedeni:** 7 anlamamalı komutun 7'sinde yazılı.
+- **Doğrulayıcı:** 0 hata, 1 uyarı (`bos_sonuc`, satır 35).
+- **Bugün:** 2026-12-11.
+
+Notlar (beklenen cevapları yazan tarafın):
+1. kilitli.txt'deki 49 satırın 7'si veri seti etiketi olmayan ayraç satırıydı; gerçek komut sayısı 42.
+2. 7 anlamamalı komutun 6'sı plan şemasıyla ifade edilemeyen isteklerdir:
+   - iki sütunun satır bazında ortalaması;
+   - iki grubun sayılarını karşılaştırıp seçme;
+   - boş değer filtresi ("hâlâ çalışanlar");
+   - iki sütun arasındaki fark (iki komut);
+   - yıllar arası değişime göre sıralama.
+
+   7. komut tabloda olmayan bir yılı (2024) soruyor. Bunları anlamamalı saymak, beklenen cevapları yazanın kararıdır.
+3. Satır 35'teki `bos_sonuc` uyarısı biliniyor. O komutun doğru sonucu boştur (tabloda 65 yaşından büyük çalışan
+   yok); bu komutta yalnız plan eşleşmesi sayılır. Geniş puanlama zaten planları karşılaştırır.
+4. Beklenen cevaplar SEMA geleneklerine göre yazıldı ("listele" komutlarında olcu boş ve tüm sütunlar). Yorum farkı
+   olabilecek 13 komut "belirsiz" diye etiketlendi; çoğunda birden fazla doğru cevap kabul ediliyor.
+
+Ölçüm, bu commit'ten sonra kullanıcının terminalinde bir kez çalışır: `bash eval/egitim/kilitli_olcum.sh --bugun 2026-12-11`.

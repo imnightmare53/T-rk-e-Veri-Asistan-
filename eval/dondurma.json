@@ -71,6 +71,7 @@
  },
  "kilitli": {
   "~/taze_testler/kilitli/kilitli.txt": "ac5c4a5f26b76aff142916ca4f063799157fde3591aef2bf361ae129afdecc64",
-  "~/taze_testler/kilitli/kilitli_sutunlar.txt": "c91607061fc692d2c0689824fcd125f5dc5c72fbe9da8ac24c549eef36f53f30"
+  "~/taze_testler/kilitli/kilitli_sutunlar.txt": "c91607061fc692d2c0689824fcd125f5dc5c72fbe9da8ac24c549eef36f53f30",
+  "~/taze_testler/kilitli/kilitli_beklenen.jsonl": "a9d3ff6be20e65154aeb5373ea01cab65372e1f09f9467172a1f002dba798c7e"
  }
 }
