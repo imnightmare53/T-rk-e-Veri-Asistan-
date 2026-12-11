@@ -36,7 +36,8 @@ EGITIM_L250 = Path("C:/Users/Tunahan/yerel_modeller/egitim/tam/egitim.jsonl")
 PUANLAMA = ("Puanlama kipi: eval.taze_tur komut başına sonuçları (sonuç eşdeğerliği, eval/metrics.py Degerlendirici; "
             "json_schema kısıtlı; model onarımı kapalı; ret nedeni sayılmaz, anlamamalı komutta ret = plan da seçenek de "
             "yok; yalnız modelde okunamayan cevap ret sayılmaz). Sanal kullanıcı başarısı: politika a, doğru 0 ya da 1 "
-            "tıkla, cevaplanmalı komutlar.")
+            "tıkla, cevaplanmalı komutlar (anlamamalılar ayrı). Şemaya aykırı cevap: plan kurulamadı ya da 400 jetonda "
+            "kesildi (sunucu hatası ayrı, kurala girmez); payda tüm komutlar.")
 
 
 def oku(klasor: Path) -> dict[tuple, dict]:
@@ -93,7 +94,10 @@ class Kume:
 
 ilk_model = lambda d: d[MODEL]["ilk"]                                         # noqa: E731
 sessiz = lambda d: d[KADEMELI]["sinif"] == "sessiz_yanlis"                    # noqa: E731
-sema = lambda d: d["model_hata"] == "sema"                                    # noqa: E731
+# Şemaya aykırı cevap (kullanıcı kararı 2026-12-11): plan kurulamadı (şemaya aykırı alan, geçersiz JSON) ya da
+# 400 jetonda kesildi; gerçek sunucu hataları (bağlantı, çökme) kurala girmez, ayrı raporlanır. Payda: tüm komutlar.
+sema = lambda d: d["model_hata"] in ("sema", "kesik")                         # noqa: E731
+sunucu = lambda d: d["model_hata"] == "sunucu"                                # noqa: E731
 soru = lambda d: d[KADEMELI]["soru"]                                          # noqa: E731
 sanal_basari = lambda d: d["sanal"][SANAL] in ("dogru_0", "dogru_1")          # noqa: E731
 
@@ -189,7 +193,8 @@ def karar(gel: dict[str, Path], taze: dict[str, Path], egitim: Path = EGITIM_L25
     # --- yan ölçütler
     t += ["", "## Yan ölçütler (tur1 + taze_tur3)", "",
           "| model | yalnız model ilk | kademeli ilk | kademeli ilk 2 | sanal a başarı | kademeli uyarısız yanlış | "
-          "soru | anlamamalı ret: yalnız model / kademeli | şemaya aykırı |", "|---|---|---|---|---|---|---|---|---|"]
+          "soru | anlamamalı ret: yalnız model / kademeli | şemaya aykırı (kesik dahil) | sunucu hatası |",
+          "|---|---|---|---|---|---|---|---|---|---|"]
     an = ana.alt(lambda k, d: d["anlamamali"])
     for m in ("T", "L250", "Y"):
         t.append(f"| {m} | {yuzde(sum(c.deger(m, ilk_model)), len(c.k))} | "
@@ -199,7 +204,7 @@ def karar(gel: dict[str, Path], taze: dict[str, Path], egitim: Path = EGITIM_L25
                  f"{yuzde(sum(ana.deger(m, soru)), n)} | "
                  f"{sum(an.deger(m, lambda d: d[MODEL]['sinif'] == 'dogru'))} / "
                  f"{sum(an.deger(m, lambda d: d[KADEMELI]['sinif'] == 'dogru'))} ({len(an.k)}) | "
-                 f"{sum(ana.deger(m, sema))} |")
+                 f"{sum(ana.deger(m, sema))} | {sum(ana.deger(m, sunucu))} |")
     return "\n".join(t)
 
 

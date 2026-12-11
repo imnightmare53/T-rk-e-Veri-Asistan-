@@ -543,3 +543,40 @@ nesne yazdı (Kaggle'da o örnekte yazmamıştı); puanlama bunu yanlış sayar 
   komutlar, süzgeçli = ana sınıf, ön kayıt 2026-12-09); soru oranı (kademeli, tüm komutlar); model onarımı
   kapalı; LoRA'lı kayıtta kısa istem; Y için yeni kayıt klasörü (L250'nin kaydı aynı kısa istemle aynı özeti
   verir, karışmamalı).
+
+### İki tanım (kullanıcı kararı 2026-12-11, Y'nin sonuçlarından önce)
+
+1. **Şemaya aykırı cevap** (devam kuralı 3b): modelin cevabından plan kurulamadı (şemaya aykırı alan, ör. `olcu`
+   boş `ek_olculer` dolu; geçersiz JSON) **ya da cevap 400 jetonda kesildi** (modelin kendi davranışı, kullanıcıya
+   bozuk cevap olarak döner). Gerçek sunucu hataları (bağlantı, çökme) kurala girmez, ayrı raporlanır. Payda:
+   tur1 + taze_tur3'ün bütün komutları (116), model tek başına.
+2. **Sanal kullanıcı başarısı** (ana sistem seçimi): cevaplanmalı 102 komutta, politika a ile 0 ya da 1 tıkla doğru
+   sonuca ulaşılan komutlar. Anlamamalı komutlar ayrı raporlanır (uyarısız yanlış koşulunda zaten sayılıyorlar).
+   Bu tanım şimdiki iki seçenekli sistem içindir; parça sorusu tasarımında yeni ön kayıtla 0/1/2 soru eğrisine
+   geçilir.
+
+Soru oranı koşulu yazıldığı gibi kalır.
+
+### Ayar aynılığı kontrolü ve yeniden çalıştırma (kullanıcı kararı 2026-12-11)
+
+Kural (kullanıcı): Y'nin çalışacağı ayarlar T ve L250 kayıtlarındakiyle birebir aynı değilse T ve L250 de Y ile
+aynı oturumda yeniden çalıştırılır.
+
+- Aynı olanlar: llama.cpp build 13043 (dosyalar 2026-12-07 tarihli), temel GGUF sha256 `85a896a0…` (yukarıdaki
+  tabloyla aynı), sunucu (4 slot, slot başına 4096 bağlam, 8 iş parçacığı; başlangıç günlükleri aynı), istemler
+  (kayıttan yeniden hesaplamada kayıtta olmayan istem 0: istem özetleri birebir aynı), istek gövdesi
+  (sıcaklık 0, `max_tokens` 400, json_schema; kayıtlardan sonra yalnız cevap okuma kodu değişti).
+- **Aynı olmayan: T'nin kayıtları.** İstem özeti şemayı içermez; bu yüzden "kayıtta olmayan istem 0" şema
+  farkını yakalamaz. Kayıttaki istemler canlı sunucuya yeniden soruldu (ham cevap karşılaştırması):
+  - L250, geliştirme (tur1 + elle, 100 istem): 99 aynı, 1 farklı (`==` ile tek elemanlı `in`; bilinen
+    belirlenimsizlik düzeyi).
+  - T, geliştirme: 100 istemin 3'ü aynı. Kaydın 434 cevabının 431'inde `ek_olculer` alanı yok: cevaplar
+    kapsam genişletmesinden (2026-12-08) önceki şemayla üretilmiş, kayıt klasörden klasöre taşınmış.
+  - T, taze_tur3 (69 yalnız model istemi; yalnız sayı yazıldı): 50 aynı, 19 farklı. Kayıt güncel şemayla
+    (74 cevabın 74'ünde `ek_olculer` var), ama fark bilinen belirlenimsizliğin çok üstünde.
+- **Sonuç:** T, L250 ve Y aynı oturumda (aynı sunucu ayarları, ardışık; yalnız adaptör değişir), boş yeni
+  klasörlerde çalıştırılır: geliştirme 428 komut (`--bugun 2026-12-06`, sıra şablon, elle, kullanıcı, tur1) ve
+  taze_tur3 (`--bugun 2026-12-10`). Karar kuralları bu üç ölçümle hesaplanır. Bu, ön kayıttaki "T ve L250'nin
+  taze_tur3 cevapları mevcut kayıtlardan yeniden hesaplanır" maddesinin yerine geçer (kullanıcı kararı, Y'nin
+  sonucu görülmeden). Kayıttan hesaplanan eski sayılar ayrıca bir satırda verilir, karar için kullanılmaz.
+- Yan bulgu: önceki turlarda geliştirme kümesindeki T sayıları eski şemalı cevaplardan hesaplanmıştı.
