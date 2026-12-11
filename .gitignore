@@ -26,3 +26,18 @@ eval/commands/kilitli*
 eval/results/*taze*/
 eval/results/*kilitli*/
 eval/datasets/egitim2/
+
+# Taze turların sütun anlamlandırma önbelleği (taze_tur3: 3, taze_tur4: 9; 2026-12-11): sistem okur, commitlenmez,
+# içerik açılmaz (DONDURMA.md, dondurma-3 ön kaydı)
+eval/anlamlandirma/1c0ed6eeab6551d8.json
+eval/anlamlandirma/230922803fbda645.json
+eval/anlamlandirma/26bf91a733af7efa.json
+eval/anlamlandirma/3012450360210800.json
+eval/anlamlandirma/39c2818d51b2c80f.json
+eval/anlamlandirma/45dc974f6e1456d4.json
+eval/anlamlandirma/52e353c1a95510a7.json
+eval/anlamlandirma/651f2a439391cddd.json
+eval/anlamlandirma/6e43367421ec7a27.json
+eval/anlamlandirma/b3ad8d90b4380663.json
+eval/anlamlandirma/c352e8db0eb1f940.json
+eval/anlamlandirma/dc0b214bcd48a07c.json
