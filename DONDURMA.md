@@ -1059,3 +1059,95 @@ Notlar (beklenen cevapları yazan tarafın):
    olabilecek 13 komut "belirsiz" diye etiketlendi; çoğunda birden fazla doğru cevap kabul ediliyor.
 
 Ölçüm, bu commit'ten sonra kullanıcının terminalinde bir kez çalışır: `bash eval/egitim/kilitli_olcum.sh --bugun 2026-12-11`.
+
+### Kilitli küme sonucu (bir kez)
+
+Ölçüm 2026-12-11 22:58'de, ön kayıttaki betikle bir kez yapıldı (`bash eval/egitim/kilitli_olcum.sh --bugun 2026-12-11`,
+çıkış 0; `--devam` gerekmedi).
+
+- **Kod:** commit `2a5022a` (dondurma-4 sistemi; 451a5c5'ten sonra yalnız bu belgedeki kayıt ve kilit değişti).
+- **Başlangıç kontrolleri:** kilitli SHA256 3/3; tablo SHA256 8/8; anlamlandırma önbelleği 8/8; sunucuda iki
+  adaptör.
+- **Komutlar:** 42 (35 cevaplanmalı, 7 anlamamalı). T 32 komutta soruldu. Komut başına ortalama süre 12,01 sn.
+
+Rapor `~/taze_testler/sonuclar/kilitli_olcum.md` (proje dışında). Yalnız özet rapor okundu; cevaplar ve komutlar
+açılmadı.
+
+**Ana ölçüt: en fazla 2 soruyla doğru (cevaplanmalı), Wilson %95 güven aralığıyla**
+
+| küme | ≤2 soruyla doğru | Wilson %95 |
+|---|---|---|
+| **toplam** | **34/35 (%97,1)** | %85,5–%99,5 |
+| LoRA eğitimine girmeyen 4 tablo | 15/15 (%100) | %79,6–%100 |
+| diğer 4 tablo | 19/20 (%95,0) | %76,4–%99,1 |
+
+Karşılaştırma için (aynı ölçü, başka küme; ana sonuç): taze_tur4 69/89 (%77,5; Wilson %67,8–%85,0), sentetik tablo
+hariç 67/79 (%84,8; %75,3–%91,1).
+
+**P5 + sonuç kontrolü, tablo tablo**
+
+Sütunlar: Sorusuz = sorusuz doğru; ≤1 / ≤2 = en fazla 1 / 2 soruyla doğru; Soru = soru oranı (payda bütün komutlar);
+Ort. = ortalama soru; Açma = açma isteği; Uy.yanlış = uyarısız yanlış; Diğer = "Diğer" ile doğru; Ret = anlamamalı,
+doğru ret; Ger.uyarı = sonuç kontrolünün doğruya gereksiz uyarısı.
+
+| küme (komut: cevaplanmalı / anlamamalı) | Sorusuz | ≤1 | ≤2 | Soru | Ort. | Açma | Uy.yanlış | Diğer | Ret | Ger.uyarı |
+|---|---|---|---|---|---|---|---|---|---|---|
+| **toplam** (42: 35 / 7) | 26 | 33 | 34 | 14/42 (%33,3) | 0,40 | 1 | 2 | 3 | 1/7 | 3 |
+| LoRA eğitimine girmeyen 4 tablo (22: 15 / 7) | 9 | 14 | 15 | 12/22 (%54,5) | 0,68 | 1 | 1 | 3 | 1/7 | 3 |
+| diğer 4 tablo (20: 20 / 0) | 17 | 19 | 19 | 2/20 (%10,0) | 0,10 | 0 | 1 | 0 | 0/0 | 0 |
+| sentetik_okul.csv (6: 5 / 1) | 4 | 5 | 5 | 2/6 | 0,33 | 0 | 0 | 0 | 0/1 | 1 |
+| sentetik_ik.xlsx (6: 4 / 2) | 1 | 4 | 4 | 5/6 | 1,17 | 0 | 0 | 3 | 0/2 | 1 |
+| ibb_rayli_sistem_2023.csv (5: 3 / 2) | 2 | 2 | 3 | 3/5 | 0,80 | 1 | 0 | 0 | 1/2 | 0 |
+| ibb_dogalgaz_aylik.xlsx (5: 3 / 2) | 2 | 3 | 3 | 2/5 | 0,40 | 0 | 1 | 0 | 0/2 | 1 |
+| satis.csv (5: 5 / 0) | 5 | 5 | 5 | 0/5 | 0,00 | 0 | 0 | 0 | 0/0 | 0 |
+| sentetik_hastane.csv (6: 6 / 0) | 5 | 5 | 5 | 0/6 | 0,00 | 0 | 1 | 0 | 0/0 | 0 |
+| ibb_dogalgaz_musteri.csv (5: 5 / 0) | 5 | 5 | 5 | 0/5 | 0,00 | 0 | 0 | 0 | 0/0 | 0 |
+| ibb_muze_ziyaretci.xlsx (4: 4 / 0) | 2 | 4 | 4 | 2/4 | 0,50 | 0 | 0 | 0 | 0/0 | 0 |
+
+**Uyarısız yanlışlar** (2 komut):
+- sentetik_hastane'de 1 cevaplanmalı komut. Toplamda kaçırılan tek komut budur.
+- ibb_dogalgaz_aylik'te 1 anlamamalı komut uyarı verilmeden cevaplandı. Diğer 5 reddedilmeyen anlamamalı komutta
+  sistem soru sordu ya da uyardı.
+
+**Katı eşleşme** (son plan, payda cevaplanmalı):
+- toplam 24/35 (Wilson %52,0–%81,4);
+- LoRA eğitimine girmeyen 4 tablo 12/15;
+- diğer 4 tablo 12/20.
+
+**Referans satırları (karar için değil): tek başına aday, soru yok**
+
+| küme | aday | ilk planda doğru | uyarısız yanlış | anlamamalı: ret | okunamayan cevap | ret nedeni doğru |
+|---|---|---|---|---|---|---|
+| **toplam** | kural | 18/35 | 20 | 0/7 | 0 | — |
+| **toplam** | L250 | 25/35 | 14 | 1/7 | 0 | 1/1 |
+| **toplam** | Y | 28/35 | 13 | 0/7 | 1 | 0/0 |
+| LoRA eğitimine girmeyen 4 tablo | kural | 7/15 | 13 | 0/7 | 0 | — |
+| LoRA eğitimine girmeyen 4 tablo | L250 | 9/15 | 11 | 1/7 | 0 | 1/1 |
+| LoRA eğitimine girmeyen 4 tablo | Y | 10/15 | 12 | 0/7 | 0 | 0/0 |
+| diğer 4 tablo | kural | 11/20 | 7 | 0/0 | 0 | — |
+| diğer 4 tablo | L250 | 16/20 | 3 | 0/0 | 0 | 0/0 |
+| diğer 4 tablo | Y | 18/20 | 1 | 0/0 | 1 | 0/0 |
+
+T tek başına verilmez: T yalnız kural, L250 ve Y anlaşmadığında soruldu. Seçim ve soru düzeni, en iyi tek adaya (Y)
+göre 6 komut fazla doğru cevap verdi (28 → 34) ve uyarısız yanlışı 13'ten 2'ye indirdi.
+
+**Çekinceler**
+
+1. **taze_tur4'ün yerine geçmez.** Kilitli küme "görülmemiş komut, görülmüş tablo" ölçer: 8 tablonun hepsi
+   geliştirmede kullanıldı ve anlamlandırma önbellekleri hazırdı. Ana sonuç taze_tur4'tür (69/89). İkisi birlikte
+   okunmalıdır: tablo tanıdıkken sistem komutların neredeyse hepsini çözüyor; kayıp, tablo yeni olduğunda ortaya
+   çıkıyor.
+2. **Örnek küçük.** 35 cevaplanmalı komutta bir komut yaklaşık 3 puandır; güven aralığı %85,5–%99,5'tir.
+   15/15 ile 19/20 arasındaki fark anlamlı değildir. LoRA eğitimine girmeyen tablolarda daha kötü bir sonuç
+   görülmedi, ama bu küçük örnekle eğitim tablolarına özgü bir avantaj olmadığı da kanıtlanmış olmaz.
+3. **Puanlama cömert olabilir; katı eşleşme 24/35 alt sınırdır.**
+   - 17 komutta toplam 56 alternatif kabul edildi ve 13 komut "belirsiz" diye etiketlendi.
+   - Beklenen cevaplar sistemle aynı SEMA geleneklerine göre yazıldı.
+   - Son planın beklenen planla birebir aynı olduğu komut sayısı (katı eşleşme, 24/35, Wilson %52,0–%81,4), sonucun
+     temkinli alt sınırıdır.
+4. **Anlamamalı komutları reddetme 1/7.** Sistem, şemayla ifade edilemeyen isteklerin çoğunu sessizce yanlış
+   cevaplamadı (yalnız 1 uyarısız yanlış). Ama yalnız 1 tanesini reddetti; 5'inde soru ya da uyarıyla devam etti.
+   Bu, sistemin bilinen bir sınırıdır ve raporda yazılır.
+
+**Ölçüm dönemi bu sonuçla kapandı.** Sistem dondurma-4'tür ve artık değişmez: yeni eğitim, kural değişikliği ya da
+iyileştirme turu yapılmaz. Bundan sonraki işler yalnız arayüz, rapor ve sunumdur.
