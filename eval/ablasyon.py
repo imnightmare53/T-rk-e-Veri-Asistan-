@@ -13,6 +13,15 @@ kontrolü, aynı sanal kullanıcı ve puanlama (geniş; eval/BEKLENEN_BICIM.md),
 havuzda soru çıkmaz (aday kendisiyle anlaşır). T yalnız kural, L250 ve Y anlaşmadığında sorulduğu için "yalnız T"
 satırı yalnız T'nin sorulduğu komutlarda hesaplanır; "tam P5" ölçümdeki havuzdur (T sorulduysa T'li).
 
+Denetimler (tablo yazılmadan önce; biri tutmazsa betik durur):
+  1. Kod: kayıt başlığındaki ölçüm commit'i ile çalışan kod arasında sistem dosyası (nlu/, data/, resources/, ortak/)
+     farkı olmamalı. taze_tur4 dondurma-3 koduyla ölçüldü; dondurma-4'te sütun rolü kuralları değişti (nlu/roles.py,
+     nlu/planner.py, resources/sutun_rolleri.json), kural planı ve model cevabının plana çevrilmesi farklı çıkar.
+     Betik ölçüm commit'inin çalışma ağacında (git worktree) çalıştırılır; komutları betik yazar.
+  2. Aday kurulumu: kayıttaki modeller (T soruldu mu) yeniden kurulan adaylarla uyuşmalı. Uyuşmayan komutların
+     yalnız sırası ve aşaması yazılır (--kod-denetimsiz ile bu teşhise kadar gidilebilir).
+  3. Tam P5 ölçümdeki sonucu (69/89, DONDURMA.md) vermeli.
+
 Çıktı: tek Markdown tablo, yalnız toplu sayılar (komut metni, plan, sütun ya da dosya adı yazılmaz).
 
     python -m eval.ablasyon
@@ -21,10 +30,14 @@ satırı yalnız T'nin sorulduğu komutlarda hesaplanır; "tam P5" ölçümdeki 
 from __future__ import annotations
 
 import argparse
-import io
 import math
+import subprocess
 import sys
 from pathlib import Path
+
+KOK = Path(__file__).resolve().parents[1]
+SISTEM_KLASORLERI = ("nlu", "data", "resources", "ortak")
+OLCUM_P5 = (69, 89)          # taze_tur4, tam P5, ≤2 soruyla doğru / cevaplanmalı (DONDURMA.md)
 
 PARCA_SIRASI = ("işlem", "ölçü", "grup", "filtre")
 KAYITTA_YOK = "kayıtta yok"
@@ -151,6 +164,70 @@ def hiz(satirlar: dict[int, dict]) -> list[tuple[str, str]]:
     return m
 
 
+# --- denetimler ------------------------------------------------------------------------
+def kod_farki(kod: str) -> list[str] | None:
+    """Ölçüm commit'i ile çalışma ağacı arasında değişen sistem dosyaları; git çalışmazsa ya da commit yoksa None."""
+    try:
+        r = subprocess.run(["git", "diff", "--name-only", kod, "--", *SISTEM_KLASORLERI], cwd=KOK,
+                           capture_output=True, text=True, check=True)
+    except (OSError, subprocess.CalledProcessError):
+        return None
+    return [x for x in r.stdout.splitlines() if x]
+
+
+def worktree_komutlari(kod: str, a) -> list[str]:
+    hedef = KOK.parent / "tva_olcum"
+    py = KOK / ".venv" / "Scripts" / "python.exe"
+    return [f"git -C \"{KOK}\" worktree add \"{hedef}\" {kod[:12]}",
+            f"Copy-Item \"{KOK / 'eval' / 'ablasyon.py'}\" \"{hedef / 'eval'}\"",
+            f"Copy-Item -Recurse -Force \"{KOK / 'eval' / 'anlamlandirma' / '*'}\" \"{hedef / 'eval' / 'anlamlandirma'}\"",
+            f"cd \"{hedef}\"; & \"{py}\" -m eval.ablasyon --kayit \"{a.kayit}\" --beklenen \"{a.beklenen}\"",
+            f"# bitince: git -C \"{KOK}\" worktree remove --force \"{hedef}\""]
+
+
+def adaylari_kur(orn, satirlar: dict[int, dict], bugun) -> tuple[list[dict], list[tuple[int, str]]]:
+    """eval.egitim.canli_prova.canli_adaylar'ın kayıttan sürdürme yolu, ama uyuşmazlıkta durmaz: (adaylar,
+    [(sıra, aşama)]). Aynı fonksiyonlar: kural planı, T'nin gerekip gerekmediği, ham cevabın çözülmesi."""
+    from eval.egitim.canli_prova import cevabi_coz
+    from eval.egitim.secim_simulasyonu import Komut, t_beklenmez
+    from eval.egitim.tavan_analizi import TABLOLAR, Aday
+    from eval.sanal_kullanici import DEGERLENDIRICI
+    from eval.taze_tur import Olcum, _sonuc, hata_turu, model_plani
+    c = Olcum(orn, None, bugun).calistirici()
+    for o in orn:
+        TABLOLAR.setdefault(o.veri, c.planlayici(o.veri).profil.df)
+    DEGERLENDIRICI.tablo_al = TABLOLAR.__getitem__
+    adaylar, uyumsuz = [], []
+    for i, o in enumerate(orn):
+        pl, s = c.planlayici(o.veri), satirlar[i]
+        hamlar = s.get("hamlar", {})
+        ad = {"kural": Aday("kural", _sonuc(pl.planla(o.komut)).plan)}
+        for m in ("L250", "Y", "T"):
+            if m == "T":
+                gerekmez = t_beklenmez(Komut(o, ad))
+                if gerekmez and "T" in hamlar:
+                    uyumsuz.append((i, "T kayıtta var, yeniden kurulumda gerekmiyor"))
+                elif not gerekmez and "T" not in hamlar:
+                    uyumsuz.append((i, "T gerekli, kayıtta yok"))
+                if gerekmez or "T" not in hamlar:
+                    break
+            if m not in hamlar:
+                uyumsuz.append((i, f"{m} cevabı kayıtta yok"))
+                continue
+            cv = cevabi_coz(hamlar[m], s.get("bitis", {}).get(m, ""))
+            bozuk = hata_turu(cv.hata) not in ("", "ret")
+            ad["T kurallı" if m == "T" else m] = Aday(m, model_plani(pl, o.komut, cv) if cv.plan else None, bozuk,
+                                                       cv.ret if cv.plan is None and not bozuk else "")
+        adaylar.append(ad)
+        print(f"{i + 1}", file=sys.stderr, flush=True)
+    return adaylar, uyumsuz
+
+
+def dogrulama_ayristir(metin: str) -> tuple[int, int]:
+    a, b = metin.split("/")
+    return int(a), int(b)
+
+
 # --- ana -------------------------------------------------------------------------------
 def anlamlandirma_tam_mi(orn) -> tuple[int, int]:
     """(önbellekte olan, tablo sayısı): ölçümdeki karşılıklar yoksa kural planı ölçümdekinden farklı çıkabilir."""
@@ -175,7 +252,6 @@ def tablo(orn, adaylar: list[dict], satirlar: dict[int, dict]) -> list[str]:
 
 
 def main(argv: list[str] | None = None) -> int:
-    from eval.egitim.canli_prova import canli_adaylar
     from eval.egitim.taze4_olcum import BUGUN, KAYIT, KLASOR, KOMUT_DOSYASI, kaydi_oku
     from eval.run_experiments import ornekleri_oku
     from eval.sanal_kullanici import DEGERLENDIRICI
@@ -185,9 +261,14 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--kayit", type=Path, default=KAYIT)
     p.add_argument("--beklenen", type=Path, default=KLASOR / KOMUT_DOSYASI)
     p.add_argument("--cikti", type=Path, help="tabloyu ayrıca bu dosyaya yaz (proje dışı)")
+    p.add_argument("--dogrulama", default=f"{OLCUM_P5[0]}/{OLCUM_P5[1]}",
+                   help="tam P5'in vermesi gereken ≤2 soruyla doğru/cevaplanmalı (varsayılan ölçümdeki 69/89)")
+    p.add_argument("--kod-denetimsiz", action="store_true",
+                   help="ölçüm commit'i farklı olsa da aday kurulumuna geç (yalnız teşhis; tablo yine yazılmaz)")
     a = p.parse_args(argv)
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
+        sys.stderr.reconfigure(encoding="utf-8")
     if a.cikti and (h := cikti_denetle([a.beklenen], [a.cikti])):
         print(h, file=sys.stderr)
         return 2
@@ -197,7 +278,21 @@ def main(argv: list[str] | None = None) -> int:
             return 2
 
     orn = ornekleri_oku(a.beklenen)
-    _, satirlar = kaydi_oku(a.kayit)
+    baslik, satirlar = kaydi_oku(a.kayit)
+    kod = (baslik or {}).get("kod", "")
+    fark = kod_farki(kod) if kod else None
+    print(f"ölçüm commit'i: {kod[:12] or 'kayıtta yok'}", file=sys.stderr)
+    kod_tutmuyor = fark is None or bool(fark)
+    if kod_tutmuyor:
+        neden = ("ölçüm commit'i bulunamadı" if fark is None else
+                 f"ölçüm commit'inden bu yana değişen sistem dosyaları: {', '.join(fark)}")
+        print(f"DENETİM 1 TUTMADI (kod): {neden}. Kural planı ve model cevabının plana çevrilmesi ölçümdekinden "
+              "farklı çıkabilir.", file=sys.stderr)
+        if kod and fark is not None:
+            print("Ölçüm koduyla çalıştırmak için (PowerShell):\n  " + "\n  ".join(worktree_komutlari(kod, a)),
+                  file=sys.stderr)
+        if not a.kod_denetimsiz:
+            return 3
     if sorted(satirlar) != list(range(len(orn))):
         print(f"kayıtta {len(satirlar)} komut var, beklenen dosyasında {len(orn)}: eşleşmiyor", file=sys.stderr)
         return 2
@@ -207,8 +302,20 @@ def main(argv: list[str] | None = None) -> int:
         print("Uyarı: ölçümdeki sütun karşılıkları eksik; kural planı ölçümdekinden farklı çıkabilir.", file=sys.stderr)
 
     DEGERLENDIRICI.genis = True
-    canli = canli_adaylar(orn, BUGUN, io.StringIO(), satirlar, sunucu_hatasinda_dur=True)   # sunucuya istek yok
-    adaylar = [ad for ad, _ in canli]
+    print(f"bugün (göreli tarihler): {BUGUN}", file=sys.stderr)
+    adaylar, uyumsuz = adaylari_kur(orn, satirlar, BUGUN)          # sunucuya istek yok
+    if uyumsuz:
+        print(f"DENETİM 2 TUTMADI (aday kurulumu): {len(uyumsuz)} komut. Aşama: adayların kayıttan kurulması; "
+              "bütün kombinasyonlardan önce, tam P5 dahil hepsinde ortak.", file=sys.stderr)
+        for i, asama in uyumsuz:
+            print(f"  komut sırası {i + 1} (1'den): {asama}", file=sys.stderr)
+    beklenen_p5 = dogrulama_ayristir(a.dogrulama)
+    tam = kombinasyon_olc(orn, adaylar, KOMBINASYONLAR[-1][1])
+    print(f"tam P5: {tam['s2']}/{tam['n']} (ölçümde {beklenen_p5[0]}/{beklenen_p5[1]})", file=sys.stderr)
+    if (tam["s2"], tam["n"]) != beklenen_p5:
+        print("DENETİM 3 TUTMADI: tam P5 ölçümdeki sonucu vermiyor; tablo yazılmadı.", file=sys.stderr)
+    if uyumsuz or kod_tutmuyor or (tam["s2"], tam["n"]) != beklenen_p5:
+        return 3
 
     satir_listesi = tablo(orn, adaylar, satirlar)
     metin = "\n".join(satir_listesi) + "\n"
