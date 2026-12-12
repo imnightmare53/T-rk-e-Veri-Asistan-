@@ -1,0 +1,42 @@
+# Bitirme dönemi yol haritası
+
+## Araştırma sorusu
+
+Kural tabanlı Türkçe çözümleme, yerel dil modelleri ve değer tabanlı sütun anlama birlikte kullanıldığında,
+görülmemiş tablolarda analiz komutlarını anlama ne kadar iyileşir ve her parçanın katkısı nedir?
+
+## Takvim
+
+| hafta | iş |
+|---|---|
+| 1–2 | **Veri havuzu:** 25–30 açık tablo (İBB, TÜİK, Kaggle; Türkçe, İngilizce ve kısaltmalı sütun adları). 5–6 tablo baştan taze_tur5 için kilitlenir, geliştirmede açılmaz. |
+| 3–4 | **Veri katmanı:** değerlerden sütun türü (para, yüzde, il, ay, kimlik); değer dizini (Türkçe karakter, büyük-küçük harf ve ek normalizasyonu); çok başlıklı Excel. |
+| 5–6 | **Anlam benzerliğiyle sütun eşleştirme:** yerel çok dilli embedding ile (hedef: L250 ve Y'nin ortak ölçü hataları). |
+| 6–7 | **SEMA genişletme:** farklı değerler (liste/sayım), boş filtresi, dönem karşılaştırma/yüzde değişim; "ilk N" rakam düzeltmesi; ret kuralları. |
+| 8–9 (isteğe bağlı) | Çeşitli tablolardan yeni eğitim verisi, yeniden eğitim; Y'den farklı hata yapan aday; T çağrılma oranını düşürme. |
+| 10 | dondurma-5 + ön kayıt. |
+| 11 | taze_tur5 ölçümü (bir kez); ablasyonlar (bileşenler, ekler açık/kapalı, eş çiftler); üç katmanlı puan (anlama / hesaplama / sunum). |
+| 12–14 | Rapor, Türkçe tablo soru kümesinin paketlenmesi, bildiri taslağı, sunum. |
+
+## Başarı hedefleri (taze_tur5)
+
+| ölçüt | hedef |
+|---|---|
+| ≤2 soruyla doğru | ≥ %80 |
+| uyarısız yanlış | ≤ %5 |
+| soru sorulan oran | < %35 |
+| ortalama süre | < 8 sn |
+| anlamamalıda ret | ≥ 9/10 |
+
+## Kurallar
+
+- Test tabloları ve komutları geliştirmede açılmaz ve Claude'a verilmez.
+- Ölçüm bir kez yapılır.
+- Her değişiklikte geliştirme eşdeğerliği ve test paketi geçmeli.
+
+## Bekleyen altyapı
+
+Hazırlık notu; kod henüz yazılmadı.
+
+- **(C) `ekler_kapali` ablasyon anahtarı.** Önce ek kullanan kural noktalarının listesi çıkarılacak.
+- **(D) Üç katmanlı puanlama.** Grafik türü kuralı; grafik verisi = tablo; bağımsız pandas başvuru hesabı.
