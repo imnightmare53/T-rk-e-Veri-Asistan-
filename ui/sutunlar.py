@@ -94,6 +94,28 @@ def tablo_ozeti(t: YuklenenTablo) -> dict:
     }
 
 
+def etkin_roller(t: YuklenenTablo, kararlar: dict[str, dict]) -> dict[str, str]:
+    """Sütun -> arayüz rolü (kullanıcı kararı, yoksa otomatik)."""
+    return {ad: kararlar.get(ad, {}).get("rol") or arayuz_rolu(r) for ad, r in t.roller.items()}
+
+
+def ozet_kutulari(t: YuklenenTablo, kararlar: dict[str, dict]) -> list[tuple[str, str]]:
+    """Yan paneldeki 2×2 özet: (değer, etiket). Kayıt sayısı, varsa dönem, ilk iki ölçünün toplamı (yoğun
+    ölçüde ortalaması)."""
+    kutular = [(bicim.sayi(t.profil.satir_sayisi), "kayıt")]
+    o = tablo_ozeti(t)
+    if o["donem"]:
+        kutular.append((o["donem"], "dönem"))
+    roller = etkin_roller(t, kararlar)
+    for ad in [a for a, r in roller.items() if r == "olcu" and t.profil.sutunlar[a].tip == "sayisal"][:2]:
+        seri = pd.to_numeric(t.df[ad], errors="coerce")
+        if t.roller[ad].yogun:
+            kutular.append((bicim.sayi(seri.mean()), f"ortalama {ad}"))
+        else:
+            kutular.append((bicim.sayi(seri.sum(), 0), f"toplam {ad}"))
+    return kutular[:4]
+
+
 # --- roller ------------------------------------------------------------------------------------------------
 def arayuz_rolu(r: SutunRolu) -> str:
     return _ICTEN[r.ana]

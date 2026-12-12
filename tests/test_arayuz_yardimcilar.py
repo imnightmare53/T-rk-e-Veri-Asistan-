@@ -171,3 +171,22 @@ def test_secici_rol_uzerine_yaz_verilmeyince_sonuc_degismez(komut):
         k = s.anla(komut)
         kararlar.append((k.tur, k.plan.to_dict() if k.plan else None, k.sorulan, k.uyari))
     assert all(x == kararlar[0] for x in kararlar)
+
+
+# --- tema ve tablo biçimi ----------------------------------------------------------------------------------
+def test_tema_cssinde_acili_ayrac_yok():
+    """Streamlit'in temizleyicisi (DOMPurify, SAFE_FOR_XML) içinde "<" ile başlayan etiket benzeri metin geçen
+    <style> öğesini bütünüyle siler: tek bir yorum bütün temayı düşürür (2026-12-12)."""
+    from ui.tema import tema_css
+    css = tema_css()
+    assert "<" not in css and "</" not in css
+
+
+def test_tablo_bicimi_turkce_ve_degerler_sayi_kalir():
+    df = pd.DataFrame({"Bölge": ["Akdeniz", "Ege"], "Toplam": [1117892.44, 892649.1], "Adet": [3165, 12],
+                       "Tarih": pd.to_datetime(["2024-03-05", "2024-12-31"])})
+    st_ = bicim.tablo(df)
+    html = st_.to_html()
+    for metin in ("1.117.892,44", "892.649,10", "3.165", "05.03.2024", "31.12.2024"):
+        assert metin in html
+    assert st_.data["Toplam"].dtype.kind == "f"                    # sıralama sayıya göre

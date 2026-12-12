@@ -1,5 +1,5 @@
-/* "Kareli defter" teması. Açılışta st.html ile bir kez eklenir (ui/tema.py: tema_ekle).
-   Seçiciler: Streamlit'in data-testid değerleri ve anahtarlı kapsayıcıların belgelenmiş .st-key-<anahtar> sınıfı;
+/* "Kareli defter" teması. Açılışta st.html ile bir kez eklenir (ui/tema.py: tema_css).
+   Seçiciler: Streamlit'in data-testid değerleri ve anahtarlı kapsayıcıların belgelenmiş .st-key-ANAHTAR sınıfı;
    değişebilen iç sınıf adları (st-emotion-cache-…) kullanılmaz.
 
    Karşıtlık (WCAG, metin / zemin, en az 4,5:1; hesaplandı):
@@ -102,11 +102,9 @@
   border-top: 1px dashed var(--tva-ayirici);
 }
 .tva-panel-baslik {
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--tva-yazi-2);
+  color: var(--tva-yazi);
   margin: 4px 0 6px;
 }
 .tva-panel-bos {
@@ -126,16 +124,22 @@
 .tva-ozet-kutu {
   background: var(--tva-ozet);
   border-radius: 8px;
-  padding: 8px 10px;
+  padding: 10px 12px;
+  height: 100%;
+  box-sizing: border-box;
 }
 .tva-ozet-deger {
-  font-size: 18px;
+  font-size: 20px;
   font-weight: 700;
+  line-height: 1.25;
   color: var(--tva-yazi);
+  font-variant-numeric: tabular-nums;
 }
+.tva-ozet-deger-uzun { font-size: 16px; overflow-wrap: anywhere; }   /* dönem gibi uzun değerler kutuya sığsın */
 .tva-ozet-etiket {
-  font-size: 12.5px;
+  font-size: 13px;
   color: var(--tva-yazi-2);
+  margin-top: 2px;
 }
 
 /* ---------- Kartlar ---------- */
@@ -146,11 +150,12 @@
   border: 1px solid var(--tva-kenar);
   border-radius: 10px;
   box-shadow: 0 1px 0 var(--tva-kenar);
-  padding: 16px 18px;
+  padding: 20px;
 }
 .tva-kart-baslik {
   font-size: 21px;
   font-weight: 700;
+  line-height: 1.3;
   color: var(--tva-yazi);
   margin: 0 0 4px;
 }
@@ -178,7 +183,7 @@
   border: 1px solid #EBCB73;
   border-radius: 10px;
   color: #7A4A00;
-  padding: 16px 18px;
+  padding: 20px;
 }
 .tva-kart-soru *,
 [class*="st-key-tva-soru"] p,
@@ -191,7 +196,7 @@
   border: 1px solid #F0C2C2;
   border-radius: 10px;
   color: #9B1C1C;
-  padding: 16px 18px;
+  padding: 20px;
 }
 .tva-kart-ret *,
 [class*="st-key-tva-ret"] p { color: #9B1C1C; }
@@ -203,7 +208,7 @@
   border: 1px solid #BFD3EE;
   border-radius: 10px;
   color: #1D4E89;
-  padding: 16px 18px;
+  padding: 20px;
 }
 .tva-kart-acma *,
 [class*="st-key-tva-acma"] p { color: #1D4E89; }
@@ -426,4 +431,52 @@
 [class*="st-key-tva-kart"] [data-testid="stDataFrame"] {
   border: 1px solid var(--tva-kenar);
   border-radius: 8px;
+}
+
+/* ---------- "Anladığım" cümlesi (düz HTML hâli: soru kartı) ---------- */
+
+.tva-anladigim {
+  font-size: 15.5px;
+  line-height: 1.9;
+  margin: 6px 0 4px;
+}
+.tva-parca {
+  font-weight: 700;
+  color: var(--tva-vurgu-koyu);
+  border-bottom: 2px dashed var(--tva-vurgu);
+  padding: 0 1px;
+}
+.tva-parca-bilinmiyor {
+  display: inline-block;
+  min-width: 1.6em;
+  text-align: center;
+  background: #FFFFFF;
+  color: #7A4A00;
+  border: 1px dashed #EBCB73;
+  border-bottom: 2px dashed #7A4A00;
+  border-radius: 4px;
+}
+[class*="st-key-tva-soru"] .tva-parca { color: #7A4A00; border-bottom-color: #7A4A00; }
+[class*="st-key-tva-soru"] [data-testid^="stBaseButton-"],
+[class*="st-key-tva-soru"] [data-testid="stPopoverButton"] {
+  background: #FFFFFF;
+  border-color: #EBCB73;
+  color: #1C2A22;
+}
+
+/* ---------- Kullanıcı mesajı: st.html ile çizilir (sağda, koyu balon, avatarsız) ---------- */
+
+.tva-kullanici {
+  display: flex;
+  justify-content: flex-end;
+  margin: 6px 0 2px;
+}
+.tva-balon {
+  max-width: 75%;
+  background: #1C2A22;
+  color: #FFFFFF;
+  border-radius: 16px 16px 4px 16px;
+  padding: 10px 16px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
 }

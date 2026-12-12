@@ -2,7 +2,7 @@
 
     streamlit run app/streamlit_app.py
 
-Ekranlar: yükleme -> sütun onayı -> analiz (sohbet). Adım 2: yükleme ve sütun onayı. Sohbet ve P5 sonraki adımda.
+Ekranlar: yükleme -> sütun onayı -> analiz (sohbet, P5: nlu/secim.py Secici). Adım 3: sohbet ve soru kartı.
 """
 from __future__ import annotations
 
@@ -18,7 +18,11 @@ if str(KOK) not in sys.path:                 # streamlit betiğin klasörünü (
     sys.path.insert(0, str(KOK))
 
 from data.loader import VeriOkumaHatasi  # noqa: E402
+from nlu.secim import PLAN, RET, RP, SORU_SINIRI, Karar, SunucuKapali, diger_secenekleri  # noqa: E402
+from ui import cumle as C  # noqa: E402
+from ui import oturum as O  # noqa: E402
 from ui import sutunlar as S  # noqa: E402
+from ui.ornekler import ornek_komutlar  # noqa: E402
 from ui.tema import AVATAR_SVG, adim_gostergesi, rozet, tema_css, ust_serit  # noqa: E402
 
 st.set_page_config(page_title="Türkçe Veri Asistanı", page_icon="📊", layout="centered",
@@ -32,6 +36,8 @@ D.setdefault("tablo", None)                  # S.YuklenenTablo
 D.setdefault("kararlar", {})                 # {sütun: {"rol", "kaynak"}}: kullanıcının kararları (otomatik hariç)
 D.setdefault("onceki_kararlar", False)       # bu dosya için kayıtlı kararlar geri yüklendi
 D.setdefault("rol_uzerine_yaz", {})
+D.setdefault("mesajlar", [])                 # sohbet: {"kim": "kullanici"|"asistan", "tur": ..., ...}
+D.setdefault("bekleyen", None)               # cevap bekleyen P5 sorusu: {"karar", "komut", "cevaplar"}
 
 
 def e(x) -> str:
@@ -41,6 +47,7 @@ def e(x) -> str:
 # --- yükleme -----------------------------------------------------------------------------------------------
 def baska_dosya() -> None:
     D.tablo, D.kararlar, D.onceki_kararlar, D.rol_uzerine_yaz = None, {}, False, {}
+    D.mesajlar, D.bekleyen = [], None
     D.yukleyici_no += 1
     D.ekran = "yukle"
 
@@ -181,7 +188,7 @@ def ekran_onay() -> None:
         sag.html('<div class="tva tva-ikincil">Önce uyarıdaki rolü düzeltin.</div>')
 
 
-# --- analiz (adım 3'te: sohbet ve P5) ---------------------------------------------------------------------
+# --- analiz: yan panel ------------------------------------------------------------------------------------
 def duzenle() -> None:
     D.ekran = "onay"
 
@@ -196,23 +203,177 @@ def yan_panel() -> None:
         o = S.tablo_ozeti(t)
         st.html(f'<div class="tva"><div style="font-weight:700">{e(o["ad"])}</div>'
                 f'<div class="tva-ikincil">{S.bicim.sayi(o["satir"])} satır, {o["sutun"]} sütun</div></div>')
+        kutular = S.ozet_kutulari(t, D.kararlar)
+        for satir in range(0, len(kutular), 2):                 # 2×2: st.columns(2), iki satır
+            for sutun, (d, etiket) in zip(st.columns(2, gap="small"), kutular[satir:satir + 2]):
+                uzun = " tva-ozet-deger-uzun" if len(d) > 7 else ""
+                sutun.html(f'<div class="tva tva-ozet-kutu"><div class="tva-ozet-deger{uzun}">{e(d)}</div>'
+                           f'<div class="tva-ozet-etiket">{e(etiket)}</div></div>')
         st.html('<hr class="tva-ayirici">')
         st.html('<div class="tva tva-panel-baslik">Sütun rolleri</div>')
-        satirlar = []
-        for ad, r in t.roller.items():
-            rol = D.kararlar.get(ad, {}).get("rol") or S.arayuz_rolu(r)
-            satirlar.append(f'<div style="display:flex;justify-content:space-between;gap:8px;margin:3px 0">'
-                            f'<span>{e(ad)}</span>{rozet(rol)}</div>')
+        satirlar = [f'<div style="display:flex;justify-content:space-between;gap:8px;margin:3px 0">'
+                    f'<span>{e(ad)}</span>{rozet(rol)}</div>' for ad, rol in S.etkin_roller(t, D.kararlar).items()]
         st.html(f'<div class="tva" style="font-size:14px">{"".join(satirlar)}</div>')
-        st.button("Düzenle", on_click=duzenle, width="stretch")
+        st.button("Düzenle", on_click=duzenle, width="stretch", help="Sütun rollerini değiştir")
+        if D.ekran == "analiz":
+            st.html('<hr class="tva-ayirici">')
+            st.html('<div class="tva tva-panel-baslik">Örnek komutlar</div>')
+            for i, k in enumerate(ornek_komutlar(t.profil, _roller_icin_ornek(t))):
+                st.button(k, key=f"ornek_{i}", on_click=komut_gonder, args=(k,), width="stretch")
+
+
+def _roller_icin_ornek(t: S.YuklenenTablo):
+    k = D.get("kurulum")
+    return k.secici.pl.roller if k is not None else t.roller
+
+
+# --- analiz: P5 oturumu ------------------------------------------------------------------------------------
+def kurulum() -> O.Kurulum:
+    """Tablo ve rol kararları için bir kez kurulur (rol değişince yeniden)."""
+    anahtar = (D.tablo.sha256, tuple(sorted(D.rol_uzerine_yaz.items())))
+    if D.get("kurulum_anahtari") != anahtar:
+        with st.spinner("Sütun adlarını anlamlandırıyorum…"):
+            D.kurulum = O.kur(D.tablo, D.rol_uzerine_yaz)
+        D.kurulum_anahtari = anahtar
+    return D.kurulum
+
+
+def mesaj(**m) -> None:
+    D.mesajlar.append(m)
+
+
+def isle(k: Karar, komut: str) -> None:
+    """P5 kararını sohbete koyar; soru ise bekleyen soru olur."""
+    if k.tur == "soru":
+        D.bekleyen = {"karar": k, "komut": komut, "cevaplar": {}}
+        return
+    D.bekleyen = None
+    mesaj(kim="asistan", tur=k.tur, karar=k, komut=komut)
+
+
+def komut_gonder(komut: str) -> None:
+    D.gelen_komut = komut
+
+
+def komutu_calistir(komut: str) -> None:
+    bas = len(D.mesajlar)
+    if D.bekleyen is not None:
+        mesaj(kim="asistan", tur="iz", metin="Önceki soru cevaplanmadan yeni komut yazıldı; o komutu bıraktım.")
+        D.bekleyen = None
+    mesaj(kim="kullanici", metin=komut)
+    for no in range(bas, len(D.mesajlar)):                # düşünürken kullanıcının mesajı görünsün
+        mesaji_ciz(no, D.mesajlar[no])
+    durum = O.sunucu_durumu()
+    if durum != "hazir":
+        mesaj(kim="asistan", tur="sunucu", durum=durum)
+        return
+    kur_ = kurulum()
+    with st.spinner("Düşünüyorum…"):
+        try:
+            k = kur_.secici.anla(komut)
+        except SunucuKapali:
+            mesaj(kim="asistan", tur="sunucu", durum="kapali")
+            return
+    isle(k, komut)
+
+
+def cevapla(soru_no: int, deger, etiket: str) -> None:
+    """Soru kartındaki seçenek düğmesi. Partideki bütün sorular cevaplanınca P5'e devam edilir (model çağrılmaz)."""
+    b = D.bekleyen
+    k: Karar = b["karar"]
+    soru = k.sorular[soru_no]
+    b["cevaplar"][soru.parca] = deger
+    mesaj(kim="asistan", tur="iz", metin=f"Sordum: “{soru.metin}” Cevabınız: {etiket}")
+    if all(s.parca in b["cevaplar"] for s in k.sorular):
+        isle(D.kurulum.secici.devam(k, b["cevaplar"]), b["komut"])
+
+
+# --- analiz: kartlar ---------------------------------------------------------------------------------------
+def anladigim_html(plan, bilinmeyen=frozenset()) -> str:
+    if plan is None:
+        return ""
+    govde = "".join(
+        (f'<span class="tva-parca{" tva-parca-bilinmiyor" if x.bilinmiyor else ""}">{e(x.metin)}</span>'
+         if x.alan else e(x.metin)) for x in C.anladigim(plan, bilinmeyen))
+    return f'<div class="tva tva-anladigim"><span class="tva-ikincil">Anladığım:</span> {govde}</div>'
+
+
+def soru_karti() -> None:
+    b = D.bekleyen
+    k: Karar = b["karar"]
+    kalan = [i for i, s in enumerate(k.sorular) if s.parca not in b["cevaplar"]]
+    bilinmeyen = {s.parca for s in k.sorular if s.parca not in b["cevaplar"]}
+    with st.chat_message("assistant", avatar=AVATAR_SVG):
+        with st.container(key=f"tva-soru-{len(D.mesajlar)}"):
+            ilk = k.sorular[kalan[0]]
+            st.html(f'<div class="tva"><div class="tva-kart-etiket">Soru</div>'
+                    f'<div style="font-weight:700;font-size:17px">Bir şeyi netleştirmem gerekiyor, soru '
+                    f'{O.soru_sirasi(k, ilk.parca)} / en çok {SORU_SINIRI}</div></div>')
+            if RP in bilinmeyen:
+                st.html('<div class="tva">Bu komutu yapıp yapamayacağımdan emin değilim.</div>')
+            st.html(anladigim_html(O.taban_plan(k, b["cevaplar"]), bilinmeyen - {RP}))
+            for i in kalan:
+                s = k.sorular[i]
+                st.html(f'<div class="tva" style="font-weight:600;margin-top:6px">{e(s.metin)}</div>')
+                secenekler = s.secenekler
+                sutun = st.columns(min(len(secenekler) + (1 if s.diger else 0), 4))
+                for j, sec in enumerate(secenekler):
+                    deger = sec.plan if s.parca != RP else (RET if j == 0 else PLAN)
+                    sutun[j % len(sutun)].button(sec.etiket, key=f"soru_{len(D.mesajlar)}_{i}_{j}", on_click=cevapla,
+                                                 args=(i, deger, sec.etiket), width="stretch")
+                if s.diger:
+                    taban = O.taban_plan(k, b["cevaplar"]) or secenekler[0].plan
+                    with sutun[len(secenekler) % len(sutun)].popover("Diğer…", width="stretch"):
+                        st.caption("Seçeneklerde yoksa buradan seçin:")
+                        for j, sec in enumerate(diger_secenekleri(s.parca, taban, D.kurulum.secici.pl)):
+                            st.button(sec.etiket, key=f"diger_{len(D.mesajlar)}_{i}_{j}", on_click=cevapla,
+                                      args=(i, sec.plan, sec.etiket), width="stretch")
+
+
+def mesaji_ciz(no: int, m: dict) -> None:
+    if m["kim"] == "kullanici":                         # sağda koyu balon, avatarsız (st.chat_message kullanılmaz)
+        st.html(f'<div class="tva tva-kullanici" aria-label="Sizin mesajınız"><div class="tva-balon">'
+                f'{e(m["metin"])}</div></div>')
+        return
+    with st.chat_message("assistant", avatar=AVATAR_SVG):
+        tur = m["tur"]
+        if tur == "iz":
+            st.html(f'<div class="tva tva-iz">{e(m["metin"])}</div>')
+        elif tur == "sunucu":
+            baslik, nasil = O.SUNUCU_MESAJI[m["durum"]]
+            with st.container(key=f"tva-acma-sunucu-{no}"):
+                st.html(f'<div class="tva"><div class="tva-kart-etiket">Sunucu</div>'
+                        f'<div style="font-weight:700">{e(baslik)}</div></div>')
+                st.markdown(nasil)
+        elif tur == "plan":                                     # adım 4'te sonuç kartı
+            k: Karar = m["karar"]
+            with st.container(key=f"tva-kart-sonuc-{no}"):
+                st.html(f'<div class="tva tva-kart-baslik">{e(C.baslik(k.plan))}</div>' + anladigim_html(k.plan))
+                tablo = D.kurulum.secici.yurutucu.tablo(k.plan)
+                if tablo is not None:
+                    st.dataframe(S.bicim.tablo(tablo), hide_index=True, width="stretch")
+                if k.uyari:
+                    st.html(f'<div class="tva"><span class="tva-uyari">Uyarı</span> {e(k.uyari)}</div>')
+        else:                                                   # adım 5'te ret / açma / cevapsız kartları
+            metin = {"ret": "Bu komutu yapamıyorum.", "acma": "Komutu biraz açar mısınız?",
+                     "cevapsiz": "Komutu anlayamadım."}[tur]
+            st.markdown(metin)
 
 
 def ekran_analiz() -> None:
     st.html(adim_gostergesi(3))
     with st.chat_message("assistant", avatar=AVATAR_SVG):
-        st.markdown(f"**{D.tablo.ad}** hazır. Ne görmek istediğinizi Türkçe yazın. "
-                    "(Sohbet bir sonraki adımda bağlanacak.)")
-    st.chat_input("Komutunuzu yazın", disabled=True)
+        st.html(f'<div class="tva tva-kart"><b>{e(D.tablo.ad)}</b> hazır. Ne görmek istediğinizi Türkçe yazın; '
+                'soldaki örnek komutlardan birine de tıklayabilirsiniz.</div>')
+    yeni = st.chat_input("Komutunuzu yazın (ör. bölgelere göre toplam satış)")
+    gelen = yeni or D.pop("gelen_komut", None)
+    for no, m in enumerate(D.mesajlar):
+        mesaji_ciz(no, m)
+    if gelen and gelen.strip():
+        komutu_calistir(gelen.strip())
+        st.rerun()
+    if D.bekleyen is not None:
+        soru_karti()
 
 
 st.html(ust_serit())

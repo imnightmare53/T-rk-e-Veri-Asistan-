@@ -57,3 +57,17 @@ def deger(x: Any) -> str:
     if hasattr(x, "item"):                      # numpy sayısı
         return deger(x.item())
     return str(x)
+
+
+def tablo(df: pd.DataFrame, basamak: int = 2):
+    """st.dataframe için Türkçe biçimli görünüm (pandas Styler): sayılar 1.117.892,44, tarihler gg.aa.yyyy.
+    Değerler sayı olarak kalır; tablo sıralaması biçimli metne göre değil, sayıya göre yapılır."""
+    bicimler = {}
+    for ad in df.columns:
+        if pd.api.types.is_bool_dtype(df[ad]):
+            continue
+        if pd.api.types.is_numeric_dtype(df[ad]):
+            bicimler[ad] = lambda x, b=basamak: sayi(x, b)
+        elif pd.api.types.is_datetime64_any_dtype(df[ad]):
+            bicimler[ad] = tarih
+    return df.style.format(bicimler)

@@ -1151,3 +1151,25 @@ göre 6 komut fazla doğru cevap verdi (28 → 34) ve uyarısız yanlışı 13't
 
 **Ölçüm dönemi bu sonuçla kapandı.** Sistem dondurma-4'tür ve artık değişmez: yeni eğitim, kural değişikliği ya da
 iyileştirme turu yapılmaz. Bundan sonraki işler yalnız arayüz, rapor ve sunumdur.
+
+## Dondurmadan sonra nlu/ değişiklikleri: arayüz (2026-12-12, arayuz dalı)
+
+Ölçüm dönemi kapandıktan sonra yalnız arayüz için yapıldı. Karar mantığı (P5 oylaması, kurallar, istemler,
+adaptörler) değişmedi; eşdeğerlik denetimi (`eval/egitim/p5_esdegerlik.py`) her değişiklikten sonra 116/116.
+
+- **`Secici(rol_uzerine_yaz=...)` ve `kullanici_rolleri`** (`nlu/secim.py`): sütun onayı ekranındaki rol kararları.
+  Verilmezse, boşsa ya da hiçbir rol değişmiyorsa aynı planlayıcı nesnesi kullanılır, davranış dondurma-4'tür.
+  Rol değişirse planlayıcının kopyası kurulur. Kopya asıl nesneye sızmaz (`tests/test_arayuz_yardimcilar.py`).
+  Arayüz yalnız otomatik rolden farklı kararları gönderir.
+- **`diger_secenekleri` hata düzeltmesi** (`nlu/secim.py`): olmayan `SutunRolu.rol` alanını okuyordu. Ölçü ve grup
+  sorularında "Diğer…" çökerdi. `.ana` / `.olabilir` ile düzeltildi; tarih sütunları zaman gruplaması olarak sunulur.
+  Fonksiyon ölçümde kullanılmadı (ölçümde "Diğer"i sanal kullanıcı verdi), ölçülen sayıları etkilemez.
+
+**Bilinen sınır (kurallar, değişmeyecek):** adında sayı geçen sütunda kurallar o sayıyı "ilk N" sanabilir:
+"İlçe bazında en yüksek Dogalgaz Tüketim Miktarı (m3)" → ilk 3. Arayüzün örnek komut şablonları bu yüzden "ilk N"
+kalıbını kullanmaz (`ui/ornekler.py`).
+- **Geliştirme komutlarındaki etkisi: 0/116.** 116 komut (tur1 47 + taze_tur3 69) 6 tabloda; hiçbirinde adında
+  sayı geçen sütun yok, sınır bu kümede tetiklenemedi. Kural planında sahte "ilk N" 0, P5'in son planında 0.
+  Sayım 2026-12-12'de 2026-12-11 provasının kayıtlı cevaplarıyla yapıldı (`p5_esdegerlik` ile aynı yol).
+- `eval/datasets/` içinde adında sayı geçen sütunu olan tek tablo `ibb_dogalgaz_aylik.xlsx` ("(m3)"). Ölçülen
+  kümelerde (taze_tur4, kilitli) etkisi sayılmadı; o kümeler açılmaz.

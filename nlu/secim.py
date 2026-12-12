@@ -443,13 +443,18 @@ def diger_secenekleri(pc: str, taban: AnalizPlani, planlayici) -> list[Secenek]:
         ekle("küçükten büyüğe sırala", siralama=Siralama("artan"))
     elif pc == "ölçü":
         for s in sutunlar:
-            if roller.get(s) is not None and roller[s].rol is Rol.OLCU:
+            if roller.get(s) is not None and roller[s].olabilir(Rol.OLCU):
                 ekle(s, olcu=s, olcu2=None, ek_olculer=[])
         ekle("sütun yok (kayıt sayısı)", islem=Islem.SAYIM, olcu=None, olcu2=None, ek_olculer=[])
     elif pc == "grup":
+        from nlu.explain import _PERIYOT
+        from nlu.schema import Periyot, Zaman
         ekle("gruplama yok", boyut=None, zaman=None)
         for s in sutunlar:
-            if roller.get(s) is not None and roller[s].rol is not Rol.OLCU:
+            if s in planlayici.tarih_sutunlari:
+                per = Periyot(planlayici.profil.sutunlar[s].istatistik.get("onerilen_periyot") or "ay")
+                ekle(f"{s}: {_PERIYOT[per.value]} göre", boyut=None, zaman=Zaman(s, per))
+            elif roller.get(s) is not None and roller[s].olabilir(Rol.BOYUT):
                 ekle(f"{s} sütununa göre", boyut=s, zaman=None)
     else:
         ekle("filtre yok (bütün satırlar)", filtreler=[])
