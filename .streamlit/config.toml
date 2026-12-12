@@ -1,0 +1,19 @@
+[theme]
+base = "light"
+primaryColor = "#1F7A4D"
+backgroundColor = "#F6F7F4"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#1C2A22"
+# Figtree, Streamlit'in kendi bileşenlerine (düğme, tablo, giriş kutusu) buradan gider; ui/tema.css yalnız
+# kendi HTML parçalarımızda aynı yazı tipini kullanır. Google Fonts erişilemezse system-ui'ye düşer.
+font = "Figtree:https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap, system-ui, sans-serif"
+baseRadius = "10px"
+buttonRadius = "8px"
+borderColor = "#D9E1D8"
+showSidebarBorder = false
+
+[client]
+toolbarMode = "minimal"
+
+[browser]
+gatherUsageStats = false

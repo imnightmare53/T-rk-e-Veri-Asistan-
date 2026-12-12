@@ -1,0 +1,394 @@
+/* "Kareli defter" teması. Açılışta st.html ile bir kez eklenir (ui/tema.py: tema_ekle).
+   Seçiciler: Streamlit'in data-testid değerleri ve anahtarlı kapsayıcıların belgelenmiş .st-key-<anahtar> sınıfı;
+   değişebilen iç sınıf adları (st-emotion-cache-…) kullanılmaz.
+
+   Karşıtlık (WCAG, metin / zemin, en az 4,5:1; hesaplandı):
+     #1C2A22 / #F6F7F4 13,9   #56645B / #F6F7F4 5,8   #56645B / #FFFFFF 6,2   #FFFFFF / #1F7A4D 5,3
+     #155A38 / #E5F2EA 7,1    #7A4A00 / #FFF6DB 6,9   #9B1C1C / #FDEEEE 7,2   #1D4E89 / #EAF1FB 7,4
+     #4C3A8F / #EFEAFB 7,7    #47524B / #EEF0EE 7,1   #1D4E89 / #E6EEF8 7,2   #FFFFFF / #1C2A22 15,0 */
+
+@import url("https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap");
+
+:root {
+  --tva-zemin: #F6F7F4;
+  --tva-kart: #FFFFFF;
+  --tva-kenar: #D9E1D8;
+  --tva-yazi: #1C2A22;
+  --tva-yazi-2: #56645B;
+  --tva-vurgu: #1F7A4D;
+  --tva-vurgu-acik: #E5F2EA;
+  --tva-vurgu-koyu: #155A38;
+  --tva-ayirici: #DCE3DA;
+  --tva-dugme-kenar: #C9D3C8;
+  --tva-ozet: #F3F6F1;
+  --tva-izgara: rgba(31, 122, 77, 0.07);
+  --tva-yazi-tipi: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+/* ---------- Zemin, yazı ---------- */
+
+[data-testid="stApp"] {
+  background-color: var(--tva-zemin);
+  background-image:
+    linear-gradient(var(--tva-izgara) 1px, transparent 1px),
+    linear-gradient(90deg, var(--tva-izgara) 1px, transparent 1px);
+  background-size: 24px 24px;
+  color: var(--tva-yazi);
+  font-size: 15.5px;
+}
+
+[data-testid="stApp"] p,
+[data-testid="stApp"] li,
+[data-testid="stApp"] label,
+[data-testid="stApp"] td,
+[data-testid="stApp"] th {
+  font-variant-numeric: tabular-nums;
+}
+
+.tva, .tva * {
+  font-family: var(--tva-yazi-tipi);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Streamlit'in üst çubuğu saydam; kareli zemin görünsün */
+[data-testid="stHeader"] {
+  background: transparent;
+}
+
+[data-testid="stMainBlockContainer"] {
+  padding-top: 3.2rem;
+  max-width: 980px;
+}
+
+/* Sohbet giriş kutusunun altındaki şerit de kareli kalsın */
+[data-testid="stBottom"] > div,
+[data-testid="stBottomBlockContainer"] {
+  background: transparent;
+}
+
+/* ---------- Üst şerit ---------- */
+
+.tva-serit {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  margin-bottom: 18px;
+  background: var(--tva-kart);
+  border: 1px solid var(--tva-kenar);
+  border-radius: 10px;
+  box-shadow: 0 1px 0 var(--tva-kenar);
+}
+.tva-serit-ad {
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--tva-yazi);
+}
+.tva-serit-alt {
+  font-size: 14px;
+  color: var(--tva-yazi-2);
+}
+.tva-serit svg { flex: none; }
+
+/* ---------- Yan panel ---------- */
+
+[data-testid="stSidebar"] {
+  background: var(--tva-kart);
+  border-right: 1px dashed var(--tva-ayirici);
+}
+[data-testid="stSidebar"] hr {
+  border: none;
+  border-top: 1px dashed var(--tva-ayirici);
+}
+.tva-panel-baslik {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--tva-yazi-2);
+  margin: 4px 0 6px;
+}
+.tva-panel-bos {
+  font-size: 14px;
+  color: var(--tva-yazi-2);
+  border: 1px dashed var(--tva-dugme-kenar);
+  border-radius: 8px;
+  padding: 12px;
+}
+
+/* Özet sayı kutuları (2×2) */
+.tva-ozet-izgara {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.tva-ozet-kutu {
+  background: var(--tva-ozet);
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+.tva-ozet-deger {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--tva-yazi);
+}
+.tva-ozet-etiket {
+  font-size: 12.5px;
+  color: var(--tva-yazi-2);
+}
+
+/* ---------- Kartlar ---------- */
+
+.tva-kart,
+[class*="st-key-tva-kart"] {
+  background: var(--tva-kart);
+  border: 1px solid var(--tva-kenar);
+  border-radius: 10px;
+  box-shadow: 0 1px 0 var(--tva-kenar);
+  padding: 16px 18px;
+}
+.tva-kart-baslik {
+  font-size: 21px;
+  font-weight: 700;
+  color: var(--tva-yazi);
+  margin: 0 0 4px;
+}
+.tva-ikincil { color: var(--tva-yazi-2); }
+.tva-ayirici {
+  border: none;
+  border-top: 1px dashed var(--tva-ayirici);
+  margin: 12px 0;
+}
+
+/* Kart etiketi: renk tek başına anlam taşımasın diye her kartın yazılı bir etiketi var */
+.tva-kart-etiket {
+  display: inline-block;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+/* Soru kartı */
+.tva-kart-soru,
+[class*="st-key-tva-soru"] {
+  background: #FFF6DB;
+  border: 1px solid #EBCB73;
+  border-radius: 10px;
+  color: #7A4A00;
+  padding: 16px 18px;
+}
+.tva-kart-soru *,
+[class*="st-key-tva-soru"] p,
+[class*="st-key-tva-soru"] label { color: #7A4A00; }
+
+/* Ret kartı */
+.tva-kart-ret,
+[class*="st-key-tva-ret"] {
+  background: #FDEEEE;
+  border: 1px solid #F0C2C2;
+  border-radius: 10px;
+  color: #9B1C1C;
+  padding: 16px 18px;
+}
+.tva-kart-ret *,
+[class*="st-key-tva-ret"] p { color: #9B1C1C; }
+
+/* Açma isteği kartı */
+.tva-kart-acma,
+[class*="st-key-tva-acma"] {
+  background: #EAF1FB;
+  border: 1px solid #BFD3EE;
+  border-radius: 10px;
+  color: #1D4E89;
+  padding: 16px 18px;
+}
+.tva-kart-acma *,
+[class*="st-key-tva-acma"] p { color: #1D4E89; }
+
+/* Uyarı etiketi (sonuç kartının içinde) */
+.tva-uyari {
+  display: inline-block;
+  background: #FFF6DB;
+  border: 1px solid #EBCB73;
+  color: #7A4A00;
+  border-radius: 6px;
+  padding: 2px 8px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* ---------- Rol rozetleri ---------- */
+
+.tva-rozet {
+  display: inline-block;
+  border-radius: 999px;
+  padding: 1px 9px;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+.tva-rozet-olcu     { background: #E5F2EA; color: #155A38; }
+.tva-rozet-kategori { background: #E6EEF8; color: #1D4E89; }
+.tva-rozet-zaman    { background: #EFEAFB; color: #4C3A8F; }
+.tva-rozet-kimlik   { background: #EEF0EE; color: #47524B; }
+.tva-rozet-belirsiz { background: #FFF6DB; color: #7A4A00; }
+
+/* ---------- Düğmeler ---------- */
+
+[data-testid^="stBaseButton-"] {
+  min-height: 44px;
+  border-radius: 8px;
+  font-weight: 600;
+}
+[data-testid="stBaseButton-primary"] {
+  background: var(--tva-vurgu);
+  border-color: var(--tva-vurgu);
+  color: #FFFFFF;
+}
+[data-testid="stBaseButton-primary"]:hover {
+  background: var(--tva-vurgu-koyu);
+  border-color: var(--tva-vurgu-koyu);
+  color: #FFFFFF;
+}
+[data-testid="stBaseButton-secondary"],
+[data-testid="stPopoverButton"] {
+  background: #FFFFFF;
+  border: 1px solid var(--tva-dugme-kenar);
+  color: var(--tva-yazi);
+}
+
+/* Klavye odağı her zaman görünür */
+[data-testid="stApp"] button:focus-visible,
+[data-testid="stApp"] [role="button"]:focus-visible,
+[data-testid="stApp"] a:focus-visible,
+[data-testid="stApp"] input:focus-visible,
+[data-testid="stApp"] textarea:focus-visible,
+[data-testid="stApp"] [tabindex]:focus-visible {
+  outline: 3px solid var(--tva-vurgu-koyu);
+  outline-offset: 2px;
+}
+
+/* "Anladığım" cümlesindeki değiştirilebilir parçalar (st.popover düğmeleri, .st-key-tva-parca-…) */
+[class*="st-key-tva-parca"] [data-testid="stPopoverButton"] {
+  background: transparent;
+  border: none;
+  border-bottom: 2px dashed var(--tva-vurgu);
+  border-radius: 0;
+  color: var(--tva-vurgu-koyu);
+  font-weight: 700;
+  min-height: 32px;
+  padding: 0 2px;
+}
+[class*="st-key-tva-parca"] [data-testid="stPopoverButton"][aria-expanded="true"] {
+  background: var(--tva-vurgu-acik);
+}
+
+/* "+ Filtre ekle", "+ Sıralama ekle" */
+[class*="st-key-tva-ekle"] [data-testid^="stBaseButton-"],
+[class*="st-key-tva-ekle"] [data-testid="stPopoverButton"] {
+  border: 1px dashed var(--tva-dugme-kenar);
+  background: transparent;
+  color: var(--tva-yazi-2);
+}
+
+/* ---------- Sohbet ---------- */
+
+[data-testid="stChatMessage"] {
+  background: transparent;
+  padding: 4px 0;
+}
+
+/* Asistan avatarı: küçük yuvarlak, logolu */
+[data-testid="stChatMessageAvatarCustom"],
+[data-testid="stChatMessageAvatarImage"] {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--tva-kart);
+  border: 1px solid var(--tva-kenar);
+  padding: 3px;
+}
+
+/* Kullanıcı mesajı: sağda, koyu balon, avatar yok */
+[data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarUser"]) {
+  flex-direction: row-reverse;
+}
+[data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarUser"]) [data-testid="stChatMessageAvatarUser"] {
+  display: none;
+}
+[data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarUser"]) [data-testid="stChatMessageContent"] {
+  flex: 0 1 auto;
+  max-width: 75%;
+  margin-left: auto;
+  background: #1C2A22;
+  border-radius: 16px 16px 4px 16px;
+  padding: 10px 14px;
+}
+[data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarUser"]) [data-testid="stChatMessageContent"] p {
+  color: #FFFFFF;
+  margin: 0;
+}
+
+/* Sohbet giriş kutusu */
+[data-testid="stChatInput"] {
+  border: 1px solid var(--tva-dugme-kenar);
+  border-radius: 10px;
+  background: #FFFFFF;
+}
+
+/* Sorulan sorunun sohbette bıraktığı tek satırlık iz */
+.tva-iz {
+  font-size: 14px;
+  color: var(--tva-yazi-2);
+  border-left: 3px dashed var(--tva-ayirici);
+  padding-left: 10px;
+}
+
+/* Plan JSON'u: koyu zemin */
+.tva-json {
+  background: #1C2A22;
+  color: #E5F2EA;
+  border-radius: 8px;
+  padding: 12px 14px;
+  font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+  font-size: 13px;
+  white-space: pre-wrap;
+  overflow-x: auto;
+}
+
+/* ---------- Adım göstergesi ---------- */
+
+.tva-adimlar {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.tva-adim {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--tva-kenar);
+  background: var(--tva-kart);
+  font-size: 14px;
+  color: var(--tva-yazi-2);
+}
+.tva-adim-no {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1px solid var(--tva-dugme-kenar);
+  font-weight: 700;
+  font-size: 12.5px;
+}
+.tva-adim-bitti .tva-adim-no { background: var(--tva-vurgu-acik); color: var(--tva-vurgu-koyu); border-color: var(--tva-vurgu-acik); }
+.tva-adim-simdi { border-color: var(--tva-vurgu); color: var(--tva-yazi); font-weight: 600; }
+.tva-adim-simdi .tva-adim-no { background: var(--tva-vurgu); color: #FFFFFF; border-color: var(--tva-vurgu); }
