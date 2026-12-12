@@ -198,3 +198,19 @@ def test_kisa_sayi():
     assert kisa_sayi(5329196.36) == "5.329.196"
     assert kisa_sayi(1.2e12) == "1,20 trilyon"
     assert kisa_sayi(3165) == "3.165"
+
+
+def test_ornek_degerler_kimlik_ve_evet_hayir():
+    import pandas as pd
+    from ui.sutunlar import ornek_degerler
+    df = pd.DataFrame({"No": [202400001, 202400002], "SGK": [True, False], "Tutar": [1500.5, 2000.0]})
+    assert ornek_degerler(df, "No", duz=True) == "202400001, 202400002"
+    assert ornek_degerler(df, "No") == "202.400.001, 202.400.002"
+    assert ornek_degerler(df, "SGK") == "evet, hayır"
+    assert ornek_degerler(df, "Tutar") == "1.500,50, 2.000"
+
+
+def test_adim_gostergesi_ilk_adim():
+    from ui.tema import adim_gostergesi
+    assert "Dosya yükle<" in adim_gostergesi(1) and "Dosya yüklendi" not in adim_gostergesi(1)
+    assert "Dosya yüklendi" in adim_gostergesi(2)

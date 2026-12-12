@@ -428,12 +428,14 @@
   white-space: nowrap;
   color: var(--tva-yazi-2);
 }
-[data-testid="stFileUploaderDropzone"] [data-testid^="stBaseButton-"] {
-  font-size: 0;
+/* Düğmenin İngilizce "Upload" yazısı gizlenir, yerine "Dosya seç" (simge kalır) */
+[data-testid="stFileUploaderDropzone"] [data-testid^="stBaseButton-"] [data-testid="stMarkdownContainer"] {
+  display: none;
 }
 [data-testid="stFileUploaderDropzone"] [data-testid^="stBaseButton-"]::after {
   content: "Dosya seç";
   font-size: 15px;
+  margin-left: 6px;
 }
 
 /* Rol tablosunu taşıyan kart */

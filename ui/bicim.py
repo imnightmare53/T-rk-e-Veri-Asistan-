@@ -52,7 +52,9 @@ def deger(x: Any) -> str:
     """Tablodaki tek bir değerin Türkçe yazılışı (örnek değerler, değer aralığı)."""
     if isinstance(x, (pd.Timestamp, datetime, date)):
         return tarih(x)
-    if isinstance(x, (int, float)) and not isinstance(x, bool):
+    if isinstance(x, bool):
+        return "evet" if x else "hayır"
+    if isinstance(x, (int, float)):
         return sayi(x)
     if hasattr(x, "item"):                      # numpy sayısı
         return deger(x.item())

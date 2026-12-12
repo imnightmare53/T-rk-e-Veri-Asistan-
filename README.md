@@ -98,7 +98,7 @@ flowchart TD
 - `viz/chart_selector.py`: işlem türüne ve sütun rollerine göre kurallı grafik seçimi yapar.
 - `viz/charts.py`: Plotly grafiklerini üretir.
 - `nlu/explain.py`: planı Türkçe cümleye çevirir; kullanıcı sistemin ne yaptığını görüp yanlışsa düzeltir.
-- `app/streamlit_app.py`: arayüz.
+- `app/streamlit_app.py` ve `ui/`: Streamlit arayüzü (aşağıda).
 
 ### Durum
 
@@ -107,7 +107,7 @@ flowchart TD
 | Veri katmanı, kural sistemi, yerel model, P5 seçimi | tamam, dondurma-4'te donduruldu |
 | P5'in uygulamaya taşınması (`nlu/secim.py`) | tamam; ölçüm koduyla eşdeğerlik 116/116 (`eval/egitim/p5_esdegerlik.py`) |
 | Komut satırı (`python -m nlu`) | çalışıyor; kural sistemini kullanır (`--model` ile eski kademeli yol), P5'e bağlı değil |
-| Grafikler (`viz/`), Streamlit arayüzü (`app/`) | yapılacak |
+| Grafikler (`viz/`), Streamlit arayüzü (`app/`, `ui/`) | tamam (`arayuz` dalı); P5'e bağlı, roller değişmezse dondurma-4 ile aynı davranır. Örnek senaryo: [DEMO.md](DEMO.md) |
 
 ### Sonuçlar (dondurma-4; ayrıntı [DONDURMA.md](DONDURMA.md))
 
@@ -117,6 +117,47 @@ Ana ölçüt: cevaplanması gereken komutlarda en fazla 2 soruyla doğru plan. G
 |---|---|
 | taze_tur4 (görülmemiş tablolar; ana sonuç, dondurma-3) | 69/89 (%77,5; %67,8–85,0) |
 | kilitli küme (görülmemiş komutlar, bir kez ölçüldü) | 34/35 (%97,1; %85,5–99,5) |
+
+## Arayüz
+
+Görüntüler gerçek model sunucusuyla çalışan uygulamadan alındı. Komutlar [DEMO.md](DEMO.md) senaryosundandır.
+
+![Uygulamanın genel görünümü: solda tablo ve sütunlar, ortada sohbet ve sonuç kartı](docs/gorseller/genel.png)
+
+Solda yüklenen tablonun özeti, ortada sohbet durur. Her cevap bir **sonuç kartıdır**: başlık, sistemin komutu nasıl
+anladığını anlatan cümle, grafik ve tablo. Cümledeki her parça (işlem, ölçü, grup, filtre) tıklanıp değiştirilebilir;
+değişiklik modele yeniden sorulmadan uygulanır ve kartta "1 parçayı siz değiştirdiniz" notu çıkar. Sonuç CSV olarak
+Türkçe biçimde (`;` ayraç, `,` ondalık) indirilebilir.
+
+**1. Dosya yükleme ve sütun onayı.** CSV ya da XLSX yüklenir. Sistem her sütunun rolünü (ölçü, boyut, zaman,
+kimlik) bulur; emin olmadığı sütunları kullanıcıya sorar. Kararlar dosyanın özetiyle saklanır, aynı dosya yeniden
+yüklenince sorulmaz.
+
+![Dosya yükleme ekranı](docs/gorseller/yukleme.png)
+
+<img src="docs/gorseller/sutun_onayi.png" alt="Sütun onayı ekranı: her sütunun rolü, örnek değerleri ve özeti" width="640">
+
+**2. Uyarılı cevap.** Sonuç boşsa ya da filtre hiçbir satırı elemiyorsa cevap uyarıyla verilir. Burada tablodaki
+bütün yatışlar 2024'te olduğu için "2024 yılı" filtresi etkisizdir; düğme filtreyi kaldırıp sonucu yeniden hesaplar.
+Etkisiz filtre hata değil bilgidir; sistem başka bir değer önermez.
+
+<img src="docs/gorseller/uyari.png" alt="Filtre etkisiz uyarısı olan sonuç kartı" width="640">
+
+**3. Zaman serisi.** Zaman sütunuyla gruplanan sonuç çizgi grafikle gösterilir; eksen etiketleri Türkçedir
+("Oca 2023", "2023 Ç1", "2023").
+
+<img src="docs/gorseller/cizgi.png" alt="Yıllara göre toplam doğalgaz tüketimi çizgi grafiği" width="640">
+
+**4. Açma isteği ve ret.** Komut çok genelse ("hastaneyi değerlendir") sistem tahmin etmez; komutu açmasını ister ve
+tablodan kurulmuş, tıklanabilir örnek komutlar önerir. Sistemin yapamayacağı istekler (tahmin, veriyi değiştirme,
+tabloda olmayan bilgi) nedeniyle reddedilir.
+
+<img src="docs/gorseller/acma.png" alt="Komutu açma isteği ve örnek komut düğmeleri" width="640">
+
+<img src="docs/gorseller/ret.png" alt="Tahmin isteğinin reddi" width="640">
+
+Belirsiz kalan parça için çıkan **soru kartı** (en çok 2 soru) bu görüntülerde yok; nasıl göründüğü [DEMO.md](DEMO.md)'deki
+ikinci komutta anlatılıyor.
 
 ## Kurulum
 
@@ -135,9 +176,14 @@ python -m nlu eval\datasets\satis.csv "Bölgelere göre toplam satışları gös
 # Testler
 pytest
 
-# Arayüz (Faz 3)
-streamlit run app\streamlit_app.py
+# Arayüz: önce yerel model sunucusu (ayrı terminalde; "listening" yazınca hazır)
+.venv\Scripts\python -m nlu.model_sunucu
+# sonra uygulama (http://localhost:8501)
+.venv\Scripts\streamlit run app\streamlit_app.py
 ```
+
+Model dosyaları varsayılan olarak `~/yerel_modeller` altında aranır; `TVA_LLAMA_DIZIN`, `TVA_MODEL_DIZIN` ve
+`TVA_ADAPTOR_DIZIN` ortam değişkenleriyle değiştirilebilir. Adım adım bir deneme için [DEMO.md](DEMO.md).
 
 ### Arayüzün bilgisayarda tuttuğu dosyalar
 

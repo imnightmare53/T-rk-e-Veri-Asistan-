@@ -134,7 +134,7 @@ def sutun_tablosu(t: S.YuklenenTablo) -> dict[str, dict]:
     for ad, r in t.roller.items():
         k = D.kararlar.get(ad)
         rol, kaynak = (k["rol"], k["kaynak"]) if k else (S.arayuz_rolu(r), "otomatik")
-        satirlar.append({"Sütun": ad, "Örnek değerler": S.ornek_degerler(t.df, ad), "Rol": S.ROL_ADI[rol],
+        satirlar.append({"Sütun": ad, "Örnek değerler": S.ornek_degerler(t.df, ad, duz=rol in ("kimlik", "zaman")), "Rol": S.ROL_ADI[rol],
                          "Kaynak": S.KAYNAK_ADI[kaynak]})
     # Tablodaki düzenlemeler (önceki çalıştırmadan) bu çalıştırmada da görünsün, kaynakları "kullanıcı" olsun
     for i, degisen in st.session_state.get(anahtar, {}).get("edited_rows", {}).items():

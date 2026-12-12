@@ -135,9 +135,12 @@ def alternatif_rol(sp: SutunProfili, r: SutunRolu) -> str:
     return "kategori"
 
 
-def ornek_degerler(df: pd.DataFrame, ad: str, n: int = 3) -> str:
-    """İlk n farklı (dolu) değer, Türkçe yazılışıyla."""
-    return ", ".join(bicim.deger(d) for d in pd.unique(df[ad].dropna())[:n])
+def ornek_degerler(df: pd.DataFrame, ad: str, n: int = 3, duz: bool = False) -> str:
+    """İlk n farklı (dolu) değer, Türkçe yazılışıyla. `duz`: sayılar ayırıcısız (kimlik, yıl: 202400001, 2015)."""
+    degerler = pd.unique(df[ad].dropna())[:n]
+    if duz and pd.api.types.is_numeric_dtype(df[ad]) and not pd.api.types.is_bool_dtype(df[ad]):
+        return ", ".join(str(int(d)) if float(d).is_integer() else str(d) for d in degerler)
+    return ", ".join(bicim.deger(d) for d in degerler)
 
 
 def deger_araligi(sp: SutunProfili, df: pd.DataFrame) -> str:

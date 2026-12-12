@@ -40,10 +40,12 @@ def rozet(rol: str) -> str:
 
 
 def adim_gostergesi(simdi: int) -> str:
-    adimlar = ("Dosya yüklendi", "Sütunları kontrol et", "Analiz")
+    adimlar = ("Dosya yükle", "Sütunları kontrol et", "Analiz")
     parcalar = []
     for no, ad in enumerate(adimlar, 1):
         durum = "bitti" if no < simdi else "simdi" if no == simdi else "sonra"
+        if no == 1 and durum == "bitti":
+            ad = "Dosya yüklendi"
         okunan = {"bitti": "tamamlandı", "simdi": "şu anki adım", "sonra": "sonraki adım"}[durum]
         parcalar.append(
             f'<div class="tva-adim tva-adim-{durum}" aria-label="Adım {no}: {ad}, {okunan}">'
