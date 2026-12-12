@@ -392,3 +392,38 @@
 .tva-adim-bitti .tva-adim-no { background: var(--tva-vurgu-acik); color: var(--tva-vurgu-koyu); border-color: var(--tva-vurgu-acik); }
 .tva-adim-simdi { border-color: var(--tva-vurgu); color: var(--tva-yazi); font-weight: 600; }
 .tva-adim-simdi .tva-adim-no { background: var(--tva-vurgu); color: #FFFFFF; border-color: var(--tva-vurgu); }
+
+/* ---------- Dosya yükleme kutusu: Streamlit'in İngilizce yazıları yerine Türkçe ---------- */
+
+[data-testid="stFileUploaderDropzone"] {
+  background: var(--tva-kart);
+  border: 2px dashed var(--tva-dugme-kenar);
+  border-radius: 10px;
+}
+[data-testid="stFileUploaderDropzoneInstructions"] > div {
+  visibility: hidden;
+  position: relative;
+}
+[data-testid="stFileUploaderDropzoneInstructions"] > div::after {
+  content: "Dosyayı buraya sürükleyin · CSV, XLSX";
+  visibility: visible;
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  white-space: nowrap;
+  color: var(--tva-yazi-2);
+}
+[data-testid="stFileUploaderDropzone"] [data-testid^="stBaseButton-"] {
+  font-size: 0;
+}
+[data-testid="stFileUploaderDropzone"] [data-testid^="stBaseButton-"]::after {
+  content: "Dosya seç";
+  font-size: 15px;
+}
+
+/* Rol tablosunu taşıyan kart */
+[class*="st-key-tva-kart"] [data-testid="stDataFrame"] {
+  border: 1px solid var(--tva-kenar);
+  border-radius: 8px;
+}

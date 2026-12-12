@@ -505,12 +505,59 @@ def model_adayi(planlayici, komut: str, ad: str, ham: str, bitis: str) -> Aday:
     return Aday(ad, plan, bozuk, ret if plan is None and not bozuk else "", ham)
 
 
+# --- kullanıcının sütun rolü kararları (arayüz, sütun onayı ekranı) ----------------------------------------
+KULLANICI_ROLLERI = ("olcu", "kategori", "zaman", "kimlik")     # arayüzdeki adlar; kategori = boyut
+
+
+def kullanici_rolleri(planlayici, rol_uzerine_yaz: dict[str, str] | None = None):
+    """Kullanıcının seçtiği rollerle planlayıcı. Verilmezse, boşsa ya da hiçbir rol değişmiyorsa AYNI nesne döner:
+    davranış dondurma-4 ile birebir aynıdır. Değişen rol varsa kopya kurulur; kuralların ve modellerin (şema, istem)
+    rolden türettiği alanlar yeniden hesaplanır, karar mantığı değişmez. Değerler KULLANICI_ROLLERI'nden biridir."""
+    if not rol_uzerine_yaz:
+        return planlayici
+    from nlu.case_roles import olcu_sutunlari
+    from nlu.roles import AZ_DEGER, Rol
+    hedef = {"olcu": Rol.OLCU, "kategori": Rol.BOYUT, "zaman": Rol.ZAMAN, "kimlik": Rol.KIMLIK}
+    roller, degisti = dict(planlayici.roller), False
+    for ad, secilen in rol_uzerine_yaz.items():
+        eski, yeni = roller[ad], hedef[secilen]
+        if eski.ana is yeni:
+            continue
+        sp = planlayici.profil.sutunlar[ad]
+        if yeni is Rol.ZAMAN and sp.tip != "tarih" and eski.birim is None:
+            raise ValueError(f"{ad}: tarih ya da yıl/ay sütunu değil, zaman rolü verilemez")
+        yanlar = {Rol.OLCU: (Rol.BOYUT,) if sp.benzersiz_sayi <= AZ_DEGER else (),
+                  Rol.BOYUT: (),
+                  Rol.ZAMAN: () if sp.tip == "tarih" else (Rol.BOYUT,),
+                  Rol.KIMLIK: (Rol.BOYUT,) if sp.benzersiz_oran < 1 else ()}[yeni]
+        roller[ad] = replace(eski, ana=yeni, yanlar=yanlar, gerekce="kullanıcı seçti", belirsiz=None,
+                             yogun=eski.yogun and yeni is Rol.OLCU, olcek=False,
+                             gunun_saati=eski.gunun_saati and yeni is Rol.BOYUT,
+                             birim=eski.birim if yeni is Rol.ZAMAN else None)
+        degisti = True
+    if not degisti:
+        return planlayici
+    pl = copy.copy(planlayici)
+    pl.roller = roller
+    pl.olculer = olcu_sutunlari(roller)
+    pl.tarih_sutunlari = [ad for ad, r in roller.items() if r.ana is Rol.ZAMAN and pl.profil.sutunlar[ad].tip == "tarih"]
+    pl._metinler, pl._deger_dizini, pl._icerme = None, None, None
+    pl.deger_kumeleri = pl._deger_kumeleri()
+    pl.yer_sutunlari = pl._yer_sutunlari()
+    pl.yon_sutunlari = pl._yon_sutunlari()
+    return pl
+
+
 class Secici:
     """Uygulamanın giriş noktası: komut -> Karar (plan, soru, açma isteği, ret ya da cevap yok)."""
 
     def __init__(self, planlayici, istemci: ModelIstemcisi | None = None, tablo_adi: str = "",
-                 hamlar: Callable[[str, str], tuple[str, str]] | None = None) -> None:
-        """hamlar: (komut, model) -> (ham, finish_reason); verilirse sunucu yerine kullanılır (kayıttan yeniden)."""
+                 hamlar: Callable[[str, str], tuple[str, str]] | None = None,
+                 rol_uzerine_yaz: dict[str, str] | None = None) -> None:
+        """hamlar: (komut, model) -> (ham, finish_reason); verilirse sunucu yerine kullanılır (kayıttan yeniden).
+        rol_uzerine_yaz: {sütun: olcu|kategori|zaman|kimlik}, kullanıcının sütun onayı ekranındaki kararları;
+        verilmezse davranış değişmez (kullanici_rolleri)."""
+        planlayici = kullanici_rolleri(planlayici, rol_uzerine_yaz)
         self.pl, self.istemci, self.tablo_adi, self.hamlar = planlayici, istemci or ModelIstemcisi(), tablo_adi, hamlar
         self.yurutucu = Yurutucu(planlayici.profil.df)
         self.sure = 0.0

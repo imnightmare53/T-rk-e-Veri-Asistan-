@@ -139,6 +139,28 @@ pytest
 streamlit run app\streamlit_app.py
 ```
 
+### Arayüzün bilgisayarda tuttuğu dosyalar
+
+Arayüz, kullanıcı verisini repo dışında, `~/.turkce_veri_asistani/` klasöründe tutar (Windows'ta
+`C:\Users\<kullanıcı>\.turkce_veri_asistani\`). Hiçbiri git'e girmez:
+
+| Yol | İçerik |
+|---|---|
+| `dosyalar/` | Yüklenen tabloların kopyası; dosya adı, içeriğin SHA256 özetinin ilk 16 karakteri |
+| `rol_kararlari.json` | Sütun onayı ekranındaki rol kararları; anahtar dosyanın SHA256 özeti ve sütun adı. Aynı dosya yeniden yüklenince belirsiz sütunlar yeniden sorulmaz |
+| `anlamlandirma/` | Yerel modelin İngilizce ya da kısaltmalı sütun adlarına bulduğu Türkçe karşılıklar (önbellek) |
+
+Silmek için (arayüz kapalıyken):
+
+```powershell
+Remove-Item -Recurse -Force "$HOME\.turkce_veri_asistani\dosyalar"        # yüklenen dosyalar
+Remove-Item -Force "$HOME\.turkce_veri_asistani\rol_kararlari.json"      # rol kararları: sorular yeniden sorulur
+Remove-Item -Recurse -Force "$HOME\.turkce_veri_asistani"                # hepsi
+```
+
+Klasör `TVA_UYGULAMA_KLASORU` ortam değişkeniyle değiştirilebilir (testler geçici bir klasör kullanır);
+`anlamlandirma/` için ayrı değişken `TVA_ANLAMLANDIRMA`'dır.
+
 ## Klasörler
 
 | Klasör | İçerik |
