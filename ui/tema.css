@@ -576,3 +576,46 @@
   padding: 0 4px;
   margin-left: 4px;
 }
+
+/* ---------- Ret, açma, uyarı kartları ---------- */
+
+[class*="st-key-tva-ret"] .tva-kart-baslik { color: #9B1C1C; }
+[class*="st-key-tva-acma"] .tva-kart-baslik { color: #1D4E89; }
+[class*="st-key-tva-ret"] [data-testid^="stBaseButton-"] {
+  background: #FFFFFF;
+  border-color: #F0C2C2;
+  color: #1C2A22;
+}
+[class*="st-key-tva-acma"] [data-testid^="stBaseButton-"] {
+  background: #1D4E89;
+  border-color: #1D4E89;
+  color: #FFFFFF;
+}
+[class*="st-key-tva-acma"] [data-testid^="stBaseButton-"] p { color: #FFFFFF; }
+.tva-acma-liste {
+  margin: 8px 0 0;
+  padding-left: 20px;
+}
+.tva-acma-liste li { margin: 2px 0; }
+.tva-kucuk { font-size: 14px; }
+/* Sonuç kontrolü uyarısı: sarı şerit, sağda öneri düğmesi */
+[class*="st-key-tva-uyari"] {
+  background: #FFF6DB;
+  border: 1px solid #EBCB73;
+  border-radius: 8px;
+  padding: 8px 12px;
+  color: #7A4A00;
+}
+[class*="st-key-tva-uyari"] .tva { color: #7A4A00; }
+[class*="st-key-tva-uyari"] [data-testid^="stBaseButton-"] {
+  background: #FFFFFF;
+  border-color: #EBCB73;
+  color: #1C2A22;
+  min-height: 36px;
+}
+.tva-degisen {
+  margin-top: 4px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--tva-vurgu-koyu);
+}

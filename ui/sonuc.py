@@ -28,6 +28,17 @@ def csv_baytlari(tablo: pd.DataFrame) -> bytes:
     return tablo.to_csv(index=False, sep=";", decimal=",", date_format="%d.%m.%Y").encode("utf-8-sig")
 
 
+PARCA_ADI = {"olcu": "ölçü", "olcu2": "ölçü", "islem": "hesap", "boyut": "gruplama", "zaman": "zaman",
+             "periyot": "zaman", "siralama_yon": "sıralama", "siralama_n": "sıralama", "siralama": "sıralama",
+             "filtre": "filtre"}
+
+
+def degisen_notu(degisen: list[str]) -> str:
+    """Sonuç kartındaki not: "1 parçayı siz değiştirdiniz (ölçü)"; aynı parçanın iki alanı bir sayılır."""
+    adlar = list(dict.fromkeys(PARCA_ADI.get(a, a) for a in degisen))
+    return f"{len(adlar)} parçayı siz değiştirdiniz ({', '.join(adlar)})" if adlar else ""
+
+
 def dosya_adi(baslik: str) -> str:
     ad = re.sub(r"[^a-z0-9]+", "_", ascii_katla(tr_kucuk_harf(baslik))).strip("_")
     return ad[:60] or "sonuc"

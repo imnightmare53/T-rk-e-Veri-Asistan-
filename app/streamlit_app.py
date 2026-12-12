@@ -21,6 +21,7 @@ from data.loader import VeriOkumaHatasi  # noqa: E402
 from nlu.secim import (PLAN, RET, RP, SORU_SINIRI, Karar, SunucuKapali, diger_secenekleri,  # noqa: E402
                        parca_etiketi)
 from ui import duzenleme as DZ  # noqa: E402
+from ui import kartlar as K  # noqa: E402
 from ui import cumle as C  # noqa: E402
 from ui import oturum as O  # noqa: E402
 from ui import sonuc as R  # noqa: E402
@@ -334,14 +335,18 @@ def soru_karti() -> None:
 
 
 # --- analiz: sonuç kartı -----------------------------------------------------------------------------------
-def parca_degistir(no: int, yeni) -> None:
-    """"Anladığım" parçası, "+ Filtre ekle", "+ Sıralama ekle": modeller çağrılmadan yeniden çalıştırır."""
+def parca_degistir(no: int, yeni, alan: str) -> None:
+    """"Anladığım" parçası, "+ Filtre ekle", "+ Sıralama ekle", uyarının önerisi: modeller çağrılmadan yeniden
+    çalıştırır. `alan` değişen parça (ui/cumle.py alan adı; "filtre:0" gibi sıra numarası atılır)."""
     m = D.mesajlar[no]
     d = DZ.uygula(D.kurulum.secici.pl, D.kurulum.secici.yurutucu, yeni)
     if d.hata:
         m["hata"] = d.hata
         return
-    m.update(plan=d.plan, uyari=d.uyari, hata="", duzenleme=m["duzenleme"] + 1)
+    degisen = list(m.get("degisen", []))
+    if (ad := alan.split(":")[0]) not in degisen:
+        degisen.append(ad)
+    m.update(plan=d.plan, uyari=d.uyari, hata="", duzenleme=m["duzenleme"] + 1, degisen=degisen)
 
 
 def filtre_ekle(no: int) -> None:
@@ -349,12 +354,12 @@ def filtre_ekle(no: int) -> None:
     if sutun is None or deger is None:
         D.mesajlar[no]["hata"] = "Filtre için sütun ve değer seçin."
         return
-    parca_degistir(no, DZ.filtre_ekle(D.mesajlar[no]["plan"], sutun, op, deger))
+    parca_degistir(no, DZ.filtre_ekle(D.mesajlar[no]["plan"], sutun, op, deger), "filtre")
 
 
 def siralama_ekle(no: int) -> None:
     yon = "azalan" if D.get(f"se_yon_{no}", "büyükten küçüğe") == "büyükten küçüğe" else "artan"
-    parca_degistir(no, DZ.siralama_ekle(D.mesajlar[no]["plan"], yon, int(D.get(f"se_n_{no}") or 0)))
+    parca_degistir(no, DZ.siralama_ekle(D.mesajlar[no]["plan"], yon, int(D.get(f"se_n_{no}") or 0)), "siralama")
 
 
 def anladigim_satiri(no: int, m: dict) -> None:
@@ -375,7 +380,7 @@ def anladigim_satiri(no: int, m: dict) -> None:
                 st.caption("Şununla değiştir:")
                 for i, sec in enumerate(secenekler):
                     st.button(sec.etiket, key=f"pd_{no}_{m['duzenleme']}_{j}_{i}", on_click=parca_degistir,
-                              args=(no, sec.plan), width="stretch")
+                              args=(no, sec.plan, x.alan), width="stretch")
     with st.container(horizontal=True, gap="small", key=f"tva-ekle-{no}"):
         with st.popover("+ Filtre ekle", key=f"tva-ekle-filtre-{no}-{m['duzenleme']}"):
             sutunlar = [s for s in pl.profil.df.columns if pl.profil.sutunlar[s].tip in ("metin", "sayisal")]
@@ -420,8 +425,9 @@ def karar_izi_html(k: Karar, m: dict) -> str:
         notlar.append("Bütün adaylar aynı sonucu verdi; soru sorulmadı.")
     else:
         notlar.append("Her parçada oyların yarısından fazlasını alan değer seçildi; soru gerekmedi.")
-    if m["duzenleme"]:
-        notlar.append(f"Siz sonra {m['duzenleme']} parçayı değiştirdiniz (modeller yeniden çağrılmadı).")
+    if m.get("degisen"):
+        notlar.append(f"Siz sonra {R.degisen_notu(m['degisen'])} (modeller yeniden çağrılmadı; yukarıdaki oylar ilk "
+                      "kararındır).")
     return (f'<div class="tva"><table class="tva-iz-tablo"><thead><tr><th>parça</th>{bas}</tr></thead>'
             f'<tbody>{"".join(satirlar)}</tbody></table>'
             + "".join(f'<p class="tva-ikincil" style="margin:6px 0 0">{e(n)}</p>' for n in notlar) + "</div>")
@@ -446,11 +452,14 @@ def sonuc_karti(no: int, m: dict) -> None:
         else:
             bilgi = (f"{S.bicim.sayi(sonuc.satir_once)} satırın {S.bicim.sayi(sonuc.satir_sonra)} tanesi "
                      "kullanıldı (filtre)")
-        sag.html(f'<div class="tva tva-ikincil tva-kart-bilgi">{e(bilgi)}</div>')
+        not_ = (f'<div class="tva-degisen">✎ {e(R.degisen_notu(m["degisen"]))}</div>' if m.get("degisen") else "")
+        sag.html(f'<div class="tva tva-ikincil tva-kart-bilgi">{e(bilgi)}{not_}</div>')
         anladigim_satiri(no, m)
         if m["hata"]:
             st.html(f'<div class="tva"><span class="tva-uyari tva-uyari-hata">Değişmedi</span> {e(m["hata"])}</div>')
-        for u in [*([m["uyari"]] if m["uyari"] else []), *plan.uyarilar, *sonuc.uyarilar]:
+        if m["uyari"]:
+            uyari_karti(no, plan, sonuc.tablo)
+        for u in [*plan.uyarilar, *(x for x in sonuc.uyarilar if not (m["uyari"] and x == "Filtreye uyan kayıt yok."))]:
             st.html(f'<div class="tva"><span class="tva-uyari">Uyarı</span> {e(u)}</div>')
         fig = ciz(sonuc, plan)
         secenek = ["Grafik", "Tablo", "Plan"]
@@ -482,6 +491,61 @@ def sonuc_karti(no: int, m: dict) -> None:
             st.html(f'<pre class="tva-json">{e(plan.to_json(indent=2))}</pre>')
 
 
+# --- analiz: uyarı, ret ve açma kartları --------------------------------------------------------------------
+def uyari_karti(no: int, plan, tablo) -> None:
+    """Sonuç kontrolünün uyarısı: sarı etiket, neden, varsa öneri düğmesi (modeller çağrılmadan yeniden çalışır)."""
+    u = K.supheli_uyari(plan, D.kurulum.secici.pl, tablo)
+    if u is None:
+        return
+    with st.container(key=f"tva-uyari-{no}-{D.mesajlar[no]['duzenleme']}", horizontal=True, wrap=True,
+                      vertical_alignment="center", gap="small"):
+        st.html(f'<div class="tva"><span class="tva-uyari">{e(u.baslik)}</span> {e(u.neden)}</div>', width="stretch")
+        if u.oneri_plani is not None:
+            st.button(u.oneri_etiketi, key=f"oneri_{no}_{D.mesajlar[no]['duzenleme']}", on_click=parca_degistir,
+                      args=(no, u.oneri_plani, "filtre"))
+
+
+def ornek_dugmeleri(no: int, ornekler: list[str], etiket: str | None = None) -> None:
+    with st.container(horizontal=True, wrap=True, gap="small"):
+        for i, o in enumerate(ornekler):
+            st.button(etiket or o, key=f"kart_ornek_{no}_{i}", on_click=komut_gonder, args=(o,),
+                      icon=":material/arrow_forward:" if etiket else None)
+
+
+def ret_karti(no: int, m: dict) -> None:
+    r = K.ret_icerigi(m["karar"], D.kurulum.secici.pl)
+    with st.container(key=f"tva-ret-{no}"):
+        st.html(f'<div class="tva"><div class="tva-kart-etiket">Yapamıyorum</div>'
+                f'<div class="tva-kart-baslik">{e(r.baslik)}</div><p style="margin:4px 0 0">{e(r.neden)}</p>'
+                + (f'<p class="tva-kucuk" style="margin:6px 0 0">Tablodaki sütunlar: {e(", ".join(r.sutunlar))}</p>'
+                   if r.sutunlar else "")
+                + ('<p style="margin:10px 0 0;font-weight:600">Bunun yerine şunları deneyebilirsiniz:</p>'
+                   if r.ornekler else "") + "</div>")
+        ornek_dugmeleri(no, r.ornekler)
+
+
+def acma_karti(no: int, m: dict) -> None:
+    k: Karar = m["karar"]
+    pl = D.kurulum.secici.pl
+    a = K.acma_icerigi(k, pl)
+    if m["tur"] == "acma":
+        baslik = f"Komutta {len(a.parcalar)} parçadan emin olamadım"
+        govde = (f"Bunlar için {SORU_SINIRI}'den fazla soru sormam gerekirdi; komutu biraz daha açık yazar "
+                 "mısınız?")
+    else:
+        baslik = "Bu komuttan çalışan bir plan çıkaramadım"
+        govde = "Adayların önerdiği planların hiçbiri bu tabloda sonuç vermedi; komutu biraz daha açık yazar mısınız?"
+    satirlar = "".join(
+        f'<li><b>{e(ad)}</b>: {e(" / ".join(d)) if d else "aday yok"}</li>' for ad, d in a.parcalar)
+    with st.container(key=f"tva-acma-{no}"):
+        st.html(f'<div class="tva"><div class="tva-kart-etiket">Biraz açar mısınız?</div>'
+                f'<div class="tva-kart-baslik">{e(baslik)}</div><p style="margin:4px 0 0">{e(govde)}</p>'
+                + (f'<ul class="tva-acma-liste">{satirlar}</ul>' if satirlar else "")
+                + (f'<p style="margin:10px 0 0">Örneğin: <b>“{e(a.ornek)}”</b></p>' if a.ornek else "") + "</div>")
+        if a.ornek:
+            ornek_dugmeleri(no, [a.ornek], etiket="Bu örneği kullan")
+
+
 def mesaji_ciz(no: int, m: dict) -> None:
     if m["kim"] == "kullanici":                         # sağda koyu balon, avatarsız (st.chat_message kullanılmaz)
         st.html(f'<div class="tva tva-kullanici" aria-label="Sizin mesajınız"><div class="tva-balon">'
@@ -499,10 +563,10 @@ def mesaji_ciz(no: int, m: dict) -> None:
                 st.markdown(nasil)
         elif tur == "plan":
             sonuc_karti(no, m)
-        else:                                                   # adım 5'te ret / açma / cevapsız kartları
-            metin = {"ret": "Bu komutu yapamıyorum.", "acma": "Komutu biraz açar mısınız?",
-                     "cevapsiz": "Komutu anlayamadım."}[tur]
-            st.markdown(metin)
+        elif tur == "ret":
+            ret_karti(no, m)
+        elif tur in ("acma", "cevapsiz"):
+            acma_karti(no, m)
 
 
 def ekran_analiz() -> None:

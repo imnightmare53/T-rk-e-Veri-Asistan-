@@ -224,3 +224,9 @@ def test_csv_turkce_excel_bicimi():
 def test_dosya_adi():
     assert R.dosya_adi("Bölge bazında toplam Satış Tutarı, ilk 5") == "bolge_bazinda_toplam_satis_tutari_ilk_5"
     assert R.dosya_adi("???") == "sonuc"
+
+
+def test_degisen_notu():
+    assert R.degisen_notu([]) == ""
+    assert R.degisen_notu(["olcu"]) == "1 parçayı siz değiştirdiniz (ölçü)"
+    assert R.degisen_notu(["siralama_yon", "siralama_n", "filtre"]) == "2 parçayı siz değiştirdiniz (sıralama, filtre)"
