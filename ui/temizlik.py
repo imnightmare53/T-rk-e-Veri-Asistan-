@@ -1,6 +1,7 @@
 """Uygulama klasöründe (~/.turkce_veri_asistani, TVA_UYGULAMA_KLASORU) kayıtlı kullanıcı verisinin özeti ve silinmesi.
 
-Silinenler: yüklenen dosyaların kopyaları (dosyalar/) ve rol kararları (rol_kararlari.json).
+Silinenler: rol kararları (rol_kararlari.json) ve eski sürümün sakladığı tablo kopyaları (dosyalar/; uygulama artık
+yüklenen tablonun kopyasını saklamaz).
 Sütun adı karşılıkları (anlamlandirma/ önbelleği) kişisel veri değildir; silinmez.
 """
 from __future__ import annotations
@@ -56,5 +57,7 @@ def boyut(bayt: int) -> str:
 def ozet_satirlari(o: KayitOzeti) -> list[str]:
     if o.bos_mu():
         return ["Kayıtlı dosya ya da rol kararı yok."]
-    return [f"Yüklenen dosyalar: {o.dosya_sayisi} dosya, {boyut(o.bayt)}",
-            f"Rol kararları: {o.karar_tablo_sayisi} tablo için"]
+    satirlar = [f"Rol kararları: {o.karar_tablo_sayisi} tablo için"] if o.karar_tablo_sayisi else []
+    if o.dosya_sayisi:
+        satirlar.append(f"Eski sürümden kalan tablo kopyaları: {o.dosya_sayisi} dosya, {boyut(o.bayt)}")
+    return satirlar

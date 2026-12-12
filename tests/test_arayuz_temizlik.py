@@ -23,7 +23,8 @@ def test_ozet(tmp_path):
     _kur(tmp_path)
     o = TZ.kayit_ozeti(tmp_path)
     assert (o.dosya_sayisi, o.bayt, o.karar_tablo_sayisi) == (2, 2100, 2)
-    assert TZ.ozet_satirlari(o) == ["Yüklenen dosyalar: 2 dosya, 2,1 KB", "Rol kararları: 2 tablo için"]
+    assert TZ.ozet_satirlari(o) == ["Rol kararları: 2 tablo için",
+                                    "Eski sürümden kalan tablo kopyaları: 2 dosya, 2,1 KB"]
 
 
 def test_sil_anlamlandirmayi_birakir(tmp_path):

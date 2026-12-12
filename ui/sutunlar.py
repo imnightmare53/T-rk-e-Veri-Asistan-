@@ -4,6 +4,7 @@
 - Roller ve belirsiz işaretleri nlu/roles.py'den gelir (rolleri_belirle).
 - Kullanıcının rol kararları repo dışında saklanır: ~/.turkce_veri_asistani/rol_kararlari.json
   ({dosya SHA256: {sütun: {"rol": ..., "kaynak": "soru" | "kullanici"}}}). TVA_UYGULAMA_KLASORU ile değişir.
+  Bu dosyada tablo değeri yoktur: yalnız dosya özeti, sütun adı ve rol. Yüklenen tablonun kopyası saklanmaz.
 - P5'e yalnız otomatik rolden FARKLI kararlar gider (rol_uzerine_yaz); hiçbir rol değişmezse sözlük boştur ve
   sistem dondurma-4 ile aynı davranır.
 """
@@ -12,6 +13,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import tempfile
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -47,7 +49,6 @@ def uygulama_klasoru() -> Path:
 class YuklenenTablo:
     ad: str
     sha256: str
-    yol: Path
     yukleme: YuklemeSonucu
     profil: VeriProfili
     roller: dict[str, SutunRolu]                 # otomatik roller (nlu/roles.py)
@@ -65,19 +66,17 @@ def ozet_sha256(icerik: bytes) -> str:
     return hashlib.sha256(icerik).hexdigest()
 
 
-def tablo_yukle(ad: str, icerik: bytes, klasor: Path | None = None) -> YuklenenTablo:
-    """Yüklenen dosyayı repo dışına (uygulama klasörü/dosyalar) yazar ve ölçümdeki yükleyiciyle okur.
-    Okunamazsa data.loader.VeriOkumaHatasi yükselir (Türkçe mesajlı)."""
+def tablo_yukle(ad: str, icerik: bytes) -> YuklenenTablo:
+    """Yüklenen dosyayı ölçümdeki yükleyiciyle okur. Yükleyici dosya yolu ister: içerik geçici bir klasöre yazılır,
+    okunur ve hemen silinir; tablonun kopyası diskte kalmaz. Okunamazsa data.loader.VeriOkumaHatasi yükselir."""
     sha = ozet_sha256(icerik)
     uzanti = Path(ad).suffix.lower() or ".csv"
-    hedef = (klasor or uygulama_klasoru() / "dosyalar")
-    hedef.mkdir(parents=True, exist_ok=True)
-    yol = hedef / f"{sha[:16]}{uzanti}"
-    if not yol.exists():
+    with tempfile.TemporaryDirectory(prefix="tva_") as gecici:
+        yol = Path(gecici) / f"{sha[:16]}{uzanti}"
         yol.write_bytes(icerik)
-    yukleme = yukle(yol)
+        yukleme = yukle(yol)
     profil = profille(duzenle(yukleme.df).df)
-    return YuklenenTablo(ad, sha, yol, yukleme, profil, rolleri_belirle(profil.sutunlar))
+    return YuklenenTablo(ad, sha, yukleme, profil, rolleri_belirle(profil.sutunlar))
 
 
 def tablo_ozeti(t: YuklenenTablo) -> dict:

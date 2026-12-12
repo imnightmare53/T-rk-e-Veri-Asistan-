@@ -74,10 +74,16 @@ def test_bozuk_karar_dosyasi_bos_sayilir(uygulama_klasoru):
     assert S.kararlari_oku("a" * 64) == {}
 
 
-def test_yuklenen_dosya_repo_disinda_ve_sha_ile(uygulama_klasoru):
+def test_yuklenen_dosyanin_kopyasi_kalmaz(uygulama_klasoru, tmp_path, monkeypatch):
+    import tempfile
+    gecici = tmp_path / "gecici"
+    gecici.mkdir()
+    monkeypatch.setattr(tempfile, "tempdir", str(gecici))
     icerik = SATIS.read_bytes()
     t = S.tablo_yukle("satis.csv", icerik)
-    assert t.yol.parent == uygulama_klasoru / "dosyalar"
+    assert not uygulama_klasoru.exists() or not any(uygulama_klasoru.rglob("*"))
+    assert not any(gecici.iterdir())                       # geçici kopya okunduktan sonra silindi
+    assert len(t.df) == 300
     assert t.sha256 == S.ozet_sha256(icerik) and len(t.sha256) == 64
     assert S.tablo_ozeti(t) == {"ad": "satis.csv", "satir": 300, "sutun": 7,
                                 "tarih_araligi": S.tablo_ozeti(t)["tarih_araligi"], "donem": S.tablo_ozeti(t)["donem"]}

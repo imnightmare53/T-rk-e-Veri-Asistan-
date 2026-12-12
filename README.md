@@ -5,7 +5,7 @@ KTÜ Bilgisayar Mühendisliği · Mühendislik Tasarımı · 2026-2027 Güz
 
 Kullanıcı bir CSV/XLSX tablo yükler ve Türkçe bir komut yazar ("bölgelere göre toplam satış"). Sistem komutu bir
 **analiz planına** çevirir, planı çalıştırır, uygun grafiği çizer ve ne yaptığını Türkçe bir cümleyle anlatır. Her
-şey bilgisayarda çalışır; yerel modele tablonun kendisi değil, yalnız şeması gider.
+şey bilgisayarda çalışır; yerel modele tablonun satırları değil, sütun tanımı gider (aşağıda).
 
 Yol haritası: [ROADMAP.md](ROADMAP.md) · Donan sistem ve ölçümler: [DONDURMA.md](DONDURMA.md) · Plan şeması: [SEMA.md](SEMA.md) · Örnek senaryo: [DEMO.md](DEMO.md)
 
@@ -79,9 +79,21 @@ flowchart LR
 | Çalıştırma | `data/executor.py` | Planı pandas'ta SQL sırasıyla çalıştırır (WHERE → GROUP BY → ORDER BY → LIMIT). Sonuç boşsa ya da filtre hiçbir satırı elemediyse cevap uyarıyla verilir |
 | Sunum | `viz/`, `nlu/explain.py`, `app/`, `ui/` | Grafik türünü kurallı seçer ve Plotly ile çizer; planı Türkçe cümleye çevirir; Streamlit arayüzü |
 
+**Modele ne gider.** Model aynı bilgisayardaki llama.cpp sunucusudur; hiçbir şey internete çıkmaz. Plan isteğinde
+modele komut, kural sisteminin komut çözümlemesi ve her sütun için ad, tür (sayı, tarih, metin, evet/hayır), rol ve
+kısa bir özet gider: sayı sütununda en küçük ve en büyük değer, tarih sütununda ilk ve son tarih, metin sütununda
+farklı değer sayısı ve en çok 6 örnek değer. Sütun anlamlandırmasında (tablo ilk yüklendiğinde bir kez; sonra
+önbellekten) her sütunun adı, türü, 3 örnek değeri ve 2–30 farklı değerli metin sütunlarının değerleri gider. Tablonun satırları
+hiçbir istekte gitmez: örnek değerler sütun sütun, birbirinden ayrı gider. Diske yazılanlar "Arayüzün bilgisayarda
+tuttuğu dosyalar" bölümündedir.
+
 ### Sonuçlar (dondurma-4; ayrıntı [DONDURMA.md](DONDURMA.md))
 
-Ana ölçüt: cevaplanması gereken komutlarda en fazla 2 soruyla doğru plan. Güven aralıkları Wilson %95.
+Ana ölçüt: cevaplanması gereken komutlarda en fazla 2 soruyla doğru plan. **Doğru, sonuç eşdeğerliğiyle ölçülür:**
+sistemin planı ve beklenen plan tabloda çalıştırılır, iki sonuç tablosu karşılaştırılır; aynıysa plan farklı yazılmış
+olsa da doğrudur (beklenen sonuç boşsa yalnız plan eşleşmesi sayılır; `eval/metrics.py`, `Degerlendirici`; kurallar
+[eval/BEKLENEN_BICIM.md](eval/BEKLENEN_BICIM.md)). Planın birebir aynı olması (katı eşleşme) yalnız yan ölçüttür.
+Güven aralıkları Wilson %95.
 
 | küme | ≤2 soruyla doğru |
 |---|---|
@@ -117,20 +129,20 @@ Model dosyaları varsayılan olarak `~/yerel_modeller` altında aranır; `TVA_LL
 ### Arayüzün bilgisayarda tuttuğu dosyalar
 
 Arayüz, kullanıcı verisini repo dışında, `~/.turkce_veri_asistani/` klasöründe tutar (Windows'ta
-`C:\Users\<kullanıcı>\.turkce_veri_asistani\`). Hiçbiri git'e girmez:
+`C:\Users\<kullanıcı>\.turkce_veri_asistani\`). Hiçbiri git'e girmez. Yüklenen tablonun kopyası saklanmaz: dosya
+okunmak için geçici bir klasöre yazılır ve hemen silinir. Günlüklere tablo değeri yazılmaz.
 
 | Yol | İçerik |
 |---|---|
-| `dosyalar/` | Yüklenen tabloların kopyası; dosya adı, içeriğin SHA256 özetinin ilk 16 karakteri |
-| `rol_kararlari.json` | Sütun onayı ekranındaki rol kararları; anahtar dosyanın SHA256 özeti ve sütun adı. Aynı dosya yeniden yüklenince belirsiz sütunlar yeniden sorulmaz |
-| `anlamlandirma/` | Yerel modelin İngilizce ya da kısaltmalı sütun adlarına bulduğu Türkçe karşılıklar (önbellek) |
+| `rol_kararlari.json` | Sütun onayı ekranındaki rol kararları: dosyanın SHA256 özeti, sütun adı ve rol; tablo değeri yok. Aynı dosya yeniden yüklenince belirsiz sütunlar yeniden sorulmaz |
+| `anlamlandirma/` | Yerel modelin sütun adlarına bulduğu Türkçe karşılıklar (önbellek; ör. "Sleep Duration" → "uyku süresi"). 2–30 farklı değerli metin sütunlarında bu değerlerin karşılıkları da burada durur (ör. "Male" → "erkek"); satır yok |
+| `dosyalar/` | Yalnız eski sürümden kalmış olabilir (yüklenen tabloların kopyası); Temizle menüsü siler |
 
-Uygulamada kenar çubuğundaki **Temizle** menüsünden sohbet temizlenebilir, başka dosyaya geçilebilir ve yüklenen
-dosyalarla rol kararları (onay kutusu işaretlendikten sonra) silinebilir; sütun adı karşılıkları kişisel veri
-olmadığı için silinmez. Elle silmek için (arayüz kapalıyken):
+Uygulamada kenar çubuğundaki **Temizle** menüsünden sohbet temizlenebilir, başka dosyaya geçilebilir ve rol
+kararları (onay kutusu işaretlendikten sonra) silinebilir; sütun adı karşılıkları önbelleği silinmez. Elle silmek için (arayüz kapalıyken):
 
 ```powershell
-Remove-Item -Recurse -Force "$HOME\.turkce_veri_asistani\dosyalar"        # yüklenen dosyalar
+Remove-Item -Recurse -Force "$HOME\.turkce_veri_asistani\dosyalar"        # eski sürümden kalan kopyalar
 Remove-Item -Force "$HOME\.turkce_veri_asistani\rol_kararlari.json"      # rol kararları: sorular yeniden sorulur
 Remove-Item -Recurse -Force "$HOME\.turkce_veri_asistani"                # hepsi
 ```

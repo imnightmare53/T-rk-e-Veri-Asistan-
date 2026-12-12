@@ -221,6 +221,21 @@ def test_csv_turkce_excel_bicimi():
     assert b.decode("utf-8-sig").splitlines() == ["Bölge;Tutar;Tarih", "Ege;1234,5;05.03.2024"]
 
 
+def test_csv_formul_enjeksiyonu():
+    t = pd.DataFrame({"Ad": ["=SUM(A1:A9)", "+90 555", "-kar", "@cmd", "\tsekme", "\rsatir", "Ege"],
+                      "Tutar": [-5, -2.5, 0, 1, 2, 3, 4],
+                      "=Sütun": [-3, "-3", None, "a=b", "x", "y", "z"]})
+    import csv
+    import io
+    satirlar = list(csv.reader(io.StringIO(R.csv_baytlari(t).decode("utf-8-sig")), delimiter=";"))
+    assert satirlar[0] == ["Ad", "Tutar", "'=Sütun"]
+    assert [s[0] for s in satirlar[1:]] == ["'=SUM(A1:A9)", "'+90 555", "'-kar", "'@cmd", "'\tsekme", "'\rsatir", "Ege"]
+    assert [s[1] for s in satirlar[1:]] == ["-5,0", "-2,5", "0,0", "1,0", "2,0", "3,0", "4,0"]   # sayı: dokunulmaz
+    assert [s[2] for s in satirlar[1:4]] == ["-3", "'-3", ""]       # metin "-3" korunur, sayı -3 korunmaz
+    assert satirlar[4][2] == "a=b"                                 # ortada = olan metin değişmez
+    assert list(t["Ad"])[0] == "=SUM(A1:A9)"                       # özgün tablo değişmez
+
+
 def test_dosya_adi():
     assert R.dosya_adi("Bölge bazında toplam Satış Tutarı, ilk 5") == "bolge_bazinda_toplam_satis_tutari_ilk_5"
     assert R.dosya_adi("???") == "sonuc"
