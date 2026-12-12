@@ -49,14 +49,17 @@ Belirsiz kalan parça için çıkan **soru kartı** (en çok 2 soru) [DEMO.md](D
 
 ## Nasıl çalışır
 
-Son sistem **dondurma-4** git etiketiyle donduruldu. Seçim yolu **P5**'tir: kural sistemi ve iki model cevabı aday
-olur, sonuç parça parça oylanır, belirsiz kalan parça kullanıcıya sorulur.
+Sistem beş parçadan oluşur: **Türkçe kural sistemi**, yerel **Gemma-4-E4B** modeli (iki LoRA adaptörü L250 ve Y,
+gerekirse adaptörsüz temel model T), **P5 seçimi**, **sonuç kontrolü** ve **Streamlit arayüzü**. Kural planı, L250 ve
+Y aday olur; üçü her parçada anlaşmazsa T de sorulur. Sonuç parça parça oylanır, çoğunluğu olmayan parça kullanıcıya
+sorulur. Plan çalıştırıldıktan sonra sonuç kontrolü boş sonucu ve hiçbir satırı elemeyen filtreyi uyarıyla bildirir.
+Son sistem **dondurma-4** git etiketiyle donduruldu.
 
 ```mermaid
 flowchart LR
     A["Tablo<br/>CSV / XLSX"] --> B["Veri katmanı<br/>okuma, profil, sütun rolleri"]
     K["Türkçe komut"] --> C["Kural sistemi<br/>hâl eki → plan rolü"]
-    K --> M["Yerel model<br/>Gemma-4-E4B + LoRA"]
+    K --> M["Yerel model: Gemma-4-E4B<br/>L250, Y (LoRA); T anlaşmazlıkta"]
     B --> C
     B --> M
     C --> S["P5 seçimi<br/>parça başına çoğunluk"]
@@ -65,7 +68,8 @@ flowchart LR
     Q --> S
     S -->|"anlaşılamadı"| R["Ret / açma isteği"]
     S -->|"plan"| X["Çalıştırma<br/>pandas"]
-    X --> U["Sonuç kartı<br/>grafik + Türkçe açıklama"]
+    X --> SK["Sonuç kontrolü<br/>boş sonuç, etkisiz filtre"]
+    SK --> U["Streamlit arayüzü<br/>sonuç kartı, grafik, Türkçe açıklama"]
 ```
 
 | Katman | Dosyalar | Ne yapar |
@@ -76,7 +80,8 @@ flowchart LR
 | Hâl eki → rol | `nlu/case_roles.py` | Projenin ana yöntemsel katkısı: "İstanbul'**da**" filtre, "bölgeler**e göre**" gruplama, "satış**ın** ortalaması" ölçüdür |
 | Yerel model | `nlu/yerel_model.py`, `nlu/model_sunucu.py` | Gemma-4-E4B (Q4_K_M) llama.cpp'de; iki LoRA adaptörü (L250, Y) aynı sunucuda. Cevap JSON şemasına bağlı, sıcaklık 0 |
 | Seçim (P5) | `nlu/secim.py` | Adaylar: kural, L250, Y; anlaşmazlıkta temel model (T) de sorulur. Plan beş parçada oylanır (ret/plan, işlem, ölçü, grup, filtre). Çoğunluğu olmayan parça sorulur; ikiden çok soru gerekirse komutu açması istenir |
-| Çalıştırma | `data/executor.py` | Planı pandas'ta SQL sırasıyla çalıştırır (WHERE → GROUP BY → ORDER BY → LIMIT). Sonuç boşsa ya da filtre hiçbir satırı elemediyse cevap uyarıyla verilir |
+| Çalıştırma | `data/executor.py` | Planı pandas'ta SQL sırasıyla çalıştırır (WHERE → GROUP BY → ORDER BY → LIMIT) |
+| Sonuç kontrolü | `nlu/secim.py` (`Yurutucu.supheli`) | Sonuç boşsa ya da filtre hiçbir satırı elemediyse cevap uyarıyla verilir |
 | Sunum | `viz/`, `nlu/explain.py`, `app/`, `ui/` | Grafik türünü kurallı seçer ve Plotly ile çizer; planı Türkçe cümleye çevirir; Streamlit arayüzü |
 
 **Modele ne gider.** Model aynı bilgisayardaki llama.cpp sunucusudur; hiçbir şey internete çıkmaz. Plan isteğinde
@@ -87,7 +92,7 @@ farklı değer sayısı ve en çok 6 örnek değer. Sütun anlamlandırmasında 
 hiçbir istekte gitmez: örnek değerler sütun sütun, birbirinden ayrı gider. Diske yazılanlar "Arayüzün bilgisayarda
 tuttuğu dosyalar" bölümündedir.
 
-### Sonuçlar (dondurma-4; ayrıntı [DONDURMA.md](DONDURMA.md))
+### Sonuçlar (ayrıntı [DONDURMA.md](DONDURMA.md))
 
 Ana ölçüt: cevaplanması gereken komutlarda en fazla 2 soruyla doğru plan. **Doğru, sonuç eşdeğerliğiyle ölçülür:**
 sistemin planı ve beklenen plan tabloda çalıştırılır, iki sonuç tablosu karşılaştırılır; aynıysa plan farklı yazılmış
@@ -97,12 +102,29 @@ Güven aralıkları Wilson %95.
 
 | küme | ≤2 soruyla doğru |
 |---|---|
-| taze_tur4 (görülmemiş tablolar; ana sonuç, dondurma-3) | 69/89 (%77,5; %67,8–85,0) |
-| kilitli küme (görülmemiş komutlar, bir kez ölçüldü) | 34/35 (%97,1; %85,5–99,5) |
+| **taze_tur4: görülmemiş tablolar (ana sonuç, dondurma-3, bir kez ölçüldü)** | **69/89 (%77,5; %67,8–85,0)** |
+| kilitli küme: görülmüş tablolar, görülmemiş komutlar (dondurma-4, bir kez ölçüldü) | 34/35 (%97,1; %85,5–99,5) |
+
+Kilitli küme taze_tur4'ün yerine geçmez: 8 tablosunun hepsi geliştirmede kullanıldı. İkisi birlikte okunur: tablo
+tanıdıkken sistem komutların neredeyse hepsini çözüyor; kayıp, tablo yeni olduğunda ortaya çıkıyor.
 
 Uygulama P5'i ölçüm koduyla aynı giriş noktasından kullanır (eşdeğerlik 116/116, `eval/egitim/p5_esdegerlik.py`);
 kullanıcı hiçbir rolü değiştirmezse dondurma-4 ile birebir aynı davranır. Komut satırı (`python -m nlu`) ise yalnız
 kural sistemini kullanır, P5'e bağlı değildir.
+
+### Bilinen sınırlar
+
+- **Farklı değerler:** "kaç farklı şehir var", "hangi kategoriler var" gibi farklı değerleri listeleme ya da sayma
+  şemada yok.
+- **Boş filtresi:** "fiyatı boş olan ürünler" gibi boş hücre koşulu kurulamaz.
+- **Rakamlı sütun adında "ilk N":** adında sayı geçen sütunda kurallar o sayıyı "ilk N" sanabilir ("Tüketim Miktarı
+  (m3)" → ilk 3). Arayüzün örnek komutları bu yüzden "ilk N" kalıbını kullanmaz.
+- **Ret zayıf:** şemayla ifade edilemeyen istekler çoğu zaman reddedilmiyor, soru ya da uyarıyla sürüyor (kilitli
+  kümede anlamamalı komutlardan 1/7 reddedildi).
+- **Kimlik ve saat sütununda sayısal filtre:** kural sistemi bu sütunlarda sayı karşılaştırması kurmaz; yalnız modeller
+  kurabilir.
+- **İki adımlı sorular:** grup sonrası filtre ("toplam satışı 1 milyonu geçen bölgeler"), iki tarih arasındaki fark
+  gibi iki hesap gerektiren komutlar tek planla ifade edilemez.
 
 ## Kurulum ve kullanım
 
@@ -149,6 +171,21 @@ Remove-Item -Recurse -Force "$HOME\.turkce_veri_asistani"                # hepsi
 
 Klasör `TVA_UYGULAMA_KLASORU` ortam değişkeniyle değiştirilebilir (testler geçici bir klasör kullanır);
 `anlamlandirma/` için ayrı değişken `TVA_ANLAMLANDIRMA`'dır.
+
+## Geçmiş aşamalar (6 Aralık öncesi; geliştirme kümesi)
+
+Bu sayılar sistem geliştirilirken, kuralların yazıldığı **geliştirme kümesinde** ölçüldü; genelleme sonucu değildir.
+Ayrıntı: [ROADMAP.md](ROADMAP.md).
+
+| ölçüm | sonuç |
+|---|---|
+| Kural sistemi, geliştirme kümesi (364 komut), tam plan | %92,9 (338/364) |
+| Şablon komutlar, düzeltmelerden sonra | 191/191 |
+| İşlem sınıflandırıcısı (TF-IDF + lojistik regresyon) | kural işlem bulamazsa devreye giren yardımcı; geliştirme kümesinde 1 komutta devreye girdi |
+| Aynı dönemde görülmemiş veri (ayakkabı + kafe), ilk ölçüm | 14/38 (%36,8) |
+
+Bu farkı kapatmak için yerel dil modeli, LoRA eğitimi ve P5 seçimi eklendi; bugünkü sonuçlar yukarıdaki
+"Sonuçlar" tablosundadır.
 
 ## Klasörler
 
