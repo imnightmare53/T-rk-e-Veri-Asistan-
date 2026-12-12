@@ -21,6 +21,7 @@ from data.loader import VeriOkumaHatasi  # noqa: E402
 from nlu.secim import (PLAN, RET, RP, SORU_SINIRI, Karar, SunucuKapali, diger_secenekleri,  # noqa: E402
                        parca_etiketi)
 from ui import duzenleme as DZ  # noqa: E402
+from ui import grafik_istegi as GI  # noqa: E402
 from ui import kartlar as K  # noqa: E402
 from ui import cumle as C  # noqa: E402
 from ui import oturum as O  # noqa: E402
@@ -28,11 +29,13 @@ from ui import sonuc as R  # noqa: E402
 from ui import sutunlar as S  # noqa: E402
 from ui import temizlik as TZ  # noqa: E402
 from ui.ornekler import ornek_komutlar  # noqa: E402
-from ui.tema import AVATAR_SVG, adim_gostergesi, rozet, tema_css, ust_serit  # noqa: E402
+from viz import gorunum as G  # noqa: E402
+from ui.tema import AVATAR_SVG, DIL_BETIGI, SEKME_SIMGESI, adim_gostergesi, rozet, tema_css, ust_serit  # noqa: E402
 
-st.set_page_config(page_title="Türkçe Veri Asistanı", page_icon="📊", layout="centered",
+st.set_page_config(page_title="Türkçe Veri Asistanı", page_icon=str(SEKME_SIMGESI), layout="centered",
                    initial_sidebar_state="expanded")
 st.html(f"<style>{tema_css()}</style>")
+st.html(DIL_BETIGI, unsafe_allow_javascript=True)            # sayfa dili Türkçe (Chrome çeviri önermesin)
 
 D = st.session_state
 D.setdefault("ekran", "yukle")               # yukle | onay | analiz
@@ -278,13 +281,14 @@ def mesaj(**m) -> None:
     D.mesajlar.append(m)
 
 
-def isle(k: Karar, komut: str) -> None:
-    """P5 kararını sohbete koyar; soru ise bekleyen soru olur."""
+def isle(k: Karar, komut: str, istek: GI.Istek | None = None) -> None:
+    """P5 kararını sohbete koyar; soru ise bekleyen soru olur. istek: komuttan ayıklanan grafik isteği."""
     if k.tur == "soru":
-        D.bekleyen = {"karar": k, "komut": komut, "cevaplar": {}}
+        D.bekleyen = {"karar": k, "komut": komut, "cevaplar": {}, "istek": istek}
         return
     D.bekleyen = None
-    mesaj(kim="asistan", tur=k.tur, karar=k, komut=komut, plan=k.plan, uyari=k.uyari, duzenleme=0, hata="")
+    mesaj(kim="asistan", tur=k.tur, karar=k, komut=komut, plan=k.plan, uyari=k.uyari, duzenleme=0, hata="",
+          istek=istek, grafik_turu=None, tur_surum=0)
 
 
 def komut_gonder(komut: str) -> None:
@@ -304,13 +308,14 @@ def komutu_calistir(komut: str) -> None:
         mesaj(kim="asistan", tur="sunucu", durum=durum)
         return
     kur_ = kurulum()
+    kalan, istek = GI.ayikla(komut, kur_.secici.pl.profil.df.columns)   # grafik isteği P5'e gitmez
     with st.spinner("Düşünüyorum…"):
         try:
-            k = kur_.secici.anla(komut)
+            k = kur_.secici.anla(kalan)
         except SunucuKapali:
             mesaj(kim="asistan", tur="sunucu", durum="kapali")
             return
-    isle(k, komut)
+    isle(k, kalan, istek)
 
 
 def cevapla(soru_no: int, deger, etiket: str) -> None:
@@ -321,7 +326,7 @@ def cevapla(soru_no: int, deger, etiket: str) -> None:
     b["cevaplar"][soru.parca] = deger
     mesaj(kim="asistan", tur="iz", metin=f"Sordum: “{soru.metin}” Cevabınız: {etiket}")
     if all(s.parca in b["cevaplar"] for s in k.sorular):
-        isle(D.kurulum.secici.devam(k, b["cevaplar"]), b["komut"])
+        isle(D.kurulum.secici.devam(k, b["cevaplar"]), b["komut"], b.get("istek"))
 
 
 # --- analiz: kartlar ---------------------------------------------------------------------------------------
@@ -394,25 +399,64 @@ def siralama_ekle(no: int) -> None:
     parca_degistir(no, DZ.siralama_ekle(D.mesajlar[no]["plan"], yon, int(D.get(f"se_n_{no}") or 0)), "siralama")
 
 
-def anladigim_satiri(no: int, m: dict) -> None:
-    """Cümle tek bir yatay akışta: düz kelimeler ve değiştirilebilir parçalar (st.popover). Satır sonunda kayar."""
+def tur_sec(no: int, tur, gorunum: str) -> None:
+    """Grafik türü (seçici ya da cümledeki grafik parçası): plan değişmez, yalnız çizim."""
+    m = D.mesajlar[no]
+    m["grafik_turu"] = tur
+    m["tur_surum"] = m.get("tur_surum", 0) + 1
+    D[f"gorunum_{no}"] = gorunum
+
+
+def tur_secici_degisti(no: int, anahtar: str) -> None:
+    tur_sec(no, D[anahtar], "Grafik")
+
+
+def anladigim_satiri(no: int, m: dict, grafik: str | None = None, turler=()) -> None:
+    """Cümle tek bir yatay akışta: düz kelimeler ve değiştirilebilir parçalar (st.popover). Satır sonunda kayar.
+    grafik: kullanıcı türü yazdıysa cümlenin sonundaki grafik parçası; turler: o sonuca uygun türler."""
     plan, pl = m["plan"], D.kurulum.secici.pl
     with st.container(horizontal=True, wrap=True, gap=None, vertical_alignment="center",
                       key=f"tva-cumle-{no}"):
         st.html('<span class="tva tva-kelime tva-ikincil">Anladığım:</span>', width="content")
-        for j, x in enumerate(C.anladigim(plan)):
-            if not x.alan:
-                for kelime in x.metin.split():
-                    noktalama = " tva-noktalama" if kelime in {".", ","} else ""
-                    st.html(f'<span class="tva tva-kelime{noktalama}">{e(kelime)}</span>', width="content")
+        for j, birim in enumerate(C.akis_birimleri(C.anladigim(plan, grafik=grafik))):
+            if len(birim) == 1:
+                cumle_ogesi(no, m, j, birim[0], plan, pl, turler)
                 continue
-            secenekler = DZ.secenekler(x.alan, plan, pl)
-            with st.popover(x.metin, key=f"tva-parca-{no}-{m['duzenleme']}-{j}", help="Değiştirmek için tıklayın",
-                            disabled=not secenekler):
-                st.caption("Şununla değiştir:")
-                for i, sec in enumerate(secenekler):
-                    st.button(sec.etiket, key=f"pd_{no}_{m['duzenleme']}_{j}_{i}", on_click=parca_degistir,
-                              args=(no, sec.plan, x.alan), width="stretch")
+            # parça + noktalama: satır sonunda bölünmeyen tek birim
+            with st.container(horizontal=True, wrap=False, gap=None, vertical_alignment="center", width="content",
+                              key=f"tva-cumle-birim-{no}-{j}"):
+                for oge in birim:
+                    cumle_ogesi(no, m, j, oge, plan, pl, turler)
+    ek_dugmeleri(no, m, plan, pl)
+
+
+def cumle_ogesi(no: int, m: dict, j: int, oge, plan, pl, turler) -> None:
+    """Cümlenin bir öğesi: düz kelime (noktalaması bitişik) ya da değiştirilebilir parça (popover)."""
+    tur, x = oge
+    if tur == "kelime":
+        noktalama = " tva-noktalama" if x in C.NOKTALAMA else ""
+        st.html(f'<span class="tva tva-kelime{noktalama}">{e(x)}</span>', width="content")
+        return
+    if x.alan == "grafik":
+        with st.popover(x.metin, key=f"tva-parca-{no}-{m['duzenleme']}-{m.get('tur_surum', 0)}-{j}",
+                        help="Grafik türünü değiştirmek için tıklayın"):
+            st.caption("Şununla göster:")
+            for i, t in enumerate(turler):
+                st.button(G.TUR_ADI[t], key=f"gt_{no}_{m['duzenleme']}_{i}", on_click=tur_sec,
+                          args=(no, t, "Grafik"), width="stretch")
+            st.button("Tablo", key=f"gt_{no}_{m['duzenleme']}_tablo", on_click=tur_sec,
+                      args=(no, m.get("grafik_turu"), "Tablo"), width="stretch")
+        return
+    secenekler = DZ.secenekler(x.alan, plan, pl)
+    with st.popover(x.metin, key=f"tva-parca-{no}-{m['duzenleme']}-{j}", help="Değiştirmek için tıklayın",
+                    disabled=not secenekler):
+        st.caption("Şununla değiştir:")
+        for i, sec in enumerate(secenekler):
+            st.button(sec.etiket, key=f"pd_{no}_{m['duzenleme']}_{j}_{i}", on_click=parca_degistir,
+                      args=(no, sec.plan, x.alan), width="stretch")
+
+
+def ek_dugmeleri(no: int, m: dict, plan, pl) -> None:
     with st.container(horizontal=True, gap="small", key=f"tva-ekle-{no}"):
         with st.popover("+ Filtre ekle", key=f"tva-ekle-filtre-{no}-{m['duzenleme']}"):
             sutunlar = [s for s in pl.profil.df.columns if pl.profil.sutunlar[s].tip in ("metin", "sayisal")]
@@ -486,22 +530,45 @@ def sonuc_karti(no: int, m: dict) -> None:
                      "kullanıldı (filtre)")
         not_ = (f'<div class="tva-degisen">✎ {e(R.degisen_notu(m["degisen"]))}</div>' if m.get("degisen") else "")
         sag.html(f'<div class="tva tva-ikincil tva-kart-bilgi">{e(bilgi)}{not_}</div>')
-        anladigim_satiri(no, m)
+        # Grafik türü: kullanıcının seçimi > komuttaki istek (uygunsa; değilse en yakın tür ve not) > varsayılan
+        turler = G.secenekler(plan, sonuc)
+        istek = m.get("istek")
+        uyg = GI.uygula(istek, plan, sonuc) if istek is not None else None
+        secili = m.get("grafik_turu") if m.get("grafik_turu") in turler else None
+        tur = secili or (uyg.tur if uyg else G.varsayilan(plan, sonuc))
+        grafik_notu = uyg.not_ if uyg is not None and m.get("tur_surum", 0) == 0 else None
+        varsayilan_gorunum = ("Tablo" if (uyg is not None and uyg.gorunum == "Tablo") or not turler else "Grafik")
+        gorunum_simdi = D.get(f"gorunum_{no}", varsayilan_gorunum)
+        anladigim_satiri(no, m, GI.cumle_parcasi(tur, gorunum_simdi) if istek is not None else None, turler)
         if m["hata"]:
             st.html(f'<div class="tva"><span class="tva-uyari tva-uyari-hata">Değişmedi</span> {e(m["hata"])}</div>')
         if m["uyari"]:
             uyari_karti(no, plan, sonuc.tablo)
         for u in [*plan.uyarilar, *(x for x in sonuc.uyarilar if not (m["uyari"] and x == "Filtreye uyan kayıt yok."))]:
             st.html(f'<div class="tva"><span class="tva-uyari">Uyarı</span> {e(u)}</div>')
-        fig = ciz(sonuc, plan)
+        if grafik_notu:
+            st.html(f'<div class="tva tva-grafik-notu">{e(grafik_notu)}</div>')
+        oran = R.oran_parcalari(pl.profil.df, plan) if tur in (G.Tur.YUZDE, G.Tur.HALKA) and sonuc.tur == "sayi" else None
+        egilim = bool(D.get(f"egilim_{no}")) if tur is G.Tur.NOKTA else False
+        fig = ciz(sonuc, plan, tur, egilim=egilim, oran=oran, kosul_adi=R.kosul_adi(plan))
         secenek = ["Grafik", "Tablo", "Plan"]
-        gorunum = st.segmented_control("Görünüm", secenek, default="Grafik" if (fig or sonuc.tur == "sayi") else "Tablo",
-                                       key=f"gorunum_{no}", label_visibility="collapsed", required=True)
-        if gorunum == "Grafik" and sonuc.tur == "sayi":
+        sol_g, sag_g = st.columns([3, 2], vertical_alignment="center")
+        with sol_g:
+            ilk = {} if f"gorunum_{no}" in D else {"default": varsayilan_gorunum}   # durum API'siyle çakışmasın
+            gorunum = st.segmented_control("Görünüm", secenek, key=f"gorunum_{no}", label_visibility="collapsed",
+                                           required=True, **ilk)
+        if gorunum == "Grafik" and len(turler) > 1:
+            anahtar = f"gtur_{no}_{m['duzenleme']}_{m.get('tur_surum', 0)}"
+            sag_g.selectbox("Grafik türü", turler, index=turler.index(tur) if tur in turler else 0, key=anahtar,
+                            format_func=lambda t: f"Grafik türü: {G.TUR_ADI[t]}", label_visibility="collapsed",
+                            on_change=tur_secici_degisti, args=(no, anahtar))
+        if gorunum == "Grafik" and tur is G.Tur.NOKTA:
+            st.checkbox("Eğilim çizgisi", key=f"egilim_{no}")
+        if gorunum == "Grafik" and sonuc.tur == "sayi" and fig is None:
             st.html(f'<div class="tva tva-buyuk-sayi">{e(S.bicim.sayi(sonuc.deger))}</div>'
-                    f'<div class="tva tva-ikincil">{e(sonuc.y or "")}</div>')
+                    f'<div class="tva tva-ikincil">{e(sonuc.y or "")} · {e(R.baglam_satiri(plan, sonuc))}</div>')
         elif gorunum == "Grafik" and fig is not None:
-            st.plotly_chart(fig, theme=None, key=f"grafik_{no}_{m['duzenleme']}",
+            st.plotly_chart(fig, theme=None, key=f"grafik_{no}_{m['duzenleme']}_{m.get('tur_surum', 0)}",
                             config={"displaylogo": False, "modeBarButtonsToRemove": ["select2d", "lasso2d"],
                                     "toImageButtonOptions": {"format": "png", "filename": R.dosya_adi(baslik),
                                                              "scale": 2}})

@@ -7,6 +7,8 @@ Cümle parçalardan kurulur: düz metin ya da değiştirilebilir parça (alan). 
     [toplamını] aldım, sonucu [büyükten küçüğe] sıraladım, ilk [5] tanesini aldım.
 
 Emin olunamayan P5 parçaları (soru kartı) "?" olarak yazılır: bilinmeyen={"ölçü"} -> "[?] sütununun".
+Kullanıcı grafik türünü komutta yazdıysa (ui/grafik_istegi.py) cümle "…, [halka grafikle] gösterdim." ile biter;
+bu parça P5 parçası değildir, tıklanınca grafik türü değişir.
 """
 from __future__ import annotations
 
@@ -16,7 +18,8 @@ from nlu.schema import AnalizPlani, Islem
 
 # Alan -> P5 parçası (nlu/secim.py PARCALAR)
 ALAN_PARCA = {"filtre": "filtre", "boyut": "grup", "zaman": "grup", "periyot": "grup", "olcu": "ölçü",
-              "olcu2": "ölçü", "islem": "işlem", "siralama_yon": "işlem", "siralama_n": "işlem"}
+              "olcu2": "ölçü", "islem": "işlem", "siralama_yon": "işlem", "siralama_n": "işlem",
+              "grafik": None}                           # grafik: P5 parçası değil (arayüzün grafik türü)
 
 # İşlem -> (köşeli parçanın metni, ardından gelen fiil)
 ISLEM_KALIBI = {
@@ -58,8 +61,10 @@ def filtre_metni(f) -> str:
         return f"{f.sutun} {f.op} {f.deger}"
 
 
-def anladigim(plan: AnalizPlani, bilinmeyen: set[str] | frozenset[str] = frozenset()) -> list[Parca]:
-    """Cümlenin parçaları ("Anladığım: " ön eki dahil değil)."""
+def anladigim(plan: AnalizPlani, bilinmeyen: set[str] | frozenset[str] = frozenset(),
+              grafik: str | None = None) -> list[Parca]:
+    """Cümlenin parçaları ("Anladığım: " ön eki dahil değil). grafik: "halka grafikle" gibi; verilirse cümle
+    "…, [halka grafikle] gösterdim." ile biter."""
     p: list[Parca] = []
 
     def alan(metin: str, ad: str) -> None:
@@ -144,6 +149,10 @@ def anladigim(plan: AnalizPlani, bilinmeyen: set[str] | frozenset[str] = frozens
             yazi(", ilk ")
             alan(str(plan.siralama.n), "siralama_n")
             yazi(" tanesini aldım")
+    if grafik:
+        yazi(", ")
+        alan(grafik, "grafik")
+        yazi(" gösterdim")
     yazi(".")
     return p
 
@@ -213,3 +222,27 @@ def baslik(plan: AnalizPlani) -> str:
     if plan.siralama is not None and plan.siralama.n:
         metin += f", ilk {plan.siralama.n}"
     return metin[:1].upper() + metin[1:]
+
+
+NOKTALAMA = {".", ",", ";", ":"}
+
+
+def akis_birimleri(parcalar: list[Parca]) -> list[list[tuple[str, object]]]:
+    """Cümleyi satır sonunda bölünmeyen birimlere ayırır: [("kelime", "gösterdim.")] ya da
+    [("alan", Parca), ("kelime", ".")]. Noktalama hep önündeki kelimeye ya da parçaya bağlıdır; tek başına alt satıra
+    düşmez."""
+    birimler: list[list[tuple[str, object]]] = []
+    for x in parcalar:
+        if x.alan:
+            birimler.append([("alan", x)])
+            continue
+        for kelime in x.metin.split():
+            if kelime in NOKTALAMA and birimler:
+                son = birimler[-1]
+                if son[-1][0] == "kelime" and len(son) == 1:
+                    son[-1] = ("kelime", son[-1][1] + kelime)
+                else:
+                    son.append(("kelime", kelime))
+            else:
+                birimler.append([("kelime", kelime)])
+    return birimler

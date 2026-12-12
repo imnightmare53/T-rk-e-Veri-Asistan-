@@ -6,17 +6,30 @@ from pathlib import Path
 
 TEMA_CSS = Path(__file__).with_name("tema.css")
 
-LOGO_SVG = (
-    '<svg width="30" height="30" viewBox="0 0 28 28" role="img" aria-label="Türkçe Veri Asistanı logosu">'
-    '<rect x="2" y="3" width="24" height="18" rx="5" fill="#1F7A4D"/>'
-    '<path d="M8 21 L8 26 L13 21 Z" fill="#1F7A4D"/>'
-    '<rect x="8" y="12" width="3" height="5" rx="1" fill="#fff"/>'
-    '<rect x="12.5" y="8" width="3" height="9" rx="1" fill="#fff"/>'
-    '<rect x="17" y="10" width="3" height="7" rx="1" fill="#fff"/></svg>'
-)
+VARLIKLAR = Path(__file__).with_name("varliklar")
+LOGO_DOSYASI = VARLIKLAR / "logo.svg"          # tek kaynak: üst şerit, avatar ve sekme simgesi (PNG'ler bundan)
+SEKME_SIMGESI = VARLIKLAR / "logo_64.png"     # st.set_page_config(page_icon=...); üretim: ui/varliklar/png_uret.py
 
+
+def logo_svg(boyut: int) -> str:
+    """logo.svg, verilen piksel boyutunda (satır içi SVG)."""
+    svg = LOGO_DOSYASI.read_text(encoding="utf-8").strip()
+    return svg.replace("<svg ", f'<svg width="{boyut}" height="{boyut}" ', 1)
+
+
+LOGO_SVG = logo_svg(30)
 # st.chat_message avatarı için: Streamlit SVG metnini kendisi data URI'ye çevirir.
-AVATAR_SVG = LOGO_SVG.replace('width="30" height="30"', 'width="28" height="28"')
+AVATAR_SVG = logo_svg(28)
+
+# Sayfa dili: Streamlit'in index.html'i lang="en" ile gelir ve Chrome sayfayı İngilizce sanıp çeviri önerir.
+# st.html(..., unsafe_allow_javascript=True) ana belgede çalışır: <html lang="tr" translate="no"> ve
+# <meta name="google" content="notranslate"> eklenir (yeniden çalıştırmalarda yinelenmez).
+DIL_BETIGI = (
+    "<script>(()=>{const h=document.documentElement;h.lang='tr';h.setAttribute('translate','no');"
+    "h.classList.add('notranslate');if(!document.querySelector('meta[name=google]')){"
+    "const m=document.createElement('meta');m.name='google';m.content='notranslate';document.head.appendChild(m);}"
+    "})();</script>"
+)
 
 ROL_ETIKETI = {"olcu": "ölçü", "kategori": "kategori", "zaman": "zaman", "kimlik": "kimlik", "belirsiz": "belirsiz"}
 

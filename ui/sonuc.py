@@ -63,3 +63,41 @@ def degisen_notu(degisen: list[str]) -> str:
 def dosya_adi(baslik: str) -> str:
     ad = re.sub(r"[^a-z0-9]+", "_", ascii_katla(tr_kucuk_harf(baslik))).strip("_")
     return ad[:60] or "sonuc"
+
+
+BAGLAM_ISLEM = {Islem.TOPLAM: "toplamı", Islem.ORTALAMA: "ortalaması", Islem.MEDYAN: "medyanı",
+                Islem.MIN: "en küçüğü", Islem.MAKS: "en büyüğü", Islem.STD_SAPMA: "standart sapması"}
+
+
+def baglam_satiri(plan: AnalizPlani, sonuc) -> str:
+    """Tek sayının altındaki bağlam: "300 kaydın ortalaması"; filtre varsa "59 kayıt üzerinden"."""
+    n = bicim.sayi(sonuc.satir_sonra)
+    if plan.filtreler or plan.pay is not None:
+        return f"{n} kayıt üzerinden"
+    if plan.islem is Islem.SAYIM:
+        return "tablodaki bütün kayıtlar"
+    return f"{n} kaydın {BAGLAM_ISLEM.get(plan.islem, 'sonucu')}"
+
+
+def oran_parcalari(df: pd.DataFrame, plan: AnalizPlani) -> tuple[float, float] | None:
+    """Tek sayılık oranda (pay, payda): koşullu satırlardaki değer ve bütün değer ("69 / 420"). Yürütücü iki kez,
+    yüzdesiz planla çalıştırılır; yüzde, pay / payda × 100 ile aynıdır."""
+    from dataclasses import replace
+
+    from data.executor import calistir
+    if plan.pay is None or not plan.pay.kosul or plan.boyut or plan.zaman:
+        return None
+    try:
+        payda = calistir(df, replace(plan, pay=None, siralama=None))
+        pay = calistir(df, replace(plan, pay=None, siralama=None, filtreler=[*plan.filtreler, *plan.pay.kosul]))
+        if payda.tur != "sayi" or pay.tur != "sayi":
+            return None
+        return float(pay.deger if pd.notna(pay.deger) else 0), float(payda.deger)
+    except Exception:            # noqa: BLE001 (etiket yalnız süs; hesaplanamazsa gösterilmez)
+        return None
+
+
+def kosul_adi(plan: AnalizPlani) -> str:
+    """Oran halkasında koşul diliminin adı: "Bölge = Ege"."""
+    from ui.cumle import filtre_metni
+    return " ve ".join(filtre_metni(f) for f in plan.pay.kosul) if plan.pay and plan.pay.kosul else "koşul"

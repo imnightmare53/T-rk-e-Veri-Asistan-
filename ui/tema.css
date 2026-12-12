@@ -168,6 +168,8 @@
   margin: 0 0 4px;
 }
 .tva-ikincil { color: var(--tva-yazi-2); }
+.tva-grafik-notu { color: var(--tva-yazi-2); font-size: 14px; margin: 2px 0 4px; }
+.tva-grafik-notu::before { content: "ⓘ "; }
 .tva-ayirici {
   border: none;
   border-top: 1px dashed var(--tva-ayirici);
@@ -532,6 +534,11 @@
 [class*="st-key-tva-cumle"] > [data-testid="stElementContainer"],
 [class*="st-key-tva-cumle"] > [data-testid="stLayoutWrapper"] { min-width: 0; }
 [class*="st-key-tva-cumle"] > [data-testid="stElementContainer"]:has(.tva-noktalama) { margin-left: -0.3em; }
+/* parça + noktalama birimi ("[halka grafikle]." gibi): içindeki öğeler de en az genişliksiz, nokta parçaya bitişik */
+[class*="st-key-tva-cumle-birim"] { margin: 0; row-gap: 0; }
+[class*="st-key-tva-cumle-birim"] [data-testid="stElementContainer"],
+[class*="st-key-tva-cumle-birim"] [data-testid="stLayoutWrapper"] { min-width: 0; }
+[class*="st-key-tva-cumle-birim"] [data-testid="stElementContainer"]:has(.tva-noktalama) { margin-left: -0.3em; }
 
 .tva-buyuk-sayi {
   font-size: 44px;
