@@ -40,3 +40,4 @@ Hazırlık notu; kod henüz yazılmadı.
 
 - **(C) `ekler_kapali` ablasyon anahtarı.** Önce ek kullanan kural noktalarının listesi çıkarılacak.
 - **(D) Üç katmanlı puanlama.** Grafik türü kuralı; grafik verisi = tablo; bağımsız pandas başvuru hesabı.
+- **(E) Sayfa dili.** `st.App` ara katmanıyla sunulan sayfaya `lang="tr"` ve `notranslate` (Chrome çeviri önerisi; JS ile sonradan eklemek yetmiyor); teslimden sonra.
