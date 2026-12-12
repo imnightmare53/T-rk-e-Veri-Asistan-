@@ -26,6 +26,7 @@ from ui import cumle as C  # noqa: E402
 from ui import oturum as O  # noqa: E402
 from ui import sonuc as R  # noqa: E402
 from ui import sutunlar as S  # noqa: E402
+from ui import temizlik as TZ  # noqa: E402
 from ui.ornekler import ornek_komutlar  # noqa: E402
 from ui.tema import AVATAR_SVG, adim_gostergesi, rozet, tema_css, ust_serit  # noqa: E402
 
@@ -203,6 +204,7 @@ def yan_panel() -> None:
         st.html('<div class="tva tva-panel-baslik">Dosya</div>')
         if t is None:
             st.html('<div class="tva tva-panel-bos">Henüz dosya yüklenmedi.</div>')
+            temizle_menusu()
             return
         o = S.tablo_ozeti(t)
         st.html(f'<div class="tva"><div style="font-weight:700">{e(o["ad"])}</div>'
@@ -224,6 +226,36 @@ def yan_panel() -> None:
             st.html('<div class="tva tva-panel-baslik">Örnek komutlar</div>')
             for i, k in enumerate(ornek_komutlar(t.profil, _roller_icin_ornek(t))):
                 st.button(k, key=f"ornek_{i}", on_click=komut_gonder, args=(k,), width="stretch")
+        temizle_menusu()
+
+
+def sohbeti_temizle() -> None:
+    D.mesajlar, D.bekleyen = [], None
+
+
+def kayitlari_sil() -> None:
+    TZ.kayitlari_sil()
+    D.temizle_onay = False
+    baska_dosya()
+
+
+def temizle_menusu() -> None:
+    st.html('<hr class="tva-ayirici">')
+    with st.popover("Temizle", width="stretch"):
+        if D.tablo is not None:
+            st.button("Sohbeti temizle", on_click=sohbeti_temizle, width="stretch",
+                      disabled=not D.mesajlar and D.bekleyen is None, help="Tablo yüklü kalır")
+            st.button("Başka dosya seç", key="temizle_baska", on_click=baska_dosya, width="stretch")
+            st.html('<hr class="tva-ayirici">')
+        o = TZ.kayit_ozeti()
+        st.html(f'<div class="tva"><div class="tva-kart-etiket tva-ikincil">Bilgisayarda kayıtlı '
+                f'({e(S.uygulama_klasoru())})</div>'
+                + "".join(f"<div>{e(x)}</div>" for x in TZ.ozet_satirlari(o)) +
+                '<div class="tva-ikincil" style="margin-top:4px">Sütun adı karşılıkları (önbellek) silinmez.</div></div>')
+        if not o.bos_mu():
+            onay = st.checkbox("Hepsini silmek istediğimi onaylıyorum", key="temizle_onay")
+            st.button("Kayıtlı verileri sil", on_click=kayitlari_sil, disabled=not onay, type="primary",
+                      width="stretch", help="Sohbet ve yüklü tablo da kapanır")
 
 
 def _roller_icin_ornek(t: S.YuklenenTablo):

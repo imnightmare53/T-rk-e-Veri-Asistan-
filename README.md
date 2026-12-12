@@ -125,7 +125,9 @@ Arayüz, kullanıcı verisini repo dışında, `~/.turkce_veri_asistani/` klasö
 | `rol_kararlari.json` | Sütun onayı ekranındaki rol kararları; anahtar dosyanın SHA256 özeti ve sütun adı. Aynı dosya yeniden yüklenince belirsiz sütunlar yeniden sorulmaz |
 | `anlamlandirma/` | Yerel modelin İngilizce ya da kısaltmalı sütun adlarına bulduğu Türkçe karşılıklar (önbellek) |
 
-Silmek için (arayüz kapalıyken):
+Uygulamada kenar çubuğundaki **Temizle** menüsünden sohbet temizlenebilir, başka dosyaya geçilebilir ve yüklenen
+dosyalarla rol kararları (onay kutusu işaretlendikten sonra) silinebilir; sütun adı karşılıkları kişisel veri
+olmadığı için silinmez. Elle silmek için (arayüz kapalıyken):
 
 ```powershell
 Remove-Item -Recurse -Force "$HOME\.turkce_veri_asistani\dosyalar"        # yüklenen dosyalar
