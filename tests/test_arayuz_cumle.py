@@ -94,7 +94,8 @@ def test_bilinmeyen_parca_soru_isareti():
 @pytest.mark.parametrize("plan, beklenen", [
     (P(islem=Islem.TOPLAM, olcu="Satış Tutarı", boyut="Bölge"), "Bölge bazında toplam Satış Tutarı"),
     (P(islem=Islem.ORTALAMA, olcu="Satış Adedi", zaman=Zaman("Tarih", Periyot.AY)), "Aylara göre ortalama Satış Adedi"),
-    (P(islem=Islem.SAYIM, filtreler=[Filtre("Şehir", "==", "Ankara")]), "Kayıt sayısı"),
+    (P(islem=Islem.SAYIM), "Kayıt sayısı"),
+    (P(islem=Islem.SAYIM, filtreler=[Filtre("Şehir", "==", "Ankara")]), "Kayıt sayısı (Şehir: Ankara)"),
     (P(islem=Islem.TOPLAM, olcu="Satış Tutarı", boyut="Şehir", siralama=Siralama("azalan", 5)),
      "Şehir bazında toplam Satış Tutarı, ilk 5"),
     (P(islem=Islem.DAGILIM, boyut="Ürün Kategorisi"), "Ürün Kategorisi dağılımı"),
@@ -102,6 +103,23 @@ def test_bilinmeyen_parca_soru_isareti():
     (P(islem=Islem.EGILIM, olcu="Satış Tutarı", zaman=Zaman("Tarih", Periyot.YIL)), "Yıllara göre Satış Tutarı değişimi"),
     (P(islem=Islem.LISTE, olcu="Fiyat", siralama=Siralama("azalan", 5)), "Satırlar, Fiyat sırasıyla, ilk 5"),
     (P(islem=Islem.MEDYAN, olcu="Maaş"), "Medyan Maaş"),
+    # filtreler başlıkta, parantez içinde
+    (P(islem=Islem.TOPLAM, olcu="Satış Tutarı", zaman=Zaman("Tarih", Periyot.AY),
+       filtreler=[Filtre("Ürün Kategorisi", "==", "Gıda")]),
+     "Aylara göre toplam Satış Tutarı (Ürün Kategorisi: Gıda)"),
+    (P(islem=Islem.TOPLAM, olcu="Satış Tutarı", boyut="Bölge",
+       filtreler=[Filtre("Ürün Kategorisi", "in", ["Gıda", "Giyim"])]),
+     "Bölge bazında toplam Satış Tutarı (Ürün Kategorisi: Gıda, Giyim)"),
+    (P(islem=Islem.SAYIM, boyut="Bölge", filtreler=[Filtre("Satış Tutarı", ">", 10000)]),
+     "Bölge bazında kayıt sayısı (Satış Tutarı > 10.000)"),
+    (P(islem=Islem.ORTALAMA, olcu="Satış Tutarı",
+       filtreler=[Filtre("Bölge", "==", "Ege"), Filtre("Satış Adedi", ">=", 2.5)]),
+     "Ortalama Satış Tutarı (Bölge: Ege, Satış Adedi ≥ 2,5)"),
+    (P(islem=Islem.TOPLAM, olcu="Satış Tutarı", boyut="Şehir", filtreler=[Filtre("Bölge", "!=", "Ege")],
+       siralama=Siralama("azalan", 5)),
+     "Şehir bazında toplam Satış Tutarı (Bölge: Ege dışında), ilk 5"),
+    (P(islem=Islem.TOPLAM, olcu="Satış Tutarı", filtreler=[Filtre("Tarih", "yil==", 2024)]),
+     "Toplam Satış Tutarı (2024 yılı)"),
 ])
 def test_baslik(plan, beklenen):
     assert C.baslik(plan) == beklenen

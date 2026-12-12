@@ -18,9 +18,12 @@ if str(KOK) not in sys.path:                 # streamlit betiğin klasörünü (
     sys.path.insert(0, str(KOK))
 
 from data.loader import VeriOkumaHatasi  # noqa: E402
-from nlu.secim import PLAN, RET, RP, SORU_SINIRI, Karar, SunucuKapali, diger_secenekleri  # noqa: E402
+from nlu.secim import (PLAN, RET, RP, SORU_SINIRI, Karar, SunucuKapali, diger_secenekleri,  # noqa: E402
+                       parca_etiketi)
+from ui import duzenleme as DZ  # noqa: E402
 from ui import cumle as C  # noqa: E402
 from ui import oturum as O  # noqa: E402
+from ui import sonuc as R  # noqa: E402
 from ui import sutunlar as S  # noqa: E402
 from ui.ornekler import ornek_komutlar  # noqa: E402
 from ui.tema import AVATAR_SVG, adim_gostergesi, rozet, tema_css, ust_serit  # noqa: E402
@@ -248,7 +251,7 @@ def isle(k: Karar, komut: str) -> None:
         D.bekleyen = {"karar": k, "komut": komut, "cevaplar": {}}
         return
     D.bekleyen = None
-    mesaj(kim="asistan", tur=k.tur, karar=k, komut=komut)
+    mesaj(kim="asistan", tur=k.tur, karar=k, komut=komut, plan=k.plan, uyari=k.uyari, duzenleme=0, hata="")
 
 
 def komut_gonder(komut: str) -> None:
@@ -330,6 +333,155 @@ def soru_karti() -> None:
                                       args=(i, sec.plan, sec.etiket), width="stretch")
 
 
+# --- analiz: sonuç kartı -----------------------------------------------------------------------------------
+def parca_degistir(no: int, yeni) -> None:
+    """"Anladığım" parçası, "+ Filtre ekle", "+ Sıralama ekle": modeller çağrılmadan yeniden çalıştırır."""
+    m = D.mesajlar[no]
+    d = DZ.uygula(D.kurulum.secici.pl, D.kurulum.secici.yurutucu, yeni)
+    if d.hata:
+        m["hata"] = d.hata
+        return
+    m.update(plan=d.plan, uyari=d.uyari, hata="", duzenleme=m["duzenleme"] + 1)
+
+
+def filtre_ekle(no: int) -> None:
+    sutun, op, deger = (D.get(f"fe_sutun_{no}"), D.get(f"fe_op_{no}"), D.get(f"fe_deger_{no}"))
+    if sutun is None or deger is None:
+        D.mesajlar[no]["hata"] = "Filtre için sütun ve değer seçin."
+        return
+    parca_degistir(no, DZ.filtre_ekle(D.mesajlar[no]["plan"], sutun, op, deger))
+
+
+def siralama_ekle(no: int) -> None:
+    yon = "azalan" if D.get(f"se_yon_{no}", "büyükten küçüğe") == "büyükten küçüğe" else "artan"
+    parca_degistir(no, DZ.siralama_ekle(D.mesajlar[no]["plan"], yon, int(D.get(f"se_n_{no}") or 0)))
+
+
+def anladigim_satiri(no: int, m: dict) -> None:
+    """Cümle tek bir yatay akışta: düz kelimeler ve değiştirilebilir parçalar (st.popover). Satır sonunda kayar."""
+    plan, pl = m["plan"], D.kurulum.secici.pl
+    with st.container(horizontal=True, wrap=True, gap=None, vertical_alignment="center",
+                      key=f"tva-cumle-{no}"):
+        st.html('<span class="tva tva-kelime tva-ikincil">Anladığım:</span>', width="content")
+        for j, x in enumerate(C.anladigim(plan)):
+            if not x.alan:
+                for kelime in x.metin.split():
+                    noktalama = " tva-noktalama" if kelime in {".", ","} else ""
+                    st.html(f'<span class="tva tva-kelime{noktalama}">{e(kelime)}</span>', width="content")
+                continue
+            secenekler = DZ.secenekler(x.alan, plan, pl)
+            with st.popover(x.metin, key=f"tva-parca-{no}-{m['duzenleme']}-{j}", help="Değiştirmek için tıklayın",
+                            disabled=not secenekler):
+                st.caption("Şununla değiştir:")
+                for i, sec in enumerate(secenekler):
+                    st.button(sec.etiket, key=f"pd_{no}_{m['duzenleme']}_{j}_{i}", on_click=parca_degistir,
+                              args=(no, sec.plan), width="stretch")
+    with st.container(horizontal=True, gap="small", key=f"tva-ekle-{no}"):
+        with st.popover("+ Filtre ekle", key=f"tva-ekle-filtre-{no}-{m['duzenleme']}"):
+            sutunlar = [s for s in pl.profil.df.columns if pl.profil.sutunlar[s].tip in ("metin", "sayisal")]
+            sutun = st.selectbox("Sütun", sutunlar, key=f"fe_sutun_{no}")
+            if pl.profil.sutunlar[sutun].tip == "sayisal":
+                st.selectbox("Koşul", list(DZ.OP_ADI), format_func=DZ.OP_ADI.get, key=f"fe_op_{no}")
+                st.number_input("Değer", key=f"fe_deger_{no}", value=None, placeholder="sayı yazın")
+            else:
+                st.selectbox("Koşul", ["==", "!="], format_func=DZ.OP_ADI.get, key=f"fe_op_{no}")
+                st.selectbox("Değer", DZ.filtre_degerleri(pl, sutun), key=f"fe_deger_{no}", index=None,
+                             placeholder="değer seçin")
+            st.button("Filtreyi ekle", type="primary", key=f"fe_ekle_{no}", on_click=filtre_ekle, args=(no,))
+        if plan.siralama is None:
+            with st.popover("+ Sıralama ekle", key=f"tva-ekle-sirala-{no}-{m['duzenleme']}"):
+                st.radio("Yön", ["büyükten küçüğe", "küçükten büyüğe"], key=f"se_yon_{no}", horizontal=True)
+                st.number_input("İlk kaç tanesi? (0: hepsi)", min_value=0, step=1, value=0, key=f"se_n_{no}")
+                st.button("Sıralamayı ekle", type="primary", key=f"se_ekle_{no}", on_click=siralama_ekle, args=(no,))
+
+
+def karar_izi_html(k: Karar, m: dict) -> str:
+    iz = O.karar_izi(k)
+    adlar = {RP: "ret / plan", "işlem": "işlem", "ölçü": "ölçü", "grup": "grup", "filtre": "filtre"}
+    bas = "".join(f"<th>{e(a)}</th>" for a in iz.adaylar)
+    satirlar = []
+    for pc, oy in iz.oylar.items():
+        ayrisan = pc in iz.ayrisan
+        etiket = ' <span class="tva-iz-etiket">ayrıştı</span>' if ayrisan else ""
+        hucre = "".join(f"<td>{e(oy.get(a, '–'))}</td>" for a in iz.adaylar)
+        satirlar.append(f'<tr class="{"tva-iz-ayrisan" if ayrisan else ""}"><th>{adlar[pc]}{etiket}</th>{hucre}</tr>')
+    notlar = []
+    if not iz.t_soruldu:
+        notlar.append("Kurallar, Model L250 ve Model Y her parçada anlaştığı için Model T'ye sorulmadı.")
+    if iz.sorulan:
+        cevap = []
+        for pc in iz.sorulan:
+            c = k.cevaplar.get(pc)
+            metin = {RET: "ret", PLAN: "plan dene"}.get(c) if isinstance(c, str) else (
+                parca_etiketi(pc, c) if c is not None else "cevaplanmadı")
+            cevap.append(f"{adlar[pc]}: {metin}")
+        notlar.append("Size sorulan: " + "; ".join(cevap) + ".")
+    elif not iz.ayrisan:
+        notlar.append("Bütün adaylar aynı sonucu verdi; soru sorulmadı.")
+    else:
+        notlar.append("Her parçada oyların yarısından fazlasını alan değer seçildi; soru gerekmedi.")
+    if m["duzenleme"]:
+        notlar.append(f"Siz sonra {m['duzenleme']} parçayı değiştirdiniz (modeller yeniden çağrılmadı).")
+    return (f'<div class="tva"><table class="tva-iz-tablo"><thead><tr><th>parça</th>{bas}</tr></thead>'
+            f'<tbody>{"".join(satirlar)}</tbody></table>'
+            + "".join(f'<p class="tva-ikincil" style="margin:6px 0 0">{e(n)}</p>' for n in notlar) + "</div>")
+
+
+def sonuc_karti(no: int, m: dict) -> None:
+    from data.executor import calistir
+    from viz.charts import ciz
+    plan, k = m["plan"], m["karar"]
+    pl = D.kurulum.secici.pl
+    try:
+        sonuc = calistir(pl.profil.df, plan)
+    except Exception as hata:                               # noqa: BLE001 (plan P5'te çalışmıştı; düzenleme denetlendi)
+        st.error(f"Sonuç hesaplanamadı: {hata}")
+        return
+    baslik = C.baslik(plan)
+    with st.container(key=f"tva-kart-sonuc-{no}"):
+        sol, sag = st.columns([5, 2], vertical_alignment="top")
+        sol.html(f'<div class="tva tva-kart-baslik">{e(baslik)}</div>')
+        if sonuc.satir_once == sonuc.satir_sonra:
+            bilgi = f"{S.bicim.sayi(sonuc.satir_once)} satırın hepsi kullanıldı"
+        else:
+            bilgi = (f"{S.bicim.sayi(sonuc.satir_once)} satırın {S.bicim.sayi(sonuc.satir_sonra)} tanesi "
+                     "kullanıldı (filtre)")
+        sag.html(f'<div class="tva tva-ikincil tva-kart-bilgi">{e(bilgi)}</div>')
+        anladigim_satiri(no, m)
+        if m["hata"]:
+            st.html(f'<div class="tva"><span class="tva-uyari tva-uyari-hata">Değişmedi</span> {e(m["hata"])}</div>')
+        for u in [*([m["uyari"]] if m["uyari"] else []), *plan.uyarilar, *sonuc.uyarilar]:
+            st.html(f'<div class="tva"><span class="tva-uyari">Uyarı</span> {e(u)}</div>')
+        fig = ciz(sonuc, plan)
+        secenek = ["Grafik", "Tablo", "Plan"]
+        gorunum = st.segmented_control("Görünüm", secenek, default="Grafik" if (fig or sonuc.tur == "sayi") else "Tablo",
+                                       key=f"gorunum_{no}", label_visibility="collapsed", required=True)
+        if gorunum == "Grafik" and sonuc.tur == "sayi":
+            st.html(f'<div class="tva tva-buyuk-sayi">{e(S.bicim.sayi(sonuc.deger))}</div>'
+                    f'<div class="tva tva-ikincil">{e(sonuc.y or "")}</div>')
+        elif gorunum == "Grafik" and fig is not None:
+            st.plotly_chart(fig, theme=None, key=f"grafik_{no}_{m['duzenleme']}",
+                            config={"displaylogo": False, "modeBarButtonsToRemove": ["select2d", "lasso2d"],
+                                    "toImageButtonOptions": {"format": "png", "filename": R.dosya_adi(baslik),
+                                                             "scale": 2}})
+        elif gorunum == "Plan":
+            st.code(plan.to_json(indent=2), language="json")
+        else:
+            if gorunum == "Grafik":
+                st.caption("Bu sonuç için grafik yok; tablo gösteriliyor.")
+            st.dataframe(S.bicim.tablo(sonuc.tablo), hide_index=True, width="stretch")
+            toplam = R.toplam_satiri(sonuc.tablo, plan)
+            if toplam:
+                st.html('<div class="tva tva-toplam">' + "".join(
+                    f'<span><span class="tva-ikincil">{e(ad if ad.startswith("Toplam") else "Toplam " + ad)}:</span> <b>{e(d)}</b></span>'
+                    for ad, d in toplam) + "</div>")
+        st.download_button("CSV indir", R.csv_baytlari(sonuc.tablo), file_name=f"{R.dosya_adi(baslik)}.csv",
+                           mime="text/csv", key=f"csv_{no}_{m['duzenleme']}", icon=":material/download:")
+        with st.expander("Sistem nasıl karar verdi?"):
+            st.html(karar_izi_html(k, m))
+            st.html(f'<pre class="tva-json">{e(plan.to_json(indent=2))}</pre>')
+
+
 def mesaji_ciz(no: int, m: dict) -> None:
     if m["kim"] == "kullanici":                         # sağda koyu balon, avatarsız (st.chat_message kullanılmaz)
         st.html(f'<div class="tva tva-kullanici" aria-label="Sizin mesajınız"><div class="tva-balon">'
@@ -345,15 +497,8 @@ def mesaji_ciz(no: int, m: dict) -> None:
                 st.html(f'<div class="tva"><div class="tva-kart-etiket">Sunucu</div>'
                         f'<div style="font-weight:700">{e(baslik)}</div></div>')
                 st.markdown(nasil)
-        elif tur == "plan":                                     # adım 4'te sonuç kartı
-            k: Karar = m["karar"]
-            with st.container(key=f"tva-kart-sonuc-{no}"):
-                st.html(f'<div class="tva tva-kart-baslik">{e(C.baslik(k.plan))}</div>' + anladigim_html(k.plan))
-                tablo = D.kurulum.secici.yurutucu.tablo(k.plan)
-                if tablo is not None:
-                    st.dataframe(S.bicim.tablo(tablo), hide_index=True, width="stretch")
-                if k.uyari:
-                    st.html(f'<div class="tva"><span class="tva-uyari">Uyarı</span> {e(k.uyari)}</div>')
+        elif tur == "plan":
+            sonuc_karti(no, m)
         else:                                                   # adım 5'te ret / açma / cevapsız kartları
             metin = {"ret": "Bu komutu yapamıyorum.", "acma": "Komutu biraz açar mısınız?",
                      "cevapsiz": "Komutu anlayamadım."}[tur]

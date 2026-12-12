@@ -60,10 +60,18 @@
   max-width: 980px;
 }
 
-/* Sohbet giriş kutusunun altındaki şerit de kareli kalsın */
+/* Sohbet giriş kutusunun bulunduğu alt şerit: düz zemin; içerik kutunun arkasından görünmesin */
+[data-testid="stBottom"],
 [data-testid="stBottom"] > div,
 [data-testid="stBottomBlockContainer"] {
-  background: transparent;
+  background: var(--tva-zemin);
+}
+[data-testid="stBottom"] {
+  border-top: 1px solid var(--tva-ayirici);
+}
+/* Son kart giriş kutusunun altında kalmasın */
+[data-testid="stMainBlockContainer"] {
+  padding-bottom: 9rem;
 }
 
 /* ---------- Üst şerit ---------- */
@@ -479,4 +487,92 @@
   padding: 10px 16px;
   line-height: 1.45;
   overflow-wrap: anywhere;
+}
+
+/* ---------- Sonuç kartı ---------- */
+
+.tva-kart-bilgi {
+  text-align: right;
+  font-size: 13.5px;
+  padding-top: 6px;
+}
+/* "Anladığım" cümlesi: yatay akış (st.container horizontal) içinde kelimeler ve parça düğmeleri */
+[class*="st-key-tva-cumle"] {
+  row-gap: 2px;
+  column-gap: 0;
+  margin: 2px 0 6px;
+}
+.tva-kelime {
+  display: inline-block;
+  margin-right: 0.3em;
+  line-height: 2;
+}
+[class*="st-key-tva-parca"] {
+  margin-right: 0.3em;
+}
+[class*="st-key-tva-parca"] [data-testid="stPopoverButton"] p {
+  font-weight: 700;
+  color: var(--tva-vurgu-koyu);
+}
+[class*="st-key-tva-parca"] [data-testid="stPopoverButton"]:hover {
+  background: var(--tva-vurgu-acik);
+}
+[class*="st-key-tva-parca"] [data-testid="stPopoverButton"] p {
+  font-size: 15.5px;
+}
+/* açılır ok gizli: parçanın altı kesik çizgili, ok gereksiz. Okun kutusu da kaldırılır ki kesik çizgi yalnız
+   kelimenin genişliğinde olsun */
+[class*="st-key-tva-parca"] [data-testid="stPopoverButton"] div:has(> span > [data-testid="stIconMaterial"]),
+[class*="st-key-tva-parca"] [data-testid="stPopoverButton"] svg { display: none; }
+[class*="st-key-tva-parca"] [data-testid="stPopoverButton"] > div { margin-right: 0; gap: 0; }
+/* Cümledeki öğelerin Streamlit'in verdiği en az 16 px genişliği yok; noktalama önceki öğeye bitişik */
+[class*="st-key-tva-cumle"] > [data-testid="stElementContainer"],
+[class*="st-key-tva-cumle"] > [data-testid="stLayoutWrapper"] { min-width: 0; }
+[class*="st-key-tva-cumle"] > [data-testid="stElementContainer"]:has(.tva-noktalama) { margin-left: -0.3em; }
+
+.tva-buyuk-sayi {
+  font-size: 44px;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--tva-vurgu-koyu);
+  margin: 8px 0 2px;
+}
+.tva-toplam {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  justify-content: flex-end;
+  border-top: 1px dashed var(--tva-ayirici);
+  padding: 6px 4px 0;
+  font-size: 14px;
+}
+.tva-uyari-hata {
+  background: #FDEEEE;
+  border-color: #F0C2C2;
+  color: #9B1C1C;
+}
+
+/* "Sistem nasıl karar verdi?" */
+.tva-iz-tablo {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+.tva-iz-tablo th, .tva-iz-tablo td {
+  text-align: left;
+  padding: 5px 8px;
+  border-bottom: 1px dashed var(--tva-ayirici);
+  vertical-align: top;
+}
+.tva-iz-tablo thead th { color: var(--tva-yazi-2); font-weight: 600; }
+.tva-iz-ayrisan { background: #FFF6DB; }
+.tva-iz-etiket {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #7A4A00;
+  border: 1px solid #EBCB73;
+  border-radius: 4px;
+  padding: 0 4px;
+  margin-left: 4px;
 }

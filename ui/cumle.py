@@ -153,13 +153,43 @@ def duz_metin(parcalar: list[Parca], kose: bool = True) -> str:
     return "".join(f"[{x.metin}]" if x.alan and kose else x.metin for x in parcalar)
 
 
+_KARSILASTIRMA = {">": ">", ">=": "≥", "<": "<", "<=": "≤"}
+
+
+def _baslik_degeri(d) -> str:
+    from nlu.explain import _deger
+    from ui import bicim
+    if isinstance(d, (int, float)) and not isinstance(d, bool):
+        s = bicim.sayi(d)
+        return s.rstrip("0").rstrip(",") if "," in s else s          # 2,5 (2,50 değil)
+    return _deger(d)
+
+
+def baslik_filtresi(f) -> str:
+    """Başlıktaki filtre: "Ürün Kategorisi: Gıda", "Ürün Kategorisi: Gıda, Giyim", "Satış Tutarı > 10.000"."""
+    d = f.deger
+    if f.op == "==":
+        return f"{f.sutun}: {_baslik_degeri(d)}"
+    if f.op == "in":
+        return f"{f.sutun}: {', '.join(map(_baslik_degeri, d))}"
+    if f.op == "!=":
+        return f"{f.sutun}: {_baslik_degeri(d)} dışında"
+    if f.op == "not in":
+        return f"{f.sutun}: {', '.join(map(_baslik_degeri, d))} dışında"
+    if f.op in _KARSILASTIRMA:
+        return f"{f.sutun} {_KARSILASTIRMA[f.op]} {_baslik_degeri(d)}"
+    if f.op == "arasi":
+        return f"{f.sutun}: {_baslik_degeri(d[0])}–{_baslik_degeri(d[1])}"
+    return filtre_metni(f)
+
+
 def baslik(plan: AnalizPlani) -> str:
     """Sonuç kartının başlığı: "Bölge bazında toplam Satış Tutarı" gibi (şablon; model kullanılmaz; "bazında" ek
     gerektirmez)."""
     olcu = ", ".join([plan.olcu, *plan.ek_olculer]) if plan.olcu else ""
     i = plan.islem
     if i is Islem.SAYIM:
-        govde = "Kayıt sayısı"
+        govde = "kayıt sayısı"                 # baştaysa aşağıda büyük harfle başlar
     elif i is Islem.LISTE:
         govde = "Satırlar" + (f", {olcu} sırasıyla" if olcu and plan.siralama else "")
     elif i is Islem.ILISKI:
@@ -178,6 +208,8 @@ def baslik(plan: AnalizPlani) -> str:
     metin = (" ve ".join(on) + " " + govde) if on else govde
     if plan.pay is not None:
         metin += " (yüzde)"
+    if plan.filtreler:
+        metin += f" ({', '.join(baslik_filtresi(f) for f in plan.filtreler)})"
     if plan.siralama is not None and plan.siralama.n:
         metin += f", ilk {plan.siralama.n}"
     return metin[:1].upper() + metin[1:]
