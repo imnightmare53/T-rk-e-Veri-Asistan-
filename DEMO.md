@@ -192,18 +192,19 @@ Kapatmak için iki pencerede de `Ctrl+C`.
 ## `~/.turkce_veri_asistani` klasörü
 
 Arayüz kullanıcı verisini repo dışında, `C:\Users\<kullanıcı>\.turkce_veri_asistani\` klasöründe tutar; hiçbiri
-git'e girmez.
+git'e girmez. Yüklenen tablonun kopyası saklanmaz (okunup geçici klasörden silinir).
 
 | Yol | İçerik |
 |---|---|
-| `dosyalar/` | Yüklenen tabloların kopyası; dosya adı içeriğin SHA256 özetinin ilk 16 karakteri |
 | `rol_kararlari.json` | Sütun onayı ekranındaki rol kararları (dosyanın özeti ve sütun adıyla). Aynı dosya yeniden yüklenince belirsiz sütunlar yeniden sorulmaz |
-| `anlamlandirma/` | Yerel modelin İngilizce ya da kısaltmalı sütun adlarına bulduğu Türkçe karşılıklar (önbellek). Senaryodaki üç tablo geliştirme tablosu olduğu için onların karşılıkları repodaki `eval/anlamlandirma/`'dan okunur; buraya yazılmaz |
+| `anlamlandirma/` | Yerel modelin sütun adlarına bulduğu Türkçe karşılıklar (önbellek). Senaryodaki üç tablo geliştirme tablosu olduğu için onların karşılıkları repodaki `eval/anlamlandirma/`'dan okunur; buraya yazılmaz |
 
-Demoyu temiz başlatmak için (arayüz kapalıyken):
+| `dosyalar/` | Yalnız eski sürümden kalmış olabilir (yüklenen tabloların kopyası) |
+
+Demoyu temiz başlatmak için: kenar çubuğundaki **Temizle** menüsü, ya da arayüz kapalıyken:
 
 ```powershell
-Remove-Item -Recurse -Force "$HOME\.turkce_veri_asistani\dosyalar"        # yüklenen dosyalar
+Remove-Item -Recurse -Force "$HOME\.turkce_veri_asistani\dosyalar"        # eski sürümden kalan kopyalar
 Remove-Item -Force "$HOME\.turkce_veri_asistani\rol_kararlari.json"      # rol kararları: belirsiz sütunlar yeniden sorulur
 Remove-Item -Recurse -Force "$HOME\.turkce_veri_asistani"                # hepsi
 ```
