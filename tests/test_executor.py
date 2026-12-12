@@ -311,3 +311,37 @@ def test_bos_grup_tek_bicim_ve_uyari():
     assert any("1 grupta hesaplanacak değer yok" in u and ": C." in u for u in r.uyarilar)
     r = calistir(df, plan(filtreler=[{"sutun": "Grup", "op": "==", "deger": "C"}]))
     assert pd.isna(r.deger) and any("Hesaplanacak değer yok" in u for u in r.uyarilar)
+
+
+# --- oran (pay): paydası 0 olan grup -------------------------------------------------------------------------
+def _pay_tablosu():
+    # Marmara'nın Tutar toplamı 0: Online payı 0/0, hesaplanamaz
+    return pd.DataFrame({"Bölge": ["Ege", "Ege", "Marmara", "Marmara", "Akdeniz"],
+                         "Kanal": ["Online", "Mağaza", "Online", "Mağaza", "Mağaza"],
+                         "Tutar": [10.0, 30.0, 0.0, 0.0, 5.0]})
+
+
+def test_pay_sifir_payda_uyarisiz_ve_okunur_not():
+    import warnings
+    p = AnalizPlani.from_dict({"islem": "toplam", "olcu": "Tutar", "boyut": "Bölge",
+                               "pay": {"kosul": [{"sutun": "Kanal", "op": "==", "deger": "Online"}]}})
+    with warnings.catch_warnings():
+        warnings.simplefilter("error")                     # "invalid value encountered in divide" çıkmamalı
+        r = calistir(_pay_tablosu(), p)
+    oran = dict(zip(r.tablo["Bölge"], r.tablo.iloc[:, 1]))
+    assert oran["Ege"] == 25.0 and oran["Akdeniz"] == 0.0
+    assert math.isnan(oran["Marmara"])                     # değer aynı: boş (gösterimde —)
+    assert any(u.startswith("1 grupta oran hesaplanamadı (—): bölünecek toplam 0") and u.endswith(": Marmara.")
+               for u in r.uyarilar)
+    assert not any("hesaplanacak değer yok" in u for u in r.uyarilar)
+
+
+def test_pay_kosulsuz_toplam_sifir():
+    import warnings
+    t = pd.DataFrame({"Bölge": ["Ege", "Marmara"], "Tutar": [0.0, 0.0]})
+    p = AnalizPlani.from_dict({"islem": "toplam", "olcu": "Tutar", "boyut": "Bölge", "pay": {"kosul": []}})
+    with warnings.catch_warnings():
+        warnings.simplefilter("error")
+        r = calistir(t, p)
+    assert r.tablo.iloc[:, 1].isna().all()
+    assert any("2 grupta oran hesaplanamadı" in u for u in r.uyarilar)

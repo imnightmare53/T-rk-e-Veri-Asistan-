@@ -18,6 +18,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Any
 
+import numpy as np
 import pandas as pd
 
 from ortak.metin import ascii_katla, tr_kucuk_harf
@@ -272,17 +273,21 @@ def _bool(seri: pd.Series) -> pd.Series:
 # 3-5. Hesaplama
 # ---------------------------------------------------------------------------
 def _bos_notu(tablo: pd.DataFrame, adlar: list[str], anahtarlar: list[str | None], islem: Islem,
-              uyarilar: list[str]) -> None:
+              uyarilar: list[str], oran: bool = False) -> None:
     """Boş sonuç değeri (NaN) tabloda ve tek sonuçta aynı biçimde (BOS_GOSTERIM) gösterilir, grafikte boşluktur;
     hangi gruplarda olduğu uyarıyla söylenir (karar 2026-12-09). Standart sapma (n-1) tek kayıtlı grupta da
-    tanımsızdır; diğer işlemlerde grup ya da dönemde ölçünün hiç değeri yoktur."""
+    tanımsızdır; diğer işlemlerde grup ya da dönemde ölçünün hiç değeri yoktur. Oranda (pay) boş değer, grubun
+    bölüneceği toplamın 0 olduğu (grupta satır yok ya da değerlerin toplamı 0) anlamına gelir; uyarı bunu söyler."""
     bos = tablo[tablo[adlar].isna().any(axis=1)]
     if bos.empty:
         return
     sutunlar = [a for a in dict.fromkeys(anahtarlar) if a is not None]
     adlar_ = [" / ".join(str(v) for v in satir) for satir in bos[sutunlar].itertuples(index=False)]
     ornek = ", ".join(adlar_[:5]) + (f" ve {len(adlar_) - 5} grup daha" if len(adlar_) > 5 else "")
-    if islem is Islem.STD_SAPMA:
+    if oran:
+        uyarilar.append(f"{len(bos)} grupta oran hesaplanamadı ({BOS_GOSTERIM}): bölünecek toplam 0 (grupta satır "
+                        f"yok ya da değerlerin toplamı 0): {ornek}.")
+    elif islem is Islem.STD_SAPMA:
         uyarilar.append(f"Standart sapma en az iki kayıt ister; {len(bos)} grupta ikiden az kayıt olduğu için değer "
                         f"hesaplanamadı ({BOS_GOSTERIM}): {ornek}.")
     else:
@@ -369,7 +374,8 @@ def _ozetle(veri: pd.DataFrame, plan: AnalizPlani, uyarilar: list[str]) -> Sonuc
     else:
         tablo = _tr_sirala(tablo, anahtarlar)
 
-    _bos_notu(tablo, adlar, [zaman_anahtari or plan.boyut, plan.boyut if zaman else None], islem, uyarilar)
+    _bos_notu(tablo, adlar, [zaman_anahtari or plan.boyut, plan.boyut if zaman else None], islem, uyarilar,
+              oran=plan.pay is not None)
     return Sonuc(
         tablo.reset_index(drop=True), tur,
         x=zaman_anahtari or plan.boyut, y=adlar[0],
@@ -399,7 +405,8 @@ def _pay(tablo: pd.DataFrame, adlar: list[str], veri: pd.DataFrame, plan: Analiz
         maske = _filtrele(veri, plan.pay.kosul, uyarilar, {})
         pay = hesapla(maske).astype(float)
         pay = pay.reindex(payda.index).fillna(0.0) if anahtarlar else pay
-        oran = pay.to_numpy() / payda.to_numpy()
+        with np.errstate(divide="ignore", invalid="ignore"):     # payda 0: NaN (aşağıda), uyarı _bos_notu'da
+            oran = pay.to_numpy() / payda.to_numpy()
         sonuc = pd.DataFrame(oran * 100, index=payda.index, columns=adlar)
     elif zaman_anahtari and plan.boyut:
         sonuc = payda / payda.groupby(level=zaman_anahtari, observed=True).transform("sum") * 100
