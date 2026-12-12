@@ -132,6 +132,8 @@ def ciz(sonuc, plan: AnalizPlani) -> go.Figure | None:
         fig.update_yaxes(title_text=degerler[0], rangemode="tozero", **_eksen(t[degerler[0]]))
         if tarihli:
             _zaman_ekseni(fig, t[x], per)
+        elif pd.api.types.is_integer_dtype(t[x]):            # Yıl, Ay No: 2015 ("2.015" değil), birer birer
+            fig.update_xaxes(tickformat="d", dtick=1 if t[x].nunique() <= 15 else None)
         fig.update_xaxes(title_text="")
         return _duzen(fig, 400)
     # Sütun: yatay çubuk, büyükten küçüğe (artan sıralama istendiyse küçükten büyüğe); en büyüğü üstte

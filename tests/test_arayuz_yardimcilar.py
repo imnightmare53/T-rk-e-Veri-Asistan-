@@ -190,3 +190,11 @@ def test_tablo_bicimi_turkce_ve_degerler_sayi_kalir():
     for metin in ("1.117.892,44", "892.649,10", "3.165", "05.03.2024", "31.12.2024"):
         assert metin in html
     assert st_.data["Toplam"].dtype.kind == "f"                    # sıralama sayıya göre
+
+
+def test_kisa_sayi():
+    from ui.bicim import kisa_sayi
+    assert kisa_sayi(54847324636.2) == "54,85 milyar"
+    assert kisa_sayi(5329196.36) == "5.329.196"
+    assert kisa_sayi(1.2e12) == "1,20 trilyon"
+    assert kisa_sayi(3165) == "3.165"

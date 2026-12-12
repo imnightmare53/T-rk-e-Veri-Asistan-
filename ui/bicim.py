@@ -59,12 +59,28 @@ def deger(x: Any) -> str:
     return str(x)
 
 
-def tablo(df: pd.DataFrame, basamak: int = 2):
+def kisa_sayi(x: Any) -> str:
+    """Dar kutular için: milyar ve üstü "54,85 milyar", "1,2 trilyon"; altı `sayi` gibi (5.329.196)."""
+    try:
+        f = float(x)
+    except (TypeError, ValueError):
+        return sayi(x)
+    for esik, ad in ((1e12, "trilyon"), (1e9, "milyar")):
+        if abs(f) >= esik:
+            return f"{sayi(f / esik, 2)} {ad}"
+    return sayi(f, 0)
+
+
+def tablo(df: pd.DataFrame, basamak: int = 2, duz: set[str] | frozenset[str] = frozenset()):
     """st.dataframe için Türkçe biçimli görünüm (pandas Styler): sayılar 1.117.892,44, tarihler gg.aa.yyyy.
-    Değerler sayı olarak kalır; tablo sıralaması biçimli metne göre değil, sayıya göre yapılır."""
+    Değerler sayı olarak kalır; tablo sıralaması biçimli metne göre değil, sayıya göre yapılır.
+    `duz`: sayı olsa da ayırıcısız yazılan sütunlar (yıl, ay numarası, kimlik: 2015, 202400001; "2.015" değil)."""
     bicimler = {}
     for ad in df.columns:
         if pd.api.types.is_bool_dtype(df[ad]):
+            continue
+        if ad in duz and pd.api.types.is_numeric_dtype(df[ad]):
+            bicimler[ad] = lambda x: "–" if pd.isna(x) else (str(int(x)) if float(x).is_integer() else str(x))
             continue
         if pd.api.types.is_numeric_dtype(df[ad]):
             bicimler[ad] = lambda x, b=basamak: sayi(x, b)

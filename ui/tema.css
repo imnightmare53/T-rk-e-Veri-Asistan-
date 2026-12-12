@@ -237,6 +237,7 @@
 
 .tva-rozet {
   display: inline-block;
+  flex: none;
   border-radius: 999px;
   padding: 1px 9px;
   font-size: 12.5px;

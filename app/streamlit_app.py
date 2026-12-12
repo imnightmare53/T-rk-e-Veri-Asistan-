@@ -215,8 +215,8 @@ def yan_panel() -> None:
                            f'<div class="tva-ozet-etiket">{e(etiket)}</div></div>')
         st.html('<hr class="tva-ayirici">')
         st.html('<div class="tva tva-panel-baslik">Sütun rolleri</div>')
-        satirlar = [f'<div style="display:flex;justify-content:space-between;gap:8px;margin:3px 0">'
-                    f'<span>{e(ad)}</span>{rozet(rol)}</div>' for ad, rol in S.etkin_roller(t, D.kararlar).items()]
+        satirlar = [f'<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;'
+                    f'margin:3px 0"><span>{e(ad)}</span>{rozet(rol)}</div>' for ad, rol in S.etkin_roller(t, D.kararlar).items()]
         st.html(f'<div class="tva" style="font-size:14px">{"".join(satirlar)}</div>')
         st.button("Düzenle", on_click=duzenle, width="stretch", help="Sütun rollerini değiştir")
         if D.ekran == "analiz":
@@ -478,7 +478,7 @@ def sonuc_karti(no: int, m: dict) -> None:
         else:
             if gorunum == "Grafik":
                 st.caption("Bu sonuç için grafik yok; tablo gösteriliyor.")
-            st.dataframe(S.bicim.tablo(sonuc.tablo), hide_index=True, width="stretch")
+            st.dataframe(S.bicim.tablo(sonuc.tablo, duz=R.duz_sutunlar(pl)), hide_index=True, width="stretch")
             toplam = R.toplam_satiri(sonuc.tablo, plan)
             if toplam:
                 st.html('<div class="tva tva-toplam">' + "".join(

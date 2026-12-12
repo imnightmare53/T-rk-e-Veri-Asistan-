@@ -230,3 +230,19 @@ def test_degisen_notu():
     assert R.degisen_notu([]) == ""
     assert R.degisen_notu(["olcu"]) == "1 parçayı siz değiştirdiniz (ölçü)"
     assert R.degisen_notu(["siralama_yon", "siralama_n", "filtre"]) == "2 parçayı siz değiştirdiniz (sıralama, filtre)"
+
+
+def test_yil_ve_kimlik_ayiricisiz():
+    from ui import bicim
+    t = pd.DataFrame({"Yıl": [2015, 2016], "Protokol No": [202400001, 202400002], "Toplam": [5719602101.449, 1.5]})
+    html = bicim.tablo(t, duz={"Yıl", "Protokol No"}).to_html()
+    assert "2015" in html and "2.015" not in html and "202400001" in html
+    assert "5.719.602.101,45" in html
+
+
+def test_sayisal_yil_ekseni():
+    pl = Planlayici(profille(duzenle(yukle(VERI / "ibb_dogalgaz_aylik.xlsx").df).df))
+    p = pl._bitir(AnalizPlani(islem=Islem.TOPLAM, olcu="Dogalgaz Tüketim Miktarı (m3)", boyut="Yıl"), None)
+    fig = ciz(calistir(pl.profil.df, p), p)
+    assert p.grafik is Grafik.CIZGI and fig.layout.xaxis.tickformat == "d"
+    assert R.duz_sutunlar(pl) >= {"Yıl", "Ay No"}

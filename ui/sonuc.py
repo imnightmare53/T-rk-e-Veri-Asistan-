@@ -23,6 +23,12 @@ def toplam_satiri(tablo: pd.DataFrame, plan: AnalizPlani) -> list[tuple[str, str
             and c not in {plan.boyut, plan.zaman.sutun if plan.zaman else None}]
 
 
+def duz_sutunlar(pl) -> set[str]:
+    """Ayırıcısız yazılacak sayı sütunları: zaman (Yıl, Ay No) ve kimlik (Protokol No) rolündekiler."""
+    from nlu.roles import Rol
+    return {ad for ad, r in pl.roller.items() if r.ana in (Rol.ZAMAN, Rol.KIMLIK)}
+
+
 def csv_baytlari(tablo: pd.DataFrame) -> bytes:
     """Türkçe Excel'in doğrudan açtığı CSV: ayraç ';', ondalık ',', UTF-8 (BOM'lu)."""
     return tablo.to_csv(index=False, sep=";", decimal=",", date_format="%d.%m.%Y").encode("utf-8-sig")

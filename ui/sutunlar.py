@@ -112,7 +112,7 @@ def ozet_kutulari(t: YuklenenTablo, kararlar: dict[str, dict]) -> list[tuple[str
         if t.roller[ad].yogun:
             kutular.append((bicim.sayi(seri.mean()), f"ortalama {ad}"))
         else:
-            kutular.append((bicim.sayi(seri.sum(), 0), f"toplam {ad}"))
+            kutular.append((bicim.kisa_sayi(seri.sum()), f"toplam {ad}"))
     return kutular[:4]
 
 
