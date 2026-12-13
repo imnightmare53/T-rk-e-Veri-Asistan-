@@ -6,6 +6,11 @@ OneDrive'ı kapat; şarja tak, güç modu "En iyi performans"; sunucular kapalı
 
     .venv\\Scripts\\python -m eval.taze5_olcum
 
+Geliştirme denemesi (kullanıcı kararı E3, 2026-12-13; dondurma-5'ten önce bir kez): `--gelistirme` ile aynı akış tur1'in
+47 komutunda (bugün 2026-12-06) çalışır; deneme defteri, deneme hakkı, anlamlandırma kaydı ve deneme commit'i yok,
+taze_tur5'e dokunulmaz; rapor, ham cevaplar ve Bilge günlüğü eval/results/<tarih_saat>_taze5_gelistirme_denemesi*.
+Kapılar, Bilge'yi açma, güç kısması, soğuma, mühür ve puanlama gerçek ölçümle aynı yoldan geçer.
+
 Akış (kullanıcı kararları K1–K8, 2026-12-13):
   Başlangıç kontrolleri (biri tutmazsa ölçüm başlamaz, deneme hakkı harcanmaz): çalışma kopyası temiz; deneme
     hakkı kaldı (en çok 3); 7 dosyanın SHA-256'sı; beklenen cevaplarda hata 0; 60 komut (53 + 7), 5 tablo, hepsi
@@ -59,6 +64,13 @@ ACILIS_SINIRI_SN = 167                           # max(120, 3 × (SHA 2,6 + yük
 ISINMA_DOSYASI = KOK / "eval" / "commands" / "gelistirme_tur1.jsonl"
 ISINMA_KOMUT_SAYISI = 3                          # K4
 ISINMA_BUGUN = date(2026, 12, 6)                 # tur1'in "bugün"ü (canli_prova ile aynı)
+# --gelistirme (kullanıcı kararı E3, 2026-12-13): tur1 ile uçtan uca deneme; defter, deneme hakkı ve deneme commit'i
+# yok, taze_tur5'e dokunulmaz, rapor eval/results'a. Kapılar, Bilge'yi açma, EcoQoS, soğuma, mühür, puanlama aynı yol.
+GELISTIRME_DOSYASI = ISINMA_DOSYASI
+GELISTIRME_KLASORU = KOK / "eval" / "datasets" / "tur1"
+GELISTIRME_BUGUN = ISINMA_BUGUN
+GELISTIRME_SAYILAR = (47, 8, 3)                  # komut, anlamamalı, tablo
+GELISTIRME_BASLIK = "# taze5_olcum geliştirme denemesi (tur1; taze_tur5 ölçümü DEĞİL)"
 BILGE_BAT = KOK / "eval" / "egitim" / "bilge_sunucu.bat"
 BILGE_PYTHON = Path.home() / "yerel_modeller" / "egitim" / "venv" / "Scripts" / "python.exe"
 ANLAM_KLASORU = KOK / "eval" / "anlamlandirma"
@@ -139,16 +151,17 @@ def anlamlandirma_denetimi(mevcut: dict[str, str], onceki_deneme: int, kayit: di
     return []
 
 
-def komut_denetimi(orn, klasor: Path, tablolar: list[str], coz=None) -> list[str]:
+def komut_denetimi(orn, klasor: Path, tablolar: list[str], coz=None, komut_sayisi: int = KOMUT_SAYISI,
+                   anlamamali_sayisi: int = ANLAMAMALI_SAYISI) -> list[str]:
     if coz is None:
         from eval.run_experiments import VERI_KLASORU
         from eval.taze_klasoru import veri_yolu
         coz = lambda v: veri_yolu(VERI_KLASORU, v)       # noqa: E731
     hatalar = []
     n_an = sum(o.anlamamali for o in orn)
-    if (len(orn), n_an) != (KOMUT_SAYISI, ANLAMAMALI_SAYISI):
-        hatalar.append(f"komut sayısı {len(orn)} ({n_an} anlamamalı); ön kayıtta {KOMUT_SAYISI} "
-                       f"({ANLAMAMALI_SAYISI} anlamamalı)")
+    if (len(orn), n_an) != (komut_sayisi, anlamamali_sayisi):
+        hatalar.append(f"komut sayısı {len(orn)} ({n_an} anlamamalı); ön kayıtta {komut_sayisi} "
+                       f"({anlamamali_sayisi} anlamamalı)")
     beklenen = {(klasor / t).resolve() for t in tablolar}
     yollar = [Path(coz(o.veri)).resolve() for o in orn]
     disarida = sum(y not in beklenen for y in yollar)
@@ -172,8 +185,61 @@ def surec_denetimi(surecler: list[tuple[str, int]] | None) -> list[str]:
     return hatalar
 
 
-def baslangic_kontrolleri(defter: DenemeDefteri, klasor: Path = KLASOR) -> tuple[list[str], list[str], dict]:
-    """(hatalar, bilgi satırları, bağlam). Metinler yalnız sayı ve dosya adı içerir (komut metni yok)."""
+def _taze5_kontrolleri(defter, klasor: Path, bilgi: list[str], baglam: dict) -> list[str]:
+    """taze_tur5'e özgü başlangıç kontrolleri: deneme hakkı, 7 SHA, beklenen cevaplar, komutlar, anlamlandırma."""
+    from eval.beklenen_dogrula import UYARILAR, denetle
+    from eval.egitim.taze4_olcum import sha_denetimi
+    from eval.run_experiments import ornekleri_oku
+    yeni: list[str] = []
+    onceki = defter.deneme_sayisi()
+    baglam.update(no=onceki + 1, bugun=BUGUN, gelistirme=False)
+    if onceki >= defter.en_cok:
+        yeni.append(f"{defter.en_cok} deneme hakkı doldu")
+    sha = sha_listesi()
+    s = sha_denetimi(klasor, sha)
+    bilgi.append(f"SHA-256: {s['tutan']}/{len(sha)} dosya tutuyor")
+    if s["tutan"] != len(sha):
+        yeni.append(f"SHA-256: {s['tutan']}/{len(sha)} ({s['farkli']} farklı, {s['eksik']} eksik)")
+        return yeni
+    sayilar, bh = denetle(klasor / KOMUT_DOSYASI)
+    gercek = [t for _, t in bh if t not in UYARILAR]
+    bilgi.append(f"beklenen cevaplar: hata {len(gercek)}, uyarı {len(bh) - len(gercek)}")
+    if gercek:
+        yeni.append(f"beklenen cevaplarda {len(gercek)} hata")
+    tablolar = tablo_adlari(sha)
+    orn = ornekleri_oku(klasor / KOMUT_DOSYASI)
+    baglam.update(orn=orn, tablolar=tablolar)
+    yeni += komut_denetimi(orn, klasor, tablolar)
+    adlar = anlamlandirma_adlari([klasor / t for t in tablolar])
+    mevcut = mevcut_anlamlandirma(adlar)
+    baglam["anlamlandirma_adlari"] = adlar
+    bilgi.append(f"sütun anlamlandırma önbelleği: {len(mevcut)}/{len(adlar)} dosya var (deneme {onceki + 1})")
+    yeni += anlamlandirma_denetimi(mevcut, onceki, defter.anlamlandirma_kaydi())
+    return yeni
+
+
+class GelistirmeDefteri:
+    """--gelistirme: deneme defteri yerine; hiçbir şey yazmaz, deneme hakkı saymaz."""
+    en_cok = 0
+
+    def deneme_sayisi(self) -> int:
+        return 0
+
+    def baslat(self) -> int:
+        return 0
+
+    def bitir(self, no: int, tamamlandi: bool, neden: str | None = None) -> None:
+        pass
+
+    def anlamlandirma_kaydi(self):
+        return None
+
+
+def baslangic_kontrolleri(defter, klasor: Path = KLASOR,
+                          gelistirme: bool = False) -> tuple[list[str], list[str], dict]:
+    """(hatalar, bilgi satırları, bağlam). Metinler yalnız sayı ve dosya adı içerir (komut metni yok).
+    gelistirme: tur1 ile (deneme hakkı, taze_tur5 SHA'ları ve anlamlandırma önbelleği denetimi yerine tur1'in
+    denetimleri; geri kalanı aynı)."""
     from eval import bellek_kapilari as kapi
     from eval import olcum_kaydi as kayit
     from eval.beklenen_dogrula import UYARILAR, denetle
@@ -187,30 +253,24 @@ def baslangic_kontrolleri(defter: DenemeDefteri, klasor: Path = KLASOR) -> tuple
     baglam["kod"] = kod
     if "commitlenmemiş" in kod or "bilinmiyor" in kod:
         hatalar.append(f"çalışma kopyası temiz değil ya da git okunamadı ({kod}): ölçüm donmuş kodla yapılır")
-    onceki = defter.deneme_sayisi()
-    baglam["no"] = onceki + 1
-    if onceki >= defter.en_cok:
-        hatalar.append(f"{defter.en_cok} deneme hakkı doldu")
-    sha = sha_listesi()
-    s = sha_denetimi(klasor, sha)
-    bilgi.append(f"SHA-256: {s['tutan']}/{len(sha)} dosya tutuyor")
-    if s["tutan"] != len(sha):
-        hatalar.append(f"SHA-256: {s['tutan']}/{len(sha)} ({s['farkli']} farklı, {s['eksik']} eksik)")
-        return hatalar, bilgi, baglam
-    sayilar, bh = denetle(klasor / KOMUT_DOSYASI)
-    gercek = [t for _, t in bh if t not in UYARILAR]
-    bilgi.append(f"beklenen cevaplar: hata {len(gercek)}, uyarı {len(bh) - len(gercek)}")
-    if gercek:
-        hatalar.append(f"beklenen cevaplarda {len(gercek)} hata")
-    tablolar = tablo_adlari(sha)
-    orn = ornekleri_oku(klasor / KOMUT_DOSYASI)
-    baglam.update(orn=orn, tablolar=tablolar)
-    hatalar += komut_denetimi(orn, klasor, tablolar)
-    adlar = anlamlandirma_adlari([klasor / t for t in tablolar])
-    mevcut = mevcut_anlamlandirma(adlar)
-    baglam["anlamlandirma_adlari"] = adlar
-    bilgi.append(f"sütun anlamlandırma önbelleği: {len(mevcut)}/{len(adlar)} dosya var (deneme {onceki + 1})")
-    hatalar += anlamlandirma_denetimi(mevcut, onceki, defter.anlamlandirma_kaydi())
+    if gelistirme:
+        baglam.update(no=0, bugun=GELISTIRME_BUGUN, gelistirme=True, anlamlandirma_adlari=[])
+        sayilar, bh = denetle(GELISTIRME_DOSYASI)
+        gercek = [t for _, t in bh if t not in UYARILAR]
+        bilgi.append(f"GELİŞTİRME DENEMESİ (tur1): beklenen cevaplar hata {len(gercek)}, uyarı {len(bh) - len(gercek)}")
+        if gercek:
+            hatalar.append(f"beklenen cevaplarda {len(gercek)} hata")
+        orn = ornekleri_oku(GELISTIRME_DOSYASI)
+        tablolar = sorted({Path(o.veri).name for o in orn})
+        baglam.update(orn=orn, tablolar=tablolar)
+        n, n_an, n_t = GELISTIRME_SAYILAR
+        hatalar += komut_denetimi(orn, GELISTIRME_KLASORU, tablolar, komut_sayisi=n, anlamamali_sayisi=n_an)
+        if len(tablolar) != n_t:
+            hatalar.append(f"tur1 {len(tablolar)} tablo kullanıyor, beklenen {n_t}")
+    else:
+        hatalar += _taze5_kontrolleri(defter, klasor, bilgi, baglam)
+        if "orn" not in baglam:
+            return hatalar, bilgi, baglam
     hatalar += surec_denetimi(surecler())
     if kapi.port_acik():
         hatalar.append("Bilge portu (8081) açık: K satırı Bilge kapalıyken ölçülür, sunucuyu betik başlatır")
@@ -219,7 +279,7 @@ def baslangic_kontrolleri(defter: DenemeDefteri, klasor: Path = KLASOR) -> tuple
     e5_gecti, e5_satirlar = kapi.e5_rapor_satirlari(e5_kayit, e5_neden)
     baglam["e5_satirlar"] = e5_satirlar
     if not e5_gecti:
-        hatalar.append("E5: " + e5_satirlar[-1])
+        hatalar.append(e5_satirlar[-1])
     if BILGE_PYTHON.exists():
         ok, kisma_satiri = kisma_on_denetimi()
         bilgi.append(kisma_satiri)
@@ -380,8 +440,15 @@ def rapor_metni(orn, ozet: dict[str, dict], karar: dict, tablolar: list[str], bi
         lo, hi = wilson(a, m)
         return f"{a}/{m} (%{100 * a / m:.1f}; %95 Wilson %{100 * lo:.1f}–%{100 * hi:.1f})"
 
-    t = [f"# taze_tur5 ölçümü (deneme {bilgi['no']})", "",
-         f"Tarih: {datetime.now():%Y-%m-%d %H:%M}. Kod: commit `{bilgi['kod']}`. Bugün (göreli tarihler): {BUGUN}.", "",
+    bugun = bilgi.get("bugun", BUGUN)
+    baslik = ([GELISTIRME_BASLIK, "",
+               "Uçtan uca kod yolu denemesi (kullanıcı kararı E3, 2026-12-13): tur1'in 47 komutu; deneme defteri, deneme "
+               "hakkı ve deneme commit'i yok. Gemma ısınması tur1'in ilk 3 komutunu kullanır (ölçülen komutlarla aynı). "
+               "Bu denemeden sonra yalnız teknik hatalar düzeltilir; aşağıdaki sayılara göre hiçbir eşik ya da ayar "
+               "değişmez (DONDURMA.md, ön kayıt eki)."]
+              if bilgi.get("gelistirme") else [f"# taze_tur5 ölçümü (deneme {bilgi['no']})"])
+    t = [*baslik, "",
+         f"Tarih: {datetime.now():%Y-%m-%d %H:%M}. Kod: commit `{bilgi['kod']}`. Bugün (göreli tarihler): {bugun}.", "",
          "Sistem (iki satırda aynı, yalnız sütun eşleştiricinin anlam modeli farklı): tek Gemma sunucusu, iki adaptör, "
          "istekler sırayla (L250, Y, gerekirse T); seçim P5 (T'li havuz), sonuç kontrolü açık, tutarlılık kontrolü yok; "
          "puanlama geniş. K: anlam modeli yok. K+Bilge: Bilge-embedding-1B, τ 0,75, kök biçim, `sts` istemi, CPU "
@@ -479,7 +546,8 @@ class Taze5Olcum:
         from eval.olcum_kaydi import SOGUMA_SN
         self.b = baglam
         self.orn, self.isi, self.uyku = baglam["orn"], isi, uyku
-        self.bilge = bilge_sureci or BilgeSureci(bilge_gunluk_yolu(baglam["no"]))
+        self.bugun = baglam.get("bugun", BUGUN)
+        self.bilge = bilge_sureci or BilgeSureci(baglam.get("bilge_gunluk") or bilge_gunluk_yolu(baglam["no"]))
         self.soguma_sn = SOGUMA_SN if soguma_sn is None else soguma_sn
         self.satirlar: list[str] = list(baglam.get("ortam_satirlari", [])) + list(baglam.get("e5_satirlar", []))
         self.istemci = None
@@ -499,7 +567,7 @@ class Taze5Olcum:
     def _canli(self, kaydet, calistirici=None) -> None:
         from eval.egitim.canli_prova import SunucuHatasi, canli_adaylar
         try:
-            canli_adaylar(self.orn, BUGUN, None, sunucu_hatasinda_dur=True, calistirici=calistirici,
+            canli_adaylar(self.orn, self.bugun, None, sunucu_hatasinda_dur=True, calistirici=calistirici,
                           her_komut=self._kaydedici(kaydet), ilerleme=False)
         except SunucuHatasi as e:
             raise OlcumGecersiz(f"Gemma sunucusu: {e}") from None
@@ -571,7 +639,7 @@ class Taze5Olcum:
         self._yaz(f"bellek penceresi açıldı: no {p['no']}, {p['baslangic']}")
 
         self.isi.isaret("K+Bilge sütun kodlama")
-        olcum = Olcum(self.orn, None, BUGUN)
+        olcum = Olcum(self.orn, None, self.bugun)
         ortak = BilgeAnlam(ist)
         olcum._anlam = ortak                             # Ayarlar(anlam=True); planlayıcılara tablo görünümü aşağıda
         c = olcum.calistirici(anlam=True)
@@ -606,7 +674,8 @@ class Taze5Olcum:
         return {"ozet": ozet, "karar": karar_kurali(ozet[SATIR_K], ozet[SATIR_KB])}
 
     def bicimle(self, sonuc: dict) -> str:
-        bilgi = {"no": self.b["no"], "kod": self.b["kod"], "satirlar": self.satirlar + self.isi.ozet_satirlari()}
+        bilgi = {"no": self.b["no"], "kod": self.b["kod"], "satirlar": self.satirlar + self.isi.ozet_satirlari(),
+                 "bugun": self.bugun, "gelistirme": self.b.get("gelistirme", False)}
         return rapor_metni(self.orn, sonuc["ozet"], sonuc["karar"], self.b["tablolar"], bilgi)
 
 
@@ -616,38 +685,55 @@ def main(argv: list[str] | None = None) -> int:
     import nlu.yerel_model as ym
 
     p = argparse.ArgumentParser(prog="python -m eval.taze5_olcum", description=__doc__.splitlines()[0])
-    p.parse_args(argv)
+    p.add_argument("--gelistirme", action="store_true",
+                   help="tur1 ile uçtan uca deneme: defter, deneme hakkı ve deneme commit'i yok; taze_tur5'e dokunmaz; "
+                        "rapor eval/results'a")
+    a = p.parse_args(argv)
     assert ym.SAYIM_KURALI, "sayım kuralı dondurulan yapılandırmada açık olmalı"
-    defter = DenemeDefteri()
-    hatalar, bilgi, baglam = baslangic_kontrolleri(defter)
+    gel = a.gelistirme
+    defter = GelistirmeDefteri() if gel else DenemeDefteri()
+    hatalar, bilgi, baglam = baslangic_kontrolleri(defter, gelistirme=gel)
     for s in bilgi + baglam.get("ortam_satirlari", []):
         _hata_yaz(s)
     if hatalar:
         _hata_yaz("ÖLÇÜM BAŞLAMADI (deneme hakkı harcanmadı):\n  " + "\n  ".join(hatalar))
         return 1
     no = baglam["no"]
-    for yol in (rapor_yolu(no), cevap_yolu(no)):
+    if gel:
+        kok_ad = KOK / "eval" / "results" / f"{datetime.now():%Y-%m-%d_%H%M}_taze5_gelistirme_denemesi"
+        r_yol, c_yol = Path(f"{kok_ad}.md"), Path(f"{kok_ad}_cevaplar.jsonl")
+        baglam["bilge_gunluk"] = Path(f"{kok_ad}_bilge_sunucu.log")
+    else:
+        r_yol, c_yol = rapor_yolu(no), cevap_yolu(no)
+    for yol in (r_yol, c_yol):
         if yol.exists():
             _hata_yaz(f"ÖLÇÜM BAŞLAMADI: {yol.name} zaten var")
             return 1
-    SONUC_KLASORU.mkdir(parents=True, exist_ok=True)
+    r_yol.parent.mkdir(parents=True, exist_ok=True)
+
+    def rapor_yaz(m: str) -> None:
+        if gel:
+            m = m.replace("# taze_tur5 ölçümü: GEÇERSİZ (deneme 0)", GELISTIRME_BASLIK + ": GEÇERSİZ", 1)
+        r_yol.write_text(m, encoding="utf-8")
+
     DEGERLENDIRICI.genis = True
     isi = IsiKaydedici().baslat()
     o = Taze5Olcum(baglam, isi)
     sonuc = None
     try:
-        sonuc = olc({SATIR_K: o.k_satiri, SATIR_KB: o.kb_satiri}, len(baglam["orn"]), o.puanla,
-                    lambda m: rapor_yolu(no).write_text(m, encoding="utf-8"), defter, o.bicimle)
+        sonuc = olc({SATIR_K: o.k_satiri, SATIR_KB: o.kb_satiri}, len(baglam["orn"]), o.puanla, rapor_yaz,
+                    defter, o.bicimle)
         if sonuc is not None and o.cevaplar is not None:
-            cevaplari_yaz(cevap_yolu(no), o.cevaplar)
+            cevaplari_yaz(c_yol, o.cevaplar)
     finally:
         isi.durdur()
         o.bilge.kapat()
-        mevcut = mevcut_anlamlandirma(baglam["anlamlandirma_adlari"])
-        defter.anlamlandirma_kaydet(no, mevcut)
-        gitignore_ekle(sorted(mevcut))
-        _hata_yaz(deneme_commit(no))
-    _hata_yaz(f"rapor: {rapor_yolu(no)}")
+        if not gel:
+            mevcut = mevcut_anlamlandirma(baglam["anlamlandirma_adlari"])
+            defter.anlamlandirma_kaydet(no, mevcut)
+            gitignore_ekle(sorted(mevcut))
+            _hata_yaz(deneme_commit(no))
+    _hata_yaz(f"rapor: {r_yol}")
     return 0 if sonuc is not None else 1
 
 

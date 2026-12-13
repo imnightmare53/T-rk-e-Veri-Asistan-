@@ -358,3 +358,63 @@ def test_kisma_on_denetimi():
     ok, satir = t5.kisma_on_denetimi(Path(sys.executable), agac_kur=lambda pid: AgacKismasi(
         pid, kapat=lambda p: _d(False, "SetProcessInformation başarısız (hata 5)")))
     assert not ok and "KAPATILAMADI" in satir
+
+
+# --- --gelistirme (kullanıcı kararı E3) ------------------------------------------------------------
+def test_gelistirme_baslangic_kontrolleri_taze5e_dokunmaz(monkeypatch):
+    from eval import bellek_kapilari as kapi
+    from eval.egitim import canli_prova, taze4_olcum
+    import eval.temiz_ortam as temiz
+
+    def yasak(*a, **k):
+        raise AssertionError("taze_tur5'e dokunuldu")
+
+    monkeypatch.setattr(t5, "sha_listesi", yasak)
+    monkeypatch.setattr(t5, "_taze5_kontrolleri", yasak)
+    monkeypatch.setattr(t5, "mevcut_anlamlandirma", yasak)
+    monkeypatch.setattr(canli_prova, "surum", lambda: "abc123")
+    monkeypatch.setattr(temiz, "surecler", lambda: [("llama-server.exe", 1)])
+    monkeypatch.setattr(temiz, "ortam", lambda: {"satirlar": []})
+    monkeypatch.setattr(kapi, "port_acik", lambda: False)
+    monkeypatch.setattr(taze4_olcum, "adaptor_denetimi", lambda: [])
+    monkeypatch.setattr(kapi, "e5_oku", lambda: ({}, None))
+    monkeypatch.setattr(kapi, "e5_rapor_satirlari", lambda k, n: (True, ["E5: GEÇTİ"]))
+    monkeypatch.setattr(t5, "kisma_on_denetimi", lambda: (True, "kısma ön denetimi tamam"))
+    hatalar, bilgi, b = t5.baslangic_kontrolleri(t5.GelistirmeDefteri(), gelistirme=True)
+    assert hatalar == [] and b["no"] == 0 and b["gelistirme"] and b["bugun"] == t5.GELISTIRME_BUGUN
+    assert len(b["orn"]) == 47 and len(b["tablolar"]) == 3 and b["anlamlandirma_adlari"] == []
+    assert "kısma ön denetimi tamam" in bilgi
+    monkeypatch.setattr(kapi, "port_acik", lambda: True)            # kapılar gerçek ölçümle aynı
+    assert any("8081" in h for h in t5.baslangic_kontrolleri(t5.GelistirmeDefteri(), gelistirme=True)[0])
+
+
+def test_gelistirme_defteri_hicbir_sey_yazmaz():
+    d = t5.GelistirmeDefteri()
+    assert d.deneme_sayisi() == 0 and d.baslat() == 0 and d.bitir(0, True) is None and d.anlamlandirma_kaydi() is None
+    assert not hasattr(d, "anlamlandirma_kaydet")
+
+
+def test_gelistirme_main_rapor_results_commit_yok(duzen, monkeypatch, tmp_path):
+    """main --gelistirme: rapor ve cevaplar eval/results'a (burada tmp); defter, deneme commit'i, .gitignore yok."""
+    import eval.olcum_kaydi as kayit
+    o, _, _ = duzen()
+    o.b.update(gelistirme=True, bugun=t5.GELISTIRME_BUGUN, no=0)
+    o.bugun = t5.GELISTIRME_BUGUN
+
+    def yasak(*a, **k):
+        raise AssertionError("geliştirme denemesinde çağrılmamalı")
+
+    monkeypatch.setattr(t5, "baslangic_kontrolleri", lambda defter, gelistirme=False: (
+        [], [], {**o.b, "defter_turu": type(defter).__name__}) if gelistirme else yasak())
+    monkeypatch.setattr(t5, "DenemeDefteri", yasak)
+    monkeypatch.setattr(t5, "deneme_commit", yasak)
+    monkeypatch.setattr(t5, "gitignore_ekle", yasak)
+    monkeypatch.setattr(t5, "Taze5Olcum", lambda baglam, isi: o)
+    monkeypatch.setattr(kayit, "IsiKaydedici", lambda: SimpleNamespace(baslat=lambda: o.isi))
+    monkeypatch.setattr(t5, "KOK", tmp_path)
+    assert t5.main(["--gelistirme"]) == 0
+    raporlar = list((tmp_path / "eval" / "results").glob("*_taze5_gelistirme_denemesi.md"))
+    cevaplar = list((tmp_path / "eval" / "results").glob("*_taze5_gelistirme_denemesi_cevaplar.jsonl"))
+    assert len(raporlar) == 1 and len(cevaplar) == 1
+    r = raporlar[0].read_text(encoding="utf-8")
+    assert r.startswith(t5.GELISTIRME_BASLIK) and "hiçbir eşik ya da ayar değişmez" in r and "2026-12-06" in r
