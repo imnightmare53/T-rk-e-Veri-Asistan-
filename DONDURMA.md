@@ -1459,6 +1459,7 @@ değişmez). Kopyalar `eval/results/`'taki kaynaklarla SHA-256'da aynı (2026-12
 | `2026-12-13_bilge_gidis_donus_2.md` (2. gidiş-dönüş, 21:05) | `a992a9342640e3b206f568df078862b13a3f134547d3b0e20e6e4377ca762653` |
 | `2026-12-13_bilge_bellek.md` (bellek / bf16 ölçümü, 21:02) | `f3668faa3d789ae897994c7522e7132b241611ce514f61e9c9695ace4692d0d8` |
 | `2026-12-13_bilge_bellek.json` (aynı ölçümün ham sayıları) | `26efd8a7b071819f279d66210b2801b9c8f3bb9ce80f963e9bd6f5ecc92088ea` |
+| `2026-12-13_bilge_gidis_donus_3.md` (3. gidiş-dönüş, 21:31; temiz ortam, yeni koşullarla; ayrı commit'le eklendi) | `ffb60537d173c105751af19a0a9fd2dcd50ba3ce9ea7c9a873c32828619146ff` |
 
 **Eski koşullar** ("zaman sınırı ve gönderilemeyen cevaplar" bölümü): **E1**, sunucular başlamadan boş fiziksel
 bellek ≥ Bilge tepe çalışma kümesi + Gemma çalışma kümesi + ölçüm süreci çalışma kümesi + 2 GB (2. gidiş-dönüşün
@@ -1508,18 +1509,24 @@ Koşullar o andaki boş miktara bakar.
 
 **Bugünkü raporlarda:**
 
-| Koşul | 2. gidiş-dönüş | bellek ölçümü (bf16) | 1. gidiş-dönüş (temiz değildi) |
-|---|---|---|---|
-| E4, ilk komuttan önce (≥ 5500) | 5660 GEÇER | 5663 GEÇER (yükleme sonu) | 943 KALIR |
-| E4, sonda (≥ 5500) | 5792 GEÇER (bitiş denetimi) | 5814 GEÇER (346 metinden sonra) | (5. adımda durdu) |
-| E5 (≥ 17,5 GB = 17920 MB) | ölçülmedi (sunucular betikten önce açıktı); tahmin 7990 + 8753 + 4356 + 570 ≈ 21669 MB GEÇER | 21119 MB GEÇER (başlangıç) | tahmin 1041 + 8726 + 4356 + 574 ≈ 14697 MB KALIR |
-| E6 (≥ 2 GB = 2048 MB) | 7990 GEÇER | (Gemma kapalıydı; uygulanmaz) | 1041 KALIR |
-| E3 (≤ 300 ms) | 184,4 GEÇER | (ölçmüyor) | 208,4 GEÇER |
-| E3-son (≤ 300 ms) | ölçülmedi | (ölçmüyor) | (durdu) |
+| Koşul | 3. gidiş-dönüş (temiz) | 2. gidiş-dönüş | bellek ölçümü (bf16) | 1. gidiş-dönüş (temiz değildi) |
+|---|---|---|---|---|
+| E4, ilk komuttan önce (≥ 5500) | 5665 GEÇER | 5660 GEÇER | 5663 GEÇER (yükleme sonu) | 943 KALIR |
+| E4, sonda (≥ 5500) | 5801 GEÇER (bitiş denetimi) | 5792 GEÇER (bitiş denetimi) | 5814 GEÇER (346 metinden sonra) | (5. adımda durdu) |
+| E5 (≥ 17,5 GB = 17920 MB) | 21590 MB GEÇER (ölçüldü: `--e5`, 21:29:58, aynı açılış) | ölçülmedi (sunucular betikten önce açıktı); tahmin 7990 + 8753 + 4356 + 570 ≈ 21669 MB GEÇER | 21119 MB GEÇER (başlangıç) | tahmin 1041 + 8726 + 4356 + 574 ≈ 14697 MB KALIR |
+| E6 (≥ 2 GB = 2048 MB) | 7606 GEÇER | 7990 GEÇER | (Gemma kapalıydı; uygulanmaz) | 1041 KALIR |
+| E3 (≤ 300 ms) | 187,3 GEÇER | 184,4 GEÇER | (ölçmüyor) | 208,4 GEÇER |
+| E3-son (≤ 300 ms) | 266,7 GEÇER (en çok 280,1) | ölçülmedi | (ölçmüyor) | (durdu) |
 
 Yeni koşullar temiz olmayan 1. çalıştırmayı reddediyor, 2. çalıştırmayı ve bellek ölçümünü geçiriyor (eski E2
 tersini yapıyordu: 1.'yi 2532 MB ile geçirmiş, 2.'yi reddetmişti). E3-son ve doğrudan ölçülmüş E5, gidiş-dönüşün
 3. çalıştırmasıyla gösterilecek (temiz ortam; rapor ayrı commit'le bu klasöre eklenir).
+
+**3. gidiş-dönüş (2026-12-13 21:31, ek):** bütün satırlar GEÇTİ: E5, kimlik, Gemma açık, E4, E6, E3, kart örneği,
+vektörler (346/346 bit düzeyinde aynı, 52,2 sn), tahminler (iki gruplamada 116/116, doğru 83), kararlılık, E3-son,
+bitiş denetimi (118 istek, hata 0, gönderilemeyen 0), E4-son. Not: ortanca E3'te 187,3 ms, E3-son'da 266,7 ms (eşik
+300); E4-son 5801 MB olduğu için Bilge'nin sayfaları yerindeydi. Yavaşlamanın nedeni ayrıca incelenecek; bu not
+koşulları değiştirmiyor.
 
 **Değişen kod:** `eval/bellek_kapilari.py` (eşikler, `--e5` komutu, kaydın okunması: aynı açılış, en çok 30 dk),
 `eval/bilge_gidis_donus.py` (0. Ortam'da E5 kaydı; 2. adımda E4 ve E6; 8. adımda E3-son ve E4-son; eski
