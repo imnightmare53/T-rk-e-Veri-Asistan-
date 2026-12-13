@@ -335,6 +335,9 @@ def main() -> None:
     rapor = [f"# Embedding deneyi ({time.strftime('%Y-%m-%d %H:%M')})", damga(),
              f"Ayar: {len(ayar)} örnek · Sınama: {len(sinama)} örnek ({'ÖLÇÜLDÜ' if a.sinama else 'kilitli'}). "
              "Kararlar: eval/EMBEDDING_DENEYI_KARARLAR.md. Birincil ölçüt: sınamada ilk-1 doğruluk.",
+             "Modeller: Bilge-embedding-1B (TÜBİTAK BİLGEM; 1.268.058.112 parametre, ağırlık dosyasının başlığından "
+             "sayıldı; lisans bilge-community-1.0, licenses/bilge/) · BGE-m3 (BAAI, MIT) · K+R küçük (KeNet ile uyarlanmış "
+             "Türkçe kelime vektörleri).",
              "\n## Ayarda seçilenler\n", "| Sistem | τ | giriş biçimi | MB |", "|---|---|---|---|"]
     for ad, (t, kok) in secim.items():
         rapor.append(f"| {ad} | {t:.2f} | {'kök' if kok else 'yüzey'} | {BOYUTLAR[ad]:.0f} |")
