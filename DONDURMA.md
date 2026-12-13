@@ -1352,3 +1352,34 @@ deneme de sayılır.
 
 Gemma'nın ısınması ve iki satırın içindeki komut sırası "ısınma ve sıra kararı"na bağlı (açık); karar buraya
 eklenecek.
+
+## Sonradan eklenen not: llama.cpp sürümü ve `--lora` uyarısı (2026-12-13; taze_tur5 ölçülmeden ÖNCE)
+
+Yukarıdaki metin değiştirilmedi. **llama.cpp build 13043'te (commit 6606b17dd) kalır, taze_tur5 ölçümü ve
+sonrasındaki ablasyonlar bitene kadar güncellenmez.** Çalıştırma komutu (`nlu/model_sunucu.py`) değişmez.
+
+`llama-server` açılırken şu uyarıyı veriyor: "DEPRECATED: argument '--lora' specified multiple times, use
+comma-separated values instead (only last value will be used)". **Bu sürümde uyarı zararsız:** iki adaptör de
+yükleniyor ve her istekte doğru seçiliyor. 2026-12-13'te doğrulandı (kodda ve dosyalarda değişiklik yapılmadan):
+
+- **Sunucu listesi:** `nlu.model_sunucu` komutuyla (iki `--lora` ve `--lora-init-without-apply`) açılan sunucuda
+  `/lora-adapters` iki adaptör bildiriyor: id 0 `adaptor_500_en_iyi.gguf` (L250), id 1 `adaptor_Y_son.gguf` (Y).
+- **Canlı ayrışma denemesi:** aynı istem, sıcaklık 0, `cache_prompt: false`. T (0,0), L250 (1,0), Y (0,1) ve
+  ikisi birden (1,1) dört farklı cevap verdi; L250 ve Y tekrarında cevap aynıydı. Yalnız son adaptör yüklü olsaydı
+  bu ayarların bazıları aynı cevabı verirdi. Yan bulgular: `"lora"` alanı olmayan istek (1,1) ile aynı cevabı
+  veriyor (bilinen durum, "Dondurma-3"te çözüldü). Var olmayan id (2) hata vermiyor, istek temel modelle (T)
+  cevaplanıyor.
+- **Tek adaptörlü sunucuyla karşılaştırma (2026-12-11, `taze_testler/sonuclar/2026-12-11_gecikme.md`):** birleşik
+  sunucunun ham cevapları, tek `--lora` ile açılan oturum sunucularının (`eval/egitim/oturum_olcum.sh`) kayıtlarıyla
+  L250'de 113/116, Y'de 114/116 aynı. "L250" isteklerine Y uygulanmış olsaydı bu oran elde edilemezdi (yalnız
+  L250'nin doğru bildiği 13, yalnız Y'nin doğru bildiği 14 komut var).
+- **Sürüm değişmedi:** `llama-server --version` build 13043 (commit 6606b17dd); `~/yerel_modeller/llama.cpp/`
+  altında 2026-12-07'den sonra değişen dosya yok. taze_tur4 (%77,5) ve kilitli küme bu sürümle ölçüldü.
+- **Ölçüm koruması:** `eval/egitim/taze4_olcum.py` ve `kilitli_olcum.py` başlamadan önce `/lora-adapters` listesinin
+  tam olarak `[adaptor_500_en_iyi.gguf, adaptor_Y_son.gguf]` olduğunu denetliyor, değilse ölçüm başlamıyor
+  (`adaptor_denetimi`). Bu ölçümler yapıldığına göre iki adaptör de yüklüydü.
+
+Sonuç: geçmiş ölçümler (taze_tur4, kilitli küme) bu uyarıdan etkilenmedi. Risk yalnız llama.cpp güncellenirse
+var: ileriki bir sürüm uyarıda yazdığı gibi yalnız son `--lora` değerini (Y) yükleyebilir. Bu yüzden sürüm
+sabit kalır. `eval/taze5_olcum.py` de aynı adaptör denetimini yapacak (docs/YOL_HARITASI_BITIRME.md, "Bekleyen
+altyapı", G).

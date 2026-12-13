@@ -42,6 +42,7 @@ Hazırlık notu; kod henüz yazılmadı.
 - **(D) Üç katmanlı puanlama.** Grafik türü kuralı; grafik verisi = tablo; bağımsız pandas başvuru hesabı.
 - **(E) Sayfa dili.** `st.App` ara katmanıyla sunulan sayfaya `lang="tr"` ve `notranslate` (Chrome çeviri önerisi; JS ile sonradan eklemek yetmiyor); teslimden sonra.
 - **(F) Embedding ablasyonu (K / K+Bilge).** Bilge sütun eşleştiriciye isteğe bağlı anlam modeli olarak girer (τ 0,75, kök, `sts`, CPU float32); ölçüm betiğine iki satırı aynı komutlarda koşturan anahtar. Ölçütler (uçtan uca ≤2 soruyla doğru, T çağrılma oranı, komut başına süre) ölçümden önce yazıldı: `eval/EMBEDDING_DENEYI_KARARLAR.md`, "taze_tur5 embedding ablasyonu". Karar kuralı yazıldı: DONDURMA.md, "Dondurma-5 ön kaydı: anlam modeli" (ana sistem K; K+Bilge üç şartla).
+- **(G) `eval/taze5_olcum.py` adaptör denetimi.** `taze4_olcum.py`'deki `adaptor_denetimi` gibi, ölçüm başlamadan önce `/lora-adapters` listesinin adları ve sırası tam olarak `[adaptor_500_en_iyi.gguf, adaptor_Y_son.gguf]` (id 0 L250, id 1 Y) olmalı; değilse ölçüm başlamaz ("ÖLÇÜM BAŞLAMADI"). Gerekçe: DONDURMA.md, "Sonradan eklenen not: llama.cpp sürümü ve `--lora` uyarısı" (2026-12-13).
 
 ## Rapor yazım kuralları
 
