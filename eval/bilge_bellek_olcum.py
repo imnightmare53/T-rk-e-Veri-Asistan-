@@ -164,7 +164,7 @@ def main() -> int:
         rapor.append(s)
 
     yaz("## Ortam")
-    for satir in to.uyari_satirlari(to.acik_uygulamalar()):
+    for satir in to.ortam()["satirlar"]:
         yaz(satir)
     yaz(f"sistem başlangıçta: {bs.sistem_bellegi()}")
 

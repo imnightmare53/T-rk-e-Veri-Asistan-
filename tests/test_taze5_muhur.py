@@ -6,7 +6,6 @@ import re
 
 import pytest
 
-from eval.bilge_gidis_donus import esik_onerisi
 from eval.taze5_muhur import DenemeDefteri, DenemeSiniri, MuhurluOlcum, OlcumGecersiz, olc
 from nlu.bilge_istemci import BilgeHatasi
 
@@ -131,8 +130,3 @@ def test_bitmemis_deneme_de_sayilir(ortam):
     _olc(ortam, {"K": _satir(), "K+Bilge": _satir()}, Puanlayici())
     assert "Deneme 2: bitti" in ortam["dondurma"].read_text(encoding="utf-8")
 
-
-def test_esik_formulu():
-    e = esik_onerisi({"tepe_calisma_kumesi": 7000, "tepe_ozel": 6000}, {"calisma_kumesi": 1200, "ozel": 1500},
-                     {"calisma_kumesi": 400, "ozel": 450})
-    assert e == {"E1_fiziksel_gb": 10.5, "E1_sanal_gb": 12.0, "E2_fiziksel_gb": 2.0, "E3_isinma_ms": 300.0}

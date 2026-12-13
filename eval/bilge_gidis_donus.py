@@ -1,9 +1,10 @@
 """Bilge sunucusunun ilk gidiş-dönüş doğrulaması ve açılış ölçümleri (dondurma-5'ten önce, bir kez).
 
-Önkoşul (DONDURMA.md, "Dondurma-5: ölçüm günü prosedürü" ile aynı koşul): Gemma sunucusu açık
-(python -m nlu.model_sunucu), ardından Bilge sunucusu açık (eval\\egitim\\bilge_sunucu.bat). Ortam ölçüm günüyle
-aynı: yeniden başlatılmış, prosedürün 2-4. adımlarındaki uygulamalar kapalı. Betik başlangıçta bunlardan açık olanı
-uyarır (eval/temiz_ortam.py; uyarı adımları kaldırmaz, rapora yazılır). Sonra proje ortamında:
+Önkoşul (DONDURMA.md, "Dondurma-5: ölçüm günü prosedürü" ile aynı koşul): yeniden başlatılmış, prosedürün 2-4.
+adımlarındaki uygulamalar kapalı; sunucular açılmadan `python -m eval.bellek_kapilari --e5` (E5 kaydı); Gemma
+sunucusu açık (python -m nlu.model_sunucu), ardından Bilge sunucusu açık (eval\\egitim\\bilge_sunucu.bat). Betik
+başlangıçta kapatılması gereken uygulamalardan açık olanı uyarır (eval/temiz_ortam.py; uyarı adımları kaldırmaz,
+rapora yazılır) ve E5 kaydını okur (aynı açılış, en çok 30 dk önce). Sonra proje ortamında:
 
     .venv\\Scripts\\python -m eval.bilge_gidis_donus
 
@@ -12,9 +13,10 @@ verisi kullanılır (deneyin sınama metinleri ve 8 tablosu); taze dosya okunmaz
 
 Adımlar (hepsi geçmeli; biri kalırsa çıkış kodu 1):
   1. Kimlik: /saglik = ön kayıt (sürümler, SHA-256, aygıt, dtype, istem, toplu, boyut, iş parçacığı).
+  0. Ortam: açık uygulamalar, Edge WebView bilgisi, E5 kaydı (boş sanal >= 17,5 GB, sunucular açılmadan).
   2. Açılış ölçümleri: Bilge (SHA ve yükleme süresi, bellek), Gemma (llama-server sürecinin belleği), bu süreç,
-     sistemin boş belleği. Eşik önerileri ön kayıttaki formülle hesaplanır (DONDURMA.md).
-  3. Isınma kapısı: 5 ısınma + 20 tek ifade (HTTP dahil); ortanca <= 300 ms.
+     sistemin boş belleği. E4 (Bilge çalışma kümesi >= 5500 MB) ve E6 (boş sanal >= 2 GB) (eval/bellek_kapilari.py).
+  3. Isınma kapısı (E3): 5 ısınma + 20 tek ifade (HTTP dahil); ortanca <= 300 ms.
   4. Kart örneği: deneydeki gibi çiftler halinde; 4 hanede 0,8556 ve 0,2099; kart değerlerine uzaklık <= 0,02.
   5. Vektörler, DENEY gruplaması (346 metin, tek istek, sıralı liste): bilge_sinama_cpu_float32.npz ile en büyük
      mutlak fark <= 1e-5. Bu isteğin zaman sınırı max(300 sn, ölçüm formülü) (çağrıya özel; 346 metinde 346 sn;
@@ -23,7 +25,8 @@ Adımlar (hepsi geçmeli; biri kalırsa çıkış kodu 1):
      (tablo başına sütunlar tek istekte, her ifade tek başına). İkisinde de ilk tahminler deneydeki CPU float32
      tahminleriyle 116/116 aynı.
   7. Kararlılık: aynı ifade iki kez, bit düzeyinde aynı vektör.
-  8. Bitiş denetimi: sunucunun saydığı istek = istemcinin gönderdiği; pid aynı; gönderilemeyen cevap 0.
+  8. Son kontroller: E3-son (3. adımın aynı 20 ifadesi, ortanca <= 300 ms); bitiş denetimi (sunucunun saydığı
+     istek = istemcinin gönderdiği; pid aynı; gönderilemeyen cevap 0); E4-son (Bilge çalışma kümesi >= 5500 MB).
 """
 from __future__ import annotations
 
@@ -44,19 +47,19 @@ import numpy as np
 from nlu.bilge_istemci import (SUNUCU, BilgeHatasi, BilgeIstemcisi, BilgeModu, GrupluBilgeModeli,
                                 beklenen_kimlik, kimlik_farklari)
 from nlu.bilge_sunucu import sistem_bellegi, surec_bellegi
-from eval.temiz_ortam import acik_uygulamalar, uyari_satirlari
+from eval import bellek_kapilari as kapi
+from eval.temiz_ortam import ortam
 
 KOK = Path(__file__).resolve().parents[1]
 ONBELLEK = KOK / "models" / "embedding"
 ESIK_TAU, KOK_BICIM = 0.75, True
 ISINMA, OLCULEN = 5, 20
-ISINMA_SINIRI_MS = 300.0
+ISINMA_SINIRI_MS = kapi.E3_MS
 KART = (("Yarınki toplantı iptal edildi.", "Yarın planlanan görüşme yapılmayacak.", 0.8548, 0.8556),
         ("Yarınki toplantı iptal edildi.", "Borsa endeksi yüzde iki yükseldi.", 0.2082, 0.2099))
 VEKTOR_TOLERANS = 1e-5
 DENEY_GRUPLAMASI_SINIR_SN = 300.0    # 5. adımın alt sınırı: max(bu, ölçüm formülü); deneyde 48,39 sn
 DENEY_GRUPLAMASI_SN = 48.39          # models/embedding/bilge_sinama_cpu_float32.json
-FIZIKSEL_PAY_MB, SANAL_PAY_MB, YUKLU_BOS_MB = 2048, 4096, 2048
 
 
 def _duz(m: str) -> str:
@@ -86,19 +89,15 @@ def gemma_pid() -> int | None:
     return int(satirlar[0][1]) if len(satirlar) == 1 else None
 
 
-def _yukari_05gb(mb: float) -> float:
-    return math.ceil(mb / 512) * 0.5
-
-
-def esik_onerisi(bilge_tepe: dict, gemma: dict, surec: dict) -> dict[str, float]:
-    """Ön kayıttaki formül (DONDURMA.md, dondurma-5 eşikleri)."""
-    return {
-        "E1_fiziksel_gb": _yukari_05gb(bilge_tepe["tepe_calisma_kumesi"] + gemma["calisma_kumesi"]
-                                       + surec["calisma_kumesi"] + FIZIKSEL_PAY_MB),
-        "E1_sanal_gb": _yukari_05gb(bilge_tepe["tepe_ozel"] + gemma["ozel"] + surec["ozel"] + SANAL_PAY_MB),
-        "E2_fiziksel_gb": YUKLU_BOS_MB / 1024,
-        "E3_isinma_ms": ISINMA_SINIRI_MS,
-    }
+def isinma(istemci, ifadeler: list[str], etiket: str, on_isinma: int) -> list[float]:
+    """Tek ifadeler (HTTP dahil); ilk on_isinma tanesi sayılmaz. Süreler ms."""
+    sureler = []
+    for i, m in enumerate(ifadeler):
+        t0 = time.perf_counter()
+        istemci.ifade_kodla(m, kimlik=f"{etiket}:{i}")
+        if i >= on_isinma:
+            sureler.append(1000 * (time.perf_counter() - t0))
+    return sureler
 
 
 def tahminler(model, ornekler, veriler, etkin=False) -> list[dict]:
@@ -124,7 +123,11 @@ def main(argv: list[str] | None = None) -> int:
         rapor.append(s)
 
     yaz("## 0. Ortam")
-    for satir in uyari_satirlari(acik_uygulamalar()):
+    for satir in ortam()["satirlar"]:
+        yaz(satir)
+    e5_kayit, e5_neden = kapi.e5_oku()
+    gecti["0 E5"], e5_satirlar = kapi.e5_rapor_satirlari(e5_kayit, e5_neden)
+    for satir in e5_satirlar:
         yaz(satir)
     yaz()
 
@@ -158,26 +161,23 @@ def main(argv: list[str] | None = None) -> int:
         yaz(f"- bu süreç (8 tablo yüklü): {surec}")
         yaz(f"- sistem (iki sunucu yüklü): {sistem}")
         gecti["2 Gemma açık"] = gemma is not None
+        yaz(f"- sunucu açılış bekleme sınırı: {max(120, math.ceil(3 * (s['sha_sn'] + s['yukleme_sn'])))} sn")
         if gemma and surec and bilge_simdi:
-            tepe = {"tepe_calisma_kumesi": bilge_simdi["tepe_calisma_kumesi"], "tepe_ozel": bilge_simdi["tepe_ozel"]}
-            esik = esik_onerisi(tepe, gemma, surec)
-            yaz(f"- eşik önerisi (ön kayıttaki formül): {esik}")
-            yaz(f"- sunucu açılış bekleme sınırı: {max(120, math.ceil(3 * (s['sha_sn'] + s['yukleme_sn'])))} sn")
-            gecti["2 E2 (boş fiziksel ≥ 2 GB)"] = sistem["fiziksel_bos"] >= YUKLU_BOS_MB
+            yaz(f"- E5 formülü bu sayılarla (bilgi; eşik sabit {kapi.E5_GB} GB): "
+                f"{kapi.e5_formulu(bilge_simdi['tepe_ozel'], gemma['ozel'], surec['ozel'])} GB")
+        for k in (kapi.e4((bilge_simdi or {}).get("calisma_kumesi"), "ilk komuttan önce"), kapi.e6(sistem)):
+            yaz(f"- {k['satir']}")
+            gecti[f"2 {k['ad']}"] = k["gecti"]
 
         # 3. Isınma
         ayar = json.loads((ONBELLEK / "metinler_ayar.json").read_text(encoding="utf-8"))["ifadeler"]["yuzey"]
-        sureler, sunucu_ms = [], []
-        for i, m in enumerate(ayar[:ISINMA + OLCULEN]):
-            t0 = time.perf_counter()
-            istemci.ifade_kodla(m, kimlik=f"isinma:{i}")
-            if i >= ISINMA:
-                sureler.append(1000 * (time.perf_counter() - t0))
-        ortanca = statistics.median(sureler)
-        gecti["3 ısınma ≤ 300 ms"] = ortanca <= ISINMA_SINIRI_MS
+        sureler = isinma(istemci, ayar[:ISINMA + OLCULEN], "isinma", ISINMA)
+        e3 = kapi.e3(statistics.median(sureler))
+        gecti["3 E3"] = e3["gecti"]
         yaz("\n## 3. Isınma")
-        yaz(f"{OLCULEN} tek ifade (HTTP dahil): ortanca {ortanca:.1f} ms, en çok {max(sureler):.1f} ms "
-            f"(deneyde HTTP'siz 244,5 ms)")
+        yaz(f"{OLCULEN} tek ifade (HTTP dahil): ortanca {statistics.median(sureler):.1f} ms, en çok "
+            f"{max(sureler):.1f} ms (deneyde HTTP'siz 244,5 ms)")
+        yaz(e3["satir"])
 
         # 4. Kart örneği (deneydeki gibi çiftler)
         yaz("\n## 4. Kart örneği")
@@ -227,11 +227,20 @@ def main(argv: list[str] | None = None) -> int:
         yaz("\n## 7. Kararlılık")
         yaz(f"aynı ifade iki kez: {'bit düzeyinde aynı' if gecti['7 kararlılık'] else 'FARKLI'}")
 
-        # 8. Bitiş
+        # 8. Son kontroller: E3-son (aynı 20 ifade, ön ısınma yok), bitiş denetimi, E4-son
+        yaz("\n## 8. Son kontroller")
+        son_sureler = isinma(istemci, ayar[ISINMA:ISINMA + OLCULEN], "isinma_son", 0)
+        e3_son = kapi.e3(statistics.median(son_sureler), "E3-son", "ölçüm sonunda")
+        gecti["8 E3-son"] = e3_son["gecti"]
+        yaz(f"{OLCULEN} tek ifade (HTTP dahil): ortanca {statistics.median(son_sureler):.1f} ms, en çok "
+            f"{max(son_sureler):.1f} ms")
+        yaz(e3_son["satir"])
         son = istemci.bitis_denetimi()
         gecti["8 bitiş denetimi"] = son is not None
-        yaz("\n## 8. Bitiş denetimi")
-        yaz(f"{son}")
+        yaz(f"bitiş denetimi: {son}")
+        e4_son = kapi.e4(((son or {}).get("bellek_mb") or {}).get("calisma_kumesi"), "ölçüm sonunda")
+        gecti["8 E4-son"] = e4_son["gecti"]
+        yaz(e4_son["satir"])
     except BilgeHatasi as e:
         yaz(f"\nDURDU: BilgeHatasi: {e}")
         gecti["sunucu hatasız"] = False

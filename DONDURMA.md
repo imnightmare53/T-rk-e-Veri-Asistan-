@@ -1336,6 +1336,10 @@ başlatılmıştı, ama açılış uygulamaları açıktı (iki sunucu dışınd
 **Bellek eşikleri (ek 2): formül şimdi yazıldı, sayılar YALNIZ gidiş-dönüş betiğinin açılış ölçümlerinden
 hesaplanır** ve taze_tur5'ten tek komut çalışmadan, dondurma-5 etiketinden önce buraya yazılır:
 
+> **Değişti (2026-12-13, 2. gidiş-dönüşten sonra):** E1 ve E2 kaldırıldı (E1'in sanal yarısı E5 olarak aynen
+> kaldı), yerine E4–E6 ve E3-son geldi; gerekçe ve sayılar: "Dondurma-5: bellek kapıları yeniden tasarlandı"
+> (dosyanın sonu). Aşağıdaki liste ön kayıt geçmişi olarak değiştirilmeden duruyor.
+
 - **E1** (sunucular başlamadan, her şey kapalıyken): boş fiziksel bellek ≥ Bilge tepe çalışma kümesi + Gemma çalışma
   kümesi + ölçüm süreci çalışma kümesi + 2 GB; boş sanal bellek (commit) ≥ Bilge tepe özel + Gemma özel + ölçüm
   süreci özel + 4 GB; ikisi de yarım GB'ye yukarı yuvarlanır (`eval.bilge_gidis_donus.esik_onerisi`).
@@ -1375,8 +1379,9 @@ deneme de sayılır.
    - **Teams** (ms-teams)
    - **OneDrive** (OneDrive, OneDrive.Sync.Service; adım 4)
    - **Ollama** (ollama, ollama app; adım 3)
-   - **Edge** (msedge) ve **Edge WebView** (msedgewebview2: Teams, Copilot, MSI Center ve Widgets açar; onlar
-     kapanınca çoğu kapanır)
+   - **Edge** (msedge). **Edge WebView** (msedgewebview2) 2026-12-13'ten beri bu listede değil: kaçınılmaz sistem
+     bileşeni (temiz açılışta Windows SearchHost açıyor); betikler yalnız süreç sayısını ve çalışma kümesini bilgi
+     satırı olarak rapora yazar.
    - **Copilot** (copilotapp, copilotapphost)
    - **Chrome** (chrome; arka planda çalışmayı sürdürüyorsa tepsiden çık)
    - **MySQL** (mysqld; Windows hizmeti `MySQL80`: yönetici terminalinde `net stop MySQL80`, ölçümden sonra
@@ -1386,17 +1391,23 @@ deneme de sayılır.
    Gidiş-dönüş betiği başlangıçta bunlardan açık olanı yazar (ölçüm betiği de aynı denetimi yapacak).
 3. **Ollama'yı kapat** (tepsi simgesi > Quit); `tasklist | findstr /i ollama` boş olmalı.
 4. **OneDrive'ı kapat** (tepsi simgesi > Ayarlar ve yardım > OneDrive'ı kapat; eşitlemeyi duraklatmak yetmez).
-5. **Betik, her şey kapalıyken:** taze dosyaların ve kimliğin SHA-256'ları; `beklenen_dogrula` hatasız; Ollama ve
-   başka model süreci yok; **E1** (boş fiziksel ve sanal bellek). Tutmazsa: önce 2–4 yeniden; yine tutmazsa sayfa
-   dosyası büyütülebilir (yalnız çökmeye karşı güvenlik ağı; E3 yine geçerli). Hassasiyet düşürülmez, Bilge ekran
-   kartına alınmaz, Gemma'nın ayarı değişmez.
+5. **Sunucular açılmadan, her şey kapalıyken:** `.venv\Scripts\python -m eval.bellek_kapilari --e5` (2026-12-13'te
+   E1'in yerine geldi): ortam denetimi (açık uygulamalar uyarısı + Edge WebView bilgi satırı), Gemma (llama-server)
+   ve Bilge (8081) kapalı mı, **E5** (boş sanal bellek ≥ 17,5 GB); sonuç `eval/results/e5_son.json`'a yazılır.
+   Gidiş-dönüş ve ölçüm betiği bu kaydı okur: aynı açılışa ait ve en çok 30 dk önce alınmış olmalı, yoksa E5 KALDI.
+   Ölçüm betiği ayrıca: taze dosyaların ve kimliğin SHA-256'ları; `beklenen_dogrula` hatasız; Ollama ve başka model
+   süreci yok. Tutmazsa: önce 2–4 yeniden; yine tutmazsa sayfa dosyası büyütülebilir (yalnız çökmeye karşı güvenlik
+   ağı; E3 yine geçerli). Hassasiyet düşürülmez, Bilge ekran kartına alınmaz, Gemma'nın ayarı değişmez.
 6. **Gemma sunucusu** (`python -m nlu.model_sunucu`, dondurma ayarıyla); betik hazır olmasını bekler. Bilge sunucusu
    kapalı olmalı (8081 portu kapalı; betik denetler).
 7. **K satırı.**
 8. **Bilge sunucusu** (`eval\egitim\bilge_sunucu.bat`); betik açılış bekleme sınırı içinde hazır olmasını bekler;
-   kimlik karşılaştırması; ısınma (**E3**); **E2**.
+   kimlik karşılaştırması; **E4** (Bilge çalışma kümesi ≥ 5500 MB); **E6** (boş sanal ≥ 2 GB); ısınma (**E3**).
+   (2026-12-13'te E2'nin yerine E4 ve E6 geldi.)
 9. **K+Bilge satırı** (`zorunlu` mod).
-10. **Bitiş denetimi** (Bilge sayaçları ve pid); ardından mühür açılır, puanlama ve rapor; deneme kaydı.
+10. **Son kontroller:** **E3-son** (3. adımın aynı 20 ifadesi, ortanca ≤ 300 ms); bitiş denetimi (Bilge sayaçları,
+    pid, gönderilemeyen cevap 0); **E4-son** (Bilge çalışma kümesi ≥ 5500 MB). Biri kalırsa ölçüm GEÇERSİZ (deneme
+    hakkından sayılır). Ardından mühür açılır, puanlama ve rapor; deneme kaydı.
 11. Sunucuları kapat; OneDrive'ı yeniden aç, `net start MySQL80`.
 
 Gemma'nın ısınması ve iki satırın içindeki komut sırası "ısınma ve sıra kararı"na bağlı (açık); karar buraya
@@ -1432,3 +1443,85 @@ Sonuç: geçmiş ölçümler (taze_tur4, kilitli küme) bu uyarıdan etkilenmedi
 var: ileriki bir sürüm uyarıda yazdığı gibi yalnız son `--lora` değerini (Y) yükleyebilir. Bu yüzden sürüm
 sabit kalır. `eval/taze5_olcum.py` de aynı adaptör denetimini yapacak (docs/YOL_HARITASI_BITIRME.md, "Bekleyen
 altyapı", G).
+
+## Dondurma-5: bellek kapıları yeniden tasarlandı (2026-12-13, 2. gidiş-dönüşten sonra; taze_tur5 ölçülmeden ÖNCE)
+
+**Bu değişiklik taze_tur5'e bakılmadan yapıldı.** Dayandığı üç çalıştırmanın hepsi yalnız geliştirme verisini
+kullandı (deneyin 346 sınama metni, 116 sınama örneği, 8 geliştirme tablosu); taze_tur5 kilidi açılmadı, taze
+dosyalardan tek komut çalıştırılmadı. Kullanıcı kararı (2026-12-13).
+
+**Kanıt (raporların kopyası):** `docs/deneyler/dondurma5_on_kayit/` (`.gitattributes`: `* -text`, baytlar
+değişmez). Kopyalar `eval/results/`'taki kaynaklarla SHA-256'da aynı (2026-12-13'te karşılaştırıldı):
+
+| Dosya | SHA-256 |
+|---|---|
+| `2026-12-13_bilge_gidis_donus.md` (1. gidiş-dönüş, 20:13; ortam temiz değildi) | `0c889e0d6bd8d51684452068aaf646877ccbb1e8e2083a95bbeb986928d76230` |
+| `2026-12-13_bilge_gidis_donus_2.md` (2. gidiş-dönüş, 21:05) | `a992a9342640e3b206f568df078862b13a3f134547d3b0e20e6e4377ca762653` |
+| `2026-12-13_bilge_bellek.md` (bellek / bf16 ölçümü, 21:02) | `f3668faa3d789ae897994c7522e7132b241611ce514f61e9c9695ace4692d0d8` |
+| `2026-12-13_bilge_bellek.json` (aynı ölçümün ham sayıları) | `26efd8a7b071819f279d66210b2801b9c8f3bb9ce80f963e9bd6f5ecc92088ea` |
+
+**Eski koşullar** ("zaman sınırı ve gönderilemeyen cevaplar" bölümü): **E1**, sunucular başlamadan boş fiziksel
+bellek ≥ Bilge tepe çalışma kümesi + Gemma çalışma kümesi + ölçüm süreci çalışma kümesi + 2 GB (2. gidiş-dönüşün
+sayılarıyla 11,5 GB) ve boş sanal bellek ≥ Bilge tepe özel + Gemma özel + ölçüm süreci özel + 4 GB (17,5 GB);
+**E2**, iki sunucu yüklüyken boş fiziksel bellek ≥ 2 GB.
+
+**Neden ulaşılamaz (bu makine: 16 GB fiziksel, 16085 MB):**
+
+- **E1 fiziksel (11,5 GB):** temiz açılışta (bellek ölçümü, yalnız Edge WebView açıkken) boş fiziksel bellek 8930 MB
+  (8,7 GB). 16 GB'lık makinede açılıştan sonra bu kadar boş fiziksel bellek kalmıyor.
+- **E2 (2 GB boş fiziksel):** 2. gidiş-dönüşte iki sunucu yüklüyken boş fiziksel 550 MB. Üç sürecin çalışma kümesi
+  toplamı (Bilge 5660 + Gemma 3517 + betik 232 = 9409 MB) temiz açılıştaki boş miktarı (8930 MB) zaten aşıyor.
+- Bellek ölçümünün (bf16 sorusu) sonucu: Python'dan erişilebilen bf16 kopyası yok (modele ait olmayan tensörler
+  0,0 MB; modelin tensörleri yalnız float32, 4837,3 MB). Yükleme sonu özel bellek 8726 MB = kütüphaneler 1857 +
+  tensörler 4837 + açıklanamayan 2032 MB; ama çalışma kümesi 5663 MB ≈ tensörler 4837 + kütüphanelerin çalışma
+  kümesi 759. Yani açıklanamayan ~2 GB yalnız taahhütte (commit), fiziksel bellekte değil: sanal bellekten pay
+  alıyor, fiziksel belleği doldurmuyor. Bu yüzden E1/E2'nin fiziksel ölçütü modelin gerçek ihtiyacını iki kez
+  fazla sayıyordu (açıklanamayan 2 GB + "boş kalsın" payı).
+- Buna rağmen 2. gidiş-dönüş bu koşullarda bütün doğruluk ve hız adımlarını geçti: vektörler 346/346 bit düzeyinde
+  aynı, tahminler 116/116 (iki gruplamada), ısınma ortancası 184,4 ms, 346 metin 51,2 sn (deneyde 48,39), bitiş
+  denetimi temiz. Raporundaki tek KALDI eski E2'ydi.
+
+**Yeni koşullar ve neyi önledikleri** (`eval/bellek_kapilari.py`; ayrı soruları ayrı ölçüyorlar: "model fiziksel
+bellekte mi?" çalışma kümesi, "ayırma başarısız olup çöker mi?" boş sanal bellek, "yavaşladı mı?" gecikme):
+
+- **E4: Bilge çalışma kümesi ≥ 5500 MB**, K+Bilge'nin ilk komutundan önce ve ölçüm sonunda (bitiş denetiminin
+  bildirdiği bellekten). Önlediği: Windows'un Bilge'nin sayfalarını diske atması (1. gidiş-dönüşte çalışma kümesi
+  943 MB'a kırpılmıştı; yükleme 59,6 sn, temiz ortamda 12,3 sn). Eşik: model tensörleri 1.268.058.112 × 4 bayt =
+  4837 MB (ölçümden değil kimlikten; tensör sayımı da 4837,3) + sentence-transformers içe aktarıldıktan sonraki
+  kütüphane çalışma kümesi 759 MB (bellek ölçümü) = 5596 MB, 5500'e aşağı yuvarlandı. Yalnız tensörleri (4837)
+  eşik almak yetmezdi: çalışma kümesi kütüphaneleri de içerdiği için modelin ~700 MB'ı diske atılmışken bile o
+  eşik geçilirdi. 5500, kütüphaneler tam yerindeyken modelden en çok ~100 MB'ın dışarıda olmasına izin verir.
+- **E5: boş sanal bellek ≥ 17,5 GB, sunucular başlamadan önce** (`python -m eval.bellek_kapilari --e5`; prosedür
+  adım 5). Eski E1'in sanal yarısı, formül aynen: 2. gidiş-dönüşün açılış ölçümleriyle Bilge tepe özel 8842 + Gemma
+  özel 4356 + betik özel 570 + 4096 = 17864 MB, yarım GB'ye yukarı → 17,5 GB. Önlediği: sunucular yüklenirken ya da
+  ölçüm sırasında bellek ayrılamayıp bir sürecin çökmesi (açıklanamayan 2 GB dahil bütün taahhüdün sığması).
+- **E6: boş sanal bellek ≥ 2 GB, iki sunucu yüklü, K+Bilge'nin ilk komutundan önce.** Önlediği: adım 5'ten sonra
+  açılan bir şeyin payı yemesi ve ölçüm sırasında büyüyen belleğin sığmaması. 2. gidiş-dönüşte yüklemeden bitişe
+  büyüme ~290 MB (Bilge tepe özel +128, Gemma +27, betik +136); 2 GB bunun ~7 katı.
+- **E3: 20 tek ifadenin ortancası ≤ 300 ms**, ilk komuttan önce (aynen). **E3-son:** aynı 20 ifade ölçüm sonunda,
+  bitiş denetiminden önce; geçmezse ölçüm GEÇERSİZ (deneme hakkından sayılır). Önlediği: bellek baskısının
+  ölçüm sırasında getirdiği yavaşlama (E4 sayfaların yerinde olduğunu, E3-son gerçekten hızlı çalışıldığını
+  gösterir).
+
+Sanal sınır sabit değil: sayfa dosyası kendiliğinden büyüyebiliyor (1. çalıştırmada 30566 MB, 2.'de 28417 MB).
+Koşullar o andaki boş miktara bakar.
+
+**Bugünkü raporlarda:**
+
+| Koşul | 2. gidiş-dönüş | bellek ölçümü (bf16) | 1. gidiş-dönüş (temiz değildi) |
+|---|---|---|---|
+| E4, ilk komuttan önce (≥ 5500) | 5660 GEÇER | 5663 GEÇER (yükleme sonu) | 943 KALIR |
+| E4, sonda (≥ 5500) | 5792 GEÇER (bitiş denetimi) | 5814 GEÇER (346 metinden sonra) | (5. adımda durdu) |
+| E5 (≥ 17,5 GB = 17920 MB) | ölçülmedi (sunucular betikten önce açıktı); tahmin 7990 + 8753 + 4356 + 570 ≈ 21669 MB GEÇER | 21119 MB GEÇER (başlangıç) | tahmin 1041 + 8726 + 4356 + 574 ≈ 14697 MB KALIR |
+| E6 (≥ 2 GB = 2048 MB) | 7990 GEÇER | (Gemma kapalıydı; uygulanmaz) | 1041 KALIR |
+| E3 (≤ 300 ms) | 184,4 GEÇER | (ölçmüyor) | 208,4 GEÇER |
+| E3-son (≤ 300 ms) | ölçülmedi | (ölçmüyor) | (durdu) |
+
+Yeni koşullar temiz olmayan 1. çalıştırmayı reddediyor, 2. çalıştırmayı ve bellek ölçümünü geçiriyor (eski E2
+tersini yapıyordu: 1.'yi 2532 MB ile geçirmiş, 2.'yi reddetmişti). E3-son ve doğrudan ölçülmüş E5, gidiş-dönüşün
+3. çalıştırmasıyla gösterilecek (temiz ortam; rapor ayrı commit'le bu klasöre eklenir).
+
+**Değişen kod:** `eval/bellek_kapilari.py` (eşikler, `--e5` komutu, kaydın okunması: aynı açılış, en çok 30 dk),
+`eval/bilge_gidis_donus.py` (0. Ortam'da E5 kaydı; 2. adımda E4 ve E6; 8. adımda E3-son ve E4-son; eski
+`esik_onerisi` kaldırıldı), `eval/temiz_ortam.py` (Edge WebView uyarı listesinden bilgi satırına geçti: süreç sayısı
+ve çalışma kümesi toplamı). Ölçüm betiği (`eval/taze5_olcum.py`, yazılmadı) aynı modülü kullanacak.

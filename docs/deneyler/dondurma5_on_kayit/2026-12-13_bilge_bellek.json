@@ -1,0 +1,216 @@
+{
+ "tarih": "2026-12-13 21:02",
+ "asamalar": [
+  {
+   "asama": "başlangıç",
+   "surec_mb": {
+    "calisma_kumesi": 25,
+    "tepe_calisma_kumesi": 25,
+    "ozel": 16,
+    "tepe_ozel": 16
+   },
+   "sistem_mb": {
+    "fiziksel_toplam": 16085,
+    "fiziksel_bos": 8930,
+    "sanal_sinir": 28417,
+    "sanal_bos": 21119
+   }
+  },
+  {
+   "asama": "torch içe aktarıldı",
+   "surec_mb": {
+    "calisma_kumesi": 488,
+    "tepe_calisma_kumesi": 488,
+    "ozel": 1221,
+    "tepe_ozel": 1221
+   },
+   "sistem_mb": {
+    "fiziksel_toplam": 16085,
+    "fiziksel_bos": 8413,
+    "sanal_sinir": 28417,
+    "sanal_bos": 19911
+   },
+   "sn": 2.4
+  },
+  {
+   "asama": "sentence-transformers içe aktarıldı",
+   "surec_mb": {
+    "calisma_kumesi": 759,
+    "tepe_calisma_kumesi": 759,
+    "ozel": 1857,
+    "tepe_ozel": 1857
+   },
+   "sistem_mb": {
+    "fiziksel_toplam": 16085,
+    "fiziksel_bos": 8725,
+    "sanal_sinir": 28417,
+    "sanal_bos": 19908
+   },
+   "sn": 30.7
+  },
+  {
+   "asama": "model yüklendi",
+   "surec_mb": {
+    "calisma_kumesi": 5663,
+    "tepe_calisma_kumesi": 5738,
+    "ozel": 8726,
+    "tepe_ozel": 8810
+   },
+   "sistem_mb": {
+    "fiziksel_toplam": 16085,
+    "fiziksel_bos": 4154,
+    "sanal_sinir": 28417,
+    "sanal_bos": 13268
+   },
+   "sn": 4.3
+  },
+  {
+   "asama": "gc sonrası",
+   "surec_mb": {
+    "calisma_kumesi": 5663,
+    "tepe_calisma_kumesi": 5738,
+    "ozel": 8726,
+    "tepe_ozel": 8810
+   },
+   "sistem_mb": {
+    "fiziksel_toplam": 16085,
+    "fiziksel_bos": 4172,
+    "sanal_sinir": 28417,
+    "sanal_bos": 13266
+   }
+  },
+  {
+   "asama": "tensör sayımından sonra",
+   "surec_mb": {
+    "calisma_kumesi": 5666,
+    "tepe_calisma_kumesi": 5738,
+    "ozel": 8726,
+    "tepe_ozel": 8810
+   },
+   "sistem_mb": {
+    "fiziksel_toplam": 16085,
+    "fiziksel_bos": 4233,
+    "sanal_sinir": 28417,
+    "sanal_bos": 13278
+   }
+  },
+  {
+   "asama": "kart çifti kodlandı",
+   "surec_mb": {
+    "calisma_kumesi": 5692,
+    "tepe_calisma_kumesi": 5738,
+    "ozel": 8717,
+    "tepe_ozel": 8810
+   },
+   "sistem_mb": {
+    "fiziksel_toplam": 16085,
+    "fiziksel_bos": 4283,
+    "sanal_sinir": 28417,
+    "sanal_bos": 13284
+   },
+   "benzerlik": 0.8556
+  },
+  {
+   "asama": "346 metin kodlandı",
+   "surec_mb": {
+    "calisma_kumesi": 5814,
+    "tepe_calisma_kumesi": 5835,
+    "ozel": 8903,
+    "tepe_ozel": 8941
+   },
+   "sistem_mb": {
+    "fiziksel_toplam": 16085,
+    "fiziksel_bos": 4190,
+    "sanal_sinir": 28417,
+    "sanal_bos": 13110
+   },
+   "sn": 49.99,
+   "en_buyuk_fark": 0.0
+  }
+ ],
+ "bolgeler_yukleme_sonu": {
+  "tur_koruma_mb": {
+   "ozel RW": 8038,
+   "dll R": 3045,
+   "dll RX": 784,
+   "dll WRITECOPY": 501,
+   "dll RW": 158,
+   "eslenmis R": 5,
+   "ozel NOACCESS": 2
+  },
+  "eslenmis_dosyalar_mb": {},
+  "ozel_64mb_ustu": [
+   2016,
+   1824,
+   1132,
+   960,
+   224,
+   96,
+   72,
+   72,
+   72,
+   72,
+   72,
+   72,
+   72
+  ]
+ },
+ "tensorler": {
+  "model_mb": {
+   "torch.float32": 4837.3
+  },
+  "model_depo_sayisi": 147,
+  "model_disi_mb": {
+   "torch.int64": 0.0
+  },
+  "model_disi_depo_sayisi": 2,
+  "model_disi_en_buyuk": [
+   {
+    "dtype": "torch.int64",
+    "mb": 0.0,
+    "sekil": []
+   },
+   {
+    "dtype": "torch.int64",
+    "mb": 0.0,
+    "sekil": []
+   }
+  ]
+ },
+ "bolgeler_son": {
+  "tur_koruma_mb": {
+   "ozel RW": 8213,
+   "dll R": 3060,
+   "dll RX": 832,
+   "dll WRITECOPY": 501,
+   "dll RW": 159,
+   "eslenmis R": 5,
+   "ozel NOACCESS": 2
+  },
+  "eslenmis_dosyalar_mb": {},
+  "ozel_64mb_ustu": [
+   2016,
+   1824,
+   1132,
+   607,
+   288,
+   192,
+   131,
+   96,
+   72,
+   72,
+   72,
+   72,
+   72,
+   72,
+   72
+  ]
+ },
+ "surumler": {
+  "python": "3.14.0",
+  "torch": "2.11.0+cu128",
+  "transformers": "5.27.0",
+  "sentence_transformers": "6.3.0",
+  "numpy": "2.5.5"
+ }
+}
