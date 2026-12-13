@@ -130,3 +130,14 @@ def test_bitmemis_deneme_de_sayilir(ortam):
     _olc(ortam, {"K": _satir(), "K+Bilge": _satir()}, Puanlayici())
     assert "Deneme 2: bitti" in ortam["dondurma"].read_text(encoding="utf-8")
 
+
+
+def test_anlamlandirma_kaydi_ad_ve_sha_icerik_yok(ortam):
+    d = ortam["defter"]
+    assert d.anlamlandirma_kaydi() is None
+    d.anlamlandirma_kaydet(1, {"b.json": "22", "a.json": "11"})
+    d.anlamlandirma_kaydet(2, {"a.json": "11"})
+    assert d.anlamlandirma_kaydi() == {"a.json": "11"}
+    metin = ortam["dondurma"].read_text(encoding="utf-8")
+    assert "- Deneme 1: sütun anlamlandırma dosyaları (2): `a.json` 11, `b.json` 22" in metin
+    assert d.deneme_sayisi() == 0                       # kayıt deneme sayılmaz

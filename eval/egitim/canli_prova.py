@@ -71,12 +71,17 @@ def sor(mesajlar: list[dict], sema: dict, model: str) -> tuple[Cevap, str, float
 
 
 def canli_adaylar(orn, bugun: date, kayit_dosyasi, onceki: dict[int, dict] | None = None,
-                  sunucu_hatasinda_dur: bool = False):
+                  sunucu_hatasinda_dur: bool = False, calistirici=None, her_komut=None, ilerleme: bool = True):
     """Komut başına ({aday: Aday}, süre). onceki: sıra -> kayıt satırı (kaldığı yerden sürdürme): o komutların
     ham cevapları yeniden çözülür, sunucuya sorulmaz, kayda yeniden yazılmaz. sunucu_hatasinda_dur: sunucu
-    hatası aday "okunamadı" sayılmaz, SunucuHatasi atılır."""
+    hatası aday "okunamadı" sayılmaz, SunucuHatasi atılır.
+
+    taze_tur5 (2026-12-13; davranış yukarıdakiyle aynı, yalnız eklendi): kayit_dosyasi None ise diske hiçbir şey
+    yazılmaz (mühür: cevaplar yalnız bellekte); calistirici: hazır planlayıcılar (K+Bilge satırında anlam modeli
+    bağlı); her_komut(sira, (adaylar, süre), hamlar, bitisler): her komuttan sonra çağrılır (sıra 0'dan);
+    ilerleme False ise ekrana komut numarası basılmaz."""
     onceki = onceki or {}
-    c = Olcum(orn, None, bugun).calistirici()
+    c = calistirici if calistirici is not None else Olcum(orn, None, bugun).calistirici()
     for o in orn:
         TABLOLAR.setdefault(o.veri, c.planlayici(o.veri).profil.df)
     DEGERLENDIRICI.tablo_al = TABLOLAR.__getitem__
@@ -111,12 +116,16 @@ def canli_adaylar(orn, bugun: date, kayit_dosyasi, onceki: dict[int, dict] | Non
             sure = eski["sure"]
         else:
             sure = time.perf_counter() - bas
-            kayit_dosyasi.write(json.dumps({"sira": len(sonuc), "hamlar": hamlar, "bitis": bitisler, "sure": sure},
-                                           ensure_ascii=False) + "\n")
-            kayit_dosyasi.flush()
-            os.fsync(kayit_dosyasi.fileno())
+            if kayit_dosyasi is not None:
+                kayit_dosyasi.write(json.dumps({"sira": len(sonuc), "hamlar": hamlar, "bitis": bitisler,
+                                                "sure": sure}, ensure_ascii=False) + "\n")
+                kayit_dosyasi.flush()
+                os.fsync(kayit_dosyasi.fileno())
+        if her_komut is not None:
+            her_komut(len(sonuc), (ad, sure), hamlar, bitisler)
         sonuc.append((ad, sure))
-        print(f"{len(sonuc)}", file=sys.stderr, flush=True)
+        if ilerleme:
+            print(f"{len(sonuc)}", file=sys.stderr, flush=True)
     return sonuc
 
 

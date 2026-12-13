@@ -350,8 +350,12 @@ def _anlam_katmani(eslesmeler: list[Eslesme], tokenler: list[Token], sozluk: Soz
                    anlam: AnlamModeli) -> list[Eslesme]:
     """Kuralların çözemediği ardışık kelimeleri (bilinmeyen ya da yalnız zayıf eşleşmeli) tek ifade olarak
     anlam modeline sorar. Eşik üstü benzerlik varsa o kelimeler için yeni eşleşme kurulur; içindeki zayıf
-    eşleşmelerin kanıtları da korunur ("gaz harcaması": gaz -> 3 sütunda niteleyici + anlam kanıtı)."""
+    eşleşmelerin kanıtları da korunur ("gaz harcaması": gaz -> 3 sütunda niteleyici + anlam kanıtı).
+
+    Benzerlik eşiği modelden okunur (`anlam.esik`; yoksa KeNet'in ANLAM_ESIK'i): Bilge uyarlayıcısı 0,75 verir
+    (nlu/bilge_anlam.py; dondurma-5, kullanıcı kararı K1 2026-12-13). Model yoksa bu katman hiç çalışmaz."""
     from nlu.anlam import ANLAM_ESIK, ANLAM_KATSAYI
+    esik = getattr(anlam, "esik", ANLAM_ESIK)
 
     zayif = {i: e for e in eslesmeler if e.puan <= ZAYIF_PUAN for i in range(e.bas, e.bit)}
     guclu = {i for e in eslesmeler if e.puan > ZAYIF_PUAN for i in range(e.bas, e.bit)}
@@ -384,12 +388,12 @@ def _anlam_katmani(eslesmeler: list[Eslesme], tokenler: list[Token], sozluk: Soz
         """Önce dizinin tamamı ("tüketilen gaz"); eşiği geçmezse en az iki kelimelik en iyi alt dizi
         ("tüketilen gaz miktarını" -> "tüketilen gaz"): eklenen dolgu kelimesi benzerliği seyreltmesin.
         Uzun diziden tek kelime seçilmez: "gaz fiyatı" içinden yalnız "gaz" -> gaz_tuketimi yanlış alarmı olur."""
-        if skor(i, j) >= ANLAM_ESIK:
+        if skor(i, j) >= esik:
             return i, j
         adaylar = [(skor(a, b), b - a, a, b) for a in range(i, j)
                    for b in range(a + 2, min(j, a + EN_UZUN_ANLAM_DIZISI) + 1) if (a, b) != (i, j)]
         en_iyi = max(adaylar, default=None)
-        return (en_iyi[2], en_iyi[3]) if en_iyi and en_iyi[0] >= ANLAM_ESIK else None
+        return (en_iyi[2], en_iyi[3]) if en_iyi and en_iyi[0] >= esik else None
 
     yeni: list[Eslesme] = []
     bekleyen: list[tuple[int, int]] = []
@@ -419,7 +423,7 @@ def _anlam_katmani(eslesmeler: list[Eslesme], tokenler: list[Token], sozluk: Soz
         kanitlar = []
         for sutun, sv in temsiller.items():
             benzerlik = float(v @ sv)
-            if benzerlik >= ANLAM_ESIK:
+            if benzerlik >= esik:
                 kanitlar.append((sutun, None, Kanit(ANLAM, round(ANLAM_KATSAYI * benzerlik, 3),
                                                     f"anlam benzerliği: '{ifade}' ~ '{metinler[sutun]}' "
                                                     f"(%{benzerlik * 100:.0f})")))

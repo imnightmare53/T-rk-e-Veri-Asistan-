@@ -76,6 +76,18 @@ class DenemeDefteri:
         self._ekle({"olay": "basladi", "no": no, "zaman": zaman}, f"- Deneme {no}: başladı {zaman}")
         return no
 
+    def anlamlandirma_kaydet(self, no: int, dosyalar: dict[str, str]) -> None:
+        """Denemenin sonunda taze_tur5 tablolarının sütun anlamlandırma dosyaları (ad -> SHA-256); içerik yazılmaz.
+        Sonraki deneme bu kayda bakar (kullanıcı kararı K8, 2026-12-13)."""
+        liste = ", ".join(f"`{ad}` {h}" for ad, h in sorted(dosyalar.items())) or "yok"
+        self._ekle({"olay": "anlamlandirma", "no": no, "zaman": _simdi(), "dosyalar": dosyalar},
+                   f"- Deneme {no}: sütun anlamlandırma dosyaları ({len(dosyalar)}): {liste}")
+
+    def anlamlandirma_kaydi(self) -> dict[str, str] | None:
+        """Son denemenin kaydettiği anlamlandırma dosyaları; kayıt yoksa None."""
+        k = [x for x in self.kayitlar() if x["olay"] == "anlamlandirma"]
+        return k[-1]["dosyalar"] if k else None
+
     def bitir(self, no: int, tamamlandi: bool, neden: str | None = None) -> None:
         zaman = _simdi()
         sonuc = "tamamlandı" if tamamlandi else f"GEÇERSİZ: {neden}"

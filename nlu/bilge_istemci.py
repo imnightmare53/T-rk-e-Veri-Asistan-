@@ -61,8 +61,12 @@ class BilgeModu(str, Enum):
     ZORUNLU = "zorunlu"
 
 
-class BilgeHatasi(RuntimeError):
-    """zorunlu modda her hata: ölçüm durur ve geçersiz sayılır."""
+class BilgeHatasi(BaseException):
+    """zorunlu modda her hata: ölçüm durur ve geçersiz sayılır.
+
+    BaseException'dan türer (2026-12-13): planlayıcı (nlu/planner.py, Planlayici.planla) her Exception'ı yakalayıp
+    komutu "anlaşılamadı" sayar; RuntimeError olsaydı Bilge hatası orada yutulur, K+Bilge satırı fark edilmeden
+    K'ya düşerdi. İstemci ayrıca gördüğü hataları sayar (zorunlu_hatalar), bitiş denetimi bunu da denetler."""
 
 
 def beklenen_kimlik(yol: Path = BEKLENEN_KIMLIK) -> dict[str, Any]:
@@ -105,6 +109,7 @@ class BilgeIstemcisi:
         self.istek_sayisi = 0            # bu istemcinin gönderdiği POST /kodla sayısı
         self.gecikmeler: list[dict[str, Any]] = []   # {"metin": n, "istemci_ms", "sunucu_ms"}; başarılı istekler
         self.pencere_no: int | None = None           # bellek_penceresi_baslat()'ın açtığı pencere
+        self.zorunlu_hatalar: list[str] = []         # zorunlu modda fırlatılan her hata (yutulsa da kalır)
         self.uyarilar: list[str] = []
         self.ilk: dict[str, Any] | None = None   # baslat(): pid, baslangic, sunucunun o anki istek sayısı
         self.boyut: int | None = None
@@ -113,6 +118,7 @@ class BilgeIstemcisi:
     # --- iç ----------------------------------------------------------------
     def _hata(self, neden: str) -> None:
         if self.mod is BilgeModu.ZORUNLU:
+            self.zorunlu_hatalar.append(neden)
             raise BilgeHatasi(neden)
         if self.etkin:
             self.uyarilar.append(f"Bilge'ye ulaşılamadı ({neden}); bu oturumda K ile devam ediliyor.")
@@ -200,6 +206,7 @@ class BilgeIstemcisi:
         if self.mod is BilgeModu.ZORUNLU:
             beklenen_no = self.ilk["istek_sayisi"] + self.istek_sayisi
             if y.get("istek_no") != beklenen_no:
+                self.zorunlu_hatalar.append("istek numarası atladı")
                 raise BilgeHatasi(f"istek numarası {y.get('istek_no')} (beklenen {beklenen_no}): sunucu yeniden "
                                   "başlamış ya da başka bir istemci kullanmış")
         self.gecikmeler.append({"metin": len(metinler), "istemci_ms": round(istemci_ms, 2),
@@ -241,6 +248,9 @@ class BilgeIstemcisi:
         if s is None:
             return None
         sorunlar = []
+        if self.zorunlu_hatalar:
+            sorunlar.append(f"ölçüm sırasında {len(self.zorunlu_hatalar)} Bilge hatası görüldü (ilki: "
+                            f"{self.zorunlu_hatalar[0]})")
         if (s.get("pid"), s.get("baslangic")) != (self.ilk["pid"], self.ilk["baslangic"]):
             sorunlar.append("sunucu süreci değişmiş (yeniden başlamış)")
         artis = (s.get("istek_sayisi") or 0) - (self.ilk["istek_sayisi"] or 0)
