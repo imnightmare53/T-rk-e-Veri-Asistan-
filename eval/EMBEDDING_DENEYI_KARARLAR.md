@@ -107,6 +107,42 @@ kalan bir ayrıntıyı ve sonradan yapılan kontrolleri kayda geçirir.
   BGE-m3 ve Bilge'yi "ölçülmedi" sayıp eledi ve K+R küçük'ü seçti. Hata `641dd10`'da düzeltildi; doğruluk
   sayıları değişmedi.
 
+## taze_tur5 embedding ablasyonu (13 Aralık 2026; taze_tur5 açılmadan ve ölçülmeden ÖNCE)
+
+Yukarıdaki seçim geçicidir; kesin hüküm burada verilir. taze_tur5'in tabloları ve komutları bu yazı
+yazılırken henüz hazırlanmadı; hiçbiri görülmedi.
+
+**Satırlar** (sistemin geri kalanı dondurma-5'te ne ise ikisinde de aynıdır: kurallar, dil modelleri, seçim
+politikası, sunucu ayarları):
+
+| Satır | Sütun eşleştiricide anlam modeli |
+|---|---|
+| K | yok |
+| K+Bilge | Bilge-embedding-1B; τ = 0,75, kök biçim, `sts` istemi (bu deneyde ayarda seçilenler, değişmez); CPU, float32 |
+
+Bilge ölçümde CPU'da float32 ile çalışır (gecikme kapısını geçtiği ayar; Gemma ekran kartında). Sütun
+vektörleri tablo yüklenince bir kez hesaplanır.
+
+**Ölçütler** (cevaplanmalı ve anlamamalı ayrı sayılarla; taze_tur4'ün puanlamasıyla, `Degerlendirici(genis=True)`):
+
+1. **Uçtan uca doğruluk (birincil):** en fazla 2 soruyla doğru (cevaplanmalı komutlar; taze turların ana
+   başarı ölçütü). Aynı tabloda sorusuz doğru ve ≤1 soruyla doğru.
+2. **T'nin çağrılma oranı:** T'nin (temel model, uzun istem) sorulduğu komut / bütün komutlar. Kural, L250
+   ve Y her parçada anlaşınca T sorulmaz; anlam katmanı kuralların cevabını değiştirdiği için bu oranı
+   değiştirebilir.
+3. **Komut başına süre:** ortalama ve ortanca, saniye; kural + anlam modeli + dil modelleri toplamı (istekler
+   sıralı). Bilge'nin yüklenme süresi ve tablo başına sütun kodlama süresi komut süresine katılmaz, ayrıca
+   raporlanır.
+4. Yan ölçütler (taze_tur4'teki gibi): uyarısız yanlış, soru oranı, ortalama soru sayısı, anlamamalıda doğru
+   ret.
+
+**Karşılaştırma:** iki satır aynı komutlarda, komut komut eşlenir. Birincil ölçütte McNemar kesin testi
+(α = 0,05); yalnız birinin doğru bildiği komut sayıları ve %95 Wilson aralıkları verilir. Her satır bir kez
+ölçülür.
+
+**Henüz yazılmayan:** Bilge'nin ürüne kalıp kalmayacağının karar kuralı (birincil ölçüt, süre ve uyarısız
+yanlış birlikte nasıl tartılacak) dondurma-5 ön kaydında, taze_tur5 açılmadan önce yazılır.
+
 ## Kod
 
 `eval/embedding_deneyi.py` (puanlama, `eval/sutun_deneyi.py` işlevlerini kullanır) ve

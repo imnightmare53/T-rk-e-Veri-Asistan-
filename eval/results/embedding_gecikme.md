@@ -1,5 +1,5 @@
-# Embedding deneyi: gecikme (2026-12-13 16:59)
-Kod: commit `88141e160789`
+# Embedding deneyi: gecikme (2026-12-13 17:04)
+Kod: commit `d3c2469e9491`
 
 ## Gecikme (ayar kümesinin ifadeleri; ilk 5 ısınma)
 
@@ -14,6 +14,6 @@ Kod: commit `88141e160789`
 | bilge | cpu | float32 | kapalı | 14.5 | 236.9 | 275.9 | 1378.5 |
 | bilge | cuda | bfloat16 | açık | 10.2 | 17.8 | 23.0 | 27.9 |
 | bilge | cuda | bfloat16 | kapalı | 12.8 | 17.9 | 23.4 | 26.6 |
-| K+R küçük | cpu | float32 | kapalı | – | 0.0154 | – | – |
+| K+R küçük | cpu | float32 | kapalı | – | 0.0484 | – | – |
 
 Ölçüm sırasında Ollama'da yüklü model yoktu (sunucu günlüğünde 10:25'ten sonra model yükleme ya da üretim isteği yok; görev listesinde model çalıştıran süreç yok). Gemma açık koşulunda sunucu boştaydı (istek gönderilmedi).

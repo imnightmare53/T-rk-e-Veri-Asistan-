@@ -15,7 +15,7 @@ görülmemiş tablolarda analiz komutlarını anlama ne kadar iyileşir ve her p
 | 6–7 | **SEMA genişletme:** farklı değerler (liste/sayım), boş filtresi, dönem karşılaştırma/yüzde değişim; "ilk N" rakam düzeltmesi; ret kuralları. |
 | 8–9 (isteğe bağlı) | Çeşitli tablolardan yeni eğitim verisi, yeniden eğitim; Y'den farklı hata yapan aday; T çağrılma oranını düşürme. |
 | 10 | dondurma-5 + ön kayıt. |
-| 11 | taze_tur5 ölçümü (bir kez); ablasyonlar (bileşenler, ekler açık/kapalı, eş çiftler); üç katmanlı puan (anlama / hesaplama / sunum). |
+| 11 | taze_tur5 ölçümü (bir kez); ablasyonlar (bileşenler, ekler açık/kapalı, eş çiftler, **embedding: K / K+Bilge**); üç katmanlı puan (anlama / hesaplama / sunum). |
 | 12–14 | Rapor, Türkçe tablo soru kümesinin paketlenmesi, bildiri taslağı, sunum. |
 
 ## Başarı hedefleri (taze_tur5)
@@ -41,3 +41,4 @@ Hazırlık notu; kod henüz yazılmadı.
 - **(C) `ekler_kapali` ablasyon anahtarı.** Önce ek kullanan kural noktalarının listesi çıkarılacak.
 - **(D) Üç katmanlı puanlama.** Grafik türü kuralı; grafik verisi = tablo; bağımsız pandas başvuru hesabı.
 - **(E) Sayfa dili.** `st.App` ara katmanıyla sunulan sayfaya `lang="tr"` ve `notranslate` (Chrome çeviri önerisi; JS ile sonradan eklemek yetmiyor); teslimden sonra.
+- **(F) Embedding ablasyonu (K / K+Bilge).** Bilge sütun eşleştiriciye isteğe bağlı anlam modeli olarak girer (τ 0,75, kök, `sts`, CPU float32); ölçüm betiğine iki satırı aynı komutlarda koşturan anahtar. Ölçütler (uçtan uca ≤2 soruyla doğru, T çağrılma oranı, komut başına süre) ölçümden önce yazıldı: `eval/EMBEDDING_DENEYI_KARARLAR.md`, "taze_tur5 embedding ablasyonu". Karar kuralı dondurma-5 ön kaydında.

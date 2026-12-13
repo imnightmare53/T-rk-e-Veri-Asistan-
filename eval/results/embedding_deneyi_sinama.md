@@ -1,5 +1,5 @@
-# Embedding deneyi (2026-12-13 16:59)
-Kod: commit `88141e160789`
+# Embedding deneyi (2026-12-13 17:04)
+Kod: commit `d3c2469e9491`
 Ayar: 80 örnek · Sınama: 116 örnek (ÖLÇÜLDÜ). Kararlar: eval/EMBEDDING_DENEYI_KARARLAR.md. Birincil ölçüt: sınamada ilk-1 doğruluk.
 
 ## Ayarda seçilenler
@@ -106,7 +106,7 @@ K+Bilge: dtype bfloat16, sürümler {'torch': '2.11.0+cu128', 'transformers': '5
 
 | Aday | Lisans | Tek ifade, CPU, Gemma açık (ms) | Geçti |
 |---|---|---|---|
-| K+R küçük | proje içi (KeNet + potion, önceki deney) | 0.0154 | evet |
+| K+R küçük | proje içi (KeNet + potion, önceki deney) | 0.0484 | evet |
 | K+BGE-m3 | MIT: izinli | 61.7 | evet |
 | K+Bilge | bilge-community-1.0: izinli, "Bilge ile geliştirilmiştir" atfı şart (Madde 2, 6) | 244 | evet |
 
@@ -124,12 +124,20 @@ En yüksek doğruluk (kapıyı geçenler): **K+Bilge** (%71.6). Ondan anlamlı b
 
 Bu seçim **geçicidir**: 116'lık sınama kümesi 5 Aralık 2026'da önceki deneyde bir kez görüldü. Kesin hüküm taze_tur5 ablasyonunda verilir.
 
+Bilge 17 örnekte kuralların cevabını değiştirdi: 14'ünde yanlışı düzeltti, 1'inde doğruyu bozdu, 2'sinde yanlış kaldı.
+
+BGE-m3'ün eşiği: ayarda τ = 0,75 ve 0,80 aynı doğruluğu verdi (%73,8). Eşitlikte yüksek τ'nun seçilmesi kuralı ölçümden önce yazılmıştı (kararlar belgesi, commit 9dbc1f6: "eşitlikte yüksek τ"); 0,80 bu kuralla seçildi. 0,75 sınamada denenmedi.
+
 Not: bu raporun ilk üretimi (kod commit 1307c42) gecikme kapısındaki model adı eşleme hatası yüzünden BGE-m3 ve Bilge'yi "ölçülmedi" sayıp eledi ve K+R küçük'ü seçti; hata 641dd10'da düzeltildi, doğruluk sayıları değişmedi.
 
 ## Bilge: CPU float32 ile bfloat16 tahminleri (sınama; seçime girmez)
 
 τ = 0.75, biçim kök (ayarda bfloat16 ile seçilenler). İlk tahmini aynı: **115 / 116**; ilk 3 sıralaması aynı: 115 / 116.
 - ibb_rayli_sistem_2023.csv: "koordinat": bfloat16 longitude, float32 latitude
+
+## Yakın adaylar: kullanıcıya sorma gerekçesi
+
+"koordinat" (raylı sistem tablosu; beklenen latitude ya da longitude, tür: belirsiz) örneğinde Bilge'nin iki adayı neredeyse eşit: bfloat16: longitude 0.7669, latitude 0.7663 (fark 0.0006); float32: latitude 0.7666, longitude 0.7652 (fark 0.0014). Veri türü değişince ilk aday yer değiştirdi (CPU float32 karşılaştırmasındaki tek fark). Bu kadar küçük bir farkla verilen ilk tahmin rastlantıdır; iki aday çok yakınken sistemin seçmek yerine kullanıcıya sorması gerekir (sütun eşleştiricinin belirsizlik farkı 0,15; buradaki fark bunun yüzde birinden de küçük). İlk-1 ölçütü bu örnekte iki cevabı da doğru sayar.
 
 ## Gecikme (ayar kümesinin ifadeleri; ilk 5 ısınma)
 
@@ -144,6 +152,6 @@ Not: bu raporun ilk üretimi (kod commit 1307c42) gecikme kapısındaki model ad
 | bilge | cpu | float32 | kapalı | 14.5 | 236.9 | 275.9 | 1378.5 |
 | bilge | cuda | bfloat16 | açık | 10.2 | 17.8 | 23.0 | 27.9 |
 | bilge | cuda | bfloat16 | kapalı | 12.8 | 17.9 | 23.4 | 26.6 |
-| K+R küçük | cpu | float32 | kapalı | – | 0.0154 | – | – |
+| K+R küçük | cpu | float32 | kapalı | – | 0.0484 | – | – |
 
 Ölçüm sırasında Ollama'da yüklü model yoktu (sunucu günlüğünde 10:25'ten sonra model yükleme ya da üretim isteği yok; görev listesinde model çalıştıran süreç yok). Gemma açık koşulunda sunucu boştaydı (istek gönderilmedi).
