@@ -16,7 +16,8 @@ Adımlar (hepsi geçmeli; biri kalırsa çıkış kodu 1):
   0. Ortam: açık uygulamalar, Edge WebView bilgisi, E5 kaydı (boş sanal >= 17,5 GB, sunucular açılmadan).
   2. Açılış ölçümleri: Bilge (SHA ve yükleme süresi, bellek), Gemma (llama-server sürecinin belleği), bu süreç,
      sistemin boş belleği. E4 (Bilge çalışma kümesi >= 5500 MB) ve E6 (boş sanal >= 2 GB) (eval/bellek_kapilari.py).
-  3. Isınma kapısı (E3): 5 ısınma + 20 tek ifade (HTTP dahil); ortanca <= 300 ms.
+  3. Isınma: 5 ısınma + 20 tek ifade (HTTP dahil). E3 2026-12-13'ten beri kapı değil, bilgi (eval/olcum_kaydi.py).
+     Ardından sunucuda yeni bellek penceresi açılır (ölçümde K+Bilge'nin ilk komutundan hemen önceki yer).
   4. Kart örneği: deneydeki gibi çiftler halinde; 4 hanede 0,8556 ve 0,2099; kart değerlerine uzaklık <= 0,02.
   5. Vektörler, DENEY gruplaması (346 metin, tek istek, sıralı liste): bilge_sinama_cpu_float32.npz ile en büyük
      mutlak fark <= 1e-5. Bu isteğin zaman sınırı max(300 sn, ölçüm formülü) (çağrıya özel; 346 metinde 346 sn;
@@ -25,8 +26,13 @@ Adımlar (hepsi geçmeli; biri kalırsa çıkış kodu 1):
      (tablo başına sütunlar tek istekte, her ifade tek başına). İkisinde de ilk tahminler deneydeki CPU float32
      tahminleriyle 116/116 aynı.
   7. Kararlılık: aynı ifade iki kez, bit düzeyinde aynı vektör.
-  8. Son kontroller: E3-son (3. adımın aynı 20 ifadesi, ortanca <= 300 ms); bitiş denetimi (sunucunun saydığı
-     istek = istemcinin gönderdiği; pid aynı; gönderilemeyen cevap 0); E4-son (Bilge çalışma kümesi >= 5500 MB).
+  8. Son kontroller: E3-son (3. adımın aynı 20 ifadesi; bilgi); bitiş denetimi (sunucunun saydığı istek =
+     istemcinin gönderdiği; pid aynı; gönderilemeyen cevap 0; bellek penceresi aynı); E4-boyunca (4.–8. adımlar
+     boyunca en düşük Bilge çalışma kümesi >= 5500 MB); E4-son (Bilge çalışma kümesi >= 5500 MB). Eşiksiz kayıtlar:
+     /kodla gecikmeleri, ısı/işlemci performansı (evre başına), 0. Ortam'da güç durumu.
+
+2026-12-13 (3. gidiş-dönüşten sonra) değişti: E3 ve E3-son kapı olmaktan çıktı, E4-boyunca ve eşiksiz kayıtlar
+geldi (DONDURMA.md, "E3 kapı olmaktan çıktı; E4-boyunca"). Betik bu değişiklikten sonra yeniden çalıştırılmadı.
 """
 from __future__ import annotations
 
@@ -35,7 +41,6 @@ import csv
 import io
 import json
 import math
-import statistics
 import subprocess
 import sys
 import time
@@ -48,13 +53,13 @@ from nlu.bilge_istemci import (SUNUCU, BilgeHatasi, BilgeIstemcisi, BilgeModu, G
                                 beklenen_kimlik, kimlik_farklari)
 from nlu.bilge_sunucu import sistem_bellegi, surec_bellegi
 from eval import bellek_kapilari as kapi
+from eval import olcum_kaydi as kayit
 from eval.temiz_ortam import ortam
 
 KOK = Path(__file__).resolve().parents[1]
 ONBELLEK = KOK / "models" / "embedding"
 ESIK_TAU, KOK_BICIM = 0.75, True
 ISINMA, OLCULEN = 5, 20
-ISINMA_SINIRI_MS = kapi.E3_MS
 KART = (("Yarınki toplantı iptal edildi.", "Yarın planlanan görüşme yapılmayacak.", 0.8548, 0.8556),
         ("Yarınki toplantı iptal edildi.", "Borsa endeksi yüzde iki yükseldi.", 0.2082, 0.2099))
 VEKTOR_TOLERANS = 1e-5
@@ -123,7 +128,7 @@ def main(argv: list[str] | None = None) -> int:
         rapor.append(s)
 
     yaz("## 0. Ortam")
-    for satir in ortam()["satirlar"]:
+    for satir in ortam()["satirlar"] + kayit.guc_satirlari(kayit.guc_durumu()):
         yaz(satir)
     e5_kayit, e5_neden = kapi.e5_oku()
     gecti["0 E5"], e5_satirlar = kapi.e5_rapor_satirlari(e5_kayit, e5_neden)
@@ -132,6 +137,7 @@ def main(argv: list[str] | None = None) -> int:
     yaz()
 
     istemci = BilgeIstemcisi(BilgeModu.ZORUNLU, a.adres, beklenen=beklenen_kimlik())
+    isi = kayit.IsiKaydedici().baslat()
     try:
         # 1. Kimlik
         s = istemci.saglik()
@@ -169,15 +175,15 @@ def main(argv: list[str] | None = None) -> int:
             yaz(f"- {k['satir']}")
             gecti[f"2 {k['ad']}"] = k["gecti"]
 
-        # 3. Isınma
+        # 3. Isınma (E3 bilgi), sonra bellek penceresi
+        isi.isaret("3. ısınma")
         ayar = json.loads((ONBELLEK / "metinler_ayar.json").read_text(encoding="utf-8"))["ifadeler"]["yuzey"]
         sureler = isinma(istemci, ayar[:ISINMA + OLCULEN], "isinma", ISINMA)
-        e3 = kapi.e3(statistics.median(sureler))
-        gecti["3 E3"] = e3["gecti"]
         yaz("\n## 3. Isınma")
-        yaz(f"{OLCULEN} tek ifade (HTTP dahil): ortanca {statistics.median(sureler):.1f} ms, en çok "
-            f"{max(sureler):.1f} ms (deneyde HTTP'siz 244,5 ms)")
-        yaz(e3["satir"])
+        yaz(kayit.isinma_bilgisi(sureler, "E3", "ilk komuttan önce") + " (deneyde HTTP'siz 244,5 ms)")
+        pencere = istemci.bellek_penceresi_baslat()
+        yaz(f"bellek penceresi açıldı: no {pencere['no']}, {pencere['baslangic']}")
+        isi.isaret("4.–7. adımlar")
 
         # 4. Kart örneği (deneydeki gibi çiftler)
         yaz("\n## 4. Kart örneği")
@@ -227,23 +233,30 @@ def main(argv: list[str] | None = None) -> int:
         yaz("\n## 7. Kararlılık")
         yaz(f"aynı ifade iki kez: {'bit düzeyinde aynı' if gecti['7 kararlılık'] else 'FARKLI'}")
 
-        # 8. Son kontroller: E3-son (aynı 20 ifade, ön ısınma yok), bitiş denetimi, E4-son
+        # 8. Son kontroller: E3-son (aynı 20 ifade, ön ısınma yok; bilgi), bitiş denetimi, E4-boyunca, E4-son
+        isi.isaret("8. son kontroller")
         yaz("\n## 8. Son kontroller")
         son_sureler = isinma(istemci, ayar[ISINMA:ISINMA + OLCULEN], "isinma_son", 0)
-        e3_son = kapi.e3(statistics.median(son_sureler), "E3-son", "ölçüm sonunda")
-        gecti["8 E3-son"] = e3_son["gecti"]
-        yaz(f"{OLCULEN} tek ifade (HTTP dahil): ortanca {statistics.median(son_sureler):.1f} ms, en çok "
-            f"{max(son_sureler):.1f} ms")
-        yaz(e3_son["satir"])
+        yaz(kayit.isinma_bilgisi(son_sureler, "E3-son", "ölçüm sonunda"))
         son = istemci.bitis_denetimi()
         gecti["8 bitiş denetimi"] = son is not None
         yaz(f"bitiş denetimi: {son}")
-        e4_son = kapi.e4(((son or {}).get("bellek_mb") or {}).get("calisma_kumesi"), "ölçüm sonunda")
-        gecti["8 E4-son"] = e4_son["gecti"]
-        yaz(e4_son["satir"])
+        for k in (kapi.e4_boyunca((son or {}).get("bellek_penceresi"), "4.–8. adımlar boyunca"),
+                  kapi.e4(((son or {}).get("bellek_mb") or {}).get("calisma_kumesi"), "ölçüm sonunda")):
+            gecti[f"8 {'E4-son' if k['ad'] == 'E4' else k['ad']}"] = k["gecti"]
+            yaz(k["satir"])
     except BilgeHatasi as e:
         yaz(f"\nDURDU: BilgeHatasi: {e}")
         gecti["sunucu hatasız"] = False
+    finally:
+        isi.durdur()
+
+    yaz("\n## Eşiksiz kayıtlar (bilgi, kapı değil)")
+    yaz("/kodla gecikmeleri:")
+    for satir in kayit.gecikme_ozeti(istemci.gecikmeler):
+        yaz(f"- {satir}")
+    for satir in isi.ozet_satirlari():
+        yaz(satir)
 
     yaz("\n## Sonuç")
     for ad, ok in gecti.items():

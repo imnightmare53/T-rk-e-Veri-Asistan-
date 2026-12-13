@@ -1338,7 +1338,9 @@ hesaplanır** ve taze_tur5'ten tek komut çalışmadan, dondurma-5 etiketinden �
 
 > **Değişti (2026-12-13, 2. gidiş-dönüşten sonra):** E1 ve E2 kaldırıldı (E1'in sanal yarısı E5 olarak aynen
 > kaldı), yerine E4–E6 ve E3-son geldi; gerekçe ve sayılar: "Dondurma-5: bellek kapıları yeniden tasarlandı"
-> (dosyanın sonu). Aşağıdaki liste ön kayıt geçmişi olarak değiştirilmeden duruyor.
+> (dosyanın sonu). Aşağıdaki liste ön kayıt geçmişi olarak değiştirilmeden duruyor. **3. gidiş-dönüşten sonra
+> (2026-12-13):** E3 ve E3-son kapı olmaktan çıktı (bilgi), yerine E4-boyunca geldi: "Dondurma-5: E3 kapı olmaktan
+> çıktı; E4-boyunca" (dosyanın sonu).
 
 - **E1** (sunucular başlamadan, her şey kapalıyken): boş fiziksel bellek ≥ Bilge tepe çalışma kümesi + Gemma çalışma
   kümesi + ölçüm süreci çalışma kümesi + 2 GB; boş sanal bellek (commit) ≥ Bilge tepe özel + Gemma özel + ölçüm
@@ -1389,6 +1391,10 @@ deneme de sayılır.
    - **DCv2** (MSI Center)
 
    Gidiş-dönüş betiği başlangıçta bunlardan açık olanı yazar (ölçüm betiği de aynı denetimi yapacak).
+
+   **Şarja takılı, güç modu "En iyi performans"** (Ayarlar > Sistem > Güç ve pil > Güç modu; 2026-12-13'te
+   eklendi). Betik şarj durumunu, güç planını ve güç modunu rapora yazar; uymuyorsa UYARI yazar (kapı değil).
+   MSI Center/Cooler Boost ayarı prosedüre girmez.
 3. **Ollama'yı kapat** (tepsi simgesi > Quit); `tasklist | findstr /i ollama` boş olmalı.
 4. **OneDrive'ı kapat** (tepsi simgesi > Ayarlar ve yardım > OneDrive'ı kapat; eşitlemeyi duraklatmak yetmez).
 5. **Sunucular açılmadan, her şey kapalıyken:** `.venv\Scripts\python -m eval.bellek_kapilari --e5` (2026-12-13'te
@@ -1397,21 +1403,30 @@ deneme de sayılır.
    Gidiş-dönüş ve ölçüm betiği bu kaydı okur: aynı açılışa ait ve en çok 30 dk önce alınmış olmalı, yoksa E5 KALDI.
    Ölçüm betiği ayrıca: taze dosyaların ve kimliğin SHA-256'ları; `beklenen_dogrula` hatasız; Ollama ve başka model
    süreci yok. Tutmazsa: önce 2–4 yeniden; yine tutmazsa sayfa dosyası büyütülebilir (yalnız çökmeye karşı güvenlik
-   ağı; E3 yine geçerli). Hassasiyet düşürülmez, Bilge ekran kartına alınmaz, Gemma'nın ayarı değişmez.
+   ağı; E4-boyunca yine geçerli). Hassasiyet düşürülmez, Bilge ekran kartına alınmaz, Gemma'nın ayarı değişmez.
 6. **Gemma sunucusu** (`python -m nlu.model_sunucu`, dondurma ayarıyla); betik hazır olmasını bekler. Bilge sunucusu
    kapalı olmalı (8081 portu kapalı; betik denetler).
 7. **K satırı.**
 8. **Bilge sunucusu** (`eval\egitim\bilge_sunucu.bat`); betik açılış bekleme sınırı içinde hazır olmasını bekler;
-   kimlik karşılaştırması; **E4** (Bilge çalışma kümesi ≥ 5500 MB); **E6** (boş sanal ≥ 2 GB); ısınma (**E3**).
-   (2026-12-13'te E2'nin yerine E4 ve E6 geldi.)
+   kimlik karşılaştırması; **E4** (Bilge çalışma kümesi ≥ 5500 MB); **E6** (boş sanal ≥ 2 GB); ısınma (5 + 20 tek
+   ifade; **E3** bilgi, kapı değil). (2026-12-13'te E2'nin yerine E4 ve E6 geldi; 3. gidiş-dönüşten sonra E3 kapı
+   olmaktan çıktı.)
+   **8b. Soğuma (2026-12-13'te eklendi):** 300 sn sabit bekleme (`eval.olcum_kaydi.SOGUMA_SN`); betik bekler ve
+   kalan süreyi yazar. Ardından betik sunucuda yeni **bellek penceresi** açar (E4-boyunca bundan sonra sayılır).
 9. **K+Bilge satırı** (`zorunlu` mod).
-10. **Son kontroller:** **E3-son** (3. adımın aynı 20 ifadesi, ortanca ≤ 300 ms); bitiş denetimi (Bilge sayaçları,
-    pid, gönderilemeyen cevap 0); **E4-son** (Bilge çalışma kümesi ≥ 5500 MB). Biri kalırsa ölçüm GEÇERSİZ (deneme
-    hakkından sayılır). Ardından mühür açılır, puanlama ve rapor; deneme kaydı.
+10. **Son kontroller:** **E3-son** (3. adımın aynı 20 ifadesi; bilgi, kapı değil); bitiş denetimi (Bilge sayaçları,
+    pid, gönderilemeyen cevap 0, bellek penceresi 8b'de açılan); **E4-boyunca** (8b'deki pencereden beri Bilge
+    çalışma kümesi hiçbir örnekte < 5500 MB değil); **E4-son** (Bilge çalışma kümesi ≥ 5500 MB). Biri kalırsa ölçüm
+    GEÇERSİZ (deneme hakkından sayılır). Eşiksiz kayıtlar rapora yazılır: E3/E3-son, bütün /kodla gecikmeleri, ısı
+    ve işlemci performansı (evre başına), güç durumu. Ardından mühür açılır, puanlama ve rapor; deneme kaydı.
 11. Sunucuları kapat; OneDrive'ı yeniden aç, `net start MySQL80`.
 
 Gemma'nın ısınması ve iki satırın içindeki komut sırası "ısınma ve sıra kararı"na bağlı (açık); karar buraya
 eklenecek.
+
+**Isınma ve sıra kararı, karara bağlanan kısım (kullanıcı kararı 2026-12-13):** K ile K+Bilge satırı arasında
+300 sn sabit soğuma beklemesi (adım 8b). Gerekçe: iki satır benzer ısıl durumda başlasın, süre karşılaştırması
+((a) ve (c) şartları) adil olsun. Gemma'nın ısınması ve satırların içindeki komut sırası hâlâ açık.
 
 ## Sonradan eklenen not: llama.cpp sürümü ve `--lora` uyarısı (2026-12-13; taze_tur5 ölçülmeden ÖNCE)
 
@@ -1504,6 +1519,9 @@ bellekte mi?" çalışma kümesi, "ayırma başarısız olup çöker mi?" boş s
   ölçüm sırasında getirdiği yavaşlama (E4 sayfaların yerinde olduğunu, E3-son gerçekten hızlı çalışıldığını
   gösterir).
 
+  > **Değişti (2026-12-13, 3. gidiş-dönüşten sonra):** E3 ve E3-son kapı değil, bilgi; yerine E4-boyunca. Bkz.
+  > "Dondurma-5: E3 kapı olmaktan çıktı; E4-boyunca" (dosyanın sonu).
+
 Sanal sınır sabit değil: sayfa dosyası kendiliğinden büyüyebiliyor (1. çalıştırmada 30566 MB, 2.'de 28417 MB).
 Koşullar o andaki boş miktara bakar.
 
@@ -1532,3 +1550,64 @@ koşulları değiştirmiyor.
 `eval/bilge_gidis_donus.py` (0. Ortam'da E5 kaydı; 2. adımda E4 ve E6; 8. adımda E3-son ve E4-son; eski
 `esik_onerisi` kaldırıldı), `eval/temiz_ortam.py` (Edge WebView uyarı listesinden bilgi satırına geçti: süreç sayısı
 ve çalışma kümesi toplamı). Ölçüm betiği (`eval/taze5_olcum.py`, yazılmadı) aynı modülü kullanacak.
+
+## Dondurma-5: E3 kapı olmaktan çıktı; E4-boyunca, eşiksiz kayıtlar, güç modu ve soğuma (2026-12-13, 3. gidiş-dönüşten sonra; taze_tur5 ölçülmeden ÖNCE)
+
+**Bu değişiklik taze_tur5'e bakılmadan yapıldı.** Dayandığı tek veri 3. gidiş-dönüşün raporu
+(`docs/deneyler/dondurma5_on_kayit/2026-12-13_bilge_gidis_donus_3.md`); o çalıştırma yalnız geliştirme verisi
+kullandı (346 sınama metni, 116 sınama örneği, 8 geliştirme tablosu), taze_tur5 kilidi açılmadı. Kullanıcı kararı
+(2026-12-13). Isınma için ayrı bir tanı denemesi yapılmadı (kullanıcı kararı); karar aşağıdaki gerekçeye dayanır.
+
+**Gerekçe.** E3'ün amacı bellek taşmasını, yani Windows'un Bilge'nin sayfalarını diske atmasının getirdiği
+yavaşlamayı yakalamaktı. Bu makinede (MSI Thin GF63 12VE, i5-12450H, ince kasa; Gemma ekran kartında, `-ngl 99`)
+gecikme ısıdan da etkileniyor: 3. gidiş-dönüşte E3 187,3 ms, E3-son 266,7 ms (eşik 300); ama E4-son 5801 MB, yani
+Bilge'nin sayfaları yerindeydi. Gerçek ölçüm çok daha uzun sürer: taze_tur4'te 99 komut 24 dk sürdü (11,25
+sn/komut); taze_tur5'te 60 komut × 2 satır, açılış ve kapılarla birlikte tahminen 30–35 dk, ekran kartı (Gemma)
+sürekli çalışır. E3, K satırından sonra ölçüldüğü için bu ısınma E3'ü de bellekle ilgisiz bir nedenle eşiğin üstüne
+çıkarabilir ve deneme hakkı yakabilir. Bellek sorusu doğrudan bellekle ölçülür.
+
+**1. E3 ve E3-son kapı değil; yerine E4-boyunca.**
+- Bilge sunucusu ayrı bir iş parçacığında sürecin çalışma kümesini 1 sn'de bir okur (`BELLEK_ARALIGI_SN`); ayrıca her
+  /kodla isteğinin başında ve sonunda ve her /saglik'ta okur. Pencere açıldığından beri en düşük değeri tutar
+  (`nlu/bilge_sunucu.py`, `BellekPenceresi`). /saglik'ta `bellek_penceresi`: numara, başlangıç, örnek sayısı,
+  okunamayan örnek sayısı, en düşük çalışma kümesi ve zamanı, iki örnek arasındaki en uzun aralık.
+- Sunucu hazır olunca ilk pencere (no 0) kendiliğinden açılır. Ölçüm betiği adım 8b'deki soğumadan sonra, K+Bilge'nin
+  ilk komutundan hemen önce `POST /bellek_penceresi` ile yenisini açar (istemci: `bellek_penceresi_baslat`). Bu istek
+  /kodla sayacını artırmaz. Bitiş denetimi pencerenin numarasının değişmediğini denetler (başka biri yeni pencere
+  açıp düşük değeri silmişse ölçüm geçersiz).
+- **E4-boyunca** (`eval/bellek_kapilari.py`, `e4_boyunca`): pencere boyunca en düşük Bilge çalışma kümesi ≥ 5500 MB
+  (E4'ün eşiği, gerekçesi aynı). Örnek yoksa ya da bir örnek okunamadıysa "hiçbir anda" gösterilemez: KALDI. Kalırsa
+  ölçüm GEÇERSİZ (deneme hakkından sayılır). Pencere E3-son'un 20 ifadesini de kapsar (bitiş denetimine kadar).
+- E4 (ilk komuttan önce) ve E4-son aynen kalır. E3 ve E3-son aynı 20 ifadeyle ölçülmeye devam eder, rapora bilgi
+  olarak yazılır (`eval/olcum_kaydi.py`, `isinma_bilgisi`). 300 ms eşiği kaldırıldı.
+- Örnekleme 1 sn'de bir olduğu için 1 sn'den kısa bir düşüş, bir isteğin başına ya da sonuna denk gelmedikçe
+  görülmeyebilir. Gerçek bir sayfa atma saniyeler sürer ve ardından gelen istek sayfaları geri getirene kadar görünür
+  kalır (1. gidiş-dönüşte çalışma kümesi 943 MB'ta kalmıştı).
+
+**2. Eşiksiz kayıtlar (kapı değil, yalnız rapora).**
+- E3 ve E3-son: 20 tek ifadenin ortancası ve en çoğu (HTTP dahil).
+- Ölçüm boyunca bütün /kodla istekleri: istemci her başarılı istek için metin sayısını, kendi ölçtüğü süreyi (HTTP
+  dahil) ve sunucunun bildirdiği süreyi kaydeder (`BilgeIstemcisi.gecikmeler`; metin kaydedilmez). Özet tek ifadeli ve
+  çok metinli (tablo) istekler için ayrı: sayı, ortanca, p90, en çok (`gecikme_ozeti`).
+- Isı ve işlemci performansı: 5 sn'de bir (`IsiKaydedici`, Windows PDH sayaçları, İngilizce adlarla; yönetici yetkisi
+  gerekmez): işlemci performansı (% taban hız), frekans, ısıl bölge sıcaklığı (ACPI bölgesi, çekirdek sıcaklığı
+  değil), pasif kısma sınırı, kısma nedeni. Evre başına özet (ör. K satırı, soğuma, K+Bilge satırı, son kontroller).
+  Sayaçlar açılamazsa rapor bunu yazar, ölçüm sürer.
+
+**3. Güç.** Prosedüre (adım 2) "şarja takılı, güç modu En iyi performans" eklendi. Betik şarj durumunu, güç planını
+ve güç modunu (Windows güç modu GUID'i: `ded574b5-…` En iyi performans, `00000000-…` Dengeli, `961cc777-…` En iyi güç
+verimliliği) rapora yazar; uymuyorsa UYARI yazar, ölçümü durdurmaz (`guc_durumu`, `guc_satirlari`). MSI Center /
+Cooler Boost ayarı eklenmedi (kullanıcı kararı).
+
+**4. 300 sn soğuma.** K ile K+Bilge satırı arasında sabit 300 sn bekleme (prosedür adım 8b; `SOGUMA_SN`,
+`soguma_bekle`). Bilge'nin yüklenmesinden, kimlik karşılaştırmasından, E4, E6 ve E3'ten sonra; bellek penceresi
+beklemeden sonra açılır. Gerekçe: iki satır benzer ısıl durumda başlasın, süre karşılaştırması ((a) ve (c) şartları)
+adil olsun. Isı kaydı iki satırın başlangıçtaki durumunu evre başına raporlar.
+
+**Değişen kod:** `nlu/bilge_sunucu.py` (bellek penceresi, örnekleyici, `POST /bellek_penceresi`), `nlu/bilge_istemci.py`
+(gecikme kaydı, `bellek_penceresi_baslat`, bitiş denetiminde pencere), `eval/bellek_kapilari.py` (`e3` ve `E3_MS`
+kaldırıldı, `e4_boyunca`), `eval/olcum_kaydi.py` (yeni), `eval/bilge_gidis_donus.py` (E3/E3-son bilgi; 3. adımdan
+sonra pencere; 8. adımda E4-boyunca; güç satırı, gecikme ve ısı özeti). Gidiş-dönüş betiği bu değişiklikten sonra
+gerçek sunucuyla yeniden çalıştırılmadı (kullanıcı kararı: yeni prova yok); sahte sunucuyla testler ve bir kez sahte
+sunucuyla uçtan uca çalıştırma (kod yolu) yapıldı. Ölçüm betiği (`eval/taze5_olcum.py`, yazılmadı) bu modülleri
+kullanacak.

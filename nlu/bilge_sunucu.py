@@ -16,10 +16,18 @@ Açılış: (1) model klasöründeki her dosyanın SHA-256'sı, (2) model yükle
 bağlantı kurulabiliyorsa model hazırdır. Yalnız 127.0.0.1. İstekler tek sırayla işlenir.
 
 Uç noktalar:
-    GET  /saglik  -> kimlik (sürümler, SHA-256, aygıt, dtype, istem, iş parçacığı), bellek, sayaçlar
+    GET  /saglik  -> kimlik (sürümler, SHA-256, aygıt, dtype, istem, iş parçacığı), bellek, sayaçlar,
+                     bellek_penceresi (aşağıda)
+    POST /bellek_penceresi  -> yeni bir bellek penceresi açar (öncekinin en düşük değeri silinir); {"bellek_penceresi"}
     POST /kodla   {"kimlik": "k17-3", "metinler": ["ürün cins", ...]}
                -> {"kimlik", "istek_no", "boyut", "dtype": "float32", "vektorler_b64": [...], "sure_ms"}
        Vektörler float32 (küçük uçlu) baytlarının base64'üdür: JSON'da ondalığa çevirme yuvarlaması olmaz.
+Bellek penceresi (DONDURMA.md, "E3 kapı olmaktan çıktı; E4-boyunca"; 2026-12-13): ayrı bir iş parçacığı sürecin
+çalışma kümesini BELLEK_ARALIGI_SN'de bir okur (her /kodla'nın başında ve sonunda ve her /saglik'ta da okunur) ve
+pencere açıldığından beri en düşük değeri tutar. Sunucu hazır olunca ilk pencere (no 0) kendiliğinden açılır; ölçüm
+betiği K+Bilge satırının ilk komutundan hemen önce yenisini açar (no 1, 2, ...). /saglik: pencerenin numarası,
+başlangıcı, örnek sayısı, okunamayan örnek sayısı, en düşük çalışma kümesi (MB) ve zamanı, iki örnek arasındaki en
+uzun aralık. POST /bellek_penceresi /kodla sayacını (istek_sayisi) artırmaz.
 Günlüğe METİN YAZILMAZ (ölçümde taze_tur5 ifadeleri bu sunucudan geçer): yalnız yol, durum, metin sayısı, süre.
 Süre cevap gönderilmeden önce ölçülür. İstemci beklemeyi bırakıp bağlantıyı kapattıysa (cevap gönderilemedi) satır yine
 yazılır, sonuna "GÖNDERİLEMEDİ (hata türü)" eklenir ve gonderilemeyen_sayisi artar (/saglik).
@@ -34,6 +42,7 @@ import json
 import os
 import platform
 import sys
+import threading
 import time
 from datetime import datetime
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -48,6 +57,7 @@ IS_PARCACIGI = 8           # deneydeki değer (ortam varsayılanı; OMP/MKL_NUM_
 TOPLU = 32                 # sentence-transformers encode batch_size (deneydeki)
 EN_COK_METIN = 512
 EN_UZUN_METIN = 500
+BELLEK_ARALIGI_SN = 1.0    # bellek penceresinin örnekleme aralığı
 MODEL_DIZIN = Path(os.environ.get("TVA_MODEL_DIZIN", Path.home() / "yerel_modeller")) / MODEL_ADI
 
 
@@ -170,24 +180,94 @@ def is_parcacigi_bilgisi() -> dict[str, int]:
 
 
 # ---------------------------------------------------------------------------
+# Bellek penceresi: pencere boyunca en düşük çalışma kümesi (E4-boyunca)
+# ---------------------------------------------------------------------------
+class BellekPenceresi:
+    """Pencere açıldığından beri sürecin en düşük çalışma kümesi. okuyucu: surec_bellegi gibi (MB sözlüğü ya da
+    None). Bütün yöntemler iş parçacığı güvenli."""
+
+    def __init__(self, okuyucu=surec_bellegi, saat=time.monotonic):
+        self.okuyucu, self.saat = okuyucu, saat
+        self._kilit = threading.Lock()
+        self.no = 0
+        self._sifirla()
+
+    def _sifirla(self) -> None:
+        self.baslangic = datetime.now().isoformat(timespec="seconds")
+        self.ornek_sayisi = 0
+        self.okunamayan = 0
+        self.en_dusuk: int | None = None
+        self.en_dusuk_zaman: str | None = None
+        self.en_uzun_aralik_sn = 0.0
+        self._son: float | None = None
+
+    def yeni(self) -> dict[str, Any]:
+        """Yeni pencere: numara bir artar, önceki en düşük değer silinir; açılışta bir örnek alınır."""
+        with self._kilit:
+            self.no += 1
+            self._sifirla()
+        self.ornekle()
+        return self.ozet()
+
+    def ornekle(self) -> None:
+        b = self.okuyucu()
+        simdi = self.saat()
+        with self._kilit:
+            if self._son is not None:
+                self.en_uzun_aralik_sn = max(self.en_uzun_aralik_sn, simdi - self._son)
+            self._son = simdi
+            ck = b.get("calisma_kumesi") if isinstance(b, dict) else None
+            if ck is None:
+                self.okunamayan += 1
+                return
+            self.ornek_sayisi += 1
+            if self.en_dusuk is None or ck < self.en_dusuk:
+                self.en_dusuk = ck
+                self.en_dusuk_zaman = datetime.now().isoformat(timespec="seconds")
+
+    def ozet(self) -> dict[str, Any]:
+        with self._kilit:
+            return {"no": self.no, "baslangic": self.baslangic, "ornek_sayisi": self.ornek_sayisi,
+                    "okunamayan": self.okunamayan, "en_dusuk_calisma_kumesi": self.en_dusuk,
+                    "en_dusuk_zaman": self.en_dusuk_zaman, "en_uzun_aralik_sn": round(self.en_uzun_aralik_sn, 2)}
+
+
+def ornekleyici_baslat(pencere: BellekPenceresi, aralik_sn: float = BELLEK_ARALIGI_SN) -> threading.Event:
+    """Pencereyi aralik_sn'de bir örnekleyen arka plan iş parçacığı; dönen olay set edilince durur."""
+    dur = threading.Event()
+
+    def dongu():
+        while not dur.wait(aralik_sn):
+            pencere.ornekle()
+
+    threading.Thread(target=dongu, name="bellek_penceresi", daemon=True).start()
+    return dur
+
+
+# ---------------------------------------------------------------------------
 # HTTP
 # ---------------------------------------------------------------------------
 class Durum:
-    """Sunucunun kimliği ve sayaçları (/saglik)."""
+    """Sunucunun kimliği, sayaçları ve bellek penceresi (/saglik)."""
 
-    def __init__(self, kodlayici: Kodlayici, kimlik: dict[str, Any]):
+    def __init__(self, kodlayici: Kodlayici, kimlik: dict[str, Any], bellek_okuyucu=surec_bellegi):
         self.kodlayici = kodlayici
         self.kimlik = kimlik
+        self.bellek_okuyucu = bellek_okuyucu
         self.istek_sayisi = 0          # gelen her POST /kodla (hatalılar dahil)
         self.metin_sayisi = 0
         self.hata_sayisi = 0
         self.gonderilemeyen_sayisi = 0  # cevap hazırlandı ama istemci bağlantıyı kapatmıştı
+        self.pencere = BellekPenceresi(bellek_okuyucu)
+        self.pencere.ornekle()
 
     def saglik(self) -> dict[str, Any]:
+        self.pencere.ornekle()
         return {"durum": "hazir", **self.kimlik, "boyut": self.kodlayici.boyut,
-                "bellek_mb": surec_bellegi(), "istek_sayisi": self.istek_sayisi,
+                "bellek_mb": self.bellek_okuyucu(), "istek_sayisi": self.istek_sayisi,
                 "metin_sayisi": self.metin_sayisi, "hata_sayisi": self.hata_sayisi,
-                "gonderilemeyen_sayisi": self.gonderilemeyen_sayisi, "pid": os.getpid()}
+                "gonderilemeyen_sayisi": self.gonderilemeyen_sayisi, "pid": os.getpid(),
+                "bellek_penceresi": self.pencere.ozet()}
 
 
 class _Hata(Exception):
@@ -258,15 +338,25 @@ def isleyici_sinifi(durum: Durum, gunluk=sys.stderr):
 
         def do_POST(self):
             t0 = time.perf_counter()
+            try:
+                uzunluk = int(self.headers.get("Content-Length") or 0)
+            except ValueError:
+                uzunluk = 0
+            if self.path == "/bellek_penceresi":
+                self.rfile.read(uzunluk)                 # gövde kullanılmaz (bağlantı açık kalsın diye okunur)
+                self._yaz(200, {"bellek_penceresi": durum.pencere.yeni()})
+                return
             if self.path != "/kodla":
+                self.rfile.read(uzunluk)
                 self._yaz(404, {"hata": "yol_yok"})
                 return
             durum.istek_sayisi += 1
             no = durum.istek_sayisi
+            durum.pencere.ornekle()
             try:
-                uzunluk = int(self.headers.get("Content-Length") or 0)
                 kimlik, metinler = istek_coz(self.rfile.read(uzunluk))
                 v = durum.kodlayici.kodla(metinler)
+                durum.pencere.ornekle()
                 if getattr(v, "shape", None) != (len(metinler), durum.kodlayici.boyut):
                     raise _Hata(500, "boyut_uyusmuyor")
             except _Hata as h:
@@ -286,11 +376,14 @@ def isleyici_sinifi(durum: Durum, gunluk=sys.stderr):
     return Isleyici
 
 
-def sunucu_kur(kodlayici: Kodlayici, kimlik: dict[str, Any], port: int = PORT, gunluk=sys.stderr) -> HTTPServer:
-    """Yalnız 127.0.0.1; tek iş parçacıklı (istekler sırayla). port 0: boş bir port (testler)."""
-    durum = Durum(kodlayici, kimlik)
+def sunucu_kur(kodlayici: Kodlayici, kimlik: dict[str, Any], port: int = PORT, gunluk=sys.stderr,
+               bellek_okuyucu=surec_bellegi, bellek_araligi_sn: float = BELLEK_ARALIGI_SN) -> HTTPServer:
+    """Yalnız 127.0.0.1; tek iş parçacıklı (istekler sırayla; bellek penceresinin örnekleyicisi ayrı iş parçacığı).
+    port 0: boş bir port (testler)."""
+    durum = Durum(kodlayici, kimlik, bellek_okuyucu)
     sunucu = HTTPServer((ADRES, port), isleyici_sinifi(durum, gunluk))
     sunucu.durum = durum
+    sunucu.ornekleyici_dur = ornekleyici_baslat(durum.pencere, bellek_araligi_sn)
     return sunucu
 
 

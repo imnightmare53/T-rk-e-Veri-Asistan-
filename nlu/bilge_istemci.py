@@ -16,7 +16,11 @@ max(30 sn, metin sayısı × 1 sn); deneyde CPU float32'de metin başına ~140 m
 zorunlu modda geçersizlik nedenleri: bağlantı reddi, zaman aşımı, HTTP 200 dışı, bozuk JSON, vektör sayısı/boyutu/
 dtype uyuşmazlığı, NaN/sonsuz değer, istek numarası atlaması (sunucu yeniden başladı ya da başka bir istemci
 kullandı), kimliğin ön kayıttan farklı olması (eval/bilge_kimlik.json), bitişte sayaç ya da pid farkı ya da
-sunucunun gönderemediği bir cevap (gonderilemeyen_sayisi > 0).
+sunucunun gönderemediği bir cevap (gonderilemeyen_sayisi > 0) ya da istemcinin açtığı bellek penceresinin
+değişmiş olması (başka biri yeni pencere açmış).
+
+Gecikme kaydı (2026-12-13; eşiksiz, yalnız rapora): her /kodla için metin sayısı, istemcinin ölçtüğü süre (HTTP
+dahil) ve sunucunun bildirdiği süre `gecikmeler` listesine eklenir. Metin kaydedilmez.
 
 Gruplama (ölçüm ile gidiş-dönüş betiği aynı yolu kullanır): tablo yüklenince tablonun bütün sütun metinleri TEK
 istekte (tablo_kodla); anlam katmanına giden her ifade tek başına, tek istekte (ifade_kodla).
@@ -27,6 +31,7 @@ import base64
 import json
 import math
 import os
+import time
 import urllib.error
 import urllib.request
 from enum import Enum
@@ -98,6 +103,8 @@ class BilgeIstemcisi:
             raise ValueError("zorunlu mod ön kayıttaki kimlikle çalışır (beklenen=beklenen_kimlik())")
         self.etkin = self.mod is not BilgeModu.KAPALI
         self.istek_sayisi = 0            # bu istemcinin gönderdiği POST /kodla sayısı
+        self.gecikmeler: list[dict[str, Any]] = []   # {"metin": n, "istemci_ms", "sunucu_ms"}; başarılı istekler
+        self.pencere_no: int | None = None           # bellek_penceresi_baslat()'ın açtığı pencere
         self.uyarilar: list[str] = []
         self.ilk: dict[str, Any] | None = None   # baslat(): pid, baslangic, sunucunun o anki istek sayısı
         self.boyut: int | None = None
@@ -172,7 +179,9 @@ class BilgeIstemcisi:
         self.istek_sayisi += 1
         try:
             sinir = self.kodla_zaman_siniri(len(metinler)) if zaman_asimi is None else zaman_asimi
+            t0 = time.perf_counter()
             y = self._istek("/kodla", {"kimlik": kimlik, "metinler": list(metinler)}, sinir)
+            istemci_ms = 1000 * (time.perf_counter() - t0)
         except _IstekHatasi as e:
             return self._hata(f"/kodla: {e}")
         try:
@@ -193,7 +202,26 @@ class BilgeIstemcisi:
             if y.get("istek_no") != beklenen_no:
                 raise BilgeHatasi(f"istek numarası {y.get('istek_no')} (beklenen {beklenen_no}): sunucu yeniden "
                                   "başlamış ya da başka bir istemci kullanmış")
+        self.gecikmeler.append({"metin": len(metinler), "istemci_ms": round(istemci_ms, 2),
+                                "sunucu_ms": y.get("sure_ms")})
         return v
+
+    def bellek_penceresi_baslat(self) -> dict[str, Any] | None:
+        """Sunucuda yeni bellek penceresi açar (ölçümde K+Bilge'nin ilk komutundan hemen önce); numarasını saklar.
+        Bitiş denetimi pencerenin aynı kaldığını denetler."""
+        if not self.etkin:
+            return None
+        if self.ilk is None and self.baslat() is None:
+            return None
+        try:
+            y = self._istek("/bellek_penceresi", {})
+        except _IstekHatasi as e:
+            return self._hata(f"/bellek_penceresi: {e}")
+        p = y.get("bellek_penceresi") if isinstance(y, dict) else None
+        if not isinstance(p, dict) or not isinstance(p.get("no"), int):
+            return self._hata("/bellek_penceresi yanıtı bozuk")
+        self.pencere_no = p["no"]
+        return p
 
     def tablo_kodla(self, sutun_metinleri: list[str], kimlik: str | None = None) -> np.ndarray | None:
         """Bir tablonun bütün sütun metinleri, tek istekte."""
@@ -219,13 +247,16 @@ class BilgeIstemcisi:
         if artis != self.istek_sayisi:
             sorunlar.append(f"sunucu {artis} istek saydı, istemci {self.istek_sayisi} gönderdi")
         gonderilemeyen = s.get("gonderilemeyen_sayisi")
+        pencere = s.get("bellek_penceresi")
+        if self.pencere_no is not None and (pencere or {}).get("no") != self.pencere_no:
+            sorunlar.append(f"bellek penceresi değişmiş ({(pencere or {}).get('no')}, açılan {self.pencere_no})")
         if gonderilemeyen != 0:
             sorunlar.append(f"sunucu {gonderilemeyen} cevabı gönderemedi" if isinstance(gonderilemeyen, int)
                             else "sunucu gonderilemeyen_sayisi bildirmiyor")
         if sorunlar:
             return self._hata("bitiş denetimi: " + "; ".join(sorunlar))
         return {"istek_sayisi": self.istek_sayisi, "pid": s.get("pid"), "hata_sayisi": s.get("hata_sayisi"),
-                "gonderilemeyen_sayisi": gonderilemeyen, "bellek_mb": s.get("bellek_mb")}
+                "gonderilemeyen_sayisi": gonderilemeyen, "bellek_mb": s.get("bellek_mb"), "bellek_penceresi": pencere}
 
 
 class GrupluBilgeModeli:

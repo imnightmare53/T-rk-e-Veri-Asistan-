@@ -16,7 +16,7 @@ import pytest
 
 from nlu.bilge_istemci import (BilgeHatasi, BilgeIstemcisi, BilgeModu, GrupluBilgeModeli, KIMLIK_ALANLARI,
                                beklenen_kimlik, kimlik_farklari)
-from nlu.bilge_sunucu import STS, main as sunucu_main, sunucu_kur
+from nlu.bilge_sunucu import BellekPenceresi, STS, main as sunucu_main, ornekleyici_baslat, sunucu_kur
 
 BOYUT = 8
 
@@ -53,9 +53,9 @@ def _beklenen() -> dict:
 def sunucu_ac():
     acilanlar = []
 
-    def ac(kodlayici=None, kimlik=None):
+    def ac(kodlayici=None, kimlik=None, **kw):
         gunluk = io.StringIO()
-        s = sunucu_kur(kodlayici or SahteKodlayici(), kimlik or _kimlik(), port=0, gunluk=gunluk)
+        s = sunucu_kur(kodlayici or SahteKodlayici(), kimlik or _kimlik(), port=0, gunluk=gunluk, **kw)
         threading.Thread(target=s.serve_forever, daemon=True).start()
         acilanlar.append(s)
         s.gunluk = gunluk
@@ -377,3 +377,116 @@ def test_gruplama_tablo_tek_istek_ifade_tek_basina(sunucu_ac):
     model.vektor("bölge")                            # t2'nin sütunları ayrı istekte
     assert kod.gelen == [["ürün cins", "bölge", "satış tutar"], ["ürün çeşit"], ["bölge", "il"]]
     assert model.benzerlik("bölge", "il") == pytest.approx(float(model.vektor("bölge") @ model.vektor("il")))
+
+
+# --- bellek penceresi (E4-boyunca) ve gecikme kaydı (2026-12-13) -----------
+class SahteBellek:
+    """Sırayla verilen çalışma kümesi değerlerini döndürür (sonuncuda kalır); None: okunamadı."""
+
+    def __init__(self, *degerler):
+        self.degerler, self.i = list(degerler), 0
+
+    def __call__(self):
+        d = self.degerler[min(self.i, len(self.degerler) - 1)]
+        self.i += 1
+        return None if d is None else {"calisma_kumesi": d, "tepe_calisma_kumesi": d, "ozel": d, "tepe_ozel": d}
+
+
+def test_pencere_en_dusugu_tutar_ve_yenisi_siler():
+    saat = iter([0.0, 1.0, 4.0, 4.5, 10.0, 11.0])
+    p = BellekPenceresi(SahteBellek(5700, 5400, 5800, 5650, 5600, 5900), saat=lambda: next(saat))
+    for _ in range(3):
+        p.ornekle()
+    o = p.ozet()
+    assert (o["no"], o["ornek_sayisi"], o["en_dusuk_calisma_kumesi"], o["en_uzun_aralik_sn"]) == (0, 3, 5400, 3.0)
+    y = p.yeni()                                   # yeni pencere: 5400 unutulur, açılışta bir örnek (5650)
+    assert (y["no"], y["ornek_sayisi"], y["en_dusuk_calisma_kumesi"], y["en_uzun_aralik_sn"]) == (1, 1, 5650, 0.0)
+    p.ornekle()
+    p.ornekle()
+    o = p.ozet()
+    assert (o["ornek_sayisi"], o["en_dusuk_calisma_kumesi"], o["en_uzun_aralik_sn"]) == (3, 5600, 5.5)
+
+
+def test_pencere_okunamayan_ornek_sayilir():
+    p = BellekPenceresi(SahteBellek(5700, None, 5800))
+    for _ in range(3):
+        p.ornekle()
+    o = p.ozet()
+    assert (o["ornek_sayisi"], o["okunamayan"], o["en_dusuk_calisma_kumesi"]) == (2, 1, 5700)
+
+
+def test_ornekleyici_arka_planda_ornekler():
+    p = BellekPenceresi(SahteBellek(5600))
+    dur = ornekleyici_baslat(p, aralik_sn=0.02)
+    son = time.time() + 5
+    while p.ozet()["ornek_sayisi"] < 3 and time.time() < son:
+        time.sleep(0.01)
+    dur.set()
+    assert p.ozet()["ornek_sayisi"] >= 3
+
+
+def test_saglikta_pencere_ve_istek_sirasinda_ornek(sunucu_ac):
+    """/kodla'nın sonunda örnek alınır: kodlama sırasındaki düşüş (5300) sonradan düzelse de en düşük olarak kalır;
+    bellek_mb ise o anki değeri (5800) gösterir. Arka plan örnekleyicisi bu testte fiilen kapalı (3600 sn)."""
+    ck = {"deger": 5800}
+
+    class DusurenKodlayici(SahteKodlayici):
+        def kodla(self, metinler):
+            ck["deger"] = 5300
+            return super().kodla(metinler)
+
+    s = sunucu_ac(DusurenKodlayici(), bellek_okuyucu=lambda: {"calisma_kumesi": ck["deger"]}, bellek_araligi_sn=3600)
+    ist = _zorunlu(s.adres)
+    ist.ifade_kodla("a")
+    ck["deger"] = 5800
+    y = ist.saglik()
+    p = y["bellek_penceresi"]
+    assert p["no"] == 0 and p["en_dusuk_calisma_kumesi"] == 5300 and p["okunamayan"] == 0
+    assert y["bellek_mb"]["calisma_kumesi"] == 5800
+
+
+def test_pencere_acmak_istek_sayacini_artirmaz(sunucu_ac):
+    s = sunucu_ac(bellek_okuyucu=SahteBellek(5300, 5700), bellek_araligi_sn=3600)
+    ist = _zorunlu(s.adres)
+    ist.baslat()
+    p = ist.bellek_penceresi_baslat()
+    assert p["no"] == 1 and p["en_dusuk_calisma_kumesi"] == 5700 and ist.pencere_no == 1
+    ist.ifade_kodla("a")                          # istek numarası denetimi (zorunlu) hâlâ tutuyor
+    son = ist.bitis_denetimi()
+    assert son["istek_sayisi"] == 1 and s.durum.istek_sayisi == 1
+    assert son["bellek_penceresi"]["no"] == 1 and son["bellek_penceresi"]["en_dusuk_calisma_kumesi"] == 5700
+
+
+def test_baskasinin_actigi_pencere_bitiste_yakalanir(sunucu_ac):
+    s = sunucu_ac(bellek_okuyucu=SahteBellek(5700), bellek_araligi_sn=3600)
+    ist = _zorunlu(s.adres)
+    ist.bellek_penceresi_baslat()
+    ist.ifade_kodla("a")
+    _zorunlu(s.adres).bellek_penceresi_baslat()   # araya giren: düşük değer silinmiş olabilir
+    with pytest.raises(BilgeHatasi, match="bellek penceresi değişmiş"):
+        ist.bitis_denetimi()
+
+
+def test_pencere_acilmadiysa_bitis_denetimi_pencereyi_yine_bildirir(sunucu_ac):
+    s = sunucu_ac(bellek_okuyucu=SahteBellek(5700), bellek_araligi_sn=3600)
+    ist = _zorunlu(s.adres)
+    ist.ifade_kodla("a")
+    assert ist.bitis_denetimi()["bellek_penceresi"]["no"] == 0
+
+
+def test_gecikme_kaydi_metin_icermez(sunucu_ac):
+    s = sunucu_ac()
+    ist = _zorunlu(s.adres)
+    ist.ifade_kodla("gizli ifade")
+    ist.kodla(["x", "y", "z"])
+    assert [g["metin"] for g in ist.gecikmeler] == [1, 3]
+    assert all(g["istemci_ms"] >= 0 and isinstance(g["sunucu_ms"], float) for g in ist.gecikmeler)
+    assert "gizli" not in json.dumps(ist.gecikmeler)
+
+
+def test_bilinmeyen_post_yolu_404_ve_sayac_artmaz(sunucu_ac):
+    s = sunucu_ac()
+    ist = _zorunlu(s.adres)
+    with pytest.raises(Exception):
+        ist._istek("/baska", {})
+    assert s.durum.istek_sayisi == 0

@@ -35,10 +35,25 @@ def test_sanal_kapilar(bos, e5, e6):
     assert not k.e5(None)["gecti"] and not k.e6(None)["gecti"]
 
 
-def test_e3():
-    assert k.e3(184.4)["gecti"] and k.e3(300.0)["gecti"] and not k.e3(300.1)["gecti"]
-    s = k.e3(310, "E3-son", "ölçüm sonunda")
-    assert s["ad"] == "E3-son" and "<= 300 ms: KALDI" in s["satir"]
+def _pencere(en_dusuk, n=1500, okunamayan=0):
+    return {"no": 1, "baslangic": "2026-12-14T10:00:00", "ornek_sayisi": n, "okunamayan": okunamayan,
+            "en_dusuk_calisma_kumesi": en_dusuk, "en_dusuk_zaman": "2026-12-14T10:05:00", "en_uzun_aralik_sn": 1.2}
+
+
+@pytest.mark.parametrize("en_dusuk, gecti", [(5665, True), (5500, True), (5499, False), (943, False)])
+def test_e4_boyunca(en_dusuk, gecti):
+    """3. gidiş-dönüşün açılış değeri (5665) geçer; 1. gidiş-dönüşün kırpılmış değeri (943) kalır."""
+    s = k.e4_boyunca(_pencere(en_dusuk))
+    assert s["gecti"] is gecti and s["ad"] == "E4-boyunca" and "K+Bilge satırı boyunca" in s["satir"]
+
+
+@pytest.mark.parametrize("pencere", [None, "bozuk", _pencere(None, n=0), _pencere(5800, okunamayan=1)])
+def test_e4_boyunca_gosterilemezse_kalir(pencere):
+    assert not k.e4_boyunca(pencere)["gecti"]
+
+
+def test_e3_artik_kapi_degil():
+    assert not hasattr(k, "e3") and not hasattr(k, "E3_MS")
 
 
 def _kayit(tmp_path, zaman, acilis, gecti=True):
