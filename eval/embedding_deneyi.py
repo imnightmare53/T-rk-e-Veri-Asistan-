@@ -93,12 +93,14 @@ def kucuk_gecikme(model, ifadeler: list[str]) -> float:
 def gecikmeler() -> dict[str, float]:
     """Koşul (c): CPU, Gemma açık; model başına dtype'lar arasında en hızlı ortanca."""
     yol = SONUCLAR / "embedding_gecikme.jsonl"
+    sistem_adi = {m: s for s, m in CUMLE_MODELLERI.items()}       # "bilge" -> "K+Bilge"
     en_iyi: dict[str, float] = {}
     if yol.exists():
         for satir in yol.read_text(encoding="utf-8").splitlines():
             d = json.loads(satir)
             if d["aygit"] == "cpu" and d["kosul"] == "gemma_acik":
-                en_iyi[d["model"]] = min(en_iyi.get(d["model"], float("inf")), d["tek_ifade_ortanca_ms"])
+                ad = sistem_adi[d["model"]]
+                en_iyi[ad] = min(en_iyi.get(ad, float("inf")), d["tek_ifade_ortanca_ms"])
     return en_iyi
 
 
@@ -110,7 +112,7 @@ def karar(satirlar, gecikme_ms: dict[str, float]) -> str:
     for ad in ADAYLAR:
         ms = gecikme_ms.get(ad)
         ok = ms is not None and ms <= GECIKME_SINIRI_MS
-        cikti.append(f"| {ad} | {LISANS[ad]} | {'ölçülmedi' if ms is None else f'{ms:.1f}'} | {'evet' if ok else 'HAYIR'} |")
+        cikti.append(f"| {ad} | {LISANS[ad]} | {'ölçülmedi' if ms is None else f'{ms:.3g}'} | {'evet' if ok else 'HAYIR'} |")
         if ok:
             gecen.append(ad)
     cikti += ["\n## Karar (önceden yazılmış kural)\n",
