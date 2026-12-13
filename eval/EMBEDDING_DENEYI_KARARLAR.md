@@ -89,6 +89,24 @@ Her aday ayrıca K ile karşılaştırılır ve raporlanır.
 Bu kuralın bilinen sonucu: 116 örnekle anlamlı fark zor çıkar; büyük model birkaç örnek önde bitse de küçük
 model seçilebilir. Sonuç beklenenden farklı çıksa da olduğu gibi raporlanır.
 
+## Ölçümden sonra eklendi (13 Aralık 2026)
+
+Bu bölüm sınama sonuçları görüldükten **sonra** yazıldı; yukarıdaki kararları değiştirmez, belgede açık
+kalan bir ayrıntıyı ve sonradan yapılan kontrolleri kayda geçirir.
+
+- **Gecikme kapısında veri türü.** Belge, Bilge'nin vektörlerinin bfloat16 ile hesaplanacağını yazıyordu;
+  gecikme kapısında hangi veri türünün kullanılacağını yazmıyordu. Kod (ölçümden önce yazıldı, commit
+  `1307c42`) her model için ölçülen veri türleri arasında **en hızlısını** kullanır. Bilge CPU'da (Gemma
+  açık) bfloat16 ile 995 ms (kapıdan kalır), float32 ile 244 ms (geçer). Yani Bilge kapıyı float32 ile
+  geçti; doğruluğu ise GPU'da bfloat16 vektörlerle ölçüldü.
+- **float32 kontrolü.** Bilge CPU float32 ile de mantık kontrolünden geçti (kart örneği 0,8556 ve 0,2099).
+  Sınamada CPU float32 vektörleriyle (τ ve biçim ayarda bfloat16 ile seçilenler) ilk tahminlerin 115/116'sı
+  bfloat16 ile aynı; farklı olan tek örnek "koordinat" (bfloat16 longitude, float32 latitude). Bu
+  karşılaştırma hiçbir seçime girmez.
+- **Kapı hatası.** İlk sınama çalıştırması (kod `1307c42`) gecikme kapısında model adlarını eşleyemedi,
+  BGE-m3 ve Bilge'yi "ölçülmedi" sayıp eledi ve K+R küçük'ü seçti. Hata `641dd10`'da düzeltildi; doğruluk
+  sayıları değişmedi.
+
 ## Kod
 
 `eval/embedding_deneyi.py` (puanlama, `eval/sutun_deneyi.py` işlevlerini kullanır) ve
