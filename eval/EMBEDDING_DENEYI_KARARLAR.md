@@ -12,7 +12,7 @@ modelini ekler. Bilge doğrudan seçilmez; ölçülür.
 | K | yok (yalnız kurallar) | – |
 | K+R küçük | KeNet ile uyarlanmış Türkçe kelime vektörleri (bugünkü ürün) | 38 MB |
 | K+BGE-m3 | `BAAI/bge-m3`, yoğun (dense) vektör, MIT lisansı | ~2170 MB |
-| K+Bilge | `BILGEM-AI/Bilge-embedding-1B`, bilge-community-1.0 lisansı | ~2420 MB |
+| K+Bilge | Bilge-embedding-1B (`BILGEM-AI/Bilge-embedding-1B`, 1,27 milyar parametre), bilge-community-1.0 lisansı | ~2420 MB |
 
 Model katmana aynı yoldan girer: kurallar zayıfsa (en iyi kural puanı ≤ 0,5) ifade ile her sütun adının
 benzerliği hesaplanır; benzerlik ≥ τ ise anlam kanıtı = 0,7 × benzerlik. Kodun geri kalanı değişmez.
@@ -142,6 +142,36 @@ vektörleri tablo yüklenince bir kez hesaplanır.
 
 **Karar kuralı:** DONDURMA.md, "Dondurma-5 ön kaydı: anlam modeli" (2026-12-13, taze_tur5 açılmadan önce).
 Ana sistem K; K+Bilge üç şart birlikte sağlanırsa ürüne girer, sağlanmazsa "ölçüldü, alınmadı".
+
+## Bilge: ad, marka ve atıf (13 Aralık 2026)
+
+**Model adı ve boyutu.** Raporlarda NOTICE'taki ad kullanılır: **Bilge-embedding-1B**. Parametre sayısı ağırlık
+dosyasının başlığından sayıldı: **1.268.058.112** (1,27 milyar; 146 tensör, hepsi bfloat16; sözcük gömme
+tablosu 144.000 × 2048, çıkış katmanıyla paylaşımlı). Dosya boyutu (2.536.132.168 bayt) bununla tutarlı.
+Model kartındaki "1.3B" bu sayının yuvarlanmışıdır.
+
+**Lisans dosyaları:** `licenses/bilge/` (LICENSE ve NOTICE, SHA-256 değerleri oradaki README'de).
+
+**Ad kullanımı kısıtları** (LICENSE, Part I; TRADEMARK.md henüz okunmadı, aşağıya bakın):
+
+- **Madde 1, adlandırma:** "Tübitak Bilge" adı, "Tübitak Bilge-" ön eki ve resmî sürüm adlandırması ("-Base",
+  "-Instruct", "-Chat", "-Coder", "-VL", "-Embedding" gibi ekler dahil) lisans verene ayrılmıştır. Modelden
+  türetilen bir model dağıtılırsa adı kendi adımızla başlamalı; "Tübitak Bilge" ancak ikinci sırada geçebilir ve
+  ad resmî bir Bilge sürümü sanılacak biçimde kurulamaz. Bu projede model değiştirilmez ve dağıtılmaz; yalnız
+  kullanılır.
+- **Madde 3, onay ima etmeme:** Yalnız modelin kaynağını doğru belirten kullanım serbesttir. TÜBİTAK ya da TÜBİTAK
+  BİLGEM'in projeyi onayladığı, desteklediği, sınadığı, sertifikalandırdığı ya da proje ile ortak olduğu ima
+  edilemez. Raporda, sunumda ve posterde "Bilge ile geliştirilmiştir" dışında bir ilişki ifadesi kullanılmaz.
+- **Madde 4, marka:** "Tübitak Bilge" TÜBİTAK BİLGEM'in markasıdır. Lisans, Madde 1–2'deki zorunlu atıf ve
+  kaynağı belirten kullanım dışında marka kullanma hakkı vermez. Logo kullanılmaz.
+
+**TRADEMARK.md:** Hugging Face deposunda kapılı; bu makinede Hugging Face oturumu olmadığı için 13 Aralık'ta
+indirilemedi. Okununca kısıtları bu bölüme eklenir.
+
+**Atıf metni (kullanıcı kararı 2026-12-13):** **"Bilge ile geliştirilmiştir (Built with Bilge – bilge.gov.tr/license)"**.
+Bilge ürüne girerse (DONDURMA.md, dondurma-5 ön kaydındaki üç şart) uygulamanın "hakkında" bölümüne ve postere
+eklenir. Lisans Madde 2 bağlantıyı şart koşar: uygulamada metin https://bilge.gov.tr/license adresine bağlantı
+olur. Bilge ürüne girmezse atıf gerekmez; raporda model kaynağıyla birlikte anılır.
 
 ## Kod
 

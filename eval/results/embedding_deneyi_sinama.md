@@ -1,6 +1,7 @@
-# Embedding deneyi (2026-12-13 17:04)
-Kod: commit `d3c2469e9491`
+# Embedding deneyi (2026-12-13 17:19)
+Kod: commit `d1baec8dc260`
 Ayar: 80 örnek · Sınama: 116 örnek (ÖLÇÜLDÜ). Kararlar: eval/EMBEDDING_DENEYI_KARARLAR.md. Birincil ölçüt: sınamada ilk-1 doğruluk.
+Modeller: Bilge-embedding-1B (TÜBİTAK BİLGEM; 1.268.058.112 parametre, ağırlık dosyasının başlığından sayıldı; lisans bilge-community-1.0, licenses/bilge/) · BGE-m3 (BAAI, MIT) · K+R küçük (KeNet ile uyarlanmış Türkçe kelime vektörleri).
 
 ## Ayarda seçilenler
 
@@ -16,12 +17,12 @@ K+Bilge: dtype bfloat16, sürümler {'torch': '2.11.0+cu128', 'transformers': '5
 
 ## Ayar kümesi (seçimler burada yapıldı)
 
-| Sistem | MB | τ | Doğruluk | MRR | Yanlış alarm | esanlam | kontrol | yakin_kavram | negatif | ingilizce | kisaltma | tuzak | belirsiz | aciklama | tek_olcu |
+| Sistem | MB | τ | Doğruluk | MRR | Yanlış alarm | esanlam | kontrol | yakin_kavram | negatif | ingilizce | kisaltma | belirsiz | tuzak | aciklama | tek_olcu |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| K |  |  |  68.8 |  70.3 |  13.3 |  64.3 |  92.9 |  33.3 |  90.9 |   -   |  66.7 |  75.0 |  66.7 |  50.0 |   -   |
-| K+R küçük | 38 | 0.65 |  73.8 |  74.6 |  13.3 |  71.4 | 100.0 |  41.7 |  90.9 |   -   |  66.7 |  75.0 |  66.7 |  50.0 |   -   |
-| K+BGE-m3 | 2187 | 0.80 |  73.8 |  74.6 |  13.3 |  71.4 | 100.0 |  41.7 |  90.9 |   -   |  66.7 |  75.0 |  66.7 |  50.0 |   -   |
-| K+Bilge | 2429 | 0.75 |  77.5 |  79.2 |  13.3 |  75.0 | 100.0 |  58.3 |  90.9 |   -   |  66.7 |  75.0 |  66.7 |  50.0 |   -   |
+| K |  |  |  68.8 |  70.3 |  13.3 |  64.3 |  92.9 |  33.3 |  90.9 |   -   |  66.7 |  66.7 |  75.0 |  50.0 |   -   |
+| K+R küçük | 38 | 0.65 |  73.8 |  74.6 |  13.3 |  71.4 | 100.0 |  41.7 |  90.9 |   -   |  66.7 |  66.7 |  75.0 |  50.0 |   -   |
+| K+BGE-m3 | 2187 | 0.80 |  73.8 |  74.6 |  13.3 |  71.4 | 100.0 |  41.7 |  90.9 |   -   |  66.7 |  66.7 |  75.0 |  50.0 |   -   |
+| K+Bilge | 2429 | 0.75 |  77.5 |  79.2 |  13.3 |  75.0 | 100.0 |  58.3 |  90.9 |   -   |  66.7 |  66.7 |  75.0 |  50.0 |   -   |
 
 ## Sayılarla
 
@@ -60,16 +61,16 @@ K+Bilge: dtype bfloat16, sürümler {'torch': '2.11.0+cu128', 'transformers': '5
 
 ## SINAMA kümesi (son ölçüm; 5 Aralık'ta bir kez görüldü)
 
-| Sistem | MB | τ | Doğruluk | MRR | Yanlış alarm | esanlam | kontrol | yakin_kavram | negatif | ingilizce | kisaltma | tuzak | belirsiz | aciklama | tek_olcu |
+| Sistem | MB | τ | Doğruluk | MRR | Yanlış alarm | esanlam | kontrol | yakin_kavram | negatif | ingilizce | kisaltma | belirsiz | tuzak | aciklama | tek_olcu |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| K |  |  |  60.3 |  61.2 |  27.8 |  44.0 | 100.0 |  20.0 |  86.7 |  76.0 |  50.0 |   0.0 |  25.0 |  75.0 |   0.0 |
-| K+R küçük | 38 | 0.65 |  60.3 |  61.2 |  27.8 |  44.0 | 100.0 |  20.0 |  86.7 |  76.0 |  50.0 |   0.0 |  25.0 |  75.0 |   0.0 |
-| K+BGE-m3 | 2187 | 0.80 |  60.3 |  61.2 |  27.8 |  44.0 | 100.0 |  20.0 |  86.7 |  76.0 |  50.0 |   0.0 |  25.0 |  75.0 |   0.0 |
-| K+Bilge | 2429 | 0.75 |  71.6 |  76.0 |  33.3 |  68.0 | 100.0 |  46.7 |  80.0 |  80.0 | 100.0 |   0.0 |  75.0 |  75.0 |   0.0 |
+| K |  |  |  60.3 |  61.2 |  27.8 |  44.0 | 100.0 |  20.0 |  86.7 |  76.0 |  50.0 |  25.0 |   0.0 |  75.0 |   0.0 |
+| K+R küçük | 38 | 0.65 |  60.3 |  61.2 |  27.8 |  44.0 | 100.0 |  20.0 |  86.7 |  76.0 |  50.0 |  25.0 |   0.0 |  75.0 |   0.0 |
+| K+BGE-m3 | 2187 | 0.80 |  60.3 |  61.2 |  27.8 |  44.0 | 100.0 |  20.0 |  86.7 |  76.0 |  50.0 |  25.0 |   0.0 |  75.0 |   0.0 |
+| K+Bilge | 2429 | 0.75 |  71.6 |  76.0 |  33.3 |  68.0 | 100.0 |  46.7 |  80.0 |  80.0 | 100.0 |  75.0 |   0.0 |  75.0 |   0.0 |
 
 ## SINAMA kümesi, yalnız kullanici örnekleri
 
-| Sistem | MB | τ | Doğruluk | MRR | Yanlış alarm | esanlam | kontrol | yakin_kavram | negatif | ingilizce | kisaltma | tuzak | belirsiz | aciklama | tek_olcu |
+| Sistem | MB | τ | Doğruluk | MRR | Yanlış alarm | esanlam | kontrol | yakin_kavram | negatif | ingilizce | kisaltma | belirsiz | tuzak | aciklama | tek_olcu |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | K |  |  |  61.3 |  68.5 |  25.0 |  50.0 | 100.0 |  50.0 |  75.0 |  66.7 |   -   |   -   |   -   | 100.0 |   0.0 |
 | K+R küçük | 38 | 0.65 |  61.3 |  68.5 |  25.0 |  50.0 | 100.0 |  50.0 |  75.0 |  66.7 |   -   |   -   |   -   | 100.0 |   0.0 |
@@ -78,12 +79,12 @@ K+Bilge: dtype bfloat16, sürümler {'torch': '2.11.0+cu128', 'transformers': '5
 
 ## SINAMA kümesi, yalnız gelistirici örnekleri
 
-| Sistem | MB | τ | Doğruluk | MRR | Yanlış alarm | esanlam | kontrol | yakin_kavram | negatif | ingilizce | kisaltma | tuzak | belirsiz | aciklama | tek_olcu |
+| Sistem | MB | τ | Doğruluk | MRR | Yanlış alarm | esanlam | kontrol | yakin_kavram | negatif | ingilizce | kisaltma | belirsiz | tuzak | aciklama | tek_olcu |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| K |  |  |  60.0 |  58.5 |  28.6 |  40.0 | 100.0 |  15.4 |  90.9 |  84.6 |  50.0 |   0.0 |  25.0 |  66.7 |   0.0 |
-| K+R küçük | 38 | 0.65 |  60.0 |  58.5 |  28.6 |  40.0 | 100.0 |  15.4 |  90.9 |  84.6 |  50.0 |   0.0 |  25.0 |  66.7 |   0.0 |
-| K+BGE-m3 | 2187 | 0.80 |  60.0 |  58.5 |  28.6 |  40.0 | 100.0 |  15.4 |  90.9 |  84.6 |  50.0 |   0.0 |  25.0 |  66.7 |   0.0 |
-| K+Bilge | 2429 | 0.75 |  71.8 |  74.6 |  35.7 |  66.7 | 100.0 |  46.2 |  81.8 |  84.6 | 100.0 |   0.0 |  75.0 |  66.7 |   0.0 |
+| K |  |  |  60.0 |  58.5 |  28.6 |  40.0 | 100.0 |  15.4 |  90.9 |  84.6 |  50.0 |  25.0 |   0.0 |  66.7 |   0.0 |
+| K+R küçük | 38 | 0.65 |  60.0 |  58.5 |  28.6 |  40.0 | 100.0 |  15.4 |  90.9 |  84.6 |  50.0 |  25.0 |   0.0 |  66.7 |   0.0 |
+| K+BGE-m3 | 2187 | 0.80 |  60.0 |  58.5 |  28.6 |  40.0 | 100.0 |  15.4 |  90.9 |  84.6 |  50.0 |  25.0 |   0.0 |  66.7 |   0.0 |
+| K+Bilge | 2429 | 0.75 |  71.8 |  74.6 |  35.7 |  66.7 | 100.0 |  46.2 |  81.8 |  84.6 | 100.0 |  75.0 |   0.0 |  66.7 |   0.0 |
 
 ## Sayılarla
 
@@ -106,7 +107,7 @@ K+Bilge: dtype bfloat16, sürümler {'torch': '2.11.0+cu128', 'transformers': '5
 
 | Aday | Lisans | Tek ifade, CPU, Gemma açık (ms) | Geçti |
 |---|---|---|---|
-| K+R küçük | proje içi (KeNet + potion, önceki deney) | 0.0484 | evet |
+| K+R küçük | proje içi (KeNet + potion, önceki deney) | 0.0146 | evet |
 | K+BGE-m3 | MIT: izinli | 61.7 | evet |
 | K+Bilge | bilge-community-1.0: izinli, "Bilge ile geliştirilmiştir" atfı şart (Madde 2, 6) | 244 | evet |
 
@@ -152,6 +153,6 @@ Not: bu raporun ilk üretimi (kod commit 1307c42) gecikme kapısındaki model ad
 | bilge | cpu | float32 | kapalı | 14.5 | 236.9 | 275.9 | 1378.5 |
 | bilge | cuda | bfloat16 | açık | 10.2 | 17.8 | 23.0 | 27.9 |
 | bilge | cuda | bfloat16 | kapalı | 12.8 | 17.9 | 23.4 | 26.6 |
-| K+R küçük | cpu | float32 | kapalı | – | 0.0484 | – | – |
+| K+R küçük | cpu | float32 | kapalı | – | 0.0146 | – | – |
 
 Ölçüm sırasında Ollama'da yüklü model yoktu (sunucu günlüğünde 10:25'ten sonra model yükleme ya da üretim isteği yok; görev listesinde model çalıştıran süreç yok). Gemma açık koşulunda sunucu boştaydı (istek gönderilmedi).

@@ -1209,6 +1209,10 @@ Bilge τ 0,75, kök biçim, `sts` istemi, CPU float32). İki satır taze_tur5'in
 **Şartlar sağlanmazsa** üründe K kalır; Bilge raporda "ölçüldü, alınmadı" diye geçer ve sayıları olduğu gibi
 verilir. Sonuç beklenenden farklı çıksa da kural değiştirilmez.
 
+**Atıf (Bilge ürüne girerse):** "Bilge ile geliştirilmiştir (Built with Bilge – bilge.gov.tr/license)" uygulamanın
+"hakkında" bölümüne (bağlantılı) ve postere eklenir; ad ve marka kısıtları `eval/EMBEDDING_DENEYI_KARARLAR.md`'de,
+lisans dosyaları `licenses/bilge/`'de.
+
 **Süre ölçüm koşulu (kullanıcı kararı 2026-12-13):** K ve K+Bilge'nin süreleri aynı koşulda ölçülür: aynı makine,
 Gemma sunucusu açık (dondurma-5 sunucu ayarıyla), başka model yüklü değil (Ollama dahil; ölçümden önce denetlenir ve
 raporda yazılır). İki satır aynı oturumda, art arda ölçülür.
