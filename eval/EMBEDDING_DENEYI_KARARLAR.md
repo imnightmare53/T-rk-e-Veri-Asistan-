@@ -1,0 +1,96 @@
+# Embedding deneyi: önceden yazılan kararlar
+
+Bu belge hiçbir embedding modeli çalıştırılmadan ve hiçbir sonuç görülmeden **önce** yazıldı ve commit'lendi.
+Soru: sütun eşleştirmede kuralların zayıf kaldığı yerde hangi anlam modeli kullanılmalı?
+Önceki deney (eval/SUTUN_DENEYI_KARARLAR.md) "K+R küçük"ü seçti; bu deney ona iki cümle düzeyi embedding
+modelini ekler. Bilge doğrudan seçilmez; ölçülür.
+
+## Satırlar
+
+| Satır | Anlam modeli | Disk |
+|---|---|---|
+| K | yok (yalnız kurallar) | – |
+| K+R küçük | KeNet ile uyarlanmış Türkçe kelime vektörleri (bugünkü ürün) | 38 MB |
+| K+BGE-m3 | `BAAI/bge-m3`, yoğun (dense) vektör, MIT lisansı | ~2170 MB |
+| K+Bilge | `BILGEM-AI/Bilge-embedding-1B`, bilge-community-1.0 lisansı | ~2420 MB |
+
+Model katmana aynı yoldan girer: kurallar zayıfsa (en iyi kural puanı ≤ 0,5) ifade ile her sütun adının
+benzerliği hesaplanır; benzerlik ≥ τ ise anlam kanıtı = 0,7 × benzerlik. Kodun geri kalanı değişmez.
+
+## Kümeler
+
+- **Ayar:** 80 örnek (satış, hastane, doğalgaz müşteri). Bütün seçimler burada yapılır.
+- **Sınama:** 116 örnek (okul, insan kaynakları, müze, raylı sistem, doğalgaz aylık).
+  **Not: bu küme 5 Aralık 2026'da önceki deneyde bir kez ölçüldü.** Eşikler orada da yalnız ayar kümesinde
+  seçilmişti, ama sonuçlar görüldü; artık "hiç görülmemiş veri" değildir. Bu yüzden buradaki seçim
+  **geçicidir**; kesin hüküm taze_tur5 ablasyonunda verilir.
+
+## Birincil ölçüt
+
+**Sınama kümesinde ilk-1 doğruluk:** ilk aday beklenen sütunlardan biri mi (beklenen boşsa: hiçbir sütun
+önerilmemesi doğrudur). Önceki deneyle aynı ölçüttür; karar kuralı da buna göre işler.
+
+İkincil (karara girmez): MRR, yanlış alarm oranı, tür kırılımları, kullanıcı/geliştirici kırılımı.
+İlk-2 ve uçtan uca (komutun tamamı) bu deneyde ölçülmez; uçtan uca etki taze_tur5'te ölçülür.
+
+## Ayar kümesinde seçilenler
+
+Her model için yalnız ayar kümesinde, birlikte:
+
+- τ: 0,20 – 0,80, 0,05 adım.
+- Giriş biçimi: ifadenin kökleri ("ürün cins") ya da yüzey biçimi ("ürün cinsi"). Cümle modelleri
+  yüzey biçimle eğitildiği için bu seçim açık bırakıldı.
+
+Seçim: doğruluğu en yüksek (τ, biçim); eşitlikte yüksek τ, sonra kök (bugünkü sistem). Sütun tarafı
+herkes için aynıdır: `sutun_temsili` (Türkçeleştirilmiş sütun adı).
+
+## Model ayarları (sabit, ayarlanmaz)
+
+- Bilge: model kartındaki `sts` istemi iki tarafa da ("Yönerge: Anlamsal olarak benzer metni getirin\nSorgu: "),
+  bfloat16, ortalama havuzlama + L2 normalleştirme (modelin kendi yapılandırması).
+- BGE-m3: istem yok, yalnız yoğun vektör (sentence-transformers yapılandırması: CLS + L2), float32.
+- Vektörler bir kez hesaplanıp önbelleğe yazılır; puanlama önbellekten yapılır.
+- Sürümler: BGE-m3 commit `5617a9f61b028005a4858fdac845db406aefb181`; Bilge arşivi sha256 sonuç dosyasına
+  yazılır; torch 2.11.0+cu128, transformers 5.27.0, sentence-transformers sürümü sonuç dosyasına yazılır.
+
+## Mantık kontrolü (ölçümden önce)
+
+Bilge'nin özel kodu transformers 4.57.1 için yazıldı, burada 5.27.0 kullanılıyor. Ölçümden önce:
+
+1. `sim("ürün cinsi", "ürün kategorisi") > sim("ürün cinsi", "bölge")` (sts istemiyle).
+2. Model kartındaki örnek yeniden üretilir: "Yarınki toplantı iptal edildi." ile
+   "Yarın planlanan görüşme yapılmayacak." 0,8548; "Borsa endeksi yüzde iki yükseldi." ile 0,2082.
+   Fark her biri için ≤ 0,02 olmalı.
+
+Biri tutmazsa ölçüm yapılmaz; transformers 4.57.1 ile ayrı ortamda yeniden denenir. O da tutmazsa Bilge
+satırı "çalıştırılamadı" diye raporlanır ve seçilemez. Aynı kontrol (1) BGE-m3 için de yapılır.
+
+## Gecikme
+
+Ölçülenler: model yükleme süresi; bir tablonun sütun adlarının kodlanması (tablo yüklenince bir kez);
+**tek ifadenin kodlanması** (ayar kümesinin ifadeleri, tek tek, ortanca ve 90. yüzdelik; ilk 5 ısınma sayılmaz).
+
+Koşullar: (a) GPU, Gemma kapalı; (b) CPU, Gemma kapalı; (c) CPU, Gemma sunucusu açık (gerçek kullanım).
+
+## Karar kuralı
+
+Adaylar: K+R küçük, K+BGE-m3, K+Bilge. Önce iki kapı:
+
+1. **Lisans:** ürün içinde kullanıma izin vermeyen model seçilemez. BGE-m3: MIT, izinli. Bilge: arşivde lisans
+   dosyası yok; lisans Hugging Face deposundan indirildi (bilge-community-1.0, sürüm 1.0, 10 Aralık 2026,
+   sha256 `0911928b…2531`). Madde 6 kullanım ve dağıtıma izin verir; Madde 2 "Built with Bilge" /
+   "Bilge ile geliştirilmiştir" atfını ve https://bilge.gov.tr/license bağlantısını şart koşar. İzinli.
+2. **Gecikme:** koşul (c)'de tek ifadenin ortanca süresi > 300 ms olan model seçilemez.
+
+Kapıyı geçenler arasında önceki deneyin kuralı: sınama doğruluğu en yüksek aday bulunur; ondan McNemar kesin
+testine göre (α = 0,05) anlamlı biçimde kötü **olmayan** adaylar arasından diskte **en küçüğü** seçilir.
+Her aday ayrıca K ile karşılaştırılır ve raporlanır.
+
+Bu kuralın bilinen sonucu: 116 örnekle anlamlı fark zor çıkar; büyük model birkaç örnek önde bitse de küçük
+model seçilebilir. Sonuç beklenenden farklı çıksa da olduğu gibi raporlanır.
+
+## Kod
+
+`eval/embedding_deneyi.py` (puanlama, `eval/sutun_deneyi.py` işlevlerini kullanır) ve
+`eval/embedding_kodla.py` (vektörler ve gecikme; torch'lu ortamda çalışır). Sonuçlar:
+`eval/results/embedding_deneyi_{ayar,sinama}.md`, `eval/results/embedding_gecikme.md`.
