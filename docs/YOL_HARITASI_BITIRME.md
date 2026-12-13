@@ -42,3 +42,15 @@ Hazırlık notu; kod henüz yazılmadı.
 - **(D) Üç katmanlı puanlama.** Grafik türü kuralı; grafik verisi = tablo; bağımsız pandas başvuru hesabı.
 - **(E) Sayfa dili.** `st.App` ara katmanıyla sunulan sayfaya `lang="tr"` ve `notranslate` (Chrome çeviri önerisi; JS ile sonradan eklemek yetmiyor); teslimden sonra.
 - **(F) Embedding ablasyonu (K / K+Bilge).** Bilge sütun eşleştiriciye isteğe bağlı anlam modeli olarak girer (τ 0,75, kök, `sts`, CPU float32); ölçüm betiğine iki satırı aynı komutlarda koşturan anahtar. Ölçütler (uçtan uca ≤2 soruyla doğru, T çağrılma oranı, komut başına süre) ölçümden önce yazıldı: `eval/EMBEDDING_DENEYI_KARARLAR.md`, "taze_tur5 embedding ablasyonu". Karar kuralı yazıldı: DONDURMA.md, "Dondurma-5 ön kaydı: anlam modeli" (ana sistem K; K+Bilge üç şartla).
+
+## Rapor yazım kuralları
+
+- **Sanal kullanıcının "b" politikası:** raporda, sunumda ve posterde adı "kâhin kullanıcı (oracle, üst sınır)".
+  İlk geçtiği yere not: "Kodda ve ön kayıtta 'bilge' (b) adıyla geçer; Bilge modeliyle ilgisi yoktur." Kod,
+  DONDURMA.md ve ölçüm çıktıları eski adla kalır (DONDURMA.md, sonradan eklenen not, 2026-12-13).
+
+## Teslim öncesi kontroller
+
+- [ ] **bilge.gov.tr/license sayfasını yeniden kontrol et.** Bilge lisansı ve ad/marka politikası güncellenebilir;
+  sonraki her dağıtım (teslim, poster, sunum) güncel sürüme uymalı. Değişiklik varsa `licenses/bilge/` ve
+  `eval/EMBEDDING_DENEYI_KARARLAR.md` ("Bilge: ad, marka ve atıf") güncellenir.

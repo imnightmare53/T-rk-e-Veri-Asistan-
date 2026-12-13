@@ -1221,3 +1221,12 @@ raporda yazılır). İki satır aynı oturumda, art arda ölçülür.
 ölçülmedi (`eval/egitim/taze4_olcum.py`'de anlam modeli satırı yok); kural gereği taze_tur5'in ölçümüne de
 alınmaz. Eski `eval/taze_tur.py`'deki "anlam açık" satırları taze tur 1–3'ün sonuçlarını ürettiği için koddan
 silinmez; taze_tur5 o betikle ölçülmez.
+
+## Sonradan eklenen not: sanal kullanıcı politikası b'nin adı (2026-12-13)
+
+Yukarıdaki metin değiştirilmedi. Sanal kullanıcının "b" politikası kodda (`eval/sanal_kullanici.py`,
+`eval/taze_tur.py`), bu belgede ve ölçüm çıktılarında **"bilge" (b, üst sınır)** adıyla geçer. Raporlarda,
+sunumda ve posterde adı **"kâhin kullanıcı (oracle, üst sınır)"** olarak yazılır; ilk geçtiği yere şu not konur:
+"Kodda ve ön kayıtta 'bilge' (b) adıyla geçer; Bilge modeliyle ilgisi yoktur." Politikanın tanımı ve sayıları
+değişmez; yalnız raporlardaki adı değişir. Gerekçe: Bilge-embedding-1B modeli de aynı raporda geçeceği için iki
+ad karıştırılabilir (eval/EMBEDDING_DENEYI_KARARLAR.md).
