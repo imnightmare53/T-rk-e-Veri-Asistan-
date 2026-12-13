@@ -320,7 +320,7 @@ def main() -> None:
     ms = gecikmeler()
     ms["K+R küçük"] = kucuk_gecikme(kucuk, [ifade_temsili(o.ifade, veriler[o.veri].sozluk, True) for o in ayar])
 
-    turler = sorted({o.tur for o in ornekler}, key=lambda t: -sum(o.tur == t for o in ornekler))
+    turler = sorted({o.tur for o in ornekler}, key=lambda t: (-sum(o.tur == t for o in ornekler), t))
     ayar_s, sinama_s, secim = [("K", None, degerlendir(Sistem("K"), ayar, veriler, 0.0))], [], {}
     if a.sinama:
         sinama_s.append(("K", None, degerlendir(Sistem("K"), sinama, veriler, 0.0)))
