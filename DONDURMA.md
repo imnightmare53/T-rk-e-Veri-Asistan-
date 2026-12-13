@@ -1262,3 +1262,93 @@ Denetim: geliştirme tablolarının (241 dosya, taze/kilitli hariç) sütun tür
 öncesi ve sonrası birebir aynı (geliştirme ölçümü bu yüzden değişemez); 1539 test geçti. Ardından
 `beklenen_dogrula` taze_tur5'te **bir kez** çalıştırıldı: hata 0, uyarı 0 (önce 10 `plan_calismiyor`); 60 kayıt
 (53 cevaplanmalı, 7 anlamamalı). Başlangıç kontrolü 1 ve 2 tutuyor (7 dosyanın SHA-256'sı aynı).
+
+## Dondurma-5: Bilge canlı bağlantısı (2026-12-13; taze_tur5 ölçülmeden ÖNCE)
+
+**Karar (kullanıcı, 2026-12-13):** (b) Bilge, eğitim ortamında (`yerel_modeller/egitim/venv`: torch 2.11.0+cu128,
+transformers 5.27.0, sentence-transformers 6.3.0; deneydeki ortamın aynısı, paketleri güncellenmez) ayrı bir sunucuda
+çalışır: `nlu/bilge_sunucu.py`, `eval/egitim/bilge_sunucu.bat`, yalnız `127.0.0.1:8081`. Proje ortamı (torch'suz)
+`nlu/bilge_istemci.py` ile HTTP üzerinden konuşur; vektörler float32 baytlarının base64'üdür (yuvarlama yok).
+Sunucu günlüğüne metin yazılmaz.
+
+**Kimlik (ön kayıt):** `eval/bilge_kimlik.json` (`python -m eval.bilge_kimlik`). Arşivin SHA-256'sı kayıtlı değerle
+(`8f270631…2d88`) aynı; arşivin içindeki 13 dosyanın SHA-256'sı model klasöründekilerle aynı (2026-12-13). Sürümler
+deneyin CPU float32 vektörlerinin kaydından (`models/embedding/bilge_sinama_cpu_float32.json`). **İş parçacığı 8
+(torch) / 8 (torch arası):** deneyde ayarlanmamıştı; eğitim ortamının varsayılanı 8 (OMP_NUM_THREADS ve
+MKL_NUM_THREADS tanımsız, 2026-12-13'te okundu); sunucu bunu açıkça ayarlar, `.bat` iki değişkeni boşaltır. Sunucu
+`/saglik`'ta sürümleri, SHA-256'ları, aygıtı (cpu), dtype'ı (float32), istemi, toplu boyunu (32), vektör boyunu
+(2048) ve iş parçacığı sayılarını bildirir; ölçüm bunları `eval/bilge_kimlik.json` ile karşılaştırır, tek fark
+ölçümü başlatmaz (`nlu.bilge_istemci.kimlik_farklari`).
+
+**Modlar:** `kapali` (varsayılan; karar kuralı sonuçlanana kadar arayüz ve geliştirme), `istege_bagli` (yalnız
+K+Bilge ürüne girerse; hata olursa uyarı + K), `zorunlu` (YALNIZ taze_tur5'in K+Bilge satırı). `zorunlu` modda K'ya
+düşen kod yoktur; bağlantı reddi, zaman aşımı (30 sn), HTTP 200 dışı, bozuk JSON, vektör sayısı/boyutu/dtype farkı,
+NaN, istek numarası atlaması (sunucu yeniden başlamış ya da başka istemci) ve bitişte sayaç/pid farkı ölçümü durdurur
+ve geçersiz kılar.
+
+**Gruplama (ek 4):** Deneyde 346 metin tek seferde kodlandı (sıralı liste, toplu 32). Ölçümde bu mümkün değil
+(ifadeler komut işlenirken ortaya çıkar); ölçümdeki gruplama: tablo yüklenince tablonun bütün sütun metinleri tek
+istekte, anlam katmanına giden her ifade tek başına tek istekte (`nlu.bilge_istemci.GrupluBilgeModeli`; ölçüm ve
+gidiş-dönüş betiği aynı sınıfı kullanır). Gruplama deneydekinden farklı olduğu için gidiş-dönüş betiğinin tahmin
+adımı iki gruplamayla da çalışır ve ikisinde de 116/116 tutmalıdır.
+
+**Gidiş-dönüş doğrulaması** (`python -m eval.bilge_gidis_donus`; bir kez, gerçek sunucuyla, dondurma-5'ten önce;
+sonuç buraya yazılır): (1) kimlik; (2) açılış ölçümleri; (3) ısınma: 5 + 20 tek ifade, HTTP dahil ortanca ≤ 300 ms;
+(4) kart örneği çiftler halinde, 4 hanede 0,8556 ve 0,2099 (deneydeki CPU float32) ve kart değerlerine (0,8548 /
+0,2082) uzaklık ≤ 0,02; (5) 346 metin deney gruplamasıyla, `bilge_sinama_cpu_float32.npz`'ye en büyük mutlak fark
+≤ 1e-5; (6) 116 sınama örneğinin ilk tahminleri (τ 0,75, kök) deneydeki CPU float32 tahminleriyle (a) deney
+gruplamasında ve (b) ölçüm gruplamasında 116/116 aynı; (7) aynı ifade iki kez bit düzeyinde aynı; (8) bitiş
+denetimi. Biri kalırsa K+Bilge taze_tur5'te ölçülmez; durum kullanıcıyla değerlendirilir.
+
+**Bellek eşikleri (ek 2): formül şimdi yazıldı, sayılar YALNIZ gidiş-dönüş betiğinin açılış ölçümlerinden
+hesaplanır** ve taze_tur5'ten tek komut çalışmadan, dondurma-5 etiketinden önce buraya yazılır:
+
+- **E1** (sunucular başlamadan, her şey kapalıyken): boş fiziksel bellek ≥ Bilge tepe çalışma kümesi + Gemma çalışma
+  kümesi + ölçüm süreci çalışma kümesi + 2 GB; boş sanal bellek (commit) ≥ Bilge tepe özel + Gemma özel + ölçüm
+  süreci özel + 4 GB; ikisi de yarım GB'ye yukarı yuvarlanır (`eval.bilge_gidis_donus.esik_onerisi`).
+- **E2** (iki sunucu yüklü, K+Bilge satırının ilk komutundan önce): boş fiziksel bellek ≥ 2 GB.
+- **E3** (ısınma kapısı): 20 tek ifadenin ortancası ≤ 300 ms (deneyin gecikme kapısı; HTTP dahil).
+- **Sunucu açılış bekleme sınırı:** en az 120 sn, ölçülen (SHA + yükleme) süresinin 3 katı.
+
+Not (2026-12-13): model yüklenmeden yalnız torch'u (cu128) içe aktarmak eğitim ortamında 0,76 GB çalışma kümesi ve
+1,86 GB özel bellek (commit) tutuyor; float32 ağırlıklar 1.268.058.112 × 4 bayt = 5,07 GB. Gemma'nın bellek kullanımı
+ölçülmedi (tahmin 1–1,5 GB); gerçek değer gidiş-dönüş betiğinin açılış ölçümünden alınır.
+
+**Mühür ve deneme hakkı (S1 ve ek 1):** İki satır da bitmeden hiçbir ara sonuç (doğruluk, sayım, kısmi metrik)
+ekrana, günlüğe ya da dosyaya yazılmaz; ekranda yalnız "[K] 12/60" biçiminde ilerleme. Yapı: `eval/taze5_muhur.py`
+(cevaplar yalnız bellekte; puanlayıcı yalnız iki satır bitince çağrılabilir; hata olursa rapora yalnız "GEÇERSİZ" ve
+neden; başka hataların iletisi komut metni içerebileceği için yazılmaz), testleri `tests/test_taze5_muhur.py`. Altyapı
+hatasıyla geçersiz olan ve hiçbir sayısı görülmemiş ölçüm yeniden denenebilir; **en fazla 3 deneme**. Her denemenin
+numarası, başlangıç ve bitiş zamanı ve sonucu (tamamlandı / GEÇERSİZ: neden) betik tarafından aşağıdaki "taze_tur5
+deneme kayıtları" bölümüne ve `~/taze_testler/sonuclar/taze_tur5_denemeler.jsonl`'a yazılır; bitiş satırı olmayan
+deneme de sayılır.
+
+**Sıra (S2):** K satırı Bilge sunucusu KAPALIYKEN ölçülür (ön kayıt: başka model yüklü değil); sonra Bilge başlatılır,
+ısınma ve E2 kontrolü, ardından K+Bilge satırı. İki satır aynı oturumda, art arda.
+
+## Dondurma-5: ölçüm günü prosedürü (taze_tur5)
+
+Ölçüm kullanıcının kendi terminalinde çalışır. Ölçüm betiği (`eval/taze5_olcum.py`) henüz yazılmadı; aşağıda
+"betik" diye geçen kontrolleri o yapar, biri tutmazsa ölçüm başlamaz.
+
+1. **Önceki hazırlık:** çalışma kopyası temiz, dondurma-5 etiketi atılmış; `python -m eval.dondurma_dogrula` "tamam";
+   `python -m eval.bilge_kimlik --denetle` "aynı"; bu bölümdeki eşik sayıları yazılmış.
+2. **Bilgisayarı yeniden başlat.** Açılışta yalnız bir terminal aç; tarayıcı (Chrome, Edge), Claude, Teams ve
+   başka uygulama açma. Başlangıçta kendiliğinden açılanları kapat.
+3. **Ollama'yı kapat** (tepsi simgesi > Quit); `tasklist | findstr /i ollama` boş olmalı.
+4. **OneDrive eşitlemesini duraklat** (tepsi simgesi > Duraklat > 24 saat).
+5. **Betik, her şey kapalıyken:** taze dosyaların ve kimliğin SHA-256'ları; `beklenen_dogrula` hatasız; Ollama ve
+   başka model süreci yok; **E1** (boş fiziksel ve sanal bellek). Tutmazsa: önce 2–4 yeniden; yine tutmazsa sayfa
+   dosyası büyütülebilir (yalnız çökmeye karşı güvenlik ağı; E3 yine geçerli). Hassasiyet düşürülmez, Bilge ekran
+   kartına alınmaz, Gemma'nın ayarı değişmez.
+6. **Gemma sunucusu** (`python -m nlu.model_sunucu`, dondurma ayarıyla); betik hazır olmasını bekler. Bilge sunucusu
+   kapalı olmalı (8081 portu kapalı; betik denetler).
+7. **K satırı.**
+8. **Bilge sunucusu** (`eval\egitim\bilge_sunucu.bat`); betik açılış bekleme sınırı içinde hazır olmasını bekler;
+   kimlik karşılaştırması; ısınma (**E3**); **E2**.
+9. **K+Bilge satırı** (`zorunlu` mod).
+10. **Bitiş denetimi** (Bilge sayaçları ve pid); ardından mühür açılır, puanlama ve rapor; deneme kaydı.
+11. Sunucuları kapat; OneDrive eşitlemesini sürdür.
+
+Gemma'nın ısınması ve iki satırın içindeki komut sırası "ısınma ve sıra kararı"na bağlı (açık); karar buraya
+eklenecek.

@@ -1,0 +1,37 @@
+{
+ "aciklama": "Bilge'nin ön kayıttaki kimliği (dondurma-5). Üreten: python -m eval.bilge_kimlik.",
+ "model": "Bilge-embedding-1B",
+ "aygit": "cpu",
+ "dtype": "float32",
+ "havuzlama": "mean",
+ "normalize": true,
+ "istem": "Yönerge: Anlamsal olarak benzer metni getirin\nSorgu: ",
+ "toplu": 32,
+ "boyut": 2048,
+ "torch_is_parcacigi": 8,
+ "torch_arasi_is_parcacigi": 8,
+ "is_parcacigi_kaynagi": "deneyde ayarlanmadı; eğitim ortamının varsayılanı (torch.get_num_threads() = 8, get_num_interop_threads() = 8; OMP_NUM_THREADS ve MKL_NUM_THREADS tanımsız), 2026-12-13'te okundu",
+ "surumler": {
+  "torch": "2.11.0+cu128",
+  "transformers": "5.27.0",
+  "sentence_transformers": "6.3.0"
+ },
+ "surum_kaynagi": "models/embedding/bilge_sinama_cpu_float32.json (deneyin CPU float32 vektörleri)",
+ "arsiv": "Bilge-embedding-1B.tar",
+ "arsiv_sha256": "8f270631e16abb8292fbee70e6e9d7f0b654f5496274f3d35c7646fc62772d88",
+ "sha256": {
+  "2_Normalize/config.json": "a07803ce924cf052081728921639fe83c0bc9a99c2d4c771836d883ee91d7233",
+  ".gitattributes": "34448b82c17d60fec9b65b1f093c115ddbaadc04beb1b0140b6bfed2e012a930",
+  "modeling_llama_bidirect.py": "483ac5fc0d47cb4dc453757f52f9d90fb945d217547b2b1b1f52b9d94a141220",
+  "modules.json": "84e40c8e006c9b1d6c122e02cba9b02458120b5fb0c87b746c41e0207cf642cf",
+  "sentence_bert_config.json": "23aa234ef6021d513cdf56947c07aaa6977000d85dcd1fd423f650b3382a39ca",
+  "special_tokens_map.json": "22e8f358b8b45aaa5c17069508248f5c3a2196ad208a9112c29cefb4111c636e",
+  "config.json": "69b86a7dfbe49d439f60830aedb278ad79ea72b6ac55cbc2e946150b01d60e72",
+  "tokenizer_config.json": "0a89d3694375e95e7b00821f66da927df3f91db35403fcad95942b02b4fd2eba",
+  "tokenizer.json": "14c464852f93d493f7a0814a28c62f3fecedfcc987ee2e6a3714266fb72cff88",
+  "README.md": "ebec22f13b08b832c59db7d0dac790be99031dffc7145b8ec3927dff20ce5b8a",
+  "config_sentence_transformers.json": "94d13ac9394dbf050c14b1b7497af4d978194020f440bae0fd4e8cb16cf5703c",
+  "model.safetensors": "897be5643445420ac10cf152b6c812a54519e738225b186cfc45bba8881df27f",
+  "1_Pooling/config.json": "f8ece1f30de53c0e07088667630a7ae5072eba3a38a772b94d31b04c2afbe91f"
+ }
+}
