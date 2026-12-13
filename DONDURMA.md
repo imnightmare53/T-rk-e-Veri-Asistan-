@@ -1230,3 +1230,24 @@ sunumda ve posterde adı **"kâhin kullanıcı (oracle, üst sınır)"** olarak 
 "Kodda ve ön kayıtta 'bilge' (b) adıyla geçer; Bilge modeliyle ilgisi yoktur." Politikanın tanımı ve sayıları
 değişmez; yalnız raporlardaki adı değişir. Gerekçe: Bilge-embedding-1B modeli de aynı raporda geçeceği için iki
 ad karıştırılabilir (eval/EMBEDDING_DENEYI_KARARLAR.md).
+
+## Dondurma-5 ön kaydı: taze_tur5 kilidi ve başlangıç kontrolleri (2026-12-13; taze_tur5 ölçülmeden ÖNCE)
+
+**Kilit.** taze_tur5 kümesi kullanıcı tarafından hazırlandı ve `~/taze_testler/taze_tur5/` altına kondu. 7 dosyanın
+SHA-256 değerleri içerik açılmadan alındı: `eval/taze_tur5_sha256.txt` (5 tablo, komut dosyası
+`taze_tur5_komutlar_v1 .md`, beklenen cevap dosyası `taze_tur5_beklenen .jsonl`; iki adda uzantıdan önce boşluk
+var, adın parçasıdır). Tablolar ve beklenen cevap dosyası `eval/dondurma.json`'un taze grubuna da eklendi
+(`--taze-ekle`); komut dosyası (.md) yalnız `eval/taze_tur5_sha256.txt`'te. Bu dosyalar bundan sonra değişmez.
+Beklenen cevap dosyası 65 satırdır (satır sayısı; içerik okunmadı).
+
+**Bilinen durum (kullanıcının bildirdiği, 2026-12-13):** `eval/beklenen_dogrula` taze_tur5'te 10 komutta
+`plan_calismiyor` veriyor. Neden: tablolarda metin olarak duran sayı sütunları; değerden sütun türü özelliği
+(yol haritası 3–4. hafta) henüz yok. Bu özellik dondurma-5'ten önce yapılır. Beklenen cevaplar bu yüzden
+değiştirilmez.
+
+**Başlangıç kontrolleri** (taze_tur5 ölçüm betiği; biri tutmazsa ölçüm başlamaz ve kayıt yazılmaz; liste
+dondurma-5'te tamamlanır):
+
+1. `python -m eval.beklenen_dogrula "~/taze_testler/taze_tur5/taze_tur5_beklenen .jsonl"` hatasız geçmeli
+   (hata 0). Betik yalnız sayıları ve hata türünü basar.
+2. 7 dosyanın SHA-256 değerleri `eval/taze_tur5_sha256.txt` ile aynı olmalı.

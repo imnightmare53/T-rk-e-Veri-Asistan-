@@ -15,7 +15,13 @@
   "~/taze_testler/taze_tur4_beklenen.jsonl": "b903937ef6e71ade91649e806650dd63f3664ba54a81d284e6063d82c83170a4",
   "~/taze_testler/tsl_dataset.csv": "f6ccb8ab76045fbf3bffde94689dcc194ad050771dfd6fa2a97337471f00dcf0",
   "~/taze_testler/turkey_car_market.csv": "9dbf3adb1a2495afc6c0d1ff9a19190c007f75641550458f839493a601051947",
-  "~/taze_testler/veriler.csv": "fd7458965b6377222d0ffb52b8dc6d291cd76f56a83d9efa78c86d727032ff03"
+  "~/taze_testler/veriler.csv": "fd7458965b6377222d0ffb52b8dc6d291cd76f56a83d9efa78c86d727032ff03",
+  "~/taze_testler/data.csv": "7f765bb8c163a98655e12646d641baedf1b3340580c319134aa30e7e03de8c1f",
+  "~/taze_testler/locations.csv": "290f3641626027e9fbbbfc75e997de4871b00abc51c9d212443426fb6628e0fd",
+  "~/taze_testler/taze_tur5_beklenen .jsonl": "4ce97d83268c25ff53579a287f75117791a69d203a97005fae687cd189057cef",
+  "~/taze_testler/tofas.csv": "b4e57b9d967137e0a4e7065bef8429d424670e317f28d59c365f3bb9611add3b",
+  "~/taze_testler/turkiye_2026_bankacilik_verisi-selected-columns.csv": "7882062dca5809e48fcc64cb8b825b24a03c29bb10adaca3d60d829a701de6b9",
+  "~/taze_testler/turkiye_ilce_nufusu.csv": "9c10399aa6582cca6d8fe0056f789f3d636cd1589f04fabf5d7e345c431ab46b"
  },
  "sistem": {
   "etiket": "dondurma-4",
