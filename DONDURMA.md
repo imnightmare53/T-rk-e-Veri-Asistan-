@@ -1322,8 +1322,9 @@ başlatılmıştı, ama açılış uygulamaları açıktı (iki sunucu dışınd
    metin kabul eder (en çok 512 sn). Bilgisayarın bellek baskısında yavaşlaması (1. çalıştırmada yükleme 4 kat) bu
    payın içinde kalmalı; kalmazsa ölçüm geçersizdir, sınır ölçüm sırasında değiştirilmez.
 2. **Gidiş-dönüş betiğinin 5. adımı** (346 metin, deneydeki gibi tek istek; isteği bölmek sentence-transformers'ın
-   uzunluğa göre sıralayıp grupladığı toplu işleri değiştirir): çağrıya özel sınır **300 sn** (48,39 × 5 ≈ 240,
-   yukarı yuvarlandı). Aynı istemci kullanılır (istek numarası ve bitiş denetimi tek istemcinin sayacına bağlı). 6b
+   uzunluğa göre sıralayıp grupladığı toplu işleri değiştirir): çağrıya özel sınır **max(300 sn, ölçüm formülü)**
+   (300: 48,39 × 5 ≈ 240, yukarı yuvarlandı; 346 metinde formül 346 sn verdiği için sınır 346 sn; kullanıcı kararı
+   2026-12-13). Aynı istemci kullanılır (istek numarası ve bitiş denetimi tek istemcinin sayacına bağlı). 6b
    (ölçüm gruplaması) ölçümün kendi sınırıyla çalışır. 5. adım süreyi rapora yazar.
 3. **Gönderilemeyen cevaplar:** sunucu süreyi cevabı göndermeden önce ölçer; istemci bağlantıyı kapatmışsa
    (ConnectionAbortedError, ConnectionResetError, BrokenPipeError) günlük satırı yine yazılır, sonuna

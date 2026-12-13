@@ -17,8 +17,8 @@ Adımlar (hepsi geçmeli; biri kalırsa çıkış kodu 1):
   3. Isınma kapısı: 5 ısınma + 20 tek ifade (HTTP dahil); ortanca <= 300 ms.
   4. Kart örneği: deneydeki gibi çiftler halinde; 4 hanede 0,8556 ve 0,2099; kart değerlerine uzaklık <= 0,02.
   5. Vektörler, DENEY gruplaması (346 metin, tek istek, sıralı liste): bilge_sinama_cpu_float32.npz ile en büyük
-     mutlak fark <= 1e-5. Bu isteğin zaman sınırı 300 sn (çağrıya özel; deneyde 48,39 sn); diğer istekler ölçümdeki
-     sınırla (max(30 sn, metin sayısı × 1 sn)).
+     mutlak fark <= 1e-5. Bu isteğin zaman sınırı max(300 sn, ölçüm formülü) (çağrıya özel; 346 metinde 346 sn;
+     deneyde 48,39 sn); diğer istekler ölçümdeki sınırla (max(30 sn, metin sayısı × 1 sn)).
   6. Tahminler: 116 sınama örneği, τ 0,75, kök biçim. (a) deney gruplamasının vektörleriyle, (b) ÖLÇÜM gruplamasıyla
      (tablo başına sütunlar tek istekte, her ifade tek başına). İkisinde de ilk tahminler deneydeki CPU float32
      tahminleriyle 116/116 aynı.
@@ -54,7 +54,7 @@ ISINMA_SINIRI_MS = 300.0
 KART = (("Yarınki toplantı iptal edildi.", "Yarın planlanan görüşme yapılmayacak.", 0.8548, 0.8556),
         ("Yarınki toplantı iptal edildi.", "Borsa endeksi yüzde iki yükseldi.", 0.2082, 0.2099))
 VEKTOR_TOLERANS = 1e-5
-DENEY_GRUPLAMASI_SINIR_SN = 300.0    # 5. adımın tek isteği (346 metin; deneyde 48,39 sn)
+DENEY_GRUPLAMASI_SINIR_SN = 300.0    # 5. adımın alt sınırı: max(bu, ölçüm formülü); deneyde 48,39 sn
 DENEY_GRUPLAMASI_SN = 48.39          # models/embedding/bilge_sinama_cpu_float32.json
 FIZIKSEL_PAY_MB, SANAL_PAY_MB, YUKLU_BOS_MB = 2048, 4096, 2048
 
@@ -194,8 +194,9 @@ def main(argv: list[str] | None = None) -> int:
         sinama = json.loads((ONBELLEK / "metinler_sinama.json").read_text(encoding="utf-8"))
         hepsi = sorted({m for l in sinama["ifadeler"].values() for m in l} | {m for l in sinama["sutunlar"].values()
                                                                              for m in l})
+        sinir_sn = max(DENEY_GRUPLAMASI_SINIR_SN, istemci.kodla_zaman_siniri(len(hepsi)))
         t0 = time.perf_counter()
-        v = istemci.kodla(hepsi, kimlik="deney_gruplamasi", zaman_asimi=DENEY_GRUPLAMASI_SINIR_SN)
+        v = istemci.kodla(hepsi, kimlik="deney_gruplamasi", zaman_asimi=sinir_sn)
         sure_sn = time.perf_counter() - t0
         ref = np.load(ONBELLEK / "bilge_sinama_cpu_float32.npz", allow_pickle=False)
         ref_tablo = VektorTablosu(ref["metinler"], ref["vektorler"])
@@ -205,7 +206,7 @@ def main(argv: list[str] | None = None) -> int:
         yaz(f"{len(hepsi)} metin: en büyük mutlak fark {farklar.max():.2e}, bit düzeyinde aynı "
             f"{int((farklar == 0).sum())}/{len(hepsi)}")
         yaz(f"süre (HTTP dahil) {sure_sn:.1f} sn (deneyde HTTP'siz {DENEY_GRUPLAMASI_SN} sn; sınır "
-            f"{DENEY_GRUPLAMASI_SINIR_SN:.0f} sn)")
+            f"{sinir_sn:.0f} sn = max({DENEY_GRUPLAMASI_SINIR_SN:.0f}, ölçüm formülü))")
 
         # 6. Tahminler
         beklenen = tahminler(ref_tablo, ornekler, veriler)
