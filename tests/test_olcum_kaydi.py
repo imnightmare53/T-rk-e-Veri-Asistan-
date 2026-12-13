@@ -82,7 +82,7 @@ def test_isi_kaydedici_evre_basina_ozet():
     k.ornekle()                                  # okuyucu None döndürür: sayılmaz
     s = k.ozet_satirlari()
     assert s[0].startswith("Isı/işlemci kaydı") and len(s) == 3
-    assert s[1].startswith("- K satırı: 1 örnek; işlemci performansı ortanca %180")
+    assert s[1].startswith("- K satırı (süre ") and "): 1 örnek; işlemci performansı ortanca %180" in s[1]
     assert "sıcaklık ortanca 87.5 °C, en çok 90.0 °C" in s[2] and "pasif sınır en düşük %70" in s[2]
     assert "kısma nedeni olan örnek 2" in s[2]
 
@@ -91,7 +91,31 @@ def test_isi_kaydedici_eksik_alanlar_ve_bos():
     k = o.IsiKaydedici(okuyucu=_okuyucu([{"performans_yuzde": None, "sicaklik_c": 70.0}]))
     assert k.ozet_satirlari()[0].startswith("Isı/işlemci kaydı: örnek yok")
     k.ornekle()
-    assert k.ozet_satirlari()[1] == "- başlangıç: 1 örnek; sıcaklık ortanca 70.0 °C, en çok 70.0 °C"
+    assert k.ozet_satirlari()[1].startswith("- başlangıç (süre ")
+    assert k.ozet_satirlari()[1].endswith("): 1 örnek; sıcaklık ortanca 70.0 °C, en çok 70.0 °C")
+
+
+def test_isi_kaydedici_evre_sureleri_ve_ornek_almayan_evre():
+    """2026-12-14: her evrenin duvar saati süresi yazılır; 5 sn'den kısa (örneksiz) evre de görünür; ısınma evresinin
+    içindeki uzun bekleme (geliştirme denemesi: ölçülen 38,9 sn, evre 46 dk) rapordan okunur."""
+    t = [0.0]
+    k = o.IsiKaydedici(okuyucu=lambda: {"sicaklik_c": 50.0}, saat=lambda: t[0])
+    k.isaret("sütun anlamlandırma")
+    t[0] = 0.9
+    k.isaret("Gemma ısınması")
+    for _ in range(3):
+        t[0] += 920.0
+        k.ornekle()
+    k.isaret("K satırı")
+    t[0] += 30.0
+    k.ornekle()
+    k.isaret("sütun anlamlandırma")              # aynı ad yeniden: süreler toplanır, satır bir kez
+    t[0] += 1.1
+    s = k.ozet_satirlari()
+    assert "süre: evrenin duvar saati süresi" in s[0]
+    assert s[1:] == ["- sütun anlamlandırma (süre 2.0 sn): örnek yok (5 sn'den kısa)",
+                     "- Gemma ısınması (süre 46.0 dk): 3 örnek; sıcaklık ortanca 50.0 °C, en çok 50.0 °C",
+                     "- K satırı (süre 30.0 sn): 1 örnek; sıcaklık ortanca 50.0 °C, en çok 50.0 °C"]
 
 
 def test_isi_kaydedici_arka_planda():
@@ -116,3 +140,61 @@ def test_pdh_sayaclari_okunur():
         p.kapat()
     assert set(d) == {"performans_yuzde", "frekans_mhz", "sicaklik_c", "pasif_sinir_yuzde", "kisma_nedeni"}
     assert d["performans_yuzde"] is not None and d["frekans_mhz"] and d["frekans_mhz"] > 0
+
+
+class _SahteKonsol:
+    def __init__(self, mod, yazilir=True, konsol=True):
+        self.mod, self.yazilir, self.konsol, self.yazilan, self.kapanan = mod, yazilir, konsol, [], 0
+
+    def ac(self):
+        return 7 if self.konsol else None
+
+    def oku(self, h):
+        return self.mod
+
+    def yaz(self, h, mod):
+        self.yazilan.append(mod)
+        if self.yazilir:
+            self.mod = mod
+        return self.yazilir
+
+    def kapat(self, h):
+        self.kapanan += 1
+
+
+def test_hizli_duzenleme_kapanir_ve_eski_haline_doner():
+    """2026-12-14 (kullanıcı kararı): ölçüm boyunca Hızlı Düzenleme kapalı; bitince eski mod geri yazılır."""
+    api = _SahteKonsol(0x01F7)                       # Windows varsayılanı: Hızlı Düzenleme açık
+    hd = o.HizliDuzenleme(api)
+    s = hd.kapat()
+    assert api.mod == 0x01B7 and not api.mod & o.ENABLE_QUICK_EDIT_MODE and api.mod & o.ENABLE_EXTENDED_FLAGS
+    assert "ölçüm boyunca kapalı (mod 0x01f7 -> 0x01b7, geri okundu)" in s and api.kapanan == 0
+    assert hd.geri_al() == "Konsol Hızlı Düzenleme: eski hâline döndü (mod 0x01f7)"
+    assert api.mod == 0x01F7 and api.kapanan == 1
+    assert hd.geri_al() is None                      # bir kez
+
+
+def test_hizli_duzenleme_zaten_kapali_konsol_yok_yazilamadi():
+    api = _SahteKonsol(0x01B7)
+    hd = o.HizliDuzenleme(api)
+    assert "zaten kapalıydı (mod 0x01b7)" in hd.kapat() and api.yazilan == [] and hd.geri_al() is None
+    assert o.HizliDuzenleme(_SahteKonsol(0, konsol=False)).kapat().endswith("konsol yok, uygulanmadı")
+    api = _SahteKonsol(0x01F7, yazilir=False)
+    hd = o.HizliDuzenleme(api)
+    assert "KAPATILAMADI (mod 0x01f7); ölçüm sürer, pencereye tıklamayın" in hd.kapat()
+    assert hd.geri_al() is None and api.kapanan == 1
+
+
+@pytest.mark.skipif(os.name != "nt", reason="Windows konsolu")
+def test_hizli_duzenleme_gercek_konsolda_geri_doner():
+    """Gerçek API: konsol varsa kapatılır ve eski mod aynen geri yazılır; yoksa 'konsol yok'."""
+    hd = o.HizliDuzenleme()
+    api = o._KonsolApi()
+    h = api.ac()
+    once = api.oku(h) if h is not None else None
+    s = hd.kapat()
+    assert s.startswith("Konsol Hızlı Düzenleme (bilgi, kapı değil): ")
+    hd.geri_al()
+    if h is not None:
+        assert api.oku(h) == once
+        api.kapat(h)

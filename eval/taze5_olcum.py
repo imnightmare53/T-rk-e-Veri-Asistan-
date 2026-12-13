@@ -598,7 +598,10 @@ class Taze5Olcum:
 
     def k_satiri(self, kaydet) -> None:
         self.isi.isaret("sütun anlamlandırma")
+        t0 = time.perf_counter()
         self.anlamlandirma()
+        self._yaz(f"sütun anlamlandırma (komut süresine katılmaz): {len({o.veri for o in self.orn})} tablo, "
+                  f"{time.perf_counter() - t0:.1f} sn (önbellekte olmayan tablo Gemma ile bir kez)")
         self.isi.isaret("Gemma ısınması")
         self.gemma_isinma()
         self.isi.isaret("K satırı")
@@ -680,7 +683,7 @@ class Taze5Olcum:
 
 
 def main(argv: list[str] | None = None) -> int:
-    from eval.olcum_kaydi import IsiKaydedici
+    from eval.olcum_kaydi import HizliDuzenleme, IsiKaydedici
     from eval.sanal_kullanici import DEGERLENDIRICI
     import nlu.yerel_model as ym
 
@@ -719,6 +722,10 @@ def main(argv: list[str] | None = None) -> int:
     DEGERLENDIRICI.genis = True
     isi = IsiKaydedici().baslat()
     o = Taze5Olcum(baglam, isi)
+    konsol = HizliDuzenleme()                      # 2026-12-14: ölçüm boyunca kapalı, finally'de geri
+    konsol_satiri = konsol.kapat()
+    _hata_yaz(konsol_satiri)
+    o.satirlar.append(konsol_satiri)
     sonuc = None
     try:
         sonuc = olc({SATIR_K: o.k_satiri, SATIR_KB: o.kb_satiri}, len(baglam["orn"]), o.puanla, rapor_yaz,
@@ -728,6 +735,8 @@ def main(argv: list[str] | None = None) -> int:
     finally:
         isi.durdur()
         o.bilge.kapat()
+        if (geri := konsol.geri_al()) is not None:
+            _hata_yaz(geri)
         if not gel:
             mevcut = mevcut_anlamlandirma(baglam["anlamlandirma_adlari"])
             defter.anlamlandirma_kaydet(no, mevcut)

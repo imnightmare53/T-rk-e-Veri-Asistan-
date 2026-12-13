@@ -10,7 +10,12 @@ Bunlar KAPI DEĞİLDİR: hiçbiri ölçümü geçersiz kılmaz, yalnız rapora y
 - IsiKaydedici: arka planda ISI_ARALIGI_SN'de bir işlemci performansı (% taban hız), frekans (MHz), ısıl bölge
   sıcaklığı (°C), pasif kısma sınırı (%) ve kısma nedeni; Windows PDH sayaçları, yönetici yetkisi gerekmez, İngilizce
   sayaç adlarıyla (PdhAddEnglishCounterW; Türkçe Windows'ta da çalışır). Isıl bölge ACPI bölgesidir (çekirdek
-  sıcaklığı değil). Evreler isaret() ile işaretlenir; özet evre başına.
+  sıcaklığı değil). Evreler isaret() ile işaretlenir; özet evre başına. Her evrenin duvar saati süresi de yazılır
+  (isaretten sonrakine kadar; 2026-12-14, geliştirme denemesinden sonra): örnek almadan biten kısa evreler de
+  görünür ve bir evrenin içindeki bekleme (örn. ısınmanın ölçülen 38,9 sn'si ile evrenin 46 dk'sı) rapordan okunur.
+- HizliDuzenleme: ölçüm boyunca konsolun Hızlı Düzenleme'si (QuickEdit) kapalı, bitince eski hâline döner
+  (SetConsoleMode; kullanıcı kararı 2026-12-14). Gerekçe: geliştirme denemesinde ısınma satırı konsola yazılırken
+  yaklaşık 45 dk beklendi; pencerede seçim yapılınca Windows konsolu yazmayı durdurur. Kapı değil; durum rapora yazılır.
 - SOGUMA_SN: K ile K+Bilge satırı arasındaki sabit soğuma beklemesi (300 sn).
 
 Yalnız standart kütüphane.
@@ -77,6 +82,76 @@ def gecikme_ozeti(gecikmeler: list[dict[str, Any]]) -> list[str]:
             satir += f"; sunucu ortanca {statistics.median(sun):.1f} ms"
         satirlar.append(satir)
     return satirlar
+
+
+# ---------------------------------------------------------------------------
+# Konsol: Hızlı Düzenleme
+# ---------------------------------------------------------------------------
+ENABLE_QUICK_EDIT_MODE = 0x0040
+ENABLE_EXTENDED_FLAGS = 0x0080                     # Hızlı Düzenleme bitini değiştirmek için gerekli
+
+
+class _KonsolApi:
+    """Konsolun giriş arabelleği (CONIN$: stdin yönlendirilmiş olsa da pencerenin kendisi)."""
+
+    def ac(self):
+        if os.name != "nt":
+            return None
+        k = ctypes.WinDLL("kernel32", use_last_error=True)
+        k.CreateFileW.restype = ctypes.c_void_p
+        h = k.CreateFileW("CONIN$", 0xC0000000, 0x3, None, 3, 0, None)   # okuma+yazma, paylaşımlı, OPEN_EXISTING
+        return None if h in (None, ctypes.c_void_p(-1).value) else h
+
+    def oku(self, h) -> int | None:
+        m = ctypes.c_ulong()
+        return m.value if ctypes.windll.kernel32.GetConsoleMode(ctypes.c_void_p(h), ctypes.byref(m)) else None
+
+    def yaz(self, h, mod: int) -> bool:
+        return bool(ctypes.windll.kernel32.SetConsoleMode(ctypes.c_void_p(h), ctypes.c_ulong(mod)))
+
+    def kapat(self, h) -> None:
+        ctypes.windll.kernel32.CloseHandle(ctypes.c_void_p(h))
+
+
+class HizliDuzenleme:
+    """kapat(): Hızlı Düzenleme'yi kapatır, rapor satırı döner. geri_al(): eski modu yazar, satır döner (bir kez)."""
+
+    def __init__(self, api=None):
+        self.api = api or _KonsolApi()
+        self._h = None
+        self._eski: int | None = None
+
+    def kapat(self) -> str:
+        bas = "Konsol Hızlı Düzenleme (bilgi, kapı değil)"
+        try:
+            h = self.api.ac()
+        except OSError as e:
+            return f"{bas}: konsol açılamadı ({e}); ölçüm sürer, pencereye tıklamayın"
+        if h is None:
+            return f"{bas}: konsol yok, uygulanmadı"
+        eski = self.api.oku(h)
+        if eski is None:
+            self.api.kapat(h)
+            return f"{bas}: konsol modu okunamadı, uygulanmadı; pencereye tıklamayın"
+        if not eski & ENABLE_QUICK_EDIT_MODE and eski & ENABLE_EXTENDED_FLAGS:
+            self.api.kapat(h)
+            return f"{bas}: zaten kapalıydı (mod 0x{eski:04x})"
+        yeni = (eski | ENABLE_EXTENDED_FLAGS) & ~ENABLE_QUICK_EDIT_MODE
+        if not self.api.yaz(h, yeni) or (okunan := self.api.oku(h)) is None or okunan & ENABLE_QUICK_EDIT_MODE:
+            self.api.kapat(h)
+            return f"{bas}: KAPATILAMADI (mod 0x{eski:04x}); ölçüm sürer, pencereye tıklamayın"
+        self._h, self._eski = h, eski
+        return (f"{bas}: ölçüm boyunca kapalı (mod 0x{eski:04x} -> 0x{okunan:04x}, geri okundu); "
+                "bitince eski hâline döner")
+
+    def geri_al(self) -> str | None:
+        if self._h is None:
+            return None
+        h, eski, self._h = self._h, self._eski, None
+        tamam = self.api.yaz(h, eski) and self.api.oku(h) == eski
+        self.api.kapat(h)
+        return (f"Konsol Hızlı Düzenleme: eski hâline döndü (mod 0x{eski:04x})" if tamam else
+                f"Konsol Hızlı Düzenleme: eski hâline DÖNDÜRÜLEMEDİ (mod 0x{eski:04x}); pencere özelliklerinden açın")
 
 
 # ---------------------------------------------------------------------------
@@ -200,8 +275,10 @@ class IsiKaydedici:
     """Arka planda aralik_sn'de bir okuyucu()'yu kaydeder; isaret(evre) sonraki örneklerin evresini belirler.
     okuyucu verilmezse PdhOkuyucu; açılamazsa kayıt boş kalır ve özet bunu yazar (ölçüm sürer)."""
 
-    def __init__(self, okuyucu: Callable[[], dict | None] | None = None, aralik_sn: float = ISI_ARALIGI_SN):
+    def __init__(self, okuyucu: Callable[[], dict | None] | None = None, aralik_sn: float = ISI_ARALIGI_SN,
+                 saat: Callable[[], float] = time.monotonic):
         self.aralik_sn = aralik_sn
+        self.saat = saat
         self.hata: str | None = None
         self._pdh = None
         if okuyucu is None:
@@ -214,13 +291,27 @@ class IsiKaydedici:
         self.evre = "başlangıç"
         self.ornekler: list[tuple[str, dict]] = []
         self._evreler: list[str] = []
+        self._sure: dict[str, float] = {}               # evre -> kapanmış dilimlerin toplam süresi (sn)
+        self._isaretli: list[str] = []                  # isaret() ile açılan evreler, sırayla
+        self._evre_bas = saat()
         self._kilit = threading.Lock()
         self._dur = threading.Event()
         self._is: threading.Thread | None = None
 
     def isaret(self, evre: str) -> None:
         with self._kilit:
-            self.evre = evre
+            simdi = self.saat()
+            self._sure[self.evre] = self._sure.get(self.evre, 0.0) + simdi - self._evre_bas
+            self.evre, self._evre_bas = evre, simdi
+            if evre not in self._isaretli:
+                self._isaretli.append(evre)
+
+    def evre_sureleri(self) -> dict[str, float]:
+        """Evre -> duvar saati süresi (sn); açık evre şu ana kadar sayılır."""
+        with self._kilit:
+            d = dict(self._sure)
+            d[self.evre] = d.get(self.evre, 0.0) + self.saat() - self._evre_bas
+        return d
 
     def ornekle(self) -> None:
         if self.okuyucu is None:
@@ -255,13 +346,20 @@ class IsiKaydedici:
     def ozet_satirlari(self) -> list[str]:
         if self.okuyucu is None:
             return [f"Isı/işlemci kaydı: sayaçlar açılamadı ({self.hata})"]
+        sureler = self.evre_sureleri()
         with self._kilit:
-            ornekler, evreler = list(self.ornekler), list(self._evreler)
+            ornekler, ornekli, isaretli = list(self.ornekler), list(self._evreler), list(self._isaretli)
         if not ornekler:
             return [f"Isı/işlemci kaydı: örnek yok{f' ({self.hata})' if self.hata else ''}"]
-        satirlar = [f"Isı/işlemci kaydı ({self.aralik_sn:g} sn'de bir; bilgi, kapı değil; ısıl bölge ACPI bölgesi):"]
+        evreler = [e for e in ornekli if e not in isaretli] + isaretli       # başlangıç yalnız örnekliyse, önde
+        satirlar = [f"Isı/işlemci kaydı ({self.aralik_sn:g} sn'de bir; bilgi, kapı değil; ısıl bölge ACPI bölgesi; "
+                    f"süre: evrenin duvar saati süresi):"]
         for evre in evreler:
             d = [x for e, x in ornekler if e == evre]
+            sure = f"{evre} (süre {_sure_metni(sureler.get(evre, 0.0))})"
+            if not d:
+                satirlar.append(f"- {sure}: örnek yok ({self.aralik_sn:g} sn'den kısa)")
+                continue
 
             def sayi(alan):
                 return [x[alan] for x in d if isinstance(x.get(alan), (int, float))]
@@ -277,8 +375,12 @@ class IsiKaydedici:
                 parca.append(f"pasif sınır en düşük %{min(s):.0f}")
             if k := sayi("kisma_nedeni"):
                 parca.append(f"kısma nedeni olan örnek {sum(1 for x in k if x)}")
-            satirlar.append(f"- {evre}: " + "; ".join(parca))
+            satirlar.append(f"- {sure}: " + "; ".join(parca))
         return satirlar
+
+
+def _sure_metni(sn: float) -> str:
+    return f"{sn:.1f} sn" if sn < 120 else f"{sn / 60:.1f} dk"
 
 
 def soguma_bekle(sure_sn: float = SOGUMA_SN, yaz: Callable[[str], None] = print,

@@ -1406,6 +1406,11 @@ deneme de sayılır.
    ağı; E4-boyunca yine geçerli). Hassasiyet düşürülmez, Bilge ekran kartına alınmaz, Gemma'nın ayarı değişmez.
 6. **Gemma sunucusu** (`python -m nlu.model_sunucu`, dondurma ayarıyla); betik hazır olmasını bekler. Bilge sunucusu
    kapalı olmalı (8081 portu kapalı; betik denetler).
+   **Konsol (2026-12-14'te, geliştirme denemesinden sonra eklendi): ölçüm betiği çalışırken terminal penceresine
+   tıklamayın, metin seçmeyin.** Windows konsolu seçim sürerken yazmayı durdurur ve betik de beklemede kalır
+   (geliştirme denemesinde ısınma satırı yazılırken yaklaşık 45 dk böyle beklendi). Betik ayrıca ölçüm boyunca
+   konsolun Hızlı Düzenleme'sini kapatır (`SetConsoleMode`) ve bitince eski hâline döndürür; durum rapora yazılır
+   (kapı değil). Bölüm: "Dondurma-5 ön kaydı eki: geliştirme denemesi".
 7. **K satırı.**
 8. **Bilge sunucusu** (`eval\egitim\bilge_sunucu.bat`); betik açılış bekleme sınırı içinde hazır olmasını bekler;
    kimlik karşılaştırması; **E4** (Bilge çalışma kümesi ≥ 5500 MB); **E6** (boş sanal ≥ 2 GB); ısınma (5 + 20 tek
@@ -1424,7 +1429,7 @@ deneme de sayılır.
     çalışma kümesi hiçbir örnekte < 5500 MB değil); **E4-son** (Bilge çalışma kümesi ≥ 5500 MB); Bilge sürecinin
     güç kısması hâlâ kapalı (geri okunur; 2026-12-13'te eklendi). Biri kalırsa ölçüm
     GEÇERSİZ (deneme hakkından sayılır). Eşiksiz kayıtlar rapora yazılır: E3/E3-son, bütün /kodla gecikmeleri, ısı
-    ve işlemci performansı (evre başına), güç durumu. Ardından mühür açılır, puanlama ve rapor; deneme kaydı.
+    ve işlemci performansı (evre başına; 2026-12-14'ten beri evre süresiyle), güç durumu. Ardından mühür açılır, puanlama ve rapor; deneme kaydı.
 11. Sunucuları kapat; OneDrive'ı yeniden aç, `net start MySQL80`.
 
 Gemma'nın ısınması ve iki satırın içindeki komut sırası "ısınma ve sıra kararı"na bağlı (açık); karar buraya

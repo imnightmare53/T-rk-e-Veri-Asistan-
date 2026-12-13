@@ -253,7 +253,8 @@ def test_uctan_uca_tamamlanir_ve_rapor(duzen, tmp_path):
     r = raporlar[0]
     for parca in ("# taze_tur5 ölçümü (deneme 1)", "kâhin kullanıcı (oracle, üst sınır)", "## Karar kuralı",
                   "| (b) uyarısız yanlış", "E4-boyunca (K+Bilge satırı boyunca)", "E4 (ölçüm sonunda)",
-                  "sütun kodlama (komut süresine katılmaz)", "Gemma ısınması: 3 geliştirme komutu", "E3 (ilk komuttan önce; bilgi",
+                  "sütun kodlama (komut süresine katılmaz)", "Gemma ısınması: 3 geliştirme komutu",
+                  "sütun anlamlandırma (komut süresine katılmaz): 1 tablo,", "E3 (ilk komuttan önce; bilgi",
                   "E3-son (ölçüm sonunda; bilgi", "bellek penceresi açıldı: no 1", "/kodla gecikmeleri (bilgi):",
                   "Bilge güç kısması (sunucu hazır, ilk komuttan önce)", "Bilge güç kısması (ölçüm sonunda)"):
         assert parca in r, parca
@@ -411,10 +412,16 @@ def test_gelistirme_main_rapor_results_commit_yok(duzen, monkeypatch, tmp_path):
     monkeypatch.setattr(t5, "gitignore_ekle", yasak)
     monkeypatch.setattr(t5, "Taze5Olcum", lambda baglam, isi: o)
     monkeypatch.setattr(kayit, "IsiKaydedici", lambda: SimpleNamespace(baslat=lambda: o.isi))
+    geri = []
+    monkeypatch.setattr(kayit, "HizliDuzenleme", lambda: SimpleNamespace(
+        kapat=lambda: "Konsol Hızlı Düzenleme (bilgi, kapı değil): ölçüm boyunca kapalı (sahte)",
+        geri_al=lambda: geri.append(1) or "geri alındı"))
     monkeypatch.setattr(t5, "KOK", tmp_path)
     assert t5.main(["--gelistirme"]) == 0
+    assert geri == [1]                               # bitince eski hâline döner
     raporlar = list((tmp_path / "eval" / "results").glob("*_taze5_gelistirme_denemesi.md"))
     cevaplar = list((tmp_path / "eval" / "results").glob("*_taze5_gelistirme_denemesi_cevaplar.jsonl"))
     assert len(raporlar) == 1 and len(cevaplar) == 1
     r = raporlar[0].read_text(encoding="utf-8")
     assert r.startswith(t5.GELISTIRME_BASLIK) and "hiçbir eşik ya da ayar değişmez" in r and "2026-12-06" in r
+    assert "Konsol Hızlı Düzenleme (bilgi, kapı değil): ölçüm boyunca kapalı (sahte)" in r
