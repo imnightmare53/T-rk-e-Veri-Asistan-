@@ -5,3 +5,4 @@ eval/datasets/*.xlsx binary
 
 # Kabuk betikleri LF kalır (CRLF ile bash "\r" yüzünden bozulur)
 *.sh text eol=lf
+licenses/** -text
