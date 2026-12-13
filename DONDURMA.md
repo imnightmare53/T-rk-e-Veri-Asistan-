@@ -1208,3 +1208,12 @@ Bilge τ 0,75, kök biçim, `sts` istemi, CPU float32). İki satır taze_tur5'in
 
 **Şartlar sağlanmazsa** üründe K kalır; Bilge raporda "ölçüldü, alınmadı" diye geçer ve sayıları olduğu gibi
 verilir. Sonuç beklenenden farklı çıksa da kural değiştirilmez.
+
+**Süre ölçüm koşulu (kullanıcı kararı 2026-12-13):** K ve K+Bilge'nin süreleri aynı koşulda ölçülür: aynı makine,
+Gemma sunucusu açık (dondurma-5 sunucu ayarıyla), başka model yüklü değil (Ollama dahil; ölçümden önce denetlenir ve
+raporda yazılır). İki satır aynı oturumda, art arda ölçülür.
+
+**KeNet satırları taze_tur5'te yok (kullanıcı kararı 2026-12-13).** taze_tur4'te KeNet ("anlam açık") satırı
+ölçülmedi (`eval/egitim/taze4_olcum.py`'de anlam modeli satırı yok); kural gereği taze_tur5'in ölçümüne de
+alınmaz. Eski `eval/taze_tur.py`'deki "anlam açık" satırları taze tur 1–3'ün sonuçlarını ürettiği için koddan
+silinmez; taze_tur5 o betikle ölçülmez.
