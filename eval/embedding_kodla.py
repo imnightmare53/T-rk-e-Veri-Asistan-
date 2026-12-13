@@ -86,20 +86,24 @@ def kontrol(ad: str, aygit: str, dtype: str | None) -> bool:
     return gecti
 
 
-def kodla(ad: str, kume: str) -> None:
+def kodla(ad: str, kume: str, aygit: str = "cuda", dtype: str | None = None) -> None:
+    """Varsayılan (GPU, modelin dtype'ı) deneyin vektörleridir: {ad}_{kume}.npz. Başka aygıt/dtype yalnız
+    karşılaştırma içindir ve ayrı dosyaya yazılır: {ad}_{kume}_{aygit}_{dtype}.npz."""
     import numpy as np
     metinler = json.loads((CIKTI / f"metinler_{kume}.json").read_text(encoding="utf-8"))
     hepsi = sorted({m for liste in metinler["ifadeler"].values() for m in liste}
                    | {m for liste in metinler["sutunlar"].values() for m in liste})
-    model = yukle(ad, "cuda")
+    model = yukle(ad, aygit, dtype)
+    dt = dtype or MODELLER[ad][2]
+    ek = "" if (aygit == "cuda" and dt == MODELLER[ad][2]) else f"_{aygit}_{dt}"
     t0 = time.time()
     v = kodla_liste(model, ad, hepsi).astype(np.float32)
     CIKTI.mkdir(parents=True, exist_ok=True)
-    np.savez(CIKTI / f"{ad}_{kume}.npz", metinler=np.array(hepsi), vektorler=v)
+    np.savez(CIKTI / f"{ad}_{kume}{ek}.npz", metinler=np.array(hepsi), vektorler=v)
     bilgi = {"model": ad, "kume": kume, "metin_sayisi": len(hepsi), "sure_sn": round(time.time() - t0, 2),
-             "dtype": MODELLER[ad][2], "istem": MODELLER[ad][1], "surumler": surumler(),
+             "aygit": aygit, "dtype": dt, "istem": MODELLER[ad][1], "surumler": surumler(),
              "boyut_mb": round(klasor_boyutu(MODEL_DIZIN / MODELLER[ad][0]), 1)}
-    (CIKTI / f"{ad}_{kume}.json").write_text(json.dumps(bilgi, ensure_ascii=False, indent=2), encoding="utf-8")
+    (CIKTI / f"{ad}_{kume}{ek}.json").write_text(json.dumps(bilgi, ensure_ascii=False, indent=2), encoding="utf-8")
     print(json.dumps(bilgi, ensure_ascii=False, indent=2))
 
 
@@ -152,7 +156,7 @@ def main() -> int:
     if a.is_ == "kontrol":
         return 0 if kontrol(a.model, a.aygit, a.dtype) else 1
     if a.is_ == "kodla":
-        kodla(a.model, a.kume)
+        kodla(a.model, a.kume, a.aygit, a.dtype)
     elif a.is_ == "gecikme":
         gecikme(a.model, a.aygit, a.kosul, a.dtype)
     elif a.is_ == "ozet":

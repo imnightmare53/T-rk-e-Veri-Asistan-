@@ -15,6 +15,7 @@ from __future__ import annotations
 import argparse
 import json
 import statistics
+import subprocess
 import sys
 import time
 from pathlib import Path
@@ -25,8 +26,9 @@ KOK = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(KOK))
 
 from eval.anlam.model import kucuk_model, temel_model  # noqa: E402
-from eval.sutun_deneyi import (ESIK_ADAYLARI, Sistem, degerlendir, ifade_temsili, mcnemar,  # noqa: E402
-                               ornekleri_oku, ozet, tablo_yaz, veri_hazirla, BOYUTLAR, SONUCLAR)
+from eval.sutun_deneyi import (ESIK_ADAYLARI, ZAYIF_ESIK, Sistem, degerlendir, ifade_temsili,  # noqa: E402
+                               kural_puanlari, mcnemar, ornekleri_oku, ozet, tablo_yaz, veri_hazirla,
+                               BOYUTLAR, SONUCLAR)
 
 ONBELLEK = KOK / "models" / "embedding"
 ADAYLAR = ["K+R küçük", "K+BGE-m3", "K+Bilge"]
@@ -44,10 +46,10 @@ def _duz(metin: str) -> str:
 class OnbellekModeli:
     """Önceden hesaplanmış cümle vektörleri. Listede olmayan metin hata verir (sessizce sıfır dönmez)."""
 
-    def __init__(self, ad: str, kume: str):
-        veri = np.load(ONBELLEK / f"{ad}_{kume}.npz", allow_pickle=False)
+    def __init__(self, ad: str, kume: str, ek: str = ""):
+        veri = np.load(ONBELLEK / f"{ad}_{kume}{ek}.npz", allow_pickle=False)
         self.tablo = {_duz(str(m)): v for m, v in zip(veri["metinler"], veri["vektorler"])}
-        self.bilgi = json.loads((ONBELLEK / f"{ad}_{kume}.json").read_text(encoding="utf-8"))
+        self.bilgi = json.loads((ONBELLEK / f"{ad}_{kume}{ek}.json").read_text(encoding="utf-8"))
         self.boyut_mb = self.bilgi["boyut_mb"]
 
     def vektor(self, ifade: str) -> np.ndarray:
@@ -102,6 +104,111 @@ def gecikmeler() -> dict[str, float]:
                 ad = sistem_adi[d["model"]]
                 en_iyi[ad] = min(en_iyi.get(ad, float("inf")), d["tek_ifade_ortanca_ms"])
     return en_iyi
+
+
+def damga() -> str:
+    """Raporu üreten kodun commit kimliği; deney kodunda commit'lenmemiş değişiklik varsa belirtilir."""
+    def git(*a):
+        return subprocess.run(["git", *a], cwd=KOK, capture_output=True, text=True).stdout.strip()
+    kirli = git("status", "--porcelain", "--", "eval/embedding_deneyi.py", "eval/embedding_kodla.py",
+                "eval/sutun_deneyi.py", "eval/anlam", "nlu", "data")
+    return f"Kod: commit `{git('rev-parse', 'HEAD')[:12]}`" + (" (+ commit'lenmemiş değişiklik)" if kirli else "")
+
+
+def sayilar(satirlar) -> str:
+    cikti = ["\n## Sayılarla\n", "| Sistem | Doğru / örnek | Yanlış alarm / karşılığı olmayan |", "|---|---|---|"]
+    for ad, _, kay in satirlar:
+        neg = [k for k in kay if not k["ornek"].beklenen]
+        cikti.append(f"| {ad} | {sum(k['dogru'] for k in kay)} / {len(kay)} | "
+                     f"{sum(k['tahmin'] is not None for k in neg)} / {len(neg)} |")
+    return "\n".join(cikti)
+
+
+def tani(model, ornekler, veriler, esik: float, kok: bool, kayit: list[dict], k_kayit: list[dict]) -> dict:
+    """Modelin kaç örnekte devreye girdiği: kurallar zayıf (en iyi ≤ 0,5) -> modele sorulur; sorulanlarda
+    eşiği geçen sütun çıktı mı; ilk tahmin K'ninkinden farklı mı."""
+    soruldu, katki, sifir, en_yuksekler = 0, 0, 0, []
+    for o in ornekler:
+        veri = veriler[o.veri]
+        if max(kural_puanlari(o.ifade, veri.sozluk).values(), default=0.0) > ZAYIF_ESIK:
+            continue
+        soruldu += 1
+        v = model.vektor(ifade_temsili(o.ifade, veri.sozluk, kok))
+        if not np.any(v):
+            sifir += 1
+        b = [float(v @ model.vektor(veri.temsil[s])) for s in veri.sutunlar]
+        en_yuksekler.append(max(b))
+        katki += max(b) >= esik
+    degisti = sum(x["tahmin"] != y["tahmin"] for x, y in zip(kayit, k_kayit))
+    return {"soruldu": soruldu, "katki": katki, "degisti": degisti, "sifir": sifir,
+            "ortanca": statistics.median(en_yuksekler) if en_yuksekler else float("nan")}
+
+
+def tani_yaz(baslik: str, tanilar: dict[str, dict], esikler: dict[str, float], n: int) -> str:
+    cikti = [f"\n## {baslik}\n",
+             "| Sistem | τ | Modele soruldu (kurallar zayıf) | Eşiği geçen sütun çıktı | İlk tahmin K'den farklı | "
+             "Sıfır vektör (bilinmeyen kelime) | Sorulanlarda en yüksek benzerlik, ortanca |",
+             "|---|---|---|---|---|---|---|"]
+    for ad, d in tanilar.items():
+        cikti.append(f"| {ad} | {esikler[ad]:.2f} | {d['soruldu']} / {n} | {d['katki']} | {d['degisti']} | "
+                     f"{d['sifir']} | {d['ortanca']:.3f} |")
+    return "\n".join(cikti)
+
+
+def esik_egrisi(modeller, secim, ayar, veriler) -> str:
+    adlar = list(modeller)
+    cikti = ["\n## Ayar doğruluğu, τ'ya göre (seçilen giriş biçimiyle; seçilen τ kalın)\n",
+             "| τ | " + " | ".join(f"{a} ({'kök' if secim[a][1] else 'yüzey'})" for a in adlar) + " |",
+             "|---|" + "---|" * len(adlar)]
+    for t in ESIK_ADAYLARI:
+        hucre = []
+        for a in adlar:
+            d = 100 * ozet(degerlendir(Sistem(a, model=modeller[a], kok=secim[a][1]), ayar, veriler, t))["dogruluk"]
+            hucre.append(f"**{d:.1f}**" if abs(t - secim[a][0]) < 1e-9 else f"{d:.1f}")
+        cikti.append(f"| {t:.2f} | " + " | ".join(hucre) + " |")
+    return "\n".join(cikti)
+
+
+def cpu_karsilastir(sinama, veriler, secim, bf16_kayit) -> str | None:
+    """Bilge, sınamada CPU float32 vektörleriyle; ayarda (bfloat16 ile) seçilen τ ve biçim. Yalnız tahminlerin
+    bfloat16 ile aynı olup olmadığı raporlanır; hiçbir seçime girmez."""
+    if not (ONBELLEK / "bilge_sinama_cpu_float32.npz").exists():
+        return None
+    model = OnbellekModeli("bilge", "sinama", "_cpu_float32")
+    t, kok = secim["K+Bilge"]
+    kay = degerlendir(Sistem("K+Bilge cpu", model=model, kok=kok), sinama, veriler, t)
+    farkli = [(x, y) for x, y in zip(bf16_kayit, kay) if x["tahmin"] != y["tahmin"]]
+    sira_farkli = sum(x["sira"] != y["sira"] for x, y in zip(bf16_kayit, kay))
+    cikti = ["\n## Bilge: CPU float32 ile bfloat16 tahminleri (sınama; seçime girmez)\n",
+             f"τ = {t:.2f}, biçim {'kök' if kok else 'yüzey'} (ayarda bfloat16 ile seçilenler). "
+             f"İlk tahmini aynı: **{len(kay) - len(farkli)} / {len(kay)}**; ilk 3 sıralaması aynı: "
+             f"{len(kay) - sira_farkli} / {len(kay)}."]
+    for x, y in farkli:
+        cikti.append(f"- {x['ornek'].veri}: \"{x['ornek'].ifade}\": bfloat16 {x['tahmin'] or '-'}, "
+                     f"float32 {y['tahmin'] or '-'}")
+    return "\n".join(cikti)
+
+
+ILK_CALISTIRMA_NOTU = ("Not: bu raporun ilk üretimi (kod commit 1307c42) gecikme kapısındaki model adı eşleme "
+                       "hatası yüzünden BGE-m3 ve Bilge'yi \"ölçülmedi\" sayıp eledi ve K+R küçük'ü seçti; hata "
+                       "641dd10'da düzeltildi, doğruluk sayıları değişmedi.")
+
+
+def gecikme_yaz(kucuk_ms: float) -> str:
+    cikti = ["\n## Gecikme (ayar kümesinin ifadeleri; ilk 5 ısınma)\n",
+             "| Model | Aygıt | dtype | Gemma | Yükleme (sn) | Tek ifade ortanca (ms) | p90 (ms) | "
+             "Bir tablonun sütunları, ortanca (ms) |", "|---|---|---|---|---|---|---|---|"]
+    yol = SONUCLAR / "embedding_gecikme.jsonl"
+    satirlar = [json.loads(s) for s in yol.read_text(encoding="utf-8").splitlines()] if yol.exists() else []
+    for d in sorted(satirlar, key=lambda d: (d["model"], d["aygit"], d["kosul"], d["dtype"])):
+        cikti.append(f"| {d['model']} | {d['aygit']} | {d['dtype']} | {'açık' if d['kosul'] == 'gemma_acik' else 'kapalı'} "
+                     f"| {d['yukleme_sn']} | {d['tek_ifade_ortanca_ms']} | {d['tek_ifade_p90_ms']} "
+                     f"| {d['tablo_sutunlari_ortanca_ms']} |")
+    cikti.append(f"| K+R küçük | cpu | float32 | kapalı | – | {kucuk_ms:.3g} | – | – |")
+    cikti.append("\nÖlçüm sırasında Ollama'da yüklü model yoktu (sunucu günlüğünde 10:25'ten sonra model yükleme "
+                 "ya da üretim isteği yok; görev listesinde model çalıştıran süreç yok). Gemma açık koşulunda "
+                 "sunucu boştaydı (istek gönderilmedi).")
+    return "\n".join(cikti)
 
 
 def karar(satirlar, gecikme_ms: dict[str, float]) -> str:
@@ -175,7 +282,7 @@ def main() -> None:
         if a.sinama:
             sinama_s.append((ad, t, degerlendir(s, sinama, veriler, t)))
 
-    rapor = [f"# Embedding deneyi ({time.strftime('%Y-%m-%d %H:%M')})",
+    rapor = [f"# Embedding deneyi ({time.strftime('%Y-%m-%d %H:%M')})", damga(),
              f"Ayar: {len(ayar)} örnek · Sınama: {len(sinama)} örnek ({'ÖLÇÜLDÜ' if a.sinama else 'kilitli'}). "
              "Kararlar: eval/EMBEDDING_DENEYI_KARARLAR.md. Birincil ölçüt: sınamada ilk-1 doğruluk.",
              "\n## Ayarda seçilenler\n", "| Sistem | τ | giriş biçimi | MB |", "|---|---|---|---|"]
@@ -185,12 +292,32 @@ def main() -> None:
         b = modeller[ad].bilgi
         rapor.append(f"\n{ad}: dtype {b['dtype']}, sürümler {b['surumler']}")
     rapor.append(tablo_yaz("Ayar kümesi (seçimler burada yapıldı)", ayar_s, turler))
+    rapor.append(sayilar(ayar_s))
+    esikler = {ad: secim[ad][0] for ad in modeller}
+    k_ayar = ayar_s[0][2]
+    rapor.append(tani_yaz("Tanı: ayar kümesi", {ad: tani(modeller[ad], ayar, veriler, *secim[ad], kay, k_ayar)
+                                                for ad, _, kay in ayar_s[1:]}, esikler, len(ayar)))
+    rapor.append(esik_egrisi(modeller, secim, ayar, veriler))
     if a.sinama:
         rapor.append(tablo_yaz("SINAMA kümesi (son ölçüm; 5 Aralık'ta bir kez görüldü)", sinama_s, turler))
         for kaynak in ("kullanici", "gelistirici"):
             alt = [(ad, e, [k for k in kay if k["ornek"].kaynak == kaynak]) for ad, e, kay in sinama_s]
             rapor.append(tablo_yaz(f"SINAMA kümesi, yalnız {kaynak} örnekleri", alt, turler))
+        rapor.append(sayilar(sinama_s))
+        k_sin = sinama_s[0][2]
+        rapor.append(tani_yaz("Tanı: sınama kümesi (ayarda seçilen τ ile; yeniden seçim yok)",
+                              {ad: tani(modeller[ad], sinama, veriler, *secim[ad], kay, k_sin)
+                               for ad, _, kay in sinama_s[1:]}, esikler, len(sinama)))
         rapor.append(karar(sinama_s, ms))
+        rapor.append("\n" + ILK_CALISTIRMA_NOTU)
+        cpu = cpu_karsilastir(sinama, veriler, secim, next(k for ad, _, k in sinama_s if ad == "K+Bilge"))
+        if cpu:
+            rapor.append(cpu)
+        gecikme_tablosu = gecikme_yaz(ms["K+R küçük"])
+        rapor.append(gecikme_tablosu)
+        (SONUCLAR / "embedding_gecikme.md").write_text(
+            f"# Embedding deneyi: gecikme ({time.strftime('%Y-%m-%d %H:%M')})\n{damga()}\n" + gecikme_tablosu,
+            encoding="utf-8")
     metin = "\n".join(rapor)
     print(metin)
     SONUCLAR.mkdir(exist_ok=True)
