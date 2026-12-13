@@ -1715,3 +1715,12 @@ girip girmeyeceğine yalnız taze_tur5 karar verir ("Bilge'nin ürüne girme kur
    (kural, L250 ya da Y); P5 ret için oyların yarısından fazlasını ister, plan tarafı çoğunlukta olduğu için ret
    sorusu da sorulmaz. T'nin bu komutlardaki okunamayan cevapları ret değil, kurulamayan plandır. Bilinen sınırlama
    ("Anlamamalı komutlarda ret zayıf"; karşılaştırma: taze_tur4 8/10, kilitli küme 1/7). Kod değişmedi.
+
+**Kanıt (E1, kullanıcı kararı 2026-12-13): raporların kopyası.** `docs/deneyler/dondurma5_on_kayit/`
+(`.gitattributes`: `* -text`, baytlar değişmez). Kopyalar `eval/results/`'taki kaynaklarla SHA-256'da aynı
+(2026-12-14'te karşılaştırıldı):
+
+| Dosya | SHA-256 |
+|---|---|
+| `2026-12-13_bilge_kural_denemesi.md` (K2, 22:45; commit `d808307`) | `a60959bfb3d65302eae4649e933bb385ca58d996f0d17128106093f576da236a` |
+| `2026-12-13_2333_taze5_gelistirme_denemesi.md` (geliştirme denemesi, 23:33; commit `2f45a47`) | `1475cd9fa9ff7d639269ca35966240f4559a46de3c1f12d8d4d43e607e357fd8` |
