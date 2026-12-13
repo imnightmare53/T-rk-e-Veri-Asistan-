@@ -11,12 +11,14 @@ Akış (kullanıcı kararları K1–K8, 2026-12-13):
     hakkı kaldı (en çok 3); 7 dosyanın SHA-256'sı; beklenen cevaplarda hata 0; 60 komut (53 + 7), 5 tablo, hepsi
     taze_tur5 klasöründen; sütun anlamlandırma önbelleği (1. denemede taze_tur5 tablolarına ait dosya yok; sonraki
     denemelerde önceki denemenin kaydıyla aynı); Ollama yok, tek llama-server; Gemma'nın adaptörleri; Bilge portu
-    kapalı; E5 kaydı (aynı açılış, en çok 30 dk); Bilge kimlik dosyası ve başlatıcısı. Ortam ve güç satırları
+    kapalı; E5 kaydı (aynı açılış, en çok 30 dk); Bilge kimlik dosyası ve başlatıcısı; güç kısması ön
+    denetimi (örnek süreçte EcoQoS kapatılıp geri okunur; eval/guc_kismasi.py). Ortam ve güç satırları
     (uyarı, kapı değil).
   Deneme (eval/taze5_muhur.olc: cevaplar yalnız bellekte, ekranda yalnız "[K] 12/60"):
     K satırı: sütun anlamlandırma (önbellekte yoksa Gemma ile bir kez), Gemma ısınması (geliştirme kümesinin ilk 3
       komutu × L250, Y, T; sayılmaz), 60 komut dosyadaki sırayla (Bilge kapalı).
-    K+Bilge satırı: Bilge sunucusunu betik başlatır (açılış sınırı 167 sn); kimlik; E4; E6; E3 (bilgi); 300 sn
+    K+Bilge satırı: Bilge sunucusunu betik başlatır (açılış sınırı 167 sn; güç kısması açıldığı anda kapatılır,
+      sunucu hazır olunca ve ölçüm sonunda geri okunur); kimlik; E4; E6; E3 (bilgi); 300 sn
       soğuma; bellek penceresi; 5 tablonun sütunları (süre ayrı); 60 komut aynı sırayla (zorunlu mod, anlam
       katmanında Bilge: nlu/bilge_anlam.py); E3-son (bilgi); bitiş denetimi; E4-boyunca; E4-son.
   Mühür iki satır bitince açılır: puanlama, rapor (~/taze_testler/sonuclar/taze_tur5_olcum_deneme<N>.md), sonra ham
@@ -218,6 +220,11 @@ def baslangic_kontrolleri(defter: DenemeDefteri, klasor: Path = KLASOR) -> tuple
     baglam["e5_satirlar"] = e5_satirlar
     if not e5_gecti:
         hatalar.append("E5: " + e5_satirlar[-1])
+    if BILGE_PYTHON.exists():
+        ok, kisma_satiri = kisma_on_denetimi()
+        bilgi.append(kisma_satiri)
+        if not ok:
+            hatalar.append("Bilge sürecinin güç kısması kapatılamıyor ya da doğrulanamıyor: " + kisma_satiri)
     for yol, ad in ((BILGE_BAT, "Bilge başlatıcısı"), (BILGE_PYTHON, "eğitim ortamının Python'u"),
                     (KOK / "eval" / "bilge_kimlik.json", "Bilge kimlik dosyası")):
         if not yol.exists():
@@ -230,14 +237,40 @@ def baslangic_kontrolleri(defter: DenemeDefteri, klasor: Path = KLASOR) -> tuple
 # Bilge sunucusu (K3: betik başlatır)
 # ---------------------------------------------------------------------------
 class BilgeSureci:
+    """Bilge sunucusunu başlatır (K3) ve güç kısmasını (EcoQoS) açıldığı anda, yüklemeden önce kapatır
+    (eval/guc_kismasi.py; kullanıcı kararı 2026-12-13): bat -> cmd -> venv python.exe -> asıl Python; ayar ağacın
+    bütün süreçlerine, her yoklamada yeni doğanlara da uygulanır. Uygulanamaz ya da doğrulanamazsa OlcumGecersiz."""
+
     def __init__(self, gunluk: Path, bat: Path = BILGE_BAT, sinir_sn: float = ACILIS_SINIRI_SN,
-                 port_acik: Callable[[], bool] | None = None, uyku: Callable[[float], None] = time.sleep):
+                 port_acik: Callable[[], bool] | None = None, uyku: Callable[[float], None] = time.sleep,
+                 agac_kismasi=None, durum_oku=None):
+        from eval import guc_kismasi
         from eval.bellek_kapilari import port_acik as _port
         self.gunluk, self.bat, self.sinir_sn = gunluk, bat, sinir_sn
         self.port_acik, self.uyku = port_acik or _port, uyku
+        self._agac_kur = agac_kismasi or guc_kismasi.AgacKismasi
+        self._durum_oku = durum_oku or guc_kismasi.durum_oku
+        self.agac = None
         self.surec: subprocess.Popen | None = None
         self._dosya = None
         self.acilis_sn: float | None = None
+
+    def _kisma(self) -> None:
+        hatali = self.agac.uygula()
+        if hatali:
+            from eval.guc_kismasi import satir
+            raise OlcumGecersiz(satir(hatali[0], "açılırken"))
+
+    def kisma_dogrula(self, pid: int, ne_zaman: str = "sunucu hazır") -> str:
+        """Sunucunun bildirdiği pid ağaçta olmalı ve geri okunan durum "kısma kapalı" olmalı; rapor satırı döner."""
+        from eval.guc_kismasi import satir
+        self._kisma()
+        d = self._durum_oku(pid)
+        if pid not in (self.agac.sonuclar if self.agac else {}):
+            raise OlcumGecersiz(f"Bilge güç kısması: sunucunun süreci ({pid}) başlatılan ağaçta değil")
+        if not d.get("kapali"):
+            raise OlcumGecersiz(satir(d, ne_zaman))
+        return satir(d, ne_zaman)
 
     def baslat(self, komut: list[str] | None = None) -> float:
         self.gunluk.parent.mkdir(parents=True, exist_ok=True)
@@ -247,14 +280,16 @@ class BilgeSureci:
         t0 = time.perf_counter()
         self.surec = subprocess.Popen(komut, stdout=self._dosya, stderr=subprocess.STDOUT, cwd=str(KOK),
                                       creationflags=bayrak)
+        self.agac = self._agac_kur(self.surec.pid)
         while time.perf_counter() - t0 < self.sinir_sn:
+            self._kisma()
             if self.port_acik():
                 self.acilis_sn = time.perf_counter() - t0
                 return self.acilis_sn
             if self.surec.poll() is not None:
                 raise OlcumGecersiz(f"Bilge sunucusu açılırken kapandı (çıkış {self.surec.returncode}; günlük "
                                     f"{self.gunluk.name})")
-            self.uyku(1.0)
+            self.uyku(0.2)
         raise OlcumGecersiz(f"Bilge sunucusu {self.sinir_sn:.0f} sn içinde hazır olmadı (günlük {self.gunluk.name})")
 
     def kapat(self) -> None:
@@ -270,6 +305,28 @@ class BilgeSureci:
         if self._dosya is not None:
             self._dosya.close()
             self._dosya = None
+
+
+def kisma_on_denetimi(python: Path = BILGE_PYTHON, agac_kur=None, durum_oku=None) -> tuple[bool, str]:
+    """Başlangıç kontrolü (deneme hakkı yanmadan): Bilge'nin başlatılacağı yolla (cmd -> eğitim ortamının
+    python.exe'si -> asıl Python) kısa bir örnek süreç açılır, kısma kapatılır ve asıl Python'da geri okunur."""
+    from eval import guc_kismasi
+    agac_kur = agac_kur or guc_kismasi.AgacKismasi
+    durum_oku = durum_oku or guc_kismasi.durum_oku
+    p = subprocess.Popen(["cmd", "/c", str(python), "-c", "import os, time; print(os.getpid(), flush=True); "
+                          "time.sleep(60)"], stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True, cwd=str(KOK))
+    try:
+        pid = int(p.stdout.readline().strip() or 0)
+        agac = agac_kur(p.pid)
+        hatali = agac.uygula()
+        d = durum_oku(pid)
+        ok = not hatali and pid in agac.sonuclar and bool(d.get("kapali"))
+        neden = guc_kismasi.satir(hatali[0] if hatali else d, "ön denetim, örnek süreç")
+        return ok, neden
+    except (OSError, ValueError) as e:
+        return False, f"Bilge güç kısması ön denetimi yapılamadı ({type(e).__name__})"
+    finally:
+        subprocess.run(["taskkill", "/PID", str(p.pid), "/T", "/F"], capture_output=True)
 
 
 # ---------------------------------------------------------------------------
@@ -501,6 +558,7 @@ class Taze5Olcum:
         s = ist.baslat()
         self._yaz(f"Bilge sunucusu {acilis:.1f} sn'de hazır (SHA {s.get('sha_sn')} sn, yükleme {s.get('yukleme_sn')} "
                   f"sn); kimlik ön kayıtla aynı")
+        self._yaz(self.bilge.kisma_dogrula(s.get("pid"), "sunucu hazır, ilk komuttan önce"))
         self._kapi(kapi.e4((s.get("bellek_mb") or {}).get("calisma_kumesi"), "ilk komuttan önce"))
         self._kapi(kapi.e6(sistem_bellegi()))
         ayar = json.loads((ONBELLEK / "metinler_ayar.json").read_text(encoding="utf-8"))["ifadeler"]["yuzey"]
@@ -534,6 +592,7 @@ class Taze5Olcum:
         son = ist.bitis_denetimi()
         self._yaz(f"bitiş denetimi: istek {son['istek_sayisi']}, hata {son['hata_sayisi']}, gönderilemeyen "
                   f"{son['gonderilemeyen_sayisi']}, pid aynı, bellek penceresi aynı")
+        self._yaz(self.bilge.kisma_dogrula(son.get("pid"), "ölçüm sonunda"))
         self._kapi(kapi.e4_boyunca(son.get("bellek_penceresi")))
         self._kapi(kapi.e4((son.get("bellek_mb") or {}).get("calisma_kumesi"), "ölçüm sonunda"))
         self.satirlar.append("/kodla gecikmeleri (bilgi):")

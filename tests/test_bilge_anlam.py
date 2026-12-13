@@ -165,3 +165,67 @@ def test_planlayici_bilge_hatasini_yutmaz(sahte_bilge):
     with pytest.raises(BilgeHatasi):
         pl.planla("zorbalık katsayısını göster")
     assert ist.zorunlu_hatalar
+
+
+# --- istege_bagli mod: BilgeHatasi dışarı çıkmaz (arayüz çökmez) ---------------------------------------------
+def _kapali_adres() -> str:
+    import socket
+    s = socket.socket()
+    s.bind(("127.0.0.1", 0))
+    port = s.getsockname()[1]
+    s.close()                                           # port artık kapalı: bağlantı reddedilir
+    return f"http://127.0.0.1:{port}"
+
+
+def _istege_bagli_planlayici(adres: str):
+    from eval.run_experiments import Calistirici
+    from nlu.planner import Ayarlar
+    ist = BilgeIstemcisi(BilgeModu.ISTEGE_BAGLI, adres, zaman_asimi=2, beklenen={**beklenen_kimlik(), "boyut": BOYUT})
+    ist.baslat()
+    ortak = BilgeAnlam(ist)
+    c = Calistirici(Ayarlar(anlam=True), ortak)
+    pl = c.planlayici("satis.csv")
+    pl.anlam = ortak.tablo_icin("satis.csv", list(pl.sozluk.sutun_kelimeleri))
+    return ist, pl
+
+
+@pytest.mark.parametrize("durum", ["sunucu_kapali", "kodlama_hatasi"])
+def test_istege_bagli_modda_bilge_hatasi_disari_cikmaz(sahte_bilge, durum):
+    """İsteğe bağlı modda sunucu kapalı ya da kodlama çökse de planla() BilgeHatasi fırlatmaz (BaseException olduğu
+    için Planlayici'nin Exception yakalayıcısı onu durduramazdı; arayüz çökerdi). İstemci bir uyarı yazar, kapanır."""
+    adres = _kapali_adres() if durum == "sunucu_kapali" else sahte_bilge(Kodlayici(hata=True)).adres
+    ist, pl = _istege_bagli_planlayici(adres)
+    for komut in ("zorbalık katsayısını göster", "bölgelere göre toplam satış"):
+        pl.planla(komut)                                 # BilgeHatasi olsaydı test burada düşerdi
+    assert not ist.etkin and ist.uyarilar and ist.zorunlu_hatalar == []
+
+
+def test_istege_bagli_istemci_hicbir_yolda_bilge_hatasi_firlatmaz(sahte_bilge):
+    """İstemcinin bütün çağrıları, sunucu kapalıyken: None döner, fırlatmaz."""
+    ist = BilgeIstemcisi(BilgeModu.ISTEGE_BAGLI, _kapali_adres(), zaman_asimi=2)
+    assert ist.baslat() is None
+    assert ist.ifade_kodla("x") is None and ist.kodla(["x", "y"]) is None
+    assert ist.tablo_kodla(["x"]) is None
+
+
+def test_arayuz_planlayicisinda_anlam_modeli_yok():
+    """Bugünkü arayüz (ui/oturum.kur) planlayıcıyı anlam modeli olmadan kurar: Bilge'ye hiç istek gitmez."""
+    import inspect
+    from ui import oturum
+    kaynak = inspect.getsource(oturum.kur)
+    assert "Planlayici(t.profil, Ayarlar(), None," in kaynak
+    from nlu.planner import Ayarlar
+    assert Ayarlar().anlam is False
+
+
+@pytest.mark.xfail(strict=True, reason="BULGU (2026-12-13, düzeltilmedi): isteğe bağlı modda Bilge düşünce "
+                   "GrupluBilgeModeli None vektörü önbelleğe alır; anlam katmanı TypeError verir, Planlayici bunu yakalar "
+                   "ve komut K'ye dönmek yerine plansız kalır. Bilge arayüze bağlanmadan önce düzeltilmeli.")
+def test_istege_bagli_modda_bilge_dusunce_k_ile_ayni_plan(sahte_bilge):
+    from eval.run_experiments import Calistirici
+    from nlu.planner import Ayarlar
+    _, pl = _istege_bagli_planlayici(_kapali_adres())
+    k = Calistirici(Ayarlar()).planlayici("satis.csv")
+    komut = "bölgelere göre toplam satış miktarı"
+    a, b = pl.planla(komut).plan, k.planla(komut).plan
+    assert b is not None and a is not None and a.to_dict() == b.to_dict()

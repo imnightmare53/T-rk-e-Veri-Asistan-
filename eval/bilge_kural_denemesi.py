@@ -74,6 +74,13 @@ def main(argv: list[str] | None = None) -> int:
         return 1
     for s in kayit.guc_satirlari(kayit.guc_durumu()):
         yaz(s)
+    from eval.taze5_olcum import kisma_on_denetimi
+    ok, kisma_satiri = kisma_on_denetimi()
+    yaz(kisma_satiri)
+    if not ok:
+        yaz("DURDU: Bilge sürecinin güç kısması kapatılamıyor ya da doğrulanamıyor.")
+        a.cikti.write_text("\n".join(rapor) + "\n", encoding="utf-8")
+        return 1
     gunluk = a.cikti.with_suffix(".bilge_sunucu.log")
     surec = BilgeSureci(gunluk)
     isi = kayit.IsiKaydedici().baslat()
@@ -83,6 +90,7 @@ def main(argv: list[str] | None = None) -> int:
         ist = BilgeIstemcisi(BilgeModu.ZORUNLU, beklenen=beklenen_kimlik())
         s = ist.baslat()
         yaz(f"Bilge sunucusu {acilis:.1f} sn'de hazır (yükleme {s.get('yukleme_sn')} sn); kimlik ön kayıtla aynı")
+        yaz(surec.kisma_dogrula(s.get("pid"), "sunucu hazır"))
         yaz(kapi.e4((s.get("bellek_mb") or {}).get("calisma_kumesi"), "ilk komuttan önce")["satir"])
         ist.bellek_penceresi_baslat()
         isi.isaret("K+Bilge kural planları")
@@ -133,6 +141,7 @@ def main(argv: list[str] | None = None) -> int:
             f"{max(kodlama.values(), default=0):.2f} sn")
         yaz("\n## 3. Son kontroller ve kayıtlar (bilgi)")
         son = ist.bitis_denetimi()
+        yaz(surec.kisma_dogrula(son.get("pid"), "deneme sonunda"))
         yaz(f"bitiş denetimi: istek {son['istek_sayisi']}, hata {son['hata_sayisi']}, gönderilemeyen "
             f"{son['gonderilemeyen_sayisi']}")
         yaz(kapi.e4_boyunca(son.get("bellek_penceresi"), "deneme boyunca")["satir"])

@@ -1411,12 +1411,18 @@ deneme de sayılır.
    kimlik karşılaştırması; **E4** (Bilge çalışma kümesi ≥ 5500 MB); **E6** (boş sanal ≥ 2 GB); ısınma (5 + 20 tek
    ifade; **E3** bilgi, kapı değil). (2026-12-13'te E2'nin yerine E4 ve E6 geldi; 3. gidiş-dönüşten sonra E3 kapı
    olmaktan çıktı.)
+   **Güç kısması (2026-12-13'te, K2'den sonra eklendi):** betik Bilge sürecinin Windows güç kısmasını (EcoQoS)
+   süreç açıldığı anda, yüklemeden önce kapatır ve geri okuyarak doğrular; sunucu hazır olunca sunucunun bildirdiği
+   süreçte yeniden doğrular. Uygulanamaz ya da doğrulanamazsa ölçüm GEÇERSİZ. Başlangıç kontrollerinde aynı ayar
+   örnek bir süreçte denenir; tutmazsa ölçüm başlamaz (deneme hakkı yanmaz). Bölüm: "Bilge sürecinin güç kısması
+   kapalı".
    **8b. Soğuma (2026-12-13'te eklendi):** 300 sn sabit bekleme (`eval.olcum_kaydi.SOGUMA_SN`); betik bekler ve
    kalan süreyi yazar. Ardından betik sunucuda yeni **bellek penceresi** açar (E4-boyunca bundan sonra sayılır).
 9. **K+Bilge satırı** (`zorunlu` mod).
 10. **Son kontroller:** **E3-son** (3. adımın aynı 20 ifadesi; bilgi, kapı değil); bitiş denetimi (Bilge sayaçları,
     pid, gönderilemeyen cevap 0, bellek penceresi 8b'de açılan); **E4-boyunca** (8b'deki pencereden beri Bilge
-    çalışma kümesi hiçbir örnekte < 5500 MB değil); **E4-son** (Bilge çalışma kümesi ≥ 5500 MB). Biri kalırsa ölçüm
+    çalışma kümesi hiçbir örnekte < 5500 MB değil); **E4-son** (Bilge çalışma kümesi ≥ 5500 MB); Bilge sürecinin
+    güç kısması hâlâ kapalı (geri okunur; 2026-12-13'te eklendi). Biri kalırsa ölçüm
     GEÇERSİZ (deneme hakkından sayılır). Eşiksiz kayıtlar rapora yazılır: E3/E3-son, bütün /kodla gecikmeleri, ısı
     ve işlemci performansı (evre başına), güç durumu. Ardından mühür açılır, puanlama ve rapor; deneme kaydı.
 11. Sunucuları kapat; OneDrive'ı yeniden aç, `net start MySQL80`.
@@ -1611,3 +1617,54 @@ sonra pencere; 8. adımda E4-boyunca; güç satırı, gecikme ve ısı özeti). 
 gerçek sunucuyla yeniden çalıştırılmadı (kullanıcı kararı: yeni prova yok); sahte sunucuyla testler ve bir kez sahte
 sunucuyla uçtan uca çalıştırma (kod yolu) yapıldı. Ölçüm betiği (`eval/taze5_olcum.py`, yazılmadı) bu modülleri
 kullanacak.
+
+## Dondurma-5: Bilge sürecinin güç kısması kapalı (2026-12-13, K2 denemesinden sonra; taze_tur5 ölçülmeden ÖNCE)
+
+**Bu değişiklik taze_tur5'e bakılmadan yapıldı.** Dayandığı veri yalnız geliştirme verisiyle yapılan K2 denemesi
+(`eval/bilge_kural_denemesi.py`; tur1 ve taze_tur3'ün 116 komutu, yalnız kural planları) ve ardından yapılan
+inceleme; taze_tur5 kilidi açılmadı. Kullanıcı kararı (2026-12-13).
+
+**Gözlem.** K2'de Bilge'nin tek ifade gecikmesi ortanca 580 ms çıktı (gidiş-dönüşlerde 185–245 ms); sütun kodlama
+tablo başına yaklaşık 4 sn (deneyde yaklaşık 1,4 sn), yükleme 117 sn (3. gidiş-dönüşte 53 sn). Isı kısması
+görülmedi, E4 geçti. Sütun metinleri gidiş-dönüştekilerle birebir aynı olduğu hâlde üç kat yavaştı; yani neden metin
+uzunluğu değildi.
+
+**Neden: Windows'un güç kısması (EcoQoS).** K2 ve ölçüm betiği Bilge sunucusunu kendi penceresi olmayan bir alt
+süreç olarak başlatır (bat -> cmd -> eğitim ortamının python.exe'si -> asıl Python); gidiş-dönüşlerde sunucu
+kullanıcının açtığı kendi konsol penceresindeydi. Windows penceresiz süreci arka plan işi sayıp kısabilir. İnceleme
+ölçümü: Bilge K2'deki yolla açıldı, aynı sunucuda aynı 20 ifade (E3'ün ifadeleri, 5 ısınma sayılmadı) kısma ayarı
+değiştirilerek beş kez ölçüldü:
+
+| Bilge sürecinde güç kısması | tek ifade ortancası |
+|---|---|
+| Windows'a bırakıldı (K2'deki durum) | 585 ms, sonra 561 ms |
+| zorla kapatıldı | 214 ms, sonra 188 ms (3. gidiş-dönüşte 187,3 ms) |
+| zorla açıldı | 1052 ms |
+
+Kısma açık kalsaydı Bilge'nin komut başına ek süresi K2'de ortalama 0,90 sn ölçüldü (karar kuralının (c) şartı
+1,0 sn); kısma kapalıyken yaklaşık 0,3–0,45 sn tahmin edilir (komut başına 1,62 istek × 190–270 ms). (c) şartı,
+Bilge'nin kalitesiyle ilgisiz bir işletim sistemi ayarına bağlı kalmamalı.
+
+**Kural.**
+- `eval/guc_kismasi.py`: `SetProcessInformation(ProcessPowerThrottling)` ile ControlMask'te EXECUTION_SPEED açık,
+  StateMask'te kapalı (bu süreçte kısma kapalı, Windows'un sezgisi devre dışı); ardından `GetProcessInformation` ile
+  geri okunur. Yönetici yetkisi gerekmez.
+- Ölçüm betiği (`eval/taze5_olcum.py`, `BilgeSureci`) ayarı başlattığı süreç ağacının bütün süreçlerine, açıldığı
+  andan itibaren her yoklamada (0,2 sn) yeni doğanlara da uygular; böylece yükleme de kısmasız olur. Sunucu hazır
+  olunca sunucunun /saglik'ta bildirdiği süreç (pid) ağaçta olmalı ve geri okunan durum "kapalı" olmalı; ölçüm
+  sonunda (bitiş denetiminden sonra) yeniden okunur. Biri tutmazsa ölçüm GEÇERSİZ (deneme hakkından sayılır).
+- **Deneme hakkı yanmadan:** Bilge K satırından sonra açıldığı için asıl sürece ayar ancak deneme başladıktan sonra
+  uygulanabilir. Bu yüzden başlangıç kontrollerinde aynı yolla (cmd -> eğitim ortamının python.exe'si -> asıl Python)
+  kısa bir örnek süreç açılır, ayar uygulanır ve asıl Python'da geri okunur (`kisma_on_denetimi`). Tutmazsa ölçüm
+  başlamaz ("ÖLÇÜM BAŞLAMADI", deneme hakkı harcanmaz).
+- Durum rapora yazılır: ön denetim, "sunucu hazır" ve "ölçüm sonunda" satırları (pid, ControlMask, StateMask).
+- K2 betiği (`eval/bilge_kural_denemesi.py`) aynı kapıyı kullanır.
+- Gemma (llama-server) kullanıcının kendi konsolunda açılır ve ekran kartında çalışır; bu ayar ona uygulanmaz
+  (K ve K+Bilge satırlarında aynı koşul).
+
+**Değişen kod:** `eval/guc_kismasi.py` (yeni), `eval/taze5_olcum.py` (`BilgeSureci`: ağaç kısması ve
+`kisma_dogrula`; `kisma_on_denetimi`; K+Bilge satırında iki doğrulama), `eval/bilge_kural_denemesi.py`. Testler:
+`tests/test_guc_kismasi.py` (gerçek alt süreçte uygulama ve geri okuma; cmd ağacı), `tests/test_taze5_olcum.py`.
+
+**Ürün için not:** Bilge ürüne girerse (karar kuralı) aynı ayar ürün tarafında da gerekecek; yol haritası,
+"Bekleyen altyapı" (H).

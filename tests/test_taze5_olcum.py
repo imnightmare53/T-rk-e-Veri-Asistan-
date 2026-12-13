@@ -211,7 +211,7 @@ def duzen(monkeypatch, tmp_path):
     monkeypatch.setattr(DEGERLENDIRICI, "genis", True)
     acilan = []
 
-    def kur(dusur=False):
+    def kur(dusur=False, kisma_hatasi=False):
         durum = {"ck": 5800}
         k = Kodlayici(durum if dusur else None)
         s = sunucu_kur(k, _kimlik(), port=0, gunluk=io.StringIO(),
@@ -222,7 +222,12 @@ def duzen(monkeypatch, tmp_path):
         baglam = {"orn": orn, "no": 1, "kod": "test", "tablolar": sorted({Path(o.veri).name for o in orn}),
                   "ortam_satirlari": ["ortam satırı"], "e5_satirlar": ["E5 satırı"], "anlamlandirma_adlari": []}
         o = t5.Taze5Olcum(baglam, IsiKaydedici(okuyucu=lambda: None), uyku=lambda x: None,
-                          bilge_sureci=SimpleNamespace(baslat=lambda: 0.1, kapat=lambda: None), soguma_sn=0)
+                          bilge_sureci=SimpleNamespace(
+                              baslat=lambda: 0.1, kapat=lambda: None,
+                              kisma_dogrula=lambda pid, ne: (kisma_hatasi and (_ for _ in ()).throw(
+                                  OlcumGecersiz("Bilge güç kısması: KAPATILAMADI"))) or
+                              f"Bilge güç kısması ({ne}): pid {pid}: kapalı (doğrulandı)"),
+                          soguma_sn=0)
         o.adres = f"http://127.0.0.1:{s.server_address[1]}"
         o.anlamlandirma = lambda: None
         return o, k, sorulan
@@ -249,7 +254,8 @@ def test_uctan_uca_tamamlanir_ve_rapor(duzen, tmp_path):
     for parca in ("# taze_tur5 ölçümü (deneme 1)", "kâhin kullanıcı (oracle, üst sınır)", "## Karar kuralı",
                   "| (b) uyarısız yanlış", "E4-boyunca (K+Bilge satırı boyunca)", "E4 (ölçüm sonunda)",
                   "sütun kodlama (komut süresine katılmaz)", "Gemma ısınması: 3 geliştirme komutu", "E3 (ilk komuttan önce; bilgi",
-                  "E3-son (ölçüm sonunda; bilgi", "bellek penceresi açıldı: no 1", "/kodla gecikmeleri (bilgi):"):
+                  "E3-son (ölçüm sonunda; bilgi", "bellek penceresi açıldı: no 1", "/kodla gecikmeleri (bilgi):",
+                  "Bilge güç kısması (sunucu hazır, ilk komuttan önce)", "Bilge güç kısması (ölçüm sonunda)"):
         assert parca in r, parca
     # Gemma: ısınma 3 komut × 3 model, sonra iki satırda her komutta L250, Y (+T)
     assert sorulan[:9] == ["L250", "Y", "T"] * 3 and sorulan.count("L250") == 3 + 8
@@ -288,3 +294,67 @@ def test_bilge_hatasi_planlayicida_yutulmaz_gecersiz(duzen, tmp_path, monkeypatc
     sonuc = olc({t5.SATIR_K: o.k_satiri, t5.SATIR_KB: o.kb_satiri}, 4, lambda c: 1, raporlar.append,
                 _defter(tmp_path), str, io.StringIO())
     assert sonuc is None and "GEÇERSİZ" in raporlar[0] and "BilgeHatasi" in raporlar[0]
+
+
+def test_kisma_kapatilamazsa_gecersiz(duzen, tmp_path):
+    o, _, _ = duzen(kisma_hatasi=True)
+    raporlar = []
+    sonuc = olc({t5.SATIR_K: o.k_satiri, t5.SATIR_KB: o.kb_satiri}, 4, lambda c: 1, raporlar.append,
+                _defter(tmp_path), str, io.StringIO())
+    assert sonuc is None and "GEÇERSİZ" in raporlar[0] and "güç kısması" in raporlar[0]
+
+
+# --- güç kısması (EcoQoS) kapısı ---------------------------------------------------------------
+def _d(ok, hata=None):
+    return {"pid": 0, "uygulandi": ok, "control": 1 if ok else 0, "state": 0, "dogrulandi": ok, "hata": hata}
+
+
+def test_bilge_sureci_kisma_acilirken_uygulanamazsa_gecersiz(tmp_path):
+    from eval.guc_kismasi import AgacKismasi
+    s = t5.BilgeSureci(tmp_path / "g.log", sinir_sn=30, port_acik=lambda: False, uyku=lambda x: None,
+                       agac_kismasi=lambda pid: AgacKismasi(pid, kapat=lambda p: _d(False, "SetProcessInformation "
+                                                                                 "başarısız (hata 5)"),
+                                                            torunlar=lambda p: []))
+    try:
+        with pytest.raises(OlcumGecersiz, match="KAPATILAMADI"):
+            s.baslat([sys.executable, "-c", "import time; time.sleep(30)"])
+    finally:
+        s.kapat()
+
+
+def test_bilge_sureci_gercek_agacta_kisma_kapali(tmp_path):
+    """Gerçek süreç ağacı (cmd -> python): asıl Python'un kısması kapalı, geri okunarak doğrulanır."""
+    if sys.platform != "win32":
+        pytest.skip("Windows")
+    hazir = iter([False, False, True])
+    s = t5.BilgeSureci(tmp_path / "g.log", sinir_sn=30, port_acik=lambda: next(hazir),
+                       uyku=lambda x: __import__("time").sleep(0.3))
+    try:
+        s.baslat(["cmd", "/c", sys.executable, "-c", "import time; time.sleep(30)"])
+        torunlar = [p for p in s.agac.sonuclar if p != s.surec.pid]
+        assert torunlar and all(s.agac.sonuclar[p]["dogrulandi"] for p in s.agac.sonuclar)
+        assert "kapalı (doğrulandı)" in s.kisma_dogrula(torunlar[-1])
+        with pytest.raises(OlcumGecersiz, match="ağaçta değil"):
+            s.kisma_dogrula(__import__("os").getpid())
+    finally:
+        s.kapat()
+
+
+def test_kisma_dogrula_geri_okuma_kapali_degilse_gecersiz(tmp_path):
+    from eval.guc_kismasi import AgacKismasi
+    s = t5.BilgeSureci(tmp_path / "g.log", agac_kismasi=None,
+                       durum_oku=lambda pid: {"pid": pid, "control": 0, "state": 0, "kapali": False, "hata": None})
+    s.agac = AgacKismasi(7, kapat=lambda p: _d(True), torunlar=lambda p: [])
+    with pytest.raises(OlcumGecersiz, match="KAPATILAMADI"):
+        s.kisma_dogrula(7)
+
+
+def test_kisma_on_denetimi():
+    if sys.platform != "win32":
+        pytest.skip("Windows")
+    from eval.guc_kismasi import AgacKismasi
+    ok, satir = t5.kisma_on_denetimi(Path(sys.executable))
+    assert ok and "kapalı (doğrulandı)" in satir and "ön denetim" in satir
+    ok, satir = t5.kisma_on_denetimi(Path(sys.executable), agac_kur=lambda pid: AgacKismasi(
+        pid, kapat=lambda p: _d(False, "SetProcessInformation başarısız (hata 5)")))
+    assert not ok and "KAPATILAMADI" in satir
