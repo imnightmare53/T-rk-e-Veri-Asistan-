@@ -189,6 +189,56 @@ def cpu_karsilastir(sinama, veriler, secim, bf16_kayit) -> str | None:
     return "\n".join(cikti)
 
 
+def degisim_notu(k_kayit, b_kayit) -> str:
+    """Bilge'nin kuralların ilk tahminini değiştirdiği örnekler: düzeltti / bozdu / yanlış kaldı."""
+    ch = [(k, b) for k, b in zip(k_kayit, b_kayit) if k["tahmin"] != b["tahmin"]]
+    duzeltti = sum((not k["dogru"]) and b["dogru"] for k, b in ch)
+    bozdu = sum(k["dogru"] and not b["dogru"] for k, b in ch)
+    kaldi = sum((not k["dogru"]) and not b["dogru"] for k, b in ch)
+    return (f"Bilge {len(ch)} örnekte kuralların cevabını değiştirdi: {duzeltti}'ünde yanlışı düzeltti, "
+            f"{bozdu}'inde doğruyu bozdu, {kaldi}'sinde yanlış kaldı.")
+
+
+BGE_ESIK_NOTU = ("BGE-m3'ün eşiği: ayarda τ = 0,75 ve 0,80 aynı doğruluğu verdi (%73,8). Eşitlikte yüksek τ'nun "
+                 "seçilmesi kuralı ölçümden önce yazılmıştı (kararlar belgesi, commit 9dbc1f6: \"eşitlikte yüksek τ\"); "
+                 "0,80 bu kuralla seçildi. 0,75 sınamada denenmedi.")
+
+
+def yakin_aday_notu(sinama, veriler, secim, ek: str = "", ad: str = "bfloat16") -> list[tuple]:
+    """Bilge'nin en yüksek iki sütun benzerliği arasındaki fark (yalnız kurallar zayıfken, eşiği geçenlerde)."""
+    model = OnbellekModeli("bilge", "sinama", ek)
+    t, kok = secim["K+Bilge"]
+    sonuc = []
+    for o in sinama:
+        v = veriler[o.veri]
+        if max(kural_puanlari(o.ifade, v.sozluk).values(), default=0.0) > ZAYIF_ESIK:
+            continue
+        q = model.vektor(ifade_temsili(o.ifade, v.sozluk, kok))
+        b = sorted(((float(q @ model.vektor(v.temsil[s])), s) for s in v.sutunlar), reverse=True)
+        if b[0][0] >= t:
+            sonuc.append((o, b[0], b[1]))
+    return sonuc
+
+
+def koordinat_notu(sinama, veriler, secim) -> str:
+    satirlar = []
+    for ek, ad in (("", "bfloat16"), ("_cpu_float32", "float32")):
+        if not (ONBELLEK / f"bilge_sinama{ek}.npz").exists():
+            continue
+        for o, (b1, s1), (b2, s2) in yakin_aday_notu(sinama, veriler, secim, ek, ad):
+            if o.ifade == "koordinat":
+                satirlar.append(f"{ad}: {s1} {b1:.4f}, {s2} {b2:.4f} (fark {b1 - b2:.4f})")
+    if not satirlar:
+        return ""
+    return ("\n## Yakın adaylar: kullanıcıya sorma gerekçesi\n\n"
+            "\"koordinat\" (raylı sistem tablosu; beklenen latitude ya da longitude, tür: belirsiz) örneğinde Bilge'nin "
+            "iki adayı neredeyse eşit: " + "; ".join(satirlar) + ". Veri türü değişince ilk aday yer değiştirdi "
+            "(CPU float32 karşılaştırmasındaki tek fark). Bu kadar küçük bir farkla verilen ilk tahmin rastlantıdır; "
+            "iki aday çok yakınken sistemin seçmek yerine kullanıcıya sorması gerekir (sütun eşleştiricinin "
+            "belirsizlik farkı 0,15; buradaki fark bunun yüzde birinden de küçük). İlk-1 ölçütü bu örnekte iki "
+            "cevabı da doğru sayar.")
+
+
 ILK_CALISTIRMA_NOTU = ("Not: bu raporun ilk üretimi (kod commit 1307c42) gecikme kapısındaki model adı eşleme "
                        "hatası yüzünden BGE-m3 ve Bilge'yi \"ölçülmedi\" sayıp eledi ve K+R küçük'ü seçti; hata "
                        "641dd10'da düzeltildi, doğruluk sayıları değişmedi.")
@@ -309,10 +359,13 @@ def main() -> None:
                               {ad: tani(modeller[ad], sinama, veriler, *secim[ad], kay, k_sin)
                                for ad, _, kay in sinama_s[1:]}, esikler, len(sinama)))
         rapor.append(karar(sinama_s, ms))
+        rapor.append("\n" + degisim_notu(k_sin, next(k for ad, _, k in sinama_s if ad == "K+Bilge")))
+        rapor.append("\n" + BGE_ESIK_NOTU)
         rapor.append("\n" + ILK_CALISTIRMA_NOTU)
         cpu = cpu_karsilastir(sinama, veriler, secim, next(k for ad, _, k in sinama_s if ad == "K+Bilge"))
         if cpu:
             rapor.append(cpu)
+        rapor.append(koordinat_notu(sinama, veriler, secim))
         gecikme_tablosu = gecikme_yaz(ms["K+R küçük"])
         rapor.append(gecikme_tablosu)
         (SONUCLAR / "embedding_gecikme.md").write_text(
