@@ -1251,3 +1251,14 @@ dondurma-5'te tamamlanır):
 1. `python -m eval.beklenen_dogrula "~/taze_testler/taze_tur5/taze_tur5_beklenen .jsonl"` hatasız geçmeli
    (hata 0). Betik yalnız sayıları ve hata türünü basar.
 2. 7 dosyanın SHA-256 değerleri `eval/taze_tur5_sha256.txt` ile aynı olmalı.
+
+**Değerden sütun türü yapıldı (2026-12-13, taze_tur5 ölçülmeden önce).** `data/loader.py`: birim işaretli sayılar
+(`₺ TL TRY $ € £ %` ve `km m² kg dk kişi …` gibi bir liste; listede olmayan işaret metin kalır), boşluklu binlik
+(`1 250 000`) ve sayı sütunundaki yer tutucular (`- .. x yok bilinmiyor …`, sütunun yarısından azsa) okunur. Yüzde
+12,5 olarak saklanır (0,125 değil). Bir sütunda birden çok birim varsa sütun metin kalır ve uyarı verilir. Birim
+`df.attrs["birimler"]` ve `SutunProfili.birim`'de. Kullanıcı kararları K1a (yalnız sayılar; il/ay/kimlik yok), K2a
+(yer tutucu boş + uyarı), K3a (yüzde 12,5). Tasarım genel biçimlerden yapıldı; taze_tur5 dosyaları açılmadı.
+Denetim: geliştirme tablolarının (241 dosya, taze/kilitli hariç) sütun türleri, birimleri ve uyarıları değişiklik
+öncesi ve sonrası birebir aynı (geliştirme ölçümü bu yüzden değişemez); 1539 test geçti. Ardından
+`beklenen_dogrula` taze_tur5'te **bir kez** çalıştırıldı: hata 0, uyarı 0 (önce 10 `plan_calismiyor`); 60 kayıt
+(53 cevaplanmalı, 7 anlamamalı). Başlangıç kontrolü 1 ve 2 tutuyor (7 dosyanın SHA-256'sı aynı).

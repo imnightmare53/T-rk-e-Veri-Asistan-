@@ -40,6 +40,25 @@ _TARIH = re.compile(r"^\d{1,4}[-./]\d{1,2}[-./]\d{1,4}")
 _BINLIK = {",": re.compile(r"^[+-]?\d{1,3}(,\d{3})+$"), ".": re.compile(r"^[+-]?\d{1,3}(\.\d{3})+$")}
 _SAYIMSI = re.compile(r"^[+-]?[\d.,]+$")                                  # yalnızca rakam ve ayırıcı
 _ACIKLAMA = re.compile(r"\s*\([^()]*\)$")                          # "2020 (Ocak-Nisan)" -> "2020"
+# Değerden sütun türü: sayının önündeki/arkasındaki işaret (birim). Anahtar küçük harf, değer gösterilecek birim.
+# Yalnız bu listedekiler ayıklanır; "3+1", "2. kat", "3 yıldızlı" gibi değerler metin kalır.
+_BIRIMLER = {
+    "₺": "TL", "tl": "TL", "try": "TL", "$": "$", "us$": "$", "usd": "$", "€": "€", "eur": "€",
+    "£": "£", "gbp": "£", "%": "%",
+    "km": "km", "m": "m", "cm": "cm", "mm": "mm", "m²": "m²", "m2": "m²", "km²": "km²", "km2": "km²",
+    "m³": "m³", "m3": "m³", "kg": "kg", "g": "g", "gr": "g", "ton": "ton", "lt": "L", "l": "L", "litre": "L",
+    "ml": "mL", "kwh": "kWh", "mwh": "MWh", "kw": "kW", "mw": "MW", "km/sa": "km/sa", "km/h": "km/sa",
+    "dk": "dk", "dakika": "dk", "sn": "sn", "saniye": "sn", "sa": "saat", "saat": "saat", "gün": "gün",
+    "ay": "ay", "yıl": "yıl", "adet": "adet", "kişi": "kişi", "°c": "°C", "°": "°",
+}
+_ON_BIRIMLER = {"₺", "tl", "try", "$", "us$", "usd", "€", "eur", "£", "gbp", "%"}   # sayıdan önce gelebilenler
+_KALIPLI_SAYI = re.compile(
+    r"^(?P<i>[+-]?)\s*(?P<on>[^\d\s+-][^\d\s+-]*)?\s*(?P<sayi>[+-]?\d[\d.,\s]*)(?P<son>[^\d\s].*)?$"
+)
+_BOSLUKLU_BINLIK = re.compile(r"^[+-]?\d{1,3}(\s\d{3})+([.,]\d+)?$")      # 1 250 000 / 1 250,5
+# Sayı sütununda "değer yok" anlamında yazılanlar (TÜİK: "-", "..", "x" gizli). Yalnız sayı sütununda boş sayılır.
+_YER_TUTUCULAR = {"-", "–", "—", "..", "...", "x", "*", "yok", "bilinmiyor", "belirtilmemiş", "n/a", "na"}
+
 _META_SAYFALAR = {"metadata", "meta data", "meta veri", "metaveri", "açıklama", "açıklamalar", "bilgi",
                   "readme", "notlar", "not", "kaynak", "kaynaklar", "info"}
 _BOZUK_KARAKTER = re.compile(r"Ã[\x80-\xbf]|Ä[±°]|Å[\x9f\x9eŸž]")  # UTF-8'in yanlış çözülmesi
@@ -309,7 +328,7 @@ def _ondalik_tespit(df: pd.DataFrame) -> str:
     """Dosya genelindeki ondalık ayırıcı (belirsiz sütunlar için). Belirsiz '1.234' biçimi oy kullanmaz."""
     oylar = Counter()
     for c in df.columns:
-        oylar += _oylar(df[c].head(1000))
+        oylar += _oylar(df[c].head(1000).map(lambda h: _kalip_coz(h)[0] if isinstance(h, str) else h))
     return "," if oylar[","] > oylar["."] else "."
 
 
@@ -324,6 +343,10 @@ def _sayilari_donustur(df: pd.DataFrame, ondalik: str, uyarilar: list[str] | Non
         dolu = df[c].dropna()
         if dolu.empty or not all(isinstance(h, str) for h in dolu):
             continue
+        cozum = _kaliplari_coz(c, dolu, uyarilar)
+        if cozum is None:
+            continue
+        dolu, birim, yer_tutucular = cozum
         oylar = _oylar(dolu.head(1000))
         if oylar[","] and oylar["."]:
             uyarilar.append(f"'{c}' sütununda iki farklı sayı biçimi var (1.234,5 ve 1,234.5); metin olarak bırakıldı.")
@@ -354,6 +377,14 @@ def _sayilari_donustur(df: pd.DataFrame, ondalik: str, uyarilar: list[str] | Non
         if (sayilar.dropna() % 1 == 0).all():
             sayilar = sayilar.astype("Int64")
         df[c] = sayilar
+        if birim:
+            df.attrs.setdefault("birimler", {})[c] = birim
+        if yer_tutucular:
+            ornek = sorted(set(yer_tutucular))[:3]
+            uyarilar.append(
+                f"'{c}' sütunundaki {len(yer_tutucular)} değer ({', '.join(repr(o) for o in ornek)}) "
+                "'değer yok' anlamında sayılıp boş bırakıldı."
+            )
         if hatali:
             uyarilar.append(
                 f"'{c}' sütununda sayı biçimine uymayan {n_hatali} değer boş bırakıldı "
@@ -367,3 +398,61 @@ def _sayilari_donustur(df: pd.DataFrame, ondalik: str, uyarilar: list[str] | Non
             )
         if sutun_ondalik != ondalik:
             uyarilar.append(f"'{c}' sütunu dosyanın genelinden farklı sayı biçiminde; sütunun kendi biçimiyle okundu.")
+
+
+def _kucuk(s: str) -> str:
+    return s.replace("İ", "i").replace("I", "ı").lower()
+
+
+def _kalip_coz(h: str) -> tuple[str | None, str | None, bool]:
+    """Tek hücre: (sayı metni, birim, yer tutucu mu).
+
+    "₺1.250,00" -> ("1.250,00", "TL"); "%12,5" -> ("12,5", "%"); "1 250 000" -> ("1250000", None);
+    ".." -> (None, None, True). Tanınmayan biçim olduğu gibi döner: ("3+1", None, False).
+    """
+    if _kucuk(h) in _YER_TUTUCULAR:
+        return None, None, True
+    m = _KALIPLI_SAYI.match(h)
+    if not m:
+        return h, None, False
+    on, son = m["on"], m["son"]
+    if on and son:
+        return h, None, False
+    birim = None
+    if on or son:
+        anahtar = _kucuk((on or son).strip())
+        if anahtar not in _BIRIMLER or (on and anahtar not in _ON_BIRIMLER):
+            return h, None, False
+        birim = _BIRIMLER[anahtar]
+    sayi = m["sayi"].strip()
+    if any(k.isspace() for k in sayi):
+        if not _BOSLUKLU_BINLIK.match(sayi):
+            return h, None, False
+        sayi = "".join(k for k in sayi if not k.isspace())
+    if m["i"]:
+        if sayi[0] in "+-":
+            return h, None, False
+        sayi = m["i"] + sayi
+    return sayi, birim, False
+
+
+def _kaliplari_coz(c: str, dolu: pd.Series, uyarilar: list[str]) -> tuple[pd.Series, str | None, list[str]] | None:
+    """Sütundaki birim işaretlerini ve yer tutucuları ayıklar: (sayı metinleri, birim, yer tutucu değerler).
+
+    Sütun sayı sütunu olamazsa None: değerlerin yarısı ya da fazlası yer tutucuysa, ya da birden çok birim
+    varsa (km ve m: dönüştürerek toplamak yanlış sonuç verebilir; metin kalır, uyarı verilir).
+    Sayıya çevirmenin geri kalan koşulları (_sayilari_donustur) değişmez.
+    """
+    cozumler = [_kalip_coz(h) for h in dolu]
+    yer_tutucular = [h for h, (_, _, yer) in zip(dolu, cozumler) if yer]
+    kalan = [(i, metin, birim) for i, (metin, birim, yer) in zip(dolu.index, cozumler) if not yer]
+    if not kalan or len(yer_tutucular) >= len(dolu) / 2:
+        return None
+    birimler = sorted({b for _, _, b in kalan if b})
+    if len(birimler) > 1:
+        if all(_SAYIMSI.match(m) for _, m, _ in kalan):
+            uyarilar.append(f"'{c}' sütununda farklı birimler var ({', '.join(birimler)}); "
+                            "metin olarak bırakıldı.")
+        return None
+    temiz = pd.Series([m for _, m, _ in kalan], index=[i for i, _, _ in kalan], dtype=object)
+    return temiz, (birimler[0] if birimler else None), yer_tutucular

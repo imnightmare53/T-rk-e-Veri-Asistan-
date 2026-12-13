@@ -70,6 +70,7 @@ class SutunProfili:
     ornek_degerler: list[Any] = field(default_factory=list)
     tarih_bicimi: str | None = None           # metinden çevrilen tarihlerde kullanılan biçim
     ipuclari: list[str] = field(default_factory=list)
+    birim: str | None = None                  # sayısal sütunda değerlerden ayıklanan birim ("TL", "%", "km")
 
 
 @dataclass
@@ -99,6 +100,8 @@ def profille(df: pd.DataFrame) -> VeriProfili:
         tip, seri, bicim, karisik = _tip_belirle(df[ad])
         yeni[ad] = seri
         profil = _sutun_profili(ad, seri, tip, bicim, donusmeden_once=df[ad])
+        if tip == SAYISAL:
+            profil.birim = df.attrs.get("birimler", {}).get(ad)   # data.loader yazar
         if karisik:
             profil.ipuclari = ["tarih_olabilir"] + [i for i in profil.ipuclari if i != "kod_olabilir"]
             profil.istatistik["tarih_bicimleri"] = karisik

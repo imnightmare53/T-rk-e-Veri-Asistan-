@@ -206,3 +206,18 @@ def test_ornek_satis_verisi():
     assert p.sutunlar["Bölge"].benzersiz_sayi == 5
     assert "kod_olabilir" in p.sutunlar["Müşteri No"].ipuclari
     assert p.sutunlar["Tarih"].istatistik["onerilen_periyot"] == "ay"
+
+
+# --- birim (data.loader'ın değerlerden ayıkladığı) ------------------------------
+def test_birim_profile_gecer(tmp_path):
+    yol = tmp_path / "v.csv"
+    yol.write_text("urun;fiyat;indirim;adet\nA;₺1.250,00;%10;3\nB;₺980,50;%25;5\nC;₺75,00;%0;8\n", encoding="utf-8")
+    p = profille(yukle(yol).df)
+    assert p.sutunlar["fiyat"].tip == SAYISAL and p.sutunlar["fiyat"].birim == "TL"
+    assert p.sutunlar["indirim"].tip == SAYISAL and p.sutunlar["indirim"].birim == "%"
+    assert p.sutunlar["adet"].birim is None
+    assert p.sutunlar["urun"].birim is None
+
+
+def test_birim_yoksa_bos():
+    assert _tek_sutun([1, 2, 3]).sutunlar["S"].birim is None

@@ -309,3 +309,77 @@ def test_ibb_muze_genis_bicim():
     df = yukle(VERI / "ibb_muze_ziyaretci.xlsx").df
     assert df.columns.tolist() == ["Müze Adı", "2021", "2022", "2023", "2024", "2025"]
     assert len(df) == 39
+
+
+# --- değerden sütun türü: birim işaretli sayılar, boşluklu binlik, yer tutucular ---------------
+@pytest.mark.parametrize("degerler, beklenen, birim", [
+    (["₺1.250,00", "₺980,50", "₺12.000,00"], [1250.0, 980.5, 12000.0], "TL"),
+    (["1.250,5 TL", "980 TL", "12.000 TL"], [1250.5, 980.0, 12000.0], "TL"),
+    (["₺1.250.000", "300 TL", "45 TRY"], [1250000, 300, 45], "TL"),             # ₺, TL, TRY aynı birim
+    (["$3,400.50", "$12.25", "$1,000.00"], [3400.5, 12.25, 1000.0], "$"),
+    (["€12", "€7,5", "€3"], [12.0, 7.5, 3.0], "€"),
+    (["₺-5", "-₺2,5", "₺10"], [-5.0, -2.5, 10.0], "TL"),                # eksi işaret iki yerde de
+    (["%12,5", "%3", "%40,25"], [12.5, 3.0, 40.25], "%"),                # yüzde 12,5 -> 12.5 (0.125 değil)
+    (["12,5%", "-%3", "40,25 %"], [12.5, -3.0, 40.25], "%"),
+    (["3,5 km", "12 km", "0,8 km"], [3.5, 12.0, 0.8], "km"),
+    (["45 m²", "120 m2", "80 m²"], [45, 120, 80], "m²"),
+    (["30 dk", "45 dk", "5 DK"], [30, 45, 5], "dk"),
+    (["12 kişi", "5 KİŞİ", "8 kişi"], [12, 5, 8], "kişi"),
+    (["1 250 000", "980 500", "12"], [1250000, 980500, 12], None),       # boşluklu binlik
+    (["1 250,5", "3,25", "7"], [1250.5, 3.25, 7.0], None),          # bölünmez boşluk
+    (["150 TL", "300", "75"], [150, 300, 75], "TL"),                     # birimsiz değerler de olabilir
+])
+def test_birimli_sayilar(tmp_path, degerler, beklenen, birim):
+    sonuc = yukle(_tsv(tmp_path / "v.csv", [["deger"]] + [[d] for d in degerler]))
+    assert sonuc.df["deger"].tolist() == beklenen
+    assert sonuc.df.attrs.get("birimler", {}).get("deger") == birim
+
+
+@pytest.mark.parametrize("degerler", [
+    ["3+1", "2+1", "4+1"],                      # oda sayısı
+    ["2. kat", "5. kat", "1. kat"],
+    ["1-2 gün", "3 gün", "5 gün"],             # aralık
+    ["3 yıldızlı", "5 yıldızlı", "4 yıldızlı"],  # listede olmayan birim
+    ["34100", "06420", "35210"],                # posta kodu (baştaki sıfır)
+    ["TL 100 TL", "5", "6"],
+])
+def test_birimli_sayiya_benzeyen_metinler_metin_kalir(tmp_path, degerler):
+    sonuc = yukle(_tsv(tmp_path / "v.csv", [["deger"]] + [[d] for d in degerler]))
+    assert sonuc.df["deger"].tolist() == degerler
+    assert "deger" not in sonuc.df.attrs.get("birimler", {})
+
+
+def test_farkli_birimler_metin_kalir_ve_uyarilir(tmp_path):
+    degerler = ["3 km", "500 m", "2 km"]
+    sonuc = yukle(_tsv(tmp_path / "v.csv", [["mesafe"]] + [[d] for d in degerler]))
+    assert sonuc.df["mesafe"].tolist() == degerler
+    assert any("farklı birimler" in u and "km" in u and "m)" in u for u in sonuc.uyarilar)
+
+
+def test_yer_tutucular_bos_sayilir_ve_uyarilir(tmp_path):
+    degerler = ["1.250.000", "..", "980", "x", "1.100", "yok", "730", "455", "12"]
+    sonuc = yukle(_tsv(tmp_path / "v.csv", [["nufus"]] + [[d] for d in degerler]))
+    s = sonuc.df["nufus"]
+    assert s.dropna().tolist() == [1250000, 980, 1100, 730, 455, 12]
+    assert s.isna().sum() == 3
+    assert any("3 değer" in u and "'..'" in u and "boş bırakıldı" in u for u in sonuc.uyarilar)
+
+
+def test_yer_tutucu_cogunluktaysa_sutun_metin_kalir(tmp_path):
+    degerler = ["yok", "yok", "3", "yok"]
+    sonuc = yukle(_tsv(tmp_path / "v.csv", [["cocuk"]] + [[d] for d in degerler]))
+    assert sonuc.df["cocuk"].tolist() == degerler
+
+
+def test_yer_tutucu_sayi_olmayan_sutunda_dokunulmaz(tmp_path):
+    degerler = ["var", "yok", "var"]
+    sonuc = yukle(_tsv(tmp_path / "v.csv", [["engel"]] + [[d] for d in degerler]))
+    assert sonuc.df["engel"].tolist() == degerler
+
+
+def test_birimli_turkce_ondalik_dosya_genelini_belirler(tmp_path):
+    # belirsiz "1.250" sütunu, birimli sütunlardaki kesin Türkçe biçime göre okunur
+    satirlar = [["fiyat", "adet"], ["₺1.250,50", "1.250"], ["₺3,75", "2.000"], ["₺10,00", "3.500"]]
+    sonuc = yukle(_tsv(tmp_path / "v.csv", satirlar))
+    assert sonuc.ondalik == ","
+    assert sonuc.df["adet"].tolist() == [1250, 2000, 3500]
