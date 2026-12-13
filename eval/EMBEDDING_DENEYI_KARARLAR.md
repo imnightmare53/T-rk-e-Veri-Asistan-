@@ -140,8 +140,8 @@ vektörleri tablo yüklenince bir kez hesaplanır.
 (α = 0,05); yalnız birinin doğru bildiği komut sayıları ve %95 Wilson aralıkları verilir. Her satır bir kez
 ölçülür.
 
-**Henüz yazılmayan:** Bilge'nin ürüne kalıp kalmayacağının karar kuralı (birincil ölçüt, süre ve uyarısız
-yanlış birlikte nasıl tartılacak) dondurma-5 ön kaydında, taze_tur5 açılmadan önce yazılır.
+**Karar kuralı:** DONDURMA.md, "Dondurma-5 ön kaydı: anlam modeli" (2026-12-13, taze_tur5 açılmadan önce).
+Ana sistem K; K+Bilge üç şart birlikte sağlanırsa ürüne girer, sağlanmazsa "ölçüldü, alınmadı".
 
 ## Kod
 

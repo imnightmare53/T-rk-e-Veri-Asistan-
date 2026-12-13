@@ -1173,3 +1173,38 @@ kalıbını kullanmaz (`ui/ornekler.py`).
   Sayım 2026-12-12'de 2026-12-11 provasının kayıtlı cevaplarıyla yapıldı (`p5_esdegerlik` ile aynı yol).
 - `eval/datasets/` içinde adında sayı geçen sütunu olan tek tablo `ibb_dogalgaz_aylik.xlsx` ("(m3)"). Ölçülen
   kümelerde (taze_tur4, kilitli) etkisi sayılmadı; o kümeler açılmaz.
+
+## Dondurma-5 ön kaydı: anlam modeli (2026-12-13; taze_tur5 açılmadan ve ölçülmeden ÖNCE)
+
+Bitirme dönemi planının (docs/YOL_HARITASI_BITIRME.md) dondurma-5 ön kaydının ilk bölümüdür. Sürüm, sistem
+grubu, SHA256 ve ölçüm betiği gibi geri kalan maddeler taze_tur5'ten önce eklenir. taze_tur5'in tabloları ve
+komutları bu yazı yazılırken hazırlanmadı; hiçbiri görülmedi.
+
+### Ana sistem: K (sütun eşleştiricide anlam modeli yok)
+
+- **KeNet ana yolda değil (kullanıcı kararı 2026-12-13).** Gerekçe: embedding deneyinin sınamasında 116 örneğin
+  hiçbirinde tahmini değiştirmedi (`eval/results/embedding_deneyi_sinama.md`; ayarda 80 örneğin 4'ünde
+  değiştirdi). Eşiği geçtiği 10 sınama örneğinin hepsinde kuralların zaten seçtiği sütunu seçti.
+- Kod silinmez. KeNet bugün de ana yolda değil: `Ayarlar.anlam = False` varsayılan (karar 2026-12-07, yukarıda),
+  arayüz planlayıcıya anlam modeli vermez (`ui/oturum.py`), komut satırında yalnız `--anlam` ile açılır. Bu karar
+  dondurma-5'te bu durumu korur; koda değişiklik gerekmedi.
+
+### Bilge'nin ürüne girme kuralı (kullanıcı kararı 2026-12-13)
+
+Satırlar, ayarlar ve ölçütler: `eval/EMBEDDING_DENEYI_KARARLAR.md`, "taze_tur5 embedding ablasyonu" (K ve K+Bilge;
+Bilge τ 0,75, kök biçim, `sts` istemi, CPU float32). İki satır taze_tur5'in aynı komutlarında, her biri bir kez
+ölçülür.
+
+**K+Bilge ürüne ancak şu üç şart birlikte sağlanırsa girer:**
+
+- **(a)** Birincil ölçütte (en fazla 2 soruyla doğru, cevaplanmalı komutlar) K'den McNemar kesin testine göre
+  anlamlı biçimde iyi (p < 0,05 ve K+Bilge'nin doğru sayısı K'ninkinden fazla); **ya da** anlamlı fark yok
+  (p ≥ 0,05) ama T'nin çağrılma oranı K'ninkinden düşük (T'nin sorulduğu komut sayısı, aynı komutlarda, daha az)
+  ve komut başına ortalama süre K'ninkinden kısa.
+- **(b)** Uyarısız yanlış sayısı K'ninkinden fazla değil (taze_tur4'teki tanım: soru ve uyarı olmadan verilen
+  yanlış; anlamamalıda düz cevap; bütün komutlar).
+- **(c)** Komut başına ortalama süre K'ninkini en fazla 1,0 sn aşıyor (süre: kural + anlam modeli + dil
+  modelleri; Bilge'nin yüklenmesi ve tablo başına sütun kodlama hariç, ayrıca raporlanır).
+
+**Şartlar sağlanmazsa** üründe K kalır; Bilge raporda "ölçüldü, alınmadı" diye geçer ve sayıları olduğu gibi
+verilir. Sonuç beklenenden farklı çıksa da kural değiştirilmez.
