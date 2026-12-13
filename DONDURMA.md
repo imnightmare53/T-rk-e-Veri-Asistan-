@@ -1673,3 +1673,45 @@ Bilge'nin kalitesiyle ilgisiz bir işletim sistemi ayarına bağlı kalmamalı.
 
 **Ürün için not:** Bilge ürüne girerse (karar kuralı) aynı ayar ürün tarafında da gerekecek; yol haritası,
 "Bekleyen altyapı" (H).
+
+## Dondurma-5 ön kaydı eki: geliştirme denemesi (2026-12-14; taze_tur5 ölçülmeden ÖNCE)
+
+**Bu ek taze_tur5'e bakılmadan yazıldı.** Dayandığı veri yalnız geliştirme verisi (tur1); taze_tur5 kilidi
+açılmadı, taze dosyalardan tek komut çalıştırılmadı.
+
+**Deneme.** `python -m eval.taze5_olcum --gelistirme` (commit `2f45a47`), tur1'in 47 komutu (39 cevaplanmalı,
+8 anlamamalı, 3 tablo), 2026-12-13 23:33 – 2026-12-14 00:42; kullanıcı kararı E3 (2026-12-13). Amaç yalnız ölçüm
+betiğini asıl ölçümdeki yolla uçtan uca çalıştırmaktı: deneme defteri, deneme hakkı ve deneme commit'i yok. Kod yolu
+baştan sona tamamlandı: E5, E4, E6, E4-boyunca ve E4-son GEÇTİ; bitiş denetimi istek 118, hata 0, gönderilemeyen 0;
+Bilge sürecinin güç kısması iki kez "kapalı" doğrulandı; mühür ancak iki satır bitince açıldı.
+
+**Kural (kullanıcı kararı 2026-12-13).** Bu denemeden sonra **yalnız teknik hatalar düzeltilir.** Denemenin
+doğruluk sayılarına göre hiçbir eşik, ayar, politika, istem, sütun eşleştirme eşiği ya da karar kuralı değişmez.
+Denemenin sayıları (≤2 soruyla doğru: K 35/39, K+Bilge 34/39; anlamamalı doğru ret: ikisinde de 0/8; karar kuralı
+sonucu "girmez") taze_tur5 için beklenti değildir: tur1 seçimlerin yapıldığı geliştirme verisidir. Bilge'nin ürüne
+girip girmeyeceğine yalnız taze_tur5 karar verir ("Bilge'nin ürüne girme kuralı").
+
+**Denemeden sonra incelenen iki konu (2026-12-14).**
+
+1. **Süre: 69 dk (tahmin 25–30 dk).** Isı kaydında "Gemma ısınması" evresi 553 örnek (yaklaşık 46 dk) sürdü, ama
+   ölçülen ısınma 38,9 sn. Evrenin içinde ölçülmeyen kısım ısınmadan önceki hazırlık (aynı adımlar sunucusuz
+   yaklaşık 5 sn) ve ısınma satırının konsola yazılmasıdır. Evre boyunca işlemci boştaydı (performans ortancası %60,
+   sıcaklık ortancası 50,9 °C; iki satırda %177–182 ve 91–93 °C). En olası neden: konsol penceresinde seçim
+   yapılınca Windows konsolu yazmayı durdurur, betik de bekler. Sütun anlamlandırma ayrı evreydi ama önbellekten
+   geldiği için 5 sn'den kısa sürdü (örnek düşmedi). **Sonuçları etkilemez:** komut süreleri, Bilge açılışı ve
+   bellek kapılarının ölçüldüğü aralıklarda konsola yazılmaz. **Teknik düzeltme** (commit `7b08298`): ısı kaydı her
+   evrenin duvar saati süresini yazar (örneksiz evreler de); sütun anlamlandırma süresi ayrı satır; ölçüm boyunca
+   konsolun Hızlı Düzenleme'si kapalı (`SetConsoleMode`, bitince eski hâline döner; durum rapora, kapı değil);
+   prosedürün 6. adımına "pencereye tıklamayın" notu.
+   **Asıl ölçüm için süre tahmini** (60 komut, 5 tablo): anlamlandırma 5 yeni tablo yaklaşık 2–4 dk, Gemma ısınması
+   0,7 dk, K satırı yaklaşık 11 dk, Bilge açılışı ve E3 yaklaşık 1 dk, soğuma 5 dk, K+Bilge satırı yaklaşık 11,5 dk,
+   kalan yaklaşık 1 dk: **toplam yaklaşık 31–35 dk.** E5'in 30 dk'sı E5 kaydı ile betiğin başlaması arasında
+   denetlenir, ölçümün süresinden etkilenmez. Bilge açılış sınırı (167 sn) yalnız Bilge'nin açılışına uygulanır.
+
+2. **Anlamamalı doğru ret 0/8: puanlama hatası değil, gerçek davranış.** 2026-12-11 canlı provasının (commit
+   `d196fac`; `taze_testler/sonuclar/2026-12-11_prova_cevaplar.jsonl`) ilk 47 kaydı (tur1) bugünkü puanlamayla
+   yeniden puanlandı: anlamamalı doğru ret 0/8, ≤2 soruyla doğru 35, uyarısız yanlış 3; denemenin K satırıyla aynı.
+   O gün raporlanan 4/14'ün dördü de taze_tur3'ten (4/6). Bu 8 komutta dört adaydan "ret" diyen en çok bir tane
+   (kural, L250 ya da Y); P5 ret için oyların yarısından fazlasını ister, plan tarafı çoğunlukta olduğu için ret
+   sorusu da sorulmaz. T'nin bu komutlardaki okunamayan cevapları ret değil, kurulamayan plandır. Bilinen sınırlama
+   ("Anlamamalı komutlarda ret zayıf"; karşılaştırma: taze_tur4 8/10, kilitli küme 1/7). Kod değişmedi.
