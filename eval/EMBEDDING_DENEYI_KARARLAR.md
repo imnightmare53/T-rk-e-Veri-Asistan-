@@ -152,7 +152,7 @@ Model kartındaki "1.3B" bu sayının yuvarlanmışıdır.
 
 **Lisans dosyaları:** `licenses/bilge/` (LICENSE ve NOTICE, SHA-256 değerleri oradaki README'de).
 
-**Ad kullanımı kısıtları** (LICENSE, Part I; TRADEMARK.md henüz okunmadı, aşağıya bakın):
+**Ad kullanımı kısıtları** (LICENSE, Part I):
 
 - **Madde 1, adlandırma:** "Tübitak Bilge" adı, "Tübitak Bilge-" ön eki ve resmî sürüm adlandırması ("-Base",
   "-Instruct", "-Chat", "-Coder", "-VL", "-Embedding" gibi ekler dahil) lisans verene ayrılmıştır. Modelden
@@ -165,8 +165,31 @@ Model kartındaki "1.3B" bu sayının yuvarlanmışıdır.
 - **Madde 4, marka:** "Tübitak Bilge" TÜBİTAK BİLGEM'in markasıdır. Lisans, Madde 1–2'deki zorunlu atıf ve
   kaynağı belirten kullanım dışında marka kullanma hakkı vermez. Logo kullanılmaz.
 
-**TRADEMARK.md:** Hugging Face deposunda kapılı; bu makinede Hugging Face oturumu olmadığı için 13 Aralık'ta
-indirilemedi. Okununca kısıtları bu bölüme eklenir.
+**TRADEMARK.md** ("Tübitak Bilge Trademark and Naming Policy", sürüm 1.0, yürürlük ve son değişiklik 1 Aralık 2026;
+kullanıcı Hugging Face'ten indirdi, 13 Aralık'ta okundu; `licenses/bilge/TRADEMARK.md`). Lisansın parçasıdır;
+çelişkide lisans metni geçerlidir. LICENSE'tan daha geniş olan kısıtlar:
+
+- **Ayrılmış adlar (Madde 1):** yalnız "Tübitak Bilge" değil, tek başına **"Bilge"** adı, model adının başındaki
+  **"Bilge-"** ön eki ve resmî sürüm adlandırması (-Base, -Instruct, -Chat, -Coder, -VL, -Embedding ekleri ve
+  -1B, -9B, -27B gibi boyut ekleri) TÜBİTAK BİLGEM'e ayrılmıştır; bir modeli resmî Bilge sürümü ya da TÜBİTAK
+  BİLGEM onaylı gibi gösterecek biçimde kullanılamaz.
+- **Türetilmiş model adı (Madde 2):** ad kendi adımızla başlar, "Bilge" yalnız ikinci sırada ve kaynağı belirtmek
+  için geçer ("XYZ-Bilge-9B-Vision" olur; "Bilge-Vision", "Bilge-2" olmaz). Bu projede model türetilmez ve
+  dağıtılmaz; madde uygulanmaz, ileride ince ayar yapılırsa uygulanır.
+- **Atıf (Madde 3):** "Built with Bilge" ya da "Bilge ile geliştirilmiştir", https://bilge.gov.tr/license
+  bağlantısıyla, **ortalama bir kullanıcının makul biçimde göreceği** şekilde öne çıkarılarak model kartında,
+  belgelerde ya da ürünün "hakkında" sayfasında verilir. Uygulamada "hakkında" bölümü kullanıcının kolayca
+  bulacağı yerde olmalıdır (gizli bir alt menü yetmez).
+- **Yalnız kaynağı belirten kullanım (Madde 4):** onay, destek, sertifika, ortaklık ima edilemez. **"Bilge" adı ya
+  da Bilge logosu kendi ürünümüzün, hizmetimizin ya da kurumumuzun birincil ya da ikincil markası olarak
+  kullanılamaz.** Uygulamanın adı Türkçe Veri Asistanı kalır; arayüzde, posterde ve sunumda Bilge yalnız atıf
+  metninde ve modeli tanıtan cümlelerde geçer, logo kullanılmaz.
+- **Güncelleme:** TÜBİTAK politikayı https://bilge.gov.tr/license adresinde güncelleyebilir; güncelleme geriye
+  işlemez ama sonraki her dağıtım (ör. teslim, poster) güncel politikaya uymalıdır. Teslimden ve posterden önce
+  sayfa yeniden kontrol edilir.
+- **İzin:** politikanın kapsamadığı bir kullanım için TÜBİTAK BİLGEM'den yazılı izin gerekir.
+
+Rapordaki "K+Bilge" gibi satır adları modeli doğru biçimde tanıtan kullanımdır (Madde 4), ürün adı değildir.
 
 **Atıf metni (kullanıcı kararı 2026-12-13):** **"Bilge ile geliştirilmiştir (Built with Bilge – bilge.gov.tr/license)"**.
 Bilge ürüne girerse (DONDURMA.md, dondurma-5 ön kaydındaki üç şart) uygulamanın "hakkında" bölümüne ve postere
