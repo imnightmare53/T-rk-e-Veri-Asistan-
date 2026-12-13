@@ -1,7 +1,9 @@
 """Bilge sunucusunun ilk gidiş-dönüş doğrulaması ve açılış ölçümleri (dondurma-5'ten önce, bir kez).
 
 Önkoşul (DONDURMA.md, "Dondurma-5: ölçüm günü prosedürü" ile aynı koşul): Gemma sunucusu açık
-(python -m nlu.model_sunucu), ardından Bilge sunucusu açık (eval\\egitim\\bilge_sunucu.bat). Sonra proje ortamında:
+(python -m nlu.model_sunucu), ardından Bilge sunucusu açık (eval\\egitim\\bilge_sunucu.bat). Ortam ölçüm günüyle
+aynı: yeniden başlatılmış, prosedürün 2-4. adımlarındaki uygulamalar kapalı. Betik başlangıçta bunlardan açık olanı
+uyarır (eval/temiz_ortam.py; uyarı adımları kaldırmaz, rapora yazılır). Sonra proje ortamında:
 
     .venv\\Scripts\\python -m eval.bilge_gidis_donus
 
@@ -15,12 +17,13 @@ Adımlar (hepsi geçmeli; biri kalırsa çıkış kodu 1):
   3. Isınma kapısı: 5 ısınma + 20 tek ifade (HTTP dahil); ortanca <= 300 ms.
   4. Kart örneği: deneydeki gibi çiftler halinde; 4 hanede 0,8556 ve 0,2099; kart değerlerine uzaklık <= 0,02.
   5. Vektörler, DENEY gruplaması (346 metin, tek istek, sıralı liste): bilge_sinama_cpu_float32.npz ile en büyük
-     mutlak fark <= 1e-5.
+     mutlak fark <= 1e-5. Bu isteğin zaman sınırı 300 sn (çağrıya özel; deneyde 48,39 sn); diğer istekler ölçümdeki
+     sınırla (max(30 sn, metin sayısı × 1 sn)).
   6. Tahminler: 116 sınama örneği, τ 0,75, kök biçim. (a) deney gruplamasının vektörleriyle, (b) ÖLÇÜM gruplamasıyla
      (tablo başına sütunlar tek istekte, her ifade tek başına). İkisinde de ilk tahminler deneydeki CPU float32
      tahminleriyle 116/116 aynı.
   7. Kararlılık: aynı ifade iki kez, bit düzeyinde aynı vektör.
-  8. Bitiş denetimi: sunucunun saydığı istek = istemcinin gönderdiği; pid aynı.
+  8. Bitiş denetimi: sunucunun saydığı istek = istemcinin gönderdiği; pid aynı; gönderilemeyen cevap 0.
 """
 from __future__ import annotations
 
@@ -41,6 +44,7 @@ import numpy as np
 from nlu.bilge_istemci import (SUNUCU, BilgeHatasi, BilgeIstemcisi, BilgeModu, GrupluBilgeModeli,
                                 beklenen_kimlik, kimlik_farklari)
 from nlu.bilge_sunucu import sistem_bellegi, surec_bellegi
+from eval.temiz_ortam import acik_uygulamalar, uyari_satirlari
 
 KOK = Path(__file__).resolve().parents[1]
 ONBELLEK = KOK / "models" / "embedding"
@@ -50,6 +54,8 @@ ISINMA_SINIRI_MS = 300.0
 KART = (("Yarınki toplantı iptal edildi.", "Yarın planlanan görüşme yapılmayacak.", 0.8548, 0.8556),
         ("Yarınki toplantı iptal edildi.", "Borsa endeksi yüzde iki yükseldi.", 0.2082, 0.2099))
 VEKTOR_TOLERANS = 1e-5
+DENEY_GRUPLAMASI_SINIR_SN = 300.0    # 5. adımın tek isteği (346 metin; deneyde 48,39 sn)
+DENEY_GRUPLAMASI_SN = 48.39          # models/embedding/bilge_sinama_cpu_float32.json
 FIZIKSEL_PAY_MB, SANAL_PAY_MB, YUKLU_BOS_MB = 2048, 4096, 2048
 
 
@@ -117,6 +123,11 @@ def main(argv: list[str] | None = None) -> int:
         print(s, flush=True)
         rapor.append(s)
 
+    yaz("## 0. Ortam")
+    for satir in uyari_satirlari(acik_uygulamalar()):
+        yaz(satir)
+    yaz()
+
     istemci = BilgeIstemcisi(BilgeModu.ZORUNLU, a.adres, beklenen=beklenen_kimlik())
     try:
         # 1. Kimlik
@@ -183,7 +194,9 @@ def main(argv: list[str] | None = None) -> int:
         sinama = json.loads((ONBELLEK / "metinler_sinama.json").read_text(encoding="utf-8"))
         hepsi = sorted({m for l in sinama["ifadeler"].values() for m in l} | {m for l in sinama["sutunlar"].values()
                                                                              for m in l})
-        v = istemci.kodla(hepsi, kimlik="deney_gruplamasi")
+        t0 = time.perf_counter()
+        v = istemci.kodla(hepsi, kimlik="deney_gruplamasi", zaman_asimi=DENEY_GRUPLAMASI_SINIR_SN)
+        sure_sn = time.perf_counter() - t0
         ref = np.load(ONBELLEK / "bilge_sinama_cpu_float32.npz", allow_pickle=False)
         ref_tablo = VektorTablosu(ref["metinler"], ref["vektorler"])
         farklar = np.array([np.abs(v[i] - ref_tablo.vektor(m)).max() for i, m in enumerate(hepsi)])
@@ -191,6 +204,8 @@ def main(argv: list[str] | None = None) -> int:
         yaz("\n## 5. Vektörler (deney gruplaması)")
         yaz(f"{len(hepsi)} metin: en büyük mutlak fark {farklar.max():.2e}, bit düzeyinde aynı "
             f"{int((farklar == 0).sum())}/{len(hepsi)}")
+        yaz(f"süre (HTTP dahil) {sure_sn:.1f} sn (deneyde HTTP'siz {DENEY_GRUPLAMASI_SN} sn; sınır "
+            f"{DENEY_GRUPLAMASI_SINIR_SN:.0f} sn)")
 
         # 6. Tahminler
         beklenen = tahminler(ref_tablo, ornekler, veriler)

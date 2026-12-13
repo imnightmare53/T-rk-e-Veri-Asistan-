@@ -1282,9 +1282,10 @@ MKL_NUM_THREADS tanımsız, 2026-12-13'te okundu); sunucu bunu açıkça ayarlar
 
 **Modlar:** `kapali` (varsayılan; karar kuralı sonuçlanana kadar arayüz ve geliştirme), `istege_bagli` (yalnız
 K+Bilge ürüne girerse; hata olursa uyarı + K), `zorunlu` (YALNIZ taze_tur5'in K+Bilge satırı). `zorunlu` modda K'ya
-düşen kod yoktur; bağlantı reddi, zaman aşımı (30 sn), HTTP 200 dışı, bozuk JSON, vektör sayısı/boyutu/dtype farkı,
-NaN, istek numarası atlaması (sunucu yeniden başlamış ya da başka istemci) ve bitişte sayaç/pid farkı ölçümü durdurur
-ve geçersiz kılar.
+düşen kod yoktur; bağlantı reddi, zaman aşımı (/kodla: max(30 sn, metin sayısı × 1 sn); aşağıdaki "zaman sınırı ve
+gönderilemeyen cevaplar" bölümü), HTTP 200 dışı, bozuk JSON, vektör sayısı/boyutu/dtype farkı, NaN, istek numarası
+atlaması (sunucu yeniden başlamış ya da başka istemci) ve bitişte sayaç/pid farkı ya da gönderilemeyen cevap ölçümü
+durdurur ve geçersiz kılar.
 
 **Gruplama (ek 4):** Deneyde 346 metin tek seferde kodlandı (sıralı liste, toplu 32). Ölçümde bu mümkün değil
 (ifadeler komut işlenirken ortaya çıkar); ölçümdeki gruplama: tablo yüklenince tablonun bütün sütun metinleri tek
@@ -1299,6 +1300,37 @@ sonuç buraya yazılır): (1) kimlik; (2) açılış ölçümleri; (3) ısınma:
 ≤ 1e-5; (6) 116 sınama örneğinin ilk tahminleri (τ 0,75, kök) deneydeki CPU float32 tahminleriyle (a) deney
 gruplamasında ve (b) ölçüm gruplamasında 116/116 aynı; (7) aynı ifade iki kez bit düzeyinde aynı; (8) bitiş
 denetimi. Biri kalırsa K+Bilge taze_tur5'te ölçülmez; durum kullanıcıyla değerlendirilir.
+
+**Gidiş-dönüş, 1. çalıştırma (2026-12-13 20:13; `eval/results/2026-12-13_bilge_gidis_donus.md`): 5. adımda DURDU**
+("/kodla: zaman aşımı"). 1–4 geçti (kimlik; Gemma açık; E2; ısınma ortancası 208 ms; kart 0,8556 / 0,2099). Neden:
+346 metnin tek isteği deneyde 48,39 sn sürmüştü (`models/embedding/bilge_sinama_cpu_float32.json`), istemcinin sınırı
+30 sn'ydi; sınır kaydı göz önüne alınmadan konmuştu. Sunucu çökmedi, işi bitirdi; cevap gönderilirken istemci bağlantıyı
+kapatmıştı (WinError 10053), süre günlüğe yazılmadı. Ortam ölçüm günü koşulunda değildi: bilgisayar 19:59'da yeniden
+başlatılmıştı, ama açılış uygulamaları açıktı (iki sunucu dışındaki süreçler 12,1 GB özel bellek; sistem taahhüdü
+29,7 / 30,6 GB; Bilge'nin çalışma kümesi yükleme sonunda 943 MB'a kırpılmıştı, yükleme 59,6 sn, deneyde 15 sn). Bu
+çalıştırmanın açılış ölçümleri eşik için KULLANILMAZ; E1 sayıları temiz ortamdaki yeniden çalıştırmadan alınır.
+
+## Dondurma-5: zaman sınırı ve gönderilemeyen cevaplar (2026-12-13, 1. gidiş-dönüşten sonra; taze_tur5 ölçülmeden ÖNCE)
+
+**Karar (kullanıcı, 2026-12-13).**
+
+1. **Ölçümdeki /kodla zaman sınırı = max(30 sn, metin sayısı × 1 sn)** (`nlu.bilge_istemci`, `ZAMAN_ASIMI_SN`,
+   `METIN_BASINA_SN`; /saglik 30 sn). Gerekçe: deneyde CPU float32'de metin başına yaklaşık 140 ms (346 metin
+   48,39 sn; tablo sütunları 7–12 metinde ortanca 1,43 sn, metin başına ~200 ms); 1 sn/metin bunun ~7 katı (en kötü
+   durumdaki ~200 ms'ye göre 5 katı). Tek ifade (deneyde 245 ms) ve 30 metne kadar tablolar 30 sn'de kalır (tek ifadede
+   ~120 kat pay). Sınır taze_tur5 tablolarına bakılmadan, yalnız isteğin metin sayısından hesaplanır; sunucu en çok 512
+   metin kabul eder (en çok 512 sn). Bilgisayarın bellek baskısında yavaşlaması (1. çalıştırmada yükleme 4 kat) bu
+   payın içinde kalmalı; kalmazsa ölçüm geçersizdir, sınır ölçüm sırasında değiştirilmez.
+2. **Gidiş-dönüş betiğinin 5. adımı** (346 metin, deneydeki gibi tek istek; isteği bölmek sentence-transformers'ın
+   uzunluğa göre sıralayıp grupladığı toplu işleri değiştirir): çağrıya özel sınır **300 sn** (48,39 × 5 ≈ 240,
+   yukarı yuvarlandı). Aynı istemci kullanılır (istek numarası ve bitiş denetimi tek istemcinin sayacına bağlı). 6b
+   (ölçüm gruplaması) ölçümün kendi sınırıyla çalışır. 5. adım süreyi rapora yazar.
+3. **Gönderilemeyen cevaplar:** sunucu süreyi cevabı göndermeden önce ölçer; istemci bağlantıyı kapatmışsa
+   (ConnectionAbortedError, ConnectionResetError, BrokenPipeError) günlük satırı yine yazılır, sonuna
+   "GÖNDERİLEMEDİ (tür)" eklenir; `/saglik`'ta `gonderilemeyen_sayisi` (kimlik karşılaştırmasına girmez). Bitiş
+   denetimi `gonderilemeyen_sayisi == 0` şartını da arar; alan yoksa da kalır.
+4. **Temiz ortam uyarısı:** gidiş-dönüş betiği başlangıçta ölçüm günü prosedürünün 2. adımındaki uygulamalardan açık
+   olanları rapora ve ekrana yazar (`eval/temiz_ortam.py`; uyarı, adım kaldırmaz).
 
 **Bellek eşikleri (ek 2): formül şimdi yazıldı, sayılar YALNIZ gidiş-dönüş betiğinin açılış ölçümlerinden
 hesaplanır** ve taze_tur5'ten tek komut çalışmadan, dondurma-5 etiketinden önce buraya yazılır:
@@ -1333,10 +1365,26 @@ deneme de sayılır.
 
 1. **Önceki hazırlık:** çalışma kopyası temiz, dondurma-5 etiketi atılmış; `python -m eval.dondurma_dogrula` "tamam";
    `python -m eval.bilge_kimlik --denetle` "aynı"; bu bölümdeki eşik sayıları yazılmış.
-2. **Bilgisayarı yeniden başlat.** Açılışta yalnız bir terminal aç; tarayıcı (Chrome, Edge), Claude, Teams ve
-   başka uygulama açma. Başlangıçta kendiliğinden açılanları kapat.
+2. **Bilgisayarı yeniden başlat.** Açılışta yalnız bir terminal aç; Claude ve başka uygulama açma. Başlangıçta
+   kendiliğinden açılanları kapat (tepsi simgesi > Çıkış/Quit; tepside yoksa Görev Yöneticisi > Görevi sonlandır).
+   Kapatılacaklar (2026-12-13'te bu makinede açılışta açık olanlar; süreç adları `eval/temiz_ortam.py`):
+   - **Steam** (steam, steamwebhelper, steamservice)
+   - **Epic Games** (EpicGamesLauncher, EpicWebHelper, EpicOnlineServicesUserHelper)
+   - **Riot Client** (RiotClient…)
+   - **Teams** (ms-teams)
+   - **OneDrive** (OneDrive, OneDrive.Sync.Service; adım 4)
+   - **Ollama** (ollama, ollama app; adım 3)
+   - **Edge** (msedge) ve **Edge WebView** (msedgewebview2: Teams, Copilot, MSI Center ve Widgets açar; onlar
+     kapanınca çoğu kapanır)
+   - **Copilot** (copilotapp, copilotapphost)
+   - **Chrome** (chrome; arka planda çalışmayı sürdürüyorsa tepsiden çık)
+   - **MySQL** (mysqld; Windows hizmeti `MySQL80`: yönetici terminalinde `net stop MySQL80`, ölçümden sonra
+     `net start MySQL80`)
+   - **DCv2** (MSI Center)
+
+   Gidiş-dönüş betiği başlangıçta bunlardan açık olanı yazar (ölçüm betiği de aynı denetimi yapacak).
 3. **Ollama'yı kapat** (tepsi simgesi > Quit); `tasklist | findstr /i ollama` boş olmalı.
-4. **OneDrive eşitlemesini duraklat** (tepsi simgesi > Duraklat > 24 saat).
+4. **OneDrive'ı kapat** (tepsi simgesi > Ayarlar ve yardım > OneDrive'ı kapat; eşitlemeyi duraklatmak yetmez).
 5. **Betik, her şey kapalıyken:** taze dosyaların ve kimliğin SHA-256'ları; `beklenen_dogrula` hatasız; Ollama ve
    başka model süreci yok; **E1** (boş fiziksel ve sanal bellek). Tutmazsa: önce 2–4 yeniden; yine tutmazsa sayfa
    dosyası büyütülebilir (yalnız çökmeye karşı güvenlik ağı; E3 yine geçerli). Hassasiyet düşürülmez, Bilge ekran
@@ -1348,7 +1396,7 @@ deneme de sayılır.
    kimlik karşılaştırması; ısınma (**E3**); **E2**.
 9. **K+Bilge satırı** (`zorunlu` mod).
 10. **Bitiş denetimi** (Bilge sayaçları ve pid); ardından mühür açılır, puanlama ve rapor; deneme kaydı.
-11. Sunucuları kapat; OneDrive eşitlemesini sürdür.
+11. Sunucuları kapat; OneDrive'ı yeniden aç, `net start MySQL80`.
 
 Gemma'nın ısınması ve iki satırın içindeki komut sırası "ısınma ve sıra kararı"na bağlı (açık); karar buraya
 eklenecek.

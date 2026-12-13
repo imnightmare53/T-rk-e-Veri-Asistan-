@@ -9,9 +9,14 @@
     zorunlu       YALNIZ taze_tur5 ölçümünün K+Bilge satırı. Her hata BilgeHatasi fırlatır; K'ya düşen kod bu
                   modda yoktur (yakalayıp yutan dal yalnız istege_bagli'de).
 
+Zaman sınırı (DONDURMA.md, "Dondurma-5: zaman sınırı ve gönderilemeyen cevaplar"): /kodla için
+max(30 sn, metin sayısı × 1 sn); deneyde CPU float32'de metin başına ~140 ms (346 metin 48,39 sn), yani ~7 kat pay.
+/saglik için 30 sn. kodla(..., zaman_asimi=...) çağrıya özel sınır verir (yalnız gidiş-dönüş betiğinin 5. adımı).
+
 zorunlu modda geçersizlik nedenleri: bağlantı reddi, zaman aşımı, HTTP 200 dışı, bozuk JSON, vektör sayısı/boyutu/
 dtype uyuşmazlığı, NaN/sonsuz değer, istek numarası atlaması (sunucu yeniden başladı ya da başka bir istemci
-kullandı), kimliğin ön kayıttan farklı olması (eval/bilge_kimlik.json), bitişte sayaç ya da pid farkı.
+kullandı), kimliğin ön kayıttan farklı olması (eval/bilge_kimlik.json), bitişte sayaç ya da pid farkı ya da
+sunucunun gönderemediği bir cevap (gonderilemeyen_sayisi > 0).
 
 Gruplama (ölçüm ile gidiş-dönüş betiği aynı yolu kullanır): tablo yüklenince tablonun bütün sütun metinleri TEK
 istekte (tablo_kodla); anlam katmanına giden her ifade tek başına, tek istekte (ifade_kodla).
@@ -31,7 +36,8 @@ from typing import Any
 import numpy as np
 
 SUNUCU = os.environ.get("TVA_BILGE_SUNUCU", "http://127.0.0.1:8081")
-ZAMAN_ASIMI_SN = 30.0
+ZAMAN_ASIMI_SN = 30.0             # /saglik ve /kodla'nın alt sınırı
+METIN_BASINA_SN = 1.0             # /kodla: max(ZAMAN_ASIMI_SN, metin sayısı × METIN_BASINA_SN)
 BEKLENEN_KIMLIK = Path(__file__).resolve().parents[1] / "eval" / "bilge_kimlik.json"
 
 # /saglik'ta ön kayıtla karşılaştırılan alanlar (sha256 ayrıca, dosya dosya)
@@ -81,10 +87,12 @@ def _vektor_coz(b64: str, boyut: int) -> np.ndarray:
 
 class BilgeIstemcisi:
     def __init__(self, mod: BilgeModu | str = BilgeModu.KAPALI, adres: str = SUNUCU,
-                 zaman_asimi: float = ZAMAN_ASIMI_SN, beklenen: dict[str, Any] | None = None):
+                 zaman_asimi: float = ZAMAN_ASIMI_SN, beklenen: dict[str, Any] | None = None,
+                 metin_basina_sn: float = METIN_BASINA_SN):
         self.mod = BilgeModu(mod)
         self.adres = adres.rstrip("/")
         self.zaman_asimi = zaman_asimi
+        self.metin_basina_sn = metin_basina_sn
         self.beklenen = beklenen
         if self.mod is BilgeModu.ZORUNLU and beklenen is None:
             raise ValueError("zorunlu mod ön kayıttaki kimlikle çalışır (beklenen=beklenen_kimlik())")
@@ -104,12 +112,16 @@ class BilgeIstemcisi:
         self.etkin = False
         return None
 
-    def _istek(self, yol: str, govde: dict | None = None) -> dict[str, Any]:
+    def kodla_zaman_siniri(self, metin_sayisi: int) -> float:
+        """/kodla isteğinin zaman sınırı (sn): max(alt sınır, metin sayısı × metin başına süre)."""
+        return max(self.zaman_asimi, metin_sayisi * self.metin_basina_sn)
+
+    def _istek(self, yol: str, govde: dict | None = None, zaman_asimi: float | None = None) -> dict[str, Any]:
         veri = None if govde is None else json.dumps(govde, ensure_ascii=False).encode("utf-8")
         istek = urllib.request.Request(self.adres + yol, data=veri, method="GET" if veri is None else "POST",
                                        headers={"Content-Type": "application/json; charset=utf-8"})
         try:
-            with self._acici.open(istek, timeout=self.zaman_asimi) as y:
+            with self._acici.open(istek, timeout=self.zaman_asimi if zaman_asimi is None else zaman_asimi) as y:
                 return json.loads(y.read().decode("utf-8"))
         except urllib.error.HTTPError as e:
             try:
@@ -149,15 +161,18 @@ class BilgeIstemcisi:
         self.boyut = int(s["boyut"])
         return s
 
-    def kodla(self, metinler: list[str], kimlik: str | None = None) -> np.ndarray | None:
-        """(n, boyut) float32; istege_bagli modda hata olursa None."""
+    def kodla(self, metinler: list[str], kimlik: str | None = None,
+              zaman_asimi: float | None = None) -> np.ndarray | None:
+        """(n, boyut) float32; istege_bagli modda hata olursa None. zaman_asimi: bu çağrıya özel sınır (sn);
+        verilmezse kodla_zaman_siniri(len(metinler))."""
         if not self.etkin:
             return None
         if self.ilk is None and self.baslat() is None:
             return None
         self.istek_sayisi += 1
         try:
-            y = self._istek("/kodla", {"kimlik": kimlik, "metinler": list(metinler)})
+            sinir = self.kodla_zaman_siniri(len(metinler)) if zaman_asimi is None else zaman_asimi
+            y = self._istek("/kodla", {"kimlik": kimlik, "metinler": list(metinler)}, sinir)
         except _IstekHatasi as e:
             return self._hata(f"/kodla: {e}")
         try:
@@ -190,7 +205,8 @@ class BilgeIstemcisi:
         return None if v is None else v[0]
 
     def bitis_denetimi(self) -> dict[str, Any] | None:
-        """Ölçüm sonunda: sunucu aynı süreç mi, sunucunun saydığı istekler bu istemcininkiyle aynı mı?"""
+        """Ölçüm sonunda: sunucu aynı süreç mi, sunucunun saydığı istekler bu istemcininkiyle aynı mı, sunucunun
+        gönderemediği cevap var mı (gonderilemeyen_sayisi 0 olmalı)?"""
         if not self.etkin or self.ilk is None:
             return None
         s = self.saglik()
@@ -202,10 +218,14 @@ class BilgeIstemcisi:
         artis = (s.get("istek_sayisi") or 0) - (self.ilk["istek_sayisi"] or 0)
         if artis != self.istek_sayisi:
             sorunlar.append(f"sunucu {artis} istek saydı, istemci {self.istek_sayisi} gönderdi")
+        gonderilemeyen = s.get("gonderilemeyen_sayisi")
+        if gonderilemeyen != 0:
+            sorunlar.append(f"sunucu {gonderilemeyen} cevabı gönderemedi" if isinstance(gonderilemeyen, int)
+                            else "sunucu gonderilemeyen_sayisi bildirmiyor")
         if sorunlar:
             return self._hata("bitiş denetimi: " + "; ".join(sorunlar))
         return {"istek_sayisi": self.istek_sayisi, "pid": s.get("pid"), "hata_sayisi": s.get("hata_sayisi"),
-                "bellek_mb": s.get("bellek_mb")}
+                "gonderilemeyen_sayisi": gonderilemeyen, "bellek_mb": s.get("bellek_mb")}
 
 
 class GrupluBilgeModeli:

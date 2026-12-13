@@ -21,6 +21,8 @@ Uç noktalar:
                -> {"kimlik", "istek_no", "boyut", "dtype": "float32", "vektorler_b64": [...], "sure_ms"}
        Vektörler float32 (küçük uçlu) baytlarının base64'üdür: JSON'da ondalığa çevirme yuvarlaması olmaz.
 Günlüğe METİN YAZILMAZ (ölçümde taze_tur5 ifadeleri bu sunucudan geçer): yalnız yol, durum, metin sayısı, süre.
+Süre cevap gönderilmeden önce ölçülür. İstemci beklemeyi bırakıp bağlantıyı kapattıysa (cevap gönderilemedi) satır yine
+yazılır, sonuna "GÖNDERİLEMEDİ (hata türü)" eklenir ve gonderilemeyen_sayisi artar (/saglik).
 """
 from __future__ import annotations
 
@@ -179,12 +181,13 @@ class Durum:
         self.istek_sayisi = 0          # gelen her POST /kodla (hatalılar dahil)
         self.metin_sayisi = 0
         self.hata_sayisi = 0
+        self.gonderilemeyen_sayisi = 0  # cevap hazırlandı ama istemci bağlantıyı kapatmıştı
 
     def saglik(self) -> dict[str, Any]:
         return {"durum": "hazir", **self.kimlik, "boyut": self.kodlayici.boyut,
                 "bellek_mb": surec_bellegi(), "istek_sayisi": self.istek_sayisi,
                 "metin_sayisi": self.metin_sayisi, "hata_sayisi": self.hata_sayisi,
-                "pid": os.getpid()}
+                "gonderilemeyen_sayisi": self.gonderilemeyen_sayisi, "pid": os.getpid()}
 
 
 class _Hata(Exception):
@@ -226,15 +229,25 @@ def isleyici_sinifi(durum: Durum, gunluk=sys.stderr):
         def log_message(self, *args):          # varsayılan günlük kapalı (yalnız aşağıdaki satır)
             pass
 
-        def _yaz(self, kod: int, veri: dict, n: int = 0, t0: float | None = None):
+        def _yaz(self, kod: int, veri: dict, n: int = 0, t0: float | None = None, sure_ms: float | None = None):
+            """Cevabı gönderir ve günlüğe bir satır yazar. Süre gönderimden ÖNCE ölçülür (sure_ms verilmezse t0'dan).
+            İstemci bağlantıyı kapatmışsa satır yine yazılır, sonuna GÖNDERİLEMEDİ eklenir."""
+            if sure_ms is None and t0 is not None:
+                sure_ms = 1000 * (time.perf_counter() - t0)
             govde = json.dumps(veri, ensure_ascii=False).encode("utf-8")
-            self.send_response(kod)
-            self.send_header("Content-Type", "application/json; charset=utf-8")
-            self.send_header("Content-Length", str(len(govde)))
-            self.end_headers()
-            self.wfile.write(govde)
-            sure = f" {1000 * (time.perf_counter() - t0):.1f} ms" if t0 else ""
-            print(f"{datetime.now():%H:%M:%S} {self.command} {self.path} {kod} metin={n}{sure}", file=gunluk,
+            ek = ""
+            try:
+                self.send_response(kod)
+                self.send_header("Content-Type", "application/json; charset=utf-8")
+                self.send_header("Content-Length", str(len(govde)))
+                self.end_headers()
+                self.wfile.write(govde)
+            except (ConnectionAbortedError, ConnectionResetError, BrokenPipeError) as e:
+                durum.gonderilemeyen_sayisi += 1
+                self.close_connection = True
+                ek = f" GÖNDERİLEMEDİ ({type(e).__name__})"
+            sure = f" {sure_ms:.1f} ms" if sure_ms is not None else ""
+            print(f"{datetime.now():%H:%M:%S} {self.command} {self.path} {kod} metin={n}{sure}{ek}", file=gunluk,
                   flush=True)
 
         def do_GET(self):
@@ -265,9 +278,10 @@ def isleyici_sinifi(durum: Durum, gunluk=sys.stderr):
                 self._yaz(500, {"hata": "kodlama_hatasi", "tur": type(e).__name__, "istek_no": no}, t0=t0)
                 return
             durum.metin_sayisi += len(metinler)
+            b64 = [vektor_b64(x) for x in v]
+            sure_ms = 1000 * (time.perf_counter() - t0)
             self._yaz(200, {"kimlik": kimlik, "istek_no": no, "boyut": durum.kodlayici.boyut, "dtype": "float32",
-                            "vektorler_b64": [vektor_b64(x) for x in v],
-                            "sure_ms": round(1000 * (time.perf_counter() - t0), 2)}, n=len(metinler), t0=t0)
+                            "vektorler_b64": b64, "sure_ms": round(sure_ms, 2)}, n=len(metinler), sure_ms=sure_ms)
 
     return Isleyici
 

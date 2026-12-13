@@ -4,6 +4,9 @@ from __future__ import annotations
 import hashlib
 import io
 import json
+import os
+import socket
+import struct
 import threading
 import time
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -72,6 +75,13 @@ def _bos_port() -> str:
     return f"http://127.0.0.1:{port}"
 
 
+def _gunluk_bekle(s, parca: str, sure: float = 5.0) -> None:
+    son = time.time() + sure
+    while parca not in s.gunluk.getvalue() and time.time() < son:
+        time.sleep(0.02)
+    assert parca in s.gunluk.getvalue()
+
+
 def _zorunlu(adres: str, **kw) -> BilgeIstemcisi:
     return BilgeIstemcisi(BilgeModu.ZORUNLU, adres, beklenen=_beklenen(), **kw)
 
@@ -91,6 +101,7 @@ def test_saglik_kimligi(sunucu_ac):
     saglik = BilgeIstemcisi(BilgeModu.ISTEGE_BAGLI, s.adres).saglik()
     assert saglik["durum"] == "hazir" and saglik["istem"] == STS and saglik["dtype"] == "float32"
     assert saglik["torch_is_parcacigi"] == 8 and saglik["istek_sayisi"] == 0 and saglik["pid"] > 0
+    assert saglik["gonderilemeyen_sayisi"] == 0
     assert kimlik_farklari(saglik, _beklenen()) == []
 
 
@@ -122,7 +133,8 @@ def test_gecersiz_istek_400(sunucu_ac, govde, neden):
 def test_gunluge_metin_yazilmaz(sunucu_ac):
     s = sunucu_ac()
     _zorunlu(s.adres).kodla(["gizli taze ifade"])
-    assert "gizli" not in s.gunluk.getvalue() and "metin=1" in s.gunluk.getvalue()
+    _gunluk_bekle(s, "metin=1")                         # satır cevap gönderildikten sonra yazılır
+    assert "gizli" not in s.gunluk.getvalue()
 
 
 # --- kimlik ----------------------------------------------------------------
@@ -163,10 +175,77 @@ def test_zorunlu_baglanti_reddi():
 
 def test_zorunlu_zaman_asimi(sunucu_ac):
     s = sunucu_ac(SahteKodlayici(bekle=1.0))
-    ist = _zorunlu(s.adres, zaman_asimi=0.3)
+    ist = _zorunlu(s.adres, zaman_asimi=0.3, metin_basina_sn=0.1)
     ist.baslat()
     with pytest.raises(BilgeHatasi, match="zaman aşımı"):
         ist.kodla(["a"])
+
+
+def test_kodla_zaman_siniri_metin_sayisina_bagli():
+    ist = _zorunlu("http://127.0.0.1:1")
+    assert ist.kodla_zaman_siniri(1) == 30.0 and ist.kodla_zaman_siniri(12) == 30.0
+    assert ist.kodla_zaman_siniri(31) == 31.0 and ist.kodla_zaman_siniri(346) == 346.0
+
+
+def test_kodla_zaman_siniri_uygulanir(sunucu_ac):
+    s = sunucu_ac(SahteKodlayici(bekle=0.6))
+    ist = _zorunlu(s.adres, zaman_asimi=0.2, metin_basina_sn=0.5)
+    ist.baslat()
+    with pytest.raises(BilgeHatasi, match="zaman aşımı"):
+        ist.kodla(["a"])                                # sınır max(0,2; 1 × 0,5) = 0,5 sn < 0,6 sn
+    ist2 = _zorunlu(s.adres, zaman_asimi=0.2, metin_basina_sn=0.5)
+    ist2.baslat()
+    assert ist2.kodla(["a", "b"]).shape == (2, BOYUT)  # sınır 1,0 sn
+
+
+def test_cagriya_ozel_zaman_siniri(sunucu_ac):
+    s = sunucu_ac(SahteKodlayici(bekle=0.6))
+    ist = _zorunlu(s.adres, zaman_asimi=0.2, metin_basina_sn=0.01)
+    ist.baslat()
+    assert ist.kodla(["a"], zaman_asimi=5.0).shape == (1, BOYUT)
+    with pytest.raises(BilgeHatasi, match="zaman aşımı"):
+        ist.kodla(["b"])                                # çağrıya özel sınır sonraki çağrıya taşınmaz
+
+
+def _rst_ile_kapat(port: int, govde: bytes) -> None:
+    """İsteği gönderip cevabı beklemeden bağlantıyı RST ile kapatır (zaman aşımına uğrayan istemci gibi)."""
+    k = socket.create_connection(("127.0.0.1", port))
+    k.sendall(b"POST /kodla HTTP/1.1\r\nHost: x\r\nContent-Type: application/json\r\n"
+              b"Content-Length: %d\r\n\r\n" % len(govde) + govde)
+    time.sleep(0.1)
+    k.setsockopt(socket.SOL_SOCKET, socket.SO_LINGER, struct.pack("HH" if os.name == "nt" else "ii", 1, 0))
+    k.close()
+
+
+def test_gonderilemeyen_cevap_gunluge_ve_sayaca(sunucu_ac):
+    s = sunucu_ac(SahteKodlayici(bekle=0.5))
+    _rst_ile_kapat(s.server_address[1], json.dumps({"metinler": ["gizli", "ifade"]}).encode())
+    son = time.time() + 5
+    while s.durum.gonderilemeyen_sayisi == 0 and time.time() < son:
+        time.sleep(0.02)
+    _gunluk_bekle(s, "GÖNDERİLEMEDİ")
+    satir = [x for x in s.gunluk.getvalue().splitlines() if "POST /kodla" in x]
+    assert s.durum.gonderilemeyen_sayisi == 1 and s.durum.hata_sayisi == 0
+    assert len(satir) == 1 and "200 metin=2 " in satir[0] and " ms GÖNDERİLEMEDİ (" in satir[0]
+    sure_ms = float(satir[0].split("metin=2 ")[1].split(" ms")[0])
+    assert sure_ms >= 500                               # süre gönderimden önce ölçüldü, kodlamayı kapsıyor
+    assert "gizli" not in s.gunluk.getvalue()
+    # sunucu ayakta, sonraki istekler normal; bitiş denetimi gönderilemeyen cevabı yakalar
+    ist = _zorunlu(s.adres)
+    assert ist.saglik()["gonderilemeyen_sayisi"] == 1
+    ist.kodla(["a"])
+    with pytest.raises(BilgeHatasi, match="1 cevabı gönderemedi"):
+        ist.bitis_denetimi()
+
+
+def test_bitis_denetimi_gonderilemeyen_alani_yoksa_kalir(sunucu_ac, monkeypatch):
+    s = sunucu_ac()
+    ist = _zorunlu(s.adres)
+    ist.kodla(["a"])
+    eski = ist.saglik
+    monkeypatch.setattr(ist, "saglik", lambda: {k: v for k, v in eski().items() if k != "gonderilemeyen_sayisi"})
+    with pytest.raises(BilgeHatasi, match="bildirmiyor"):
+        ist.bitis_denetimi()
 
 
 def test_zorunlu_model_hatasi_500(sunucu_ac):
@@ -208,7 +287,8 @@ def test_zorunlu_bitis_denetimi_sayaclar(sunucu_ac):
     ist = _zorunlu(s.adres)
     ist.kodla(["a", "b"])
     ist.ifade_kodla("c")
-    assert ist.bitis_denetimi()["istek_sayisi"] == 2
+    son = ist.bitis_denetimi()
+    assert son["istek_sayisi"] == 2 and son["gonderilemeyen_sayisi"] == 0
     ist.istek_sayisi = 3
     with pytest.raises(BilgeHatasi, match="2 istek saydı, istemci 3"):
         ist.bitis_denetimi()
