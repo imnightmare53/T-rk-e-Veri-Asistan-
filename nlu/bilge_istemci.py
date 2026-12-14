@@ -40,6 +40,8 @@ from typing import Any
 
 import numpy as np
 
+from nlu.bilge_kurallari import istek_denetimi, tablo_kimligi
+
 SUNUCU = os.environ.get("TVA_BILGE_SUNUCU", "http://127.0.0.1:8081")
 ZAMAN_ASIMI_SN = 30.0             # /saglik ve /kodla'nın alt sınırı
 METIN_BASINA_SN = 1.0             # /kodla: max(ZAMAN_ASIMI_SN, metin sayısı × METIN_BASINA_SN)
@@ -130,7 +132,21 @@ class BilgeIstemcisi:
         return max(self.zaman_asimi, metin_sayisi * self.metin_basina_sn)
 
     def _istek(self, yol: str, govde: dict | None = None, zaman_asimi: float | None = None) -> dict[str, Any]:
-        veri = None if govde is None else json.dumps(govde, ensure_ascii=False).encode("utf-8")
+        """Gövdeyi kodlar ve denetler, sonra gönderir. Kodlama hatası (ör. UTF-8'e çevrilemeyen metin) ve /kodla
+        kurallarına aykırı istek gönderilmeden _IstekHatasi olur; zorunlu modda BilgeHatasi (dondurma-5c: eskiden
+        kodlama try dışındaydı, hata BilgeHatasi olmadan çıkıp planlayıcıda yutulabilirdi)."""
+        try:
+            veri = None if govde is None else json.dumps(govde, ensure_ascii=False).encode("utf-8")
+        except (TypeError, ValueError) as e:            # UnicodeEncodeError ValueError'dur
+            raise _IstekHatasi(f"istek gövdesi kodlanamadı ({type(e).__name__})")
+        if yol == "/kodla":
+            neden = istek_denetimi(govde.get("kimlik"), govde.get("metinler"))
+            if neden is not None:
+                raise _IstekHatasi(f"istek ön denetimi: {neden} (gönderilmedi)")
+        return self._gonder(yol, veri, zaman_asimi)
+
+    def _gonder(self, yol: str, veri: bytes | None, zaman_asimi: float | None) -> dict[str, Any]:
+        """Tek ağ çağrısı (çevrimdışı ön denetimin istemcisi yalnız bunu değiştirir)."""
         istek = urllib.request.Request(self.adres + yol, data=veri, method="GET" if veri is None else "POST",
                                        headers={"Content-Type": "application/json; charset=utf-8"})
         try:
@@ -285,7 +301,8 @@ class GrupluBilgeModeli:
         sutunlar = self.sutunlar.get(self.etkin_tablo, [])
         if m in sutunlar:
             if self.etkin_tablo not in self._tablo:
-                v = self.istemci.tablo_kodla(sutunlar, kimlik=f"tablo:{self.etkin_tablo}")
+                sira = list(self.sutunlar).index(self.etkin_tablo) + 1     # dondurma-5c: ad kimliğe girmez
+                v = self.istemci.tablo_kodla(sutunlar, kimlik=tablo_kimligi(sira, self.etkin_tablo))
                 self._tablo[self.etkin_tablo] = dict(zip(sutunlar, v))
             return self._tablo[self.etkin_tablo][m]
         if m not in self._ifade:

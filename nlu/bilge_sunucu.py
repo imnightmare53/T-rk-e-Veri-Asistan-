@@ -55,8 +55,12 @@ STS = "Yönerge: Anlamsal olarak benzer metni getirin\nSorgu: "
 MODEL_ADI = "Bilge-embedding-1B"
 IS_PARCACIGI = 8           # deneydeki değer (ortam varsayılanı; OMP/MKL_NUM_THREADS tanımlı değildi)
 TOPLU = 32                 # sentence-transformers encode batch_size (deneydeki)
-EN_COK_METIN = 512
-EN_UZUN_METIN = 500
+# İstek kuralları istemciyle ortak (dondurma-5c). Başlatıcı bu dosyayı betik olarak çalıştırır (nlu paketi yolda
+# değil, dosyanın klasörü yolda); testler ve istemci paket olarak içe aktarır.
+try:
+    from nlu.bilge_kurallari import EN_COK_METIN, EN_UZUN_METIN, istek_denetimi   # noqa: F401
+except ImportError:
+    from bilge_kurallari import EN_COK_METIN, EN_UZUN_METIN, istek_denetimi       # type: ignore # noqa: F401
 BELLEK_ARALIGI_SN = 1.0    # bellek penceresinin örnekleme aralığı
 MODEL_DIZIN = Path(os.environ.get("TVA_MODEL_DIZIN", Path.home() / "yerel_modeller")) / MODEL_ADI
 
@@ -284,16 +288,9 @@ def istek_coz(govde: bytes) -> tuple[str | None, list[str]]:
     if not isinstance(veri, dict):
         raise _Hata(400, "json_nesne_degil")
     kimlik, metinler = veri.get("kimlik"), veri.get("metinler")
-    if kimlik is not None and (not isinstance(kimlik, str) or len(kimlik) > 64):
-        raise _Hata(400, "kimlik_gecersiz")
-    if not isinstance(metinler, list) or not metinler:
-        raise _Hata(400, "bos_liste")
-    if len(metinler) > EN_COK_METIN:
-        raise _Hata(400, "cok_metin")
-    if not all(isinstance(m, str) and m.strip() for m in metinler):
-        raise _Hata(400, "metin_gecersiz")
-    if any(len(m) > EN_UZUN_METIN for m in metinler):
-        raise _Hata(400, "metin_uzun")
+    neden = istek_denetimi(kimlik, metinler)          # istemci ve çevrimdışı ön denetimle aynı fonksiyon (dondurma-5c)
+    if neden is not None:
+        raise _Hata(400, neden)
     return kimlik, metinler
 
 

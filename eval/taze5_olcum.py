@@ -17,7 +17,8 @@ Akış (kullanıcı kararları K1–K8, 2026-12-13):
     taze_tur5 klasöründen; sütun anlamlandırma önbelleği (1. denemede taze_tur5 tablolarına ait dosya yok; sonraki
     denemelerde önceki denemenin kaydıyla aynı); Ollama yok, tek llama-server; Gemma'nın adaptörleri; Bilge portu
     kapalı; E5 kaydı (aynı açılış, en çok 30 dk); Bilge kimlik dosyası ve başlatıcısı; güç kısması ön
-    denetimi (örnek süreçte EcoQoS kapatılıp geri okunur; eval/guc_kismasi.py). Ortam ve güç satırları
+    denetimi (örnek süreçte EcoQoS kapatılıp geri okunur; eval/guc_kismasi.py); Bilge istek ön denetimi
+    (dondurma-5c: K+Bilge'nin /kodla istekleri sunucunun kurallarıyla, çevrimdışı; eval/bilge_on_denetim.py). Ortam ve güç satırları
     (uyarı, kapı değil).
   Deneme (eval/taze5_muhur.olc: cevaplar yalnız bellekte, ekranda yalnız "[K] 12/60"):
     K satırı: sütun anlamlandırma (önbellekte yoksa Gemma ile bir kez), Gemma ısınması (geliştirme kümesinin ilk 3
@@ -275,6 +276,11 @@ def baslangic_kontrolleri(defter, klasor: Path = KLASOR,
         hatalar += _taze5_kontrolleri(defter, klasor, bilgi, baglam)
         if "orn" not in baglam:
             return hatalar, bilgi, baglam
+    if not hatalar:                                   # dondurma-5c: komutlar ve anlamlandırma önbelleği doğruysa
+        ok, satirlar = bilge_istek_on_denetimi(baglam["orn"], baglam["bugun"])
+        bilgi += satirlar
+        if not ok:
+            hatalar.append(satirlar[-1])
     hatalar += surec_denetimi(surecler())
     if kapi.port_acik():
         hatalar.append("Bilge portu (8081) açık: K satırı Bilge kapalıyken ölçülür, sunucuyu betik başlatır")
@@ -295,6 +301,17 @@ def baslangic_kontrolleri(defter, klasor: Path = KLASOR,
             hatalar.append(f"{ad} yok: {yol}")
     baglam["ortam_satirlari"] = ortam()["satirlar"] + kayit.guc_satirlari(kayit.guc_durumu())
     return hatalar, bilgi, baglam
+
+
+def bilge_istek_on_denetimi(orn, bugun: date) -> tuple[bool, list[str]]:
+    """dondurma-5c: K+Bilge satırının /kodla istekleri (5 tablonun sütun istekleri, olası ifade istekleri, E3 ısınma
+    ifadeleri) sunucu açılmadan, sunucunun kurallarıyla (nlu.bilge_kurallari.istek_denetimi) çevrimdışı denetlenir;
+    Gemma'ya ve Bilge'ye istek gitmez, diske bir şey yazılmaz (eval/bilge_on_denetim.py). Yalnız sayılar."""
+    from eval.bilge_gidis_donus import ISINMA, OLCULEN, ONBELLEK
+    from eval.bilge_on_denetim import bilge_on_denetimi
+    ayar = json.loads((ONBELLEK / "metinler_ayar.json").read_text(encoding="utf-8"))["ifadeler"]["yuzey"]
+    return bilge_on_denetimi(orn, bugun, ayar, (("isinma", 0, ISINMA + OLCULEN),
+                                                ("isinma_son", ISINMA, ISINMA + OLCULEN)))
 
 
 # ---------------------------------------------------------------------------

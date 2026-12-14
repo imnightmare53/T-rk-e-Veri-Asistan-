@@ -1801,6 +1801,83 @@ yapılır; üst sınır yine 3. Ölçüm günü prosedürü aynen geçerli; 1. a
 "dondurma-5b etiketi" diye okunur. `dondurma-5` etiketi yerinde kalır: deneme 1'in sistemi odur. Deneme 1'in sütun
 anlamlandırma dosyaları kayıtlı (aşağıda); betik deneme 2'de bunların aynı kaldığını denetler.
 
+## Dondurma-5c: Bilge istek kimliği ve çevrimdışı istek ön denetimi (2026-12-14; taze_tur5 deneme 2'den sonra, deneme 3'ten önce; hiçbir sonuç görülmeden)
+
+**Deneme 2'de hiçbir sonuç görülmedi.** Mühür açılmadı, puanlayıcı hiç çağrılmadı. Rapor
+(`~/taze_testler/sonuclar/taze_tur5_olcum_deneme2.md`) yalnız GEÇERSİZ satırını içerir. Cevaplar yalnız bellekteydi;
+diske yazılmadı. Hiçbir komut metni, model cevabı, doğruluk ya da kısmi sayı ekrana, günlüğe ya da dosyaya yazılmadı.
+**taze_tur5'ten öğrenilen tek bilgi içeriksiz bir uzunluktur:** bir tablonun istek kimliği 64 karakteri aştı. Bu,
+komut dosyasındaki tablo alanının uzunluğudur; modelin cevabı ya da doğruluğu hakkında bilgi vermez.
+
+**Ne oldu.** Deneme 2 (2026-12-14 10:28:12–10:45:28; kayıt commit `ef2f618`) K+Bilge satırında, komutlardan önceki
+sütun kodlama evresinde GEÇERSİZ: "BilgeHatasi: /kodla: HTTP 400 (kimlik_gecersiz) (satır K+Bilge, komut None)".
+K satırı bitti (bağlam taşması: T 1; dondurma-5b kuralı çalıştı). Bilge sunucu günlüğü (yalnız yol, durum, metin
+sayısı, süre): ısınmanın 25 isteği ve 4 tablonun sütun isteği 200, 5. tablonun sütun isteği `400 metin=0`.
+
+**Neden.** Sunucu kimliği en çok 64 karakter kabul ediyordu (`nlu/bilge_sunucu.py`). İstemci tablonun sütun isteğine
+kimlik olarak `"tablo:" + veri` veriyordu (`veri` = komut dosyasının tablo alanı, klasör öneki dahil). taze_tur5'in
+tablo adları (`eval/taze_tur5_sha256.txt`; yalnız uzunluk ölçüldü): 8, 13, 9, 51, 23 karakter, hepsi ASCII, boşluksuz.
+Önekle 51 karakterlik ad 64'ü aştı. Geliştirme denemesi ve gidiş-dönüşlerin adları kısaydı (tur1'de en uzun kimlik 49),
+hata görünmedi. Hata belirlenimliydi: değişiklik olmasaydı deneme 3 de aynı yerde düşerdi.
+
+**Değişiklik (kullanıcı kararı 2026-12-14).**
+
+1. **Tek ortak kural** (`nlu/bilge_kurallari.py`): `istek_denetimi(kimlik, metinler)` (kimlik ≤ 64, metin listesi
+   boş değil, ≤ 512 metin, her metin boş olmayan bir metin, ≤ 500 karakter; sunucunun 400 nedenleri aynı sırayla) ve
+   `tablo_kimligi(sıra, tablo)`. Sunucunun istek çözücüsü, istemci (göndermeden önce) ve ön denetim aynı fonksiyonu
+   çağırır. Sınırlar değişmedi.
+2. **Kimlik tablo adından bağımsız:** `tablo:<sıra>-<SHA-256(ad) ilk 12 hane>` (taze_tur5'te 20 karakter). Kimlik
+   yalnız bir etikettir: sunucu onu cevapta geri yansıtır, vektörleri etkilemez. Ad sunucuya gitmez.
+3. **İstemcide kodlama hatası BilgeHatasi:** istek gövdesinin UTF-8'e çevrilmesi `try` dışındaydı; çevrilemeyen bir
+   metin `UnicodeEncodeError` olarak çıkıp planlayıcının `except Exception`'ında sessizce yutulabilirdi (komut K'ya
+   düşerdi). Artık zorunlu modda BilgeHatasi (ölçüm GEÇERSİZ), isteğe bağlı modda uyarı.
+4. **Bilge istek ön denetimi** (`eval/bilge_on_denetim.py`), başlangıç kontrollerinde, deneme hakkı sayılmadan ÖNCE;
+   tutmazsa ÖLÇÜM BAŞLAMADI. Ölçümle aynı kod yolu (`Olcum.calistirici(anlam=True)`, `BilgeAnlam.tablo_icin` ve
+   `hazirla`, `eslestir`) sunucusuz bir istemciyle çalışır: gövde sunucunun kendi istek çözücüsüne verilir, tutarsa sıfır
+   vektör döner. Sıfır vektörle hiçbir eşik geçilmez, bu yüzden anlam katmanı her çözülemeyen dizinin tamamını ve bütün
+   2–4 kelimelik alt dizilerini sorar (olası ifade isteklerinin en geniş kümesi). Eşleşen dalda ifade zayıf
+   eşleşmelerle genişleyebilir; o metin de komutun kök metninin ardışık bir parçasıdır (testle gösterildi), bu yüzden
+   her komutun bütün kelimelerinin kök metni üst sınır olarak ayrıca denetlenir. E3 ısınma ifadeleri de ölçümdeki
+   kimliklerle denetlenir. Ağ isteği yok (ne Bilge ne Gemma), diske bir şey yazılmaz (önbellek, anlamlandırma, kayıt
+   yok; test: Python denetim kancası dosya yazma, klasör, silme ve ağ bağlantısı olaylarını engeller ve kaydeder,
+   kayıt boş). Çıktı yalnız sayı.
+
+**Sunucunun 400 döndürebileceği durumlar ve karşılığı:** `kimlik_gecersiz`, `cok_metin`, `metin_uzun`,
+`bos_liste`, `metin_gecersiz` ön denetimde aynı fonksiyonla; `json_bozuk` (çevrilemeyen metin) ön denetimde
+(UTF-8 denemesi) ve istemcide BilgeHatasi; `json_nesne_degil` istemci her zaman nesne gönderir; http.server'ın kendi
+400'leri (bozuk istek satırı, uzun ya da çok başlık), 404 ve 501 istekleri urllib kurduğu ve yollar sabit olduğu için
+olmaz. 500 (`kodlama_hatasi`, `boyut_uyusmuyor`) 400 değildir, çevrimdışı öngörülemez; olursa ölçüm eskisi gibi
+GEÇERSİZ.
+
+**Ön denetim taze_tur5'te bir kez çalıştırıldı (2026-12-14; yalnız sayılar):** SHA-256 7/7; komut denetimi hata 0;
+tablo başına sütun metni 8, 8, 10, 5, 10, en uzun 11, 14, 11, 22, 21 karakter, kimlik 20 karakter; ifadeler (eşleşmesiz
+dal) 93 olası istek, en uzun 25 karakter; üst sınır (komut kök metni) en uzun 77 karakter (sınır 500); E3 ısınma 45
+istek, en uzun 16 karakter, kimlik en uzun 13; toplam 143 istek, hepsi geçerli. **GEÇTİ.** Sütun anlamlandırma
+dosyaları deneme 2'nin kaydıyla aynı kaldı.
+
+**Değişmeyenler:** Bilge modeli, τ 0,75, kök biçim, istem, sütun metinleri, gruplama (tablo başına tek istek, ifade tek
+başına), sunucunun sınırları, Gemma, adaptörler, bağlam 4096, P5, eşikler, karar kuralı, sanal kullanıcı, mühür, deneme
+sınırı. Sistem grubunun 47 dosyası değişmedi; `eval/dondurma.json`'da yalnız etiket `dondurma-5c` oldu.
+
+**Değişen dosyalar** (bu bölümle aynı commit; etiket `dondurma-5c`): `nlu/bilge_kurallari.py` (yeni),
+`nlu/bilge_sunucu.py`, `nlu/bilge_istemci.py`, `eval/bilge_on_denetim.py` (yeni), `eval/taze5_olcum.py`,
+`tests/test_bilge_on_denetim.py` (yeni). Ürün (arayüz) Bilge'yi kullanmıyor; etkilenmez.
+
+**Doğrulama:** bütün takım 1769 geçti, 1 atlandı, 1 beklenen başarısızlık (önceden vardı); K kural referansı 116/116
+aynı, 0 farklı. Yeni testler: ortak kural ve sunucu aynı nedeni verir (13 durum); kimlik addan bağımsız ve kısa; deneme
+2'nin durumu (önek + 51 karakterlik ad) gerçek HTTP ile artık 400 değil; çevrilemeyen metin BilgeHatasi, sunucuya
+gitmez; kurala aykırı istek gönderilmez; ön denetim geliştirme kümesinde (tur1, 47 komut) geçer, diske yazmaz, ağa
+çıkmaz, tablo adı, komut ya da sütun adı basmaz; Gemma'ya sormaz; eşleşen dalda her ifade komutun kök metninin
+parçası; uzun sütun metni, 513 sütun, uzun komut KALIR; kalırsa ÖLÇÜM BAŞLAMADI, deneme defteri açılmaz.
+
+**Deneme hakkı.** Deneme 1 ve 2 kullanıldı (ikisi de GEÇERSİZ, altyapı; sayı görülmedi). Deneme 3 bu sürümle
+(`dondurma-5c`) yapılır; üst sınır 3, artırılmaz. Ölçüm günü prosedürü aynen geçerli; 1. adımdaki etiket bundan sonra
+`dondurma-5c` diye okunur. `dondurma-5` ve `dondurma-5b` etiketleri yerinde kalır: deneme 1 ve 2'nin sistemleri
+onlardır.
+
+**Kural (kullanıcı kararı 2026-12-14, deneme 3'ten ÖNCE): Deneme 3 de teknik bir nedenle GEÇERSİZ olursa hak sayısı
+artırılmaz; Bilge "ölçülemedi" sayılır ve ürüne girmez.**
+
 ### taze_tur5 deneme kayıtları (ölçüm betiği yazar)
 - Deneme 1: başladı 2026-12-14T09:56:44
 - Deneme 1: bitti 2026-12-14T10:03:49, GEÇERSİZ: OlcumGecersiz: Gemma sunucusu: 25. komut, T: sunucu: HTTPError (satır K, komut 24)
