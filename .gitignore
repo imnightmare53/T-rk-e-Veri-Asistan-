@@ -44,3 +44,10 @@ eval/anlamlandirma/dc0b214bcd48a07c.json
 
 # Sütun rolü denemesinin anlamlandırma önbelleği (model çıktısı) commitlenmez
 eval/rol_deneme/anlamlandirma/
+
+# taze_tur5'in sütun anlamlandırma önbelleği (ölçüm betiği ekler; commitlenmez, içerik açılmaz)
+eval/anlamlandirma/5909f7aa4dba1231.json
+eval/anlamlandirma/81f53483d5ed4fc8.json
+eval/anlamlandirma/b014ad9fd1f4d276.json
+eval/anlamlandirma/bb28743106fe2203.json
+eval/anlamlandirma/d0f83c4c5cec3423.json
