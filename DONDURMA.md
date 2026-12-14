@@ -1885,3 +1885,6 @@ artırılmaz; Bilge "ölçülemedi" sayılır ve ürüne girmez.**
 - Deneme 2: başladı 2026-12-14T10:28:12
 - Deneme 2: bitti 2026-12-14T10:45:28, GEÇERSİZ: BilgeHatasi: /kodla: HTTP 400 (kimlik_gecersiz) (satır K+Bilge, komut None)
 - Deneme 2: sütun anlamlandırma dosyaları (5): `5909f7aa4dba1231.json` b3289bc5365eca23d495e1823d3d2d3150e94cac26919f202bc213a678c180ec, `81f53483d5ed4fc8.json` 221b46241492aa9745e10759bbccd698ce9a2b7c4ef9c79643438333272350f7, `b014ad9fd1f4d276.json` 6ef1a275d34757a4e00e18e3a11a2737ea59f804333c94af3410c8cae1281485, `bb28743106fe2203.json` c95c9535c727d5fdcc656580e9e3e032b4f113b6bbd3e3b141fa3dcc2896eedb, `d0f83c4c5cec3423.json` 17a77aea851b6e07d1bc56fd0716317e0f73386cc6529adc05b6939a51a9c4a9
+- Deneme 3: başladı 2026-12-14T11:36:55
+- Deneme 3: bitti 2026-12-14T12:05:04, tamamlandı
+- Deneme 3: sütun anlamlandırma dosyaları (5): `5909f7aa4dba1231.json` b3289bc5365eca23d495e1823d3d2d3150e94cac26919f202bc213a678c180ec, `81f53483d5ed4fc8.json` 221b46241492aa9745e10759bbccd698ce9a2b7c4ef9c79643438333272350f7, `b014ad9fd1f4d276.json` 6ef1a275d34757a4e00e18e3a11a2737ea59f804333c94af3410c8cae1281485, `bb28743106fe2203.json` c95c9535c727d5fdcc656580e9e3e032b4f113b6bbd3e3b141fa3dcc2896eedb, `d0f83c4c5cec3423.json` 17a77aea851b6e07d1bc56fd0716317e0f73386cc6529adc05b6939a51a9c4a9
