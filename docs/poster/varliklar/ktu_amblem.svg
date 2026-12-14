@@ -1,0 +1,5 @@
+<!-- KTÜ amblemi: Masaüstü/ktülogo.png (200 px) ölçülerek geometriyle çizildi. Halka: merkez (98,02; 100), R 97,24,
+     r 69,45; çubuklar x 59,89–87,66 ve 108,38–136,16, üstleri y 100. Özgünle IoU 0,998. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0.78 2.76 194.48 194.48" role="img" aria-label="Karadeniz Teknik Üniversitesi amblemi">
+  <path fill="#003B64" d="M87.66 196.69A97.24 97.24 0 1 1 108.38 196.69V100H136.16V158.04A69.45 69.45 0 1 0 59.89 158.05V100H87.66Z"/>
+</svg>

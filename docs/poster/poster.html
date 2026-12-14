@@ -6,18 +6,25 @@
 <!--
   A1 poster (59,4 × 84,1 cm), 2245 × 3179 piksel (@1x). PNG: python docs/poster/uret.py
   Yerleşim 2026-12-12 posterinden (yalnız PNG vardı) piksel konumlarıyla yeniden kuruldu; ekran görüntüleri ve logo o
-  PNG'den kırpıldı (varliklar/). Yazı tipi Figtree (SIL OFL 1.1, font/Figtree_OFL.txt).
+  PNG'den kırpıldı (varliklar/); uygulama logosu ui/varliklar/logo.svg (tek kaynak). Yazı tipi Figtree, sabit ağırlıklar 400/600/700/800 (SIL OFL 1.1, font/Figtree_OFL.txt;
+  github.com/erikdkennedy/figtree). Değişken font kullanılmaz: Chromium onu PDF'e Type3 olarak gömüyor.
   Sayıların kaynakları: DONDURMA.md "taze_tur5 sonucu" ve "taze_tur4 sonucu"; ablasyon: taze_tur4 kayıtlı cevapları
   (eval/ablasyon.py).
 -->
 <style>
-@font-face { font-family: "Figtree"; src: url("font/Figtree.ttf") format("truetype"); font-weight: 300 900; }
+@font-face { font-family: "Figtree"; src: url("font/Figtree-Regular.ttf") format("truetype"); font-weight: 400; }
+@font-face { font-family: "Figtree"; src: url("font/Figtree-SemiBold.ttf") format("truetype"); font-weight: 600; }
+@font-face { font-family: "Figtree"; src: url("font/Figtree-Bold.ttf") format("truetype"); font-weight: 700; }
+@font-face { font-family: "Figtree"; src: url("font/Figtree-ExtraBold.ttf") format("truetype"); font-weight: 800; }
 :root {
   --koyu: #1c2a22; --yesil: #1f7a4d; --yesil-koyu: #155a38; --gri: #3b4a41; --gri-acik: #56645b;
   --zemin: #f6f7f4; --izgara: #e7eee8; --acik-yesil: #e5f2ea; --cubuk: #8fb09b; --kenar: #d9e1d8;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { width: 2245px; height: 3179px; overflow: hidden; }
+@page { size: 594mm 841mm; margin: 0; }
+@media print { html, body { height: 841mm; } }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 body {
   position: relative; font-family: "Figtree", sans-serif; color: var(--koyu);
   background-color: var(--zemin);
@@ -29,10 +36,9 @@ body {
 .mutlak { position: absolute; }
 
 /* üst bölüm */
-.logo { left: 96px; top: 101px; width: 97px; height: 99px; }
+.logo { left: 101px; top: 109px; width: 83px; height: 83px; }
 .marka { left: 205px; top: 124px; font-size: 44px; font-weight: 800; color: var(--yesil-koyu); letter-spacing: -0.5px; }
-.ktu { left: 1845px; top: 97px; width: 299px; height: 109px; background: #eef0ee; border-radius: 10px;
-       display: flex; align-items: center; justify-content: center; font-size: 22px; color: var(--gri-acik); }
+.ktu { left: 2035px; top: 97px; width: 109px; height: 109px; }
 .baslik { left: 98px; top: 230px; font-size: 89px; font-weight: 800; line-height: 94px; letter-spacing: -2px; }
 .kunye { left: 100px; top: 438px; font-size: 30px; color: var(--gri); line-height: 48px; }
 .kunye b { color: var(--koyu); font-weight: 700; margin-right: 46px; }
@@ -124,9 +130,9 @@ li::before { content: "•"; position: absolute; left: 6px; }
 </head>
 <body>
 
-<img class="mutlak logo" src="varliklar/logo.png" alt="">
+<img class="mutlak logo" src="../../ui/varliklar/logo.svg" alt="">
 <div class="mutlak marka">Türkçe Veri Asistanı</div>
-<div class="mutlak ktu">KTÜ logosu</div>
+<img class="mutlak ktu" src="varliklar/ktu_amblem.svg" alt="Karadeniz Teknik Üniversitesi">
 
 <h1 class="mutlak baslik">Türkçe Doğal Dil ile Veri Analizi ve<br>Anlamsal İşlem Doğrulama Platformu</h1>
 <div class="mutlak kunye">
@@ -161,7 +167,7 @@ li::before { content: "•"; position: absolute; left: 6px; }
   <div class="katki"><h4>Sütun rolleri</h4>
     <p>Ölçü, kategori, zaman ve kimlik otomatik bulunur; şüpheli sütun yüklemede sorulur.</p></div>
   <div class="katki"><h4>Denetlenebilir plan</h4>
-    <p>Komut doğrulanan bir SEMA planına çevrilir ve “Anladığım” cümlesiyle gösterilir.</p></div>
+    <p>Komut doğrulanan bir şema planına çevrilir ve “Anladığım” cümlesiyle gösterilir.</p></div>
   <div class="katki"><h4>Yerel model uyarlaması</h4>
     <p>Gemma-4-E4B’ye iki LoRA adaptörü eğitildi; veri bilgisayardan çıkmaz.</p></div>
   <div class="katki"><h4>Dürüst ölçüm</h4>
@@ -232,7 +238,7 @@ li::before { content: "•"; position: absolute; left: 6px; }
 
   <div class="ablasyon">
     <h3>Hangi parça ne katıyor?</h3>
-    <div class="alt">taze_tur4, 89 komut, en fazla 2 soruyla doğru oranı</div>
+    <div class="alt">Önceki ölçüm, 89 komut, en fazla 2 soruyla doğru oranı</div>
     <div class="ab"><span class="ad">Yalnız kurallar</span><span class="cubuk" style="width:60px"></span><span class="deger">%21,3</span></div>
     <div class="ab"><span class="ad">Yalnız L250</span><span class="cubuk" style="width:146px"></span><span class="deger">%51,7</span></div>
     <div class="ab"><span class="ad">Yalnız Y</span><span class="cubuk" style="width:188px"></span><span class="deger">%66,3</span></div>
@@ -244,8 +250,8 @@ li::before { content: "•"; position: absolute; left: 6px; }
   </div>
 
   <div class="sayilar">
-    <div><b>26 → 8</b><span>uyarısız yanlış sonuç (taze_tur4, 99 komut; Y tek başına → tam sistem)</span></div>
-    <div><b>10,4 sn</b><span>komut başına ortalama (taze_tur5)</span></div>
+    <div><b>26 → 8</b><span>uyarısız yanlış sonuç (önceki ölçüm, 99 komut; Y tek başına → tam sistem)</span></div>
+    <div><b>10,4 sn</b><span>komut başına ortalama (son ölçüm)</span></div>
   </div>
 
   <div class="sinirlar">
@@ -254,7 +260,7 @@ li::before { content: "•"; position: absolute; left: 6px; }
       <li>Farklı değerleri listeleme, dönem karşılaştırması ve iki adımlı sorular henüz yok.</li>
       <li>Adaylar birlikte yanılırsa soru sorulamıyor; L250 ile Y çoğu zaman aynı yerde yanılıyor.</li>
       <li>Komutların %63’ünde T çağrıldığı için yanıt süresi uzun.</li>
-      <li>Model bağlamı 4096 jeton: çok uzun istemde o model cevap veremedi sayılır (taze_tur5’te 60 komutun 1’i).</li>
+      <li>Model bağlamı 4096 jeton: çok uzun istemde o model cevap veremedi sayılır (son ölçümde 60 komutun 1’i).</li>
       <li>Anlamlandırılamayacak komutların 7’sinden 3’ü reddedilemedi.</li>
     </ul>
   </div>
@@ -280,10 +286,16 @@ document.fonts.ready.then(() => {
   }
   for (const e of document.querySelectorAll("body *")) {
     const r = e.getBoundingClientRect();
-    if (r.width && (r.right > 2245 - 90 || r.bottom > 3179 - 40) && !e.closest(".ktu") && !e.matches("svg *"))
+    if (r.width && (r.right > 2245 - 90 || r.bottom > 3179 - 40) && !e.matches("svg *"))
       sorun.push(`kenar boşluğu: <${e.tagName.toLowerCase()} class="${e.className}"> sağ ${Math.round(r.right)} alt ${Math.round(r.bottom)}`);
     if (e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).overflow !== "visible")
       sorun.push(`yatay taşma: <${e.tagName.toLowerCase()} class="${e.className}">`);
+  }
+  // Gömülü raster görseller: A1 baskıda dpi = doğal genişlik / (CSS genişliği / 96)
+  for (const im of document.querySelectorAll("img")) {
+    if (/\.svg$/i.test(im.getAttribute("src"))) continue;
+    const w = im.getBoundingClientRect().width, dpi = Math.round(im.naturalWidth / (w / 96));
+    sorun.push(`bilgi: görsel ${im.getAttribute("src")} ${im.naturalWidth}×${im.naturalHeight} px, baskıda ${(w / 96 * 25.4).toFixed(0)} mm genişlik, ${dpi} dpi`);
   }
   const font = document.fonts.check('32px "Figtree"');
   sorun.push(`bilgi: Figtree yüklü ${font}`);
