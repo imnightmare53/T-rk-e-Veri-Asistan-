@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Türkçe Veri Asistanı — A1 poster</title>
+<!--
+  A1 poster (59,4 × 84,1 cm), 2245 × 3179 piksel (@1x). PNG: python docs/poster/uret.py
+  Yerleşim 2026-12-12 posterinden (yalnız PNG vardı) piksel konumlarıyla yeniden kuruldu; ekran görüntüleri ve logo o
+  PNG'den kırpıldı (varliklar/). Yazı tipi Figtree (SIL OFL 1.1, font/Figtree_OFL.txt).
+  Sayıların kaynakları: DONDURMA.md "taze_tur5 sonucu" ve "taze_tur4 sonucu"; ablasyon: taze_tur4 kayıtlı cevapları
+  (eval/ablasyon.py).
+-->
+<style>
+@font-face { font-family: "Figtree"; src: url("font/Figtree.ttf") format("truetype"); font-weight: 300 900; }
+:root {
+  --koyu: #1c2a22; --yesil: #1f7a4d; --yesil-koyu: #155a38; --gri: #3b4a41; --gri-acik: #56645b;
+  --zemin: #f6f7f4; --izgara: #e7eee8; --acik-yesil: #e5f2ea; --cubuk: #8fb09b; --kenar: #d9e1d8;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 2245px; height: 3179px; overflow: hidden; }
+body {
+  position: relative; font-family: "Figtree", sans-serif; color: var(--koyu);
+  background-color: var(--zemin);
+  background-image: linear-gradient(var(--izgara) 1px, transparent 1px),
+                    linear-gradient(90deg, var(--izgara) 1px, transparent 1px);
+  background-size: 32px 32px;
+  -webkit-font-smoothing: antialiased; font-kerning: normal;
+}
+.mutlak { position: absolute; }
+
+/* üst bölüm */
+.logo { left: 96px; top: 101px; width: 97px; height: 99px; }
+.marka { left: 205px; top: 124px; font-size: 44px; font-weight: 800; color: var(--yesil-koyu); letter-spacing: -0.5px; }
+.ktu { left: 1845px; top: 97px; width: 299px; height: 109px; background: #eef0ee; border-radius: 10px;
+       display: flex; align-items: center; justify-content: center; font-size: 22px; color: var(--gri-acik); }
+.baslik { left: 98px; top: 230px; font-size: 89px; font-weight: 800; line-height: 94px; letter-spacing: -2px; }
+.kunye { left: 100px; top: 438px; font-size: 30px; color: var(--gri); line-height: 48px; }
+.kunye b { color: var(--koyu); font-weight: 700; margin-right: 46px; }
+.kunye span { margin-right: 46px; }
+
+.komut { left: 100px; top: 588px; height: 94px; padding: 0 34px; border-radius: 18px; background: var(--koyu);
+         color: #fff; font-size: 38px; display: flex; align-items: center; }
+.anladim { left: 100px; top: 708px; width: 1150px; font-size: 46px; line-height: 70px; color: var(--koyu); }
+.anladim .on { color: var(--gri-acik); }
+.anladim b { color: var(--yesil-koyu); font-weight: 700; border-bottom: 3px dashed var(--yesil); }
+.altnot { left: 100px; top: 876px; font-size: 30px; color: var(--gri-acik); }
+
+.kart { left: 1286px; top: 578px; width: 858px; height: 349px; background: #fff; border: 2px solid var(--kenar);
+        border-radius: 16px; padding: 30px 36px; }
+.kart h3 { font-size: 30px; font-weight: 700; }
+.kart .alt { font-size: 22px; color: var(--gri-acik); margin-top: 6px; margin-bottom: 22px; }
+.kart .satir { display: flex; align-items: center; height: 40px; font-size: 24px; }
+.kart .ad { width: 186px; }
+.kart .cubuk { height: 30px; background: var(--yesil); margin-right: 18px; }
+.kart .ilk .deger { font-weight: 700; }
+
+/* sütunlar */
+.sutun { top: 972px; }
+.s1 { left: 100px; width: 640px; }
+.s2 { left: 803px; width: 640px; }
+.s3 { left: 1506px; width: 640px; }
+h2 { font-size: 47px; font-weight: 800; color: var(--yesil-koyu); line-height: 64px; letter-spacing: -0.5px; }
+.govde { font-size: 30px; line-height: 43px; margin-top: 22px; }
+.katki { margin-top: 18px; }
+.katki h4 { font-size: 30px; font-weight: 600; line-height: 40px; }
+.katki p { font-size: 24px; line-height: 34px; color: var(--gri); margin-top: 4px; }
+
+table { margin-top: 24px; width: 638px; border-collapse: separate; border-spacing: 0; background: #fff;
+        border: 2px solid var(--kenar); border-radius: 14px; overflow: hidden; font-size: 22px; }
+th { background: var(--acik-yesil); color: var(--yesil-koyu); font-weight: 700; text-align: left; height: 54px; }
+td { height: 54px; border-top: 1px solid #e6ebe5; }
+th, td { padding: 0 12px; }
+td:first-child { font-weight: 700; }
+td:nth-child(2) { color: var(--yesil-koyu); }
+
+/* akış şeması */
+.sema { position: relative; width: 640px; height: 1056px; margin-top: 18px; }
+.kutu { position: absolute; background: #fff; border: 2px solid var(--kenar); border-radius: 12px; text-align: center;
+        display: flex; flex-direction: column; justify-content: center; }
+.kutu b { font-size: 26px; font-weight: 700; }
+.kutu.model b { font-size: 22px; }
+.kutu span { font-size: 21px; color: var(--gri); margin-top: 4px; line-height: 28px; }
+.kutu.p5 { background: var(--acik-yesil); border-color: var(--yesil-koyu); }
+.kutu.p5 b { color: var(--yesil-koyu); }
+.kutu.son { background: var(--yesil); border-color: var(--yesil); color: #fff; }
+.kutu.son span { color: #fff; }
+.cikti { position: absolute; top: 682px; width: 149px; height: 63px; border-radius: 10px; border: 2px solid;
+         display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 700; }
+.sema svg { position: absolute; left: 0; top: 0; }
+.etiket { position: absolute; font-size: 21px; color: var(--gri-acik); }
+
+h3.ara { font-size: 35px; font-weight: 700; line-height: 48px; }
+ul { list-style: none; margin-top: 12px; }
+li { position: relative; padding-left: 30px; font-size: 27px; line-height: 36px; margin-bottom: 7px; }
+li::before { content: "•"; position: absolute; left: 6px; }
+
+/* sonuçlar */
+.manset { font-size: 176px; font-weight: 800; color: var(--yesil); line-height: 170px; letter-spacing: -4px; margin-top: 10px; }
+.manset-alt { font-size: 28px; font-weight: 600; line-height: 39px; margin-top: 14px; }
+.onceki { font-size: 25px; color: var(--gri); margin-top: 8px; }
+.kucuk { font-size: 21px; line-height: 29px; color: var(--gri-acik); margin-top: 12px; }
+.ablasyon h3 { font-size: 32px; font-weight: 700; margin-top: 24px; }
+.ablasyon .alt { font-size: 21px; color: var(--gri-acik); margin-top: 4px; margin-bottom: 16px; }
+.ab { display: flex; align-items: center; height: 44px; font-size: 23px; }
+.ab .ad { width: 262px; }
+.ab .cubuk { height: 26px; background: var(--cubuk); margin-right: 12px; }
+.ab.tam { font-weight: 700; }
+.ab.tam .cubuk { background: var(--yesil); }
+.ab.tam .deger { color: var(--yesil); }
+.sayilar { display: flex; gap: 32px; margin-top: 20px; }
+.sayilar div { flex: 1; }
+.sayilar div:first-child { flex: 1.55; }
+.sayilar b { display: block; font-size: 47px; font-weight: 800; color: var(--yesil-koyu); line-height: 58px; }
+.sayilar span { font-size: 21px; line-height: 29px; color: var(--gri); display: block; }
+.sinirlar h3 { font-size: 32px; font-weight: 700; margin-top: 26px; }
+.sinirlar li { font-size: 26px; line-height: 33px; margin-bottom: 4px; }
+
+/* ekran görüntüleri ve alt satır */
+.ekran { top: 2609px; width: 640px; }
+.ekran img { display: block; width: 640px; height: 377px; }
+.ekran p { font-size: 24px; margin-top: 16px; }
+.alt-satir { left: 100px; top: 3080px; font-size: 22px; color: var(--gri-acik); }
+</style>
+</head>
+<body>
+
+<img class="mutlak logo" src="varliklar/logo.png" alt="">
+<div class="mutlak marka">Türkçe Veri Asistanı</div>
+<div class="mutlak ktu">KTÜ logosu</div>
+
+<h1 class="mutlak baslik">Türkçe Doğal Dil ile Veri Analizi ve<br>Anlamsal İşlem Doğrulama Platformu</h1>
+<div class="mutlak kunye">
+  <b>Tunahan KARALİ</b><span>Danışman: Prof. Dr. Murat Ekinci</span>Karadeniz Teknik Üniversitesi, Bilgisayar Mühendisliği Bölümü<br>
+  Mühendislik Tasarımı / Bitirme Projesi, 2026–2027
+</div>
+
+<div class="mutlak komut">bölgelere göre toplam satış tutarı</div>
+<div class="mutlak anladim"><span class="on">Anladığım:</span> <b>Bölge</b> sütununa göre gruplayıp <b>Satış Tutarı</b> sütununun <b>toplamını</b> aldım.</div>
+<div class="mutlak altnot">Komut denetlenebilir bir plana çevrilir; emin olunmayan parça kullanıcıya sorulur.</div>
+
+<div class="mutlak kart">
+  <h3>Bölge bazında toplam Satış Tutarı</h3>
+  <div class="alt">300 satırın hepsi kullanıldı</div>
+  <div class="satir ilk"><span class="ad">İç Anadolu</span><span class="cubuk" style="width:419px"></span><span class="deger">1.269.024 TL</span></div>
+  <div class="satir"><span class="ad">Marmara</span><span class="cubuk" style="width:370px"></span><span class="deger">1.119.811 TL</span></div>
+  <div class="satir"><span class="ad">Akdeniz</span><span class="cubuk" style="width:369px"></span><span class="deger">1.117.892 TL</span></div>
+  <div class="satir"><span class="ad">Karadeniz</span><span class="cubuk" style="width:307px"></span><span class="deger">929.819 TL</span></div>
+  <div class="satir"><span class="ad">Ege</span><span class="cubuk" style="width:295px"></span><span class="deger">892.649 TL</span></div>
+</div>
+
+<!-- 1. sütun -->
+<section class="mutlak sutun s1" id="s1">
+  <h2>Problem ve amaç</h2>
+  <p class="govde">Tablo verisiyle çalışan birçok kişi analiz için kod yazamıyor; bulut yapay zekâ ise veriyi dışarı
+    gönderiyor. <b>Amaç:</b> Türkçe komutu bilgisayarın kendisinde, denetlenebilir bir analiz planına çevirmek ve emin
+    olunmayan yerde kullanıcıya sormak.</p>
+
+  <h2 style="margin-top:52px">Mühendislik katkıları</h2>
+  <div class="katki"><h4>Parça bazlı oylama (P5)</h4>
+    <p>Kurallar ve iki model işlem, ölçü, grup ve filtreyi ayrı oylar; ayrışan parça kullanıcıya sorulur.</p></div>
+  <div class="katki"><h4>Sütun rolleri</h4>
+    <p>Ölçü, kategori, zaman ve kimlik otomatik bulunur; şüpheli sütun yüklemede sorulur.</p></div>
+  <div class="katki"><h4>Denetlenebilir plan</h4>
+    <p>Komut doğrulanan bir SEMA planına çevrilir ve “Anladığım” cümlesiyle gösterilir.</p></div>
+  <div class="katki"><h4>Yerel model uyarlaması</h4>
+    <p>Gemma-4-E4B’ye iki LoRA adaptörü eğitildi; veri bilgisayardan çıkmaz.</p></div>
+  <div class="katki"><h4>Dürüst ölçüm</h4>
+    <p>Sistem donduruldu, görülmemiş tablolarda bir kez ölçüldü; katkılar ablasyonla ayrıldı. Ölçüm kuralları önceden
+      yazıldı; anlam benzerliği modeli bu kurala göre ölçülüp alınmadı.</p></div>
+
+  <h2 style="margin-top:44px">Neden yerel?</h2>
+  <table>
+    <tr><th style="width:166px"></th><th>Bu çalışma</th><th>Bulut yapay zekâ</th></tr>
+    <tr><td>Veri</td><td>Yerelde kalır</td><td>Sunucuya gider</td></tr>
+    <tr><td>Tutarlılık</td><td>Hep aynı sonuç</td><td>Değişebilir</td></tr>
+    <tr><td>Belirsizlik</td><td>Soruyor</td><td>Genelde cevaplar</td></tr>
+    <tr><td>Kapsam</td><td>Tanımlı işlemler</td><td>Çok daha geniş</td></tr>
+  </table>
+</section>
+
+<!-- 2. sütun -->
+<section class="mutlak sutun s2" id="s2">
+  <h2>Sistem nasıl çalışıyor?</h2>
+  <div class="sema">
+    <svg width="640" height="1056" viewBox="0 0 640 1056" fill="none" stroke="#56645b" stroke-width="3">
+      <defs><marker id="ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+        <path d="M0,0 L10,5 L0,10 z" fill="#56645b" stroke="none"/></marker></defs>
+      <path d="M320 98 V144" marker-end="url(#ok)"/>
+      <path d="M320 242 V281 M140 281 H500"/>
+      <path d="M140 281 V320" marker-end="url(#ok)"/><path d="M320 281 V320" marker-end="url(#ok)"/><path d="M500 281 V320" marker-end="url(#ok)"/>
+      <path d="M140 401 V441 H500 V401 M320 401 V441"/>
+      <path d="M320 441 V480" marker-end="url(#ok)"/>
+      <path d="M320 601 V641 M75 641 H564"/>
+      <path d="M75 641 V680" marker-end="url(#ok)"/><path d="M238 641 V680" marker-end="url(#ok)"/><path d="M401 641 V680" marker-end="url(#ok)"/><path d="M564 641 V680" marker-end="url(#ok)"/>
+      <path d="M75 745 V809" marker-end="url(#ok)"/><path d="M238 745 V809" marker-end="url(#ok)"/>
+      <path d="M320 909 V956" marker-end="url(#ok)"/>
+    </svg>
+    <div class="kutu" style="left:61px;top:0;width:518px;height:98px"><b>Excel / CSV tablosu</b><span>Roller: ölçü, kategori, zaman, kimlik</span></div>
+    <div class="kutu" style="left:61px;top:146px;width:518px;height:96px"><b>Türkçe komut</b><span>“bölgelere göre toplam satış tutarı”</span></div>
+    <div class="kutu model" style="left:61px;top:322px;width:158px;height:79px"><b>Kurallar</b></div>
+    <div class="kutu model" style="left:241px;top:322px;width:158px;height:79px"><b>Model L250</b></div>
+    <div class="kutu model" style="left:421px;top:322px;width:158px;height:79px"><b>Model Y</b></div>
+    <div class="kutu p5" style="left:61px;top:482px;width:518px;height:119px"><b>P5: parça parça oylama</b><span>İşlem, ölçü, grup ve filtre ayrı oylanır.<br>Anlaşmazlıkta Model T’ye sorulur.</span></div>
+    <div class="cikti" style="left:1px;background:#e5f2ea;border-color:#a6c4b4;color:#155a38">Plan</div>
+    <div class="cikti" style="left:164px;background:#fff6db;border-color:#e3d2ad;color:#7a4a00">Soru (≤ 2)</div>
+    <div class="cikti" style="left:327px;background:#eaf1fb;border-color:#d6e1ef;color:#1d4e89">Açma isteği</div>
+    <div class="cikti" style="left:490px;background:#fdeeee;border-color:#e0aeae;color:#9b1c1c">Ret</div>
+    <div class="etiket" style="left:257px;top:766px">cevaptan sonra</div>
+    <div class="kutu" style="left:61px;top:811px;width:518px;height:98px"><b>Doğrula ve hesapla</b><span>Plan denetlenir, pandas ile hesaplanır.</span></div>
+    <div class="kutu son" style="left:61px;top:958px;width:518px;height:98px"><b>Grafik ve “Anladığım” cümlesi</b><span>Her parça tek tıkla değiştirilebilir.</span></div>
+  </div>
+
+  <div style="margin-top:42px">
+    <h3 class="ara">Bitirme döneminde yapılanlar</h3>
+    <ul>
+      <li>Değerlerden sütun türü (birimli sayılar, binlik ayırıcı, yer tutucular)</li>
+      <li>Anlam benzerliğiyle sütun eşleştirme: denendi, alınmadı (sonuç değişmedi: 42/53)</li>
+      <li>Yeni tablolarda tekrar ölçüm: %79,2 (hedef ≥ %80)</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 3. sütun -->
+<section class="mutlak sutun s3" id="s3">
+  <h2>Sonuçlar</h2>
+  <div class="manset">%79,2</div>
+  <div class="manset-alt">Hiç görülmemiş tablolarda, en fazla 2 soruyla doğru: 53 komutun 42’si.</div>
+  <div class="onceki">Önceki bağımsız ölçüm: %77,5 (69/89).</div>
+  <p class="kucuk">Soruları kâhin kullanıcı (oracle) cevapladı; sonuç bir üst sınırdır (%95 GA %66,5–88,0).
+    Komutların %30’unda soru soruldu (18/60). Komutlar ve beklenen cevaplar ölçümden önce yazıldı; sistem dondurulup
+    bir kez ölçüldü. Geliştirmede görülen tablolar üzerine yazılmış 35 komutluk kilitli kümede: 34/35.</p>
+
+  <div class="ablasyon">
+    <h3>Hangi parça ne katıyor?</h3>
+    <div class="alt">taze_tur4, 89 komut, en fazla 2 soruyla doğru oranı</div>
+    <div class="ab"><span class="ad">Yalnız kurallar</span><span class="cubuk" style="width:60px"></span><span class="deger">%21,3</span></div>
+    <div class="ab"><span class="ad">Yalnız L250</span><span class="cubuk" style="width:146px"></span><span class="deger">%51,7</span></div>
+    <div class="ab"><span class="ad">Yalnız Y</span><span class="cubuk" style="width:188px"></span><span class="deger">%66,3</span></div>
+    <div class="ab"><span class="ad">Kurallar + L250 + Y</span><span class="cubuk" style="width:203px"></span><span class="deger">%71,9</span></div>
+    <div class="ab"><span class="ad">L250 + Y</span><span class="cubuk" style="width:207px"></span><span class="deger">%73,0</span></div>
+    <div class="ab tam"><span class="ad">Tam sistem (P5 + T)</span><span class="cubuk" style="width:219px"></span><span class="deger">%77,5</span></div>
+    <p class="kucuk">T: anlaşmazlıkta çağrılan temel model. Kurallar doğruluğu değil, soru sayısını değiştiriyor
+      (T’siz satırlarda soru sorulan komut 45 → 32).</p>
+  </div>
+
+  <div class="sayilar">
+    <div><b>26 → 8</b><span>uyarısız yanlış sonuç (taze_tur4, 99 komut; Y tek başına → tam sistem)</span></div>
+    <div><b>10,4 sn</b><span>komut başına ortalama (taze_tur5)</span></div>
+  </div>
+
+  <div class="sinirlar">
+    <h3>Bilinen sınırlar</h3>
+    <ul>
+      <li>Farklı değerleri listeleme, dönem karşılaştırması ve iki adımlı sorular henüz yok.</li>
+      <li>Adaylar birlikte yanılırsa soru sorulamıyor; L250 ile Y çoğu zaman aynı yerde yanılıyor.</li>
+      <li>Komutların %63’ünde T çağrıldığı için yanıt süresi uzun.</li>
+      <li>Model bağlamı 4096 jeton: çok uzun istemde o model cevap veremedi sayılır (taze_tur5’te 60 komutun 1’i).</li>
+      <li>Anlamlandırılamayacak komutların 7’sinden 3’ü reddedilemedi.</li>
+    </ul>
+  </div>
+</section>
+
+<div class="mutlak ekran" style="left:100px"><img src="varliklar/ekran_soru.png" alt=""><p>Emin olmadığı parçayı soruyor: Tutar mı, Adet mi?</p></div>
+<div class="mutlak ekran" style="left:803px"><img src="varliklar/ekran_degistir.png" alt=""><p>Yanlış anladıysa parça tek tıkla değiştirilir.</p></div>
+<div class="mutlak ekran" style="left:1506px"><img src="varliklar/ekran_karar_izi.png" alt=""><p>Karar izi: adayların parça parça oyları ve plan.</p></div>
+
+<div class="mutlak alt-satir">Python, pandas, Streamlit, Plotly, llama.cpp. Gemma-4-E4B (Q4_K_M) ve iki LoRA adaptörü (Hu vd., ICLR 2022). Yaklaşık 33.500 satır kod, 1769 otomatik test.</div>
+
+<script>
+// Taşma denetimi: sonuç <body data-denetim="..."> içine yazılır (uret.py okur).
+document.fonts.ready.then(() => {
+  const sorun = [];
+  const ekranUst = 2609 - 40;                       // ekran görüntülerinin üstü, 40 px pay
+  for (const id of ["s1", "s2", "s3"]) {
+    const s = document.getElementById(id);
+    let alt = 0;
+    for (const e of s.querySelectorAll("*")) alt = Math.max(alt, e.getBoundingClientRect().bottom);
+    if (alt > ekranUst) sorun.push(`${id} alt kenarı ${Math.round(alt)} > ${ekranUst}`);
+    sorun.push(`bilgi: ${id} alt ${Math.round(alt)}`);
+  }
+  for (const e of document.querySelectorAll("body *")) {
+    const r = e.getBoundingClientRect();
+    if (r.width && (r.right > 2245 - 90 || r.bottom > 3179 - 40) && !e.closest(".ktu") && !e.matches("svg *"))
+      sorun.push(`kenar boşluğu: <${e.tagName.toLowerCase()} class="${e.className}"> sağ ${Math.round(r.right)} alt ${Math.round(r.bottom)}`);
+    if (e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).overflow !== "visible")
+      sorun.push(`yatay taşma: <${e.tagName.toLowerCase()} class="${e.className}">`);
+  }
+  const font = document.fonts.check('32px "Figtree"');
+  sorun.push(`bilgi: Figtree yüklü ${font}`);
+  document.body.dataset.denetim = sorun.join(" | ");
+});
+</script>
+</body>
+</html>
