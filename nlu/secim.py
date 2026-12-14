@@ -29,6 +29,7 @@ from __future__ import annotations
 
 import copy
 import json
+import logging
 import math
 import time
 import urllib.error
@@ -40,6 +41,8 @@ import pandas as pd
 
 from nlu.schema import AnalizPlani, Filtre, Islem, Siralama
 from ortak.metin import ascii_katla, tr_kucuk_harf
+
+log = logging.getLogger(__name__)
 
 RP = "ret/plan"
 PARCALAR = {"işlem": ("islem", "pay", "siralama"), "ölçü": ("olcu", "olcu2", "ek_olculer"),
@@ -229,7 +232,7 @@ class Yurutucu:
 class Aday:
     ad: str                          # kural | L250 | Y | T kurallı
     plan: AnalizPlani | None         # None: ret
-    bozuk: bool = False              # okunamayan cevap (şemaya aykırı, kesik): aday sayılmaz
+    bozuk: bool = False              # okunamayan cevap (şemaya aykırı, kesik, bağlam taşması): aday sayılmaz
     neden: str = ""                  # modelin ret nedeni
     ham: str = ""
 
@@ -484,8 +487,9 @@ class ModelIstemcisi:
             return False
 
     def sor(self, mesajlar: list[dict], sema: dict, model: str) -> tuple[str, str]:
-        """(ham cevap, finish_reason). Sunucuya ulaşılamazsa SunucuKapali."""
-        from nlu.yerel_model import plan_istek_govdesi
+        """(ham cevap, finish_reason). Sunucuya ulaşılamazsa SunucuKapali. Bağlam taşmasında (dondurma-5b:
+        yalnız HTTP 400 + exceed_context_size_error) ("", BAGLAM_TASMASI): o aday cevap veremedi, komut sürer."""
+        from nlu.yerel_model import BAGLAM_TASMASI, baglam_tasmasi_mi, plan_istek_govdesi
         g = {**plan_istek_govdesi(mesajlar, sema),
              "lora": [{"id": 0, "scale": OLCEK[model][0]}, {"id": 1, "scale": OLCEK[model][1]}]}
         istek = urllib.request.Request(f"{self.adres}/v1/chat/completions", json.dumps(g).encode("utf-8"),
@@ -494,13 +498,18 @@ class ModelIstemcisi:
             with urllib.request.urlopen(istek, timeout=self.zaman_asimi) as y:
                 c = json.loads(y.read().decode("utf-8"))
         except (urllib.error.URLError, OSError, ValueError) as e:
+            if baglam_tasmasi_mi(e):
+                log.warning("%s: istem modelin bağlamını aştı; bu aday cevap veremedi sayıldı", model)
+                return "", BAGLAM_TASMASI
             raise SunucuKapali(f"{type(e).__name__}: {e}") from e
         return c["choices"][0]["message"].get("content") or "", c["choices"][0].get("finish_reason") or ""
 
 
 def model_adayi(planlayici, komut: str, ad: str, ham: str, bitis: str) -> Aday:
     """Ham model cevabı -> aday (ölçümdeki yol: cevap_coz, biçim düzeltici, planlayıcının geçerlilik denetimi)."""
-    from nlu.yerel_model import anilma_sirasi, bicim_duzelt, cevap_coz
+    from nlu.yerel_model import BAGLAM_TASMASI, anilma_sirasi, bicim_duzelt, cevap_coz
+    if bitis == BAGLAM_TASMASI:                  # dondurma-5b: istem bağlamı aştı, aday cevap veremedi
+        return Aday(ad, None, True, "", ham)
     plan, hata, ret, _ = cevap_coz(ham)
     if plan is None and not ret and bitis == "length":
         hata = "kesildi"

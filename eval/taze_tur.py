@@ -202,10 +202,12 @@ class Olcum:
 
 def hata_turu(hata: str) -> str:
     """Yalnız model cevabının hata türü: "" (plan var) | ret | sema (plan kurulamadı: şemaya aykırı alan ya da
-    geçersiz JSON; ön kayıttaki "şemaya aykırı cevap") | kesik (CEVAP_JETON'da kesildi) | sunucu (bağlantı, zaman
-    aşımı)."""
+    geçersiz JSON; ön kayıttaki "şemaya aykırı cevap") | kesik (CEVAP_JETON'da kesildi) | tasma (istem bağlamı
+    aştı, dondurma-5b; aday sayılmaz, ölçüm sürer) | sunucu (bağlantı, zaman aşımı, başka HTTP hataları)."""
     if not hata:
         return ""
+    if hata.startswith("bağlam taşması"):
+        return "tasma"
     if hata.startswith("ret:"):
         return "ret"
     if hata.startswith("plan kurulamadı"):

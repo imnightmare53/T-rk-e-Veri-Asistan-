@@ -42,6 +42,25 @@ CEVAP_JETON = 400          # bir plan ~60-120 jeton; sınır yalnız kaçak üre
 BAGLAM_ESIGI = 0.85        # istem + cevap bağlamın bu oranını geçerse uyarı (sütun sayısı artınca istem büyür)
 log = logging.getLogger(__name__)
 
+# Bağlam taşması (dondurma-5b, 2026-12-14): istem bağlamdan uzun olduğu için llama-server isteği reddetti. Bu
+# durumda o aday "cevap veremedi" sayılır (bozuk aday), diğer adaylarla devam edilir. Ürün (nlu.secim) ve ölçüm
+# (eval.egitim.canli_prova) bunu finish_reason yerine BAGLAM_TASMASI ile taşır; kayıttan yeniden çözüm de aynı yol.
+BAGLAM_TASMASI = "baglam_tasmasi"
+TASMA_HATA_TURU = "exceed_context_size_error"      # llama.cpp build 13043'ün HTTP 400 gövdesindeki error.type
+
+
+def baglam_tasmasi_mi(hata: BaseException) -> bool:
+    """llama-server isteği bağlam taşması yüzünden mi reddetti? YALNIZ HTTP 400 ve gövdedeki error.type tam olarak
+    TASMA_HATA_TURU ise True; başka her hata (başka 400, 5xx, zaman aşımı, bağlantı, okunamayan gövde) False."""
+    if not isinstance(hata, urllib.error.HTTPError) or hata.code != 400:
+        return False
+    try:
+        govde = json.loads(hata.read().decode("utf-8"))
+    except (OSError, ValueError, AttributeError):
+        return False
+    h = govde.get("error") if isinstance(govde, dict) else None
+    return isinstance(h, dict) and h.get("type") == TASMA_HATA_TURU
+
 METIN_OPLARI = ["==", "!=", "in", "not in", "dolu"]
 SAYI_OPLARI = ["==", "!=", ">", ">=", "<", "<=", "arasi", "in", "not in", "dolu"]
 TARIH_OPLARI = ["yil==", "ay==", "ay_in", "yil_in", "arasi", "son_n_gun", "son_n_ay", "dolu"]

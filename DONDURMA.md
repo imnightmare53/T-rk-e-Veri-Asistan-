@@ -1725,6 +1725,82 @@ girip girmeyeceğine yalnız taze_tur5 karar verir ("Bilge'nin ürüne girme kur
 | `2026-12-13_bilge_kural_denemesi.md` (K2, 22:45; commit `d808307`) | `a60959bfb3d65302eae4649e933bb385ca58d996f0d17128106093f576da236a` |
 | `2026-12-13_2333_taze5_gelistirme_denemesi.md` (geliştirme denemesi, 23:33; commit `2f45a47`) | `1475cd9fa9ff7d639269ca35966240f4559a46de3c1f12d8d4d43e607e357fd8` |
 
+## Dondurma-5b: bağlam taşması (2026-12-14; taze_tur5 deneme 1'den sonra, deneme 2'den önce; hiçbir sonuç görülmeden)
+
+**Deneme 1'de hiçbir sonuç görülmedi.** Mühür açılmadı, puanlayıcı hiç çağrılmadı. Rapor
+(`~/taze_testler/sonuclar/taze_tur5_olcum_deneme1.md`) yalnız GEÇERSİZ satırını ve "Hiçbir sonuç hesaplanmadı."
+cümlesini içerir. Cevaplar yalnız bellekteydi; diske yazılmadı, süreçle birlikte kayboldu. Hiçbir komut metni, model
+cevabı, doğruluk ya da kısmi sayı ekrana, günlüğe ya da dosyaya yazılmadı. **taze_tur5'ten öğrenilen tek bilgi
+içeriksiz bir jeton sayısıdır:** bir komutun T istemi 4463 jeton, bağlam 4096. Bu, istemin uzunluğudur (tablonun
+sütunları ve değerleri, komutun uzunluğu); modelin cevabı ya da doğruluğu hakkında bilgi vermez.
+
+**Ne oldu.** Deneme 1 (2026-12-14 09:56:44–10:03:49; kayıt commit `2586623`) K satırında GEÇERSİZ: "Gemma
+sunucusu: 25. komut, T: sunucu: HTTPError (satır K, komut 24)" (25. komut sorulurken durdu; 24 son kaydedilen komut).
+Gemma sunucusunun günlüğü (kullanıcı okudu): "request (4463 tokens) exceeds the available context size (4096
+tokens)", HTTP 400. Sunucu çökmedi; günlükteki "failed to restore kv cache" satırları önbellekten yükleme hatasıdır,
+sunucu sonra normal sürdü. İstem uzunluğu yalnız tabloya ve komuta bağlıdır: değişiklik olmasaydı deneme 2 de aynı
+komutta aynı hatayla düşerdi.
+
+**Bağlam 4096'da kalır** (dondurulmuş ayar; "Yerel dil modeli" tablosu: 16 GB bellekte 8192 ile arka plan işleri
+bellek yetersizliğinden kapatılmıştı). İstemler, adaptörler, sunucu komutu, P5, eşikler, karar kuralı, sanal kullanıcı,
+mühür ve deneme sınırı da değişmez.
+
+**Ürün bu durumda ne yapıyordu (dondurma-5).** `nlu/secim.py`'deki `ModelIstemcisi.sor` HTTP 400 dahil her hatayı
+`SunucuKapali`'ye çeviriyordu. Tek bir adayın taşması bütün komutu durduruyor, cevap veren adaylar (kural, L250, Y)
+da kullanılmıyordu; arayüz sunucu açıkken "Model sunucusu kapalı" diyordu. Bu teknik bir hatadır: yanlış ileti ve
+kullanılabilir adayların atılması. Ölçüm (`canli_adaylar`, `sunucu_hatasinda_dur=True`) aynı yolu izleyip
+GEÇERSİZ oluyordu.
+
+**Geçmiş ölçümlerde taşma: 0.** taze_tur4 (99 komut, 2026-12-11 19:14–19:38, tek seferde) ve kilitli küme
+("`--devam` gerekmedi") her sunucu hatasında duran yolla (`sunucu_hatasinda_dur=True`) ölçüldü ve durmadan bitti;
+taşma olsaydı dururlardı. Önceki sayılar bu değişiklikten etkilenmez. "Bağlam" satırındaki "en uzun istem 2709"
+o tablolar için doğruydu.
+
+**Karar (kullanıcı, 2026-12-14): ürün de ölçüm de değişir, kural aynı.**
+
+1. **Tanım:** YALNIZ HTTP 400 ve cevap gövdesinde `error.type` tam olarak `exceed_context_size_error`
+   (`nlu.yerel_model.baglam_tasmasi_mi`). Bu tür llama.cpp build 13043'ün `llama-server-impl.dll` dosyasında var ve
+   canlı doğrulandı (aşağıda).
+2. **Sonuç:** o aday cevap veremedi sayılır, yani bozuk aday (şemaya aykırı ve kesik cevapla aynı): aday sayılmaz,
+   karar kalan adaylarla verilir, komut ve ölçüm sürer; anlamamalı komutta ret sayılmaz. İstemci `finish_reason`
+   yerine `BAGLAM_TASMASI` verir; ürün (`nlu.secim.model_adayi`), ölçüm (`eval.egitim.canli_prova.cevabi_coz`) ve
+   kayıttan yeniden çözüm aynı yoldan geçer. Ölçümde hata türü `tasma` (`eval.taze_tur.hata_turu`). T'nin sorulup
+   sorulmayacağı kuralı (`t_beklenmez`) bozuk adayı üründe de ölçümde de zaten dışarıda bırakıyordu; değişmedi.
+3. **Başka her hata eskisi gibi:** üründe `SunucuKapali`; ölçümde GEÇERSİZ (başka 400, gövdesi okunamayan ya da
+   türü olmayan 400, 5xx, zaman aşımı, bağlantı). Gemma ısınmasında ve sütun anlamlandırmada taşma da GEÇERSİZ.
+4. **İki satıra (K, K+Bilge) aynı kural.**
+5. **Rapor:** satır ve model başına taşma sayısı, içeriksiz tek satırla, GEÇERSİZ raporunda da. Örnek: "bağlam
+   taşması (…; bitirilen komutlarda): K: T 1; K+Bilge: T 1". Komut metni, komut numarası ya da sonuç yok; ekrana
+   yazılmaz. Sayım komut bitince yapılır: GEÇERSİZ bir denemede yarıda kalan komutun taşması sayılmaz (satırda
+   "bitirilen komutlarda" yazar); geçerli ölçümde bütün komutlar bittiği için sayı tamdır.
+
+**Değişen dosyalar** (bu bölümle aynı commit; etiket `dondurma-5b`): `nlu/yerel_model.py` (tanım),
+`nlu/secim.py` (ürün), `eval/egitim/canli_prova.py`, `eval/taze_tur.py`, `eval/taze5_olcum.py` (sayım, rapor,
+ısınma), `tests/test_baglam_tasmasi.py` (yeni), `tests/test_taze5_olcum.py`. Sistem grubunun 47 dosyası (veri,
+sözlükler, modeller, adaptörler) değişmedi; `eval/dondurma.json`'da yalnız etiket `dondurma-5b` oldu.
+
+**Doğrulama (2026-12-14; taze veri kullanılmadı):**
+
+- **Testler:** bütün takım 1739 geçti, 1 atlandı, 1 beklenen başarısızlık (xfail; ikisi de önceden vardı). Yeni testler sahte bir llama-server ile (gerçek HTTP): tanıma (9 durum); ürün istemcisi;
+  `Secici` (taşan L250, Y ya da T bozuk, diğerleri kullanılır, karar verilir); başka hatalar eskisi gibi; ölçümde
+  `sor` ve `canli_adaylar`; ürün ve ölçüm aynı adayları verir (3 geliştirme komutu × 3 taşan model); taze5 uçtan
+  uca (taşma sürer ve rapora yazılır; ısınmada taşma GEÇERSİZ; satırda başka hata GEÇERSİZ, rapor taşma satırını
+  içerir, sonuç içermez).
+- **K kural referansı** (`python -m eval.k_kural_referansi`): 116/116 aynı, 0 farklı.
+- **Canlı** (gerçek Gemma sunucusu; geliştirme tablosu `satis.csv`; komut uydurma dolguyla uzatıldı):
+  - Ham gövde: `{"error":{"code":400,"message":"request (4537 tokens) exceeds the available context size (4096
+    tokens), try increasing it","type":"exceed_context_size_error","n_prompt_tokens":4537,"n_ctx":4096}}`.
+  - Ürünün gerçek yolu (`Secici.anla` → `Secici.adaylar` → `ModelIstemcisi.sor`), yalnız T'nin uzun istemi taşınca:
+    L250 ve Y cevap verdi (plan), T bozuk aday oldu, karar "plan". `SunucuKapali` yok, yani arayüz "sunucu kapalı"
+    demez (bozuk adayı "okunamadı" diye gösterir).
+  - Üç modelin istemi de taşınca: üçü de bozuk aday, karar kuralın cevabıyla verildi; `SunucuKapali` yok.
+  - Sunucu kapalı bir adreste: `SunucuKapali`, eskisi gibi.
+
+**Deneme hakkı.** Deneme 1 kullanıldı (GEÇERSİZ, altyapı; sayı görülmedi). Deneme 2 bu sürümle (`dondurma-5b`)
+yapılır; üst sınır yine 3. Ölçüm günü prosedürü aynen geçerli; 1. adımdaki "dondurma-5 etiketi" bundan sonra
+"dondurma-5b etiketi" diye okunur. `dondurma-5` etiketi yerinde kalır: deneme 1'in sistemi odur. Deneme 1'in sütun
+anlamlandırma dosyaları kayıtlı (aşağıda); betik deneme 2'de bunların aynı kaldığını denetler.
+
 ### taze_tur5 deneme kayıtları (ölçüm betiği yazar)
 - Deneme 1: başladı 2026-12-14T09:56:44
 - Deneme 1: bitti 2026-12-14T10:03:49, GEÇERSİZ: OlcumGecersiz: Gemma sunucusu: 25. komut, T: sunucu: HTTPError (satır K, komut 24)

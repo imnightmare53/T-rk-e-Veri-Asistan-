@@ -425,3 +425,77 @@ def test_gelistirme_main_rapor_results_commit_yok(duzen, monkeypatch, tmp_path):
     r = raporlar[0].read_text(encoding="utf-8")
     assert r.startswith(t5.GELISTIRME_BASLIK) and "hiçbir eşik ya da ayar değişmez" in r and "2026-12-06" in r
     assert "Konsol Hızlı Düzenleme (bilgi, kapı değil): ölçüm boyunca kapalı (sahte)" in r
+
+
+# --- bağlam taşması (dondurma-5b, 2026-12-14) ----------------------------------------------------
+def _sor_tasmali(tasan: str, isinmadan_sonra: bool = True, baska_hata_satirda: str | None = None):
+    """Sahte Gemma: ısınmanın 9 isteğinden sonra (ya da ısınmada) `tasan` model bağlam taşması verir; isteğe göre
+    K+Bilge satırında başka bir sunucu hatası."""
+    from eval.egitim import canli_prova
+    from nlu.yerel_model import BAGLAM_TASMASI
+    sayac = {"n": 0}
+
+    def sor(mesajlar, sema, model):
+        sayac["n"] += 1
+        satirda = sayac["n"] > 9
+        if baska_hata_satirda and model == baska_hata_satirda and sayac["n"] > 9 + 12:
+            return canli_prova.Cevap(None, "sunucu: HTTPError", ""), "", 0.0, ""
+        if model == tasan and satirda == isinmadan_sonra:
+            return canli_prova.cevabi_coz("", BAGLAM_TASMASI), "", 0.0, BAGLAM_TASMASI
+        return canli_prova.Cevap(None, "ret: sahte", "sahte"), "{}", 0.0, "stop"
+    return sor
+
+
+def test_tasma_satirlarda_surer_ve_rapora_yazilir(duzen, tmp_path, monkeypatch):
+    from eval.egitim import canli_prova
+    o, _, _ = duzen()
+    monkeypatch.setattr(canli_prova, "sor", _sor_tasmali("L250"))
+    raporlar, ilerleme = [], io.StringIO()
+    sonuc = olc({t5.SATIR_K: o.k_satiri, t5.SATIR_KB: o.kb_satiri}, 4, o.puanla, raporlar.append, _defter(tmp_path),
+                o.bicimle, ilerleme)
+    assert sonuc is not None
+    assert o.tasma == {t5.SATIR_K: {"L250": 4}, t5.SATIR_KB: {"L250": 4}}
+    assert ("bağlam taşması (istem bağlamı aştı; o aday cevap veremedi sayıldı, ölçüm sürdü; dondurma-5b; "
+            "bitirilen komutlarda): K: L250 4; K+Bilge: L250 4") in raporlar[0]
+    assert all(c["adaylar"]["L250"].bozuk for s in o.cevaplar.values() for c in s)
+    assert "taşma" not in ilerleme.getvalue()                    # ekrana yalnız ilerleme
+
+
+def test_tasma_yoksa_rapor_satiri_sifir(duzen, tmp_path):
+    o, _, _ = duzen()
+    raporlar = []
+    olc({t5.SATIR_K: o.k_satiri, t5.SATIR_KB: o.kb_satiri}, 4, o.puanla, raporlar.append, _defter(tmp_path),
+        o.bicimle, io.StringIO())
+    assert "bitirilen komutlarda): K: 0; K+Bilge: 0" in raporlar[0]
+
+
+def test_isinmada_tasma_gecersiz(duzen, tmp_path, monkeypatch):
+    from eval.egitim import canli_prova
+    o, _, _ = duzen()
+    monkeypatch.setattr(canli_prova, "sor", _sor_tasmali("T", isinmadan_sonra=False))
+    raporlar = []
+    sonuc = olc({t5.SATIR_K: o.k_satiri, t5.SATIR_KB: o.kb_satiri}, 4, lambda c: 1, raporlar.append,
+                _defter(tmp_path), str, io.StringIO())
+    assert sonuc is None and "GEÇERSİZ" in raporlar[0] and "Gemma ısınması" in raporlar[0]
+
+
+def test_satirda_baska_hata_gecersiz_rapor_tasma_sayili(duzen, monkeypatch, tmp_path):
+    """main (--gelistirme yolu): K'da taşma sürer, K+Bilge'de başka sunucu hatası GEÇERSİZ; GEÇERSİZ raporunda
+    taşma satırı var, sonuç yok."""
+    import eval.olcum_kaydi as kayit
+    from eval.egitim import canli_prova
+    o, _, _ = duzen()
+    o.b.update(gelistirme=True, bugun=t5.GELISTIRME_BUGUN, no=0)
+    o.bugun = t5.GELISTIRME_BUGUN
+    monkeypatch.setattr(canli_prova, "sor", _sor_tasmali("L250", baska_hata_satirda="Y"))
+    monkeypatch.setattr(t5, "baslangic_kontrolleri", lambda defter, gelistirme=False: ([], [], dict(o.b)))
+    monkeypatch.setattr(t5, "Taze5Olcum", lambda baglam, isi: o)
+    monkeypatch.setattr(kayit, "IsiKaydedici", lambda: SimpleNamespace(baslat=lambda: o.isi))
+    monkeypatch.setattr(kayit, "HizliDuzenleme", lambda: SimpleNamespace(kapat=lambda: "konsol", geri_al=lambda: None))
+    monkeypatch.setattr(t5, "KOK", tmp_path)
+    assert t5.main(["--gelistirme"]) == 1
+    r = next((tmp_path / "eval" / "results").glob("*_taze5_gelistirme_denemesi.md")).read_text(encoding="utf-8")
+    assert "GEÇERSİZ" in r and "Gemma sunucusu" in r and "Hiçbir sonuç hesaplanmadı." in r
+    # K+Bilge'nin 1. komutunda L250 taştı, sonra Y başka hata verdi: komut bitmedi, sayılmaz
+    assert r.rstrip().endswith("bitirilen komutlarda): K: L250 4; K+Bilge: 0")
+    assert "## Ana ölçüt" not in r

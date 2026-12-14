@@ -29,7 +29,8 @@ from eval.run_experiments import ornekleri_oku
 from eval.sanal_kullanici import DEGERLENDIRICI
 from eval.taze_klasoru import SONUC_KLASORU, cikti_denetle, komut_yolu
 from eval.taze_tur import Olcum, _sonuc, hata_turu, model_plani
-from nlu.yerel_model import CEVAP_JETON, cevap_coz, cevap_semasi, kisa_girdi, plan_istek_govdesi, zengin_girdi
+from nlu.yerel_model import (BAGLAM_TASMASI, CEVAP_JETON, baglam_tasmasi_mi, cevap_coz, cevap_semasi, kisa_girdi,
+                             plan_istek_govdesi, zengin_girdi)
 
 
 class Cevap:
@@ -39,12 +40,18 @@ class Cevap:
         self.plan, self.hata, self.ret = plan, hata, ret
 
 
+TASMA_HATASI = "bağlam taşması: istem modelin bağlamını aştı (aday sayılmaz)"   # eval.taze_tur.hata_turu: "tasma"
+
+
 class SunucuHatasi(RuntimeError):
     """Sunucuya ulaşılamadı: ölçüm durur (kayıttaki cevaplarla --devam edilebilir)."""
 
 
 def cevabi_coz(ham: str, bitis: str) -> Cevap:
-    """Ham cevap -> Cevap (canlı ve kayıttan sürdürmede aynı yol)."""
+    """Ham cevap -> Cevap (canlı ve kayıttan sürdürmede aynı yol). bitis BAGLAM_TASMASI: istem bağlamı aştı
+    (dondurma-5b), aday cevap veremedi (bozuk; ürünün nlu.secim.model_adayi ile aynı)."""
+    if bitis == BAGLAM_TASMASI:
+        return Cevap(None, TASMA_HATASI, "")
     plan, hata, ret, _ = cevap_coz(ham)
     if plan is None and not ret and bitis == "length":
         hata = f"cevap {CEVAP_JETON} jetonda kesildi ({hata})"
@@ -63,6 +70,8 @@ def sor(mesajlar: list[dict], sema: dict, model: str) -> tuple[Cevap, str, float
         with urllib.request.urlopen(istek, timeout=300) as y:
             c = json.loads(y.read().decode("utf-8"))
     except (urllib.error.URLError, OSError, ValueError) as e:
+        if baglam_tasmasi_mi(e):                 # dondurma-5b: yalnız HTTP 400 + exceed_context_size_error
+            return cevabi_coz("", BAGLAM_TASMASI), "", time.perf_counter() - bas, BAGLAM_TASMASI
         return Cevap(None, f"sunucu: {type(e).__name__}", ""), "", time.perf_counter() - bas, ""
     sure = time.perf_counter() - bas
     ham = c["choices"][0]["message"].get("content") or ""
@@ -74,7 +83,8 @@ def canli_adaylar(orn, bugun: date, kayit_dosyasi, onceki: dict[int, dict] | Non
                   sunucu_hatasinda_dur: bool = False, calistirici=None, her_komut=None, ilerleme: bool = True):
     """Komut başına ({aday: Aday}, süre). onceki: sıra -> kayıt satırı (kaldığı yerden sürdürme): o komutların
     ham cevapları yeniden çözülür, sunucuya sorulmaz, kayda yeniden yazılmaz. sunucu_hatasinda_dur: sunucu
-    hatası aday "okunamadı" sayılmaz, SunucuHatasi atılır.
+    hatası aday "okunamadı" sayılmaz, SunucuHatasi atılır. Bağlam taşması (dondurma-5b) sunucu hatası değildir:
+    o aday bozuk sayılır, komut sürer (üründeki gibi).
 
     taze_tur5 (2026-12-13; davranış yukarıdakiyle aynı, yalnız eklendi): kayit_dosyasi None ise diske hiçbir şey
     yazılmaz (mühür: cevaplar yalnız bellekte); calistirici: hazır planlayıcılar (K+Bilge satırında anlam modeli

@@ -28,6 +28,10 @@ Akış (kullanıcı kararları K1–K8, 2026-12-13):
       katmanında Bilge: nlu/bilge_anlam.py); E3-son (bilgi); bitiş denetimi; E4-boyunca; E4-son.
   Mühür iki satır bitince açılır: puanlama, rapor (~/taze_testler/sonuclar/taze_tur5_olcum_deneme<N>.md), sonra ham
     cevaplar (taze_tur5_cevaplar_deneme<N>.jsonl). Hata olursa rapora yalnız GEÇERSİZ ve neden.
+  Bağlam taşması (dondurma-5b, 2026-12-14): bir adayın plan isteği YALNIZ HTTP 400 + exceed_context_size_error ile
+    dönerse o aday cevap veremedi (bozuk) sayılır, komut ve ölçüm sürer (ürünle aynı: nlu.secim). Diğer bütün
+    Gemma hataları (ısınma ve anlamlandırmadaki taşma dahil) yine GEÇERSİZ. Satır ve model başına taşma sayısı
+    rapora (GEÇERSİZ raporu dahil) içeriksiz yazılır; ekrana yazılmaz.
   Her denemenin sonunda betik deneme kaydını kendisi commit eder (K8): yalnız DONDURMA.md'nin deneme bölümü
     (başladı/bitti satırları + anlamlandırma dosyalarının adları ve SHA-256'ları) ve .gitignore (bu dosyaların
     adları). Anlamlandırma dosyalarının İÇERİĞİ commitlenmez (dondurma-3 ön kaydı: taze turların anlamlandırma
@@ -553,22 +557,42 @@ class Taze5Olcum:
         self.istemci = None
         self.adres: str | None = None                  # Bilge adresi; None: varsayılan (testler sahte sunucu verir)
         self.cevaplar: dict[str, list[dict]] | None = None
+        self.tasma: dict[str, dict[str, int]] = {}     # dondurma-5b: satır -> model -> bağlam taşması sayısı
+
+    def tasma_satiri(self) -> str:
+        """Rapora (ekrana değil) içeriksiz satır: satır ve model başına bağlam taşması sayısı (dondurma-5b). Sayım
+        komut bitince yapılır: GEÇERSİZ denemede yarıda kalan komutun taşması sayılmaz (satırda yazılı)."""
+        parcalar = []
+        for s_ad in (SATIR_K, SATIR_KB):
+            if s_ad not in self.tasma:
+                parcalar.append(f"{s_ad}: başlamadı")
+                continue
+            say = {m: n for m, n in self.tasma[s_ad].items() if n}
+            parcalar.append(f"{s_ad}: " + (", ".join(f"{m} {n}" for m, n in say.items()) if say else "0"))
+        return ("bağlam taşması (istem bağlamı aştı; o aday cevap veremedi sayıldı, ölçüm sürdü; dondurma-5b; "
+                "bitirilen komutlarda): " + "; ".join(parcalar))
 
     def _yaz(self, s: str) -> None:
         _hata_yaz(s)
         self.satirlar.append(s)
 
-    def _kaydedici(self, kaydet):
+    def _kaydedici(self, kaydet, satir: str):
+        from nlu.yerel_model import BAGLAM_TASMASI
+        say = self.tasma.setdefault(satir, {})
+
         def f(sira0, sonuc, hamlar, bitisler):
+            for m, b in bitisler.items():
+                if b == BAGLAM_TASMASI:
+                    say[m] = say.get(m, 0) + 1
             ad, sure = sonuc
             kaydet(sira0 + 1, {"adaylar": ad, "sure": sure, "hamlar": hamlar, "bitis": bitisler})
         return f
 
-    def _canli(self, kaydet, calistirici=None) -> None:
+    def _canli(self, kaydet, satir: str, calistirici=None) -> None:
         from eval.egitim.canli_prova import SunucuHatasi, canli_adaylar
         try:
             canli_adaylar(self.orn, self.bugun, None, sunucu_hatasinda_dur=True, calistirici=calistirici,
-                          her_komut=self._kaydedici(kaydet), ilerleme=False)
+                          her_komut=self._kaydedici(kaydet, satir), ilerleme=False)
         except SunucuHatasi as e:
             raise OlcumGecersiz(f"Gemma sunucusu: {e}") from None
 
@@ -591,7 +615,7 @@ class Taze5Olcum:
             pl = c.planlayici(o.veri)
             for m, mes in (("L250", kisa_girdi), ("Y", kisa_girdi), ("T", zengin_girdi)):
                 cv, _, _, _ = sor(mes(pl, o.komut, o.veri), cevap_semasi(pl), m)
-                if hata_turu(cv.hata) == "sunucu":
+                if hata_turu(cv.hata) in ("sunucu", "tasma"):     # ısınmada taşma da GEÇERSİZ (dondurma-5b)
                     raise OlcumGecersiz(f"Gemma ısınması: sunucu hatası ({cv.hata})")
         self._yaz(f"Gemma ısınması: {len(orn)} geliştirme komutu × 3 model, {time.perf_counter() - t0:.1f} sn "
                   "(sayılmaz)")
@@ -605,7 +629,7 @@ class Taze5Olcum:
         self.isi.isaret("Gemma ısınması")
         self.gemma_isinma()
         self.isi.isaret("K satırı")
-        self._canli(kaydet)
+        self._canli(kaydet, SATIR_K)
 
     # --- K+Bilge -----------------------------------------------------------
     def _kapi(self, k: dict) -> None:
@@ -655,7 +679,7 @@ class Taze5Olcum:
                   f"sn; tablo başına " + ", ".join(f"{Path(t).name} {v:.2f} sn" for t, v in sureler.items()))
 
         self.isi.isaret("K+Bilge satırı")
-        self._canli(kaydet, calistirici=c)
+        self._canli(kaydet, SATIR_KB, calistirici=c)
 
         self.isi.isaret("son kontroller")
         self._yaz(kayit.isinma_bilgisi(isinma(ist, ayar[ISINMA:ISINMA + OLCULEN], "isinma_son", 0), "E3-son",
@@ -677,7 +701,8 @@ class Taze5Olcum:
         return {"ozet": ozet, "karar": karar_kurali(ozet[SATIR_K], ozet[SATIR_KB])}
 
     def bicimle(self, sonuc: dict) -> str:
-        bilgi = {"no": self.b["no"], "kod": self.b["kod"], "satirlar": self.satirlar + self.isi.ozet_satirlari(),
+        bilgi = {"no": self.b["no"], "kod": self.b["kod"],
+                 "satirlar": self.satirlar + [self.tasma_satiri()] + self.isi.ozet_satirlari(),
                  "bugun": self.bugun, "gelistirme": self.b.get("gelistirme", False)}
         return rapor_metni(self.orn, sonuc["ozet"], sonuc["karar"], self.b["tablolar"], bilgi)
 
@@ -715,6 +740,8 @@ def main(argv: list[str] | None = None) -> int:
     r_yol.parent.mkdir(parents=True, exist_ok=True)
 
     def rapor_yaz(m: str) -> None:
+        if m.startswith("# taze_tur5 ölçümü: GEÇERSİZ"):     # dondurma-5b: taşma sayıları GEÇERSİZ raporda da
+            m = m.rstrip("\n") + f"\n\n{o.tasma_satiri()}\n"
         if gel:
             m = m.replace("# taze_tur5 ölçümü: GEÇERSİZ (deneme 0)", GELISTIRME_BASLIK + ": GEÇERSİZ", 1)
         r_yol.write_text(m, encoding="utf-8")
