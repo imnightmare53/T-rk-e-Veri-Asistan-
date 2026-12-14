@@ -215,8 +215,11 @@ li::before { content: "•"; position: absolute; left: 6px; }
     <div class="kutu" style="left:61px;top:811px;width:518px;height:98px"><b>Doğrula ve hesapla</b><span>Plan denetlenir, pandas ile hesaplanır.</span></div>
     <div class="kutu son" style="left:61px;top:958px;width:518px;height:98px"><b>Grafik ve “Anladığım” cümlesi</b><span>Her parça tek tıkla değiştirilebilir.</span></div>
   </div>
+  <p class="kucuk" style="margin-top:20px">Üç model de bilgisayarda çalışan aynı temel modeli kullanır: Gemma-4-E4B.
+    L250 ve Y bu modele eğitilmiş iki LoRA adaptörüdür (L250: ilk eğitim verisi, 2000 örnek, 250. adımdaki kayıt;
+    Y: yeni üretilmiş veri, 180 tabloda 3060 örnek). T adaptörsüz temel modeldir, yalnız anlaşmazlıkta çağrılır.</p>
 
-  <div style="margin-top:42px">
+  <div style="margin-top:34px">
     <h3 class="ara">Bitirme döneminde yapılanlar</h3>
     <ul>
       <li>Değerlerden sütun türü (birimli sayılar, binlik ayırıcı, yer tutucular)</li>
@@ -237,7 +240,7 @@ li::before { content: "•"; position: absolute; left: 6px; }
     bir kez ölçüldü. Geliştirmede görülen tablolar üzerine yazılmış 35 komutluk kilitli kümede: 34/35.</p>
 
   <div class="ablasyon">
-    <h3>Hangi parça ne katıyor?</h3>
+    <h3>Hangi parça ne katıyor? (önceki ölçüm)</h3>
     <div class="alt">Önceki ölçüm, 89 komut, en fazla 2 soruyla doğru oranı</div>
     <div class="ab"><span class="ad">Yalnız kurallar</span><span class="cubuk" style="width:60px"></span><span class="deger">%21,3</span></div>
     <div class="ab"><span class="ad">Yalnız L250</span><span class="cubuk" style="width:146px"></span><span class="deger">%51,7</span></div>
@@ -245,8 +248,8 @@ li::before { content: "•"; position: absolute; left: 6px; }
     <div class="ab"><span class="ad">Kurallar + L250 + Y</span><span class="cubuk" style="width:203px"></span><span class="deger">%71,9</span></div>
     <div class="ab"><span class="ad">L250 + Y</span><span class="cubuk" style="width:207px"></span><span class="deger">%73,0</span></div>
     <div class="ab tam"><span class="ad">Tam sistem (P5 + T)</span><span class="cubuk" style="width:219px"></span><span class="deger">%77,5</span></div>
-    <p class="kucuk">T: anlaşmazlıkta çağrılan temel model. Kurallar doğruluğu değil, soru sayısını değiştiriyor
-      (T’siz satırlarda soru sorulan komut 45 → 32).</p>
+    <p class="kucuk">T: anlaşmazlıkta çağrılan adaptörsüz temel model. Kurallar doğruluğu değil, soru sayısını değiştirir
+      (T’siz satırlarda soru sorulan: 45&nbsp;→&nbsp;32).</p>
   </div>
 
   <div class="sayilar">

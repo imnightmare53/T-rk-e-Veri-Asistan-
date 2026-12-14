@@ -1934,3 +1934,13 @@ ret 4/7 (hedef ≥ 9/10).
 | `taze_tur5_denemeler.jsonl` (deneme defteri) | 2269 | a3e8938465391bd12994e5949de940c0121c14ac7a1d4c7e2ee1692e1706bde9 |
 
 Ham cevaplar dosyası kopyalanırken açılmadı; bu bölümdeki sayılar yalnız özet rapordan alındı.
+
+**Sonradan eklenen: bileşen ablasyonu (2026-12-14; ölçümden sonra kayıttan hesaplandı, ön kayıtta yoktu).** K
+satırının kayıtlı aday cevaplarından, yeni model çalıştırılmadan, `eval/ablasyon.py` ile aynı kombinasyon ve
+puanlamayla (`docs/deneyler/taze_tur5_sonuc/ablasyon_taze5.py` → `ablasyon_taze5.md`). Tam sistem ölçümdeki 42/53'ü
+verdi; kayıttaki planlar ile ham cevaptan yeniden kurulum her satırda aynı. En fazla 2 soruyla doğru: yalnız kural
+28/53, yalnız L250 34/53, yalnız Y 38/53, kural + L250 + Y (T'siz) 40/53, L250 + Y 42/53, tam sistem 42/53. Bu kümede
+T'li tam sistem T'siz L250 + Y'nin önünde değil; 53 komutta 1–2 komutluk farklar gürültü içinde. Posterdeki ablasyon
+grafiği önceki ölçümün (taze_tur4, 89 komut) sayılarıyla kalır. Bu hesap için ham cevaplar dosyası betikle okundu;
+biçimi anlamak için ilk 3 kayıt (aday planları) bir kez ekrana yazdırıldı. Ölçüm bittikten sonra olduğu için
+sonuca etkisi yok.
