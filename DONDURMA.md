@@ -1888,3 +1888,49 @@ artırılmaz; Bilge "ölçülemedi" sayılır ve ürüne girmez.**
 - Deneme 3: başladı 2026-12-14T11:36:55
 - Deneme 3: bitti 2026-12-14T12:05:04, tamamlandı
 - Deneme 3: sütun anlamlandırma dosyaları (5): `5909f7aa4dba1231.json` b3289bc5365eca23d495e1823d3d2d3150e94cac26919f202bc213a678c180ec, `81f53483d5ed4fc8.json` 221b46241492aa9745e10759bbccd698ce9a2b7c4ef9c79643438333272350f7, `b014ad9fd1f4d276.json` 6ef1a275d34757a4e00e18e3a11a2737ea59f804333c94af3410c8cae1281485, `bb28743106fe2203.json` c95c9535c727d5fdcc656580e9e3e032b4f113b6bbd3e3b141fa3dcc2896eedb, `d0f83c4c5cec3423.json` 17a77aea851b6e07d1bc56fd0716317e0f73386cc6529adc05b6939a51a9c4a9
+
+## taze_tur5 sonucu (2026-12-14; deneme 3, `dondurma-5c` = df37baf; yalnız özet rapor okundu)
+
+**Deneme geçmişi (üst sınır 3 deneme; üçü de kullanıldı):**
+
+| deneme | sistem | sonuç | neden |
+|---|---|---|---|
+| 1 | `dondurma-5` | GEÇERSİZ (sayı görülmedi) | K satırı, 25. komut: T isteği bağlamı aştı (HTTP 400 `exceed_context_size_error`); ürün bunu "sunucu kapalı" sayıyordu. Düzeltme: dondurma-5b (bağlam taşmasında o aday cevap veremedi sayılır). |
+| 2 | `dondurma-5b` | GEÇERSİZ (sayı görülmedi) | K+Bilge satırı, sütun kodlama: Bilge istek kimliği 64 karakteri aştı (HTTP 400 `kimlik_gecersiz`). Düzeltme: dondurma-5c (kimlik addan bağımsız, çevrimdışı ön denetim). |
+| 3 | `dondurma-5c` | **GEÇERLİ, tamamlandı** (11:36:55–12:05:04) | İstek 141, hata 0, gönderilemeyen 0; Bilge pid ve bellek penceresi aynı; E4, E4-boyunca, E5, E6 GEÇTİ; Bilge kimliği ön kayıtla aynı; güç kısması başta ve sonda kapalı. Bağlam taşması: K'de T 1, K+Bilge'de T 1 (dondurma-5b kuralıyla sayıldı). |
+
+**Kural:** "Bilge'nin ürüne girme kuralı" (bu belgede, 2026-12-13; ölçümden önce yazıldı, değiştirilmedi).
+Sanal kullanıcı: kâhin kullanıcı (oracle, üst sınır; kodda 'bilge' (b), Bilge modeliyle ilgisi yok).
+
+**Sonuç (60 komut: 53 cevaplanmalı, 7 anlamamalı; 5 tablo):**
+
+| şart | K | K+Bilge | sonuç |
+|---|---|---|---|
+| birincil: en fazla 2 soruyla doğru | 42/53 (%79,2; %95 Wilson %66,5–%88,0) | 42/53 (%79,2) | yalnız K 0, yalnız K+Bilge 0; McNemar p = 1,0000 |
+| (a) anlamlı iyi, ya da fark yok + T daha az + süre daha kısa | — | T'nin sorulduğu komut 40/60 (K 38/60), süre daha uzun | **KALDI** |
+| (b) uyarısız yanlış K'den fazla değil | 6 | 6 | GEÇTİ |
+| (c) ortalama süre farkı ≤ 1,0 sn | 10,44 sn | 10,64 sn | GEÇTİ |
+
+**Karar: K+Bilge ürüne GİRMEZ (ölçüldü, alınmadı).** Üründe K kalır; ürün kodu Bilge'siz (arayüz anlam modeli
+kullanmıyor, `ui/oturum.py`; Bilge kodu yalnız ölçüm için depoda kalır). Atıf gerekmiyor (yalnız ürüne girerse
+gerekiyordu). Sonuç beklenenden farklı da olsa kural değiştirilmez.
+
+**Ana sistem K'nin taze_tur5 sayıları (kâhin kullanıcıyla, üst sınır):** sorusuz doğru 33, ≤1 soruyla 38, ≤2 soruyla
+42/53; soru sorulan komut 18/60 (%30,0), ortalama soru 0,42; açma isteği 5; uyarısız yanlış 6/60; "Diğer" ile doğru 3;
+anlamamalıda doğru ret 4/7; sonuç kontrolünün doğruya gereksiz uyarısı 2; T'nin sorulduğu komut 38/60 (%63,3);
+komut başına süre ortalama 10,44 sn, ortanca 9,89 sn. Hedeflerle (docs/YOL_HARITASI_BITIRME.md): ≤2 soruyla doğru
+%79,2 < %80; uyarısız yanlış %10,0 > %5; soru sorulan oran %30,0 < %35 (sağlandı); süre 10,44 > 8 sn; anlamamalıda
+ret 4/7 (hedef ≥ 9/10).
+
+**Kanıt** (`docs/deneyler/taze_tur5_sonuc/`, `.gitattributes` `* -text`; kopya ile kaynak
+`~/taze_testler/sonuclar/` SHA-256 aynı):
+
+| dosya | bayt | SHA-256 |
+|---|---|---|
+| `taze_tur5_olcum_deneme3.md` (rapor) | 8713 | e0bd48c698679f27b8651a211f96002a1c5f22ceb3e9a2c0bfdada5a898c670e |
+| `taze_tur5_cevaplar_deneme3.jsonl` (ham cevaplar, 120 satır = 60 komut × 2 satır) | 250453 | a0637ebe730ad239b3348711fd5eb7b3000a61fdc2a30d4544b8a0dc5278e715 |
+| `taze_tur5_olcum_deneme1.md` | 167 | 5134c2543441f9a8706b90ec65a77b02a47c7cce8cf4a1727e6fcb69e27aeaee |
+| `taze_tur5_olcum_deneme2.md` | 322 | 80828302c1e2a35508461d44a87c2083b9c27e1fd6c49cd910d8c8e188dc6c62 |
+| `taze_tur5_denemeler.jsonl` (deneme defteri) | 2269 | a3e8938465391bd12994e5949de940c0121c14ac7a1d4c7e2ee1692e1706bde9 |
+
+Ham cevaplar dosyası kopyalanırken açılmadı; bu bölümdeki sayılar yalnız özet rapordan alındı.
