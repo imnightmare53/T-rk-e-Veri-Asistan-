@@ -22,6 +22,7 @@ Raporun "sınırlılıklar" bölümü için de kaynaktır. Son kontrol: 2026-12-
       eşitlemeye çalışabilir: yavaşlık, çakışma, bozulma.
       → Push; projeyi OneDrive dışına taşımak ya da `models/` ve `.venv`'i eşitlemeden çıkarmak.
       Kısmen (2026-12-17): push yapıldı (main = origin/main); proje hâlâ OneDrive içinde, `.venv` ve `models/` da.
+      Baslat.bat proje OneDrive altındaysa uyarır ve `TVA_VENV` ile sanal ortamı dışarı almayı önerir.
 
 ## B. Orta önem: kalite ve doğruluk
 
@@ -54,9 +55,12 @@ Raporun "sınırlılıklar" bölümü için de kaynaktır. Son kontrol: 2026-12-
 
 ## C. Düşük önem ama sunumda can sıkabilir
 
-- [ ] **13. Model dosyası yoksa sistem sessizce zayıflar** (sunum bilgisayarı). Uyarı yalnız `--cozumle`
+- [x] **13. Model dosyası yoksa sistem sessizce zayıflar** (sunum bilgisayarı). Uyarı yalnız `--cozumle`
       modunda; model de şimdilik yalnız orada bağlı.
       → Uyarı her modda; plan oluşturucuya bağlanır; temiz bilgisayarda kurulum provası.
+      Çözüldü (2026-12-17): uygulama sunucu kapalıyken sayfanın üstünde sürekli kırmızı uyarı gösterir ve komutu
+      cevaplamaz (tests/test_baslatici.py); Baslat.bat eksik model dosyalarını indirir ya da adını ve klasörünü yazıp
+      durur. Başka bir bilgisayarda kurulum provası henüz yapılmadı.
 - [ ] **14. Dış kaynak bağımlılığı.** Model yeniden üretilirken 507 MB temel model Hugging Face'ten iner;
       kaldırılır ya da değişirse aynı model üretilemez. → `anlam_tr.npz` yedeği ve SHA özeti saklanır.
 - [ ] **15. Lisans.** KeNet README'si CC BY-SA 4.0, XML başlığı GPL-3; ikisi de türetilen eserin aynı lisansla

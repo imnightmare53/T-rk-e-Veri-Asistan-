@@ -161,6 +161,38 @@ kural sistemini kullanır, P5'e bağlı değildir.
 
 ## Kurulum ve kullanım
 
+### Hızlı başlangıç: Baslat.bat'a çift tıklayın
+
+Proje klasöründeki **`Baslat.bat`** dosyasına çift tıklayın. Uygulama tarayıcıda (http://localhost:8501) açılır.
+Kapatmak için siyah pencereyi kapatın ya da pencerede Ctrl+C'ye basın; model sunucusu da kapanır.
+
+İlk açılışta başlatıcı şunları kendisi yapar (internet gerekir; sonraki açılışlarda bu adımlar atlanır):
+
+- **Python 3.14:** bilgisayarda yoksa [uv](https://github.com/astral-sh/uv) ile kullanıcı klasörüne kurar (yönetici
+  izni gerekmez).
+- **Sanal ortam ve paketler:** `.venv` klasörünü oluşturur, `requirements.txt`'yi kurar. Bu dosya değişmedikçe
+  yeniden kurmaz.
+- **Model dosyaları:** eksikse indirir ve SHA256 özetiyle doğrular. Bunlar llama.cpp (NVIDIA kart varsa CUDA, yoksa
+  CPU derlemesi), Gemma-4-E4B temel modeli (4,6 GB, Hugging Face) ve iki LoRA adaptörüdür. İndirme yarıda kalırsa bir
+  sonraki açılışta kaldığı yerden sürer. Adresler tek dosyada durur: [kurulum/kaynaklar.json](kurulum/kaynaklar.json).
+- **Model sunucusu ve uygulama:** sunucuyu arka planda başlatır, hazır olmasını bekler, ardından uygulamayı açar.
+  Uygulama yalnız bu bilgisayardan açılabilir (127.0.0.1).
+
+Bir sorun olursa pencerede Türkçe bir mesaj ve günlük dosyasının yolu yazar. Günlükler
+`~/.turkce_veri_asistani/gunluk/` klasöründedir (30 günden eskiler silinir) ve tablo değeri içermez. Model sunucusu
+kapalıyken uygulama sayfanın üstünde kırmızı bir uyarı gösterir.
+
+**Hız:** NVIDIA kartlı bilgisayarda (RTX 4050 Laptop) bir komut 5–7 sn sürer. CPU derlemesiyle 39–46 sn sürer
+(DEMO.md 1. komut, 2026-12-17).
+
+**OneDrive:** proje OneDrive klasöründeyse başlatıcı uyarır. OneDrive `.venv` klasörünü eşitlemeye çalışır, bu da
+yavaşlık ve bozulmaya yol açabilir. En sağlamı projeyi OneDrive dışına taşımaktır. Taşınamıyorsa `TVA_VENV` ortam
+değişkeniyle sanal ortam başka bir klasöre konabilir.
+
+### Geliştiriciler için
+
+Elle kurulum ve çalıştırma (başlatıcının yaptığı adımlar):
+
 ```powershell
 python -m venv .venv
 .venv\Scripts\Activate.ps1
@@ -178,8 +210,18 @@ python -m nlu eval\datasets\satis.csv "Bölgelere göre toplam satışları gös
 pytest
 ```
 
-Model dosyaları varsayılan olarak `~/yerel_modeller` altında aranır; `TVA_LLAMA_DIZIN`, `TVA_MODEL_DIZIN` ve
-`TVA_ADAPTOR_DIZIN` ortam değişkenleriyle değiştirilebilir. Adım adım bir deneme için [DEMO.md](DEMO.md).
+Model dosyaları varsayılan olarak `~/yerel_modeller` altında aranır (`llama.cpp/`, `gguf/`, `egitim/tam/`). Kök
+klasör `TVA_YEREL_MODELLER` ile, alt klasörler `TVA_LLAMA_DIZIN`, `TVA_MODEL_DIZIN` ve `TVA_ADAPTOR_DIZIN` ile
+değiştirilebilir. Başlatıcı da aynı değişkenleri kullanır, ayrıca şunları tanır:
+
+| değişken | ne yapar |
+|---|---|
+| `TVA_VENV` | sanal ortamın yeri |
+| `TVA_STREAMLIT_PORT` | uygulamanın portu |
+| `TVA_LLAMA_TURU` | `cpu` ya da `cuda`: indirilecek llama.cpp derlemesi |
+| `TVA_SUNUCU_BEKLEME` | sunucunun hazır olması için beklenecek süre (sn) |
+
+`kurulum\baslat.ps1 -Denetle` hiçbir şey indirmeden ya da başlatmadan eksikleri listeler. Adım adım bir deneme için [DEMO.md](DEMO.md).
 
 ### Arayüzün bilgisayarda tuttuğu dosyalar
 
@@ -231,4 +273,5 @@ Bu farkı kapatmak için yerel dil modeli, LoRA eğitimi ve P5 seçimi eklendi; 
 | `docs/gorseller/` | README görselleri |
 | `eval/` | Veri kümeleri, etiketli komutlar, karşılaştırma yöntemleri, deneyler |
 | `resources/` | Eşanlam sözlüğü, ek listeleri vb. kural verileri |
+| `kurulum/` | Tek tıkla çalıştırma: `baslat.ps1` (Baslat.bat bunu çağırır) ve indirme adresleri (`kaynaklar.json`) |
 | `tests/` | pytest testleri |

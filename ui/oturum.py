@@ -7,6 +7,8 @@ yok, sütun anlamlandırması önbellekten (önce eval/anlamlandirma, geliştirm
 """
 from __future__ import annotations
 
+import html
+import time
 from collections import Counter
 from dataclasses import dataclass
 from datetime import date
@@ -35,11 +37,36 @@ def sunucu_durumu() -> str:
 
 SUNUCU_MESAJI = {
     "kapali": ("Yerel dil modeli sunucusu kapalı. Komutları anlamak için açık olması gerekiyor.",
-               f"Proje klasöründe ayrı bir PowerShell penceresi açıp şunu çalıştırın, “listening” yazısını "
-               f"görünce komutunuzu yeniden gönderin:\n\n```\n{SUNUCU_KOMUTU}\n```"),
+               "Uygulamayı kapatıp proje klasöründeki **Baslat.bat** ile yeniden açın (sunucuyu kendisi başlatır). "
+               f"Geliştiriciler: ayrı bir PowerShell penceresinde şunu çalıştırın, “listening” yazısını görünce "
+               f"komutunuzu yeniden gönderin:\n\n```\n{SUNUCU_KOMUTU}\n```"),
     "ayar": ("Model sunucusu açık ama ölçülen ayarla (iki LoRA adaptörü) başlatılmamış.",
              f"Sunucuyu kapatıp şu komutla yeniden başlatın:\n\n```\n{SUNUCU_KOMUTU}\n```"),
 }
+
+
+# Açılıştaki şerit: her etkileşimde (Streamlit yeniden çalıştırması) sunucuya sorulmasın diye kısa süre saklanır.
+# Kapalı bir porta bağlanmak Windows'ta ~2 sn sürebilir. Komut gönderilirken durum yine taze denetlenir.
+SERIT_SURESI = 10.0
+_serit_onbellegi: dict[str, object] = {"zaman": -SERIT_SURESI, "durum": None}
+
+
+def sunucu_durumu_onbellekli(simdi: float | None = None, denetle=None) -> str:
+    simdi = time.monotonic() if simdi is None else simdi
+    if _serit_onbellegi["durum"] is None or simdi - float(_serit_onbellegi["zaman"]) >= SERIT_SURESI:
+        _serit_onbellegi.update(zaman=simdi, durum=(denetle or sunucu_durumu)())
+    return str(_serit_onbellegi["durum"])
+
+
+def sunucu_serit_html(durum: str) -> str:
+    """Sunucu hazır değilse sayfanın üstünde sürekli görünen uyarı (RISKLER 13: sessizce zayıflamasın)."""
+    if durum == "hazir":
+        return ""
+    baslik = SUNUCU_MESAJI[durum][0]
+    nasil = ("Uygulamayı kapatıp proje klasöründeki Baslat.bat ile yeniden açın." if durum == "kapali" else
+             "Sunucuyu kapatıp Baslat.bat ile yeniden açın.")
+    return (f'<div class="tva tva-sunucu-serit" role="alert"><b>{html.escape(baslik)}</b> '
+            f"{html.escape(nasil)} Sunucu açılana kadar komutlar cevaplanmaz.</div>")
 
 
 # --- planlayıcı ve seçici ----------------------------------------------------------------------------------

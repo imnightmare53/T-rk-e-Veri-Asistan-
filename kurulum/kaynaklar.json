@@ -1,0 +1,68 @@
+{
+  "_aciklama": "Baslat.bat'in (kurulum/baslat.ps1) indirdigi dosyalar. Tek kaynak: adresler yalniz burada. Dosya adlari ve klasorler nlu/model_sunucu.py'den okunur (python -m nlu.model_sunucu --argumanlar); burada yalniz indirme adresi, boyut ve SHA256 durur. SHA256 tutmazsa dosya kullanilmaz.",
+  "python": {
+    "surum": "3.14",
+    "_not": "Olcumler Python 3.14 ile yapildi. Bilgisayarda 3.14 yoksa uv onu kullanicinin klasorune kurar (yonetici izni gerekmez)."
+  },
+  "uv": {
+    "surum": "0.13.17",
+    "dosyalar": {
+      "x64": {
+        "url": "https://github.com/astral-sh/uv/releases/download/0.13.17/uv-x86_64-pc-windows-msvc.zip",
+        "boyut": 16144625,
+        "sha256": "36f0b1614657755db8782842a627bc56f293a6275cfc5d14fa2d62b215646a55"
+      },
+      "arm64": {
+        "url": "https://github.com/astral-sh/uv/releases/download/0.13.17/uv-aarch64-pc-windows-msvc.zip",
+        "boyut": 16357402,
+        "sha256": "7f95115162af9e345304e9b4e3c7a24e0d0e1601220103b4fbffb7c1dd6adfe9"
+      }
+    }
+  },
+  "llama_cpp": {
+    "surum": "b13043",
+    "_not": "Resmi surum: github.com/ggml-org/llama.cpp/releases/tag/b13043 (commit 6606b17dd). NVIDIA kart varsa CUDA 12.4 (iki zip ayni klasore), yoksa CPU.",
+    "cuda": [
+      {
+        "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13043/llama-b13043-bin-win-cuda-12.4-x64.zip",
+        "boyut": 376353870,
+        "sha256": "a43b0335fbd77dcd1849db01d797c85069dd355114be7fc679371eab8f955cd3"
+      },
+      {
+        "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13043/cudart-llama-bin-win-cuda-12.4-x64.zip",
+        "boyut": 391443627,
+        "sha256": "8c79a9b226de4b3cacfd1f83d24f962d0773be79f1e7b75c6af4ded7e32ae1d6"
+      }
+    ],
+    "cpu": [
+      {
+        "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13043/llama-b13043-bin-win-cpu-x64.zip",
+        "boyut": 25633911,
+        "sha256": "cda6bd83045242f4d1490bc7ff7bf44720db61e71175d23a67c7a86cc5d57886"
+      }
+    ]
+  },
+  "temel_model": {
+    "dosya": "gemma-4-E4B-it-Q4_K_M.gguf",
+    "url": "https://huggingface.co/unsloth/gemma-4-E4B-it-GGUF/resolve/bfc15c382204943c3a8fff0c750b94ae2364d7a3/gemma-4-E4B-it-Q4_K_M.gguf",
+    "boyut": 4977171584,
+    "sha256": "85a896a047553e842f25297ee5b031d64ff30147d9c4af17b1e4b394cd1fab87",
+    "_not": "Hugging Face unsloth/gemma-4-E4B-it-GGUF, revizyon bfc15c38 (Apache-2.0). SHA256 DONDURMA.md kaydiyla ayni."
+  },
+  "adaptorler": [
+    {
+      "dosya": "adaptor_500_en_iyi.gguf",
+      "ad": "L250",
+      "url": "https://github.com/imnightmare53/T-rk-e-Veri-Asistan-/releases/download/modeller-v1/adaptor_500_en_iyi.gguf",
+      "boyut": 139562112,
+      "sha256": "941ed9eb0d5ef541bbdbf06cd20eea4a9f323703a5ada5b7e5880ac509ab3057"
+    },
+    {
+      "dosya": "adaptor_Y_son.gguf",
+      "ad": "Y",
+      "url": "https://github.com/imnightmare53/T-rk-e-Veri-Asistan-/releases/download/modeller-v1/adaptor_Y_son.gguf",
+      "boyut": 139562112,
+      "sha256": "2082ec05c17b902c295c2c8519c59bb72796a36b9b454552f22b3b876c0d20f3"
+    }
+  ]
+}

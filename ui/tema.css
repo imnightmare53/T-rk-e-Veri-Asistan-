@@ -235,6 +235,17 @@
   font-weight: 600;
 }
 
+/* Model sunucusu hazır değil: sayfanın üstünde sürekli görünen şerit */
+.tva-sunucu-serit {
+  background: #FDEEEE;
+  border: 1px solid #F0C2C2;
+  color: #9B1C1C;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 15px;
+  line-height: 1.45;
+}
+
 /* ---------- Rol rozetleri ---------- */
 
 .tva-rozet {

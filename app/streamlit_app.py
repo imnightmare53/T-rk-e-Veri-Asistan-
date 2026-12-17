@@ -685,5 +685,7 @@ def ekran_analiz() -> None:
 
 
 st.html(ust_serit())
+if serit := O.sunucu_serit_html(O.sunucu_durumu_onbellekli()):      # açılışta ve her ekranda görünür
+    st.html(serit)
 yan_panel()
 {"yukle": ekran_yukle, "onay": ekran_onay, "analiz": ekran_analiz}[D.ekran if D.tablo is not None else "yukle"]()
