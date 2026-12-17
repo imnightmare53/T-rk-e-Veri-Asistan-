@@ -23,7 +23,8 @@ belgedeki komutla açılmazsa adaylar ayrışabilir ve soru ya da açma kararı 
 | 6 | ibb_dogalgaz_aylik.xlsx | gelecek yıl tüketim ne kadar olur | Ret kartı (tahmin) |
 
 Tablolar `eval/datasets/` klasöründedir. Her tablo yüklendikten sonra sütun onayı ekranında rolleri değiştirmeden
-"Onayla" denir (rol değişmezse sistem dondurma-4 ile birebir aynı davranır).
+"Onayla" denir (rol değişmezse sistem ölçülen son sistemle, dondurma-5c, birebir aynı davranır). Not (2026-12-17):
+yukarıdaki çalıştırma kaydı dondurma-5c'den önceki kodla (bfc7ef1) alındı; senaryo 5c ile yeniden çalıştırılmadı.
 
 ---
 

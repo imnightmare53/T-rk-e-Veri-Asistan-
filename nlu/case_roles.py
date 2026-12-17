@@ -1,4 +1,5 @@
-"""Hâl eki -> plan rolü çıkarımı (Faz 1c) — Katkı 1, projenin ana yöntemsel katkısı.
+"""Hâl eki -> plan rolü çıkarımı (Faz 1c) — Katkı 1; kural adayının parçası (tek başına zayıf, P5 oylamasında soru
+sayısını azaltıyor; ana katkı P5, ROADMAP "1. Özgün katkı", karar 2026-12-17).
 
 Türkçede hâl ekleri kelimenin cümledeki görevini taşır; bu görev analiz planındaki role karşılık gelir:
 

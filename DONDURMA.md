@@ -1944,3 +1944,83 @@ T'li tam sistem T'siz L250 + Y'nin önünde değil; 53 komutta 1–2 komutluk fa
 grafiği önceki ölçümün (taze_tur4, 89 komut) sayılarıyla kalır. Bu hesap için ham cevaplar dosyası betikle okundu;
 biçimi anlamak için ilk 3 kayıt (aday planları) bir kez ekrana yazdırıldı. Ölçüm bittikten sonra olduğu için
 sonuca etkisi yok.
+
+## Model ve adaptör dosyalarının SHA256 kaydı (kayıt tarihi: 2026-12-17)
+
+Ürünün kullandığı dosyalar, `~/yerel_modeller` altında (git'te değil). Özetler 2026-12-17'de hesaplandı; tarihler
+dosyaların değiştirilme tarihidir.
+
+| dosya | boyut (bayt) | değiştirilme tarihi | sha256 |
+|---|---|---|---|
+| `gguf/gemma-4-E4B-it-Q4_K_M.gguf` (temel model, T) | 4977171584 | 2026-12-07 14:04 | `85a896a047553e842f25297ee5b031d64ff30147d9c4af17b1e4b394cd1fab87` |
+| `egitim/tam/adaptor_500_en_iyi.gguf` (L250) | 139562112 | 2026-12-10 00:59 | `941ed9eb0d5ef541bbdbf06cd20eea4a9f323703a5ada5b7e5880ac509ab3057` |
+| `egitim/tam/adaptor_Y_son.gguf` (Y) | 139562112 | 2026-12-11 09:53 | `2082ec05c17b902c295c2c8519c59bb72796a36b9b454552f22b3b876c0d20f3` |
+| `llama.cpp/llama-server.exe` (build 13043) | 10240 | 2026-12-07 07:21 | `af418a9d7aa3330cd7d1e7736a3b529cc981297db3f240d9f772dd2b305d6908` |
+| `llama.cpp/` klasörü, 56 dosya (`sha256sum *` çıktısının sha256'sı) | — | — | `030dfb4006d242e1dc1e297050ab585ac04e63224c9a0fddec96eabf903c1451` |
+
+- Temel model: sha256 yukarıdaki kayıtla aynı (`85a896a0…`, "Yerel dil modeli").
+- L250: sha256 2026-12-11 kaydıyla aynı (`941ed9eb…`, "Yeniden eğitim deneyi: sonuç"); taze_tur4'ten önceki bir kayıtla doğrudan eşleşir.
+- Y: daha önce yazılmış bir sha256 kaydı yok. Değiştirilme tarihi (2026-12-11 09:53) taze_tur4'ten (2026-12-11 19:14)
+  ve taze_tur5'ten (2026-12-14) önce: iki ölçümde de aynı dosyanın kullanıldığına **dolaylı kanıttır**, kesin kanıt değildir.
+- `llama-server.exe` ince bir başlatıcıdır; asıl kod klasördeki DLL'lerdedir (klasör özeti bu yüzden ayrıca yazıldı).
+  Bu derleme CUDA'lıdır (NVIDIA ekran kartı gerekir).
+
+## Ana sonuç ve son sistem (kullanıcı kararı 2026-12-17)
+
+İlk dondurulmuş sistem (dondurma-3) görülmemiş tablolarda %77,5 aldı ve ablasyon bu ölçümde yapıldı. Ardından sütun
+türü bulma, saat gruplaması gibi iyileştirmeler eklendi; uygulamanın kullandığı son sistem (dondurma-5c) başka
+görülmemiş tablolarda %79,2 aldı.
+
+- **Ana sonuç ve ablasyon:** taze_tur4, 69/89 (%77,5; GA %67,8–85,0), `dondurma-3` = ce9dc38.
+- **Son sistem:** taze_tur5, 42/53 (%79,2; GA %66,5–88,0), `dondurma-5c` = df37baf.
+- İki ölçüm farklı sistemlerle yapıldığı için **birleştirilmez** (aşağıdaki farklar). Ablasyon dondurma-5c'de yeniden
+  çalıştırılmaz: taze_tur4 komutları artık görülmüş sayılır.
+- Davranış referansı artık **dondurma-5c**. 2026-12-17 itibarıyla dondurma-5c'den sonra nlu/, data/, resources/, viz/,
+  app/ ve ui/ altında commit yok.
+- Ana katkı cümlesi (README.md ve posterle aynı): "Türkçe komutu, iki yerel LoRA modelinin ve kuralların plan parçaları
+  üzerinde oylanmasıyla denetlenebilir bir analiz planına çeviren ve anlaşmazlık olan parçayı kullanıcıya soran sistem
+  (P5)." Hâl eki kuralları ana katkı değil, kural adayının parçasıdır (ROADMAP.md, "Katkılar").
+
+### dondurma-3 ile dondurma-5c arasındaki karar mantığı farkları
+
+`git diff dondurma-3 dondurma-5c -- app ui nlu data viz resources`: 33 dosya, +5294 / −20 satır. Karar mantığını
+değiştirenler:
+
+- **Sütun rolleri (dondurma-4):** `nlu/roles.py`, `resources/sutun_rolleri.json`; son kural seti (sayı, saat, süre, ad
+  kelime listeleri).
+- **Saat gruplaması:** `nlu/planner.py`; tarih sütununda saat bilgisi yoksa "saatlere göre" günün saati sütununa göre
+  gruplanır.
+- **Anlam eşiği:** `nlu/column_matcher.py`; benzerlik eşiği modelden okunur (Bilge 0,75). Ana sistem K'de anlam modeli
+  yok, bu yüzden etkisi olmamalı.
+- **Bağlam taşması (dondurma-5b):** `nlu/yerel_model.py`; istem bağlamı aşarsa o aday "cevap veremedi" sayılır (önce
+  "sunucu kapalı" sayılıyordu).
+- **Oran hesabı:** `data/executor.py`; payda 0 olunca uyarı.
+- **Dosya okuma ve profil:** `data/loader.py`, `data/profiler.py`; değerlerden sütun türü (birimli sayılar, binlik
+  ayırıcı, yer tutucular).
+- **Seçim kodu:** `nlu/secim.py` (yeni); taze_tur4'te P5 ölçüm kodundaydı, şimdi ürünün giriş noktası (eşdeğerlik
+  116/116).
+- **Bilge:** `nlu/bilge_*.py` (4 yeni dosya); ürüne girmez, yalnız taze_tur5 K+Bilge satırı için.
+
+Yalnız arayüzü etkileyenler: `app/streamlit_app.py`, `ui/*`, `viz/charts.py`, `viz/gorunum.py`. Model dosyaları:
+yukarıdaki SHA256 kaydı.
+
+### Sonuç kontrolünün etkisi (sonradan hesaplandı, 2026-12-17; ön kayıtta yoktu)
+
+Soru: referans tablosunda yalnız Y'nin uyarısız yanlışı 31, ablasyonda 26; fark nereden geliyor? taze_tur4 kaydından
+(`~/taze_testler/sonuclar/taze_tur4_cevaplar.jsonl`), dondurma-3 çalışma ağacında (`tva_olcum`, ce9dc38; sistem dosyası
+farkı yok, aday uyumsuzluğu 0, tam P5 69/89), model çalıştırılmadan, `eval/ablasyon.py` ile aynı kombinasyonlarda
+`kontrollu(..., sonuc=False)` ile yeniden hesaplandı. Betik proje dışında kaldı; yalnız toplu sayılar yazıldı.
+taze_tur5 dosyaları açılmadı.
+
+| kombinasyon | ≤2 soruyla doğru (açık = kapalı) | uyarısız yanlış, kontrol kapalı | uyarısız yanlış, kontrol açık |
+|---|---|---|---|
+| yalnız kural | 19/89 | 56 | 55 |
+| yalnız L250 | 46/89 | 46 | 41 |
+| yalnız Y | 59/89 | 31 | 26 |
+| L250 + Y | 65/89 | 6 | 6 |
+| kural + L250 + Y (T'siz) | 64/89 | 13 | 13 |
+| tam P5 | 69/89 | 9 | 8 |
+
+- 31 ile 26 arasındaki farkın tamamı sonuç kontrolünden gelir (referans satırı uyarıya bakmaz, ablasyon bakar).
+- Sonuç kontrolü doğruluğu değiştirmez; doğru cevaba gereksiz uyarı her satırda 0. Tam sistemde yalnız 1 yanlışı
+  uyarıya çevirir. Küçük bir doğrulama sonucudur, ana sonuç değildir. 26 → 8 inişi oylamadan gelir (L250 + Y: 6).

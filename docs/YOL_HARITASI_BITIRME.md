@@ -38,8 +38,8 @@ görülmemiş tablolarda analiz komutlarını anlama ne kadar iyileşir ve her p
 
 Hazırlık notu; kod henüz yazılmadı.
 
-- **(C) `ekler_kapali` ablasyon anahtarı.** Önce ek kullanan kural noktalarının listesi çıkarılacak.
-- **(D) Üç katmanlı puanlama.** Grafik türü kuralı; grafik verisi = tablo; bağımsız pandas başvuru hesabı.
+- **(C) `ekler_kapali` ablasyon anahtarı (düşük öncelik, karar 2026-12-17).** Önce ek kullanan kural noktalarının listesi çıkarılacak.
+- **(D) Üç katmanlı puanlama (düşük öncelik, karar 2026-12-17).** Grafik türü kuralı; grafik verisi = tablo; bağımsız pandas başvuru hesabı.
 - **(E) Sayfa dili.** `st.App` ara katmanıyla sunulan sayfaya `lang="tr"` ve `notranslate` (Chrome çeviri önerisi; JS ile sonradan eklemek yetmiyor); teslimden sonra.
 - **(F) Embedding ablasyonu (K / K+Bilge).** Bilge sütun eşleştiriciye isteğe bağlı anlam modeli olarak girer (τ 0,75, kök, `sts`, CPU float32); ölçüm betiğine iki satırı aynı komutlarda koşturan anahtar. Ölçütler (uçtan uca ≤2 soruyla doğru, T çağrılma oranı, komut başına süre) ölçümden önce yazıldı: `eval/EMBEDDING_DENEYI_KARARLAR.md`, "taze_tur5 embedding ablasyonu". Karar kuralı yazıldı: DONDURMA.md, "Dondurma-5 ön kaydı: anlam modeli" (ana sistem K; K+Bilge üç şartla). **Yapıldı (taze_tur5 deneme 3, 2026-12-14):** K 42/53, K+Bilge 42/53, (a) kaldı; Bilge ürüne girmedi (DONDURMA.md, "taze_tur5 sonucu").
 - **(G) `eval/taze5_olcum.py` adaptör denetimi.** `taze4_olcum.py`'deki `adaptor_denetimi` gibi, ölçüm başlamadan önce `/lora-adapters` listesinin adları ve sırası tam olarak `[adaptor_500_en_iyi.gguf, adaptor_Y_son.gguf]` (id 0 L250, id 1 Y) olmalı; değilse ölçüm başlamaz ("ÖLÇÜM BAŞLAMADI"). Gerekçe: DONDURMA.md, "Sonradan eklenen not: llama.cpp sürümü ve `--lora` uyarısı" (2026-12-13).

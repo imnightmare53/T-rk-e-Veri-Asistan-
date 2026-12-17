@@ -3,6 +3,16 @@
 Türkçe doğal dil komutlarıyla veri analizi ve görselleştirme platformu.
 KTÜ Bilgisayar Mühendisliği · Mühendislik Tasarımı · 2026-2027 Güz
 
+**Sorun.** Tablo verisiyle çalışan birçok kişi analiz için kod yazamıyor; bulut yapay zekâ araçları ise veriyi
+bilgisayarın dışına gönderiyor.
+
+**Ana katkı.** Türkçe komutu, iki yerel LoRA modelinin ve kuralların plan parçaları üzerinde oylanmasıyla
+denetlenebilir bir analiz planına çeviren ve anlaşmazlık olan parçayı kullanıcıya soran sistem (P5).
+
+Görülmemiş tablolarda tek modele (Y) göre en fazla 2 soruyla doğru %66,3 → %77,5; uyarısız yanlış 26 → 8
+(taze_tur4, dondurma-3). Son sistem taze_tur5'te %79,2 (dondurma-5c). Soruları kâhin kullanıcı (her zaman doğru
+cevaplayan sanal kullanıcı) cevapladığı için bu sayılar bir üst sınırdır. Ayrıntı: [Sonuçlar](#sonuçlar-ayrıntı-dondurmamd).
+
 Kullanıcı bir CSV/XLSX tablo yükler ve Türkçe bir komut yazar ("bölgelere göre toplam satış"). Sistem komutu bir
 **analiz planına** çevirir, planı çalıştırır, uygun grafiği çizer ve ne yaptığını Türkçe bir cümleyle anlatır. Her
 şey bilgisayarda çalışır; yerel modele tablonun satırları değil, sütun tanımı gider (aşağıda).
@@ -53,7 +63,9 @@ Sistem beş parçadan oluşur: **Türkçe kural sistemi**, yerel **Gemma-4-E4B**
 gerekirse adaptörsüz temel model T), **P5 seçimi**, **sonuç kontrolü** ve **Streamlit arayüzü**. Kural planı, L250 ve
 Y aday olur; üçü her parçada anlaşmazsa T de sorulur. Sonuç parça parça oylanır, çoğunluğu olmayan parça kullanıcıya
 sorulur. Plan çalıştırıldıktan sonra sonuç kontrolü boş sonucu ve hiçbir satırı elemeyen filtreyi uyarıyla bildirir.
-Son sistem **dondurma-4** git etiketiyle donduruldu.
+Uygulamanın kullandığı son sistem **dondurma-5c** git etiketiyle donduruldu (ilk dondurulmuş sistem dondurma-3; aradaki
+farklar DONDURMA.md, "dondurma-3 ile dondurma-5c arasındaki karar mantığı farkları"). `nlu/bilge_*.py` dosyaları ürüne
+girmez; yalnız taze_tur5'teki anlam modeli deneyi (K+Bilge satırı) için vardır.
 
 ```mermaid
 flowchart LR
@@ -77,9 +89,9 @@ flowchart LR
 | Veri | `data/loader.py`, `reshape.py`, `profiler.py` | Kodlamayı, ayracı, ondalık işaretini bulur; toplam satırlarını atar, geniş tabloyu uzuna çevirir; sütun tipi ve istatistik çıkarır |
 | Sütunları anlama | `nlu/roles.py`, `nlu/anlamlandirma.py` | Her sütuna rol verir (ölçü, boyut, zaman, kimlik); İngilizce ya da kısaltmalı adlara Türkçe karşılık bulur |
 | Kural sistemi | `nlu/planner.py` ve yardımcıları | Komutu köke ve eklere ayırır, ifadeleri sütun ve değerlere eşler, zaman ifadelerini ve filtreleri çıkarır, işlemi bulur, mantıksız planı düzeltip uyarır |
-| Hâl eki → rol | `nlu/case_roles.py` | Projenin ana yöntemsel katkısı: "İstanbul'**da**" filtre, "bölgeler**e göre**" gruplama, "satış**ın** ortalaması" ölçüdür |
+| Hâl eki → rol | `nlu/case_roles.py` | Kural adayının parçası: "İstanbul'**da**" filtre, "bölgeler**e göre**" gruplama, "satış**ın** ortalaması" ölçüdür. Kural adayı tek başına zayıftır (%21,3), oylamada soru sayısını azaltır (45 → 32) |
 | Yerel model | `nlu/yerel_model.py`, `nlu/model_sunucu.py` | Gemma-4-E4B (Q4_K_M) llama.cpp'de; iki LoRA adaptörü (L250, Y) aynı sunucuda. Cevap JSON şemasına bağlı, sıcaklık 0 |
-| Seçim (P5) | `nlu/secim.py` | Adaylar: kural, L250, Y; anlaşmazlıkta temel model (T) de sorulur. Plan beş parçada oylanır (ret/plan, işlem, ölçü, grup, filtre). Çoğunluğu olmayan parça sorulur; ikiden çok soru gerekirse komutu açması istenir |
+| Seçim (P5), ana katkı | `nlu/secim.py` | Adaylar: kural, L250, Y; anlaşmazlıkta temel model (T) de sorulur. Plan beş parçada oylanır (ret/plan, işlem, ölçü, grup, filtre). Çoğunluğu olmayan parça sorulur; ikiden çok soru gerekirse komutu açması istenir |
 | Çalıştırma | `data/executor.py` | Planı pandas'ta SQL sırasıyla çalıştırır (WHERE → GROUP BY → ORDER BY → LIMIT) |
 | Sonuç kontrolü | `nlu/secim.py` (`Yurutucu.supheli`) | Sonuç boşsa ya da filtre hiçbir satırı elemediyse cevap uyarıyla verilir |
 | Sunum | `viz/`, `nlu/explain.py`, `app/`, `ui/` | Grafik türünü kurallı seçer ve Plotly ile çizer; planı Türkçe cümleye çevirir; Streamlit arayüzü |
@@ -100,16 +112,37 @@ olsa da doğrudur (beklenen sonuç boşsa yalnız plan eşleşmesi sayılır; `e
 [eval/BEKLENEN_BICIM.md](eval/BEKLENEN_BICIM.md)). Planın birebir aynı olması (katı eşleşme) yalnız yan ölçüttür.
 Güven aralıkları Wilson %95.
 
+İlk dondurulmuş sistem (dondurma-3) görülmemiş tablolarda %77,5 aldı ve ablasyon bu ölçümde yapıldı. Ardından sütun
+türü bulma, saat gruplaması gibi iyileştirmeler eklendi; uygulamanın kullandığı son sistem (dondurma-5c) başka
+görülmemiş tablolarda %79,2 aldı. İki ölçüm farklı sistemlerle yapıldığı için birleştirilmez.
+
 | küme | ≤2 soruyla doğru |
 |---|---|
-| **taze_tur4: görülmemiş tablolar (ana sonuç, dondurma-3, bir kez ölçüldü)** | **69/89 (%77,5; %67,8–85,0)** |
+| **taze_tur4: görülmemiş tablolar (ana sonuç ve ablasyon; dondurma-3, bir kez ölçüldü)** | **69/89 (%77,5; %67,8–85,0)** |
+| taze_tur5: başka görülmemiş tablolar (son sistem; dondurma-5c, bir kez ölçüldü) | 42/53 (%79,2; %66,5–88,0) |
 | kilitli küme: görülmüş tablolar, görülmemiş komutlar (dondurma-4, bir kez ölçüldü) | 34/35 (%97,1; %85,5–99,5) |
+
+Soruları kâhin kullanıcı cevapladı: sorulan her soruya doğru seçeneği seçen sanal kullanıcı. Bu yüzden ≤2 soruyla
+doğru bir üst sınırdır; gerçek kullanıcı yanlış seçenek seçebilir.
+
+**Ablasyon (taze_tur4, aynı kayıtlı cevaplardan; ≤2 soruyla doğru).** Yalnız kural %21,3 · yalnız L250 %51,7 ·
+yalnız Y %66,3 · L250 + Y %73,0 · kural + L250 + Y (T'siz) %71,9 · tam sistem (T anlaşmazlıkta) %77,5. Kazancın çoğu
+L250 ile Y'nin birlikte oylanmasından gelir; T'nin katkısı küçüktür (taze_tur5'te tam sistem ile L250 + Y aynı:
+42/53). Kurallar doğruluğu artırmaz, T'siz satırlarda soru sorulan komut sayısını 45'ten 32'ye indirir. Uyarısız
+yanlışın 26'dan (yalnız Y) 8'e (tam sistem) inişi oylamadan gelir.
+
+**LoRA adaptörleri (geliştirme kümesinde, 102 komut, yalnız model, ilk plan).** Doğru plan: T (adaptörsüz) 31, L250 64,
+Y 65. Bu küme geliştirmede kullanıldı; görülmemiş tablo sonucu değildir.
+
+**Sonuç kontrolü (sonradan hesaplandı, 2026-12-17; ön kayıtta yoktu).** taze_tur4 kaydından, dondurma-3 koduyla,
+model çalıştırılmadan: sonuç kontrolü kapalıyken uyarısız yanlış yalnız Y'de 31, açıkken 26; tam sistemde 9 → 8.
+Doğru cevaba gereksiz uyarı 0. Doğruluğu değiştirmez; küçük bir doğrulama sonucudur.
 
 Kilitli küme taze_tur4'ün yerine geçmez: 8 tablosunun hepsi geliştirmede kullanıldı. İkisi birlikte okunur: tablo
 tanıdıkken sistem komutların neredeyse hepsini çözüyor; kayıp, tablo yeni olduğunda ortaya çıkıyor.
 
 Uygulama P5'i ölçüm koduyla aynı giriş noktasından kullanır (eşdeğerlik 116/116, `eval/egitim/p5_esdegerlik.py`);
-kullanıcı hiçbir rolü değiştirmezse dondurma-4 ile birebir aynı davranır. Komut satırı (`python -m nlu`) ise yalnız
+kullanıcı hiçbir rolü değiştirmezse ölçülen son sistemle (dondurma-5c) birebir aynı davranır. Komut satırı (`python -m nlu`) ise yalnız
 kural sistemini kullanır, P5'e bağlı değildir.
 
 ### Bilinen sınırlar

@@ -87,12 +87,19 @@ def main() -> int:
     sorunlar = [s for s in satirlar if not s.startswith("bilgi:")]
 
     ekran, baski, pdf = (a.klasor / ad for ad in ("poster.png", "poster_baski.png", "poster.pdf"))
+    # Eski çıktı silinir: Edge yazamazsa eski dosya yerinde kalıp yeni sanılmasın (2026-12-17'de PDF böyle eski kaldı).
+    for yol in (ekran, baski, pdf):
+        yol.unlink(missing_ok=True)
     edge(f"--screenshot={ekran.resolve()}", url)
-    sorunlar += png_denetle(ekran, (EN, BOY))
+    sorunlar += png_denetle(ekran, (EN, BOY)) if ekran.is_file() else [f"{ekran.name} üretilmedi"]
     edge(f"--screenshot={baski.resolve()}", url, olcek=BASKI_OLCEK)
-    sorunlar += png_denetle(baski, (EN * BASKI_OLCEK, BOY * BASKI_OLCEK))
-    edge(f"--print-to-pdf={pdf.resolve()}", "--no-pdf-header-footer", "--print-to-pdf-no-header", url)
-    sorunlar += pdf_denetle(pdf)
+    sorunlar += (png_denetle(baski, (EN * BASKI_OLCEK, BOY * BASKI_OLCEK)) if baski.is_file()
+                 else [f"{baski.name} üretilmedi"])
+    for _ in range(3):              # Edge'in PDF yazdırması ara sıra dosya yazmadan bitiyor; en çok 3 deneme
+        edge(f"--print-to-pdf={pdf.resolve()}", "--no-pdf-header-footer", "--print-to-pdf-no-header", url)
+        if pdf.is_file() and pdf.stat().st_size > 0:
+            break
+    sorunlar += pdf_denetle(pdf) if pdf.is_file() else [f"{pdf.name} üretilmedi"]
 
     print("TAŞMA YOK, ÇIKTILAR TAMAM" if not sorunlar else f"SORUN: {len(sorunlar)}\n" + "\n".join(sorunlar))
     return 1 if sorunlar else 0

@@ -518,10 +518,17 @@ Projenin özgün katkısı komut anlama yöntemi (Faz 1) ve değerlendirme küme
 ### Katkılar
 | # | Katkı | Tür |
 |---|---|---|
-| Katkı 1 | **Ekler bilgi kaynağı olarak:** Türkçe hâl ekleri analiz planındaki rollere karşılık gelir (`-de` + sayı → zaman filtresi, `-daki` → değer filtresi, `-in` → ölçü, `-e göre` → boyut, `-lık` → periyot). İngilizcede bu bilgi için cümle çözümleyici gerekir; Türkçede kurallı ek ayırıcı yeterlidir. | Yöntem (ana katkı) |
+| Katkı 1 | **Ekler bilgi kaynağı olarak:** Türkçe hâl ekleri analiz planındaki rollere karşılık gelir (`-de` + sayı → zaman filtresi, `-daki` → değer filtresi, `-in` → ölçü, `-e göre` → boyut, `-lık` → periyot). İngilizcede bu bilgi için cümle çözümleyici gerekir; Türkçede kurallı ek ayırıcı yeterlidir. | Yöntem (ana katkı; **karar değişti**, aşağıda) |
 | Katkı 2 | **Çekimli ifade ↔ Türkçe sütun adı eşleştirme:** sütun adları da isim tamlaması ve ASCII biçimli olabilir ("satış tutarlarının" ↔ `Satış Tutarı` / `satis_tutari`). Ek ayırma + ASCII sadeleştirme + karakter n-gram + eşanlam sözlüğü. | Yöntem |
-| Katkı 3 | **Türkçe NL2VIS değerlendirme kümesi:** ≥ 8 veri kümesi, ≥ 400 komut; belirsizlik, alternatif plan ve olgu etiketli; açık kaynak. | Kaynak |
+| Katkı 3 | **Türkçe NL2VIS değerlendirme kümesi:** ≥ 8 veri kümesi, ≥ 400 komut; belirsizlik, alternatif plan ve olgu etiketli; açık kaynak. | Kaynak (**plan**: henüz yayımlanmadı) |
 | Katkı 4 | **Yerel, açıklanabilir, düzeltilebilir sistem:** veri dışarı çıkmaz, sıradan bilgisayarda çalışır, her adımı görünür, aynı girdiye hep aynı çıktı, plan arayüzden düzeltilebilir. | Mühendislik |
+
+**Karar değişti (2026-12-17, gerekçe: ablasyon).** Ana katkı artık P5: "Türkçe komutu, iki yerel LoRA modelinin ve
+kuralların plan parçaları üzerinde oylanmasıyla denetlenebilir bir analiz planına çeviren ve anlaşmazlık olan parçayı
+kullanıcıya soran sistem (P5)." Katkı 1 (hâl ekleri) kural adayının parçası olarak kalır. Gerekçe: taze_tur4
+ablasyonunda yalnız kural %21,3; kurallar eklenince doğruluk artmadı (L250 + Y %73,0 → kural + L250 + Y %71,9), yalnız
+soru sayısı azaldı (45 → 32); taze_tur3'te hâl eki denetimi doğruluğu değiştirmedi (McNemar p = 1,0). Ayrıntı:
+README.md "Sonuçlar", DONDURMA.md "Ana sonuç ve son sistem". Aşağıdaki eski metin kayıt için olduğu gibi kalır.
 
 Katkı **olmayanlar** (raporda katkı gibi sunulmamalı): loader/profiler/executor, Streamlit, Plotly,
 lojistik regresyonun kendisi, kurallı grafik seçimi (Mackinlay 1986).
@@ -540,7 +547,7 @@ lojistik regresyonun kendisi, kurallı grafik seçimi (Mackinlay 1986).
 > 3. 8 alandan en az 400 komut içeren, belirsizlik ve olgu türleriyle etiketlenmiş bir Türkçe NL2VIS değerlendirme kümesi oluşturulmuş ve açık kaynak olarak yayımlanmıştır.
 > 4. Yöntem, veri gizliliğini koruyan, yerel çalışan ve kararlarını açıklayabilen bir platformda uygulanmış; her bileşenin katkısı ablasyon çalışmasıyla ölçülmüştür.
 
-**Danışmana onaylatılacak:** Katkı 1'in ana katkı olarak sunulması; isteğe bağlı yerel dil modeli referans karşılaştırması (Faz 2).
+**Danışmana onaylatılacak:** Katkı 1'in ana katkı olarak sunulması (karar değişti 2026-12-17: ana katkı P5, yukarıda); isteğe bağlı yerel dil modeli referans karşılaştırması (Faz 2).
 
 ---
 
@@ -721,7 +728,7 @@ modeli özgün katkıyı ortadan kaldırır.
       "not" → `final_notu`/`vize_notu` belirsiz (doğru davranış)
 - [ ] Türkçe komut ↔ İngilizce sütun adı ("yolcu sayısı" ↔ `passanger_cnt`): İBB raylı sistem verisi
 
-#### 1c. Hâl eki → rol çıkarımı (Hafta 4) — Katkı 1, ana katkı
+#### 1c. Hâl eki → rol çıkarımı (Hafta 4) — Katkı 1, ana katkı (karar değişti 2026-12-17: ana katkı P5; bkz. "1. Özgün katkı")
 - [x] `nlu/case_roles.py`: ek ve kalıplardan plan rolü (2026-12-06; `tests/test_case_roles.py`, `--cozumle`'de
       "Rol ipuçları"). Kararlar: 1a yalnız ipucu + puan, kararı 1f verir · 2a/3a ilgi tamlamasında iki kelimeye
       bakılır, tamlayanın türü belirler (sayısal → ölçü, kategorik → boyut, değer → filtre, kategorik + "sayısı" →
