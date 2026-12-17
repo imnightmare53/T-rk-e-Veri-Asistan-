@@ -5,15 +5,36 @@ backgroundColor = "#F6F7F4"
 secondaryBackgroundColor = "#FFFFFF"
 textColor = "#1C2A22"
 # Figtree, Streamlit'in kendi bileşenlerine (düğme, tablo, giriş kutusu) buradan gider; ui/tema.css yalnız
-# kendi HTML parçalarımızda aynı yazı tipini kullanır. Google Fonts erişilemezse system-ui'ye düşer.
-font = "Figtree:https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap, system-ui, sans-serif"
+# kendi HTML parçalarımızda aynı yazı tipini kullanır. Dosyalar app/static'ten sunulur (aşağıda [[theme.fontFaces]]);
+# sayfa dışarıya (Google Fonts) istek atmaz. Yazı tipi yüklenemezse system-ui'ye düşer.
+font = "Figtree, system-ui, sans-serif"
 baseRadius = "10px"
 buttonRadius = "8px"
 borderColor = "#D9E1D8"
 showSidebarBorder = false
 
+[[theme.fontFaces]]
+family = "Figtree"
+url = "app/static/Figtree-Regular.ttf"
+weight = 400
+
+[[theme.fontFaces]]
+family = "Figtree"
+url = "app/static/Figtree-SemiBold.ttf"
+weight = 600
+
+[[theme.fontFaces]]
+family = "Figtree"
+url = "app/static/Figtree-Bold.ttf"
+weight = 700
+
+[server]
+# Yazı tipleri için app/static klasörü sunulur (yalnız o klasör).
+enableStaticServing = true
+
 [client]
 toolbarMode = "minimal"
 
 [browser]
+# Streamlit'e kullanım istatistiği gönderilmez (başlatıcı da --browser.gatherUsageStats false verir).
 gatherUsageStats = false

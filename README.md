@@ -156,6 +156,7 @@ kural sistemini kullanır, P5'e bağlı değildir.
   kümede anlamamalı komutlardan 1/7 reddedildi).
 - **Kimlik ve saat sütununda sayısal filtre:** kural sistemi bu sütunlarda sayı karşılaştırması kurmaz; yalnız modeller
   kurabilir.
+- **CPU'da yavaş:** NVIDIA kartı olmayan bilgisayarda (CPU) bir komut yaklaşık 40–46 sn sürer; GPU'da 5–7 sn.
 - **İki adımlı sorular:** grup sonrası filtre ("toplam satışı 1 milyonu geçen bölgeler"), iki tarih arasındaki fark
   gibi iki hesap gerektiren komutlar tek planla ifade edilemez.
 
@@ -182,7 +183,7 @@ Bir sorun olursa pencerede Türkçe bir mesaj ve günlük dosyasının yolu yaza
 `~/.turkce_veri_asistani/gunluk/` klasöründedir (30 günden eskiler silinir) ve tablo değeri içermez. Model sunucusu
 kapalıyken uygulama sayfanın üstünde kırmızı bir uyarı gösterir.
 
-**Hız:** NVIDIA kartlı bilgisayarda (RTX 4050 Laptop) bir komut 5–7 sn sürer. CPU derlemesiyle 39–46 sn sürer
+**Hız:** NVIDIA kartlı bilgisayarda (RTX 4050 Laptop) bir komut 5–7 sn sürer. CPU derlemesiyle yaklaşık 40–46 sn sürer
 (DEMO.md 1. komut, 2026-12-17).
 
 **OneDrive:** proje OneDrive klasöründeyse başlatıcı uyarır. OneDrive `.venv` klasörünü eşitlemeye çalışır, bu da

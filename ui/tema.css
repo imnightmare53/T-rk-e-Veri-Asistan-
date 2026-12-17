@@ -7,7 +7,11 @@
      #155A38 / #E5F2EA 7,1    #7A4A00 / #FFF6DB 6,9   #9B1C1C / #FDEEEE 7,2   #1D4E89 / #EAF1FB 7,4
      #4C3A8F / #EFEAFB 7,7    #47524B / #EEF0EE 7,1   #1D4E89 / #E6EEF8 7,2   #FFFFFF / #1C2A22 15,0 */
 
-@import url("https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap");
+/* Figtree uygulamanın kendi klasöründen gelir (app/static, SIL OFL 1.1): sayfa dışarıya (Google Fonts) istek atmaz.
+   500 ağırlığı dosyası yok; tarayıcı en yakın ağırlığı kullanır. */
+@font-face { font-family: "Figtree"; src: url("/app/static/Figtree-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Figtree"; src: url("/app/static/Figtree-SemiBold.ttf") format("truetype"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Figtree"; src: url("/app/static/Figtree-Bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
 
 :root {
   --tva-zemin: #F6F7F4;

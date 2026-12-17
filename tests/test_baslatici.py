@@ -89,3 +89,18 @@ def test_uygulama_acilista_seridi_gosterir(monkeypatch, tmp_path, durum, var):
     assert not at.exception
     govde = " ".join(str(getattr(e, "body", "")) for e in at.get("html"))
     assert ('class="tva tva-sunucu-serit" role="alert"' in govde) is var
+
+
+def test_arayuz_disariya_istek_atmaz_ve_istatistik_gondermez():
+    # Yazı tipi app/static'ten gelir (Google Fonts yok); Streamlit kullanım istatistiği kapalı.
+    import tomllib
+    ayar = tomllib.loads((KOK / ".streamlit" / "config.toml").read_text(encoding="utf-8"))
+    assert ayar["browser"]["gatherUsageStats"] is False
+    assert ayar["server"]["enableStaticServing"] is True
+    for f in ayar["theme"]["fontFaces"]:
+        assert (KOK / f["url"]).is_file(), f["url"]
+    css = (KOK / "ui" / "tema.css").read_text(encoding="utf-8")
+    assert not re.search(r"url\(\s*[\"']?https?://", css)
+    assert "http" not in ayar["theme"]["font"]
+    ps1 = (KOK / "kurulum" / "baslat.ps1").read_text(encoding="utf-8-sig")
+    assert "'--browser.gatherUsageStats', 'false'" in ps1 and "'--server.address', '127.0.0.1'" in ps1
